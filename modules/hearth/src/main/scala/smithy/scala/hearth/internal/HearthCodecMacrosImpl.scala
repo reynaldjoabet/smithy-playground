@@ -48,6 +48,10 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
       def message: String =
         s"$union.$caseName: a union case must be a singleton (a Unit member) or have exactly one field"
     }
+    final case class UnsupportedValueType(tpe: String, wrap: String) extends DerivationError {
+      def message: String =
+        s"$tpe: a value type is read through a plain constructor or one returning Either[String, _], not $wrap"
+    }
     final case class NotConstructible(tpe: String) extends DerivationError {
       def message: String = s"$tpe: its primary constructor is not accessible here"
     }
@@ -316,6 +320,7 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
           "a Smithy simple type" -> (() => MIO.pure(simple[B].toRight("not one of them").map(_.write(w, s, v)))),
           "an Option" -> (() => writeOption[B](shared, w, s, v)),
           "a list or a map" -> (() => writeCollection[B](shared, w, s, v)),
+          "a value type" -> (() => writeValueType[B](shared, w, s, v)),
           "a structure" -> (() => writeStructure[B](shared, w, s, v)),
           "a union" -> (() => writeUnion[B](shared, w, s, v))
         )
@@ -335,10 +340,55 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
           "a Smithy simple type" -> (() => MIO.pure(simple[B].toRight("not one of them").map(_.read(r, s)))),
           "an Option" -> (() => readOption[B](shared, r, s)),
           "a list or a map" -> (() => readCollection[B](shared, r, s)),
+          "a value type" -> (() => readValueType[B](shared, r, s)),
           "a structure" -> (() => readStructure[B](shared, r, s)),
           "a union" -> (() => readUnion[B](shared, r, s))
         )
       )
+    }
+
+  // ------------------------------------------------------------------------------------------------ value types
+
+  /**
+    * A value type is written as the value it wraps: an `AnyVal` class, a Scala 3 opaque type, a Java boxed primitive,
+    * or any type a Hearth `IsValueType` extension on the classpath recognises. Without this rule an `AnyVal` case
+    * class would be taken for a structure and written as `{"value": ...}`.
+    */
+  private def writeValueType[B: Type](shared: Shared, w: Expr[ShapeWriter], s: Expr[Schema], v: Expr[B]): Attempt[Expr[Unit]] =
+    Type[B] match {
+      case IsValueType(isValueType) =>
+        import isValueType.Underlying as Inner
+        writer[Inner](shared).map(write => Right(write(w, s, isValueType.value.unwrap(v))))
+      case _ => MIO.pure(Left("not a value type"))
+    }
+
+  /**
+    * Reads the wrapped value, then wraps it. A smart constructor (`Either[String, B]`) that rejects the value is a
+    * `SerializationException` naming the member, so validation runs while the input is read.
+    */
+  private def readValueType[B: Type](shared: Shared, r: Expr[ShapeReader], s: Expr[Schema]): Attempt[Expr[B]] =
+    Type[B] match {
+      case IsValueType(isValueType) =>
+        import isValueType.Underlying as Inner
+        val wrap = isValueType.value.wrap
+        Log.info(s"${Type.prettyPrint[B]} wraps ${Type.prettyPrint[Inner]} with ${wrap.getClass.getSimpleName}") >>
+        (wrap match {
+          case CtorLikeOf.PlainValue(ctor, _) =>
+            reader[Inner](shared).map(read => Right(ctor(read(r, s))))
+          case CtorLikeOf.EitherStringOrValue(ctor, _) =>
+            implicit val EitherT: Type[Either[String, B]] = Type.of[Either[String, B]]
+            reader[Inner](shared).map { read =>
+              Right(Expr.quote {
+                Expr.splice(ctor(read(r, s))) match {
+                  case Right(value)  => value
+                  case Left(message) => smithy.scala.hearth.HearthCodec.invalidValue(Expr.splice(s), message)
+                }
+              })
+            }
+          case other =>
+            MIO.fail(DerivationError.UnsupportedValueType(Type.plainPrint[B], other.getClass.getSimpleName))
+        })
+      case _ => MIO.pure(Left("not a value type"))
     }
 
   // ------------------------------------------------------------------------------------------------ Option

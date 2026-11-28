@@ -29,6 +29,17 @@ class HearthDerivationSpec extends munit.FunSuite {
     assertEquals(write(Tree("leaf", Nil)), """{"name":"leaf","children":[]}""")
   }
 
+  test("value types are written as the value they wrap: an AnyVal class and an opaque type") {
+    val booking = Booking(RoomName("hall"), Ids.Seats(12), Ids.Iban.from("GB33BUKB20201555555555").toOption.get)
+    assertEquals(write(booking), """{"room":"hall","seats":12,"iban":"GB33BUKB20201555555555"}""")
+    assertEquals(read[Booking](write(booking)), booking)
+  }
+
+  test("a value type's smart constructor validates while reading") {
+    val e = intercept[SerializationException](read[Booking]("""{"room":"hall","seats":1,"iban":"12345678"}"""))
+    assertEquals(e.getMessage, "Invalid value for test#Booking$iban: an IBAN starts with two letters")
+  }
+
   test("every unsupported field is reported at once, with the reasons and how to see the derivation log") {
     val errors = compileErrors(
       """smithy.scala.hearth.HearthCodec.derived[smithy.scala.hearth.HearthDerivationSpec.Unsupported](smithy.scala.runtime.Prelude.Unit)"""
@@ -69,4 +80,31 @@ object HearthDerivationSpec {
   }
 
   final case class Unsupported(byNumber: Map[Int, String], id: java.util.UUID)
+
+  final case class RoomName(value: String) extends AnyVal
+
+  /** Opaque types are only opaque outside the object that defines them. */
+  object Ids {
+    opaque type Seats = Int
+    object Seats {
+      def apply(n: Int): Seats = n
+    }
+
+    opaque type Iban = String
+    object Iban {
+      /** A smart constructor: the only way to make an Iban. */
+      def from(text: String): Either[String, Iban] =
+        if (text.length >= 2 && text.take(2).forall(_.isLetter)) Right(text) else Left("an IBAN starts with two letters")
+    }
+  }
+
+  final case class Booking(room: RoomName, seats: Ids.Seats, iban: Ids.Iban)
+  object Booking {
+    lazy val schema: Schema = Schema.aggregate(ShapeId("test", "Booking"), ShapeType.Structure)(
+      MemberDef("room", () => Prelude.String),
+      MemberDef("seats", () => Prelude.Integer),
+      MemberDef("iban", () => Prelude.String)
+    )
+    given codec: SchemaCodec[Booking] = HearthCodec.derived[Booking](schema)
+  }
 }

@@ -35,6 +35,10 @@ object HearthCodec {
   def missing(member: Schema): Nothing =
     throw new SerializationException(s"Missing required member ${member.id}")
 
+  /** A value type's smart constructor rejected what was read. */
+  def invalidValue(member: Schema, message: String): Nothing =
+    throw new SerializationException(s"Invalid value for ${member.id}: $message")
+
   def unknownUnionMember(union: Schema): Nothing =
     throw new SerializationException(s"Cannot serialize an unknown member of ${union.id}")
 

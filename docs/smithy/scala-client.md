@@ -1340,8 +1340,8 @@ Where Hearth sits in that picture: it runs only at compile time, and what it pro
 │ and, for each field, tries in order:                   │  │ inline code over Scala 3's Mirror, │
 │   1. a codec already in scope (a user override)        │  │ no macro library.                  │
 │   2. a Smithy simple type   3. an Option               │  │                                    │
-│   4. a list or a map        5. a case class            │  │ Generic: productElement(i),        │
-│   6. a union (an enum or a sealed type)                │  │ Array[Any] and casts; a separate   │
+│   4. a list or a map        5. a value type            │  │ Generic: productElement(i),        │
+│   6. a case class   7. a union (enum or sealed type)   │  │ Array[Any] and casts; a separate   │
 │ It emits one write_Day and one read_Day helper,        │  │ macro for defaults; slower to      │
 │ declared before their bodies (so recursion works),     │  │ compile on big services.           │
 │ or one error listing every field that failed.          │  │                                    │
@@ -1386,8 +1386,9 @@ Hearth and the format codecs never meet; they connect only through the `ShapeWri
   2. a Smithy simple type;
   3. an `Option`;
   4. a list or map;
-  5. a structure;
-  6. a union.
+  5. a value type (an `AnyVal` class or an opaque type), written as the value it wraps;
+  6. a structure;
+  7. a union.
 
   Each rule that doesn't apply records why.
 - **Writes and reads are direct calls,** such as `w.writeString(member, value.name)`. The `Mirror` derivation's `productElement`, `ShapeCodec[Any]`, `Array[Any]` and casts don't appear. Reads use one typed `var` per field and a single pass over the input.
@@ -1405,8 +1406,9 @@ The details:
   2. a Smithy simple type, written with a direct call such as `w.writeString(member, value)`;
   3. an Option (`IsOption`);
   4. a list or a map (`IsCollection` and `IsMapOf`, whose builders also do the reading);
-  5. a structure (`CaseClass`, with `caseFieldValuesAt` to write and `parConstruct` to build);
-  6. a union (`Enum.parMatchOn`).
+  5. a value type (`IsValueType`): an `AnyVal` class, a Scala 3 opaque type, a Java boxed primitive, or a type a Hearth extension on the classpath recognises. It's written as the value it wraps. Reading wraps the value with the type's constructor; a smart constructor returning `Either[String, A]` validates while reading, and its `Left` becomes a `SerializationException` naming the member;
+  6. a structure (`CaseClass`, with `caseFieldValuesAt` to write and `parConstruct` to build);
+  7. a union (`Enum.parMatchOn`).
 
   Each rule that doesn't apply says why.
 - **One helper `def` per type and direction.** `write_X(w, s, v)` and `read_X(r, s)` live in a `ValDefsCache` and are declared before their bodies are derived. Each type is derived once, and a recursive type calls its own helper.
@@ -1415,6 +1417,7 @@ The details:
 - **Missing members.** A missing member gets, in order: its default value (Hearth reads the case class's default getters from `Parameter.defaultValue`); `None`; an empty collection; a simple type's zero; a provided codec's `absent`; or a `SerializationException` naming it.
 - **Errors are typed and collected.** Fields and cases are derived with `parTraverse`, so every failure is reported in one compile error. The error is a small ADT, rendered once by `runToExprOrFail`, with a hint about logging.
 - **The log is opt-in.** It's switched on by `import smithy.scala.hearth.debug.logDerivation` or `-Xmacro-settings:smithy.scala.hearth.logDerivation=true`.
+- **Compile-time profiling comes with Hearth's runner.** `-Xmacro-settings:hearth.mioBenchmarkScopes=true` and `-Xmacro-settings:hearth.mioBenchmarkFlameGraphDir=<dir>` write one [speedscope](https://www.speedscope.app) flame graph per `HearthCodec.derived` call (for example `HearthDerivationSpec.scala_108_41_HearthCodec.derived.speedscope.json`). Its frames are the log's scopes (`write Booking`, `field room: RoomName`, ...), which shows where a large service's compile time goes.
 - **Instances come from a factory.** They're built through `HearthCodec.instance(schema, write, read, absent)` from lambdas, not one anonymous class per type.
 
 `HearthCodec.enumValues[E]` is a second, small macro on the same base. It lists an enum's singleton cases (`Expr.singletonOf`), which is every value but `UnknownValue(raw)`.
@@ -1424,6 +1427,7 @@ The details:
 - **Generated code is still one line per type:** `given codec: rt.SchemaCodec[X] = smithy.scala.hearth.HearthCodec.derived[X](schema)`. Default values need no separate macro.
 - **Writes and reads are direct calls**, with no `productElement`, no `Array[Any]` and no casts.
 - **Users can override a field type.** [HearthDerivationSpec](../../modules/hearth/src/test/scala/smithy/scala/hearth/HearthDerivationSpec.scala) gives `Celsius` its own codec (written as `"21.5C"`), and the derived `Reading` codec uses it.
+- **Value types are written as what they wrap.** In the same spec, `RoomName(value: String) extends AnyVal` and `opaque type Seats = Int` are written as `"hall"` and `12`, not as `{"value": ...}`, and `opaque type Iban = String` with a validating `Iban.from(text): Either[String, Iban]` rejects bad input on read: `Invalid value for test#Booking$iban: an IBAN starts with two letters`. Chimney handles value types the same way, through Hearth's `IsValueType`.
 - **Recursive case classes need nothing special.** `case class Tree(name: String, children: List[Tree])` derives as is, and round-trips.
 - **Errors arrive all at once**, each with its reason:
 
@@ -1435,6 +1439,7 @@ The details:
     - not a Smithy simple type: not one of them
     - not an Option: not an Option
     - not a list or a map: not a collection
+    - not a value type: not a value type
     - not a structure: java.util.UUID is not a case class
     - not a union: java.util.UUID is not sealed, not an enumeration, and not a union type
   See how it was derived with: import smithy.scala.hearth.debug.logDerivation, or the scalac option -Xmacro-settings:smithy.scala.hearth.logDerivation=true
