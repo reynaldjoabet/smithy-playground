@@ -36,6 +36,34 @@ AmazonSQS (service)
 
 The same model can be written in the Smithy IDL (`.smithy`) or as a JSON AST. AWS publishes its service models as JSON AST, one file per service, in [aws/api-models-aws](https://github.com/aws/api-models-aws). This playground copies them into [src/main/resources/models](../../src/main/resources/models) with [scripts/update-aws-models.sh](../../scripts/update-aws-models.sh).
 
+## What acts on shapes, and what needs a service
+
+The useful split is **shapes** against **a service and everything reachable from it** (its closure). Shapes can be checked, converted and serialized alone. Anything that puts a call on the wire needs a service, because only a service carries the protocol, auth and endpoints.
+
+**Acts on shapes. No service needed:**
+
+| Tool / trait | What it does |
+|---|---|
+| Model validation (`smithy validate`, the LSP) | types, targets, trait values, constraint traits on shapes |
+| Linters and custom validators (`EmitEachSelector`, our [JSON-RPC validators](new-protocol-json-rpc.md)) | rules over selected shapes |
+| `smithy-diff` | compares two models, shape by shape |
+| JSON Schema converter (`smithy-jsonschema`) | one schema per shape ([JSON Schema](json-schema.md)) |
+| Our [Avro schemas](avro-schema.md), `rt.Schema`, `ShapeCodec`s | describe and serialize a structure in any format you choose |
+| Constraint and documentation traits | `@length`, `@range`, `@pattern`, `@required`, `@default`, `@documentation`, `@sensitive` |
+| Projections in `smithy-build.json` | filter or transform the model (`excludeByTrait`, `includeShapesByTag`) |
+
+**Acts on a service. Needs the `service` shape:**
+
+| Tool / trait | Why it needs the service |
+|---|---|
+| Protocol traits (`@restJson1`, `@awsJson1_0`, `@rpcv2Json`…) | how every operation goes on HTTP |
+| Auth traits (`@sigv4`, `@httpBearerAuth`, `@httpApiKeyAuth`) | which credentials every call carries |
+| Endpoint rules (`@endpointRuleSet`), `@aws.api#service` (`sdkId`) | where calls go, and what the SDK is called |
+| Service-level `errors`, `rename`, `version` | errors common to all calls; name clashes resolved across the closure |
+| Client and server generators (ours, smithy4s, smithy-java, the AWS SDKs) | they walk the service closure (`Walker`) and need the protocol |
+| The OpenAPI converter | it needs a service and a `restJson1` protocol ([Converting to OpenAPI](scala-client.md#who-chooses-the-format)) |
+| `smithy-docgen` | documents a service and its operations |
+
 ## A real example: SQS
 
 This is the service shape of SQS from [aws-sdk-go-v2/codegen/sdk-codegen/aws-models/sqs.json](https://github.com/aws/aws-sdk-go-v2/blob/main/codegen/sdk-codegen/aws-models/sqs.json), with the documentation and endpoint rules left out:
