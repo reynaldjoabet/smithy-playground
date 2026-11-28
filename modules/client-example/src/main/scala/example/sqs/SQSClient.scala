@@ -89,7 +89,7 @@ object SQSClient {
     "SQS",
     scala.Some("sqs"),
     scala.Some("sqs"),
-    rt.ProtocolInfo.AwsJson("1.0")
+    rt.ProtocolInfo.AwsJson1_0
   )
 
   def apply(config: rt.ClientConfig = rt.ClientConfig()): SQSClient = new Impl(new rt.ClientPipeline(service, config))

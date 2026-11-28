@@ -71,7 +71,7 @@ list scopes {
     noInlineDocumentSupport: true
 )
 @trait(selector: "service")
-structure oauthForm {}
+structure oauthFormJson {}
 
 /// An `https` URL.
 @pattern("^https://[^\\s]+$")

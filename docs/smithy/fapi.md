@@ -10,11 +10,11 @@ Everything here is tested in [FapiSpec](../../modules/client-codegen/src/test/sc
 
 | File | What it holds |
 |---|---|
-| [fapi/oauth.smithy](../../modules/client-codegen/src/main/resources/META-INF/smithy/fapi/oauth.smithy) | namespace `oauth`: the `@oauth2` auth scheme, `@scopes` for operations, and the `@oauthForm` protocol |
+| [fapi/oauth.smithy](../../modules/client-codegen/src/main/resources/META-INF/smithy/fapi/oauth.smithy) | namespace `oauth`: the `@oauth2` auth scheme, `@scopes` for operations, and the `@oauthFormJson` protocol |
 | [fapi/fapi.smithy](../../modules/client-codegen/src/main/resources/META-INF/smithy/fapi/fapi.smithy) | namespace `fapi`: the `@fapi2` profile trait, client authentication methods, and Message Signing options |
 | [codegen/fapi/](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/fapi) | `FapiTraits` and four validators, registered in `META-INF/services` like the [JSON-RPC ones](new-protocol-json-rpc.md) |
 | [payments.smithy](../../modules/client-codegen/src/test/resources/fapi/payments.smithy) | an example resource server: a payments API under FAPI 2.0, with DPoP-bound tokens |
-| [authorization-server.smithy](../../modules/client-codegen/src/test/resources/fapi/authorization-server.smithy) | the example authorization server behind it: metadata, PAR and token endpoints, in `@oauthForm` |
+| [authorization-server.smithy](../../modules/client-codegen/src/test/resources/fapi/authorization-server.smithy) | the example authorization server behind it: metadata, PAR and token endpoints, in `@oauthFormJson` |
 
 Both definition files are listed in `META-INF/smithy/manifest`, so `ModelLoader` finds them on the classpath, and a model uses them with `use oauth#oauth2` and `use fapi#fapi2` without importing a file. Like the JSON-RPC definition, the VS Code language server doesn't see them, because it only loads the jars in `smithy-build.json`.
 
@@ -25,19 +25,19 @@ OAuth has three parties. Two of them serve HTTP APIs, and each gets its own Smit
 | Party | What it does | Its model |
 |---|---|---|
 | **Client** | gets a token, then calls the API with it | none: it's what a generator would produce from the other two |
-| **Authorization server** | authenticates the client and the user, and issues tokens | [authorization-server.smithy](../../modules/client-codegen/src/test/resources/fapi/authorization-server.smithy), protocol `@oauthForm` |
+| **Authorization server** | authenticates the client and the user, and issues tokens | [authorization-server.smithy](../../modules/client-codegen/src/test/resources/fapi/authorization-server.smithy), protocol `@oauthFormJson` |
 | **Resource server** (the API) | accepts tokens and serves the data | [payments.smithy](../../modules/client-codegen/src/test/resources/fapi/payments.smithy), protocol `@restJson1`, auth `@oauth2`, profile `@fapi2` |
 
 One FAPI 2.0 payment, from discovery to the API call:
 
 ```text
-┌─ 1. Discover   client -> authorization server   GetMetadata (oauthForm) ─────────────────────┐
+┌─ 1. Discover   client -> authorization server   GetMetadata (oauthFormJson) ─────────────────┐
 │ GET /.well-known/oauth-authorization-server                                                  │
 │ <- issuer, PAR, authorization and token endpoints, jwks_uri, DPoP algorithms                 │
 │ the client knows only oauth2.issuer from the payments model; everything else comes from here │
 └───────┬──────────────────────────────────────────────────────────────────────────────────────┘
         ▼
-┌─ 2. Push the request   PushAuthorizationRequest (oauthForm) ─────────────────────────────────┐
+┌─ 2. Push the request   PushAuthorizationRequest (oauthFormJson) ─────────────────────────────┐
 │ POST /par   client_id, response_type=code, redirect_uri, scope=payments:write,               │
 │             code_challenge + code_challenge_method=S256 (PKCE), dpop_jkt,                    │
 │             client_assertion (private_key_jwt), or a signed `request` (JAR)                  │
@@ -50,7 +50,7 @@ One FAPI 2.0 payment, from discovery to the API call:
 │ the code lives at most 60 seconds; the client checks iss (RFC 9207)                          │
 └───────┬──────────────────────────────────────────────────────────────────────────────────────┘
         ▼
-┌─ 4. Get the token   Token (oauthForm) ───────────────────────────────────────────────────────┐
+┌─ 4. Get the token   Token (oauthFormJson) ───────────────────────────────────────────────────┐
 │ POST /token   DPoP: <proof signed with the client's key>                                     │
 │               grant_type=authorization_code, code, code_verifier, client_assertion           │
 │ <- access_token, token_type=DPoP: the token is bound to that key (cnf.jkt)                   │
@@ -97,7 +97,7 @@ operation CreatePayment { ... }
 
 `@authDefinition(traits: [scopes])` on `oauth2` lists `@scopes` as a trait the scheme uses, the way `@protocolDefinition(traits: [...])` lists a protocol's traits ([traits to keep](scala-client.md#which-traits-the-generator-keeps)).
 
-**The authorization server does need a protocol.** Its endpoints take an `application/x-www-form-urlencoded` body and answer in JSON, with errors as `{"error": "invalid_grant", "error_description": "..."}` (RFC 6749 §5.2). None of Smithy's protocols does that: `restJson1` sends JSON, and `awsQuery` sends a form but answers in XML. So `oauth.smithy` defines one, `@oauthForm`, with `noInlineDocumentSupport: true` because a form field can't hold a document. Its member names are the wire names (`client_id`, `code_verifier`), so it needs no renaming trait.
+**The authorization server does need a protocol.** Its endpoints take an `application/x-www-form-urlencoded` body and answer in JSON, with errors as `{"error": "invalid_grant", "error_description": "..."}` (RFC 6749 §5.2). None of Smithy's protocols does that: `restJson1` sends JSON, and `awsQuery` sends a form but answers in XML. So `oauth.smithy` defines one, `@oauthFormJson`, named like Smithy's own protocols: a family prefix, then the wire (form in, JSON out). It has `noInlineDocumentSupport: true` because a form field can't hold a document. Its member names are the wire names (`client_id`, `code_verifier`), so it needs no renaming trait.
 
 ## The traits
 
@@ -105,7 +105,7 @@ operation CreatePayment { ... }
 |---|---|---|---|
 | `@oauth#oauth2` | service | `issuer`, `scopes` (name to description), `grantTypes`, `senderConstraints` | an `http://` issuer (`@pattern`), the `password` and `implicit` grants (not in the `GrantType` enum), a scope with a space or a quote (`ScopeToken`) |
 | `@oauth#scopes` | operation | the scopes a token needs to call it: all of them | an empty list, a repeated scope |
-| `@oauth#oauthForm` | service | nothing: it's a protocol | |
+| `@oauth#oauthFormJson` | service | nothing: it's a protocol | |
 | `@fapi#fapi2` | service | `clientAuthentication`, and optional `messageSigning` | `client_secret_basic` and `client_secret_post` (not in the `ClientAuthMethod` enum), and any service without `@oauth2` (selector `service[trait|oauth#oauth2]`) |
 
 The enums do a lot of the work. OAuth 2.1 removed the implicit and password grants, and FAPI 2.0 removed client secrets, so the enums have no values for them and a model that uses them doesn't load:
@@ -140,8 +140,8 @@ The traits can't express rules that span shapes, such as "this operation's scope
 | `Fapi2` | ERROR | `oauth2.senderConstraints` isn't empty: only DPoP- or mTLS-bound tokens | FAPI 5.3.2.1 items 4 and 5 |
 | `Fapi2` | ERROR | every operation requires `oauth2` and nothing else: no `@optionalAuth`, no `@auth([])`, no `@httpBearerAuth` beside it | FAPI 5.3.4 items 1 and 5 |
 | `Fapi2` | WARNING | `grantTypes` lists `client_credentials`, which the profile doesn't analyse | FAPI 5.3.2.1 note 2 |
-| `OAuthForm` | ERROR | every operation of an `@oauthForm` service has `@http`, with `POST` or `GET` | RFC 6749 §3.2 |
-| `OAuthForm` | ERROR | a `GET` has no body members; a `POST`'s body members are flat (a string, number, boolean, enum or timestamp) | form encoding |
+| `OAuthFormJson` | ERROR | every operation of an `@oauthFormJson` service has `@http`, with `POST` or `GET` | RFC 6749 §3.2 |
+| `OAuthFormJson` | ERROR | a `GET` has no body members; a `POST`'s body members are flat (a string, number, boolean, enum or timestamp) | form encoding |
 
 One example, from adding `@httpBearerAuth` beside `oauth2`:
 
@@ -173,8 +173,8 @@ The example authorization server model does show where these meet the wire. Its 
 
 ## What generating a client would take
 
-This repo's generator can't produce clients for either model yet. It supports `awsJson1_0`, `awsJson1_1` and `rpcv2Json`, and fails on `restJson1` and `oauthForm` with its "no supported protocol" error ([Who chooses the format](scala-client.md#who-chooses-the-format)). A FAPI 2.0 client would need:
-1. **The two protocols:** `restJson1` for the API, and `oauthForm` for the authorization server. `oauthForm` is the easier one: the `FormUrlCodec` placeholder in the runtime, plus a JSON reader the runtime already has.
+This repo's generator can't produce clients for either model yet. It supports `awsJson1_0`, `awsJson1_1` and `rpcv2Json`, and fails on `restJson1` and `oauthFormJson` with its "no supported protocol" error ([Who chooses the format](scala-client.md#who-chooses-the-format)). A FAPI 2.0 client would need:
+1. **The two protocols:** `restJson1` for the API, and `oauthFormJson` for the authorization server. `oauthFormJson` is the easier one: the `FormUrlCodec` placeholder in the runtime, plus a JSON reader the runtime already has.
 2. **An auth scheme in the runtime for `oauth#oauth2`.** It would sit where `sigv4` sits in [the request lifecycle](request-lifecycle.md), and for each request it would:
    - add `Authorization: DPoP <token>`;
    - sign a fresh DPoP proof (a JWT with `htm`, `htu`, `iat`, `jti` and `ath`, the token's hash);

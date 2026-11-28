@@ -226,7 +226,7 @@ object DynamoDBClient {
     "DynamoDB",
     scala.Some("dynamodb"),
     scala.Some("dynamodb"),
-    rt.ProtocolInfo.AwsJson("1.0")
+    rt.ProtocolInfo.AwsJson1_0
   )
 
   def apply(config: rt.ClientConfig = rt.ClientConfig()): DynamoDBClient = new Impl(new rt.ClientPipeline(service, config))

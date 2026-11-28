@@ -1,13 +1,13 @@
-// The authorization server behind payments.smithy, in the oauth#oauthForm protocol: its metadata,
+// The authorization server behind payments.smithy, in the oauth#oauthFormJson protocol: its metadata,
 // pushed authorization request and token endpoints, as a FAPI 2.0 client calls them.
 // Loaded by FapiSpec, and explained in docs/smithy/fapi.md.
 $version: "2.1"
 
 namespace example.auth
 
-use oauth#oauthForm
+use oauth#oauthFormJson
 
-@oauthForm
+@oauthFormJson
 service AuthorizationServer {
     version: "2026-11-29"
     operations: [GetMetadata, PushAuthorizationRequest, Token]

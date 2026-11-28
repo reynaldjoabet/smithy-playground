@@ -43,9 +43,9 @@ class FapiSpec extends munit.FunSuite {
     assertEquals(ours, Nil)
   }
 
-  test("the authorization server loads strictly, with oauthForm as its protocol") {
+  test("the authorization server loads strictly, with oauthFormJson as its protocol") {
     val m = ModelLoader.load(file(authServer))
-    assert(m.expectShape(ShapeId.from("oauth#oauthForm")).hasTrait(classOf[ProtocolDefinitionTrait]))
+    assert(m.expectShape(ShapeId.from("oauth#oauthFormJson")).hasTrait(classOf[ProtocolDefinitionTrait]))
     assertEquals(events(authServer).filter(_.getId.startsWith("OAuth")), Nil)
   }
 
@@ -130,20 +130,20 @@ class FapiSpec extends munit.FunSuite {
     assertEquals(ev.map(_.getSeverity), List(Severity.WARNING))
   }
 
-  // OAuthFormValidator
+  // OAuthFormJsonValidator
 
-  test("form: a form field holds one value (OAuthForm)") {
+  test("form: a form field holds one value (OAuthFormJson)") {
     val e = errors(edit(authServer, "        scope: String\n\n        state: String", "        scope: StringList\n\n        state: String"))
-    assert(e.contains("OAuthForm") && e.contains("targets the list `example.auth#StringList`"), e)
+    assert(e.contains("OAuthFormJson") && e.contains("targets the list `example.auth#StringList`"), e)
   }
 
-  test("form: POST or GET only (OAuthForm)") {
+  test("form: POST or GET only (OAuthFormJson)") {
     val e = errors(edit(authServer, "@http(method: \"POST\", uri: \"/token\")", "@http(method: \"PUT\", uri: \"/token\")"))
-    assert(e.contains("OAuthForm") && e.contains("use POST or GET, not PUT"), e)
+    assert(e.contains("OAuthFormJson") && e.contains("use POST or GET, not PUT"), e)
   }
 
-  test("form: every operation needs @http (OAuthForm)") {
+  test("form: every operation needs @http (OAuthFormJson)") {
     val e = errors(edit(authServer, "@http(method: \"POST\", uri: \"/token\")\n", ""))
-    assert(e.contains("OAuthForm") && e.contains("has no @http"), e)
+    assert(e.contains("OAuthFormJson") && e.contains("has no @http"), e)
   }
 }

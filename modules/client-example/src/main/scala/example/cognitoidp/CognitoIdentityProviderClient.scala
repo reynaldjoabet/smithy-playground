@@ -468,7 +468,7 @@ object CognitoIdentityProviderClient {
     "Cognito Identity Provider",
     scala.Some("cognito-idp"),
     scala.Some("cognito-idp"),
-    rt.ProtocolInfo.AwsJson("1.1")
+    rt.ProtocolInfo.AwsJson1_1
   )
 
   def apply(config: rt.ClientConfig = rt.ClientConfig()): CognitoIdentityProviderClient = new Impl(new rt.ClientPipeline(service, config))

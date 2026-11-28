@@ -212,7 +212,7 @@ object KMSClient {
     "KMS",
     scala.Some("kms"),
     scala.Some("kms"),
-    rt.ProtocolInfo.AwsJson("1.1")
+    rt.ProtocolInfo.AwsJson1_1
   )
 
   def apply(config: rt.ClientConfig = rt.ClientConfig()): KMSClient = new Impl(new rt.ClientPipeline(service, config))

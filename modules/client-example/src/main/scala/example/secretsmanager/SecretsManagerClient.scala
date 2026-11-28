@@ -106,7 +106,7 @@ object SecretsManagerClient {
     "Secrets Manager",
     scala.Some("secretsmanager"),
     scala.Some("secretsmanager"),
-    rt.ProtocolInfo.AwsJson("1.1")
+    rt.ProtocolInfo.AwsJson1_1
   )
 
   def apply(config: rt.ClientConfig = rt.ClientConfig()): SecretsManagerClient = new Impl(new rt.ClientPipeline(service, config))

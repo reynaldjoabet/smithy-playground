@@ -50,7 +50,7 @@ BUILD TIME
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✓ 5   Client file                                                                            │
-│       protocolExpr → rt.ProtocolInfo.AwsJson("1.0")                                          │
+│       protocolExpr → rt.ProtocolInfo.AwsJson1_0                                              │
 │       SQSClient.scala with Operations.SendMessage                                            │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
@@ -186,7 +186,7 @@ BUILD TIME
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✗ 5   Client file                                                                            │
 │       protocolExpr has no Rpcv2CborTrait case → UnsupportedOperationException                │
-│       the runtime's ProtocolInfo has no RpcV2Cbor case to emit                               │
+│       ProtocolInfo.RpcV2Cbor exists, but ClientProtocol.forService throws                    │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
 RUN TIME: what weather.getForecast would need
@@ -253,7 +253,7 @@ BUILD TIME
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✗ 5   Client file                                                                            │
 │       protocolExpr has no RestJson1Trait case → UnsupportedOperationException                │
-│       and no ProtocolInfo.RestJson1 to emit                                                  │
+│       ProtocolInfo.RestJson1 exists, but ClientProtocol.forService throws                    │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
 RUN TIME: what lambda.getFunction(GetFunctionRequest("my-fn", qualifier = Some("PROD"))) needs
@@ -323,7 +323,7 @@ BUILD TIME
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✗ 5   Client file                                                                            │
 │       protocolExpr has no RestXmlTrait case → UnsupportedOperationException                  │
-│       and no ProtocolInfo.RestXml to emit                                                    │
+│       ProtocolInfo.RestXml exists, but ClientProtocol.forService throws                      │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
 RUN TIME: what s3.getObject(GetObjectRequest("my-bucket", "photos/cat.jpg")) needs
@@ -399,7 +399,7 @@ BUILD TIME
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✗ 5   Client file                                                                            │
 │       protocolExpr has no AwsQueryTrait case → UnsupportedOperationException                 │
-│       and no ProtocolInfo.AwsQuery to emit                                                   │
+│       ProtocolInfo.AwsQuery exists, but ClientProtocol.forService throws                     │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
 RUN TIME: what iam.createUser(CreateUserRequest("docs-demo-user", tags = …)) needs
@@ -469,7 +469,7 @@ BUILD TIME
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✗ 5   Client file                                                                            │
 │       protocolExpr has no Ec2QueryTrait case → UnsupportedOperationException                 │
-│       and no ProtocolInfo.Ec2Query to emit                                                   │
+│       ProtocolInfo.Ec2Query exists, but ClientProtocol.forService throws                     │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
 RUN TIME: what ec2.createVpc(CreateVpcRequest(cidrBlock = Some("10.20.0.0/16"), …)) needs
@@ -547,8 +547,8 @@ BUILD TIME
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✗ 5   Client file                                                                            │
-│       protocolExpr has no jsonRpc2 case → UnsupportedOperationException                      │
-│       and no ProtocolInfo.JsonRpc2 to emit (Smithy and AWS define no JSON-RPC trait)         │
+│       protocolExpr has no jsonrpc#jsonRpc case → UnsupportedOperationException               │
+│       ProtocolInfo.JsonRpc (jsonrpc#jsonRpc) exists, but forService throws                   │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
 RUN TIME: what weather.getForecast(GetForecastInput("Oslo")) needs
@@ -612,6 +612,6 @@ Ordered by effort:
 5. **`restJson1`:** an HTTP-binding protocol using `HttpBindingIndex`, with URI templates, query and header serialization, and response headers. The JSON codec is unchanged.
 6. **`restXml`:** the binding protocol from step 5 with `XmlCodec`. For S3, also payload signing and bucket addressing.
 
-Each needs one more branch in the generator's `protocolExpr` and one more `ProtocolInfo` case. The generator already keeps the right traits for all of them, because it reads [the protocol's `@protocolDefinition`](scala-client.md#which-traits-the-generator-keeps).
+Each needs one more branch in the generator's `protocolExpr` and a protocol class in `ClientProtocol.forService`. The `ProtocolInfo` cases already exist, one per protocol trait (with `JsonRpc` and `OAuthFormJson` for this repo's own definitions); `forService` throws for the ones that aren't implemented. The generator already keeps the right traits for all of them, because it reads [the protocol's `@protocolDefinition`](scala-client.md#which-traits-the-generator-keeps).
 
 Back to [the overview](README.md).

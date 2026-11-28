@@ -395,8 +395,8 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
   // ----------------------------------------------------------------------------------------------- client
 
   private def protocolExpr: String =
-    if (service.hasTrait(classOf[AwsJson1_0Trait])) "rt.ProtocolInfo.AwsJson(\"1.0\")"
-    else if (service.hasTrait(classOf[AwsJson1_1Trait])) "rt.ProtocolInfo.AwsJson(\"1.1\")"
+    if (service.hasTrait(classOf[AwsJson1_0Trait])) "rt.ProtocolInfo.AwsJson1_0"
+    else if (service.hasTrait(classOf[AwsJson1_1Trait])) "rt.ProtocolInfo.AwsJson1_1"
     else if (service.hasTrait(classOf[Rpcv2JsonTrait])) "rt.ProtocolInfo.RpcV2Json"
     else {
       val found = ServiceIndex.of(model).getProtocols(service).keySet.asScala.mkString(", ")

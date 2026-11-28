@@ -18,10 +18,10 @@ import software.amazon.smithy.model.shapes.{OperationShape, ServiceShape, Shape,
   * plugin), not in the VS Code Smithy language server. See docs/smithy/fapi.md.
   */
 object FapiTraits {
-  val OAuth2: ShapeId    = ShapeId.from("oauth#oauth2")
-  val Scopes: ShapeId    = ShapeId.from("oauth#scopes")
-  val OAuthForm: ShapeId = ShapeId.from("oauth#oauthForm")
-  val Fapi2: ShapeId     = ShapeId.from("fapi#fapi2")
+  val OAuth2: ShapeId        = ShapeId.from("oauth#oauth2")
+  val Scopes: ShapeId        = ShapeId.from("oauth#scopes")
+  val OAuthFormJson: ShapeId = ShapeId.from("oauth#oauthFormJson")
+  val Fapi2: ShapeId         = ShapeId.from("fapi#fapi2")
 
   /** Services that carry `trait`, sorted by id. */
   def servicesWith(model: Model, `trait`: ShapeId): List[ServiceShape] =

@@ -31,6 +31,20 @@ class GeneratedClientSpec extends munit.FunSuite {
     sleep = _ => ()
   )
 
+  test("every protocol has a ProtocolInfo case; the unimplemented ones fail when the client is built") {
+    val unimplemented = List(
+      ProtocolInfo.RpcV2Cbor, ProtocolInfo.RestJson1, ProtocolInfo.RestXml, ProtocolInfo.AwsQuery,
+      ProtocolInfo.Ec2Query, ProtocolInfo.JsonRpc, ProtocolInfo.OAuthFormJson
+    )
+    unimplemented.foreach { p =>
+      val e = intercept[UnsupportedOperationException](ClientProtocol.forService(SQSClient.service.copy(protocol = p)))
+      assertEquals(e.getMessage, s"com.amazonaws.sqs#AmazonSQS: the ${p.traitId} protocol isn't implemented in this runtime")
+    }
+    assertEquals(ClientProtocol.forService(SQSClient.service).id, "aws.protocols#awsJson1_0")
+    assertEquals(ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.AwsJson1_1)).id, "aws.protocols#awsJson1_1")
+    assertEquals(ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.RpcV2Json)).id, "smithy.protocols#rpcv2Json")
+  }
+
   server.test("SQS SendMessage: awsJson1_0 request, signed, and the output parsed") { s =>
     s.reply(200, """{"MessageId":"m-1","MD5OfMessageBody":"49f68a5c8493ec2c0bf489821c21fc3b"}""")
     val out = SQSClient(config(s)).sendMessage(SendMessageRequest("https://sqs.local/1/q", "hi", delaySeconds = Some(5)))

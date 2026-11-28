@@ -206,10 +206,10 @@ You don't choose at call time. The Smithy model chooses, through the service's p
 sqs.json model:    service AmazonSQS  @awsJson1_0
                         │  the generator reads the trait   (ScalaClientGenerator.scala)
                         ▼
-SqsClient.scala:   ServiceInfo(..., protocol = rt.ProtocolInfo.AwsJson("1.0"))
+SQSClient.scala:   ServiceInfo(..., protocol = rt.ProtocolInfo.AwsJson1_0)
                         │  at client start-up              (ClientProtocol.forService)
                         ▼
-Protocols.scala:   new AwsJsonProtocol(service, "1.0")
+Protocols.scala:   new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_0)
                         │  the protocol owns its codec
                         ▼
                    new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = true))
@@ -222,8 +222,11 @@ In [Protocols.scala](../../modules/client-runtime/src/main/scala/smithy/scala/ru
 
 ```scala
 def forService(service: ServiceInfo): ClientProtocol = service.protocol match {
-  case ProtocolInfo.AwsJson(version) => new AwsJsonProtocol(service, version)
-  case ProtocolInfo.RpcV2Json        => new RpcV2JsonProtocol(service)
+  case ProtocolInfo.AwsJson1_0 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_0)
+  case ProtocolInfo.AwsJson1_1 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_1)
+  case ProtocolInfo.RpcV2Json  => new RpcV2JsonProtocol(service)
+  case other =>                   // RestJson1, RestXml, AwsQuery, Ec2Query, RpcV2Cbor, JsonRpc, OAuthFormJson
+    throw new UnsupportedOperationException(s"${service.id}: the ${other.traitId} protocol isn't implemented in this runtime")
 }
 
 abstract class JsonRpcProtocolBase(service: ServiceInfo, settings: JsonSettings) extends ClientProtocol {
@@ -232,11 +235,67 @@ abstract class JsonRpcProtocolBase(service: ServiceInfo, settings: JsonSettings)
 }
 ```
 
+Each `ProtocolInfo` case carries its trait's shape id, declared once in [Operation.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Operation.scala):
+
+```scala
+enum ProtocolInfo(val traitId: String) derives CanEqual {
+  case AwsJson1_0    extends ProtocolInfo("aws.protocols#awsJson1_0")
+  case AwsJson1_1    extends ProtocolInfo("aws.protocols#awsJson1_1")
+  case RpcV2Json     extends ProtocolInfo("smithy.protocols#rpcv2Json")
+  case RestJson1     extends ProtocolInfo("aws.protocols#restJson1")
+  ...                // one case per protocol trait, implemented or not
+}
+```
+
+The implemented protocol classes report it as their `id` (`AwsJsonProtocol` takes the case itself, typed as `AwsJson1_0.type | AwsJson1_1.type`, so it can't be handed any other protocol), and the fallback names it in its error. There's one case per trait rather than `AwsJson(version: String)`, so a version that doesn't exist, such as `"1.2"`, can't be written.
+
 So the protocol decides two things:
 - **Which format codec.** It's JSON for awsJson and rpcv2Json. It would be CBOR for `rpcv2Cbor` and XML for `restXml`.
 - **That codec's settings.** awsJson honours `@timestampFormat` and ignores `@jsonName`; rpcv2Json ignores both.
 
 That's how SQS (`awsJson1_0`) and Weather (`rpcv2Json`) both use `JsonCodec` and still write timestamps differently.
+
+**Two protocols, one codec class.** "Uses JSON" only means "uses the `JsonCodec` class". The protocols never share a codec *instance*, and they're told apart in three places.
+
+1. **At generation time, the trait becomes a different `ProtocolInfo` case.** `@awsJson1_0` gives `rt.ProtocolInfo.AwsJson1_0` in `SQSClient.scala`. `@rpcv2Json` gives `rt.ProtocolInfo.RpcV2Json` in `WeatherClient.scala`.
+2. **At start-up, each case becomes a different protocol class, which builds its codec with its own settings.** `JsonCodec` reads those settings while it writes:
+
+   ```scala
+   final class AwsJsonProtocol(...)
+       extends JsonRpcProtocolBase(service, JsonSettings(useJsonName = false, useTimestampFormat = true))
+   final class RpcV2JsonProtocol(...)
+       extends JsonRpcProtocolBase(service, JsonSettings(useJsonName = false, useTimestampFormat = false))
+
+   // in JsonCodec: the field name, and the timestamp format
+   if (settings.useJsonName) member.traitValue(Traits.JsonName).getOrElse(member.memberName)
+   if (settings.useTimestampFormat) schema.traitValue(Traits.TimestampFormat).getOrElse("epoch-seconds")
+   ```
+
+   So one member, `@timestampFormat("date-time") created: Timestamp`, gives different bytes:
+
+   | awsJson's codec (`useTimestampFormat = true`) | rpcv2Json's codec (`useTimestampFormat = false`) |
+   |---|---|
+   | `{"created":"2026-11-29T00:00:00Z"}` | `{"created":1795910400}` |
+
+3. **On every call, the protocol class does everything except the body.** The codec writes only the body:
+
+   | | `AwsJsonProtocol` | `RpcV2JsonProtocol` |
+   |---|---|---|
+   | Path | `POST /` | `POST /service/<Service>/operation/<Op>` |
+   | Which operation | the `X-Amz-Target: AmazonSQS.SendMessage` header | the path |
+   | Headers | `Content-Type: application/x-amz-json-1.0` | `Smithy-Protocol: rpc-v2-json`, `Content-Type: application/json` |
+   | An input with no members | still sends `{}` | no body and no `Content-Type` |
+   | Where the error code is | the `X-Amzn-Errortype` header, else `__type`, else `code` | `__type` only |
+
+```text
+@awsJson1_0 ─► ProtocolInfo.AwsJson   ─► AwsJsonProtocol   ─┬─► JsonCodec(timestamps: per trait)
+                                                            └─► POST /, X-Amz-Target, x-amz-json-1.0
+
+@rpcv2Json  ─► ProtocolInfo.RpcV2Json ─► RpcV2JsonProtocol ─┬─► JsonCodec(timestamps: epoch only)
+                                                            └─► POST /service/<S>/operation/<Op>
+```
+
+The schema and the shape codec are the same in both; only the protocol class around `JsonCodec`, and the settings it passes in, differ. A future `restJson1` would follow the same pattern: `JsonCodec` with `useJsonName = true`, and a protocol class that handles `@http`, `@httpLabel` and `@httpHeader`. `rpcv2Cbor` would keep `RpcV2JsonProtocol`'s paths and headers and swap in a CBOR codec.
 
 **A service with several protocols.** A Smithy service may carry more than one protocol trait. Some AWS services list both `awsJson1_0` and `rpcv2Cbor`, and a client picks the first one it supports. The generator ([ScalaClientGenerator.scala](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala)) tries `awsJson1_0`, then `awsJson1_1`, then `rpcv2Json`. If none of them is present, it fails and lists the protocols it found. The choice is made once, at generation time, and written into the client.
 
@@ -996,6 +1055,94 @@ For each shape in the service closure ([Walker](https://github.com/smithy-lang/s
 Member names become camelCase. Names that are Scala keywords are backticked (`` `type` ``), and names a case class already has get a trailing underscore (`copy_`). A missing `@idempotencyToken` member is filled with a UUID when the input is serialized, so the same token is sent on every retry.
 
 The generated SQS `SendMessageRequest`, for example, is [SendMessageRequest.scala](../../modules/client-example/src/main/scala/example/sqs/SendMessageRequest.scala), and the client is [SQSClient.scala](../../modules/client-example/src/main/scala/example/sqs/SQSClient.scala).
+
+### `ServiceInfo`: the service's facts
+
+Each client's companion holds one `ServiceInfo` ([Operation.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Operation.scala)), written from the service shape's traits:
+
+```scala
+final case class ServiceInfo(
+    id: ShapeId,
+    sdkId: String,
+    endpointPrefix: Option[String],
+    signingName: Option[String],
+    protocol: ProtocolInfo
+)
+```
+
+**An AWS service: DynamoDB.** The model is JSON in the original. Here it is in IDL, keeping only the traits that matter:
+
+```smithy
+namespace com.amazonaws.dynamodb
+
+use aws.api#service
+use aws.auth#sigv4
+use aws.protocols#awsJson1_0
+
+@service(sdkId: "DynamoDB", endpointPrefix: "dynamodb", arnNamespace: "dynamodb", ...)
+@sigv4(name: "dynamodb")
+@awsJson1_0
+service DynamoDB_20120810 {
+    version: "2012-08-10"
+    operations: [GetItem, PutItem, ...]
+}
+```
+
+The generated [DynamoDBClient.scala](../../modules/client-example/src/main/scala/example/dynamodb/DynamoDBClient.scala):
+
+```scala
+val service: rt.ServiceInfo = rt.ServiceInfo(
+  rt.ShapeId("com.amazonaws.dynamodb", "DynamoDB_20120810"),  // id
+  "DynamoDB",                                                 // sdkId
+  scala.Some("dynamodb"),                                     // endpointPrefix
+  scala.Some("dynamodb"),                                     // signingName
+  rt.ProtocolInfo.AwsJson1_0                                  // protocol
+)
+```
+
+**A plain Smithy service: Weather.** This one has no AWS traits:
+
+```smithy
+namespace example.weather
+
+use smithy.protocols#rpcv2Json
+
+@rpcv2Json
+service Weather { ... }
+```
+
+The generated [WeatherClient.scala](../../modules/client-example/src/main/scala/example/weather/WeatherClient.scala):
+
+```scala
+val service: rt.ServiceInfo = rt.ServiceInfo(
+  rt.ShapeId("example.weather", "Weather"),
+  "Weather",                    // no @aws.api#service: the shape's name
+  scala.None,                   // no @aws.api#service
+  scala.None,                   // no @aws.auth#sigv4: requests aren't signed
+  rt.ProtocolInfo.RpcV2Json
+)
+```
+
+**Where each field comes from**, in [ScalaClientGenerator.scala](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala):
+
+| Field | Read from | When it's missing |
+|---|---|---|
+| `id` | the service shape's id: namespace and name | always present |
+| `sdkId` | `@aws.api#service(sdkId)` | the shape's name (`Weather`) |
+| `endpointPrefix` | `@aws.api#service(endpointPrefix)` | `None` |
+| `signingName` | `@aws.auth#sigv4(name)` | `None` |
+| `protocol` | the protocol trait, in the order `awsJson1_0`, `awsJson1_1`, `rpcv2Json` | generation fails |
+
+Why the runtime needs each one:
+- **`id`:** error messages, and rpcv2Json's path `/service/Weather/operation/...`.
+- **`sdkId`:** the client's name. `DynamoDB` becomes `DynamoDBClient`, which reads better than `DynamoDB_20120810`.
+- **`endpointPrefix`:** the default host, `https://dynamodb.<region>.amazonaws.com`. Without it, as for Weather, the client needs `ClientConfig.endpoint`, or it fails with "Weather has no endpoint prefix".
+- **`signingName`:** goes into the SigV4 credential scope (`.../us-east-1/dynamodb/aws4_request`).
+- **`protocol`:** picks the protocol class and its codec ([Who chooses the format](#who-chooses-the-format)).
+
+DynamoDB shows why `id` and `sdkId` are separate. The shape name carries the API version (`DynamoDB_20120810`), while the SDK uses the short name, and awsJson's `X-Amz-Target` header uses the shape name: `DynamoDB_20120810.GetItem`.
+
+SQS works the same way: `@service(sdkId: "SQS", endpointPrefix: "sqs")` and `@sigv4(name: "sqs")` give `"SQS"`, `Some("sqs")` and `Some("sqs")`. The generator ignores the other members of `@aws.api#service`, such as `arnNamespace`, `cloudFormationName` and `cloudTrailEventSource`, and also SQS's `@awsQueryCompatible` trait.
 
 ## Scala 3 features in use
 

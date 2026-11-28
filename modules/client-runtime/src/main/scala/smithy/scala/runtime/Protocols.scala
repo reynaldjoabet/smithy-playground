@@ -18,8 +18,11 @@ trait ClientProtocol {
 
 object ClientProtocol {
   def forService(service: ServiceInfo): ClientProtocol = service.protocol match {
-    case ProtocolInfo.AwsJson(version) => new AwsJsonProtocol(service, version)
-    case ProtocolInfo.RpcV2Json        => new RpcV2JsonProtocol(service)
+    case ProtocolInfo.AwsJson1_0 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_0)
+    case ProtocolInfo.AwsJson1_1 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_1)
+    case ProtocolInfo.RpcV2Json  => new RpcV2JsonProtocol(service)
+    case other =>
+      throw new UnsupportedOperationException(s"${service.id}: the ${other.traitId} protocol isn't implemented in this runtime")
   }
 }
 
@@ -67,10 +70,13 @@ abstract class JsonRpcProtocolBase(service: ServiceInfo, settings: JsonSettings)
   * `aws.protocols#awsJson1_0` / `awsJson1_1`: `POST /`, the operation in `X-Amz-Target`, the input as
   * the JSON body. `@jsonName` is ignored, `@timestampFormat` is honoured.
   */
-final class AwsJsonProtocol(service: ServiceInfo, version: String)
+final class AwsJsonProtocol(service: ServiceInfo, protocol: ProtocolInfo.AwsJson1_0.type | ProtocolInfo.AwsJson1_1.type)
     extends JsonRpcProtocolBase(service, JsonSettings(useJsonName = false, useTimestampFormat = true)) {
 
-  val id: String = if (version == "1.0") "aws.protocols#awsJson1_0" else "aws.protocols#awsJson1_1"
+  val id: String = protocol.traitId
+
+  /** The version in `Content-Type: application/x-amz-json-<version>`. */
+  private val version: String = if (protocol == ProtocolInfo.AwsJson1_0) "1.0" else "1.1"
 
   def createRequest[I, O](operation: Operation[I, O], input: I, endpoint: URI): HttpRequest =
     HttpRequest(
@@ -94,7 +100,7 @@ final class AwsJsonProtocol(service: ServiceInfo, version: String)
 final class RpcV2JsonProtocol(service: ServiceInfo)
     extends JsonRpcProtocolBase(service, JsonSettings(useJsonName = false, useTimestampFormat = false)) {
 
-  val id: String = "smithy.protocols#rpcv2Json"
+  val id: String = ProtocolInfo.RpcV2Json.traitId
 
   def createRequest[I, O](operation: Operation[I, O], input: I, endpoint: URI): HttpRequest = {
     val unitInput = operation.inputSchema.id == Prelude.Unit.id
