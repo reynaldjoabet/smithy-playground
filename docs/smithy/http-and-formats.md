@@ -101,7 +101,8 @@ From your code down to the network, a call passes through these layers. Each one
                                                  ▼
 ┌─ TCP (QUIC for HTTP/3) ──────────────────────────────────────────────────────────────────────────┐
 │ a reliable byte stream between two machines                                                      │
-└──────────────────────────────────────────────────────────────────────────────────────────────────┘```
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
 
 [The protocol stack](protocol-stack.md) shows these layers inside each Smithy runtime. This page is about the boundaries between them: HTTP, the data format, and the protocol that combines the two.
 
@@ -241,7 +242,8 @@ In the layer diagram above, WebSocket sits beside HTTP, not inside it:
                                                  ▼
 ┌─ TCP ────────────────────────────────────────────────────────────────────────────────────────────┐
 │ a reliable byte stream between two machines                                                      │
-└──────────────────────────────────────────────────────────────────────────────────────────────────┘```
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
 
 - **Above WebSocket, data formats work the same way.** The messages are usually JSON, sometimes binary such as Protobuf or CBOR.
 - **On top of those, RPC protocols.** JSON-RPC 2.0 is the classic example. Ethereum nodes, for instance, serve JSON-RPC over WebSocket for subscriptions. This is exactly why JSON-RPC carries an `id`: WebSocket has no request/response pairing, so the envelope supplies it.
