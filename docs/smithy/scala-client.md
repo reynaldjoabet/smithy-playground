@@ -38,6 +38,27 @@ The protocol is chosen from the service's protocol trait when the client is gene
 
 ## Schema, shape codec and format codec
 
+"Shape" is a Smithy model term. Every type you declare in a `.smithy` file is a shape:
+
+```smithy
+structure Day {          // a structure shape
+    date: Timestamp      // a member, which targets the Timestamp shape
+    copy: String         // a member, which targets the String shape
+}
+```
+
+A shape is only a description in the model. The generator turns each shape into a Scala type, and a value of that type is what the codecs below write and read:
+
+| Smithy shape | Generated Scala |
+|---|---|
+| `structure` | a `case class` |
+| `union` | an `enum` with one case per member, plus `UnknownMember` |
+| `enum` / `intEnum` | an `enum` with a `value`, plus `UnknownValue(raw)` |
+| `string`, `integer`, `timestamp`, `blob`… | `String`, `Int`, `Instant`, `Blob`… |
+| `list` / `map` | `List` / `Map[String, _]` |
+
+So `Day` the shape is the model's definition, `case class Day` is its Scala form, and `Day(Some(...), Some("cold"))` is one value of it. [What the generator writes](#what-the-generator-writes) has the full mapping.
+
 The schema doesn't convert anything. In this design the schema only describes; the codec does the conversion, using the schema as its guide. Three parts work together:
 
 | Part | Role | In this repo |
@@ -69,6 +90,212 @@ The protocol decides which of those apply, through `JsonSettings`. `restJson1` h
 The payoff is that one schema serves several formats. An XML codec reading the same `Schema` would look for `@xmlName` and `@xmlFlattened` and write `<QueueUrl>…</QueueUrl>`. A Protobuf codec would read `@idx` and write field numbers. Neither the schema nor the generated types change.
 
 So the schema is the map, the shape codec walks the value along it, and the format codec writes the bytes. [The protocol stack](protocol-stack.md#what-each-part-does) has the full table of who does what, including the protocol (where things go in HTTP) and the transport.
+
+The same parts, for the Weather model's `Day`. The schema feeds both directions; the codec makes one typed call per member; the writer or reader is the only part that knows the format:
+
+```text
+┌─ Generated code: one companion per Smithy shape ───────────────────────────────────────────────┐
+│ case class Day(date: Option[Instant], copy_: Option[String])   the shape: a Scala value        │
+│ object Day {                                                                                   │
+│   lazy val schema: rt.Schema = ...         names, types, traits (@timestampFormat, ...)        │
+│   given codec: rt.SchemaCodec[Day] = ...  how to walk a Day: one write, one read }             │
+└────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  WRITE (serialize)                                        READ (deserialize)
+┌───────────────────────────────────────┐                ┌───────────────────────────────────────┐
+│ Day(Some(2026-11-28T00:00Z),          │                │ Day(Some(2026-11-28T00:00Z),          │
+│     Some("cold"))                     │                │     Some("cold"))                     │
+└───────────────────┬───────────────────┘                └───────────────────────────────────────┘
+                    ▼                                                        ▲
+┌───────────────────────────────────────┐ ┌────────────┐ ┌───────────────────┴───────────────────┐
+│ ShapeCodec[Day].write(w, schema, v)   │ │ Schema     │ │ ShapeCodec[Day].read(r, schema)       │
+│ walks the value, member by member     │◄│            │►│ builds the value from what it reads   │
+└───────────────────┬───────────────────┘ │ member     │ └───────────────────────────────────────┘
+                    ▼                     │ names,     │                     ▲
+┌───────────────────────────────────────┐ │ types,     │ ┌───────────────────┴───────────────────┐
+│ calls on a ShapeWriter:               │ │ traits:    │ │ calls on a ShapeReader:               │
+│ w.writeStruct(schema) { w =>          │ │ @required  │ │ r.readStruct(schema) { (m, r) =>      │
+│   w.writeTimestamp(dateMember, …)     │◄│ @jsonName  │►│   r.readTimestamp(dateMember)         │
+│   w.writeString(copyMember, "cold")}  │ │ @timestamp │ │   r.readString(copyMember) }          │
+└───────────────────┬───────────────────┘ └────────────┘ └───────────────────────────────────────┘
+                    ▼                                                        ▲
+┌───────────────────────────────────────┐                ┌───────────────────┴───────────────────┐
+│ the ShapeWriter is the format:        │                │ the ShapeReader is the format:        │
+│ JsonCodec (Jackson), AvroShapeWriter, │                │ JsonCodec (Jackson), AvroShapeReader, │
+│ DynamicValueWriter (ZIO Blocks)       │                │ DynamicValueReader (ZIO Blocks)       │
+└───────────────────┬───────────────────┘                └───────────────────────────────────────┘
+                    ▼                                                        ▲
+┌───────────────────────────────────────┐                ┌───────────────────┴───────────────────┐
+│ {"date":1795824000,"copy":"cold"}     │  bytes on      │ {"date":1795824000,"copy":"cold"}     │
+└───────────────────────────────────────┘  the wire      └───────────────────────────────────────┘
+```
+
+How to read it:
+- **The shape is the value:** a plain case class, which knows nothing about formats.
+- **The schema is data about the shape:** member names, types and traits. Everyone consults it, and it decides details such as "this timestamp is epoch seconds" or "this member is required".
+- **The `ShapeCodec` is the walk:** it visits each member of a `Day` and makes one typed call per member (`writeTimestamp`, `writeString`), passing that member's schema. It doesn't know the format.
+- **The `ShapeWriter` / `ShapeReader` is the format:** JSON, Avro or ZIO Blocks each implement the same interface. That's why one generated codec works with every format: change the writer and you get different bytes from the same walk.
+
+### Who calls whom
+
+The shape codec is the only part that holds both the value and the schema. It drives the reader or writer:
+
+```text
+ShapeCodec[Day]          knows Day's fields; holds Day's schema
+   │  calls, one per member, passing that member's schema:
+   │    w.writeTimestamp(dateMember, v.date)
+   ▼
+ShapeWriter (JSON)       knows the format; looks at only the schema it was handed
+```
+
+**Writes.** Every method in [Serde.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Serde.scala) receives a schema with its value, as in `writeTimestamp(schema, value)`. The writer looks only at that schema, to decide *how* to write:
+- the field name, or its `@jsonName`;
+- epoch seconds or ISO 8601, from `@timestampFormat` and the protocol settings;
+- base64 for a blob.
+
+What to write, and in what order, comes from the codec.
+
+**Reads.** The reader's job is a little larger, because the bytes decide the order. `readStruct` in the JSON reader ([JsonCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala)) uses the structure's schema to map each wire field name to its member:
+
+```scala
+val byName = codec.membersByFieldName(schema)       // "date" -> dateMember, ...
+node.properties().asScala.foreach { entry =>
+  val key = entry.getKey
+  byName.get(key) match {
+    case Some(member) => onMember(member, new JsonShapeReader(entry.getValue, codec))
+    case None         => if (key != "__type") onUnknown(key)
+  }
+}
+```
+
+It hands each `(member, reader)` pair back to the codec. The codec then:
+- calls `readTimestamp(member)` or `readString(member)` for that member;
+- stores the result in that field's variable;
+- builds `Day(date, copy_)` at the end, and reports a missing `@required` member.
+
+**The codec's dependencies.** The signature in [ShapeCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/ShapeCodec.scala) shows them:
+
+```scala
+trait ShapeCodec[A] {
+  def write(w: ShapeWriter, schema: Schema, value: A): Unit
+  def read(r: ShapeReader, schema: Schema): A
+}
+```
+
+The codec depends on the `ShapeWriter` and `ShapeReader` interfaces, never on JSON, Avro or ZIO Blocks. It doesn't choose or store a format. Each format's `Codec` ([Codec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/Codec.scala)) creates its own writer and runs the walk against it:
+
+```scala
+trait Codec {
+  def mediaType: String
+  def serialize(write: ShapeWriter => Unit): Array[Byte]   // creates a writer, runs `write`, returns the bytes
+}
+
+jsonCodec.serialize(w => Day.codec.write(w, Day.schema, day))   // a JsonShapeWriter: JSON bytes
+avroCodec.serialize(w => Day.codec.write(w, Day.schema, day))   // an AvroShapeWriter: Avro bytes, same Day.codec
+```
+
+The tests call it this way ([ParitySpec](../../modules/client-example/src/test/scala/example/ParitySpec.scala), [AvroSchemaCodecSpec](../../modules/client-example/src/test/scala/example/AvroSchemaCodecSpec.scala), [FormatBridgeSpec](../../modules/client-example/src/test/scala/example/FormatBridgeSpec.scala)). In the client, the walk is `Operation.writeInput(w, value)`, which is `input.write(w, input.schema, value)`.
+
+So the schema is the shared vocabulary, the codec decides *what*, and the reader or writer decides *how*. The formats never see `Day`, which is why a new format means one new reader and writer pair, with no regeneration.
+
+### Who chooses the format
+
+You don't choose at call time. The Smithy model chooses, through the service's protocol trait, and the format codec follows from the protocol. For SQS:
+
+```text
+sqs.json model:    service AmazonSQS  @awsJson1_0
+                        │  the generator reads the trait   (ScalaClientGenerator.scala)
+                        ▼
+SqsClient.scala:   ServiceInfo(..., protocol = rt.ProtocolInfo.AwsJson("1.0"))
+                        │  at client start-up              (ClientProtocol.forService)
+                        ▼
+Protocols.scala:   new AwsJsonProtocol(service, "1.0")
+                        │  the protocol owns its codec
+                        ▼
+                   new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = true))
+                        │  on every call
+                        ▼
+                   codec.serialize(w => operation.writeInput(w, input))
+```
+
+In [Protocols.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Protocols.scala):
+
+```scala
+def forService(service: ServiceInfo): ClientProtocol = service.protocol match {
+  case ProtocolInfo.AwsJson(version) => new AwsJsonProtocol(service, version)
+  case ProtocolInfo.RpcV2Json        => new RpcV2JsonProtocol(service)
+}
+
+abstract class JsonRpcProtocolBase(service: ServiceInfo, settings: JsonSettings) extends ClientProtocol {
+  protected val codec = new JsonCodec(settings)
+  ...
+}
+```
+
+So the protocol decides two things:
+- **Which format codec.** It's JSON for awsJson and rpcv2Json. It would be CBOR for `rpcv2Cbor` and XML for `restXml`.
+- **That codec's settings.** awsJson honours `@timestampFormat` and ignores `@jsonName`; rpcv2Json ignores both.
+
+That's how SQS (`awsJson1_0`) and Weather (`rpcv2Json`) both use `JsonCodec` and still write timestamps differently.
+
+**A service with several protocols.** A Smithy service may carry more than one protocol trait. Some AWS services list both `awsJson1_0` and `rpcv2Cbor`, and a client picks the first one it supports. The generator ([ScalaClientGenerator.scala](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala)) tries `awsJson1_0`, then `awsJson1_1`, then `rpcv2Json`. If none of them is present, it fails and lists the protocols it found. The choice is made once, at generation time, and written into the client.
+
+**Does every service need one?** Only a service you want to generate a client or server for. Smithy itself doesn't require one:
+
+| | Needs a protocol trait? |
+|---|---|
+| A valid Smithy model | No. A `service` without one validates fine. The protocol is an extra fact, not part of the service's definition. |
+| Generating a client or server | Yes. Without one, the generator doesn't know how to build requests. Ours stops with `no supported protocol (supported: awsJson1_0, awsJson1_1, rpcv2Json; the service has: …)`, followed by an empty list. |
+| Shapes used without a service | No. The Avro and JSON Schemas, the `ShapeCodec`s and events work on structures directly, and the format is chosen in code. |
+
+Two more facts about where it goes:
+- **On the service, never on an operation.** Every operation of a service uses that service's protocol. To expose the same operations over two protocols, list both traits on the service. Each client picks one, so one generated client still uses one protocol.
+- **AWS services always declare one**, because the SDKs are generated from these models. SQS has `@awsJson1_0`, S3 has `@restXml` and DynamoDB has `@awsJson1_0`.
+
+**Converting to OpenAPI.** The OpenAPI converter needs a protocol more than anything else does, and it accepts only one, `restJson1`. Checked in smithy-openapi 1.58.0: its only protocol provider is `AwsRestJson1Protocol`.
+
+OpenAPI describes HTTP: paths, methods, query strings, headers, status codes and the body's media type. A Smithy operation alone has none of those. They come from the protocol, together with its binding traits (`@http`, `@httpQuery`, `@httpHeader`, `@httpLabel`). So the converter must know which protocol's rules to apply. Its error messages, from `OpenApiConverter`:
+
+| Model | What happens |
+|---|---|
+| No protocol trait on the service | ``No Smithy protocol was configured and `X` does not define any protocols.`` |
+| Several protocol traits, no `protocol` setting | ``No Smithy protocol was configured and `X` defines multiple protocols: …``. Pick one with `"protocol": "aws.protocols#restJson1"` in the `openapi` plugin settings. |
+| A protocol without an OpenAPI provider, such as `awsJson1_0` or `rpcv2Json` | ``Unable to find an OpenAPI service provider for the `…` protocol`` |
+| An operation the protocol can't express | ``The `…` operation is not supported by the `…` protocol …, and was omitted`` |
+
+So SQS and DynamoDB (every call is `POST /` with an `X-Amz-Target` header) and Weather (`rpcv2Json`) can't be converted. A model meant for OpenAPI or API Gateway is written as `restJson1` with `@http` traits, like the [fintech payments service](fintech.md#7-one-model-several-protocols).
+
+What *doesn't* need a protocol is the JSON Schema converter (`smithy-jsonschema`), which [EventSchemas](json-schema.md) uses. It converts shapes, not services, which is why our event schemas work for the Weather model.
+
+**Formats no protocol uses.** Avro and the ZIO Blocks formats (MessagePack, YAML, Thrift…) aren't chosen by any protocol here. You pick them in your own code, for events, storage or interop:
+
+```scala
+new AvroSchemaCodec().serialize(w => OrderPlaced.codec.write(w, OrderPlaced.schema, event))
+```
+
+The shape codec is the same in every case; only the code that calls `serialize` differs. `CborCodec`, `XmlCodec`, `FormUrlCodec` and `ProtobufCodec` in [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) are placeholders (`PlannedCodec`), which throw `CodecNotImplemented` until a protocol needs them.
+
+### Why reads exist
+
+A read usually doesn't turn your own value back into itself. It builds a value from bytes that someone else wrote. A client does both directions, on different shapes:
+
+```text
+your code ── SendMessageRequest(...) ──write──► bytes ──► SQS
+your code ◄── SendMessageResult(...) ◄──read─── bytes ◄── SQS
+```
+
+The response arrives as bytes such as `{"MessageId":"5fea…","MD5OfMessageBody":"…"}`. Without a read step you would have:
+- a JSON tree or a `Map[String, Any]`, where you look fields up by string and cast them;
+- typos (`"MessageID"`) that compile and then fail at run time;
+- your own decoding of epoch seconds into `Instant`, base64 into `Blob`, and `@jsonName` back to the member name;
+- no check that a `@required` member is actually there.
+
+The read does all of that once, using the schema, and gives you `result.messageId: Option[String]`. From there the compiler checks every use.
+
+The same applies outside clients:
+- **A server** reads each request into its input case class.
+- **An event consumer** reads Kafka or Avro bytes into the event type.
+- **A cache or database** reads stored bytes back. This is the one case where you get back a value you wrote yourself.
 
 ### One value, end to end
 
@@ -930,6 +1157,50 @@ In smithy-build, add `"derivation": "mirror"` to the `scala-client-codegen` plug
 - unknown union members;
 - missing required members (the same error);
 - defaults, sparse lists, `Unit` union members and timestamps.
+
+Where Hearth sits in that picture: it runs only at compile time, and what it produces is the shape codec, the walk in the diagram under [Schema, shape codec and format codec](#schema-shape-codec-and-format-codec). At run time there is no Hearth code on the path, and the format codecs never see it:
+
+```text
+┌─ 1. Generator  (sbt clientCodegen: build time) ────────────────────────────────────────────────┐
+│ reads the Smithy model and writes Day.scala: the same two lines for every shape                │
+│   lazy val schema = rt.Schema.aggregate(ShapeId("example.weather", "Day"), …)(members…)        │
+│   given codec: rt.SchemaCodec[Day] = smithy.scala.hearth.HearthCodec.derived[Day](schema)      │
+│   (or ShapeCodec.struct[Day](schema) with --derivation=mirror)                                 │
+└─────────────────────────────────────────────────────┬──────────────────────────────────────────┘
+                                                      ▼
+┌─ 2. Scala compiler + Hearth macro (compile time) ──────┐  ┌─ or --derivation=mirror ───────────┐
+│ HearthCodec.derived[Day] is a macro. It looks at Day   │  │ ShapeCodec.struct[Day] instead:    │
+│ and, for each field, tries in order:                   │  │ inline code over Scala 3's Mirror, │
+│   1. a codec already in scope (a user override)        │  │ no macro library.                  │
+│   2. a Smithy simple type   3. an Option               │  │                                    │
+│   4. a list or a map        5. a case class            │  │ Generic: productElement(i),        │
+│   6. a union (an enum or a sealed type)                │  │ Array[Any] and casts; a separate   │
+│ It emits one write_Day and one read_Day helper,        │  │ macro for defaults; slower to      │
+│ declared before their bodies (so recursion works),     │  │ compile on big services.           │
+│ or one error listing every field that failed.          │  │                                    │
+│                                                        │  │                                    │
+└─────────────────────────────────────────────────────┬──┘  └────────────────────────────────────┘
+                                                      ▼
+┌─ 3. Compiled into Day's class (run time) ──────────────────────────────────────────────────────┐
+│ write_Day(w, s, v) = w.writeStruct(s) { w =>                                                   │
+│   v.date.foreach(w.writeTimestamp(s.members(0), _))    // a direct, typed call per field       │
+│   v.copy_.foreach(w.writeString(s.members(1), _)) }    // no productElement, no boxing         │
+│ read_Day(r, s) = a typed var per field, one r.readStruct pass, then Day(date, copy_)           │
+│ given codec = HearthCodec.instance(s, write_Day, read_Day, absent): a ShapeCodec[Day]          │
+│ Hearth did its work in step 2: the compiled code calls only HearthCodec.instance               │
+└─────────────────────────────────────────────────────┬──────────────────────────────────────────┘
+                                                      ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ used like any ShapeCodec (first diagram): it only ever talks to a ShapeWriter or ShapeReader   │
+└────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+In short:
+- **The generator** decides what each shape *is* and writes its schema.
+- **Hearth**, at compile time, writes the code that walks a shape.
+- **The format codecs** decide what the walk turns into: JSON, Avro or ZIO Blocks.
+
+Hearth and the format codecs never meet; they connect only through the `ShapeWriter` / `ShapeReader` interface. The code in box 3 is simplified: the real expansion also handles defaults and required-member errors, but it keeps the same form, one direct, typed call per field.
 
 ### How it works
 
