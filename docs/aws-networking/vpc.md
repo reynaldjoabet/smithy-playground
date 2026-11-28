@@ -399,6 +399,2536 @@ aws ec2 authorize-security-group-ingress --group-id sg-app --protocol tcp --port
 
 The IDs (`vpc-1`, `igw-1`, `rtb-public`, …) stand for the ones each call returns. In practice this is written once in Terraform, CloudFormation or the CDK, rather than run by hand.
 
+## Every call against the emulator
+
+The same build as above, done for real against the local AWS Emulator, followed by updates, two reads, and a full tear-down: every create, update and delete call for the resources on this page. Each exchange is the raw `ec2Query` HTTP: a form-encoded `POST /` with `Action=...`, answered in XML.
+
+| Phase | Calls |
+|---|---|
+| [Create](#create) | `CreateVpc`, `CreateSubnet`, `CreateInternetGateway`, `AttachInternetGateway`, `CreateRouteTable`, `CreateRoute`, `AssociateRouteTable`, `AllocateAddress`, `CreateNatGateway`, `CreateVpcEndpoint`, `CreateSecurityGroup`, `AuthorizeSecurityGroupIngress`, `CreateNetworkAcl`, `CreateNetworkAclEntry`, `CreateVpcPeeringConnection`, `AcceptVpcPeeringConnection` |
+| [Update](#update) | `ModifyVpcAttribute`, `ModifySubnetAttribute`, `CreateTags`, `ModifySecurityGroupRules`, `ReplaceNetworkAclEntry`, `DescribeNetworkAcls`, `ReplaceNetworkAclAssociation`, `ModifyVpcEndpoint` |
+| [Inspect](#inspect) | `DescribeRouteTables`, `DescribeSecurityGroupRules` |
+| [Delete](#delete) | `DeleteNetworkAclEntry`, `DeleteNetworkAcl`, `RevokeSecurityGroupIngress`, `DeleteSecurityGroup`, `DeleteVpcEndpoints`, `DeleteVpcPeeringConnection`, `DeleteRoute`, `DisassociateRouteTable`, `DeleteRouteTable`, `DeleteNatGateway`, `ReleaseAddress`, `DetachInternetGateway`, `DeleteInternetGateway`, `DeleteSubnet`, `DeleteVpc` |
+
+The emulator answers instantly. On AWS, a NAT gateway takes a minute or two to become `available` and to be deleted, so a real script waits (`aws ec2 wait nat-gateway-available`) before routing through it or releasing its Elastic IP.
+
+<!-- BEGIN captured calls: scripts/capture-vpc-docs.py -->
+Every request and response below was sent to and returned by AWS Emulator 1.0.629 at `https://127.0.0.1:9297` on 2026-11-28, by [scripts/capture-vpc-docs.py](../../scripts/capture-vpc-docs.py), in this order: 58 calls, each using the ids earlier responses returned. They're signed with SigV4 for `us-east-1` and signing name `ec2`; the access key and signatures are replaced with placeholders, and bodies are pretty-printed (on the wire a form body is one `&`-joined line). See [Calling the emulator](../aws-emulator/ec2.md#calling-the-emulator) to send them yourself.
+
+### Create
+
+Everything in the big picture, for one Availability Zone, plus a peering connection to a second VPC.
+
+#### 1. CreateVpc
+
+The VPC and its address range. EC2 also creates its main route table, default network ACL and default security group.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 169
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateVpc
+&Version=2016-11-15
+&CidrBlock=10.0.0.0%2F16
+&TagSpecification.1.ResourceType=vpc
+&TagSpecification.1.Tag.1.Key=Name
+&TagSpecification.1.Tag.1.Value=docs-vpc
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 946
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateVpcResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <vpc xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <ownerId>000000000000</ownerId>
+    <instanceTenancy>default</instanceTenancy>
+    <ipv6CidrBlockAssociationSet></ipv6CidrBlockAssociationSet>
+    <cidrBlockAssociationSet>
+      <item>
+        <associationId>vpc-cidr-assoc-000000000000000a8</associationId>
+        <cidrBlock>10.0.0.0/16</cidrBlock>
+        <cidrBlockState>
+          <state>associated</state>
+        </cidrBlockState>
+      </item>
+    </cidrBlockAssociationSet>
+    <isDefault>false</isDefault>
+    <tagSet>
+      <item>
+        <key>Name</key>
+        <value>docs-vpc</value>
+      </item>
+    </tagSet>
+    <blockPublicAccessStates>
+      <internetGatewayBlockMode>off</internetGatewayBlockMode>
+    </blockPublicAccessStates>
+    <vpcId>vpc-000000000000000a7</vpcId>
+    <state>pending</state>
+    <cidrBlock>10.0.0.0/16</cidrBlock>
+    <dhcpOptionsId>dopt-00000000000000003</dhcpOptionsId>
+    <dhcpOptionsSource>vpc</dhcpOptionsSource>
+  </vpc>
+  <requestId>95e7c018-6b27-4ce3-ac22-2e4e3da1374d</requestId>
+</CreateVpcResponse>
+```
+
+#### 2. CreateSubnet
+
+The public subnet. Nothing makes it public yet: that's the route table's job.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 236
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateSubnet
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+&CidrBlock=10.0.0.0%2F24
+&AvailabilityZone=us-east-1a
+&TagSpecification.1.ResourceType=subnet
+&TagSpecification.1.Tag.1.Key=Name
+&TagSpecification.1.Tag.1.Value=docs-public-a
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 1467
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateSubnetResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <subnet xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <availabilityZoneId>use1-az1</availabilityZoneId>
+    <mapCustomerOwnedIpOnLaunch>false</mapCustomerOwnedIpOnLaunch>
+    <ownerId>000000000000</ownerId>
+    <assignIpv6AddressOnCreation>false</assignIpv6AddressOnCreation>
+    <ipv6CidrBlockAssociationSet></ipv6CidrBlockAssociationSet>
+    <tagSet>
+      <item>
+        <key>Name</key>
+        <value>docs-public-a</value>
+      </item>
+    </tagSet>
+    <subnetArn>arn:aws:ec2:us-east-1:000000000000:subnet/subnet-000000000000000af</subnetArn>
+    <enableDns64>false</enableDns64>
+    <ipv6Native>false</ipv6Native>
+    <privateDnsNameOptionsOnLaunch>
+      <hostnameType>ip-name</hostnameType>
+      <enableResourceNameDnsARecord>false</enableResourceNameDnsARecord>
+      <enableResourceNameDnsAAAARecord>false</enableResourceNameDnsAAAARecord>
+    </privateDnsNameOptionsOnLaunch>
+    <blockPublicAccessStates>
+      <internetGatewayBlockMode>off</internetGatewayBlockMode>
+    </blockPublicAccessStates>
+    <subnetId>subnet-000000000000000af</subnetId>
+    <state>available</state>
+    <vpcId>vpc-000000000000000a7</vpcId>
+    <cidrBlock>10.0.0.0/24</cidrBlock>
+    <availableIpAddressCount>251</availableIpAddressCount>
+    <availabilityZone>us-east-1a</availabilityZone>
+    <defaultForAz>false</defaultForAz>
+    <mapPublicIpOnLaunch>false</mapPublicIpOnLaunch>
+    <dhcpOptionsId>dopt-00000000000000003</dhcpOptionsId>
+    <dhcpOptionsSource>vpc</dhcpOptionsSource>
+  </subnet>
+  <requestId>24cfbd4c-e856-460f-b6a6-f44f03337ef6</requestId>
+</CreateSubnetResponse>
+```
+
+#### 3. CreateSubnet
+
+The private subnet, for application servers.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 234
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateSubnet
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+&CidrBlock=10.0.10.0%2F24
+&AvailabilityZone=us-east-1a
+&TagSpecification.1.ResourceType=subnet
+&TagSpecification.1.Tag.1.Key=Name
+&TagSpecification.1.Tag.1.Value=docs-app-a
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 1465
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateSubnetResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <subnet xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <availabilityZoneId>use1-az1</availabilityZoneId>
+    <mapCustomerOwnedIpOnLaunch>false</mapCustomerOwnedIpOnLaunch>
+    <ownerId>000000000000</ownerId>
+    <assignIpv6AddressOnCreation>false</assignIpv6AddressOnCreation>
+    <ipv6CidrBlockAssociationSet></ipv6CidrBlockAssociationSet>
+    <tagSet>
+      <item>
+        <key>Name</key>
+        <value>docs-app-a</value>
+      </item>
+    </tagSet>
+    <subnetArn>arn:aws:ec2:us-east-1:000000000000:subnet/subnet-000000000000000b1</subnetArn>
+    <enableDns64>false</enableDns64>
+    <ipv6Native>false</ipv6Native>
+    <privateDnsNameOptionsOnLaunch>
+      <hostnameType>ip-name</hostnameType>
+      <enableResourceNameDnsARecord>false</enableResourceNameDnsARecord>
+      <enableResourceNameDnsAAAARecord>false</enableResourceNameDnsAAAARecord>
+    </privateDnsNameOptionsOnLaunch>
+    <blockPublicAccessStates>
+      <internetGatewayBlockMode>off</internetGatewayBlockMode>
+    </blockPublicAccessStates>
+    <subnetId>subnet-000000000000000b1</subnetId>
+    <state>available</state>
+    <vpcId>vpc-000000000000000a7</vpcId>
+    <cidrBlock>10.0.10.0/24</cidrBlock>
+    <availableIpAddressCount>251</availableIpAddressCount>
+    <availabilityZone>us-east-1a</availabilityZone>
+    <defaultForAz>false</defaultForAz>
+    <mapPublicIpOnLaunch>false</mapPublicIpOnLaunch>
+    <dhcpOptionsId>dopt-00000000000000003</dhcpOptionsId>
+    <dhcpOptionsSource>vpc</dhcpOptionsSource>
+  </subnet>
+  <requestId>9f89b938-79e3-4b48-ae51-b3078db2fa87</requestId>
+</CreateSubnetResponse>
+```
+
+#### 4. CreateInternetGateway
+
+An internet gateway exists on its own until it's attached to a VPC.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 170
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateInternetGateway
+&Version=2016-11-15
+&TagSpecification.1.ResourceType=internet-gateway
+&TagSpecification.1.Tag.1.Key=Name
+&TagSpecification.1.Tag.1.Value=docs-igw
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 470
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateInternetGatewayResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <internetGateway xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <attachmentSet></attachmentSet>
+    <internetGatewayId>igw-000000000000000b3</internetGatewayId>
+    <ownerId>000000000000</ownerId>
+    <tagSet>
+      <item>
+        <key>Name</key>
+        <value>docs-igw</value>
+      </item>
+    </tagSet>
+    <association></association>
+  </internetGateway>
+  <requestId>b4bf5bef-0f66-49a3-ab3a-f7416839eefe</requestId>
+</CreateInternetGatewayResponse>
+```
+
+#### 5. AttachInternetGateway
+
+One internet gateway per VPC.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 115
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=AttachInternetGateway
+&Version=2016-11-15
+&InternetGatewayId=igw-000000000000000b3
+&VpcId=vpc-000000000000000a7
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 191
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<AttachInternetGatewayResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>86a8f278-c8ed-4151-a410-b5e567cf814a</requestId>
+</AttachInternetGatewayResponse>
+```
+
+#### 6. CreateRouteTable
+
+A route table for the public subnet. It starts with only the `local` route.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 194
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateRouteTable
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+&TagSpecification.1.ResourceType=route-table
+&TagSpecification.1.Tag.1.Key=Name
+&TagSpecification.1.Tag.1.Value=docs-rt-public
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 668
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateRouteTableResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <routeTable xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <associationSet></associationSet>
+    <propagatingVgwSet></propagatingVgwSet>
+    <routeTableId>rtb-000000000000000b4</routeTableId>
+    <routeSet>
+      <item>
+        <destinationCidrBlock>10.0.0.0/16</destinationCidrBlock>
+        <gatewayId>local</gatewayId>
+        <origin>CreateRouteTable</origin>
+        <state>active</state>
+      </item>
+    </routeSet>
+    <tagSet>
+      <item>
+        <key>Name</key>
+        <value>docs-rt-public</value>
+      </item>
+    </tagSet>
+    <vpcId>vpc-000000000000000a7</vpcId>
+    <ownerId>000000000000</ownerId>
+  </routeTable>
+  <requestId>e945aecd-8063-4b9c-a949-238944ffe30a</requestId>
+</CreateRouteTableResponse>
+```
+
+#### 7. CreateRoute
+
+The route that makes a subnet public: everything that isn't local goes to the internet gateway.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 137
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateRoute
+&Version=2016-11-15
+&RouteTableId=rtb-000000000000000b4
+&DestinationCidrBlock=0.0.0.0%2F0
+&GatewayId=igw-000000000000000b3
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 171
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateRouteResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>7bf73cc2-9709-4c4e-99a5-f52d91ecfca2</requestId>
+</CreateRouteResponse>
+```
+
+#### 8. AssociateRouteTable
+
+Now the subnet is public. The association id is needed to undo it.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 114
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=AssociateRouteTable
+&Version=2016-11-15
+&RouteTableId=rtb-000000000000000b4
+&SubnetId=subnet-000000000000000af
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 333
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<AssociateRouteTableResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <associationId>rtbassoc-000000000000000b5</associationId>
+  <associationState xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <state>associated</state>
+  </associationState>
+  <requestId>57db44cb-7d60-4864-b3aa-6d0721bc3866</requestId>
+</AssociateRouteTableResponse>
+```
+
+#### 9. AllocateAddress
+
+An Elastic IP for the NAT gateway.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 52
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=AllocateAddress
+&Version=2016-11-15
+&Domain=vpc
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 351
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<AllocateAddressResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <allocationId>eipalloc-000000000000000b6</allocationId>
+  <publicIpv4Pool>amazon</publicIpv4Pool>
+  <networkBorderGroup>us-east-1</networkBorderGroup>
+  <domain>vpc</domain>
+  <publicIp>54.0.0.2</publicIp>
+  <requestId>f2b624ed-eaf7-4b62-9539-f212fac99c80</requestId>
+</AllocateAddressResponse>
+```
+
+#### 10. CreateNatGateway
+
+The NAT gateway goes in the *public* subnet, with the Elastic IP.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 235
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateNatGateway
+&Version=2016-11-15
+&SubnetId=subnet-000000000000000af
+&AllocationId=eipalloc-000000000000000b6
+&TagSpecification.1.ResourceType=natgateway
+&TagSpecification.1.Tag.1.Key=Name
+&TagSpecification.1.Tag.1.Value=docs-nat-a
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 1080
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateNatGatewayResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <natGateway xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <createTime>2026-11-28T16:24:14.26344Z</createTime>
+    <natGatewayAddressSet>
+      <item>
+        <allocationId>eipalloc-000000000000000b6</allocationId>
+        <networkInterfaceId>eni-000000000000000b7</networkInterfaceId>
+        <privateIp>10.0.0.4</privateIp>
+        <publicIp>54.0.0.2</publicIp>
+        <associationId>eipassoc-000000000000000b9</associationId>
+        <isPrimary>true</isPrimary>
+        <status>associating</status>
+        <availabilityZone>us-east-1a</availabilityZone>
+        <availabilityZoneId>use1-az1</availabilityZoneId>
+      </item>
+    </natGatewayAddressSet>
+    <natGatewayId>nat-000000000000000b8</natGatewayId>
+    <state>pending</state>
+    <subnetId>subnet-000000000000000af</subnetId>
+    <vpcId>vpc-000000000000000a7</vpcId>
+    <tagSet>
+      <item>
+        <key>Name</key>
+        <value>docs-nat-a</value>
+      </item>
+    </tagSet>
+    <connectivityType>public</connectivityType>
+    <availabilityMode>zonal</availabilityMode>
+    <attachedApplianceSet></attachedApplianceSet>
+  </natGateway>
+  <requestId>2cd9fd38-6dce-439b-a8d5-e4c7db92c69a</requestId>
+</CreateNatGatewayResponse>
+```
+
+#### 11. CreateRouteTable
+
+A route table for the private subnet.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 197
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateRouteTable
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+&TagSpecification.1.ResourceType=route-table
+&TagSpecification.1.Tag.1.Key=Name
+&TagSpecification.1.Tag.1.Value=docs-rt-private-a
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 671
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateRouteTableResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <routeTable xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <associationSet></associationSet>
+    <propagatingVgwSet></propagatingVgwSet>
+    <routeTableId>rtb-000000000000000ba</routeTableId>
+    <routeSet>
+      <item>
+        <destinationCidrBlock>10.0.0.0/16</destinationCidrBlock>
+        <gatewayId>local</gatewayId>
+        <origin>CreateRouteTable</origin>
+        <state>active</state>
+      </item>
+    </routeSet>
+    <tagSet>
+      <item>
+        <key>Name</key>
+        <value>docs-rt-private-a</value>
+      </item>
+    </tagSet>
+    <vpcId>vpc-000000000000000a7</vpcId>
+    <ownerId>000000000000</ownerId>
+  </routeTable>
+  <requestId>97f78843-503a-4a36-bfa9-456a45281e2d</requestId>
+</CreateRouteTableResponse>
+```
+
+#### 12. CreateRoute
+
+The private subnet's internet traffic goes to the NAT gateway.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 140
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateRoute
+&Version=2016-11-15
+&RouteTableId=rtb-000000000000000ba
+&DestinationCidrBlock=0.0.0.0%2F0
+&NatGatewayId=nat-000000000000000b8
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 171
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateRouteResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>9489e1e4-7a3c-4096-9a2b-42aab52738eb</requestId>
+</CreateRouteResponse>
+```
+
+#### 13. AssociateRouteTable
+
+The private subnet uses it.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 114
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=AssociateRouteTable
+&Version=2016-11-15
+&RouteTableId=rtb-000000000000000ba
+&SubnetId=subnet-000000000000000b1
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 333
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<AssociateRouteTableResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <associationId>rtbassoc-000000000000000bb</associationId>
+  <associationState xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <state>associated</state>
+  </associationState>
+  <requestId>0888b326-707b-4555-98e7-4828c12d8cbd</requestId>
+</AssociateRouteTableResponse>
+```
+
+#### 14. CreateVpcEndpoint
+
+A gateway endpoint for S3: it adds a route for S3's prefix list to the private route table.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 171
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateVpcEndpoint
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+&ServiceName=com.amazonaws.us-east-1.s3
+&VpcEndpointType=Gateway
+&RouteTableId.1=rtb-000000000000000ba
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 1230
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateVpcEndpointResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <vpcEndpoint xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <vpcEndpointId>vpce-000000000000000bc</vpcEndpointId>
+    <vpcEndpointType>Gateway</vpcEndpointType>
+    <vpcId>vpc-000000000000000a7</vpcId>
+    <serviceName>com.amazonaws.us-east-1.s3</serviceName>
+    <state>available</state>
+    <policyDocument>{&quot;Version&quot;:&quot;2008-10-17&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Allow&quot;,&quot;Principal&quot;:&quot;*&quot;,&quot;Action&quot;:&quot;*&quot;,&quot;Resource&quot;:&quot;*&quot;}]}</policyDocument>
+    <routeTableIdSet>
+      <item>rtb-000000000000000ba</item>
+    </routeTableIdSet>
+    <subnetIdSet></subnetIdSet>
+    <groupSet></groupSet>
+    <ipAddressType>ipv4</ipAddressType>
+    <dnsOptions>
+      <dnsRecordIpType>service-defined</dnsRecordIpType>
+    </dnsOptions>
+    <privateDnsEnabled>false</privateDnsEnabled>
+    <requesterManaged>false</requesterManaged>
+    <networkInterfaceIdSet></networkInterfaceIdSet>
+    <dnsEntrySet></dnsEntrySet>
+    <creationTimestamp>2026-11-28T16:24:14.291265Z</creationTimestamp>
+    <tagSet></tagSet>
+    <ownerId>000000000000</ownerId>
+    <serviceRegion>us-east-1</serviceRegion>
+  </vpcEndpoint>
+  <requestId>6b45376b-5435-4026-966c-9a62c20df6b3</requestId>
+</CreateVpcEndpointResponse>
+```
+
+#### 15. CreateSecurityGroup
+
+The load balancer's security group.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 125
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateSecurityGroup
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+&GroupName=docs-alb
+&GroupDescription=load%20balancer
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 333
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateSecurityGroupResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <groupId>sg-000000000000000bd</groupId>
+  <securityGroupArn>arn:aws:ec2:us-east-1:000000000000:security-group/sg-000000000000000bd</securityGroupArn>
+  <return>true</return>
+  <requestId>2186ab98-b835-4dee-a42a-c4a9fae3af84</requestId>
+</CreateSecurityGroupResponse>
+```
+
+#### 16. CreateSecurityGroup
+
+The application's security group.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 121
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateSecurityGroup
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+&GroupName=docs-app
+&GroupDescription=app%20tasks
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 333
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateSecurityGroupResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <groupId>sg-000000000000000bf</groupId>
+  <securityGroupArn>arn:aws:ec2:us-east-1:000000000000:security-group/sg-000000000000000bf</securityGroupArn>
+  <return>true</return>
+  <requestId>334b76bb-3a16-4703-90ec-d9f5d8a14913</requestId>
+</CreateSecurityGroupResponse>
+```
+
+#### 17. AuthorizeSecurityGroupIngress
+
+HTTPS from anywhere to the load balancer.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 280
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=AuthorizeSecurityGroupIngress
+&Version=2016-11-15
+&GroupId=sg-000000000000000bd
+&IpPermissions.1.IpProtocol=tcp
+&IpPermissions.1.FromPort=443
+&IpPermissions.1.ToPort=443
+&IpPermissions.1.IpRanges.1.CidrIp=0.0.0.0%2F0
+&IpPermissions.1.IpRanges.1.Description=HTTPS%20from%20anywhere
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 769
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<AuthorizeSecurityGroupIngressResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <securityGroupRuleSet>
+    <item xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+      <securityGroupRuleId>sgr-000000000000000c1</securityGroupRuleId>
+      <groupId>sg-000000000000000bd</groupId>
+      <groupOwnerId>000000000000</groupOwnerId>
+      <isEgress>false</isEgress>
+      <ipProtocol>tcp</ipProtocol>
+      <fromPort>443</fromPort>
+      <toPort>443</toPort>
+      <cidrIpv4>0.0.0.0/0</cidrIpv4>
+      <description>HTTPS from anywhere</description>
+      <tagSet></tagSet>
+      <securityGroupRuleArn>arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-000000000000000c1</securityGroupRuleArn>
+    </item>
+  </securityGroupRuleSet>
+  <requestId>6a9aab40-04b6-473f-811f-832a6edb9e06</requestId>
+</AuthorizeSecurityGroupIngressResponse>
+```
+
+#### 18. AuthorizeSecurityGroupIngress
+
+Port 8080 on the app, from members of the load balancer's group: a rule that names a group, not addresses.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 293
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=AuthorizeSecurityGroupIngress
+&Version=2016-11-15
+&GroupId=sg-000000000000000bf
+&IpPermissions.1.IpProtocol=tcp
+&IpPermissions.1.FromPort=8080
+&IpPermissions.1.ToPort=8080
+&IpPermissions.1.Groups.1.GroupId=sg-000000000000000bd
+&IpPermissions.1.Groups.1.Description=from%20the%20load%20balancer
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 855
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<AuthorizeSecurityGroupIngressResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <securityGroupRuleSet>
+    <item xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+      <securityGroupRuleId>sgr-000000000000000c2</securityGroupRuleId>
+      <groupId>sg-000000000000000bf</groupId>
+      <groupOwnerId>000000000000</groupOwnerId>
+      <isEgress>false</isEgress>
+      <ipProtocol>tcp</ipProtocol>
+      <fromPort>8080</fromPort>
+      <toPort>8080</toPort>
+      <referencedGroupInfo>
+        <groupId>sg-000000000000000bd</groupId>
+        <userId>000000000000</userId>
+      </referencedGroupInfo>
+      <description>from the load balancer</description>
+      <tagSet></tagSet>
+      <securityGroupRuleArn>arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-000000000000000c2</securityGroupRuleArn>
+    </item>
+  </securityGroupRuleSet>
+  <requestId>116e81a7-1ca9-434d-9a5e-d50f7ea354a1</requestId>
+</AuthorizeSecurityGroupIngressResponse>
+```
+
+#### 19. CreateNetworkAcl
+
+A custom network ACL. Until it has entries, it denies everything.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 195
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateNetworkAcl
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+&TagSpecification.1.ResourceType=network-acl
+&TagSpecification.1.Tag.1.Key=Name
+&TagSpecification.1.Tag.1.Value=docs-acl-public
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 904
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateNetworkAclResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <networkAcl xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <associationSet></associationSet>
+    <entrySet>
+      <item>
+        <cidrBlock>0.0.0.0/0</cidrBlock>
+        <egress>true</egress>
+        <icmpTypeCode></icmpTypeCode>
+        <portRange></portRange>
+        <protocol>-1</protocol>
+        <ruleAction>deny</ruleAction>
+        <ruleNumber>32767</ruleNumber>
+      </item>
+      <item>
+        <cidrBlock>0.0.0.0/0</cidrBlock>
+        <egress>false</egress>
+        <icmpTypeCode></icmpTypeCode>
+        <portRange></portRange>
+        <protocol>-1</protocol>
+        <ruleAction>deny</ruleAction>
+        <ruleNumber>32767</ruleNumber>
+      </item>
+    </entrySet>
+    <default>false</default>
+    <networkAclId>acl-000000000000000c3</networkAclId>
+    <tagSet>
+      <item>
+        <key>Name</key>
+        <value>docs-acl-public</value>
+      </item>
+    </tagSet>
+    <vpcId>vpc-000000000000000a7</vpcId>
+    <ownerId>000000000000</ownerId>
+  </networkAcl>
+  <requestId>4a8a7d43-cf23-4eab-9792-55c9eacb1eb8</requestId>
+</CreateNetworkAclResponse>
+```
+
+#### 20. CreateNetworkAclEntry
+
+Inbound rule 100: allow HTTPS. Protocol 6 is TCP.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 196
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateNetworkAclEntry
+&Version=2016-11-15
+&NetworkAclId=acl-000000000000000c3
+&RuleNumber=100
+&Protocol=6
+&RuleAction=allow
+&Egress=false
+&CidrBlock=0.0.0.0%2F0
+&PortRange.From=443
+&PortRange.To=443
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 191
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateNetworkAclEntryResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>8c62367a-3f48-4c56-bbb5-7a3c3af10dc1</requestId>
+</CreateNetworkAclEntryResponse>
+```
+
+#### 21. CreateNetworkAclEntry
+
+Outbound rule 100: the replies, to the clients' ephemeral ports. A network ACL is stateless, so it needs this.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 198
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateNetworkAclEntry
+&Version=2016-11-15
+&NetworkAclId=acl-000000000000000c3
+&RuleNumber=100
+&Protocol=6
+&RuleAction=allow
+&Egress=true
+&CidrBlock=0.0.0.0%2F0
+&PortRange.From=1024
+&PortRange.To=65535
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 191
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateNetworkAclEntryResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>ba44d683-9e3d-43d3-870e-7d704a86870a</requestId>
+</CreateNetworkAclEntryResponse>
+```
+
+#### 22. CreateVpc
+
+A second VPC, with a range that doesn't overlap, to peer with.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 174
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateVpc
+&Version=2016-11-15
+&CidrBlock=10.1.0.0%2F16
+&TagSpecification.1.ResourceType=vpc
+&TagSpecification.1.Tag.1.Key=Name
+&TagSpecification.1.Tag.1.Value=docs-vpc-peer
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 951
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateVpcResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <vpc xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <ownerId>000000000000</ownerId>
+    <instanceTenancy>default</instanceTenancy>
+    <ipv6CidrBlockAssociationSet></ipv6CidrBlockAssociationSet>
+    <cidrBlockAssociationSet>
+      <item>
+        <associationId>vpc-cidr-assoc-000000000000000c5</associationId>
+        <cidrBlock>10.1.0.0/16</cidrBlock>
+        <cidrBlockState>
+          <state>associated</state>
+        </cidrBlockState>
+      </item>
+    </cidrBlockAssociationSet>
+    <isDefault>false</isDefault>
+    <tagSet>
+      <item>
+        <key>Name</key>
+        <value>docs-vpc-peer</value>
+      </item>
+    </tagSet>
+    <blockPublicAccessStates>
+      <internetGatewayBlockMode>off</internetGatewayBlockMode>
+    </blockPublicAccessStates>
+    <vpcId>vpc-000000000000000c4</vpcId>
+    <state>pending</state>
+    <cidrBlock>10.1.0.0/16</cidrBlock>
+    <dhcpOptionsId>dopt-00000000000000003</dhcpOptionsId>
+    <dhcpOptionsSource>vpc</dhcpOptionsSource>
+  </vpc>
+  <requestId>f9f48eaf-ac7b-4573-a28c-7be7149d5457</requestId>
+</CreateVpcResponse>
+```
+
+#### 23. CreateVpcPeeringConnection
+
+Asks to peer the two VPCs. It stays `pending-acceptance` until the other side accepts.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 112
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateVpcPeeringConnection
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+&PeerVpcId=vpc-000000000000000c4
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 889
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateVpcPeeringConnectionResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <vpcPeeringConnection xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <accepterVpcInfo>
+      <ownerId>000000000000</ownerId>
+      <vpcId>vpc-000000000000000c4</vpcId>
+      <region>us-east-1</region>
+    </accepterVpcInfo>
+    <expirationTime>2026-12-05T16:24:14.338165Z</expirationTime>
+    <requesterVpcInfo>
+      <cidrBlock>10.0.0.0/16</cidrBlock>
+      <cidrBlockSet>
+        <item>
+          <cidrBlock>10.0.0.0/16</cidrBlock>
+        </item>
+      </cidrBlockSet>
+      <ownerId>000000000000</ownerId>
+      <vpcId>vpc-000000000000000a7</vpcId>
+      <region>us-east-1</region>
+    </requesterVpcInfo>
+    <status>
+      <code>initiating-request</code>
+      <message>Initiating Request to 000000000000</message>
+    </status>
+    <tagSet></tagSet>
+    <vpcPeeringConnectionId>pcx-000000000000000cc</vpcPeeringConnectionId>
+  </vpcPeeringConnection>
+  <requestId>1d7073b5-7036-4130-a9aa-ca8c849f6814</requestId>
+</CreateVpcPeeringConnectionResponse>
+```
+
+#### 24. AcceptVpcPeeringConnection
+
+The peer VPC's owner (here the same account) accepts.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 97
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=AcceptVpcPeeringConnection
+&Version=2016-11-15
+&VpcPeeringConnectionId=pcx-000000000000000cc
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 899
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<AcceptVpcPeeringConnectionResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <vpcPeeringConnection xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <accepterVpcInfo>
+      <cidrBlock>10.1.0.0/16</cidrBlock>
+      <cidrBlockSet>
+        <item>
+          <cidrBlock>10.1.0.0/16</cidrBlock>
+        </item>
+      </cidrBlockSet>
+      <ownerId>000000000000</ownerId>
+      <vpcId>vpc-000000000000000c4</vpcId>
+      <region>us-east-1</region>
+    </accepterVpcInfo>
+    <requesterVpcInfo>
+      <cidrBlock>10.0.0.0/16</cidrBlock>
+      <cidrBlockSet>
+        <item>
+          <cidrBlock>10.0.0.0/16</cidrBlock>
+        </item>
+      </cidrBlockSet>
+      <ownerId>000000000000</ownerId>
+      <vpcId>vpc-000000000000000a7</vpcId>
+      <region>us-east-1</region>
+    </requesterVpcInfo>
+    <status>
+      <code>active</code>
+      <message>Active</message>
+    </status>
+    <tagSet></tagSet>
+    <vpcPeeringConnectionId>pcx-000000000000000cc</vpcPeeringConnectionId>
+  </vpcPeeringConnection>
+  <requestId>40e3a928-aeb7-410d-acd0-65c74972eef0</requestId>
+</AcceptVpcPeeringConnectionResponse>
+```
+
+#### 25. CreateRoute
+
+Traffic for the other VPC's range goes over the peering connection. (The other VPC needs the reverse route.)
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 152
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateRoute
+&Version=2016-11-15
+&RouteTableId=rtb-000000000000000ba
+&DestinationCidrBlock=10.1.0.0%2F16
+&VpcPeeringConnectionId=pcx-000000000000000cc
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 171
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateRouteResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>f3e39dcb-8d9c-4f7d-9727-a3b40048a3ce</requestId>
+</CreateRouteResponse>
+```
+
+### Update
+
+Changing resources in place: attributes, tags, a security group rule, a network ACL rule and its association, and an endpoint.
+
+#### 26. ModifyVpcAttribute
+
+Turns on DNS hostnames for instances. One attribute per call.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 102
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=ModifyVpcAttribute
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+&EnableDnsHostnames.Value=true
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 185
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<ModifyVpcAttributeResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>586ee5fa-bb71-4232-b3ac-87fd75225ed5</requestId>
+</ModifyVpcAttributeResponse>
+```
+
+#### 27. ModifySubnetAttribute
+
+Instances launched in the public subnet get a public IPv4 address automatically.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 112
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=ModifySubnetAttribute
+&Version=2016-11-15
+&SubnetId=subnet-000000000000000af
+&MapPublicIpOnLaunch.Value=true
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 191
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<ModifySubnetAttributeResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>094f1f11-55f0-405f-9d03-7a661de19fa3</requestId>
+</ModifySubnetAttributeResponse>
+```
+
+#### 28. CreateTags
+
+Tags are how most resources are renamed or labelled after creation.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 105
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateTags
+&Version=2016-11-15
+&ResourceId.1=subnet-000000000000000b1
+&Tag.1.Key=Tier
+&Tag.1.Value=app
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 169
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<CreateTagsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>fada7c79-48c5-4296-9d3f-d8af4e309f53</requestId>
+</CreateTagsResponse>
+```
+
+#### 29. ModifySecurityGroupRules
+
+Changes the existing rule, by its rule id, from port 8080 to 8443.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 458
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=ModifySecurityGroupRules
+&Version=2016-11-15
+&GroupId=sg-000000000000000bf
+&SecurityGroupRule.1.SecurityGroupRuleId=sgr-000000000000000c2
+&SecurityGroupRule.1.SecurityGroupRule.IpProtocol=tcp
+&SecurityGroupRule.1.SecurityGroupRule.FromPort=8443
+&SecurityGroupRule.1.SecurityGroupRule.ToPort=8443
+&SecurityGroupRule.1.SecurityGroupRule.ReferencedGroupId=sg-000000000000000bd
+&SecurityGroupRule.1.SecurityGroupRule.Description=TLS%20from%20the%20load%20balancer
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 197
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<ModifySecurityGroupRulesResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>3d29d7fe-b51f-4d76-b8f1-8a726c013805</requestId>
+</ModifySecurityGroupRulesResponse>
+```
+
+#### 30. ReplaceNetworkAclEntry
+
+Changes inbound rule 100 in place: HTTPS only from 203.0.113.0/24.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 202
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=ReplaceNetworkAclEntry
+&Version=2016-11-15
+&NetworkAclId=acl-000000000000000c3
+&RuleNumber=100
+&Protocol=6
+&RuleAction=allow
+&Egress=false
+&CidrBlock=203.0.113.0%2F24
+&PortRange.From=443
+&PortRange.To=443
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 193
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<ReplaceNetworkAclEntryResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>2f8932e6-fb88-491b-a080-6d5e0931cfd2</requestId>
+</ReplaceNetworkAclEntryResponse>
+```
+
+#### 31. DescribeNetworkAcls
+
+Every subnet is associated with a network ACL, the default one until you change it. This finds the association id.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 123
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DescribeNetworkAcls
+&Version=2016-11-15
+&Filter.1.Name=association.subnet-id
+&Filter.1.Value.1=subnet-000000000000000af
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 1431
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DescribeNetworkAclsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <networkAclSet>
+    <item xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+      <associationSet>
+        <item>
+          <networkAclAssociationId>aclassoc-000000000000000b0</networkAclAssociationId>
+          <networkAclId>acl-000000000000000a9</networkAclId>
+          <subnetId>subnet-000000000000000af</subnetId>
+        </item>
+        <item>
+          <networkAclAssociationId>aclassoc-000000000000000b2</networkAclAssociationId>
+          <networkAclId>acl-000000000000000a9</networkAclId>
+          <subnetId>subnet-000000000000000b1</subnetId>
+        </item>
+      </associationSet>
+      <entrySet>
+        <item>
+          <cidrBlock>0.0.0.0/0</cidrBlock>
+          <egress>true</egress>
+          <protocol>-1</protocol>
+          <ruleAction>allow</ruleAction>
+          <ruleNumber>100</ruleNumber>
+        </item>
+        <item>
+          <cidrBlock>0.0.0.0/0</cidrBlock>
+          <egress>true</egress>
+          <protocol>-1</protocol>
+          <ruleAction>deny</ruleAction>
+          <ruleNumber>32767</ruleNumber>
+        </item>
+        <item>
+          <cidrBlock>0.0.0.0/0</cidrBlock>
+          <egress>false</egress>
+          <protocol>-1</protocol>
+          <ruleAction>allow</ruleAction>
+          <ruleNumber>100</ruleNumber>
+        </item>
+        <item>
+          <cidrBlock>0.0.0.0/0</cidrBlock>
+          <egress>false</egress>
+          <protocol>-1</protocol>
+          <ruleAction>deny</ruleAction>
+          <ruleNumber>32767</ruleNumber>
+        </item>
+      </entrySet>
+      <default>true</default>
+      <networkAclId>acl-000000000000000a9</networkAclId>
+      <tagSet></tagSet>
+      <vpcId>vpc-000000000000000a7</vpcId>
+      <ownerId>000000000000</ownerId>
+    </item>
+  </networkAclSet>
+  <requestId>026ff032-cd89-402d-bc5e-7bc49019df28</requestId>
+</DescribeNetworkAclsResponse>
+```
+
+#### 32. ReplaceNetworkAclAssociation
+
+Moves the public subnet from the default network ACL to the custom one. The answer is a new association id.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 130
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=ReplaceNetworkAclAssociation
+&Version=2016-11-15
+&AssociationId=aclassoc-000000000000000b0
+&NetworkAclId=acl-000000000000000c3
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 247
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<ReplaceNetworkAclAssociationResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <newAssociationId>aclassoc-000000000000000cd</newAssociationId>
+  <requestId>41d5f9d3-6e7c-4134-8449-b661b431fd1e</requestId>
+</ReplaceNetworkAclAssociationResponse>
+```
+
+#### 33. ModifyVpcEndpoint
+
+Adds the S3 route to the public route table too.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 120
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=ModifyVpcEndpoint
+&Version=2016-11-15
+&VpcEndpointId=vpce-000000000000000bc
+&AddRouteTableId.1=rtb-000000000000000b4
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 183
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<ModifyVpcEndpointResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>3f244f89-9d6a-4f7a-a671-f0602b49f8af</requestId>
+</ModifyVpcEndpointResponse>
+```
+
+### Inspect
+
+Two reads, to show the state the earlier calls built.
+
+#### 34. DescribeRouteTables
+
+The private route table now: `local`, the NAT gateway, the peering connection and the S3 prefix list.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 82
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DescribeRouteTables
+&Version=2016-11-15
+&RouteTableId.1=rtb-000000000000000ba
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 1484
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DescribeRouteTablesResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <routeTableSet>
+    <item xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+      <associationSet>
+        <item>
+          <main>false</main>
+          <routeTableAssociationId>rtbassoc-000000000000000bb</routeTableAssociationId>
+          <routeTableId>rtb-000000000000000ba</routeTableId>
+          <subnetId>subnet-000000000000000b1</subnetId>
+          <associationState>
+            <state>associated</state>
+          </associationState>
+        </item>
+      </associationSet>
+      <propagatingVgwSet></propagatingVgwSet>
+      <routeTableId>rtb-000000000000000ba</routeTableId>
+      <routeSet>
+        <item>
+          <destinationCidrBlock>10.0.0.0/16</destinationCidrBlock>
+          <gatewayId>local</gatewayId>
+          <origin>CreateRouteTable</origin>
+          <state>active</state>
+        </item>
+        <item>
+          <destinationCidrBlock>0.0.0.0/0</destinationCidrBlock>
+          <natGatewayId>nat-000000000000000b8</natGatewayId>
+          <origin>CreateRoute</origin>
+          <state>active</state>
+        </item>
+        <item>
+          <destinationPrefixListId>pl-63a5400a</destinationPrefixListId>
+          <gatewayId>vpce-000000000000000bc</gatewayId>
+          <origin>CreateRoute</origin>
+          <state>active</state>
+        </item>
+        <item>
+          <destinationCidrBlock>10.1.0.0/16</destinationCidrBlock>
+          <origin>CreateRoute</origin>
+          <state>active</state>
+          <vpcPeeringConnectionId>pcx-000000000000000cc</vpcPeeringConnectionId>
+        </item>
+      </routeSet>
+      <tagSet>
+        <item>
+          <key>Name</key>
+          <value>docs-rt-private-a</value>
+        </item>
+      </tagSet>
+      <vpcId>vpc-000000000000000a7</vpcId>
+      <ownerId>000000000000</ownerId>
+    </item>
+  </routeTableSet>
+  <requestId>615aa13f-3c72-4e9f-8a03-532af967cafd</requestId>
+</DescribeRouteTablesResponse>
+```
+
+#### 35. DescribeSecurityGroupRules
+
+The app group's rules: the modified ingress rule, and the default allow-all egress rule.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 113
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DescribeSecurityGroupRules
+&Version=2016-11-15
+&Filter.1.Name=group-id
+&Filter.1.Value.1=sg-000000000000000bf
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 1251
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DescribeSecurityGroupRulesResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <securityGroupRuleSet>
+    <item xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+      <securityGroupRuleId>sgr-000000000000000c0</securityGroupRuleId>
+      <groupId>sg-000000000000000bf</groupId>
+      <groupOwnerId>000000000000</groupOwnerId>
+      <isEgress>true</isEgress>
+      <ipProtocol>-1</ipProtocol>
+      <fromPort>-1</fromPort>
+      <toPort>-1</toPort>
+      <cidrIpv4>0.0.0.0/0</cidrIpv4>
+      <tagSet></tagSet>
+      <securityGroupRuleArn>arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-000000000000000c0</securityGroupRuleArn>
+    </item>
+    <item>
+      <securityGroupRuleId>sgr-000000000000000c2</securityGroupRuleId>
+      <groupId>sg-000000000000000bf</groupId>
+      <groupOwnerId>000000000000</groupOwnerId>
+      <isEgress>false</isEgress>
+      <ipProtocol>tcp</ipProtocol>
+      <fromPort>8443</fromPort>
+      <toPort>8443</toPort>
+      <referencedGroupInfo>
+        <groupId>sg-000000000000000bd</groupId>
+        <userId>000000000000</userId>
+      </referencedGroupInfo>
+      <description>TLS from the load balancer</description>
+      <tagSet></tagSet>
+      <securityGroupRuleArn>arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-000000000000000c2</securityGroupRuleArn>
+    </item>
+  </securityGroupRuleSet>
+  <requestId>eb309136-071d-4144-b0ea-4dbdfe9df54e</requestId>
+</DescribeSecurityGroupRulesResponse>
+```
+
+### Delete
+
+Tear-down in dependency order: each call removes something nothing else still needs.
+
+#### 36. ReplaceNetworkAclAssociation
+
+A network ACL that subnets use can't be deleted, so the subnet goes back to the default one first.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 130
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=ReplaceNetworkAclAssociation
+&Version=2016-11-15
+&AssociationId=aclassoc-000000000000000cd
+&NetworkAclId=acl-000000000000000a9
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 247
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<ReplaceNetworkAclAssociationResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <newAssociationId>aclassoc-000000000000000ce</newAssociationId>
+  <requestId>549286a0-be89-45b4-83ca-944f474d9fac</requestId>
+</ReplaceNetworkAclAssociationResponse>
+```
+
+#### 37. DeleteNetworkAclEntry
+
+Removes inbound rule 100. (Deleting the ACL would remove its entries anyway.)
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 110
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteNetworkAclEntry
+&Version=2016-11-15
+&NetworkAclId=acl-000000000000000c3
+&RuleNumber=100
+&Egress=false
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 191
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteNetworkAclEntryResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>adbec4a2-4f95-4b97-bf58-817f3be6e9b8</requestId>
+</DeleteNetworkAclEntryResponse>
+```
+
+#### 38. DeleteNetworkAcl
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 77
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteNetworkAcl
+&Version=2016-11-15
+&NetworkAclId=acl-000000000000000c3
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 181
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteNetworkAclResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>bef56540-625d-483b-8dce-adf0687b2b97</requestId>
+</DeleteNetworkAclResponse>
+```
+
+#### 39. RevokeSecurityGroupIngress
+
+Removes a rule by its id. The app group refers to the load balancer's group, which can't be deleted while it's referred to.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 125
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=RevokeSecurityGroupIngress
+&Version=2016-11-15
+&GroupId=sg-000000000000000bf
+&SecurityGroupRuleId.1=sgr-000000000000000c2
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 636
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<RevokeSecurityGroupIngressResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <revokedSecurityGroupRuleSet>
+    <item xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+      <securityGroupRuleId>sgr-000000000000000c2</securityGroupRuleId>
+      <groupId>sg-000000000000000bf</groupId>
+      <isEgress>false</isEgress>
+      <ipProtocol>tcp</ipProtocol>
+      <fromPort>8443</fromPort>
+      <toPort>8443</toPort>
+      <referencedGroupId>sg-000000000000000bd</referencedGroupId>
+      <description>TLS from the load balancer</description>
+    </item>
+  </revokedSecurityGroupRuleSet>
+  <requestId>da1ad9d8-8b1a-4e68-8401-af33a4bc1e15</requestId>
+</RevokeSecurityGroupIngressResponse>
+```
+
+#### 40. DeleteSecurityGroup
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 74
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteSecurityGroup
+&Version=2016-11-15
+&GroupId=sg-000000000000000bf
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 226
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteSecurityGroupResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <groupId>sg-000000000000000bf</groupId>
+  <requestId>c1fa6726-bddb-4896-83ea-ae9510548310</requestId>
+</DeleteSecurityGroupResponse>
+```
+
+#### 41. DeleteSecurityGroup
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 74
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteSecurityGroup
+&Version=2016-11-15
+&GroupId=sg-000000000000000bd
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 226
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteSecurityGroupResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <groupId>sg-000000000000000bd</groupId>
+  <requestId>5a2d3f81-4060-42ea-8854-406becd7c9b7</requestId>
+</DeleteSecurityGroupResponse>
+```
+
+#### 42. DeleteVpcEndpoints
+
+Also removes its routes from both route tables.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 83
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteVpcEndpoints
+&Version=2016-11-15
+&VpcEndpointId.1=vpce-000000000000000bc
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 193
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteVpcEndpointsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <unsuccessful></unsuccessful>
+  <requestId>96bde464-45e2-491d-af49-d5f7fd606b32</requestId>
+</DeleteVpcEndpointsResponse>
+```
+
+#### 43. DeleteVpcPeeringConnection
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 97
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteVpcPeeringConnection
+&Version=2016-11-15
+&VpcPeeringConnectionId=pcx-000000000000000cc
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 201
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteVpcPeeringConnectionResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>da12d08a-3bc5-408d-ac15-1c8a754bd652</requestId>
+</DeleteVpcPeeringConnectionResponse>
+```
+
+#### 44. DeleteRoute
+
+The route to the peer VPC, now that the peering is gone.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 107
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteRoute
+&Version=2016-11-15
+&RouteTableId=rtb-000000000000000ba
+&DestinationCidrBlock=10.1.0.0%2F16
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 171
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteRouteResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>095a6bd2-1127-4537-b3dd-8c3fbe50a660</requestId>
+</DeleteRouteResponse>
+```
+
+#### 45. DeleteRoute
+
+The route to the NAT gateway.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 105
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteRoute
+&Version=2016-11-15
+&RouteTableId=rtb-000000000000000ba
+&DestinationCidrBlock=0.0.0.0%2F0
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 171
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteRouteResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>6312f3b0-80ad-4669-a2be-8ec5a0919152</requestId>
+</DeleteRouteResponse>
+```
+
+#### 46. DisassociateRouteTable
+
+The private subnet falls back to the main route table.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 89
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DisassociateRouteTable
+&Version=2016-11-15
+&AssociationId=rtbassoc-000000000000000bb
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 307
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DisassociateRouteTableResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <associationState xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <state>disassociating</state>
+  </associationState>
+  <return>true</return>
+  <requestId>03a4c863-0456-4d66-a979-1ec1d3bb49f6</requestId>
+</DisassociateRouteTableResponse>
+```
+
+#### 47. DeleteRouteTable
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 77
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteRouteTable
+&Version=2016-11-15
+&RouteTableId=rtb-000000000000000ba
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 181
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteRouteTableResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>2a3a2066-1fd9-4a2a-8981-89b1f4bd7038</requestId>
+</DeleteRouteTableResponse>
+```
+
+#### 48. DeleteNatGateway
+
+On AWS this takes a minute or so (`deleting`, then `deleted`), and the Elastic IP stays associated until then.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 77
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteNatGateway
+&Version=2016-11-15
+&NatGatewayId=nat-000000000000000b8
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 210
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteNatGatewayResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <natGatewayId>nat-000000000000000b8</natGatewayId>
+  <requestId>eaa95536-29dd-41cd-83c0-17a364f2dc87</requestId>
+</DeleteNatGatewayResponse>
+```
+
+#### 49. ReleaseAddress
+
+The Elastic IP goes back to AWS.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 80
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=ReleaseAddress
+&Version=2016-11-15
+&AllocationId=eipalloc-000000000000000b6
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 177
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<ReleaseAddressResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>9ee57385-62c0-450d-b196-31272b635d45</requestId>
+</ReleaseAddressResponse>
+```
+
+#### 50. DisassociateRouteTable
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 89
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DisassociateRouteTable
+&Version=2016-11-15
+&AssociationId=rtbassoc-000000000000000b5
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 307
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DisassociateRouteTableResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <associationState xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+    <state>disassociating</state>
+  </associationState>
+  <return>true</return>
+  <requestId>f80a323e-ce94-4a82-80f2-270066e7b126</requestId>
+</DisassociateRouteTableResponse>
+```
+
+#### 51. DeleteRoute
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 105
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteRoute
+&Version=2016-11-15
+&RouteTableId=rtb-000000000000000b4
+&DestinationCidrBlock=0.0.0.0%2F0
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 171
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteRouteResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>abc2af0f-12aa-495f-9f85-c8f14ece51e0</requestId>
+</DeleteRouteResponse>
+```
+
+#### 52. DeleteRouteTable
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 77
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteRouteTable
+&Version=2016-11-15
+&RouteTableId=rtb-000000000000000b4
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 181
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteRouteTableResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>1c9267f5-a7b0-4db4-9bd0-253b49527acf</requestId>
+</DeleteRouteTableResponse>
+```
+
+#### 53. DetachInternetGateway
+
+An attached internet gateway can't be deleted.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 115
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DetachInternetGateway
+&Version=2016-11-15
+&InternetGatewayId=igw-000000000000000b3
+&VpcId=vpc-000000000000000a7
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 191
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DetachInternetGatewayResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>6c3fa776-e51e-4e6d-91be-7ddb8efeb7ea</requestId>
+</DetachInternetGatewayResponse>
+```
+
+#### 54. DeleteInternetGateway
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 87
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteInternetGateway
+&Version=2016-11-15
+&InternetGatewayId=igw-000000000000000b3
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 191
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteInternetGatewayResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>3d076933-340b-44f9-9ebc-6576dd57f11c</requestId>
+</DeleteInternetGatewayResponse>
+```
+
+#### 55. DeleteSubnet
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 72
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteSubnet
+&Version=2016-11-15
+&SubnetId=subnet-000000000000000b1
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 173
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteSubnetResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>69d0dc37-55e9-40d3-9028-872cdf6e6342</requestId>
+</DeleteSubnetResponse>
+```
+
+#### 56. DeleteSubnet
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 72
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteSubnet
+&Version=2016-11-15
+&SubnetId=subnet-000000000000000af
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 173
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteSubnetResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>a389357e-0402-4bcd-a7dd-717d2e7dbf4c</requestId>
+</DeleteSubnetResponse>
+```
+
+#### 57. DeleteVpc
+
+Last: a VPC can't be deleted while anything is in it. Its main route table, default ACL and default group go with it.
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 63
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteVpc
+&Version=2016-11-15
+&VpcId=vpc-000000000000000a7
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 167
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteVpcResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>5b5dab5d-00de-4dc1-a5ec-2959b8d84cc5</requestId>
+</DeleteVpcResponse>
+```
+
+#### 58. DeleteVpc
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261128T162414Z
+Content-Length: 63
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261128/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=DeleteVpc
+&Version=2016-11-15
+&VpcId=vpc-000000000000000c4
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml;charset=UTF-8
+content-length: 167
+date: Sat, 28 Nov 2026 16:24:14 GMT
+
+<DeleteVpcResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
+  <return>true</return>
+  <requestId>9acbf249-c3b4-46b4-9f02-f5458b6e54ac</requestId>
+</DeleteVpcResponse>
+```
+<!-- END captured calls -->
+
 ## Glossary
 
 | Term | Meaning |
