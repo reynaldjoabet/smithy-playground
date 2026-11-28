@@ -156,7 +156,7 @@ lazy val clientExample = project
   .in(file("modules/client-example"))
   .dependsOn(clientRuntime, clientHearth, clientCodegen % Test)
   .settings(
-    name := "smithy-scala-client-example",
+    name                 := "smithy-scala-client-example",
     libraryDependencies ++= Seq(
       munit % Test,
       // EventSchemasSpec validates real JsonCodec output against the exported JSON Schema.

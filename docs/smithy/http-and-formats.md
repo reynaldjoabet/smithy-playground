@@ -1375,7 +1375,7 @@ structure InsufficientFunds {
 | Whether a retry is safe | `@readonly`, `@idempotent`, `@idempotencyToken` |
 | How the caller proves who they are | `@httpBasicAuth`, `@httpBearerAuth`, `@httpApiKeyAuth`, `@aws.auth#sigv4`; `@auth` sets their order per service or operation, `@optionalAuth` allows anonymous calls |
 
-Authorization stays outside the model, as it does in HTTP. Smithy has no OAuth trait: `@httpBearerAuth` says "send a bearer token", and how the client got the token, and what the server decides when it sees it, are up to them.
+Authorization stays outside the model, as it does in HTTP. Smithy has no OAuth trait: `@httpBearerAuth` says "send a bearer token", and how the client got the token, and what the server decides when it sees it, are up to them. [OAuth 2.1 and FAPI 2.0 in Smithy](fapi.md) defines an OAuth auth scheme, per-operation scopes and the FAPI 2.0 rules as custom traits.
 
 ### Serialization and binding traits
 

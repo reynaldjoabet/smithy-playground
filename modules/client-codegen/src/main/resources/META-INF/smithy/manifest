@@ -1,1 +1,3 @@
 jsonrpc.smithy
+fapi/oauth.smithy
+fapi/fapi.smithy

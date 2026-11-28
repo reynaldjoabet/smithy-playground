@@ -1,3 +1,7 @@
 smithy.scala.codegen.jsonrpc.JsonNotificationOutputValidator
 smithy.scala.codegen.jsonrpc.UniqueJsonRpcMethodNamesValidator
 smithy.scala.codegen.jsonrpc.JsonRpcOperationValidator
+smithy.scala.codegen.fapi.OAuthScopesValidator
+smithy.scala.codegen.fapi.OAuthTokenPlacementValidator
+smithy.scala.codegen.fapi.OAuthFormValidator
+smithy.scala.codegen.fapi.Fapi2Validator
