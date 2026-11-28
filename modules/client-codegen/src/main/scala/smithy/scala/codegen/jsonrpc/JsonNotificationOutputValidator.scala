@@ -15,7 +15,7 @@ final class JsonNotificationOutputValidator extends AbstractValidator {
     model.getShapesWithTrait(JsonRpcTraits.JsonRpcNotification).asScala.toList.sortBy(_.getId.toString).flatMap { op =>
       val outputShapeId = op.asOperationShape.orElseThrow().getOutputShape
       val outputShape   = model.expectShape(outputShapeId)
-      // As in jsonrpclib: an output that isn't a structure, or is one with members, is an error.
+      // As in the original: an output that isn't a structure, or is one with members, is an error.
       if (outputShape.asStructureShape.toScala.forall(!_.members.isEmpty))
         List(error(op, s"Operation marked as @jsonRpcNotification must not return anything, but found `$outputShapeId`."))
       else Nil

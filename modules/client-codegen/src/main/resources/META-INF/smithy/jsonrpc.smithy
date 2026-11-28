@@ -1,14 +1,14 @@
-// The JSON-RPC 2.0 protocol definition from jsonrpclib (Apache License 2.0), copied from
-// https://github.com/neandertech/jsonrpclib/blob/288562fcfe80ec7db07b30aa38feffa4b818f797/modules/smithy/src/main/resources/META-INF/smithy/jsonrpclib.smithy
+// The JSON-RPC 2.0 protocol definition, adapted from neandertech's Scala JSON-RPC library
+// (https://github.com/neandertech, Apache License 2.0), at commit 288562fcfe80ec7db07b30aa38feffa4b818f797.
 // Three changes:
-//   - the namespace is jsonrpc (jsonrpclib in the original). Models written for jsonrpclib-smithy4s use
-//     jsonrpclib#..., so they need their `use` lines changed;
+//   - the namespace is jsonrpc. The original uses the library's own namespace, so models written for it
+//     need their `use` lines changed;
 //   - $version is 2.1, like every other .smithy file here;
 //   - the four alloy# traits (uuidFormat, discriminated, nullable, untagged) are dropped from the protocol's
 //     traits, so the definition needs only Smithy's core traits: nothing here implements them, and without
 //     alloy-core on the classpath (as in the VS Code Smithy language server) the definition fails to load.
 // Listed in this directory's manifest, so ModelLoader (discoverModels) finds it on the classpath, and models
-// can use jsonrpc#jsonRpc without importing a file. jsonrpclib's three validators are ported to Scala in
+// can use jsonrpc#jsonRpc without importing a file. The library's three validators are ported to Scala in
 // smithy.scala.codegen.jsonrpc (one file each) and registered in META-INF/services.
 $version: "2.1"
 

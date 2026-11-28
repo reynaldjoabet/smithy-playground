@@ -1375,6 +1375,196 @@ structure InsufficientFunds {
 
 Authorization stays outside the model, as it does in HTTP. Smithy has no OAuth trait: `@httpBearerAuth` says "send a bearer token", and how the client got the token, and what the server decides when it sees it, are up to them.
 
+### Serialization and binding traits
+
+Traits also control how shapes map to messages. Two kinds do that work:
+- **Binding traits** say *where* each piece goes. `@http` binds an operation to an HTTP method and URI, and `@httpLabel`, `@httpQuery`, `@httpHeader` and `@httpPayload` map input and output members to parts of an HTTP request or response.
+- **Serialization traits** say *how* a member is written once it's in the body. `@jsonName` renames a JSON field, `@xmlAttribute` writes a member as an XML attribute instead of an element, and `@timestampFormat` picks a timestamp's text form.
+
+Neither kind changes the shapes. The same `GetTransfer` input is still `accountId`, `transferId`, `expand` and `requestId`; the traits only say how a protocol lays those members out on the wire.
+
+#### Binding traits: where each member goes
+
+| Trait | Applies to | Binds it to | Example |
+|---|---|---|---|
+| `@http(method, uri, code)` | operation | The method, the URI pattern, and the success status code | `@http(method: "GET", uri: "/v1/transfers/{transferId}")` |
+| `@httpLabel` | input member | A `{label}` in the URI path | `transferId` → `/v1/transfers/tr-9` |
+| `@httpQuery("name")` | input member | One query-string parameter | `expand` → `?expand=true` |
+| `@httpQueryParams` | input map member | All remaining query parameters | `{"a": "1"}` → `?a=1` |
+| `@httpHeader("Name")` | input or output member | One header | `requestId` → `X-Request-Id: r-42` |
+| `@httpPrefixHeaders("X-Meta-")` | map member | Every header with that prefix | S3's `x-amz-meta-*` |
+| `@httpPayload` | one input or output member | The whole body, unwrapped (a blob, string, structure or union) | a PDF upload as the raw body |
+| `@httpResponseCode` | output member | The response status code, read at run time | |
+| `@httpError(code)` | error structure | The status code of that error | `@httpError(422)` |
+
+Members with no binding trait go into the body, serialized by the protocol's format (a JSON object for `restJson1`, an XML document for `restXml`). With `@httpPayload`, there's no wrapping object: the member *is* the body.
+
+A `restJson1` service using most of them:
+
+```smithy
+$version: "2"
+namespace example.transfers
+
+use aws.protocols#restJson1
+
+@restJson1
+service Transfers {
+    operations: [GetTransfer, UploadReceipt]
+}
+
+@readonly
+@http(method: "GET", uri: "/v1/accounts/{accountId}/transfers/{transferId}")
+operation GetTransfer {
+    input := {
+        @required
+        @httpLabel
+        accountId: String
+
+        @required
+        @httpLabel
+        transferId: String
+
+        @httpQuery("expand")
+        expand: Boolean
+
+        @httpHeader("X-Request-Id")
+        requestId: String
+    }
+    output := {
+        @httpHeader("ETag")
+        etag: String
+
+        @required
+        @jsonName("transfer_id")
+        transferId: String
+
+        @required
+        amount: Long
+    }
+}
+
+@idempotent
+@http(method: "PUT", uri: "/v1/transfers/{transferId}/receipt", code: 204)
+operation UploadReceipt {
+    input := {
+        @required
+        @httpLabel
+        transferId: String
+
+        @httpHeader("Content-Type")
+        contentType: String
+
+        @required
+        @httpPayload
+        receipt: Receipt
+    }
+}
+
+@mediaType("application/pdf")
+blob Receipt
+```
+
+`GetTransfer` with `accountId: "acc-1"`, `transferId: "tr-9"`, `expand: true` and `requestId: "r-42"` becomes:
+
+```http
+GET /v1/accounts/acc-1/transfers/tr-9?expand=true HTTP/1.1
+X-Request-Id: r-42
+```
+
+and the response, with the `ETag` header bound to `etag`, and `@jsonName` renaming `transferId` in the body:
+
+```http
+HTTP/1.1 200 OK
+ETag: "v3"
+Content-Type: application/json
+
+{"transfer_id": "tr-9", "amount": 1050}
+```
+
+`UploadReceipt` has no JSON body at all: `@httpPayload` makes the PDF itself the body, and `@mediaType` documents what it is:
+
+```http
+PUT /v1/transfers/tr-9/receipt HTTP/1.1
+Content-Type: application/pdf
+
+%PDF-1.7 ...
+```
+
+#### Serialization traits: how a member is written
+
+| Trait | Effect | Honoured by |
+|---|---|---|
+| `@jsonName("x")` | The member's JSON field name | `restJson1` only. `awsJson1_0`/`1_1` and `rpcv2Json` ignore it and use the member name |
+| `@timestampFormat` | `date-time`, `http-date` or `epoch-seconds` | `restJson1`, `restXml`, `awsJson1_0`/`1_1`, `awsQuery`, `ec2Query`; ignored by `rpcv2Json` and `rpcv2Cbor` |
+| `@xmlName("X")` | The member's element (or attribute) name | `restXml`, `awsQuery`, `ec2Query` |
+| `@xmlAttribute` | Write the member as an attribute of its parent element | `restXml`, `awsQuery`, `ec2Query` |
+| `@xmlFlattened` | Write a list's items directly in the parent, with no wrapper element | `restXml`, `awsQuery`, `ec2Query` |
+| `@xmlNamespace` | An `xmlns` on the element | `restXml`, `awsQuery`, `ec2Query` |
+| `@mediaType` | The content type of a blob or string | Not a protocol trait: it describes the data, so it applies under any protocol. The REST protocols use it as the `Content-Type` of an `@httpPayload` body |
+
+The XML traits together:
+
+```smithy
+$version: "2"
+namespace example.transfers.xml
+
+use aws.protocols#restXml
+
+@restXml
+service TransfersXml {
+    operations: [GetTransferXml]
+}
+
+@readonly
+@http(method: "GET", uri: "/v1/transfers/{transferId}")
+operation GetTransferXml {
+    input := {
+        @required
+        @httpLabel
+        transferId: String
+    }
+    output := {
+        @httpPayload
+        transfer: Transfer
+    }
+}
+
+structure Transfer {
+    @xmlAttribute
+    @xmlName("id")
+    transferId: String
+
+    @xmlName("Amount")
+    amount: Long
+
+    @xmlFlattened
+    @xmlName("Tag")
+    tags: TagList
+}
+
+list TagList {
+    member: String
+}
+```
+
+```xml
+<Transfer id="tr-9">
+    <Amount>1050</Amount>
+    <Tag>urgent</Tag>
+    <Tag>sepa</Tag>
+</Transfer>
+```
+
+Without `@xmlAttribute`, `id` would be a child element; without `@xmlFlattened`, the tags would sit inside a `<tags>` wrapper with `<member>` children.
+
+#### Each protocol decides which traits it honours
+
+A binding or serialization trait only takes effect if the service's protocol honours it, and each protocol lists the traits it honours in its `@protocolDefinition` ([What Smithy means by a protocol](#protocols-are-not-wire-formats)). In Smithy 1.75.1, `restJson1`'s list includes `jsonName` but no XML traits, and `restXml`'s includes `xmlAttribute`, `xmlFlattened`, `xmlName` and `xmlNamespace` but not `jsonName`. RPC protocols such as `awsJson1_0` and `rpcv2Json` list none of the `@http*` binding traits: everything goes in the body, and the operation is named by a header or the path instead. So a member can carry `@jsonName` and `@xmlName` at once, and each protocol uses its own. This repo's generator relies on those lists to decide which traits generated code keeps ([Which traits the generator keeps](scala-client.md#which-traits-the-generator-keeps)).
+
+One thing the example shows: in Smithy 1.75.1, `aws.protocols#restXml` itself is marked `@deprecated`, so a model using it validates with a `DeprecatedTrait` warning. AWS still serves S3 and other older services with it, but a new service should choose `restJson1` or `rpcv2Cbor`.
+
+Both models above validate with Smithy 1.75.1, and the "Honoured by" column matches the `@protocolDefinition` lists in its `smithy-aws-traits` and `smithy-protocol-traits` jars.
+
 ## Further reading
 
 - [The protocol stack](protocol-stack.md): what each layer does inside each Smithy runtime.

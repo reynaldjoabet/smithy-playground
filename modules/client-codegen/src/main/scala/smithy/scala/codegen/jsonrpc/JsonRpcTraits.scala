@@ -7,12 +7,12 @@ import software.amazon.smithy.model.Model
 import software.amazon.smithy.model.shapes.{OperationShape, ServiceShape, Shape, ShapeId}
 
 /**
-  * The JSON-RPC protocol's traits (resources/META-INF/smithy/jsonrpc.smithy), by shape id. jsonrpclib has a
-  * Java class per trait (`JsonRpcTrait`, `JsonRpcRequestTrait`, `JsonRpcNotificationTrait`); the validators
+  * The JSON-RPC protocol's traits (resources/META-INF/smithy/jsonrpc.smithy), by shape id. The original
+  * library has a Java class per trait (`JsonRpcTrait`, `JsonRpcRequestTrait`, `JsonRpcNotificationTrait`); the validators
   * here only need the ids and the method-name string, so there are no trait classes.
   *
-  * The validators in this package are ported from jsonrpclib's `jsonrpclib.validation` (Apache License
-  * 2.0), one file per validator as there, with the same event ids and messages. They're registered in
+  * The validators in this package are ported from the Java validators of neandertech's JSON-RPC library
+  * (https://github.com/neandertech, Apache License 2.0), one file per validator as there, with the same event ids and messages. They're registered in
   * resources/META-INF/services/software.amazon.smithy.model.validation.Validator. They run wherever this
   * module is on the classpath (sbt, smithy-build with the plugin), but not in the VS Code Smithy language
   * server, which only sees the jars listed in smithy-build.json.

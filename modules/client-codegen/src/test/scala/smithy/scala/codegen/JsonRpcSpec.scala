@@ -8,7 +8,7 @@ import software.amazon.smithy.model.shapes.ShapeId
 import software.amazon.smithy.model.traits.ProtocolDefinitionTrait
 
 /**
-  * The JSON-RPC protocol definition, from jsonrpclib (resources/META-INF/smithy/jsonrpc.smithy), is on the classpath:
+  * The JSON-RPC protocol definition (resources/META-INF/smithy/jsonrpc.smithy) is on the classpath:
   * models can use `@jsonRpc` without importing it, and its own rules apply.
   */
 class JsonRpcSpec extends munit.FunSuite {
@@ -69,7 +69,7 @@ class JsonRpcSpec extends munit.FunSuite {
     assert(e.getMessage.contains("jsonRpcPayload.OnlyTopLevel"), e.getMessage)
   }
 
-  // The validators ported from jsonrpclib (smithy.scala.codegen.jsonrpc), found through META-INF/services.
+  // The ported validators (smithy.scala.codegen.jsonrpc), found through META-INF/services.
 
   private def errors(body: String): String = intercept[Exception](ModelLoader.load(model(body))).getMessage
 

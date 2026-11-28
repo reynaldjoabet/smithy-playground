@@ -18,7 +18,7 @@ final class UniqueJsonRpcMethodNamesValidator extends AbstractValidator {
     val methodsToOps = JsonRpcTraits.operations(model, service)
       .flatMap(op => JsonRpcTraits.methodName(op).map(_ -> op))
       .groupMap(_._1)(_._2)
-    // One event per operation that uses a duplicated name, as in jsonrpclib.
+    // One event per operation that uses a duplicated name, as in the original.
     methodsToOps.toList.sortBy(_._1).flatMap {
       case (name, ops) if ops.size > 1 =>
         val users = ops.map(_.getId.toString).sorted.mkString(", ")

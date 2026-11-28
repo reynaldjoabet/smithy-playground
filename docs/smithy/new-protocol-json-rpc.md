@@ -1,6 +1,6 @@
 # Adding a protocol: JSON-RPC 2.0
 
-[JSON-RPC 2.0](https://www.jsonrpc.org/specification) is one of the most widely used RPC formats: the Language Server Protocol, the Model Context Protocol and Ethereum nodes all speak it. This page walks through adding it to the Smithy stack as a new protocol. Like the [Protobuf over gRPC page](new-protocol-protobuf.md), it's a design exercise built on the real extension points. A real definition exists too, from the jsonrpclib library; it's in this repo, and [compared below](#a-real-definition-jsonrpclib).
+[JSON-RPC 2.0](https://www.jsonrpc.org/specification) is one of the most widely used RPC formats: the Language Server Protocol, the Model Context Protocol and Ethereum nodes all speak it. This page walks through adding it to the Smithy stack as a new protocol. Like the [Protobuf over gRPC page](new-protocol-protobuf.md), it's a design exercise built on the real extension points. A real definition exists too, from neandertech's JSON-RPC library; it's in this repo, and [compared below](#a-real-definition-from-neandertech).
 
 It's the easy case. JSON-RPC bodies are JSON, and every runtime already has a JSON codec. Only the **protocol** is new: the envelope around the body, where the operation name goes, and how errors come back.
 
@@ -148,9 +148,9 @@ structure ItemNotFound {
 
 Both models on these pages validate with Smithy 1.75.1.
 
-### A real definition: jsonrpclib
+### A real definition, from neandertech
 
-[jsonrpclib](https://github.com/neandertech/jsonrpclib) is a Scala JSON-RPC library with a Smithy protocol of its own, used with smithy4s (`jsonrpclib-smithy4s`). Its definition is in this repo at [jsonrpc.smithy](../../modules/client-codegen/src/main/resources/META-INF/smithy/jsonrpc.smithy). It's listed in the directory's `manifest`, so every model the generator loads can use `jsonrpc#jsonRpc` without importing a file. Three things differ from the original: the namespace is `jsonrpc` rather than `jsonrpclib`; `$version` is 2.1 like the repo's other models; and the four `alloy#` traits are dropped from the protocol's list. Models written for jsonrpclib-smithy4s say `use jsonrpclib#...`, so they need those lines changed to load here, and models written here need the reverse to work with jsonrpclib-smithy4s.
+[neandertech](https://github.com/neandertech) publishes a Scala JSON-RPC library with a Smithy protocol of its own, used with smithy4s through the library's smithy4s module. Its definition is in this repo at [jsonrpc.smithy](../../modules/client-codegen/src/main/resources/META-INF/smithy/jsonrpc.smithy). It's listed in the directory's `manifest`, so every model the generator loads can use `jsonrpc#jsonRpc` without importing a file. Three things differ from the original: the namespace is `jsonrpc` rather than the library's own; `$version` is 2.1 like the repo's other models; and the four `alloy#` traits are dropped from the protocol's list. Models written for the library's smithy4s module use its namespace, so they need their `use` lines changed to load here, and models written here need the reverse to work with that module.
 
 The alloy traits describe JSON shapes that Smithy's core traits can't, and that APIs designed outside Smithy use a lot:
 
@@ -165,7 +165,7 @@ Nothing in this repo implements them (`JsonCodec` writes unions only as `{"membe
 
 It makes different choices from the design above:
 
-| | The design on this page (`jsonRpc2`) | jsonrpclib (`jsonrpc#jsonRpc` here) |
+| | The design on this page (`jsonRpc2`) | neandertech's (`jsonrpc#jsonRpc`) |
 |---|---|---|
 | Method name | The operation's name (`GetItem`) | Given on each operation: `@jsonRpcRequest("textDocument/hover")`. Real JSON-RPC APIs use names like that, which aren't valid Smithy identifiers. |
 | Notifications (no `id`, no response) | Not modelled | `@jsonRpcNotification("exit")`; an operation can't be both (the two traits conflict) |
@@ -208,7 +208,7 @@ structure HoverParams {
 }
 ```
 
-jsonrpclib also ships three validators, written in Java. This repo ports them to Scala, with the same event ids and messages, in [smithy.scala.codegen.jsonrpc](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/jsonrpc), one file per validator as in jsonrpclib, registered in `META-INF/services/software.amazon.smithy.model.validation.Validator`. So the repo has no jsonrpclib dependency:
+The library also ships three validators, written in Java. This repo ports them to Scala, with the same event ids and messages, in [smithy.scala.codegen.jsonrpc](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/jsonrpc), one file per validator as in the original, registered in `META-INF/services/software.amazon.smithy.model.validation.Validator`. So the repo doesn't depend on the library:
 
 | Event id | Rule |
 |---|---|
