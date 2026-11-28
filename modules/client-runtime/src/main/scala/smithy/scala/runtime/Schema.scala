@@ -71,6 +71,12 @@ sealed abstract class Schema {
   private lazy val membersByName: Map[String, Schema] = members.map(m => m.memberName -> m).toMap
   final def member(name: String): Option[Schema] = membersByName.get(name)
 
+  /**
+    * The members by the name a JSON body uses for them: the member name, or its `@jsonName` when
+    * `useJsonName` is set. Built once per shape, for readers that look a name up per field.
+    */
+  private[runtime] def membersByFieldName(useJsonName: Boolean): java.util.HashMap[String, Schema]
+
   override def toString: String = s"Schema($id)"
 }
 
@@ -83,6 +89,12 @@ final class ShapeSchema private[runtime] (
   lazy val members: IndexedSeq[Schema] = membersThunk()
   def memberName: String               = ""
   def memberIndex: Int                 = -1
+
+  private lazy val byMemberName = Schema.index(members, _.memberName)
+  private lazy val byJsonName   = Schema.index(members, m => m.traitValue(Traits.JsonName).getOrElse(m.memberName))
+
+  private[runtime] def membersByFieldName(useJsonName: Boolean): java.util.HashMap[String, Schema] =
+    if (useJsonName) byJsonName else byMemberName
 }
 
 final class MemberSchema private[runtime] (
@@ -97,12 +109,22 @@ final class MemberSchema private[runtime] (
   def shapeType: ShapeType             = target.shapeType
   lazy val traits: Traits              = target.traits ++ ownTraits
   def members: IndexedSeq[Schema]      = target.members
+
+  // A member's own traits don't rename its target's members, so the target's index serves.
+  private[runtime] def membersByFieldName(useJsonName: Boolean): java.util.HashMap[String, Schema] =
+    target.membersByFieldName(useJsonName)
 }
 
 /** A member as generated code declares it. The target is a thunk so recursive shapes work. */
 final case class MemberDef(name: String, target: () => Schema, traits: Traits = Traits.empty)
 
 object Schema {
+
+  private[runtime] def index(members: IndexedSeq[Schema], key: Schema => String): java.util.HashMap[String, Schema] = {
+    val map = new java.util.HashMap[String, Schema](members.size * 2)
+    members.foreach(m => map.put(key(m), m): Unit)
+    map
+  }
 
   /** A simple shape: no members. */
   def simple(id: ShapeId, shapeType: ShapeType, traits: Traits = Traits.empty): Schema =
@@ -143,6 +165,9 @@ object Prelude {
 /** A Smithy `blob`: bytes with value equality. */
 final class Blob private (private val bytes: Array[Byte]) derives CanEqual {
   def toArray: Array[Byte]    = bytes.clone()
+
+  /** The bytes themselves, for codecs that only read them. Callers must not change the array. */
+  private[runtime] def unsafeBytes: Array[Byte] = bytes
   def size: Int               = bytes.length
   def asUtf8String: String    = new String(bytes, StandardCharsets.UTF_8)
   override def equals(other: Any): Boolean = other match {
@@ -157,6 +182,9 @@ object Blob {
   val empty: Blob                       = new Blob(Array.emptyByteArray)
   def apply(bytes: Array[Byte]): Blob   = new Blob(bytes.clone())
   def fromUtf8(text: String): Blob      = new Blob(text.getBytes(StandardCharsets.UTF_8))
+
+  /** Wraps an array without copying it, for codecs that just decoded it. Nothing else may keep it. */
+  private[runtime] def wrap(bytes: Array[Byte]): Blob = new Blob(bytes)
 }
 
 /** A Smithy `document`: schemaless JSON-like data. */

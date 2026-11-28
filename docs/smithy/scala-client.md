@@ -854,12 +854,12 @@ ZIO Blocks JSON is 36 bytes larger than Jackson on the small payload. Its three 
 
 ### Speed: Jackson against ZIO Blocks
 
-Jackson is faster for writing. For reading it wins on small payloads but not on large ones: on the 50-attribute DynamoDB item, ZIO Blocks JSON reads about 12% faster. Times are in microseconds per operation; lower is better.
+Jackson is the fastest codec in this table in all four columns, since its reader streams ([what made it faster](#what-made-the-jackson-codec-faster)). Times are in microseconds per operation; lower is better.
 
 | Format | Small read | Small write | Large read | Large write |
 |---|---|---|---|---|
-| **Jackson `JsonCodec`** | **1.36** | **0.77** | 19.2 | **5.9** |
-| ZIO Blocks JSON | 2.86 | 0.92 | **16.8** | 9.6 |
+| **Jackson `JsonCodec`** | **0.61** | **0.50** | **12.5** | **5.5** |
+| ZIO Blocks JSON | 2.86 | 0.92 | 16.8 | 9.6 |
 | MessagePack | 2.77 | 0.88 | 23.5 | 9.7 |
 | Avro | 2.98 | 1.35 | 19.5 | 10.8 |
 | YAML | 13.0 | 1.48 | 101.0 | 20.0 |
@@ -867,7 +867,7 @@ Jackson is faster for writing. For reading it wins on small payloads but not on 
 The small payload is a Weather `GetForecastOutput`. The large one is a DynamoDB `Put` with 50 attributes: strings, numbers, blobs, and nested lists and maps.
 
 - **Writing:** Jackson streams straight from the shape codec to bytes. Each ZIO Blocks codec first builds a `DynamicValue` tree, and on the large item that step alone takes 5.5 µs, more than half of their 9.6 µs. Their own encoders are fast; the bridge's extra tree is the cost.
-- **Reading:** our Jackson reader doesn't stream either. It parses the body into a Jackson `JsonNode` tree with `readTree` and then walks it. ZIO Blocks' JSON parser builds its tree faster: about 8.5 µs of its 16.8, the other 8.3 being our reader walking the `DynamicValue`. A streaming Jackson reader would likely win here too, but our error handling reads `__type` from the tree, so that change isn't free.
+- **Reading:** the Jackson reader streams. It pulls tokens from Jackson's parser as the shape codec asks for them, without building a `JsonNode` tree, and one reader object serves the whole document. ZIO Blocks' JSON parser builds a `DynamicValue` tree first (about 8.5 µs of its 16.8 on the large item), then our reader walks it (the other 8.3).
 - **Between the ZIO Blocks formats:** JSON, MessagePack and Avro are close; MessagePack's binary format gives no speed advantage through the bridge. YAML is 5–7 times slower than the others for reading.
 
 `AvroSchemaCodec` against Jackson and the ZIO Blocks Avro codec, from a separate run with two forks (same units):
@@ -875,14 +875,34 @@ The small payload is a Weather `GetForecastOutput`. The large one is a DynamoDB 
 | Format | Small read | Small write | Large read | Large write |
 |---|---|---|---|---|
 | **Avro, shape schema (`AvroSchemaCodec`)** | **0.31** | **0.60** | **9.7** | **4.3** |
-| Jackson `JsonCodec` | 1.21 | 0.74 | 19.9 | 6.0 |
+| Jackson `JsonCodec` (streaming reader) | 0.61 | 0.50 | 12.5 | 5.5 |
 | Avro, ZIO Blocks `DynamicValue` (`AvroCodec`) | 2.85 | 0.96 | 20.2 | 10.4 |
 
-It's the fastest codec here in all four columns. It reads about twice as fast as Jackson on the large item and four times as fast on the small one, and writes 20–30% faster. There are two reasons:
+It's the fastest codec here in all four columns: on the large item it reads in 9.7 µs against Jackson's 12.5, and on the small one in a half of Jackson's time. There are two reasons:
 - **It streams both ways.** There's no `JsonNode` or `DynamicValue` tree on either side.
 - **Avro has nothing to parse.** There are no field names to match and no quotes or escapes to scan, only varints and length-prefixed strings in a known order.
 
 The ±0.50 margin on its small write (0.60) means only "about as fast as Jackson" is safe to say there.
+
+#### What made the Jackson codec faster
+
+Measured on 2026-11-29 with the same benchmarks, before and after (µs per operation, one fork; a back-to-back run with two forks gave the same picture):
+
+| Jackson `JsonCodec` | Small read | Small write | Large read | Large write |
+|---|---|---|---|---|
+| Before: `readTree`, then walk the tree | 1.21 | 0.73 | 19.5 | 5.99 |
+| After | 0.61 | 0.50 | 12.5 | 5.5 |
+| Change | −50% | −32% | −36% | −8% |
+
+Four changes, in [JsonCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala) and [Schema.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Schema.scala):
+- **A streaming reader.** The parser's current token is always the first token of the value about to be read, and every read leaves it on that value's last token. So one reader serves the whole document, and after each member, element or entry, `skipChildren()` skips whatever the codec didn't read (an unknown member, or a null it only checked with `isNull`). Successful responses stream straight into the output type. An error body is still parsed as a tree, to find its code, and then read again into the error's shape; errors are rare, so parsing twice costs nothing that matters.
+- **The field-name index lives on the schema.** Each structure's members by JSON field name are a lazy `java.util.HashMap` on the target shape's `Schema`, built once. The old index was a `ConcurrentHashMap` keyed by schema, looked up on every `readStruct`, and it was the reader's largest single cost in the profile.
+- **Whole-second timestamps are written as integers.** `Instant`s with no fraction skip the `BigDecimal` arithmetic and string, which every epoch timestamp used to pay.
+- **Blobs are encoded in place.** Jackson's `writeBinary` writes base64 straight into its output buffer, from the blob's own array: no copy, no intermediate `String`. A decoded blob is wrapped without copying it.
+
+The writer also allocates its two writers (one for structure members, one for everything else) once per call, where they used to be `lazy val`s created per level. What's left on the large read is mostly building the immutable `Map[String, AttributeValue]`s the DynamoDB types use.
+
+Behaviour is the same, with one improvement: an integer too large for its type (`2147483648` for an `Integer`) used to be truncated silently, and is now a `SerializationException`. Thirteen tests in [JsonCodecSpec](../../modules/client-runtime/src/test/scala/smithy/scala/runtime/JsonCodecSpec.scala) cover skipping, nulls, error messages, invalid JSON, empty bodies, integer overflow, documents, timestamps and blobs.
 
 These numbers come from one JMH run on an Apple M1 with JDK 25: 3 warmup and 5 measured iterations of 1 second, in one fork. That's enough to rank the codecs but not to separate close results; Avro's write figures have a wide margin (±1.9 µs on 1.35). The benchmarks are in [CodecBench.scala](../../modules/bench/src/main/scala/smithy/scala/bench/CodecBench.scala): `ForecastBench` and `PutBench` per format, and `BridgeBench` for the bridge alone. Run them with:
 

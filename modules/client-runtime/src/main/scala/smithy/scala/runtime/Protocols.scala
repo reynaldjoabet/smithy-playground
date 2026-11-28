@@ -41,19 +41,19 @@ abstract class JsonRpcProtocolBase(service: ServiceInfo, settings: JsonSettings)
   /** Where this protocol puts the error code. */
   protected def errorCode(response: HttpResponse, body: JsonNode): Option[String]
 
-  def deserializeResponse[I, O](operation: Operation[I, O], response: HttpResponse): O = {
-    val tree = codec.readTree(response.body)
-    if (response.status >= 200 && response.status < 300) operation.readOutput(codec.reader(tree))
-    else throw toError(operation, response, tree)
-  }
+  /** A success streams straight into the output. An error is parsed twice: once as a tree, to find its code, then into its shape. */
+  def deserializeResponse[I, O](operation: Operation[I, O], response: HttpResponse): O =
+    if (response.status >= 200 && response.status < 300) codec.deserialize(response.body)(operation.readOutput)
+    else throw toError(operation, response)
 
-  private def toError[I, O](operation: Operation[I, O], response: HttpResponse, tree: JsonNode): ServiceException = {
+  private def toError[I, O](operation: Operation[I, O], response: HttpResponse): ServiceException = {
+    val tree = codec.readTree(response.body)
     val raw  = errorCode(response, tree).getOrElse(s"Http${response.status}")
     // Codes may carry extra data after ':' (awsJson), and may or may not include the namespace.
     val code = raw.takeWhile(_ != ':')
     val requestId = response.headers.get("x-amzn-RequestId").orElse(response.headers.get("x-amz-request-id"))
     val error = operation.errors.find(code) match {
-      case Some(t) => t.read(codec.reader(tree))
+      case Some(t) => codec.deserialize(response.body)(t.read)
       case None =>
         val message = Seq("message", "Message").map(tree.path).find(_.isString).map(_.stringValue).getOrElse("")
         new UnknownServiceException(ShapeId.parse(code).name, message, response.status)
