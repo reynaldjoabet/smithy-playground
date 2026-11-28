@@ -90,12 +90,13 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
     implicit val OptionA: Type[Option[A]]     = Types.Option[A]
     run[A, SchemaCodec[A]]("HearthCodec.derived") {
       val shared = Shared(ValDefsCache.mlocal, Type[A].as_??)
+      // The two bodies are derived with parTuple, not one after the other, so a type that fails both ways reports
+      // every error of both; identical messages are merged when they're rendered.
       for {
-        _      <- loadExtensionsOnce
-        write  <- writer[A](shared)
-        read   <- reader[A](shared)
-        absent <- absentOf[A]
-        cache  <- shared.cache.get
+        _               <- loadExtensionsOnce
+        (write, read)   <- writer[A](shared).parTuple(reader[A](shared))
+        absent          <- absentOf[A]
+        cache           <- shared.cache.get
       } yield cache.toValDefs.use { _ =>
         Expr.quote {
           smithy.scala.hearth.HearthCodec.instance[A](
@@ -135,9 +136,9 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
         macroName,
         infoRendering = if (log) RenderFrom(Log.Level.Info) else DontRender,
         errorRendering = if (log) RenderFrom(Log.Level.Info) else DontRender,
-        timeout = scala.concurrent.duration.FiniteDuration(30, java.util.concurrent.TimeUnit.SECONDS)
+        timeout = scala.concurrent.duration.FiniteDuration(timeoutSeconds.toLong, java.util.concurrent.TimeUnit.SECONDS)
       ) { (logs, errors) =>
-        val rendered = errors.toVector.map(_.getMessage).mkString("\n")
+        val rendered = errors.toVector.map(_.getMessage).distinct.mkString("\n")
         val hint = "See how it was derived with: import smithy.scala.hearth.debug.logDerivation, " +
           "or the scalac option -Xmacro-settings:smithy.scala.hearth.logDerivation=true"
         if (logs.nonEmpty) s"$macroName failed for ${Type.plainPrint[A]}:\n$rendered\nDerivation log:\n$logs\n$hint"
@@ -145,17 +146,36 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
       }
   }
 
+  /** This module's `-Xmacro-settings:smithy.scala.hearth.<key>=<value>` settings. */
+  private def setting(key: String): Option[hearth.data.Data] = for {
+    data   <- Environment.typedSettings.toOption
+    smithy <- data.get("smithy")
+    sc     <- smithy.get("scala")
+    scope  <- sc.get("hearth")
+    value  <- scope.get(key)
+  } yield value
+
+  /**
+    * The log is on with `import smithy.scala.hearth.debug.logDerivation`, or `logDerivation=true` for every expansion,
+    * or `logDerivation=File.scala:12` (or `File.scala:12:5`) for the one expansion at that position.
+    */
   private def shouldLogDerivation: Boolean = {
     implicit val LogT: Type[HearthCodec.LogDerivation] = Types.LogDerivation
     def imported = Expr.summonImplicit[HearthCodec.LogDerivation].isDefined
-    def setting = (for {
-      data   <- Environment.typedSettings.toOption
-      smithy <- data.get("smithy")
-      sc     <- smithy.get("scala")
-      scope  <- sc.get("hearth")
-      flag   <- scope.get("logDerivation").flatMap(_.asBoolean)
-    } yield flag).getOrElse(false)
-    imported || setting
+    def configured = setting("logDerivation").exists { value =>
+      value.asBoolean.getOrElse(value.asString.exists(Environment.isExpandedAt))
+    }
+    imported || configured
+  }
+
+  /** `timeout=<seconds>`: how long one expansion may take. Big services on a loaded CI machine need more than 30 s. */
+  private def timeoutSeconds: Int = setting("timeout") match {
+    case None => 30
+    case Some(value) =>
+      value.asInt.orElse(value.asString.flatMap(_.toIntOption)).filter(_ > 0).getOrElse {
+        Environment.reportWarn(s"smithy.scala.hearth.timeout: expected a positive number of seconds, got $value; using 30")
+        30
+      }
   }
 
   private var extensionsLoaded = false
@@ -356,11 +376,33 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
     */
   private def writeValueType[B: Type](shared: Shared, w: Expr[ShapeWriter], s: Expr[Schema], v: Expr[B]): Attempt[Expr[Unit]] =
     Type[B] match {
+      case _ if Type.isNamedTuple[B] => MIO.pure(Left("a named tuple, not a value type"))
       case IsValueType(isValueType) =>
         import isValueType.Underlying as Inner
-        writer[Inner](shared).map(write => Right(write(w, s, isValueType.value.unwrap(v))))
+        implicit val UnitT: Type[Unit] = Types.Unit
+        writer[Inner](shared).map { write =>
+          val written = write(w, s, isValueType.value.unwrap(v))
+          // A Java boxed primitive can be null, which is written as null instead of failing to unwrap.
+          Right(
+            if (isJavaBoxed[B])
+              Expr.quote(if (Expr.splice(v).asInstanceOf[AnyRef] eq null) Expr.splice(w).writeNull(Expr.splice(s)) else Expr.splice(written))
+            else written
+          )
+        }
       case _ => MIO.pure(Left("not a value type"))
     }
+
+  /** The eight `java.lang` boxes: value types in Hearth, but nullable, unlike `AnyVal`s. */
+  private lazy val javaBoxed: List[??] = List(
+    Type.of[java.lang.Boolean].as_??, Type.of[java.lang.Byte].as_??, Type.of[java.lang.Short].as_??,
+    Type.of[java.lang.Integer].as_??, Type.of[java.lang.Long].as_??, Type.of[java.lang.Float].as_??,
+    Type.of[java.lang.Double].as_??, Type.of[java.lang.Character].as_??
+  )
+
+  private def isJavaBoxed[B: Type]: Boolean = javaBoxed.exists { boxed =>
+    import boxed.Underlying as Boxed
+    Type[B] =:= Type[Boxed]
+  }
 
   /**
     * Reads the wrapped value, then wraps it. A smart constructor (`Either[String, B]`) that rejects the value is a
@@ -368,13 +410,20 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
     */
   private def readValueType[B: Type](shared: Shared, r: Expr[ShapeReader], s: Expr[Schema]): Attempt[Expr[B]] =
     Type[B] match {
+      case _ if Type.isNamedTuple[B] => MIO.pure(Left("a named tuple, not a value type"))
       case IsValueType(isValueType) =>
         import isValueType.Underlying as Inner
         val wrap = isValueType.value.wrap
         Log.info(s"${Type.prettyPrint[B]} wraps ${Type.prettyPrint[Inner]} with ${wrap.getClass.getSimpleName}") >>
         (wrap match {
           case CtorLikeOf.PlainValue(ctor, _) =>
-            reader[Inner](shared).map(read => Right(ctor(read(r, s))))
+            reader[Inner](shared).map { read =>
+              val wrapped = ctor(read(r, s))
+              Right(
+                if (isJavaBoxed[B]) Expr.quote(if (Expr.splice(r).isNull) null.asInstanceOf[B] else Expr.splice(wrapped))
+                else wrapped
+              )
+            }
           case CtorLikeOf.EitherStringOrValue(ctor, _) =>
             implicit val EitherT: Type[Either[String, B]] = Type.of[Either[String, B]]
             reader[Inner](shared).map { read =>
@@ -646,8 +695,10 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
   }
 
   /**
-    * A member the input leaves out: its default value; `None` for an Option; an empty collection; a simple type's
-    * zero (Smithy's error correction); a provided codec's own `absent`; else a SerializationException naming it.
+    * A member the input leaves out: its default value; `null` for a Java boxed primitive; `None` for an Option; an
+    * empty collection; a simple type's zero (Smithy's error correction); a provided codec's own `absent`; else a
+    * SerializationException naming it. A value type such as `RoomName(value: String)` gets no zero: wrapping `""`
+    * could break its invariant, and a smart constructor could reject it.
     */
   private def missingValue[F: Type](shared: Shared, param: Parameter): MIO[Expr[Schema] => Expr[F]] = {
     val default: Option[Expr[F]] =
@@ -673,6 +724,8 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
       case Some(d) => MIO.pure(_ => d)
       case None =>
         (Type[F], simple[F]) match {
+          // A structure reads a null member as absent (Smithy's rule), so a boxed primitive's null comes back here.
+          case _ if isJavaBoxed[F]     => MIO.pure(_ => Expr.quote(null.asInstanceOf[F]))
           case (IsOption(isOption), _) => MIO.pure(_ => isOption.value.empty)
           case (_, Some(simpleType))   => MIO.pure(_ => simpleType.zero)
           case (IsCollection(isCollection), _) =>

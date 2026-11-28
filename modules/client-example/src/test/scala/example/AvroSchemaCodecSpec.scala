@@ -77,7 +77,7 @@ class AvroSchemaCodecSpec extends munit.FunSuite {
     // AttributeValue_M.value is a map of AttributeValue: the same record, by name.
     assert(member.getTypes.get(6).getField("value").schema().getValueType eq av)
     // The schema is valid Avro: it survives a print and parse.
-    assertEquals(new AvroSchema.Parser().parse(av.toString(true)), av)
+    assertEquals(new AvroSchema.Parser().parse(org.apache.avro.SchemaFormatter.format("json/pretty", av)), av)
   }
 
   test("Apache Avro's generic reader reads what we write") {

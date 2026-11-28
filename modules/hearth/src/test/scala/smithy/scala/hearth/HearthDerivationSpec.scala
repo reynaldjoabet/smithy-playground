@@ -40,6 +40,13 @@ class HearthDerivationSpec extends munit.FunSuite {
     assertEquals(e.getMessage, "Invalid value for test#Booking$iban: an IBAN starts with two letters")
   }
 
+  test("a Java boxed primitive is a value type that keeps its null") {
+    assertEquals(write(Meter(java.lang.Integer.valueOf(7))), """{"reading":7}""")
+    assertEquals(write(Meter(null)), """{"reading":null}""")
+    assertEquals(read[Meter]("""{"reading":null}""").reading, null)
+    assertEquals(read[Meter]("""{"reading":7}""").reading, java.lang.Integer.valueOf(7))
+  }
+
   test("every unsupported field is reported at once, with the reasons and how to see the derivation log") {
     val errors = compileErrors(
       """smithy.scala.hearth.HearthCodec.derived[smithy.scala.hearth.HearthDerivationSpec.Unsupported](smithy.scala.runtime.Prelude.Unit)"""
@@ -48,6 +55,8 @@ class HearthDerivationSpec extends munit.FunSuite {
     assert(errors.contains("Smithy maps have String keys, but this one has scala.Int"), errors)
     assert(errors.contains("No rule could derive a codec for java.util.UUID"), errors)
     assert(errors.contains("import smithy.scala.hearth.debug.logDerivation"), errors)
+    // Writing and reading are derived side by side and both fail on UUID; the report says it once.
+    assertEquals("No rule could derive a codec for java.util.UUID".r.findAllIn(errors).size, 1, errors)
   }
 }
 
@@ -80,6 +89,13 @@ object HearthDerivationSpec {
   }
 
   final case class Unsupported(byNumber: Map[Int, String], id: java.util.UUID)
+
+  final case class Meter(reading: java.lang.Integer)
+  object Meter {
+    lazy val schema: Schema =
+      Schema.aggregate(ShapeId("test", "Meter"), ShapeType.Structure)(MemberDef("reading", () => Prelude.Integer))
+    given codec: SchemaCodec[Meter] = HearthCodec.derived[Meter](schema)
+  }
 
   final case class RoomName(value: String) extends AnyVal
 
