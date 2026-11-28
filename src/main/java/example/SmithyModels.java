@@ -1,8 +1,8 @@
 package example;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -14,7 +14,7 @@ import java.util.*;
  * directory.
  */
 public final class SmithyModels {
-	private static final ObjectMapper MAPPER = new ObjectMapper();
+	private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
 	private SmithyModels() {
 	}
@@ -124,7 +124,7 @@ public final class SmithyModels {
 	public static ServiceModel parseModel(Path path) throws IOException {
 		JsonNode root = MAPPER.readTree(Files.readString(path));
 
-		String smithyVersion = Optional.ofNullable(root.get("smithy")).map(JsonNode::asText).orElse("unknown");
+		String smithyVersion = Optional.ofNullable(root.get("smithy")).map(JsonNode::asString).orElse("unknown");
 		if (!smithyVersion.startsWith("2.")) {
 			throw new IllegalArgumentException("Unsupported Smithy version: " + smithyVersion);
 		}
@@ -138,13 +138,13 @@ public final class SmithyModels {
 		String serviceName = "";
 		List<String> operationTargets = new ArrayList<>();
 
-		Iterator<Map.Entry<String, JsonNode>> shapesIter = shapesNode.fields();
+		Iterator<Map.Entry<String, JsonNode>> shapesIter = shapesNode.properties().iterator();
 		while (shapesIter.hasNext()) {
 			Map.Entry<String, JsonNode> shapeEntry = shapesIter.next();
 			String shapeId = shapeEntry.getKey();
 			JsonNode shapeDef = shapeEntry.getValue();
 
-			String type = Optional.ofNullable(shapeDef.get("type")).map(JsonNode::asText).orElse(null);
+			String type = Optional.ofNullable(shapeDef.get("type")).map(JsonNode::asString).orElse(null);
 			if ("service".equals(type)) {
 				serviceName = shapeId.contains("#") ? shapeId.substring(0, shapeId.indexOf('#')) : shapeId;
 
@@ -152,8 +152,8 @@ public final class SmithyModels {
 				if (ops != null && ops.isArray()) {
 					for (JsonNode op : ops) {
 						JsonNode target = op.get("target");
-						if (target != null && target.isTextual()) {
-							operationTargets.add(target.asText());
+						if (target != null && target.isString()) {
+							operationTargets.add(target.asString());
 						}
 					}
 				}
@@ -167,12 +167,12 @@ public final class SmithyModels {
 
 		// Parse shapes (kept raw as Shape objects).
 		Map<String, Shape> shapes = new HashMap<>();
-		Iterator<Map.Entry<String, JsonNode>> allShapes = shapesNode.fields();
+		Iterator<Map.Entry<String, JsonNode>> allShapes = shapesNode.properties().iterator();
 		while (allShapes.hasNext()) {
 			Map.Entry<String, JsonNode> shapeEntry = allShapes.next();
 			String shapeId = shapeEntry.getKey();
 			JsonNode def = shapeEntry.getValue();
-			String type = Optional.ofNullable(def.get("type")).map(JsonNode::asText).orElse(null);
+			String type = Optional.ofNullable(def.get("type")).map(JsonNode::asString).orElse(null);
 			if (type == null)
 				continue;
 
@@ -190,18 +190,18 @@ public final class SmithyModels {
 			String name = target.contains("#") ? target.substring(target.lastIndexOf('#') + 1) : target;
 
 			String inputShape = Optional.ofNullable(opDef.get("input")).map(n -> n.get("target"))
-					.filter(JsonNode::isTextual).map(JsonNode::asText).orElse(null);
+					.filter(JsonNode::isString).map(JsonNode::asString).orElse(null);
 
 			String outputShape = Optional.ofNullable(opDef.get("output")).map(n -> n.get("target"))
-					.filter(JsonNode::isTextual).map(JsonNode::asText).orElse(null);
+					.filter(JsonNode::isString).map(JsonNode::asString).orElse(null);
 
 			List<String> errorShapes = new ArrayList<>();
 			JsonNode errors = opDef.get("errors");
 			if (errors != null && errors.isArray()) {
 				for (JsonNode err : errors) {
 					JsonNode t = err.get("target");
-					if (t != null && t.isTextual())
-						errorShapes.add(t.asText());
+					if (t != null && t.isString())
+						errorShapes.add(t.asString());
 				}
 			}
 
@@ -213,11 +213,11 @@ public final class SmithyModels {
 			if (traits != null && traits.isObject()) {
 				JsonNode http = traits.get("smithy.api#http");
 				if (http != null && http.isObject()) {
-					if (http.get("method") != null && http.get("method").isTextual()) {
-						httpMethod = http.get("method").asText();
+					if (http.get("method") != null && http.get("method").isString()) {
+						httpMethod = http.get("method").asString();
 					}
-					if (http.get("uri") != null && http.get("uri").isTextual()) {
-						httpUri = http.get("uri").asText();
+					if (http.get("uri") != null && http.get("uri").isString()) {
+						httpUri = http.get("uri").asString();
 					}
 					if (http.get("code") != null && http.get("code").canConvertToInt()) {
 						httpCode = http.get("code").asInt();

@@ -5,15 +5,15 @@ import java.nio.file.Paths
 
 import scala.io.Source
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
+import tools.jackson.databind.json.JsonMapper
+import tools.jackson.databind.JsonNode
 
 object Smithy {
 
   println("Smithy is running!")
 
   // Load all AWS service models from src/main/resources/models/
-  val mapper     = new ObjectMapper()
+  val mapper     = JsonMapper.builder().build()
   val modelsPath = Paths.get("src/main/resources/models")
 
   if (Files.exists(modelsPath)) {

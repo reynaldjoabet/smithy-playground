@@ -42,10 +42,11 @@ object SmithyToScalaCodegen {
 
   private def parseJson(json: String): SmithyModel = {
     try {
-      import com.fasterxml.jackson.databind.{ObjectMapper, JsonNode}
+      import tools.jackson.databind.JsonNode
+      import tools.jackson.databind.json.JsonMapper
       import scala.jdk.CollectionConverters.*
 
-      val mapper               = new ObjectMapper()
+      val mapper               = JsonMapper.builder().build()
       val root: JsonNode       = mapper.readTree(json)
       val shapesNode: JsonNode = root.get("shapes")
 
@@ -57,7 +58,7 @@ object SmithyToScalaCodegen {
             .foldLeft(Map.empty[String, Shape]) { (acc, entry) =>
               val id                = entry.getKey()
               val shapeNode         = entry.getValue()
-              val shapeType: String = shapeNode.get("type").asText()
+              val shapeType: String = shapeNode.get("type").asString()
 
               val members: Map[String, Member] = if (shapeNode.has("members")) {
                 shapeNode
@@ -67,7 +68,7 @@ object SmithyToScalaCodegen {
                   .foldLeft(Map.empty[String, Member]) { (memberAcc, memberEntry) =>
                     val name              = memberEntry.getKey()
                     val memberNode        = memberEntry.getValue()
-                    val target: String    = memberNode.get("target").asText()
+                    val target: String    = memberNode.get("target").asString()
                     val required: Boolean = memberNode.has(
                       "required"
                     ) && memberNode.get("required").asBoolean()
@@ -86,7 +87,7 @@ object SmithyToScalaCodegen {
                     .foldLeft(Map.empty[String, EnumValue]) { (valueAcc, valueEntry) =>
                       val name           = valueEntry.getKey()
                       val valueNode      = valueEntry.getValue()
-                      val target: String = valueNode.get("target").asText()
+                      val target: String = valueNode.get("target").asString()
                       valueAcc + (name -> EnumValue(target))
                     }
                 } else {
@@ -94,7 +95,7 @@ object SmithyToScalaCodegen {
                 }
 
               val member: Option[String] = if (shapeNode.has("member")) {
-                Option(shapeNode.get("member").get("target").asText())
+                Option(shapeNode.get("member").get("target").asString())
               } else {
                 None
               }

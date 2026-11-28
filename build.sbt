@@ -24,10 +24,6 @@ Global / onChangedBuildSource := ReloadOnSourceChanges
 val smithyVersion = "1.75.1"
 
 val commonDependencies: Seq[ModuleID] = Seq(
-  "com.fasterxml.jackson.core"    % "jackson-databind"     % "2.23.0",
-  "com.fasterxml.jackson.core"    % "jackson-core"         % "2.23.0",
-  "com.fasterxml.jackson.core"    % "jackson-annotations"  % "2.23",
-  "com.fasterxml.jackson.module" %% "jackson-module-scala" % "2.23.0",
   // Smithy core
   "software.amazon.smithy" % "smithy-model"         % smithyVersion,
   "software.amazon.smithy" % "smithy-codegen-core"  % smithyVersion,
