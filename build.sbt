@@ -203,7 +203,12 @@ lazy val clientHearth = project
       "com.kubuszok" %% "hearth" % hearthVersion,
       // Cross Quotes: Expr.quote / Expr.splice keep the Quotes context right inside Hearth's builders.
       compilerPlugin("com.kubuszok" % "hearth-cross-quotes_3" % hearthVersion),
-      munit % Test
+      munit % Test,
+      // Kindlings' integrations are Hearth macro extensions: on the classpath, HearthCodec.derived handles Iron
+      // refined types (IsValueType) and cats' NonEmptyList/Chain (IsCollection) with no change to the derivation.
+      // KindlingsIntegrationSpec checks it. Test scope: users add the integration they want themselves.
+      "com.kubuszok" %% "kindlings-iron-integration" % kindlingsVersion % Test,
+      "com.kubuszok" %% "kindlings-cats-integration" % kindlingsVersion % Test
     )
   )
 

@@ -41,8 +41,9 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
     final case class UnsupportedMapKey(tpe: String, key: String) extends DerivationError {
       def message: String = s"$tpe: Smithy maps have String keys, but this one has $key"
     }
-    final case class UnsupportedCollection(tpe: String, built: String) extends DerivationError {
-      def message: String = s"$tpe: its builder produces $built, which is not a $tpe"
+    final case class UnsupportedCollection(tpe: String, build: String) extends DerivationError {
+      def message: String =
+        s"$tpe: a collection is built through a plain constructor or one returning Either[String, _], not $build"
     }
     final case class UnsupportedUnionCase(union: String, caseName: String) extends DerivationError {
       def message: String =
@@ -529,9 +530,9 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
       case IsCollection(isCollection) =>
         import isCollection.Underlying as Item
         import isCollection.value.CtorResult
-        if (!(Type[CtorResult] <:< Type[B]))
-          MIO.fail(DerivationError.UnsupportedCollection(Type.plainPrint[B], Type.plainPrint[CtorResult]))
-        else {
+        finishCollection[Item, CtorResult, B](isCollection.value.build, s) match {
+        case Left(error) => MIO.fail(error)
+        case Right(finish) =>
           val factory = isCollection.value.factory
           isCollection.value.asMap match {
             case Some(isMap) =>
@@ -551,7 +552,7 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
                         Expr.quote(b.addOne(Expr.splice(entry(Expr.quote(k), none))): Unit)
                       })
                     }
-                    b.result().asInstanceOf[B]
+                    Expr.splice(finish(Expr.quote(b)))
                   })
                 }
             case None =>
@@ -563,13 +564,36 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
                     if (!er.isNull) b.addOne(Expr.splice(read(Expr.quote(er), Expr.quote(m)))): Unit
                     else Expr.splice(nullElement[Item].fold(Expr.quote(()))(none => Expr.quote(b.addOne(Expr.splice(none)): Unit)))
                   }
-                  b.result().asInstanceOf[B]
+                  Expr.splice(finish(Expr.quote(b)))
                 })
               }
           }
         }
       case _ => MIO.pure(Left("not a collection"))
     }
+  }
+
+  /**
+    * Turns a filled builder into the collection, through Hearth's `build` for that collection type: a plain
+    * constructor (`List`, `Vector`, `Map`, ...), or a validating one returning `Either[String, B]` (cats'
+    * `NonEmptyList` refuses an empty list), whose `Left` is a `SerializationException` naming the member.
+    */
+  private def finishCollection[Item: Type, R: Type, B: Type](
+      build: CtorLikeOf[scala.collection.mutable.Builder[Item, R], B],
+      s: Expr[Schema]
+  ): Either[DerivationError, Expr[scala.collection.mutable.Builder[Item, R]] => Expr[B]] = build match {
+    case CtorLikeOf.PlainValue(ctor, _) => Right(ctor)
+    case CtorLikeOf.EitherStringOrValue(ctor, _) =>
+      implicit val EitherT: Type[Either[String, B]] = Type.of[Either[String, B]]
+      Right(builder =>
+        Expr.quote {
+          Expr.splice(ctor(builder)) match {
+            case Right(value)  => value
+            case Left(message) => smithy.scala.hearth.HearthCodec.invalidValue(Expr.splice(s), message)
+          }
+        }
+      )
+    case other => Left(DerivationError.UnsupportedCollection(Type.plainPrint[B], other.getClass.getSimpleName))
   }
 
   // ------------------------------------------------------------------------------------------------ structures
@@ -732,7 +756,11 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
             import isCollection.Underlying as Item
             import isCollection.value.CtorResult
             val factory = isCollection.value.factory
-            MIO.pure(_ => Expr.quote(Expr.splice(factory).newBuilder.result().asInstanceOf[F]))
+            // An empty collection, when the type can be empty; a NonEmptyList can't, so it's reported missing.
+            isCollection.value.build match {
+              case CtorLikeOf.PlainValue(ctor, _) => MIO.pure(_ => ctor(Expr.quote(Expr.splice(factory).newBuilder)))
+              case _                              => MIO.pure(fail)
+            }
           case _ =>
             provided[F](shared).map {
               case Some(codec) => member => Expr.quote(Expr.splice(codec).absent.getOrElse(Expr.splice(fail(member))))

@@ -1405,7 +1405,7 @@ The details:
   1. a codec someone provides (`Expr.summonImplicitIgnoring`);
   2. a Smithy simple type, written with a direct call such as `w.writeString(member, value)`;
   3. an Option (`IsOption`);
-  4. a list or a map (`IsCollection` and `IsMapOf`, whose builders also do the reading);
+  4. a list or a map (`IsCollection` and `IsMapOf`): elements are added to the collection's builder, and the builder becomes the collection through Hearth's `build` for that type. That is a plain constructor for `List`, `Vector` or `Map`, or a validating one: cats' `NonEmptyList` refuses an empty list with a `SerializationException` naming the member, and a missing one is reported missing instead of becoming empty;
   5. a value type (`IsValueType`): an `AnyVal` class, a Scala 3 opaque type, a Java boxed primitive, or a type a Hearth extension on the classpath recognises. It's written as the value it wraps. Reading wraps the value with the type's constructor; a smart constructor returning `Either[String, A]` validates while reading, and its `Left` becomes a `SerializationException` naming the member;
   6. a structure (`CaseClass`, with `caseFieldValuesAt` to write and `parConstruct` to build);
   7. a union (`Enum.parMatchOn`).
@@ -1429,6 +1429,7 @@ The details:
 - **Writes and reads are direct calls**, with no `productElement`, no `Array[Any]` and no casts.
 - **Users can override a field type.** [HearthDerivationSpec](../../modules/hearth/src/test/scala/smithy/scala/hearth/HearthDerivationSpec.scala) gives `Celsius` its own codec (written as `"21.5C"`), and the derived `Reading` codec uses it.
 - **Value types are written as what they wrap.** In the same spec, `RoomName(value: String) extends AnyVal` and `opaque type Seats = Int` are written as `"hall"` and `12`, not as `{"value": ...}`, and `opaque type Iban = String` with a validating `Iban.from(text): Either[String, Iban]` rejects bad input on read: `Invalid value for test#Booking$iban: an IBAN starts with two letters`. Chimney handles value types the same way, through Hearth's `IsValueType`.
+- **Libraries plug in without changes here.** Hearth extensions on the classpath add types to `IsValueType` and `IsCollection`, and the derivation picks them up. [KindlingsIntegrationSpec](../../modules/hearth/src/test/scala/smithy/scala/hearth/KindlingsIntegrationSpec.scala) puts two [Kindlings](https://github.com/kubuszok/kindlings) integrations on the test classpath: an Iron refined type (`String :| MinLength[3]`) is written as a string and checked on read, and a cats `NonEmptyList` is a list that can't be empty. Kindlings also has integrations for Neotype, Newtype and Refined.
 - **Recursive case classes need nothing special.** `case class Tree(name: String, children: List[Tree])` derives as is, and round-trips.
 - **Errors arrive all at once**, each with its reason:
 
