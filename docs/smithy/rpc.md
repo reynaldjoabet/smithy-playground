@@ -40,7 +40,9 @@ Two things follow from the grid:
 
 ## The ways services communicate
 
-The same choices, seen as concrete mechanisms:
+![Synchronous communication (immediate, response-based interactions such as HTTP and gRPC) and asynchronous communication (flexible, non-immediate interactions over messaging protocols such as Kafka) around the services they connect](images/sync-vs-async.png)
+
+The two halves of that picture are the "does the caller wait?" axis: on the synchronous side the caller gets its answer in the same interaction (HTTP, gRPC); on the asynchronous side a broker such as Kafka carries messages and the answer, if any, comes later. The same choices, seen as concrete mechanisms:
 
 | Style | How it works | Does the caller wait? | Must the other side be up? | Examples |
 |---|---|---|---|---|
