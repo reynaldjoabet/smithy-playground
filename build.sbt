@@ -84,11 +84,41 @@ val zioBlocks = Seq(
   "dev.zio" %% "zio-blocks-schema-yaml"        % zioBlocksVersion
 )
 
+// Kindlings (https://github.com/kubuszok/kindlings): type class derivations built on Hearth.
+val kindlingsVersion = "0.4.0"
+
+val kindlings = Seq(
+  // derivations
+  "com.kubuszok" %% "kindlings-avro-derivation"         % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-cats-derivation"         % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-cats-tagless-derivation" % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-circe-derivation"        % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-diff-derivation"         % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-fast-show-pretty"        % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-jsoniter-derivation"     % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-pureconfig-derivation"   % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-scalacheck-derivation"   % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-sconfig-derivation"      % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-tapir-schema-derivation" % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-ubjson-derivation"       % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-yaml-derivation"         % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-xml-derivation"          % kindlingsVersion,
+  // integrations
+  "com.kubuszok" %% "kindlings-cats-integration"    % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-iron-integration"    % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-neotype-integration" % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-newtype-integration" % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-refined-integration" % kindlingsVersion,
+  // extra
+  "com.kubuszok" %% "kindlings-jsoniter-json"          % kindlingsVersion,
+  "com.kubuszok" %% "kindlings-tapir-openapi-jsoniter" % kindlingsVersion
+)
+
 lazy val root = rootProject
   .settings(
     name                 := "smithy-playground",
     libraryDependencies  += munit % Test,
-    libraryDependencies ++= commonDependencies ++ jackson ++ fory ++ zioBlocks
+    libraryDependencies ++= commonDependencies ++ jackson ++ fory ++ zioBlocks ++ kindlings
   )
 
 // ---------------------------------------------------------------------------------------------
