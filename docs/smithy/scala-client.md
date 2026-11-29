@@ -11,6 +11,7 @@ This playground includes a small Smithy client generator for Scala 3, built the 
 | `clientBench` | [modules/bench](../../modules/bench) | JMH benchmarks (sbt-jmh): Jackson's `JsonCodec` against the ZIO Blocks codecs ([results](#speed-jackson-against-zio-blocks)). |
 | `clientExample` | [modules/client-example](../../modules/client-example) | Generated SQS and DynamoDB (`awsJson1_0`), KMS, Secrets Manager and Cognito Identity Provider (`awsJson1_1`), Weather (`rpcv2Json`), and Notes (`rpcv2Json`, written in Smithy IDL 2.1) clients, with codecs derived by Hearth (the default), and tests that run them against a local HTTP server. `EmulatorDemo` runs SQS, DynamoDB, Secrets Manager and Cognito against the AWS emulator (`runMain example.EmulatorDemo secretsmanager cognito`). Its tests also hold Mirror-derived copies of the DynamoDB and Weather clients (`example.mirror.*`). |
 | `clientHearth` | [modules/hearth](../../modules/hearth) | The [Hearth derivation](#the-hearth-derivation-the-default) that generated code uses by default. |
+| `clientProtocolTests` | [modules/protocol-tests](../../modules/protocol-tests) | Clients generated for Smithy's protocol compliance test services (restJson1, rpcv2Cbor), and the specs that run every client test case against them ([below](#protocol-compliance-tests)). |
 
 Like aws-sdk-go-v2, the generated code is written into the source tree rather than generated during the build, so it can be read and reviewed. Regenerate it with:
 
@@ -27,14 +28,14 @@ The script runs `sbt --client "clientCodegen/runMain smithy.scala.codegen.Main <
 | Schemas | [Schema.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Schema.scala) | `Schema` carries a shape's id, type, members and runtime traits. A member is a schema too; its target is a thunk, so recursive shapes such as DynamoDB's `AttributeValue` work. |
 | Serde interfaces | [Serde.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Serde.scala) | `ShapeWriter` and `ShapeReader`: format-neutral calls such as `writeString(memberSchema, value)`. Nothing above the codec sees a format. |
 | Shape codecs | [ShapeCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/ShapeCodec.scala), [Defaults.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Defaults.scala) | `ShapeCodec[A]` walks one Scala type with those calls. Primitives, `Option`, `List` and `Map` are givens; structures, unions and enum values are derived at compile time (see [below](#scala-3-features-in-use)). |
-| Codec | [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) | [JsonCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala) is the implemented one: `JsonSettings` says whether to honour `@jsonName` and `@timestampFormat`, because protocols differ on that. `XmlCodec`, `FormUrlCodec`, `CborCodec` and `ProtobufCodec` are placeholders behind the same `Codec` trait. Each documents the traits and rules it would follow, and fails with `CodecNotImplemented` if used. ZIO Blocks' own JSON, MessagePack, Avro, YAML and Thrift go through ZIO Blocks ([below](#other-formats-through-zio-blocks)). |
-| Protocols | [Protocols.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Protocols.scala) | `AwsJsonProtocol` (`X-Amz-Target`, `application/x-amz-json-1.0`) and `RpcV2JsonProtocol` (`/service/<S>/operation/<O>`, `Smithy-Protocol: rpc-v2-json`). Both share the error handling: find the code, look it up in the `TypeRegistry`, let the codec fill the error. |
+| Codec | [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) | [JsonCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala) and [CborCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/CborCodec.scala) are the implemented ones, both streaming on Jackson 3. `JsonSettings` says whether to honour `@jsonName` and `@timestampFormat`, because protocols differ on that. `XmlCodec`, `FormUrlCodec` and `ProtobufCodec` are placeholders behind the same `Codec` trait. Each documents the traits and rules it would follow, and fails with `CodecNotImplemented` if used. ZIO Blocks' own JSON, MessagePack, Avro, YAML and Thrift go through ZIO Blocks ([below](#other-formats-through-zio-blocks)). |
+| Protocols | [Protocols.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Protocols.scala), [HttpBindings.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/HttpBindings.scala) | `AwsJsonProtocol` (`X-Amz-Target`, `application/x-amz-json-1.0`); `RpcV2JsonProtocol` and `RpcV2CborProtocol` (`/service/<S>/operation/<O>`, `Smithy-Protocol: rpc-v2-json` or `rpc-v2-cbor`); `RestJson1Protocol`, which puts each member where its HTTP binding trait says ([below](#restjson1-http-bindings)). All share the error handling: find the code, look it up in the `TypeRegistry` (or by `@httpError` status), let the codec fill the error. `@endpoint` host prefixes apply in all of them. Checked against Smithy's protocol compliance tests ([below](#protocol-compliance-tests)). |
 | Errors | [Operation.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Operation.scala) | `ServiceException` (generated errors extend it), `UnknownServiceException`, `TypeRegistry.of[E1 *: E2 *: EmptyTuple]`, and `Operation.of[I, O]`, which bundles one operation's codecs, errors and auth schemes. |
 | Auth | [Auth.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Auth.scala) | `CredentialsProvider` (the identity resolver) and `SigV4`, checked against cases from the AWS SigV4 test suite. |
 | Transport | [Http.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Http.scala) | `HttpTransport`, with `JavaHttpTransport` on `java.net.http`. It can take an `SSLContext`, for example one that trusts the AWS Emulator's certificate. |
 | Pipeline | [Pipeline.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Pipeline.scala) | `ClientPipeline.invoke`: resolve the endpoint and serialize once, then per attempt run interceptors, sign, send and deserialize, inside the retry loop. Also `RetryStrategy`, `Interceptor` and `Paginator`. |
 
-The protocol is chosen from the service's protocol trait when the client is generated, and the same generated shapes would work with any other JSON protocol. Adding `restJson1` would mean a new class in `Protocols.scala` that reads the HTTP binding traits; the generator would only need to add those traits to the runtime traits it copies into schemas.
+The protocol is chosen from the service's protocol trait when the client is generated, and the same generated shapes work with any protocol. `restJson1` is a class that reads the HTTP binding traits ([below](#restjson1-http-bindings)); the generator only copies those traits into the schemas, as restJson1's `@protocolDefinition` lists them.
 
 ## Schema, shape codec and format codec
 
@@ -225,14 +226,14 @@ def forService(service: ServiceInfo): ClientProtocol = service.protocol match {
   case ProtocolInfo.AwsJson1_0 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_0)
   case ProtocolInfo.AwsJson1_1 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_1)
   case ProtocolInfo.RpcV2Json  => new RpcV2JsonProtocol(service)
-  case other =>                   // RestJson1, RestXml, AwsQuery, Ec2Query, RpcV2Cbor, JsonRpc, OAuthFormJson
+  case ProtocolInfo.RpcV2Cbor  => new RpcV2CborProtocol(service)
+  case ProtocolInfo.RestJson1  => new RestJson1Protocol
+  case other =>                   // RestXml, AwsQuery, Ec2Query, JsonRpc, OAuthFormJson
     throw new UnsupportedOperationException(s"${service.id}: the ${other.traitId} protocol isn't implemented in this runtime")
 }
 
-abstract class JsonRpcProtocolBase(service: ServiceInfo, settings: JsonSettings) extends ClientProtocol {
-  protected val codec = new JsonCodec(settings)
-  ...
-}
+/** awsJson and the rpcv2 protocols: a body in one format, and an error code to find inside it. */
+abstract class RpcProtocolBase(protected val codec: TreeCodec) extends ClientProtocol { ... }
 ```
 
 Each `ProtocolInfo` case carries its trait's shape id, declared once in [Operation.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Operation.scala):
@@ -250,8 +251,8 @@ enum ProtocolInfo(val traitId: String) derives CanEqual {
 The implemented protocol classes report it as their `id` (`AwsJsonProtocol` takes the case itself, typed as `AwsJson1_0.type | AwsJson1_1.type`, so it can't be handed any other protocol), and the fallback names it in its error. There's one case per trait rather than `AwsJson(version: String)`, so a version that doesn't exist, such as `"1.2"`, can't be written.
 
 So the protocol decides two things:
-- **Which format codec.** It's JSON for awsJson and rpcv2Json. It would be CBOR for `rpcv2Cbor` and XML for `restXml`.
-- **That codec's settings.** awsJson honours `@timestampFormat` and ignores `@jsonName`; rpcv2Json ignores both.
+- **Which format codec.** It's JSON for awsJson, rpcv2Json and restJson1, and CBOR for `rpcv2Cbor`. It would be XML for `restXml`.
+- **That codec's settings.** awsJson honours `@timestampFormat` and ignores `@jsonName`; rpcv2Json ignores both; restJson1 honours both.
 
 That's how SQS (`awsJson1_0`) and Weather (`rpcv2Json`) both use `JsonCodec` and still write timestamps differently.
 
@@ -262,9 +263,11 @@ That's how SQS (`awsJson1_0`) and Weather (`rpcv2Json`) both use `JsonCodec` and
 
    ```scala
    final class AwsJsonProtocol(...)
-       extends JsonRpcProtocolBase(service, JsonSettings(useJsonName = false, useTimestampFormat = true))
+       extends RpcProtocolBase(new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = true)))
    final class RpcV2JsonProtocol(...)
-       extends JsonRpcProtocolBase(service, JsonSettings(useJsonName = false, useTimestampFormat = false))
+       extends RpcV2Protocol(service, new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = false)), "rpc-v2-json")
+   final class RestJson1Protocol
+       extends HttpBindingProtocol(new JsonCodec(JsonSettings(useJsonName = true, useTimestampFormat = true)))
 
    // in JsonCodec: the field name, and the timestamp format
    if (settings.useJsonName) member.traitValue(Traits.JsonName).getOrElse(member.memberName)
@@ -288,16 +291,22 @@ That's how SQS (`awsJson1_0`) and Weather (`rpcv2Json`) both use `JsonCodec` and
    | Where the error code is | the `X-Amzn-Errortype` header, else `__type`, else `code` | `__type` only |
 
 ```text
-@awsJson1_0 ─► ProtocolInfo.AwsJson   ─► AwsJsonProtocol   ─┬─► JsonCodec(timestamps: per trait)
-                                                            └─► POST /, X-Amz-Target, x-amz-json-1.0
+@awsJson1_0 ─► AwsJson1_0 ─► AwsJsonProtocol   ─┬─► JsonCodec (timestamps per trait)
+                                                └─► POST /, X-Amz-Target, x-amz-json-1.0
 
-@rpcv2Json  ─► ProtocolInfo.RpcV2Json ─► RpcV2JsonProtocol ─┬─► JsonCodec(timestamps: epoch only)
-                                                            └─► POST /service/<S>/operation/<Op>
+@rpcv2Json  ─► RpcV2Json  ─► RpcV2JsonProtocol ─┬─► JsonCodec (epoch timestamps)
+                                                └─► POST /service/<S>/operation/<Op>
+
+@rpcv2Cbor  ─► RpcV2Cbor  ─► RpcV2CborProtocol ─┬─► CborCodec (tag 1 timestamps)
+                                                └─► POST /service/<S>/operation/<Op>
+
+@restJson1  ─► RestJson1  ─► RestJson1Protocol ─┬─► JsonCodec (@jsonName, per trait)
+                                                └─► @http method and URI, bindings
 ```
 
-The schema and the shape codec are the same in both; only the protocol class around `JsonCodec`, and the settings it passes in, differ. A future `restJson1` would follow the same pattern: `JsonCodec` with `useJsonName = true`, and a protocol class that handles `@http`, `@httpLabel` and `@httpHeader`. `rpcv2Cbor` would keep `RpcV2JsonProtocol`'s paths and headers and swap in a CBOR codec.
+Each protocol trait becomes a `ProtocolInfo` case, then a protocol class with its own codec. The schema and the shape codec are the same in all of them; only the protocol class around the codec, and the settings it passes in, differ. `rpcv2Cbor` keeps `rpcv2Json`'s paths and headers (both are an `RpcV2Protocol`) and swaps in `CborCodec`.
 
-**A service with several protocols.** A Smithy service may carry more than one protocol trait. Some AWS services list both `awsJson1_0` and `rpcv2Cbor`, and a client picks the first one it supports. The generator ([ScalaClientGenerator.scala](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala)) tries `awsJson1_0`, then `awsJson1_1`, then `rpcv2Json`. If none of them is present, it fails and lists the protocols it found. The choice is made once, at generation time, and written into the client.
+**A service with several protocols.** A Smithy service may carry more than one protocol trait. Some AWS services list both `awsJson1_0` and `rpcv2Cbor`, and a client picks the first one it supports. The generator ([ScalaClientGenerator.scala](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala)) tries `awsJson1_0`, then `awsJson1_1`, `rpcv2Json`, `rpcv2Cbor` and `restJson1`. If none of them is present, it fails and lists the protocols it found. The choice is made once, at generation time, and written into the client.
 
 **Does every service need one?** Only a service you want to generate a client or server for. Smithy itself doesn't require one:
 
@@ -332,7 +341,44 @@ What *doesn't* need a protocol is the JSON Schema converter (`smithy-jsonschema`
 new AvroSchemaCodec().serialize(w => OrderPlaced.codec.write(w, OrderPlaced.schema, event))
 ```
 
-The shape codec is the same in every case; only the code that calls `serialize` differs. `CborCodec`, `XmlCodec`, `FormUrlCodec` and `ProtobufCodec` in [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) are placeholders (`PlannedCodec`), which throw `CodecNotImplemented` until a protocol needs them.
+The shape codec is the same in every case; only the code that calls `serialize` differs. `XmlCodec`, `FormUrlCodec` and `ProtobufCodec` in [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) are placeholders (`PlannedCodec`), which throw `CodecNotImplemented` until a protocol needs them.
+
+### restJson1: HTTP bindings
+
+awsJson and the rpcv2 protocols put the whole input in the body. restJson1 spreads it over the request, by the binding traits on the input's members, and the operation's `@http(method: "PUT", uri: "/things/{id}")` gives the method and the URI. The generator passes `@http` (and `@endpoint`) to `rt.Operation.of` as the operation's traits; the member traits are in the schemas already, because restJson1's `@protocolDefinition` lists them.
+
+| Member trait | In the request | In the response |
+|---|---|---|
+| `@httpLabel` | its `{label}` in the path, percent-encoded; a greedy `{label+}` keeps its `/` | (body) |
+| `@httpQuery("q")`, `@httpQueryParams` | `?q=…`; a list repeats the key; the params map never overrides a named `@httpQuery` | (body) |
+| `@httpHeader("X-Foo")` | the header; a list joined by `, `, strings quoted when they hold `,` or `"` | the same, split back |
+| `@httpPrefixHeaders("X-Meta-")` | one header per map entry; never overrides a named header | every header with the prefix |
+| `@httpPayload` | the whole body: a blob or string as is, a structure, union or document as JSON | the same |
+| `@httpResponseCode` | (body) | the status code |
+| none | a member of the JSON body object | the same |
+
+Timestamps follow `@timestampFormat`, defaulting to `http-date` in headers and `date-time` in labels and the query. The body is sent only when it has something to say: an object of the body members when the input has any (`{}` if none is set), the payload when there is one, and no body at all when the input has neither.
+
+The shape codecs know none of this. `RestJson1Protocol` (an `HttpBindingProtocol`, which restXml would share) hands `operation.writeInput` a writer that routes each member's write call by its binding: a header member's `writeString` becomes a header, a body member's call is kept and replayed into `JsonCodec` once all of them are known. Reading is the reverse: the output's `readStruct` is offered each member from where it was bound. So the same generated codec serves every protocol.
+
+### Protocol compliance tests
+
+Smithy publishes compliance tests for each protocol, as `@httpRequestTests` and `@httpResponseTests` traits on the operations and errors of test services (`smithy-protocol-tests`, `smithy-aws-protocol-tests`). [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) loads those models, finds each client test case for restJson1 and rpcv2Cbor, and runs it against the generated client for the test service:
+- **A request test** builds the input from the test's `params` (through the generated codec, with [NodeShapeReader](../../modules/protocol-tests/src/test/scala/protocoltests/NodeShapeReader.scala)), serializes it with the protocol, and checks the method, host, path, query, headers and body. JSON and CBOR bodies are compared as data, not bytes.
+- **A response test** deserializes the test's response with the protocol and compares it with the output, or error, built from `params`.
+
+| Protocol | Client test cases | Pass | Skipped, with the reason |
+|---|---|---|---|
+| `restJson1` | 240 (the 86 event-stream tests are a separate kind) | 236 | `@httpChecksumRequired`, `@requestCompression` (2), and a test that expects a fixed idempotency token |
+| `rpcv2Cbor` | 72 | 72 | none |
+
+An operation the generated client lacks fails the run, so a test case can't be dropped silently. [OverHttpSpec](../../modules/protocol-tests/src/test/scala/protocoltests/OverHttpSpec.scala) then makes one call per protocol through the whole client (pipeline, SigV4, `java.net.http`) against a local server.
+
+Running them showed things that weren't in this page or the generator before, now fixed:
+- An `@input` structure's members are client-optional in Smithy, so a member with a `@default` is `Option` in the generated input, and an unset one isn't sent: the service applies its own default. Elsewhere, defaults are still Scala default values. Required members stay required.
+- `@default` values for timestamps, non-empty blobs and documents are generated.
+- `http-date` timestamps are written with two-digit days (`Mon, 02 Dec 2019 ...`); `RFC_1123_DATE_TIME`, used before, writes `2 Dec`.
+- An error body that isn't in the protocol's format (a proxy's HTML `502`) is an error with the status code, which the retry loop sees, not a `SerializationException`.
 
 ### Why reads exist
 
@@ -1011,7 +1057,7 @@ structure awsJson1_0 with [HttpConfiguration] {}
 
 That list explains several choices in this runtime:
 - **`@xmlName` and `@xmlFlattened` aren't on awsJson's list,** so an SQS client ignores them.
-- **`@jsonName` isn't on awsJson's list either,** so awsJson writes plain member names. That's why `AwsJsonProtocol` uses `JsonSettings(useJsonName = false, …)`. `restJson1` lists it and would honour it.
+- **`@jsonName` isn't on awsJson's list either,** so awsJson writes plain member names. That's why `AwsJsonProtocol` uses `JsonSettings(useJsonName = false, …)`. `restJson1` lists it and honours it.
 - **`@timestampFormat` is on awsJson's list but not on rpcv2Json's.** That's why awsJson honours it and rpcv2Json always writes epoch seconds.
 
 The list only covers protocol-specific traits. Some traits are part of the model's meaning, and every client needs them whatever the protocol: `@required`, `@default`, `@sparse`, `@error`, `@retryable`, `@idempotencyToken` and `@paginated`. So the full rule is:
@@ -1064,13 +1110,13 @@ For each shape in the service closure ([Walker](https://github.com/smithy-lang/s
 
 | Smithy | Scala |
 |---|---|
-| `structure` | a `final case class`. `@required` members are plain types, `@default` members get the default value, everything else is an `Option` defaulting to `None`. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.struct[X](schema)` with `--derivation=mirror`): no serialization code. |
+| `structure` | a `final case class`. `@required` members are plain types, `@default` members get the default value (except in an `@input` structure, where they're `Option`: an unset default isn't sent), everything else is an `Option` defaulting to `None`. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.struct[X](schema)` with `--derivation=mirror`): no serialization code. |
 | `@error` structure | the same, extending `rt.ServiceException`; `@retryable` overrides `smithyRetryable` (and `smithyThrottling`). |
 | `union` | an `enum` with one case per member, in member order (no fields for `Unit` members), plus `UnknownMember(name)` last. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.union[X](schema)` with `--derivation=mirror`). |
 | `enum`, `intEnum` | an `enum` with a `value`, plus `UnknownValue(raw)`. `knownValues` is `smithy.scala.hearth.HearthCodec.enumValues[X]` (`rt.ShapeCodec.enumValues[X]` with `--derivation=mirror`), `fromValue` looks a value up, and the codec is built from the two. |
 | `list`, `map` | a type alias to `List` or `Map[String, _]` (elements are `Option` when `@sparse`), and a companion with just `schema`. The runtime's generic `List` and `Map` codecs read the element schema from the member. |
 | An inline `[A]` or `{K: V}` (IDL 2.1) | No file. The assembler turns it into a list or map shape named `_SyntheticListOf__…` and marks it `@synthetic`; members that target it get the plain `List[A]` / `Map[String, V]` type, and the schema is written inline in the `MemberDef`. Member indexes (`1. title`) load as `@smithy.protocols#idx` and need nothing from the generator. |
-| `service` | `<SdkId>Client`: a trait with a method per operation and a `<operation>Paginator` per `@paginated` operation, a companion with `ServiceInfo`, one `rt.Operation.of[I, O](id, rt.TypeRegistry.of[...], auth)` per operation, and `apply(config)`. |
+| `service` | `<SdkId>Client`: a trait with a method per operation and a `<operation>Paginator` per `@paginated` operation, a companion with `ServiceInfo`, one `rt.Operation.of[I, O](id, rt.TypeRegistry.of[...], auth)` per operation (plus its runtime traits, such as restJson1's `@http`, when it has any), and `apply(config)`. |
 
 Member names become camelCase. Names that are Scala keywords are backticked (`` `type` ``), and names a case class already has get a trailing underscore (`copy_`). A missing `@idempotencyToken` member is filled with a UUID when the input is serialized, so the same token is sent on every retry.
 
@@ -1523,16 +1569,18 @@ To talk to the [AWS Emulator](../aws-emulator/README.md), pass `transport = Java
 | [DerivationSpec](../../modules/client-example/src/test/scala/example/DerivationSpec.scala) | The derived codecs on the generated clients: default values, error correction, enum values, union ordinals, recursive round-trips, and the compile error from `TypeRegistry.of`. |
 | [AvroSchemaCodecSpec](../../modules/client-example/src/test/scala/example/AvroSchemaCodecSpec.scala) | Avro for the shape: round-trips (recursive unions, `@sparse` nulls, microsecond timestamps), the derived Avro schema, Apache Avro's `GenericDatumReader` reading our bytes and our reader reading `GenericDatumWriter` output, and sizes against the other codecs. |
 | [FormatBridgeSpec](../../modules/client-example/src/test/scala/example/FormatBridgeSpec.scala) | Generated DynamoDB and Weather shapes written as ZIO Blocks JSON, MessagePack, Avro and YAML and read back. Also checks the JSON text, Thrift writing only, and the `DynamicValue` shape. |
+| [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) | Smithy's protocol compliance tests for restJson1 and rpcv2Cbor, every client request and response test case ([above](#protocol-compliance-tests)). |
+| [OverHttpSpec](../../modules/protocol-tests/src/test/scala/protocoltests/OverHttpSpec.scala) | One restJson1 and one rpcv2Cbor call through the whole client against a local server. |
 | [GeneratedClientSpec](../../modules/client-example/src/test/scala/example/GeneratedClientSpec.scala) | The generated SQS, DynamoDB and Weather clients against a local server: wire format, signing, modelled and unknown errors, retries, paginators, recursive unions, idempotency tokens, `rpcv2Json` paths and Unit input. |
 
-Run them all with `sbt --client "clientRuntime/test; clientCodegen/test; clientExample/test; clientHearth/test"`.
+Run them all with `sbt --client "clientRuntime/test; clientCodegen/test; clientExample/test; clientHearth/test; clientProtocolTests/test"`.
 
 ## What it leaves out
 
-- **Protocols:** only `awsJson1_0`, `awsJson1_1` and `rpcv2Json`. The generator refuses other services and names their protocol, so S3, IAM or Lambda need `restXml`, `awsQuery` or `restJson1` support first.
+- **Protocols:** `awsJson1_0`, `awsJson1_1`, `rpcv2Json`, `rpcv2Cbor` and `restJson1`. The generator refuses other services and names their protocol, so S3 or IAM need `restXml` or `awsQuery` support first. restJson1 has no `@httpChecksumRequired` / `@httpChecksum` and no `@requestCompression`.
 - **Endpoints:** no rules engine. An explicit endpoint wins; otherwise `https://<endpointPrefix>.<region>.amazonaws.com`. FIPS, dual-stack and partitions other than `aws` aren't handled.
 - **Credentials:** static and environment variables only; no profiles, SSO or instance metadata.
-- **Streaming:** no event streams (such operations are skipped) and no streaming bodies; blobs are held in memory.
+- **Streaming:** no event streams (such operations are skipped) and no streaming bodies: a `@streaming` blob payload works, but is held in memory.
 - **API style:** calls are blocking. They run well on virtual threads, but there is no async or effect-typed API.
 - **Not generated:** waiters, client-side validation beyond `@required` being a non-optional type, and endpoint discovery (DynamoDB doesn't need it).
 - **Error correction:** a required member missing from a response gets a zero value, as the Smithy spec suggests. A missing required structure is the exception: it fails deserialization.

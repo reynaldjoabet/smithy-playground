@@ -7,7 +7,7 @@ final case class AdminSetUserPasswordRequest(
     userPoolId: java.lang.String,
     username: java.lang.String,
     password: java.lang.String,
-    permanent: scala.Boolean = false
+    permanent: scala.Option[scala.Boolean] = scala.None
 )
 
 object AdminSetUserPasswordRequest {

@@ -7,7 +7,7 @@ final case class PutKeyPolicyRequest(
     keyId: java.lang.String,
     policyName: scala.Option[java.lang.String] = scala.None,
     policy: java.lang.String,
-    bypassPolicyLockoutSafetyCheck: scala.Boolean = false
+    bypassPolicyLockoutSafetyCheck: scala.Option[scala.Boolean] = scala.None
 )
 
 object PutKeyPolicyRequest {

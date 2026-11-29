@@ -12,7 +12,7 @@ final case class CreateSecretRequest(
     secretString: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[TagListType] = scala.None,
     addReplicaRegions: scala.Option[AddReplicaRegionListType] = scala.None,
-    forceOverwriteReplicaSecret: scala.Boolean = false,
+    forceOverwriteReplicaSecret: scala.Option[scala.Boolean] = scala.None,
     `type`: scala.Option[java.lang.String] = scala.None,
     crossAccountPrimaryARN: scala.Option[java.lang.String] = scala.None
 )

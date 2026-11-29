@@ -21,14 +21,16 @@ This page follows one real operation through this repo's generator and runtime, 
 |---|---|---|---|---|---|
 | `awsJson1_0` / `awsJson1_1` | SQS `SendMessage` | ✓ | ✓ `AwsJsonProtocol` | ✓ `JsonCodec` | **Works** (tested, and run against the emulator) |
 | `rpcv2Json` | Weather `GetForecast` | ✓ | ✓ `RpcV2JsonProtocol` | ✓ `JsonCodec` | **Works** (tested against a local server) |
-| `rpcv2Cbor` | Weather with `@rpcv2Cbor` | ✗ | ✗ (small: rpcv2Json's routing) | ✗ `CborCodec` placeholder | Missing |
-| `restJson1` | Lambda `GetFunction` | ✗ | ✗ HTTP bindings | ✓ `JsonCodec` (body only) | Missing |
+| `rpcv2Cbor` | `SimpleScalarProperties` (Smithy's test service) | ✓ | ✓ `RpcV2CborProtocol` | ✓ `CborCodec` | **Works** (all 72 client compliance tests) |
+| `restJson1` | `HttpPayloadTraits` (AWS's test service) | ✓ | ✓ `RestJson1Protocol` (HTTP bindings) | ✓ `JsonCodec` | **Works** (236 of 240 client compliance tests; 4 skipped, [below](#restjson1-httppayloadtraits)) |
 | `restXml` | S3 `GetObject` | ✗ | ✗ HTTP bindings | ✗ `XmlCodec` placeholder | Missing, plus S3 customizations |
 | `awsQuery` | IAM `CreateUser` | ✗ | ✗ | ✗ `FormUrlCodec`, `XmlCodec` placeholders | Missing |
 | `ec2Query` | EC2 `CreateVpc` | ✗ | ✗ | ✗ `FormUrlCodec` (ec2 names), `XmlCodec` | Missing |
 | JSON-RPC 2.0 (your own `@jsonRpc2` trait) | Weather `GetForecast` | ✗ | ✗ (small: an envelope and `id` matching) | ✓ `JsonCodec` | Missing; smallest runtime change |
 
 In every diagram, steps 1-4, 6, 8, 11 and 13 are the same. Model loading, schemas, the Hearth shape codecs, the pipeline and the transport don't depend on the protocol. What changes is the protocol (steps 5, 7 and 14) and the format codec (steps 9 and 12), plus SigV4 for S3.
+
+The implemented protocols other than awsJson are checked against Smithy's own protocol compliance tests: `@httpRequestTests` and `@httpResponseTests` from the `smithy-protocol-tests` and `smithy-aws-protocol-tests` jars, run by [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) against clients generated for the test services. Each request test builds the input from the test's `params`, serializes it, and checks the method, host, path, query, headers and body; each response test reads the test's response and compares it with the output or error built from `params`. A test for a feature the runtime doesn't have is listed with its reason and reported as ignored, not left out.
 
 ## `awsJson1_0` and `awsJson1_1`: SQS `SendMessage`
 
@@ -165,14 +167,14 @@ RUN TIME: weather.getForecast(GetForecastInput("Oslo"))
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## `rpcv2Cbor`: Weather, in CBOR
+## `rpcv2Cbor`: `SimpleScalarProperties`, in CBOR
 
-The closest missing protocol. It routes exactly like `rpcv2Json` and keeps the same traits, so the protocol class is a small change. The real work is a CBOR format codec ([RFC 8949](https://www.rfc-editor.org/rfc/rfc8949)).
+Every step exists. It routes exactly like `rpcv2Json`: both are an `RpcV2Protocol` and differ only in the format codec and the `Smithy-Protocol` header. The work was the CBOR codec ([RFC 8949](https://www.rfc-editor.org/rfc/rfc8949)), built on Jackson's CBOR generator and parser the way `JsonCodec` is built on its JSON ones. The example is the operation of the same name from Smithy's protocol compliance test service, whose generated client [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) runs all 72 client test cases against, and [OverHttpSpec](../../modules/protocol-tests/src/test/scala/protocoltests/OverHttpSpec.scala) calls over HTTP.
 
 ```text
 BUILD TIME
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✓ 1-4 Load, closure, shapes  weather.smithy with @rpcv2Cbor instead of @rpcv2Json            │
+│ ✓ 1-4 Load, closure, shapes  smithy-protocol-tests → RpcV2Protocol (14 operations)           │
 │       ModelAssembler → Walker + TopDownIndex → one file per shape (protocol-independent)     │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
@@ -184,31 +186,32 @@ BUILD TIME
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 5   Client file                                                                            │
-│       protocolExpr has no Rpcv2CborTrait case → UnsupportedOperationException                │
-│       ProtocolInfo.RpcV2Cbor exists, but ClientProtocol.forService throws                    │
+│ ✓ 5   Client file                                                                            │
+│       protocolExpr → rt.ProtocolInfo.RpcV2Cbor                                               │
+│       RpcV2ProtocolClient.scala with Operations.SimpleScalarProperties                       │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
-RUN TIME: what weather.getForecast would need
+RUN TIME: client.simpleScalarProperties(SimpleScalarStructure(longValue = Some(9876543210L), ...))
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✓ 6   Pipeline             unchanged                                                         │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 7   Protocol             RpcV2JsonProtocol's routing, with Smithy-Protocol: rpc-v2-cbor    │
-│       and Content-Type / Accept: application/cbor (a small change)                           │
+│ ✓ 7   Protocol             RpcV2CborProtocol: POST /service/RpcV2Protocol/operation/...      │
+│       Smithy-Protocol: rpc-v2-cbor, Content-Type and Accept: application/cbor                │
+│       (RpcV2Protocol, shared with rpcv2Json: only the codec and the header differ)           │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✓ 8   Shape codec (Hearth) unchanged: the same writeStruct / writeString calls               │
+│ ✓ 8   Shape codec (Hearth) unchanged: the same writeStruct / writeLong calls                 │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 9   Format codec         CborCodec is a placeholder: CBOR maps, major types, tag 1 for     │
-│       timestamps, byte strings for blobs                                                     │
+│ ✓ 9   Format codec         CborCodec on Jackson's CBOR generator: indefinite-length maps for │
+│       structures, byte strings for blobs, tag 1 + double for timestamps, float32 for float   │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
@@ -218,7 +221,7 @@ RUN TIME: what weather.getForecast would need
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 12  Format codec         CborCodec reading                                                 │
+│ ✓ 12  Format codec         CborCodec reading: any int or float width, half floats included   │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
@@ -228,83 +231,88 @@ RUN TIME: what weather.getForecast would need
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 14  Errors               __type inside the CBOR body                                       │
+│ ✓ 14  Errors               __type inside the CBOR body (CborCodec.readTree), then the error  │
+│       shape read from the same body; one error per @httpError status if there's no code      │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## `restJson1`: Lambda `GetFunction`
+## `restJson1`: `HttpPayloadTraits`
 
-The format codec already exists: the body is JSON, honouring `@jsonName`. What's missing is the protocol. Each member goes wherever its binding trait says: path, query, header or body. See [HTTP and REST](http-and-formats.md#http-and-rest) for the bindings.
+Every step exists. The JSON codec needed nothing new; the work was the HTTP binding protocol ([HttpBindings.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/HttpBindings.scala)): each member goes wherever its binding trait says, to the path, the query, a header, the payload or the JSON body. See [HTTP and REST](http-and-formats.md#http-and-rest) for the bindings. The shape codecs don't know any of it: they write the structure as always, to a writer that routes each member, and read it from a reader that offers each member from where it was bound. The example is from Smithy's restJson1 compliance test service, whose 240 client test cases (every one but the event-stream tests) [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) runs.
 
 ```text
 BUILD TIME
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✓ 1-4 Load, closure, shapes  lambda.json → Lambda                                            │
+│ ✓ 1-4 Load, closure, shapes  smithy-aws-protocol-tests → RestJson (106 operations)           │
 │       ModelAssembler → Walker + TopDownIndex → one file per shape (protocol-independent)     │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✓ 3   Kept traits            core traits + the protocol's @protocolDefinition list:          │
-│       http*, httpError, httpChecksum*, jsonName, timestampFormat, …                          │
+│       http*, httpError, httpChecksum*, jsonName, timestampFormat, endpoint, hostLabel, …     │
+│       and on operations: @http and @endpoint, passed to rt.Operation.of as its traits        │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 5   Client file                                                                            │
-│       protocolExpr has no RestJson1Trait case → UnsupportedOperationException                │
-│       ProtocolInfo.RestJson1 exists, but ClientProtocol.forService throws                    │
+│ ✓ 5   Client file                                                                            │
+│       protocolExpr → rt.ProtocolInfo.RestJson1                                               │
+│       RestJsonProtocolClient.scala with Operations.HttpPayloadTraits                         │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
-RUN TIME: what lambda.getFunction(GetFunctionRequest("my-fn", qualifier = Some("PROD"))) needs
+RUN TIME: client.httpPayloadTraits(HttpPayloadTraitsInputOutput(Some("Foo"), Some(blob)))
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✓ 6   Pipeline             unchanged                                                         │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 7   Protocol             RestJsonProtocol driven by HTTP bindings (HttpBindingIndex):      │
-│       @http GET /2015-03-31/functions/{FunctionName}, @httpLabel, @httpQuery("Qualifier")    │
-│       → GET /2015-03-31/functions/my-fn?Qualifier=PROD                                       │
+│ ✓ 7   Protocol             RestJson1Protocol (HttpBindingProtocol), from @http:              │
+│       POST /HttpPayloadTraits; the shape codec writes to a router that sends each member     │
+│       where its trait says: foo → @httpHeader("X-Foo"), blob → @httpPayload (the body)       │
+│       @httpLabel → path (percent-encoded), @httpQuery(Params) → query, the rest → JSON       │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✓ 8   Shape codec (Hearth) unchanged; the protocol routes each member by its binding         │
+│ ✓ 8   Shape codec (Hearth) unchanged: it writes the structure as for any protocol            │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✓ 9   Format codec         JsonCodec with useJsonName = true, for unbound members only       │
-│       (GetFunction has none, so no body)                                                     │
+│ ✓ 9   Format codec         JsonCodec with useJsonName = true, for the body members only;     │
+│       a blob or string payload is the body as is (Content-Type from @mediaType)              │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✓ 10-11 Auth + transport   SigV4 (signing name lambda), JDK HttpClient                       │
+│ ✓ 10-11 Auth + transport   SigV4, JDK HttpClient                                             │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 12  Response             headers and @httpResponseCode into output members (protocol);     │
-│       ✓ JsonCodec reads the body members                                                     │
+│ ✓ 12  Response             headers, @httpPrefixHeaders and @httpResponseCode offered to the  │
+│       shape codec as members; the payload or the JSON body for the rest                      │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✓ 13  Shape codec (Hearth) → GetFunctionResponse(configuration = Some(…), …)                 │
+│ ✓ 13  Shape codec (Hearth) → HttpPayloadTraitsInputOutput(foo = Some("Bar"), blob = ...)     │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 14  Errors               X-Amzn-ErrorType header + status from @httpError(404)             │
-│       → ResourceNotFoundException                                                            │
+│ ✓ 14  Errors               X-Amzn-ErrorType header, or code / __type in the body, else the   │
+│       one error with that @httpError status; header-bound error members are read too         │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
+Skipped in the compliance run, each with its reason: `@httpChecksumRequired` (`Content-MD5`, 1 test) and `@requestCompression` (2 tests) aren't implemented, and `RestJsonQueryIdempotencyTokenAutoFill` expects the fixed token an SDK's test token provider gives, where the runtime puts a random UUID (a separate test checks that it does). `@streaming` blobs work, but are read and written whole rather than streamed.
+
 ## `restXml`: S3 `GetObject`
 
-The same binding work as `restJson1`, plus an XML codec for operations with XML bodies. S3 also needs things outside the protocol: a signed payload hash, and virtual-hosted bucket addressing. Its errors aren't wrapped (`restXml(noErrorWrapping: true)`).
+`restJson1`'s binding protocol (`HttpBindingProtocol`) with an XML codec for operations with XML bodies, and restXml's error envelope. S3 also needs things outside the protocol: a signed payload hash, and virtual-hosted bucket addressing. Its errors aren't wrapped (`restXml(noErrorWrapping: true)`).
 
 ```text
 BUILD TIME
@@ -333,7 +341,7 @@ RUN TIME: what s3.getObject(GetObjectRequest("my-bucket", "photos/cat.jpg")) nee
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 7   Protocol             RestXmlProtocol driven by HTTP bindings:                          │
+│ ✗ 7   Protocol             RestXmlProtocol: HttpBindingProtocol (as restJson1) + XmlCodec    │
 │       @http GET /{Bucket}/{Key+}?x-id=GetObject, greedy {Key+}, Range → header               │
 │       → GET /my-bucket/photos/cat.jpg?x-id=GetObject                                         │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
@@ -603,15 +611,13 @@ There is no official JSON-RPC 3.0. A community draft adds streaming over WebSock
 
 ## What it would take
 
-Ordered by effort:
+`rpcv2Cbor` and `restJson1` are done. What's left, ordered by effort:
 
 1. **JSON-RPC 2.0:** your own protocol and error traits in the model, plus a small envelope protocol. No new format codec.
-2. **`rpcv2Cbor`:** `CborCodec` and a few header changes to the `rpcv2Json` protocol.
+2. **`restXml`:** `HttpBindingProtocol` already does the bindings; it needs `XmlCodec` and restXml's error envelope. For S3, also payload signing and bucket addressing.
 3. **`awsQuery`:** `FormUrlCodec`, `XmlCodec` for responses, and a protocol that maps `<ErrorResponse>` codes through `@awsQueryError`. This unlocks STS, IAM, Elastic Load Balancing v2, SNS, CloudFormation and RDS.
 4. **`ec2Query`:** the same codecs with EC2 settings (`FormUrlSettings(ec2Names = true)`) and EC2's XML envelope.
-5. **`restJson1`:** an HTTP-binding protocol using `HttpBindingIndex`, with URI templates, query and header serialization, and response headers. The JSON codec is unchanged.
-6. **`restXml`:** the binding protocol from step 5 with `XmlCodec`. For S3, also payload signing and bucket addressing.
 
-Each needs one more branch in the generator's `protocolExpr` and a protocol class in `ClientProtocol.forService`. The `ProtocolInfo` cases already exist, one per protocol trait (with `JsonRpc` and `OAuthFormJson` for this repo's own definitions); `forService` throws for the ones that aren't implemented. The generator already keeps the right traits for all of them, because it reads [the protocol's `@protocolDefinition`](scala-client.md#which-traits-the-generator-keeps).
+Each needs one more branch in the generator's `protocolExpr` and a protocol class in `ClientProtocol.forService`. The `ProtocolInfo` cases already exist, one per protocol trait (with `JsonRpc` and `OAuthFormJson` for this repo's own definitions); `forService` throws for the ones that aren't implemented. The generator already keeps the right traits for all of them, because it reads [the protocol's `@protocolDefinition`](scala-client.md#which-traits-the-generator-keeps). The compliance tests for restXml, awsQuery and ec2Query are in the same jars, so each can be checked the same way: generate the test service's client and add it to `ProtocolComplianceSpec`.
 
 Back to [the overview](README.md).

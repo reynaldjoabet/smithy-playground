@@ -1024,14 +1024,14 @@ X-Amz-Target: AmazonSQS.SendMessage
 | Caching, conditional requests | No (every call is a `POST`) | Yes, with ordinary HTTP headers |
 | Generator and runtime work | Small: one rule for every operation | More: every member's binding must be honoured |
 
-That last row is why this repo's runtime supports only RPC protocols so far. A `restJson1` client would need:
+That last row is why this repo's runtime started with RPC protocols. Its `restJson1` client ([HttpBindings.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/HttpBindings.scala)) does all of it:
 - **Request URIs:** expanding the URI template, with label escaping and greedy labels.
 - **Query and headers:** writing query parameters and headers, with their own formats for timestamps and lists.
 - **Bodies:** putting only the *unbound* members in the JSON body, or the `@httpPayload` member on its own.
 - **Responses:** reading response headers and status codes back into output members.
 - **Errors:** mapping status codes to errors.
 
-Smithy's `HttpBindingIndex` answers "where does this member go" for all of it (see [Knowledge indexes](scala-client.md#knowledge-indexes)). The JSON codec itself wouldn't change: it still writes whatever ends up in the body.
+The runtime reads each member's binding from the traits in its schema, at run time, rather than from Smithy's `HttpBindingIndex` at generation time, so the generated code stays the same for every protocol. The JSON codec didn't change: it still writes whatever ends up in the body. Smithy's restJson1 compliance tests check it ([Protocol compliance tests](scala-client.md#protocol-compliance-tests)).
 
 ### A third style: `awsQuery` (STS, IAM and Elastic Load Balancing v2)
 

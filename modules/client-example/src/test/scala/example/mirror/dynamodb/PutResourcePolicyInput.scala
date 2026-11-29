@@ -7,7 +7,7 @@ final case class PutResourcePolicyInput(
     resourceArn: java.lang.String,
     policy: java.lang.String,
     expectedRevisionId: scala.Option[java.lang.String] = scala.None,
-    confirmRemoveSelfResourceAccess: scala.Boolean = false
+    confirmRemoveSelfResourceAccess: scala.Option[scala.Boolean] = scala.None
 )
 
 object PutResourcePolicyInput {

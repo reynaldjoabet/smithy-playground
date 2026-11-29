@@ -33,8 +33,7 @@ class GeneratedClientSpec extends munit.FunSuite {
 
   test("every protocol has a ProtocolInfo case; the unimplemented ones fail when the client is built") {
     val unimplemented = List(
-      ProtocolInfo.RpcV2Cbor, ProtocolInfo.RestJson1, ProtocolInfo.RestXml, ProtocolInfo.AwsQuery,
-      ProtocolInfo.Ec2Query, ProtocolInfo.JsonRpc, ProtocolInfo.OAuthFormJson
+      ProtocolInfo.RestXml, ProtocolInfo.AwsQuery, ProtocolInfo.Ec2Query, ProtocolInfo.JsonRpc, ProtocolInfo.OAuthFormJson
     )
     unimplemented.foreach { p =>
       val e = intercept[UnsupportedOperationException](ClientProtocol.forService(SQSClient.service.copy(protocol = p)))
@@ -43,6 +42,8 @@ class GeneratedClientSpec extends munit.FunSuite {
     assertEquals(ClientProtocol.forService(SQSClient.service).id, "aws.protocols#awsJson1_0")
     assertEquals(ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.AwsJson1_1)).id, "aws.protocols#awsJson1_1")
     assertEquals(ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.RpcV2Json)).id, "smithy.protocols#rpcv2Json")
+    assertEquals(ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.RpcV2Cbor)).id, "smithy.protocols#rpcv2Cbor")
+    assertEquals(ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.RestJson1)).id, "aws.protocols#restJson1")
   }
 
   server.test("SQS SendMessage: awsJson1_0 request, signed, and the output parsed") { s =>
@@ -156,7 +157,7 @@ class RpcV2JsonClientSpec extends munit.FunSuite {
   private def client(s: FakeAwsServer) =
     WeatherClient(ClientConfig(endpoint = Some(s.endpoint), sleep = _ => ()))
 
-  server.test("request path, headers and body; defaults are sent; no auth") { s =>
+  server.test("request path, headers and body; unset @input defaults aren't sent; no auth") { s =>
     s.reply(200, """{"days":[{"date":1795687200,"copy":"c"},null],"type":{"sunny":{}},"next":null}""")
     val out = client(s).getForecast(GetForecastInput("Oslo"))
 
@@ -165,7 +166,8 @@ class RpcV2JsonClientSpec extends munit.FunSuite {
     assertEquals(req.headers.get("smithy-protocol"), Some("rpc-v2-json"))
     assertEquals(req.headers.get("content-type"), Some("application/json"))
     assertEquals(req.headers.get("authorization"), None)
-    assertEquals(req.json, FakeAwsServer.json("""{"city":"Oslo","units":"METRIC","detail":1}"""))
+    // units and detail have defaults, but an @input structure's members are client-optional: the service applies them.
+    assertEquals(req.json, FakeAwsServer.json("""{"city":"Oslo"}"""))
 
     // rpcv2Json ignores @timestampFormat: timestamps are always epoch seconds.
     assertEquals(out.days, Some(List(Some(Day(Some(Instant.parse("2026-11-26T10:00:00Z")), Some("c"))), None)))

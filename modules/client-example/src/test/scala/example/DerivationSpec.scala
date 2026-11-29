@@ -19,10 +19,18 @@ class DerivationSpec extends munit.FunSuite {
   private def write[A](value: A)(using c: SchemaCodec[A]): String =
     new String(codec.serialize(w => c.write(w, c.schema, value)), UTF_8)
 
-  test("missing @default members get the case class default") {
-    assertEquals(read[GetForecastInput]("""{"city":"Oslo"}"""), GetForecastInput("Oslo", units = Units.METRIC, detail = Detail.LOW))
-    // The runtime's Defaults macro (used by the Mirror derivation) reads the same defaults.
-    assertEquals(Defaults.of[GetForecastInput], Map(1 -> None, 2 -> None, 3 -> Units.METRIC, 4 -> Detail.LOW))
+  test("an @input structure's defaulted members are optional: unset, they're absent and not sent") {
+    assertEquals(read[GetForecastInput]("""{"city":"Oslo"}"""), GetForecastInput("Oslo"))
+    assertEquals(write(GetForecastInput("Oslo")), """{"city":"Oslo"}""")
+    assertEquals(write(GetForecastInput("Oslo", units = Some(Units.METRIC))), """{"city":"Oslo","units":"METRIC"}""")
+  }
+
+  test("missing @default members get the case class default, with either derivation") {
+    import DerivationSpec.Settings
+    assertEquals(read[Settings]("{}")(using Settings.hearth), Settings())
+    assertEquals(read[Settings]("{}")(using Settings.mirror), Settings())
+    // The runtime's Defaults macro (used by the Mirror derivation) reads the case class defaults.
+    assertEquals(Defaults.of[Settings], Map(0 -> Units.METRIC, 1 -> Detail.LOW, 2 -> None))
   }
 
   test("a missing required member gets a zero value; a missing required structure fails") {
@@ -63,5 +71,20 @@ class DerivationSpec extends munit.FunSuite {
     val errors = compileErrors("smithy.scala.runtime.TypeRegistry.of[java.lang.String *: EmptyTuple]")
     assert(errors.contains("every error type must extend ServiceException"), errors)
     assert(TypeRegistry.of[Busy *: EmptyTuple].find("example.weather#Busy").isDefined)
+  }
+}
+
+object DerivationSpec {
+
+  /** A structure with defaults that isn't an operation input, where Smithy fills defaults in. */
+  final case class Settings(units: Units = Units.METRIC, detail: Detail = Detail.LOW, size: Option[Int] = None)
+  object Settings {
+    lazy val schema: Schema = Schema.aggregate(ShapeId("example.weather", "Settings"), ShapeType.Structure)(
+      MemberDef("units", () => Units.schema),
+      MemberDef("detail", () => Detail.schema),
+      MemberDef("size", () => Prelude.Integer)
+    )
+    val hearth: SchemaCodec[Settings] = smithy.scala.hearth.HearthCodec.derived[Settings](schema)
+    val mirror: SchemaCodec[Settings] = ShapeCodec.struct[Settings](schema)
   }
 }

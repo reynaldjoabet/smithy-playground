@@ -173,8 +173,8 @@ The example authorization server model does show where these meet the wire. Its 
 
 ## What generating a client would take
 
-This repo's generator can't produce clients for either model yet. It supports `awsJson1_0`, `awsJson1_1` and `rpcv2Json`, and fails on `restJson1` and `oauthFormJson` with its "no supported protocol" error ([Who chooses the format](scala-client.md#who-chooses-the-format)). A FAPI 2.0 client would need:
-1. **The two protocols:** `restJson1` for the API, and `oauthFormJson` for the authorization server. `oauthFormJson` is the easier one: the `FormUrlCodec` placeholder in the runtime, plus a JSON reader the runtime already has.
+This repo's generator can produce the API's protocol now, `restJson1`, but not the authorization server's: it fails on `oauthFormJson` with its "no supported protocol" error ([Who chooses the format](scala-client.md#who-chooses-the-format)). A FAPI 2.0 client would need:
+1. **The authorization server's protocol, `oauthFormJson`:** the `FormUrlCodec` placeholder in the runtime, plus the JSON reader the runtime already has. `restJson1`, for the API, is implemented.
 2. **An auth scheme in the runtime for `oauth#oauth2`.** It would sit where `sigv4` sits in [the request lifecycle](request-lifecycle.md), and for each request it would:
    - add `Authorization: DPoP <token>`;
    - sign a fresh DPoP proof (a JWT with `htm`, `htu`, `iat`, `jti` and `ath`, the token's hash);

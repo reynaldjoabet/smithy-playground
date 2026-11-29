@@ -7,6 +7,7 @@ import software.amazon.smithy.aws.traits.ServiceTrait
 import software.amazon.smithy.aws.traits.auth.SigV4Trait
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait
+import software.amazon.smithy.aws.traits.protocols.RestJson1Trait
 import software.amazon.smithy.model.Model
 import software.amazon.smithy.model.knowledge.OperationIndex
 import software.amazon.smithy.model.knowledge.PaginatedIndex
@@ -17,6 +18,7 @@ import software.amazon.smithy.model.neighbor.Walker
 import software.amazon.smithy.model.node.Node
 import software.amazon.smithy.model.shapes.*
 import software.amazon.smithy.model.traits.*
+import software.amazon.smithy.protocol.traits.Rpcv2CborTrait
 import software.amazon.smithy.protocol.traits.Rpcv2JsonTrait
 
 import Naming.*
@@ -174,17 +176,42 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
             case "Double"     => Some(n.doubleValue.toString)
             case "BigInteger" => Some(s"scala.math.BigInt(${lit(n.toString)})")
             case "BigDecimal" => Some(s"scala.math.BigDecimal(${lit(n.toString)})")
+            // A timestamp default is epoch seconds.
+            case "Timestamp" =>
+              val seconds = new java.math.BigDecimal(n.toString)
+              val whole   = seconds.setScale(0, java.math.RoundingMode.FLOOR)
+              val nanos   = seconds.subtract(whole).movePointRight(9).longValue
+              Some(s"java.time.Instant.ofEpochSecond(${whole.longValueExact}L, ${nanos}L)")
             case _            => None
           }
         case (Kind.Simple("String", _, _), _) if node.isStringNode => Some(lit(node.expectStringNode.getValue))
         case (Kind.Simple("Blob", _, _), _) if node.isStringNode && node.expectStringNode.getValue.isEmpty =>
           Some("rt.Blob.empty")
+        // A blob default is base64 in the model.
+        case (Kind.Simple("Blob", _, _), _) if node.isStringNode =>
+          Some(s"rt.Blob(java.util.Base64.getDecoder.decode(${lit(node.expectStringNode.getValue)}))")
+        // A timestamp default can also be an RFC 3339 date-time string.
+        case (Kind.Simple("Timestamp", _, _), _) if node.isStringNode =>
+          Some(s"java.time.Instant.parse(${lit(java.time.OffsetDateTime.parse(node.expectStringNode.getValue).toInstant.toString)})")
+        case (Kind.Simple("Document", _, _), _) => Some(documentExpr(node))
         case (Kind.EnumK(n), _) if node.isStringNode => Some(s"$n.fromValue(${lit(node.expectStringNode.getValue)})")
         case (Kind.IntEnumK(n), _) if node.isNumberNode => Some(s"$n.fromValue(${node.expectNumberNode.getValue.intValue})")
         case (_, _: ListShape) if node.isArrayNode && node.expectArrayNode.isEmpty => Some("scala.Nil")
         case (_, _: MapShape) if node.isObjectNode && node.expectObjectNode.isEmpty => Some(s"$Map_.empty")
         case _ => None
       }
+
+  /** A `@default` document value as a Scala expression. */
+  private def documentExpr(node: Node): String =
+    if (node.isNullNode) "rt.Document.DNull"
+    else if (node.isBooleanNode) s"rt.Document.DBoolean(${node.expectBooleanNode.getValue})"
+    else if (node.isNumberNode) s"rt.Document.DNumber(scala.math.BigDecimal(${lit(node.expectNumberNode.getValue.toString)}))"
+    else if (node.isStringNode) s"rt.Document.DString(${lit(node.expectStringNode.getValue)})"
+    else if (node.isArrayNode) node.expectArrayNode.getElements.asScala.map(documentExpr).mkString(s"rt.Document.DArray($List_(", ", ", "))")
+    else
+      node.expectObjectNode.getMembers.asScala.toList
+        .map((k, v) => s"${lit(k.getValue)} -> ${documentExpr(v)}")
+        .mkString(s"rt.Document.DObject($Map_(", ", ", "))")
 
   // ----------------------------------------------------------------------------------------------- traits
 
@@ -194,7 +221,7 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
     * (Scala default values, paginators) rather than passing them to the runtime.
     */
   private val coreTraits: List[ShapeId] =
-    List(RequiredTrait.ID, SparseTrait.ID, ErrorTrait.ID, RetryableTrait.ID, IdempotencyTokenTrait.ID)
+    List(RequiredTrait.ID, SparseTrait.ID, ErrorTrait.ID, RetryableTrait.ID, IdempotencyTokenTrait.ID, MediaTypeTrait.ID)
 
   /**
     * The traits the service's protocol honours, as its `@protocolDefinition(traits: [...])` lists them:
@@ -271,11 +298,14 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
 
   private def fields(s: Shape): List[Field] = {
     val used = scala.collection.mutable.Set.empty[String]
+    // Smithy makes an @input structure's members client-optional, so a default the caller didn't set isn't sent:
+    // the service applies its own. Required members stay required here, so a call can't leave them out.
+    val input = s.hasTrait(classOf[InputTrait])
     s.members().asScala.toList.zipWithIndex.map { (m, i) =>
       var name = field(m.getMemberName)
       while (used.contains(name)) name = name.stripSuffix("`") + "_"
       used += name
-      val clientOptional = m.hasTrait(classOf[ClientOptionalTrait])
+      val clientOptional = m.hasTrait(classOf[ClientOptionalTrait]) || (input && !m.hasTrait(classOf[RequiredTrait]))
       val mode =
         if (m.hasTrait(classOf[RequiredTrait]) && !clientOptional) Mode.Required
         else
@@ -398,10 +428,13 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
     if (service.hasTrait(classOf[AwsJson1_0Trait])) "rt.ProtocolInfo.AwsJson1_0"
     else if (service.hasTrait(classOf[AwsJson1_1Trait])) "rt.ProtocolInfo.AwsJson1_1"
     else if (service.hasTrait(classOf[Rpcv2JsonTrait])) "rt.ProtocolInfo.RpcV2Json"
+    else if (service.hasTrait(classOf[Rpcv2CborTrait])) "rt.ProtocolInfo.RpcV2Cbor"
+    else if (service.hasTrait(classOf[RestJson1Trait])) "rt.ProtocolInfo.RestJson1"
     else {
       val found = ServiceIndex.of(model).getProtocols(service).keySet.asScala.mkString(", ")
       throw new UnsupportedOperationException(
-        s"${service.getId}: no supported protocol (supported: awsJson1_0, awsJson1_1, rpcv2Json; the service has: $found)"
+        s"${service.getId}: no supported protocol (supported: awsJson1_0, awsJson1_1, rpcv2Json, rpcv2Cbor, restJson1; " +
+          s"the service has: $found)"
       )
     }
 
@@ -446,8 +479,13 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
     val operationVals = ops.map { o =>
       val errors = opIndex.getErrors(service, o.op).asScala.toList.map(e => typeName(e.getId) + " *: ").mkString
       val auth   = serviceIndex.getEffectiveAuthSchemes(service, o.op).keySet.asScala.toList.map(id => lit(id.toString))
+      // The operation's own runtime traits, such as restJson1's @http; most operations have none.
+      val traits = runtimeTraits(o.op) match {
+        case Nil => ""
+        case ts  => s", ${traitsExpr(ts)}"
+      }
       s"    lazy val ${o.op.getId.getName}: rt.Operation[${o.in}, ${o.out}] =\n" +
-        s"      rt.Operation.of[${o.in}, ${o.out}](${shapeIdExpr(o.op.getId)}, rt.TypeRegistry.of[${errors}EmptyTuple], $List_(${auth.mkString(", ")}))\n"
+        s"      rt.Operation.of[${o.in}, ${o.out}](${shapeIdExpr(o.op.getId)}, rt.TypeRegistry.of[${errors}EmptyTuple], $List_(${auth.mkString(", ")})$traits)\n"
     }
 
     val impls = ops.map { o =>

@@ -6,7 +6,7 @@ import smithy.scala.{runtime as rt}
 final case class UpdateManagedLoginBrandingRequest(
     userPoolId: scala.Option[java.lang.String] = scala.None,
     managedLoginBrandingId: scala.Option[java.lang.String] = scala.None,
-    useCognitoProvidedValues: scala.Boolean = false,
+    useCognitoProvidedValues: scala.Option[scala.Boolean] = scala.None,
     settings: scala.Option[rt.Document] = scala.None,
     assets: scala.Option[AssetListType] = scala.None
 )

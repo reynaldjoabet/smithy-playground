@@ -7,8 +7,8 @@ final case class GetForecastInput(
     city: java.lang.String,
     size: scala.Option[scala.Int] = scala.None,
     token: scala.Option[java.lang.String] = scala.None,
-    units: Units = Units.fromValue("METRIC"),
-    detail: Detail = Detail.fromValue(1)
+    units: scala.Option[Units] = scala.None,
+    detail: scala.Option[Detail] = scala.None
 )
 
 object GetForecastInput {

@@ -11,7 +11,7 @@ final case class CreateKeyRequest(
     keySpec: scala.Option[KeySpec] = scala.None,
     origin: scala.Option[OriginType] = scala.None,
     customKeyStoreId: scala.Option[java.lang.String] = scala.None,
-    bypassPolicyLockoutSafetyCheck: scala.Boolean = false,
+    bypassPolicyLockoutSafetyCheck: scala.Option[scala.Boolean] = scala.None,
     tags: scala.Option[TagList] = scala.None,
     multiRegion: scala.Option[scala.Boolean] = scala.None,
     xksKeyId: scala.Option[java.lang.String] = scala.None

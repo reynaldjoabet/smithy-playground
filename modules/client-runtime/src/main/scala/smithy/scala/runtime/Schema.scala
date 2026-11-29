@@ -47,6 +47,19 @@ object Traits {
   inline val HttpError        = "smithy.api#httpError"
   inline val Retryable        = "smithy.api#retryable"
   inline val IdempotencyToken = "smithy.api#idempotencyToken"
+  inline val MediaType        = "smithy.api#mediaType"
+  inline val Endpoint         = "smithy.api#endpoint"
+  inline val HostLabel        = "smithy.api#hostLabel"
+
+  // HTTP bindings, read by the HTTP binding protocols (restJson1).
+  inline val Http              = "smithy.api#http"
+  inline val HttpLabel         = "smithy.api#httpLabel"
+  inline val HttpQuery         = "smithy.api#httpQuery"
+  inline val HttpQueryParams   = "smithy.api#httpQueryParams"
+  inline val HttpHeader        = "smithy.api#httpHeader"
+  inline val HttpPrefixHeaders = "smithy.api#httpPrefixHeaders"
+  inline val HttpPayload       = "smithy.api#httpPayload"
+  inline val HttpResponseCode  = "smithy.api#httpResponseCode"
 }
 
 /**

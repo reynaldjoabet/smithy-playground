@@ -6,7 +6,7 @@ import smithy.scala.{runtime as rt}
 final case class DescribeManagedLoginBrandingRequest(
     userPoolId: java.lang.String,
     managedLoginBrandingId: java.lang.String,
-    returnMergedResources: scala.Boolean = false
+    returnMergedResources: scala.Option[scala.Boolean] = scala.None
 )
 
 object DescribeManagedLoginBrandingRequest {

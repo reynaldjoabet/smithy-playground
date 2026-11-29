@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Regenerates the Scala clients in modules/client-example (codecs derived by Hearth, the default) and
-# Mirror-derived copies in its tests, with the generator in modules/client-codegen.
+# Regenerates the Scala clients in modules/client-example (codecs derived by Hearth, the default),
+# Mirror-derived copies in its tests, and the clients for Smithy's protocol test services in
+# modules/protocol-tests, with the generator in modules/client-codegen.
 # Each run replaces the package directory it writes.
 set -euo pipefail
 
@@ -25,3 +26,13 @@ generate "$root/modules/client-example/model/notes.smithy"   'example.notes#Note
 mirror="$root/modules/client-example/src/test/scala"
 generate "$models/dynamodb/dynamodb.json"                'com.amazonaws.dynamodb#DynamoDB_20120810' example.mirror.dynamodb "$mirror" --derivation=mirror
 generate "$root/modules/client-example/model/weather.smithy" 'example.weather#Weather'              example.mirror.weather  "$mirror" --derivation=mirror
+
+# Clients for Smithy's protocol compliance test services, which ProtocolComplianceSpec runs the test cases against.
+# Their models come from the smithy-protocol-tests and smithy-aws-protocol-tests jars on clientProtocolTests' test
+# classpath, so this runs there; discover.smithy is only the starting file the generator needs.
+tests="$root/modules/protocol-tests"
+generate_test() { # <service shape id> <scala package>
+  sbt --client "clientProtocolTests/Test/runMain smithy.scala.codegen.Main $tests/model/discover.smithy $1 $2 $tests/src/main/scala"
+}
+generate_test 'aws.protocoltests.restjson#RestJson'           protocoltests.restjson
+generate_test 'smithy.protocoltests.rpcv2Cbor#RpcV2Protocol'  protocoltests.rpcv2cbor

@@ -7,7 +7,7 @@ final case class ReplicateKeyRequest(
     keyId: java.lang.String,
     replicaRegion: java.lang.String,
     policy: scala.Option[java.lang.String] = scala.None,
-    bypassPolicyLockoutSafetyCheck: scala.Boolean = false,
+    bypassPolicyLockoutSafetyCheck: scala.Option[scala.Boolean] = scala.None,
     description: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[TagList] = scala.None
 )

@@ -9,7 +9,7 @@ final case class ConfirmSignUpRequest(
     secretHash: scala.Option[java.lang.String] = scala.None,
     username: java.lang.String,
     confirmationCode: java.lang.String,
-    forceAliasCreation: scala.Boolean = false,
+    forceAliasCreation: scala.Option[scala.Boolean] = scala.None,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     userContextData: scala.Option[UserContextDataType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None,

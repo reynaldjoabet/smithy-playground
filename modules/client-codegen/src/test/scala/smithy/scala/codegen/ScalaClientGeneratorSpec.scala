@@ -92,12 +92,41 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
     )
   }
 
-  test("required, optional and default members") {
+  test("required and optional members; an @input structure's defaults are left to the service") {
     val s = src("GetForecastInput")
     assert(s.contains("city: java.lang.String,"), s)
     assert(s.contains("size: scala.Option[scala.Int] = scala.None"), s)
-    assert(s.contains("units: Units = Units.fromValue(\"METRIC\")"), s)
-    assert(s.contains("detail: Detail = Detail.fromValue(1)"), s)
+    // @input members are client-optional in Smithy: a default the caller didn't set isn't sent.
+    assert(s.contains("units: scala.Option[Units] = scala.None"), s)
+    assert(s.contains("detail: scala.Option[Detail] = scala.None"), s)
+  }
+
+  test("defaults outside @input structures become Scala default values, for every kind of shape") {
+    val m = Model.assembler().discoverModels()
+      .addUnparsedModel(
+        "d.smithy",
+        """$version: "2"
+          |namespace x
+          |use smithy.protocols#rpcv2Json
+          |@rpcv2Json
+          |service S { operations: [Op] }
+          |operation Op { output: Out }
+          |structure Out {
+          |  n: Integer = 10
+          |  t: Timestamp = 1
+          |  b: Blob = "YWJj"
+          |  d: Document = "hi"
+          |  e: Document = {}
+          |}
+          |""".stripMargin
+      )
+      .assemble().unwrap()
+    val out = ScalaClientGenerator.generate(m, ShapeId.from("x#S"), "x")("x/Out.scala")
+    assert(out.contains("n: scala.Int = 10"), out)
+    assert(out.contains("t: java.time.Instant = java.time.Instant.ofEpochSecond(1L, 0L)"), out)
+    assert(out.contains("b: rt.Blob = rt.Blob(java.util.Base64.getDecoder.decode(\"YWJj\"))"), out)
+    assert(out.contains("d: rt.Document = rt.Document.DString(\"hi\")"), out)
+    assert(out.contains("e: rt.Document = rt.Document.DObject(scala.collection.immutable.Map())"), out)
   }
 
   test("names that clash with Scala keywords or case class members are escaped") {
@@ -153,11 +182,11 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
   }
 
   test("services without a supported protocol are rejected with the reason") {
-    val restJson = Model.assembler().discoverModels()
-      .addUnparsedModel("r.smithy", "$version: \"2\"\nnamespace x\nuse aws.protocols#restJson1\n@restJson1\nservice S {}\n")
+    val restXml = Model.assembler().discoverModels()
+      .addUnparsedModel("r.smithy", "$version: \"2\"\nnamespace x\nuse aws.protocols#restXml\n@restXml\nservice S {}\n")
       .assemble().unwrap()
-    val e = intercept[UnsupportedOperationException](ScalaClientGenerator.generate(restJson, ShapeId.from("x#S"), "x"))
-    assert(e.getMessage.contains("aws.protocols#restJson1"), e.getMessage)
+    val e = intercept[UnsupportedOperationException](ScalaClientGenerator.generate(restXml, ShapeId.from("x#S"), "x"))
+    assert(e.getMessage.contains("aws.protocols#restXml"), e.getMessage)
   }
 
   test("runs as a smithy-build plugin") {

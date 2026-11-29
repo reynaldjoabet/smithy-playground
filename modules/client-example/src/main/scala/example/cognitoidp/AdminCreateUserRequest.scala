@@ -10,7 +10,7 @@ final case class AdminCreateUserRequest(
     userAttributes: scala.Option[AttributeListType] = scala.None,
     validationData: scala.Option[AttributeListType] = scala.None,
     temporaryPassword: scala.Option[java.lang.String] = scala.None,
-    forceAliasCreation: scala.Boolean = false,
+    forceAliasCreation: scala.Option[scala.Boolean] = scala.None,
     messageAction: scala.Option[MessageActionType] = scala.None,
     desiredDeliveryMediums: scala.Option[DeliveryMediumListType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None

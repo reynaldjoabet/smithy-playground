@@ -27,13 +27,13 @@ import tools.jackson.databind.json.JsonMapper
 final case class JsonSettings(useJsonName: Boolean, useTimestampFormat: Boolean)
 
 /**
-  * The JSON codec: knows the format, nothing about HTTP. Used by awsJson1_0/1_1 and rpcv2Json.
+  * The JSON codec: knows the format, nothing about HTTP. Used by awsJson1_0/1_1, rpcv2Json and restJson1.
   *
   * Both directions stream: writing goes from the shape codec straight to a Jackson generator, and
   * reading pulls tokens from a Jackson parser as the shape codec asks for them. Neither builds a tree.
   * [[readTree]] is kept for protocols that need to look inside an error body before they know its shape.
   */
-final class JsonCodec(val settings: JsonSettings) extends Codec {
+final class JsonCodec(val settings: JsonSettings) extends TreeCodec {
   val mediaType: String = "application/json"
 
   private val mapper = JsonMapper.builder().build()
@@ -80,8 +80,12 @@ final class JsonCodec(val settings: JsonSettings) extends Codec {
 object JsonCodec {
   private val EmptyObject: Array[Byte] = "{}".getBytes(StandardCharsets.UTF_8)
 
+  /**
+    * IMF-fixdate (RFC 9110), Smithy's `http-date`: `Mon, 02 Dec 2019 23:48:18 GMT`. Not `RFC_1123_DATE_TIME`, which
+    * writes single-digit days without the leading zero. It parses either.
+    */
   private[runtime] val HttpDate: DateTimeFormatter =
-    DateTimeFormatter.RFC_1123_DATE_TIME.withZone(ZoneOffset.UTC)
+    DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss 'GMT'", java.util.Locale.US).withZone(ZoneOffset.UTC)
 
   private[runtime] def epochSeconds(t: Instant): String =
     JBigDecimal.valueOf(t.getEpochSecond).add(JBigDecimal.valueOf(t.getNano.toLong, 9)).stripTrailingZeros().toPlainString
@@ -205,7 +209,6 @@ private object JsonShapeWriter {
 private final class JsonShapeReader(p: JsonParser, codec: JsonCodec) extends ShapeReader {
   // The build uses strictEquality; Jackson's token enum needs these to be matched on.
   private given CanEqual[JsonToken, JsonToken] = CanEqual.derived
-  private given CanEqual[JsonToken, Null]      = CanEqual.derived
 
   def isNull: Boolean = {
     val t = p.currentToken
@@ -306,7 +309,7 @@ private final class JsonShapeReader(p: JsonParser, codec: JsonCodec) extends Sha
     else if (p.currentToken eq JsonToken.VALUE_STRING) {
       val text = p.getString
       try {
-        if (codec.timestampFormat(schema) == "http-date") Instant.from(JsonCodec.HttpDate.parse(text))
+        if (codec.timestampFormat(schema) == "http-date") Instant.from(DateTimeFormatter.RFC_1123_DATE_TIME.parse(text))
         else java.time.OffsetDateTime.parse(text).toInstant
       } catch {
         case e: java.time.format.DateTimeParseException =>

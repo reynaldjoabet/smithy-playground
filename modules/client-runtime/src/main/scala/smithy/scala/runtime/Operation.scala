@@ -38,6 +38,16 @@ final class TypeRegistry(types: Seq[ErrorType]) {
   def find(code: String): Option[ErrorType] =
     if (code.contains('#')) byId.get(ShapeId.parse(code)).orElse(byName.get(ShapeId.parse(code).name))
     else byName.get(code)
+
+  /**
+    * The one error bound to this HTTP status with `@httpError`, for responses that carry no error code. None
+    * when no error, or more than one, uses the status: the response can't be told apart then.
+    */
+  def findByStatus(status: Int): Option[ErrorType] =
+    types.filter(_.schema.traitValue(Traits.HttpError).contains(status.toString)) match {
+      case Seq(only) => Some(only)
+      case _         => None
+    }
 }
 
 object TypeRegistry {
@@ -67,24 +77,38 @@ final class Operation[I, O](
     input: SchemaCodec[I],
     output: SchemaCodec[O],
     val errors: TypeRegistry,
-    val authSchemes: List[String]
+    val authSchemes: List[String],
+    val traits: Traits
 ) {
   def name: String                                = id.name
   def inputSchema: Schema                         = input.schema
+  def outputSchema: Schema                        = output.schema
   def writeInput(w: ShapeWriter, value: I): Unit  = input.write(w, input.schema, value)
   def readOutput(r: ShapeReader): O               = output.read(r, output.schema)
+
+  /** The reverse directions, for servers and for protocol tests that build an input from the model. */
+  def readInput(r: ShapeReader): I               = input.read(r, input.schema)
+  def writeOutput(w: ShapeWriter, value: O): Unit = output.write(w, output.schema, value)
 }
 
 object Operation {
 
-  /** The input and output codecs come from context bounds, named with `as`. */
-  def of[I: SchemaCodec as in, O: SchemaCodec as out](id: ShapeId, errors: TypeRegistry, authSchemes: List[String]): Operation[I, O] =
-    new Operation(id, in, out, errors, authSchemes)
+  /**
+    * The input and output codecs come from context bounds, named with `as`. `traits` are the operation's runtime
+    * traits, such as `@http` for the HTTP binding protocols; most operations have none.
+    */
+  def of[I: SchemaCodec as in, O: SchemaCodec as out](
+      id: ShapeId,
+      errors: TypeRegistry,
+      authSchemes: List[String],
+      traits: Traits = Traits.empty
+  ): Operation[I, O] =
+    new Operation(id, in, out, errors, authSchemes, traits)
 }
 
 /**
   * The protocol a service speaks: one case per protocol trait that Smithy, AWS or this repo defines, each
-  * carrying that trait's shape id. Only `AwsJson1_0`, `AwsJson1_1` and `RpcV2Json` are implemented; for
+  * carrying that trait's shape id. `AwsJson1_0`, `AwsJson1_1`, `RpcV2Json`, `RpcV2Cbor` and `RestJson1` are implemented; for
   * the others [[ClientProtocol.forService]] throws, and the generator refuses the model before it gets
   * that far (see docs/smithy/protocol-flows.md).
   *

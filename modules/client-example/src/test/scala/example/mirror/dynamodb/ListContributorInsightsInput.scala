@@ -6,7 +6,7 @@ import smithy.scala.{runtime as rt}
 final case class ListContributorInsightsInput(
     tableName: scala.Option[java.lang.String] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None,
-    maxResults: scala.Int = 0
+    maxResults: scala.Option[scala.Int] = scala.None
 )
 
 object ListContributorInsightsInput {

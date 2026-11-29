@@ -6,7 +6,7 @@ import smithy.scala.{runtime as rt}
 final case class ReplicateSecretToRegionsRequest(
     secretId: java.lang.String,
     addReplicaRegions: AddReplicaRegionListType,
-    forceOverwriteReplicaSecret: scala.Boolean = false
+    forceOverwriteReplicaSecret: scala.Option[scala.Boolean] = scala.None
 )
 
 object ReplicateSecretToRegionsRequest {

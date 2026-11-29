@@ -125,7 +125,7 @@ lazy val root = rootProject
 // A Smithy client generator for Scala 3 (see docs/smithy/scala-client.md)
 // ---------------------------------------------------------------------------------------------
 
-// The runtime that generated clients run on: schemas, the JSON codec (Jackson 3), protocols,
+// The runtime that generated clients run on: schemas, the JSON and CBOR codecs (Jackson 3), protocols,
 // SigV4, the HTTP transport and the retry pipeline.
 lazy val clientRuntime = project
   .in(file("modules/client-runtime"))
@@ -134,6 +134,8 @@ lazy val clientRuntime = project
     libraryDependencies ++= Seq(
       "tools.jackson.core" % "jackson-core"     % "3.3.0",
       "tools.jackson.core" % "jackson-databind" % "3.3.0",
+      // CborCodec, for rpcv2Cbor: Jackson's CBOR generator and parser, driven like the JSON ones.
+      "tools.jackson.dataformat" % "jackson-dataformat-cbor" % "3.3.0",
       // The format bridge in runtime/codecs: our shape codecs write a ZIO Blocks DynamicValue, and
       // these modules turn it into bytes. zio-blocks-schema brings ZIO Blocks' own JSON; Smithy's JSON
       // protocols stay on Jackson (JsonCodec).
@@ -209,6 +211,23 @@ lazy val clientHearth = project
       // KindlingsIntegrationSpec checks it. Test scope: users add the integration they want themselves.
       "com.kubuszok" %% "kindlings-iron-integration" % kindlingsVersion % Test,
       "com.kubuszok" %% "kindlings-cats-integration" % kindlingsVersion % Test
+    )
+  )
+
+// Smithy's own protocol compliance tests (smithy-protocol-tests, smithy-aws-protocol-tests), run against generated
+// clients for the test services. scripts/generate-scala-clients.sh generates them; ProtocolComplianceSpec runs every
+// request and response test case of the implemented protocols through the runtime's protocols.
+lazy val clientProtocolTests = project
+  .in(file("modules/protocol-tests"))
+  .dependsOn(clientRuntime, clientHearth, clientCodegen % Test)
+  .settings(
+    name           := "smithy-scala-client-protocol-tests",
+    publish / skip := true,
+    libraryDependencies ++= Seq(
+      "software.amazon.smithy" % "smithy-protocol-tests"       % smithyVersion % Test,
+      "software.amazon.smithy" % "smithy-aws-protocol-tests"   % smithyVersion % Test,
+      "software.amazon.smithy" % "smithy-protocol-test-traits" % smithyVersion % Test,
+      munit                    % Test
     )
   )
 

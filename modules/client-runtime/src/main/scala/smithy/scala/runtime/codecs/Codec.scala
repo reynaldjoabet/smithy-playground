@@ -9,10 +9,10 @@ package codecs
   *
   * | Codec            | Format                     | Used by                                         | State           |
   * |------------------|----------------------------|-------------------------------------------------|-----------------|
-  * | [[JsonCodec]]    | JSON                       | awsJson1_0/1_1, rpcv2Json (restJson1 would too) | implemented     |
+  * | [[JsonCodec]]    | JSON                       | awsJson1_0/1_1, rpcv2Json, restJson1            | implemented     |
   * | [[XmlCodec]]     | XML                        | restXml; awsQuery and ec2Query responses        | not implemented |
   * | [[FormUrlCodec]] | `application/x-www-form-urlencoded` | awsQuery and ec2Query requests         | not implemented |
-  * | [[CborCodec]]    | CBOR (RFC 8949)            | rpcv2Cbor                                       | not implemented |
+  * | [[CborCodec]]    | CBOR (RFC 8949)            | rpcv2Cbor                                       | implemented     |
   * | [[ProtobufCodec]]| Protocol Buffers           | the gRPC design in docs/smithy/new-protocol-protobuf.md | not implemented |
   *
   * Formats no Smithy protocol uses come from ZIO Blocks, through a `DynamicValue` (see [[DynamicValueCodec]]):
@@ -41,6 +41,14 @@ trait Codec {
 
   /** Reads `bytes` with `read`, given a reader positioned on the whole document. */
   def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A
+}
+
+/**
+  * A codec whose bodies can also be parsed into a tree, so a protocol can look inside an error body for its code
+  * before it knows which error shape to read. JSON and CBOR both parse into Jackson's `JsonNode`.
+  */
+trait TreeCodec extends Codec {
+  def readTree(bytes: Array[Byte]): tools.jackson.databind.JsonNode
 }
 
 /** A codec that exists as a placeholder: its format isn't implemented yet. */

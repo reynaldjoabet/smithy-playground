@@ -57,6 +57,10 @@ class ParitySpec extends munit.FunSuite {
     assertEquals(write(read[h.GetForecastOutput](output)), write(read[m.GetForecastOutput](output)))
     assertEquals(read[h.GetForecastOutput]("{}").`type`, h.Kind.UnknownMember(""))
     assertEquals(h.Units.knownValues.map(_.value), m.Units.knownValues.map(_.value))
-    assertEquals(read[h.GetForecastInput]("""{"city":"Oslo"}""").units, h.Units.METRIC)
+    assertEquals(read[h.GetForecastInput]("""{"city":"Oslo"}""").units, None)
+    assertEquals(
+      write(h.GetForecastInput("Oslo", units = Some(h.Units.IMPERIAL), detail = Some(h.Detail.HIGH))),
+      write(m.GetForecastInput("Oslo", units = Some(m.Units.IMPERIAL), detail = Some(m.Detail.HIGH)))
+    )
   }
 }
