@@ -91,7 +91,7 @@ The interface definition is what makes RPC work between teams: it is the contrac
 
 The difference is the starting point. As an *API style*, REST is about resources, not procedures ([RPC and REST are styles](http-and-formats.md#rpc-and-rest-are-styles-not-protocols)). As an *IPC pattern*, a generated REST client is still a proxy you call methods on, so it is RPI too.
 
-Here is the same call, Weather's `GetForecast` for Oslo, both ways. The REST form follows the `@http` bindings a `restJson1` model would declare. The gRPC form follows the path rule in [the Protobuf design](new-protocol-protobuf.md#grpc-on-the-wire).
+Here is the same call, Weather's `GetForecast` for Oslo, both ways. The REST form follows the `@http` bindings a `restJson1` model would declare. The gRPC form follows the path rule in [the Protobuf design](protobuf.md#grpc-on-the-wire).
 
 ```http
 GET /forecasts/Oslo?units=METRIC HTTP/1.1
@@ -128,7 +128,32 @@ What both share, because both are RPI:
 - **Reduced availability:** the caller and the service must both be up for the duration of the call.
 - **The client must find the service:** a fixed URL, DNS, or a service registry. With a broker, the client only needs to find the broker.
 
-In Smithy the choice is a protocol trait, not a rewrite. The operations stay the same; `@restJson1` with `@http` bindings gives the REST form, and a gRPC protocol trait such as the one designed in [Adding a protocol: Protobuf over gRPC](new-protocol-protobuf.md) gives the gRPC form. Either way the generated stub is still `weather.getForecast(input)`.
+In Smithy the choice is a protocol trait, not a rewrite. The operations stay the same; `@restJson1` with `@http` bindings gives the REST form, and a gRPC protocol trait such as the one designed in [Adding a protocol: Protobuf over gRPC](protobuf.md) gives the gRPC form. Either way the generated stub is still `weather.getForecast(input)`.
+
+### Language-agnostic, and protocol-agnostic
+
+**gRPC is language-agnostic.** A service is defined once in a `.proto` file, and `protoc` generates clients and servers in C++, Java, Go, Python, C#, Node.js, Ruby, PHP, Dart, Kotlin, Objective-C and Swift, with community implementations for others (tonic for Rust, ScalaPB and fs2-grpc for Scala). The wire is specified exactly (Protobuf encoding, plus the gRPC-over-HTTP/2 rules for paths, the 5-byte message prefix and `grpc-status` trailers), and a shared interoperability suite checks the implementations against each other. A Go server and a Python client agree on every byte without seeing each other's code.
+
+But gRPC is **one protocol**: Protobuf over HTTP/2. Choosing gRPC fixes the format, the framing, the transport and the error model. Browsers can't read HTTP/2 trailers, so they need gRPC-Web and a proxy; a service that must also speak JSON over HTTP/1.1 needs a second definition, such as an OpenAPI file or gRPC-JSON transcoding rules.
+
+**Smithy is both language-agnostic and protocol-agnostic.** A model describes operations and shapes without saying how they travel; the protocol trait on the service decides. The same `Weather` operations could be served as:
+- `@awsJson1_0` or `@rpcv2Json`: JSON over HTTP, RPC-style;
+- `@restJson1`: JSON over HTTP, REST-style, with `@http` bindings;
+- `@rpcv2Cbor`: binary CBOR over HTTP;
+- a gRPC protocol trait: Protobuf over HTTP/2 ([the design](protobuf.md));
+- a JSON-RPC protocol trait, which doesn't need HTTP at all ([the design](json-rpc.md));
+- `@smithy.mqtt#mqttJson`: JSON over MQTT topics, with no request/response ([the MQTT protocol](wire-protocols.md#a-smithy-protocol-without-http-mqtt)).
+
+A service can even carry several protocol traits at once, and a client picks one it supports. Generators for each language turn the same model into clients and servers, as gRPC's do.
+
+| | JSON-RPC 2.0 | gRPC | Smithy |
+|---|---|---|---|
+| Language-agnostic | yes: every language has JSON | yes: stubs generated from `.proto` | yes: clients and servers generated from the model |
+| Protocol-agnostic | no: it *is* one protocol (though transport-agnostic: HTTP, WebSockets, stdio, TCP) | no: it *is* one protocol, on HTTP/2 only | yes: the protocol trait decides, and new protocols can be added |
+| Interface definition | none required (OpenRPC is optional) | `.proto`, required | a Smithy model, required |
+| Exact wire spec and shared tests | the specification only | yes | yes, for each protocol (`@httpRequestTests`, `@httpResponseTests`) |
+
+The price of Smithy's flexibility is that each protocol has to be implemented in each language's runtime. The client generator for a language only supports the protocols its runtime implements: this repo's Scala runtime, for example, implements `awsJson1_0`, `awsJson1_1`, `rpcv2Json`, `rpcv2Cbor`, `restJson1` and `awsQuery`. It recognizes the JSON-RPC trait but refuses it, and has no gRPC at all ([`ClientProtocol.forService`](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Protocols.scala)).
 
 ## What a local call never has to deal with
 
@@ -164,7 +189,7 @@ Each method is a client stub: [`SQSClient.sendMessage`](../../modules/client-exa
 
 - [HTTP, data formats and protocols](http-and-formats.md): RPC and REST compared, and one call in five protocols.
 - [The protocol stack](protocol-stack.md): the layers under a client stub, in every Smithy runtime.
-- [Adding a protocol: JSON-RPC 2.0](new-protocol-json-rpc.md) and [Protobuf over gRPC](new-protocol-protobuf.md): two RPC protocols designed for Smithy.
+- [Adding a protocol: JSON-RPC 2.0](json-rpc.md) and [Protobuf over gRPC](protobuf.md): two RPC protocols designed for Smithy.
 - [A Scala client generator](scala-client.md): how this repo's stubs and pipeline are built.
 - Birrell and Nelson, ["Implementing Remote Procedure Calls"](https://dl.acm.org/doi/10.1145/2080.357392), ACM Transactions on Computer Systems, 1984.
 

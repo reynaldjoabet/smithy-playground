@@ -13,7 +13,7 @@ package codecs
   * | [[XmlCodec]]     | XML                        | restXml; awsQuery and ec2Query responses        | reading only    |
   * | [[FormUrlCodec]] | `application/x-www-form-urlencoded` | awsQuery and ec2Query requests         | awsQuery names  |
   * | [[CborCodec]]    | CBOR (RFC 8949)            | rpcv2Cbor                                       | implemented     |
-  * | [[ProtobufCodec]]| Protocol Buffers           | the gRPC design in docs/smithy/new-protocol-protobuf.md | not implemented |
+  * | [[ProtobufCodec]]| Protocol Buffers           | the gRPC design in docs/smithy/protobuf.md      | not implemented |
   *
   * Formats no Smithy protocol uses come from ZIO Blocks, through a `DynamicValue` (see [[DynamicValueCodec]]):
   *

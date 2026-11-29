@@ -12,7 +12,7 @@ Everything here is tested in [FapiSpec](../../modules/client-codegen/src/test/sc
 |---|---|
 | [fapi/oauth.smithy](../../modules/client-codegen/src/main/resources/META-INF/smithy/fapi/oauth.smithy) | namespace `oauth`: the `@oauth2` auth scheme, `@scopes` for operations, and the `@oauthFormJson` protocol |
 | [fapi/fapi.smithy](../../modules/client-codegen/src/main/resources/META-INF/smithy/fapi/fapi.smithy) | namespace `fapi`: the `@fapi2` profile trait, client authentication methods, and Message Signing options |
-| [codegen/fapi/](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/fapi) | `FapiTraits` and four validators, registered in `META-INF/services` like the [JSON-RPC ones](new-protocol-json-rpc.md) |
+| [codegen/fapi/](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/fapi) | `FapiTraits` and four validators, registered in `META-INF/services` like the [JSON-RPC ones](json-rpc.md) |
 | [payments.smithy](../../modules/client-codegen/src/test/resources/fapi/payments.smithy) | an example resource server: a payments API under FAPI 2.0, with DPoP-bound tokens |
 | [authorization-server.smithy](../../modules/client-codegen/src/test/resources/fapi/authorization-server.smithy) | the example authorization server behind it: metadata, PAR and token endpoints, in `@oauthFormJson` |
 

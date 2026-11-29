@@ -1,6 +1,6 @@
 # Adding a protocol: JSON-RPC 2.0
 
-[JSON-RPC 2.0](https://www.jsonrpc.org/specification) is one of the most widely used RPC formats: the Language Server Protocol, the Model Context Protocol and Ethereum nodes all speak it. This page walks through adding it to the Smithy stack as a new protocol. Like the [Protobuf over gRPC page](new-protocol-protobuf.md), it's a design exercise built on the real extension points. A real definition exists too, from neandertech's JSON-RPC library; it's in this repo, and [compared below](#a-real-definition-from-neandertech).
+[JSON-RPC 2.0](https://www.jsonrpc.org/specification) is one of the most widely used RPC formats: the Language Server Protocol, the Model Context Protocol and Ethereum nodes all speak it. This page walks through adding it to the Smithy stack as a new protocol. Like the [Protobuf over gRPC page](protobuf.md), it's a design exercise built on the real extension points. A real definition exists too, from neandertech's JSON-RPC library; it's in this repo, and [compared below](#a-real-definition-from-neandertech).
 
 It's the easy case. JSON-RPC bodies are JSON, and every runtime already has a JSON codec. Only the **protocol** is new: the envelope around the body, where the operation name goes, and how errors come back.
 
@@ -77,6 +77,35 @@ The names are close, but the protocols are unrelated. The "v2" in `rpcv2Json` me
 
 In short, `rpcv2Json` is "Smithy shapes over HTTP": HTTP does the routing and error signalling, and the body is just the shape. JSON-RPC is "everything in the message": the envelope carries the method, the id and the error, and the transport is only a pipe.
 
+### Why JSON-RPC doesn't need HTTP
+
+The [JSON-RPC 2.0 specification](https://www.jsonrpc.org/specification) calls itself "transport agnostic": it can be used within one process, over sockets, over HTTP, or over other message-passing channels. It only defines the **envelope**, the JSON objects themselves:
+
+```json
+{"jsonrpc":"2.0","method":"getForecast","params":{"city":"Oslo"},"id":1}
+{"jsonrpc":"2.0","result":{"high":4},"id":1}
+{"jsonrpc":"2.0","error":{"code":-32602,"message":"Invalid params"},"id":1}
+```
+
+That's why it can do without HTTP: everything HTTP would normally provide is either inside the envelope or left to whatever carries it. Measured against the [components of a wire protocol](wire-protocols.md#what-a-wire-protocol-is-made-of):
+
+| Aspect | Who provides it in JSON-RPC 2.0 |
+|---|---|
+| Data encoding | **JSON-RPC:** JSON |
+| Which operation | **JSON-RPC:** `"method"` |
+| Errors | **JSON-RPC:** an `"error"` object with a numeric `code`, a `message` and optional `data` |
+| Matching replies | **JSON-RPC:** the `"id"`, so replies can come back in any order. A request without an `id` is a notification, and gets no reply. |
+| Message formatting (where one message ends) | **The carrier** |
+| Authentication | **The carrier.** The spec says nothing about it. |
+
+So each carrier only has to supply framing, and authentication if it's needed:
+- **HTTP:** one message per request body; authentication in a header.
+- **WebSockets:** one message per WebSocket frame.
+- **stdio (LSP, MCP):** a `Content-Length: 123` header, a blank line, then the JSON. It looks like HTTP but isn't; it only tells the reader where each message ends.
+- **Raw TCP:** often one JSON message per line.
+
+Compare `awsJson1_0`, which relies on HTTP for the operation name (`X-Amz-Target`), error status codes and reply matching: take HTTP away and it stops working. JSON-RPC keeps all of those in the body, so the same messages work unchanged on any of these carriers. The protocol designed below uses HTTP as its carrier, because that's what Smithy's client runtimes provide.
+
 ## Step 1: the model
 
 ### The protocol trait and an error-code trait
@@ -101,7 +130,7 @@ integer jsonRpcErrorCode
 
 JSON-RPC errors have a numeric `code`. The specification reserves -32768 to -32000 for itself and leaves -32099 to -32000 for "implementation-defined server errors", so the trait's `@range` keeps modeled errors in that band. `@jsonName` is listed so that renamed members keep their JSON names, as in `restJson1`.
 
-As the [Protobuf page](new-protocol-protobuf.md#the-protocol-trait) explains, the `traits` list decides what smithy-java puts in generated schemas, so `jsonRpcErrorCode` reaches the runtime without a generator change.
+As the [Protobuf page](protobuf.md#the-protocol-trait) explains, the `traits` list decides what smithy-java puts in generated schemas, so `jsonRpcErrorCode` reaches the runtime without a generator change.
 
 ### A service
 
@@ -331,7 +360,7 @@ public <I extends SerializableStruct, O extends SerializableStruct> O deserializ
 
 `Document.of(SerializableShape)`, `getMember` and `asShape(ShapeBuilder)` are all in smithy-java's [`Document`](https://github.com/smithy-lang/smithy-java/blob/main/core/src/main/java/software/amazon/smithy/java/core/serde/document/Document.java). Going through a `Document` costs one extra copy of the response. A faster version reads the envelope with the `ShapeDeserializer` directly and hands it the `result` member, the way `JsonCodec` already streams fields.
 
-The factory and its `META-INF/services/software.amazon.smithy.java.client.core.ClientProtocolFactory` entry are the same as for any protocol (see [the Protobuf page](new-protocol-protobuf.md#in-smithy-java-1)).
+The factory and its `META-INF/services/software.amazon.smithy.java.client.core.ClientProtocolFactory` entry are the same as for any protocol (see [the Protobuf page](protobuf.md#in-smithy-java-1)).
 
 ### Errors
 

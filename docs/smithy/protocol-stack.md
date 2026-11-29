@@ -64,9 +64,9 @@ Take one call, `client.getItem(sku: "A-100")`, on `restJson1`:
 
 They change independently, so each can be reused:
 
-- **Same codec, different protocols.** `JsonCodec` serves `restJson1`, `awsJson1_0`, `rpcv2Json` and the [JSON-RPC design](new-protocol-json-rpc.md). Only the envelope differs: a path, an `X-Amz-Target` header, or a `"method"` field.
+- **Same codec, different protocols.** `JsonCodec` serves `restJson1`, `awsJson1_0`, `rpcv2Json` and the [JSON-RPC design](json-rpc.md). Only the envelope differs: a path, an `X-Amz-Target` header, or a `"method"` field.
 - **Same protocol shape, different codecs.** `rpcv2Cbor` and `rpcv2Json` share one base class in smithy-java and differ only in the codec they supply.
-- **A new format means a new codec.** That's why [Protobuf](new-protocol-protobuf.md) needs one and JSON-RPC doesn't.
+- **A new format means a new codec.** That's why [Protobuf](protobuf.md) needs one and JSON-RPC doesn't.
 
 The traits divide the same way:
 
@@ -202,7 +202,7 @@ The **transport** sends a serialized, signed request and returns the raw respons
 | smithy-typescript | `node-http-handler`, `fetch-http-handler` |
 | smithy-php | `CurlClient` |
 
-Protocols and transports must agree on a message type: an HTTP protocol needs an HTTP transport. smithy-java checks this with `MessageExchange`. smithy-php protocols "declare their request/response message exchange so configuration can reject an incompatible transport before execution". smithy-rs's orchestrator design leaves room for protocols that don't use HTTP at all (MQTT is mentioned).
+Protocols and transports must agree on a message type: an HTTP protocol needs an HTTP transport. smithy-java checks this with `MessageExchange`. smithy-php protocols "declare their request/response message exchange so configuration can reject an incompatible transport before execution". smithy-rs's orchestrator design leaves room for protocols that don't use HTTP at all (MQTT is mentioned; Smithy's own MQTT protocol is shown in [A Smithy protocol without HTTP: MQTT](wire-protocols.md#a-smithy-protocol-without-http-mqtt)).
 
 ## The pipeline ties the layers together
 
@@ -314,4 +314,4 @@ Each generator turns the cases into tests in its own language:
 
 This shared suite is why a `restJson1` request from Rust, PHP and TypeScript is byte-for-byte comparable. It's also why the [AWS Emulator pages](../aws-emulator/README.md), captured with a hand-written client, match what any of these SDKs sends.
 
-Next: [Adding a protocol: Protobuf over gRPC](new-protocol-protobuf.md).
+Next: [Adding a protocol: Protobuf over gRPC](protobuf.md).

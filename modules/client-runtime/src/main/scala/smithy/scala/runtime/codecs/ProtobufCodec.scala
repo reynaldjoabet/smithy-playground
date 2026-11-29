@@ -2,7 +2,7 @@ package smithy.scala.runtime
 package codecs
 
 /**
-  * Not implemented: Protocol Buffers, for the gRPC protocol designed in `docs/smithy/new-protocol-protobuf.md`. No AWS
+  * Not implemented: Protocol Buffers, for the gRPC protocol designed in `docs/smithy/protobuf.md`. No AWS
   * service uses it; it shows a codec whose format identifies fields by number instead of name.
   *
   * What it would read from the schema:

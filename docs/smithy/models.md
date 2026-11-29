@@ -45,7 +45,7 @@ The useful split is **shapes** against **a service and everything reachable from
 | Tool / trait | What it does |
 |---|---|
 | Model validation (`smithy validate`, the LSP) | types, targets, trait values, constraint traits on shapes |
-| Linters and custom validators (`EmitEachSelector`, our [JSON-RPC validators](new-protocol-json-rpc.md)) | rules over selected shapes |
+| Linters and custom validators (`EmitEachSelector`, our [JSON-RPC validators](json-rpc.md)) | rules over selected shapes |
 | `smithy-diff` | compares two models, shape by shape |
 | JSON Schema converter (`smithy-jsonschema`) | one schema per shape ([JSON Schema](json-schema.md)) |
 | Our [Avro schemas](avro-schema.md), `rt.Schema`, `ShapeCodec`s | describe and serialize a structure in any format you choose |

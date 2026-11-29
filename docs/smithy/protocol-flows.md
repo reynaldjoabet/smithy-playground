@@ -529,7 +529,7 @@ RUN TIME: what ec2.createVpc(CreateVpcRequest(cidrBlock = Some("10.20.0.0/16"), 
 
 ## JSON-RPC 2.0: Weather `GetForecast`
 
-JSON-RPC 2.0 isn't a Smithy or AWS protocol, so the model needs a protocol trait you define yourself. This diagram uses the design in [Adding a protocol: JSON-RPC 2.0](new-protocol-json-rpc.md):
+JSON-RPC 2.0 isn't a Smithy or AWS protocol, so the model needs a protocol trait you define yourself. This diagram uses the design in [Adding a protocol: JSON-RPC 2.0](json-rpc.md):
 - **The protocol trait:** `example.protocols#jsonRpc2`, with `@protocolDefinition(traits: [httpError, jsonRpcErrorCode, smithy.api#jsonName])`.
 - **The error trait:** `@jsonRpcErrorCode`, which maps an error shape to a JSON-RPC error number.
 

@@ -2,7 +2,7 @@
 
 This page walks through what it would take to add a new protocol to the Smithy stack: Protocol Buffers messages sent over gRPC. No Smithy runtime ships this protocol today. It's a design exercise, built from the real extension points in smithy-java and the Smithy model, to show which layers of [the protocol stack](protocol-stack.md) a new protocol touches.
 
-It is the harder of two examples. Protobuf needs a new **codec** (a binary format that no runtime has yet) *and* a new **protocol** (gRPC framing, paths and errors). The [JSON-RPC 2.0 page](new-protocol-json-rpc.md) shows the easy case, where only the protocol is new.
+It is the harder of two examples. Protobuf needs a new **codec** (a binary format that no runtime has yet) *and* a new **protocol** (gRPC framing, paths and errors). The [JSON-RPC 2.0 page](json-rpc.md) shows the easy case, where only the protocol is new.
 
 ## What changes
 
@@ -381,4 +381,4 @@ The steps are the same everywhere; only the interfaces have different names:
 
 A generator only needs to know about the new protocol where it picks a default for the client. smithy-java's `ClientInterfaceGenerator` finds the factory with `ServiceLoader` at code-generation time, matching the `protocol` codegen setting, so the protocol jar must be on the codegen classpath as well as the runtime one.
 
-Next: [Adding a protocol: JSON-RPC 2.0](new-protocol-json-rpc.md).
+Next: [Adding a protocol: JSON-RPC 2.0](json-rpc.md).

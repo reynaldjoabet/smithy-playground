@@ -433,7 +433,7 @@ A data format turns values into bytes and back. It is only that: it has no idea 
 | XML | text: `<QueueName>orders</QueueName>` | `application/xml`, `text/xml` | `restXml`, responses of `awsQuery` and `ec2Query` |
 | Form encoding | text: `Action=CreateQueue&QueueName=orders` | `application/x-www-form-urlencoded` | requests of `awsQuery` and `ec2Query` |
 | CBOR ([RFC 8949](https://www.rfc-editor.org/rfc/rfc8949)) | binary, JSON-like | `application/cbor` | `rpcv2Cbor` |
-| Protobuf | binary, fields identified by number | `application/grpc+proto` (in gRPC) | none built in; see [the Protobuf design](new-protocol-protobuf.md) |
+| Protobuf | binary, fields identified by number | `application/grpc+proto` (in gRPC) | none built in; see [the Protobuf design](protobuf.md) |
 
 JSON has strings, numbers, booleans, `null`, arrays and objects, and nothing else. Everything richer is a convention set by the protocol on top:
 - timestamps (epoch seconds, or an ISO 8601 string?);
@@ -1567,8 +1567,8 @@ Both models above validate with Smithy 1.75.1, and the "Honoured by" column matc
 
 - [The protocol stack](protocol-stack.md): what each layer does inside each Smithy runtime.
 - [Protocols and serialization](protocols-and-serde.md): the AWS protocols in detail, and who implements them.
-- [Adding a protocol: JSON-RPC 2.0](new-protocol-json-rpc.md): JSON-RPC as a Smithy protocol, and how it differs from `rpcv2Json`.
-- [Adding a protocol: Protobuf over gRPC](new-protocol-protobuf.md): a binary format and HTTP/2 trailers.
+- [Adding a protocol: JSON-RPC 2.0](json-rpc.md): JSON-RPC as a Smithy protocol, and how it differs from `rpcv2Json`.
+- [Adding a protocol: Protobuf over gRPC](protobuf.md): a binary format and HTTP/2 trailers.
 - [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455): the WebSocket protocol.
 - [The AWS Emulator pages](../aws-emulator/README.md): every protocol above that AWS uses, captured with every header.
 
