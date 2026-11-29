@@ -110,7 +110,7 @@ Because the generator and runtime are shared, adding a service to an SDK is a mo
 
 ## Pages
 
-New to HTTP, JSON or RPC protocols? Start with [HTTP, data formats and protocols](http-and-formats.md), which explains how they fit together.
+New to HTTP, JSON or RPC protocols? Start with [HTTP, data formats and protocols](http-and-formats.md), which explains how they fit together. [RPC: how one service calls another](rpc.md) steps back further: how services communicate at all, and where RPC fits among queues, events and REST.
 
 Read them in order the first time:
 
