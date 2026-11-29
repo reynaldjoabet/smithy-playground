@@ -360,7 +360,7 @@ private[runtime] object HttpText {
     }
 
   /** A finite number without exponent notation (`1.1`, `10000000000.0`), and Smithy's names for the others. */
-  private def decimal(text: String, value: Double): String =
+  private[runtime] def decimal(text: String, value: Double): String =
     if (value.isNaN) "NaN"
     else if (value.isPosInfinity) "Infinity"
     else if (value.isNegInfinity) "-Infinity"

@@ -43,6 +43,8 @@ final class TypeRegistry(types: Seq[ErrorType]) {
     * The one error bound to this HTTP status with `@httpError`, for responses that carry no error code. None
     * when no error, or more than one, uses the status: the response can't be told apart then.
     */
+  def all: Seq[ErrorType] = types
+
   def findByStatus(status: Int): Option[ErrorType] =
     types.filter(_.schema.traitValue(Traits.HttpError).contains(status.toString)) match {
       case Seq(only) => Some(only)
@@ -108,7 +110,8 @@ object Operation {
 
 /**
   * The protocol a service speaks: one case per protocol trait that Smithy, AWS or this repo defines, each
-  * carrying that trait's shape id. `AwsJson1_0`, `AwsJson1_1`, `RpcV2Json`, `RpcV2Cbor` and `RestJson1` are implemented; for
+  * carrying that trait's shape id. `AwsJson1_0`, `AwsJson1_1`, `RpcV2Json`, `RpcV2Cbor`, `RestJson1` and `AwsQuery` are
+  * implemented; for
   * the others [[ClientProtocol.forService]] throws, and the generator refuses the model before it gets
   * that far (see docs/smithy/protocol-flows.md).
   *
@@ -133,11 +136,17 @@ enum ProtocolInfo(val traitId: String) derives CanEqual {
   case OAuthFormJson extends ProtocolInfo("oauth#oauthFormJson")
 }
 
-/** Service-level facts from the model that the runtime needs. */
+/**
+  * Service-level facts from the model that the runtime needs.
+  *
+  * @param version
+  *   the service shape's `version`, which awsQuery and ec2Query send as `Version=` with every request
+  */
 final case class ServiceInfo(
     id: ShapeId,
     sdkId: String,
     endpointPrefix: Option[String],
     signingName: Option[String],
-    protocol: ProtocolInfo
+    protocol: ProtocolInfo,
+    version: String = ""
 )

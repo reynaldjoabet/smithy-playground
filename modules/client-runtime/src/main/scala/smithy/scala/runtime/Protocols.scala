@@ -23,6 +23,7 @@ object ClientProtocol {
     case ProtocolInfo.RpcV2Json  => new RpcV2JsonProtocol(service)
     case ProtocolInfo.RpcV2Cbor  => new RpcV2CborProtocol(service)
     case ProtocolInfo.RestJson1  => new RestJson1Protocol
+    case ProtocolInfo.AwsQuery   => new AwsQueryProtocol(service)
     case other =>
       throw new UnsupportedOperationException(s"${service.id}: the ${other.traitId} protocol isn't implemented in this runtime")
   }
@@ -50,19 +51,26 @@ private[runtime] object ErrorResponses {
     * @param code   the sanitized error code, if the response carried one
     * @param message the `message` / `Message` field of the body, for errors the operation doesn't model
     * @param read   reads a modelled error from the response
+    * @param lookup finds the error for a code; protocols with codes of their own (awsQuery's `@awsQueryError`) add them
+    * @param requestId the request id, when the protocol carries it in the body rather than a header
     */
   def toError[I, O](
       operation: Operation[I, O],
       response: HttpResponse,
       code: Option[String],
-      message: => String
+      message: => String,
+      lookup: Option[String => Option[ErrorType]] = None,
+      requestId: Option[String] = None
   )(read: ErrorType => ServiceException): ServiceException = {
-    val found = code.flatMap(operation.errors.find).orElse(if (code.isEmpty) operation.errors.findByStatus(response.status) else None)
+    val find  = lookup.getOrElse((c: String) => operation.errors.find(c))
+    val found = code.flatMap(find).orElse(if (code.isEmpty) operation.errors.findByStatus(response.status) else None)
     val error = found match {
       case Some(t) => read(t)
       case None    => new UnknownServiceException(code.getOrElse(s"Http${response.status}"), message, response.status)
     }
-    error.attach(ErrorMetadata(found.fold(code.getOrElse(s"Http${response.status}"))(_.schema.id.name), response.status, requestId(response), response.headers))
+    // The code as the service sent it, which retry rules match on; the shape's name when there was none.
+    val reported = code.orElse(found.map(_.schema.id.name)).getOrElse(s"Http${response.status}")
+    error.attach(ErrorMetadata(reported, response.status, requestId.orElse(ErrorResponses.requestId(response)), response.headers))
     error
   }
 

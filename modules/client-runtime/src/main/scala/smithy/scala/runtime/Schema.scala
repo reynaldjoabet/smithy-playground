@@ -60,6 +60,12 @@ object Traits {
   inline val HttpPrefixHeaders = "smithy.api#httpPrefixHeaders"
   inline val HttpPayload       = "smithy.api#httpPayload"
   inline val HttpResponseCode  = "smithy.api#httpResponseCode"
+
+  // XML and the query protocols (awsQuery).
+  inline val XmlName       = "smithy.api#xmlName"
+  inline val XmlFlattened  = "smithy.api#xmlFlattened"
+  inline val XmlAttribute  = "smithy.api#xmlAttribute"
+  inline val AwsQueryError = "aws.protocols#awsQueryError"
 }
 
 /**

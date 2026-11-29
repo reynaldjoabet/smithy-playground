@@ -19,6 +19,9 @@ generate "$models/kms/kms.json"                          'com.amazonaws.kms#Tren
 generate "$models/secrets-manager/secrets-manager.json"  'com.amazonaws.secretsmanager#secretsmanager' example.secretsmanager
 generate "$models/cognito-identity-provider/cognito-identity-provider.json" \
   'com.amazonaws.cognitoidentityprovider#AWSCognitoIdentityProviderService' example.cognitoidp
+generate "$models/iam/iam.json"                          'com.amazonaws.iam#AWSIdentityManagementV20100508' example.iam
+generate "$models/elastic-load-balancing-v2/elastic-load-balancing-v2.json" \
+  'com.amazonaws.elasticloadbalancingv2#ElasticLoadBalancing_v10' example.elbv2
 generate "$root/modules/client-example/model/weather.smithy" 'example.weather#Weather'              example.weather
 generate "$root/modules/client-example/model/notes.smithy"   'example.notes#Notes'                  example.notes
 
@@ -28,11 +31,12 @@ generate "$models/dynamodb/dynamodb.json"                'com.amazonaws.dynamodb
 generate "$root/modules/client-example/model/weather.smithy" 'example.weather#Weather'              example.mirror.weather  "$mirror" --derivation=mirror
 
 # Clients for Smithy's protocol compliance test services, which ProtocolComplianceSpec runs the test cases against.
-# Their models come from the smithy-protocol-tests and smithy-aws-protocol-tests jars on clientProtocolTests' test
-# classpath, so this runs there; discover.smithy is only the starting file the generator needs.
+# Their models come from the smithy-protocol-tests and smithy-aws-protocol-tests jars, on clientProtocolTestsGen's
+# classpath; discover.smithy is only the starting file the generator needs.
 tests="$root/modules/protocol-tests"
 generate_test() { # <service shape id> <scala package>
-  sbt --client "clientProtocolTests/Test/runMain smithy.scala.codegen.Main $tests/model/discover.smithy $1 $2 $tests/src/main/scala"
+  sbt --client "clientProtocolTestsGen/runMain smithy.scala.codegen.Main $tests/model/discover.smithy $1 $2 $tests/src/main/scala"
 }
 generate_test 'aws.protocoltests.restjson#RestJson'           protocoltests.restjson
 generate_test 'smithy.protocoltests.rpcv2Cbor#RpcV2Protocol'  protocoltests.rpcv2cbor
+generate_test 'aws.protocoltests.query#AwsQuery'              protocoltests.awsquery

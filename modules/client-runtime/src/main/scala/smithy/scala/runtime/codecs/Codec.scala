@@ -10,8 +10,8 @@ package codecs
   * | Codec            | Format                     | Used by                                         | State           |
   * |------------------|----------------------------|-------------------------------------------------|-----------------|
   * | [[JsonCodec]]    | JSON                       | awsJson1_0/1_1, rpcv2Json, restJson1            | implemented     |
-  * | [[XmlCodec]]     | XML                        | restXml; awsQuery and ec2Query responses        | not implemented |
-  * | [[FormUrlCodec]] | `application/x-www-form-urlencoded` | awsQuery and ec2Query requests         | not implemented |
+  * | [[XmlCodec]]     | XML                        | restXml; awsQuery and ec2Query responses        | reading only    |
+  * | [[FormUrlCodec]] | `application/x-www-form-urlencoded` | awsQuery and ec2Query requests         | awsQuery names  |
   * | [[CborCodec]]    | CBOR (RFC 8949)            | rpcv2Cbor                                       | implemented     |
   * | [[ProtobufCodec]]| Protocol Buffers           | the gRPC design in docs/smithy/new-protocol-protobuf.md | not implemented |
   *

@@ -217,18 +217,30 @@ lazy val clientHearth = project
 // Smithy's own protocol compliance tests (smithy-protocol-tests, smithy-aws-protocol-tests), run against generated
 // clients for the test services. scripts/generate-scala-clients.sh generates them; ProtocolComplianceSpec runs every
 // request and response test case of the implemented protocols through the runtime's protocols.
+val protocolTestModels = Seq(
+  "software.amazon.smithy" % "smithy-protocol-tests"       % smithyVersion,
+  "software.amazon.smithy" % "smithy-aws-protocol-tests"   % smithyVersion,
+  "software.amazon.smithy" % "smithy-protocol-test-traits" % smithyVersion
+)
+
 lazy val clientProtocolTests = project
   .in(file("modules/protocol-tests"))
   .dependsOn(clientRuntime, clientHearth, clientCodegen % Test)
   .settings(
-    name           := "smithy-scala-client-protocol-tests",
-    publish / skip := true,
-    libraryDependencies ++= Seq(
-      "software.amazon.smithy" % "smithy-protocol-tests"       % smithyVersion % Test,
-      "software.amazon.smithy" % "smithy-aws-protocol-tests"   % smithyVersion % Test,
-      "software.amazon.smithy" % "smithy-protocol-test-traits" % smithyVersion % Test,
-      munit                    % Test
-    )
+    name                 := "smithy-scala-client-protocol-tests",
+    publish / skip       := true,
+    libraryDependencies ++= protocolTestModels.map(_ % Test) :+ (munit % Test)
+  )
+
+// Runs the generator with the protocol test models on its classpath, for scripts/generate-scala-clients.sh. Separate
+// from clientProtocolTests so regenerating doesn't first compile specs that refer to the clients being regenerated.
+lazy val clientProtocolTestsGen = project
+  .in(file("modules/protocol-tests/gen"))
+  .dependsOn(clientCodegen)
+  .settings(
+    name                 := "smithy-scala-client-protocol-tests-gen",
+    publish / skip       := true,
+    libraryDependencies ++= protocolTestModels
   )
 
 // JMH benchmarks for the format codecs: Jackson's JsonCodec against the ZIO Blocks bridge.

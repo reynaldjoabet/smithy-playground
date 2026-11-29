@@ -7,6 +7,7 @@ import software.amazon.smithy.aws.traits.ServiceTrait
 import software.amazon.smithy.aws.traits.auth.SigV4Trait
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait
+import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait
 import software.amazon.smithy.aws.traits.protocols.RestJson1Trait
 import software.amazon.smithy.model.Model
 import software.amazon.smithy.model.knowledge.OperationIndex
@@ -430,10 +431,11 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
     else if (service.hasTrait(classOf[Rpcv2JsonTrait])) "rt.ProtocolInfo.RpcV2Json"
     else if (service.hasTrait(classOf[Rpcv2CborTrait])) "rt.ProtocolInfo.RpcV2Cbor"
     else if (service.hasTrait(classOf[RestJson1Trait])) "rt.ProtocolInfo.RestJson1"
+    else if (service.hasTrait(classOf[AwsQueryTrait])) "rt.ProtocolInfo.AwsQuery"
     else {
       val found = ServiceIndex.of(model).getProtocols(service).keySet.asScala.mkString(", ")
       throw new UnsupportedOperationException(
-        s"${service.getId}: no supported protocol (supported: awsJson1_0, awsJson1_1, rpcv2Json, rpcv2Cbor, restJson1; " +
+        s"${service.getId}: no supported protocol (supported: awsJson1_0, awsJson1_1, rpcv2Json, rpcv2Cbor, restJson1, awsQuery; " +
           s"the service has: $found)"
       )
     }
@@ -495,6 +497,8 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
 
     val endpointPrefix =
       service.getTrait(classOf[ServiceTrait]).toScala.map(t => s"scala.Some(${lit(t.getEndpointPrefix)})").getOrElse("scala.None")
+    // awsQuery sends the service version with every call; other protocols don't need it.
+    val versionArg = if (protocolExpr == "rt.ProtocolInfo.AwsQuery") s",\n    version = ${lit(service.getVersion)}" else ""
     val signingName =
       service.getTrait(classOf[SigV4Trait]).toScala.map(t => s"scala.Some(${lit(t.getName)})").getOrElse("scala.None")
 
@@ -504,7 +508,7 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
       (if (paginators.isEmpty) "" else "\n" + paginators.mkString("\n")) +
       s"}\n\nobject $clientName {\n" +
       s"  val service: rt.ServiceInfo = rt.ServiceInfo(\n    ${shapeIdExpr(service.getId)},\n    ${lit(sdkId)},\n" +
-      s"    $endpointPrefix,\n    $signingName,\n    $protocolExpr\n  )\n\n" +
+      s"    $endpointPrefix,\n    $signingName,\n    $protocolExpr$versionArg\n  )\n\n" +
       s"  def apply(config: rt.ClientConfig = rt.ClientConfig()): $clientName = new Impl(new rt.ClientPipeline(service, config))\n\n" +
       s"  object Operations {\n${operationVals.mkString("\n")}  }\n\n" +
       s"  private final class Impl(pipeline: rt.ClientPipeline) extends $clientName {\n${impls.mkString("\n")}\n  }\n}\n"

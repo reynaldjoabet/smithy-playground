@@ -1283,18 +1283,14 @@ This is also where SQS came from. SQS moved from `awsQuery` to `awsJson1_0`, whi
 
 #### Can this repo generate clients for them?
 
-Not yet. Running the generator on the STS, IAM or Elastic Load Balancing v2 model stops with:
+Yes. The generated IAM and Elastic Load Balancing v2 clients are in [client-example](../../modules/client-example/src/main/scala/example) (`example.iam`, `example.elbv2`); STS, SNS, CloudFormation and RDS generate the same way. The model side needed nothing new: [the traits the generator keeps](scala-client.md#which-traits-the-generator-keeps) come from `awsQuery`'s `@protocolDefinition`, so `@xmlName`, `@xmlFlattened`, `@xmlNamespace` and `@awsQueryError` reach the schemas, and the client passes the service `version`. The runtime has three new pieces:
+- **[FormUrlCodec](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala):** turns `ShapeWriter` calls into the dotted `member.n` keys.
+- **[XmlCodec](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala):** reads `<member>` lists, `<entry>` maps, flattened members and attributes, matching by local name. DTDs and external entities are refused.
+- **[AwsQueryProtocol](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/AwsQuery.scala):** `POST /` with `Action`, `Version` and the form; reads `<Op>Result`; maps `<ErrorResponse>` errors by their `@awsQueryError` code.
 
-```text
-…: no supported protocol (supported: awsJson1_0, awsJson1_1, rpcv2Json; the service has: aws.protocols#awsQuery)
-```
+[One call through each protocol](protocol-flows.md#awsquery-iam-createuser) shows this as a step-by-step diagram, next to every other protocol. The shape codecs, Hearth derivation and schemas didn't change. [AwsQueryClientSpec](../../modules/client-example/src/test/scala/example/AwsQueryClientSpec.scala) replays the emulator exchanges recorded in [iam.md](../aws-emulator/iam.md) and [elastic-load-balancing-v2.md](../aws-emulator/elastic-load-balancing-v2.md), and AWS's awsQuery compliance tests run in [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala).
 
-The model side is ready: the generator reads these models fine, and [the traits it keeps](scala-client.md#which-traits-the-generator-keeps) now come from `awsQuery`'s `@protocolDefinition`, so `@xmlName`, `@xmlFlattened`, `@xmlNamespace` and `@awsQueryError` would reach the schemas automatically. What's missing is in the runtime:
-- **`FormUrlCodec`:** turn `ShapeWriter` calls into `Action`, `Version` and the dotted `member.n` keys.
-- **`XmlCodec`:** read `<Op>Result`, `<member>` lists, namespaces and the `<ErrorResponse>` envelope.
-- **A query protocol class:** `POST /` with a form body, mapping errors by their `@awsQueryError` code.
-
-[One call through each protocol](protocol-flows.md#awsquery-iam-createuser) shows this as a step-by-step diagram, next to every other protocol. `FormUrlCodec` and `XmlCodec` are already placeholders in [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs), and the protocol would sit next to `AwsJsonProtocol`. The shape codecs, Hearth derivation and schemas wouldn't change.
+IAM is global: point the client at `https://iam.amazonaws.com` with region `us-east-1`. The runtime has no endpoint rules engine, and its regional fallback is wrong for IAM.
 
 ### Trade-offs
 

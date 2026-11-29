@@ -22,9 +22,9 @@ This page follows one real operation through this repo's generator and runtime, 
 | `awsJson1_0` / `awsJson1_1` | SQS `SendMessage` | ✓ | ✓ `AwsJsonProtocol` | ✓ `JsonCodec` | **Works** (tested, and run against the emulator) |
 | `rpcv2Json` | Weather `GetForecast` | ✓ | ✓ `RpcV2JsonProtocol` | ✓ `JsonCodec` | **Works** (tested against a local server) |
 | `rpcv2Cbor` | `SimpleScalarProperties` (Smithy's test service) | ✓ | ✓ `RpcV2CborProtocol` | ✓ `CborCodec` | **Works** (all 72 client compliance tests) |
-| `restJson1` | `HttpPayloadTraits` (AWS's test service) | ✓ | ✓ `RestJson1Protocol` (HTTP bindings) | ✓ `JsonCodec` | **Works** (236 of 240 client compliance tests; 4 skipped, [below](#restjson1-httppayloadtraits)) |
+| `restJson1` | `HttpPayloadTraits` (AWS's test service) | ✓ | ✓ `RestJson1Protocol` (HTTP bindings) | ✓ `JsonCodec` | **Works** (240 of 244 client compliance tests; 4 skipped, [below](#restjson1-httppayloadtraits)) |
 | `restXml` | S3 `GetObject` | ✗ | ✗ HTTP bindings | ✗ `XmlCodec` placeholder | Missing, plus S3 customizations |
-| `awsQuery` | IAM `CreateUser` | ✗ | ✗ | ✗ `FormUrlCodec`, `XmlCodec` placeholders | Missing |
+| `awsQuery` | IAM `CreateUser`, ELBv2 `DescribeLoadBalancers` | ✓ | ✓ `AwsQueryProtocol` | ✓ `FormUrlCodec`, `XmlCodec` (reading) | **Works** (74 of 77 client compliance tests; recorded emulator exchanges) |
 | `ec2Query` | EC2 `CreateVpc` | ✗ | ✗ | ✗ `FormUrlCodec` (ec2 names), `XmlCodec` | Missing |
 | JSON-RPC 2.0 (your own `@jsonRpc2` trait) | Weather `GetForecast` | ✗ | ✗ (small: an envelope and `id` matching) | ✓ `JsonCodec` | Missing; smallest runtime change |
 
@@ -238,7 +238,7 @@ RUN TIME: client.simpleScalarProperties(SimpleScalarStructure(longValue = Some(9
 
 ## `restJson1`: `HttpPayloadTraits`
 
-Every step exists. The JSON codec needed nothing new; the work was the HTTP binding protocol ([HttpBindings.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/HttpBindings.scala)): each member goes wherever its binding trait says, to the path, the query, a header, the payload or the JSON body. See [HTTP and REST](http-and-formats.md#http-and-rest) for the bindings. The shape codecs don't know any of it: they write the structure as always, to a writer that routes each member, and read it from a reader that offers each member from where it was bound. The example is from Smithy's restJson1 compliance test service, whose 240 client test cases (every one but the event-stream tests) [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) runs.
+Every step exists. The JSON codec needed nothing new; the work was the HTTP binding protocol ([HttpBindings.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/HttpBindings.scala)): each member goes wherever its binding trait says, to the path, the query, a header, the payload or the JSON body. See [HTTP and REST](http-and-formats.md#http-and-rest) for the bindings. The shape codecs don't know any of it: they write the structure as always, to a writer that routes each member, and read it from a reader that offers each member from where it was bound. The example is from Smithy's restJson1 compliance test service, whose 244 client test cases (every one but the event-stream tests) [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) runs.
 
 ```text
 BUILD TIME
@@ -388,12 +388,12 @@ RUN TIME: what s3.getObject(GetObjectRequest("my-bucket", "photos/cat.jpg")) nee
 
 ## `awsQuery`: IAM `CreateUser`
 
-Form-encoded requests and XML responses, both missing. The wire format is taken apart, with real captures, in [`awsQuery`: STS, IAM and Elastic Load Balancing v2](http-and-formats.md#a-third-style-awsquery-sts-iam-and-elastic-load-balancing-v2).
+Every step exists. Requests are forms ([FormUrlCodec](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala)), responses XML ([XmlCodec](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala)), and [AwsQueryProtocol](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/AwsQuery.scala) adds `Action` and `Version`, unwraps `<…Result>`, and maps `<ErrorResponse>` codes through `@awsQueryError`. The wire format is taken apart, with real captures, in [`awsQuery`: STS, IAM and Elastic Load Balancing v2](http-and-formats.md#a-third-style-awsquery-sts-iam-and-elastic-load-balancing-v2). The generated IAM and Elastic Load Balancing v2 clients are tested in [AwsQueryClientSpec](../../modules/client-example/src/test/scala/example/AwsQueryClientSpec.scala), including the exchanges recorded from the AWS Emulator in [iam.md](../aws-emulator/iam.md) and [elastic-load-balancing-v2.md](../aws-emulator/elastic-load-balancing-v2.md), and the protocol passes 74 of AWS's 77 awsQuery client compliance tests (the other 3: request compression, and a fixed idempotency token).
 
 ```text
 BUILD TIME
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✓ 1-4 Load, closure, shapes  iam.json → IAM (181 operations, 819 shapes)                     │
+│ ✓ 1-4 Load, closure, shapes  iam.json → IAM (180 operations, 473 files)                      │
 │       ModelAssembler → Walker + TopDownIndex → one file per shape (protocol-independent)     │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
@@ -405,31 +405,31 @@ BUILD TIME
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 5   Client file                                                                            │
-│       protocolExpr has no AwsQueryTrait case → UnsupportedOperationException                 │
-│       ProtocolInfo.AwsQuery exists, but ClientProtocol.forService throws                     │
+│ ✓ 5   Client file                                                                            │
+│       protocolExpr → rt.ProtocolInfo.AwsQuery, and ServiceInfo(version = "2010-05-08")       │
+│       IAMClient.scala with Operations.CreateUser                                             │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
-RUN TIME: what iam.createUser(CreateUserRequest("docs-demo-user", tags = …)) needs
+RUN TIME: iam.createUser(CreateUserRequest("docs-demo-user", tags = …))
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✓ 6   Pipeline             unchanged                                                         │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 7   Protocol             AwsQueryProtocol: POST /, application/x-www-form-urlencoded,      │
+│ ✓ 7   Protocol             AwsQueryProtocol: POST /, application/x-www-form-urlencoded,      │
 │       body starts Action=CreateUser&Version=2010-05-08                                       │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✓ 8   Shape codec (Hearth) writeStruct(CreateUserRequest) { writeString(UserName)            │
-│                             writeList(Tags) { writeStruct(Tag) { Key, Value } } }            │
+│                              writeList(Tags) { writeStruct(Tag) { Key, Value } } }           │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 9   Format codec         FormUrlCodec is a placeholder; would write                        │
+│ ✓ 9   Format codec         FormUrlCodec:                                                     │
 │       UserName=docs-demo-user&Tags.member.1.Key=team&Tags.member.1.Value=docs                │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
@@ -440,8 +440,8 @@ RUN TIME: what iam.createUser(CreateUserRequest("docs-demo-user", tags = …)) n
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 12  Format codec         XmlCodec is a placeholder; would read                             │
-│       <CreateUserResponse> > <CreateUserResult> > <User>, lists as <member>                  │
+│ ✓ 12  Format codec         XmlCodec reads <CreateUserResponse> > <CreateUserResult>:         │
+│       the result's children are the output's members; lists are <member> elements            │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                                 │
                                                 ▼
@@ -451,10 +451,12 @@ RUN TIME: what iam.createUser(CreateUserRequest("docs-demo-user", tags = …)) n
                                                 │
                                                 ▼
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ✗ 14  Errors               <ErrorResponse><Error><Code>DeleteConflict</Code>, 409            │
+│ ✓ 14  Errors               <ErrorResponse><Error><Code>DeleteConflict</Code>, 409            │
 │       → DeleteConflictException through @awsQueryError(code: "DeleteConflict")               │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+IAM is a global service: its endpoint is `https://iam.amazonaws.com`, signed for `us-east-1`. The runtime has no endpoint rules engine, and its fallback, `https://<prefix>.<region>.amazonaws.com`, is wrong for IAM, so set it: `ClientConfig(region = "us-east-1", endpoint = Some(URI.create("https://iam.amazonaws.com")))`. Elastic Load Balancing v2 is regional, and the fallback is right.
 
 ## `ec2Query`: EC2 `CreateVpc`
 
@@ -611,13 +613,12 @@ There is no official JSON-RPC 3.0. A community draft adds streaming over WebSock
 
 ## What it would take
 
-`rpcv2Cbor` and `restJson1` are done. What's left, ordered by effort:
+`rpcv2Cbor`, `restJson1` and `awsQuery` are done. What's left, ordered by effort:
 
-1. **JSON-RPC 2.0:** your own protocol and error traits in the model, plus a small envelope protocol. No new format codec.
-2. **`restXml`:** `HttpBindingProtocol` already does the bindings; it needs `XmlCodec` and restXml's error envelope. For S3, also payload signing and bucket addressing.
-3. **`awsQuery`:** `FormUrlCodec`, `XmlCodec` for responses, and a protocol that maps `<ErrorResponse>` codes through `@awsQueryError`. This unlocks STS, IAM, Elastic Load Balancing v2, SNS, CloudFormation and RDS.
-4. **`ec2Query`:** the same codecs with EC2 settings (`FormUrlSettings(ec2Names = true)`) and EC2's XML envelope.
+1. **`ec2Query`:** `FormUrlCodec` with EC2's naming (`FormUrlSettings(ec2Names = true)`: `@ec2QueryName`, capitalized names, lists always flattened, empty lists left out), `XmlCodec` reading as is, and EC2's envelope (`<Response><Errors><Error>`, no `<…Result>` wrapper).
+2. **JSON-RPC 2.0:** your own protocol and error traits in the model, plus a small envelope protocol. No new format codec.
+3. **`restXml`:** `HttpBindingProtocol` already does the bindings and `XmlCodec` already reads; it needs XML writing and restXml's error envelope. For S3, also payload signing and bucket addressing.
 
-Each needs one more branch in the generator's `protocolExpr` and a protocol class in `ClientProtocol.forService`. The `ProtocolInfo` cases already exist, one per protocol trait (with `JsonRpc` and `OAuthFormJson` for this repo's own definitions); `forService` throws for the ones that aren't implemented. The generator already keeps the right traits for all of them, because it reads [the protocol's `@protocolDefinition`](scala-client.md#which-traits-the-generator-keeps). The compliance tests for restXml, awsQuery and ec2Query are in the same jars, so each can be checked the same way: generate the test service's client and add it to `ProtocolComplianceSpec`.
+Each needs one more branch in the generator's `protocolExpr` and a protocol class in `ClientProtocol.forService`. The `ProtocolInfo` cases already exist, one per protocol trait (with `JsonRpc` and `OAuthFormJson` for this repo's own definitions); `forService` throws for the ones that aren't implemented. The generator already keeps the right traits for all of them, because it reads [the protocol's `@protocolDefinition`](scala-client.md#which-traits-the-generator-keeps). The compliance tests for restXml and ec2Query are in the same jars, so each can be checked the same way: generate the test service's client and add it to `ProtocolComplianceSpec`.
 
 Back to [the overview](README.md).

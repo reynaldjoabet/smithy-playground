@@ -61,6 +61,13 @@ class ProtocolComplianceSpec extends munit.FunSuite {
       rpcv2cbor.RpcV2ProtocolClient.service,
       rpcv2cbor.RpcV2ProtocolClient.Operations,
       "protocoltests.rpcv2cbor"
+    ),
+    Suite(
+      SmithyShapeId.from("aws.protocoltests.query#AwsQuery"),
+      SmithyShapeId.from("aws.protocols#awsQuery"),
+      awsquery.QueryProtocolClient.service,
+      awsquery.QueryProtocolClient.Operations,
+      "protocoltests.awsquery"
     )
   )
 
@@ -161,6 +168,9 @@ class ProtocolComplianceSpec extends munit.FunSuite {
           assert(actual.nonEmpty, s"body should be $e")
           val a = cbor.readTree(actual)
           assert(sameTree(a, e), s"body\n  actual:   $a\n  expected: $e")
+        // Form parameters compare as a set: their order carries no meaning.
+        case t if t.contains("x-www-form-urlencoded") =>
+          assertEquals(formParams(new String(actual, UTF_8)), formParams(expected), "form body")
         case _ => assertEquals(new String(actual, UTF_8), expected, "body")
       }
 
@@ -239,6 +249,15 @@ object ProtocolComplianceSpec {
       a.size == b.size && (0 until a.size).forall(i => sameTree(a.get(i), b.get(i)))
     else a.equals(b)
 
+  private def formParams(body: String): List[(String, String)] =
+    body.split('&').toList.filter(_.nonEmpty).map { p =>
+      def decode(s: String) = java.net.URLDecoder.decode(s, UTF_8)
+      p.indexOf('=') match {
+        case -1 => decode(p) -> ""
+        case i  => decode(p.substring(0, i)) -> decode(p.substring(i + 1))
+      }
+    }.sorted
+
   private def same(x: Double, y: Double): Boolean = (x.isNaN && y.isNaN) || x == y
 
   /** Test cases for features this runtime doesn't implement yet, with the reason. */
@@ -248,6 +267,9 @@ object ProtocolComplianceSpec {
     "SDKAppendedGzipAfterProvidedEncoding_restJson1" -> "@requestCompression isn't implemented",
     // The test expects the fixed token an SDK's test token provider gives; the runtime always puts a random UUID
     // there. "an unset idempotency token in the query is filled in" below checks that it does.
-    "RestJsonQueryIdempotencyTokenAutoFill" -> "expects a fixed token; the runtime generates a random UUID"
+    "RestJsonQueryIdempotencyTokenAutoFill" -> "expects a fixed token; the runtime generates a random UUID",
+    "SDKAppliedContentEncoding_awsQuery"                     -> "@requestCompression isn't implemented",
+    "SDKAppendsGzipAndIgnoresHttpProvidedEncoding_awsQuery"  -> "@requestCompression isn't implemented",
+    "QueryProtocolIdempotencyTokenAutoFill"                  -> "expects a fixed token; the runtime generates a random UUID"
   )
 }

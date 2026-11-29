@@ -32,9 +32,7 @@ class GeneratedClientSpec extends munit.FunSuite {
   )
 
   test("every protocol has a ProtocolInfo case; the unimplemented ones fail when the client is built") {
-    val unimplemented = List(
-      ProtocolInfo.RestXml, ProtocolInfo.AwsQuery, ProtocolInfo.Ec2Query, ProtocolInfo.JsonRpc, ProtocolInfo.OAuthFormJson
-    )
+    val unimplemented = List(ProtocolInfo.RestXml, ProtocolInfo.Ec2Query, ProtocolInfo.JsonRpc, ProtocolInfo.OAuthFormJson)
     unimplemented.foreach { p =>
       val e = intercept[UnsupportedOperationException](ClientProtocol.forService(SQSClient.service.copy(protocol = p)))
       assertEquals(e.getMessage, s"com.amazonaws.sqs#AmazonSQS: the ${p.traitId} protocol isn't implemented in this runtime")
@@ -44,6 +42,13 @@ class GeneratedClientSpec extends munit.FunSuite {
     assertEquals(ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.RpcV2Json)).id, "smithy.protocols#rpcv2Json")
     assertEquals(ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.RpcV2Cbor)).id, "smithy.protocols#rpcv2Cbor")
     assertEquals(ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.RestJson1)).id, "aws.protocols#restJson1")
+    assertEquals(
+      ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.AwsQuery, version = "2012-11-05")).id,
+      "aws.protocols#awsQuery"
+    )
+    // awsQuery sends the service version with every call, so a service without one is refused up front.
+    val noVersion = intercept[IllegalStateException](ClientProtocol.forService(SQSClient.service.copy(protocol = ProtocolInfo.AwsQuery)))
+    assertEquals(noVersion.getMessage, "com.amazonaws.sqs#AmazonSQS: awsQuery needs the service version")
   }
 
   server.test("SQS SendMessage: awsJson1_0 request, signed, and the output parsed") { s =>
