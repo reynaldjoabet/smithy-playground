@@ -161,8 +161,73 @@ The first three rows are why every field is nullable: under the registry's `FULL
 ## Using it with a schema registry
 
 1. **Register in CI.** Export the `.avsc` from the model and register it under the topic's subject (for Confluent, `<topic>-value`). The registry rejects it if it breaks the subject's compatibility mode, so a breaking change fails the build before any producer ships.
-2. **Prefix each message.** Confluent's wire format puts five bytes before the Avro data: a zero "magic" byte and the 4-byte schema id. `AvroSchemaCodec` writes plain Avro binary, without that header, so a producer adds it, and a consumer strips it and fetches the schema by id. AWS Glue Schema Registry uses its own header.
+2. **Prefix each message.** [Confluent's wire format](#confluents-wire-format) puts five bytes before the Avro data: a zero "magic" byte and the 4-byte schema id. `AvroSchemaCodec` writes plain Avro binary, without that header, so a producer adds it, and a consumer strips it and fetches the schema by id. AWS Glue Schema Registry uses its own header.
 3. **Read with the writer's schema.** Consumers decode with the schema the message was written with, and resolve it against their own reader schema, which gives the evolution rules above.
+
+### Confluent's wire format
+
+Confluent's wire format is a fixed binary layout for one Kafka message value (or key). It belongs to Confluent's Schema Registry and its serializers and deserializers (SerDes), which convert between your application's objects and the bytes Kafka stores, not to Kafka itself: Kafka only stores bytes. Schema Registry supports Protocol Buffers and JSON Schema along with Avro, the original default format, and all three use this header ([the SerDes for each](protobuf-schema.md)). Instead of the raw Avro, JSON or Protobuf payload, the producer writes a short header first, and the header tells the consumer which schema to decode with. Any consumer that can reach the registry can then decode the message, in any language.
+
+For Avro and JSON Schema:
+
+```text
++-------+-----------------------------------------------------+
+| Bytes | Content                                             |
++-------+-----------------------------------------------------+
+| 0     | Magic byte: 0x00                                    |
+| 1-4   | Schema id: signed int32, big-endian                 |
+| 5-end | Payload: Avro binary, or UTF-8 JSON for JSON Schema |
++-------+-----------------------------------------------------+
+```
+
+- **Magic byte.** Always `0x00`. It marks the message as using the wire format: a Confluent deserializer that finds any other first byte, as it would in a raw Avro or JSON payload, throws a serialization exception ("Unknown magic byte") instead of decoding garbage. A different value would mean a future version of the format.
+- **Schema id.** The id the registry gave the schema when it was registered: 4 bytes, a big-endian signed 32-bit integer.
+- **Payload.** The value itself, exactly as the plain serializer would write it.
+
+Protobuf adds a message index between the schema id and the payload, because one `.proto` file can define several messages: see [Protobuf schemas and Confluent's wire format](protobuf-schema.md#confluents-wire-format-for-protobuf).
+
+### On the wire
+
+The `PaymentSettled` event above, settled at `2026-11-30T10:15:00Z` for 10.50 EUR with no fee, as one Kafka message value. Produced by Confluent's own serializers (`kafka-avro-serializer`, `kafka-json-schema-serializer` and `kafka-protobuf-serializer` 8.0.0) against an in-memory mock registry, and read back by the matching deserializers. The registry gave each schema id 1, the first id it hands out.
+
+All 66 bytes:
+
+```text
+00 00 00 00 01 02 0A 65 76 74 5F 31 02 30 70 61
+79 5F 38 4B 66 32 51 78 37 4C 6D 34 4E 70 39 52
+73 33 54 76 36 57 02 0E 53 45 54 54 4C 45 44 02
+02 B4 10 02 06 45 55 52 00 02 80 C4 8B EB F5 DE
+B0 06
+```
+
+Field by field:
+
+```text
++----------------------------+------------------------------------------------------------+
+| Bytes                      | Meaning                                                    |
++----------------------------+------------------------------------------------------------+
+| 00                         | magic byte                                                 |
+| 00 00 00 01                | schema id 1                                                |
+| 02 0A 65 76 74 5F 31       | eventId: branch 1 (not null), length 5, "evt_1"            |
+| 02 30 70 61 79 ... 57      | paymentId: branch 1, length 24, "pay_8Kf2Qx7Lm4Np9Rs3Tv6W" |
+| 02 0E 53 45 ... 44         | status: branch 1, length 7, "SETTLED"                      |
+| 02                         | amount: branch 1, a Money record follows                   |
+| 02 B4 10                   |   amountMinor: branch 1, zigzag varint 2100 = 1050         |
+| 02 06 45 55 52             |   currency: branch 1, length 3, "EUR"                      |
+| 00                         | fee: branch 0, null                                        |
+| 02 80 C4 8B EB F5 DE B0 06 | settledAt: branch 1, 1796033700000000 microseconds         |
++----------------------------+------------------------------------------------------------+
+```
+
+- **No field names and no lengths for numbers.** The reader knows the order and types from the schema, which is why Avro can't be read without it.
+- **Every field starts with a union branch,** `02` for a value and `00` for `null`, because every field this repo exports is `["null", T]`.
+- **Integers are zigzag varints:** 1050 is written as 2100 (`B4 10`), and `settledAt` takes 8 bytes.
+
+Points to know:
+- **The id is the registry's, not the schema's.** A consumer fetches the schema with `GET /schemas/ids/1` and caches it; it's the *writer's* schema, which the consumer resolves against its own reader schema (step 3 above).
+- **The Avro payload is a single datum,** not an Avro object container file: there's no embedded schema and no sync markers, which is why the 5-byte header is enough.
+- **It's a wire format, not a protocol.** It says what the bytes of one message mean. How they reach a broker (Kafka's own protocol), and how schemas are registered and looked up (the registry's REST API), are separate.
+- **Other registries differ.** AWS Glue Schema Registry starts with its own header (a version byte, a compression byte and a 16-byte schema version UUID), so the two can't read each other's messages.
 
 ## How it's tested
 
@@ -174,4 +239,6 @@ The first three rows are why every field is nullable: under the registry's `FULL
 
 - [Apache Avro specification](https://avro.apache.org/docs/current/specification/), especially "Schema Resolution"
 - [Confluent: schema evolution and compatibility](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html)
+- [Confluent: wire format](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#wire-format)
+- [Protobuf schemas and Confluent's wire format](protobuf-schema.md)
 - [JSON Schema from Smithy](json-schema.md), [A Scala client generator: Avro](scala-client.md#avro-for-the-shape-avroschemacodec), [Building a fintech on Smithy](fintech.md)

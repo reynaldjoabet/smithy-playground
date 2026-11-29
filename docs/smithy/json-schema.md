@@ -187,6 +187,45 @@ What to notice:
 
 Adding an enum value is the surprising one. Smithy enums are open, and generated clients keep unknown values (this repo's generated enums have an `UnknownValue(raw)` case), but a JSON Schema `enum` is closed: a consumer validating with the old schema rejects the new value. [EventSchemasSpec](../../modules/client-example/src/test/scala/example/EventSchemasSpec.scala) checks this. Either roll consumers forward before producers send the new value, or post-process the schema to replace `enum` with a plain `"type": "string"` for enums you expect to grow. Avro avoids it here by writing enums as strings ([Avro schemas from Smithy](avro-schema.md#how-smithy-shapes-become-avro)).
 
+## On the wire: Confluent's wire format
+
+In Kafka, a JSON event usually travels in Confluent's wire format: the JSON text with a 5-byte header in front, so a consumer knows which schema it was written with. It's the same header as for Avro ([Confluent's wire format](avro-schema.md#confluents-wire-format)); only the payload differs:
+
+```text
++-------+----------------------------------------+
+| Bytes | Content                                |
++-------+----------------------------------------+
+| 0     | Magic byte: 0x00                       |
+| 1-4   | Schema id: signed int32, big-endian    |
+| 5-end | Payload: the JSON document, UTF-8 text |
++-------+----------------------------------------+
+```
+
+The `PaymentSettled` event above, settled at `2026-11-30T10:15:00Z` for 10.50 EUR with no fee. Produced by Confluent's own serializers (`kafka-avro-serializer`, `kafka-json-schema-serializer` and `kafka-protobuf-serializer` 8.0.0) against an in-memory mock registry, and read back by the matching deserializers. The registry gave each schema id 1, the first id it hands out.
+
+```text
++--------------------------+----------------------------------------------------------------------+
+| Bytes                    | Meaning                                                              |
++--------------------------+----------------------------------------------------------------------+
+| 00                       | magic byte                                                           |
+| 00 00 00 01              | schema id 1                                                          |
+| 7B 22 65 76 65 ... 30 7D | 147 bytes of UTF-8: {"eventId":"evt_1", ... ,"settledAt":1796033700} |
++--------------------------+----------------------------------------------------------------------+
+```
+
+The payload as text, exactly as written (no spaces, `fee` left out, `settledAt` in epoch seconds as the schema says):
+
+```json
+{"eventId":"evt_1","paymentId":"pay_8Kf2Qx7Lm4Np9Rs3Tv6W","status":"SETTLED","amount":{"amountMinor":1050,"currency":"EUR"},"settledAt":1796033700}
+```
+
+152 bytes in all, against 66 for the same event in Avro: here every field name is on the wire.
+
+Points to know:
+- **The payload is plain JSON.** Strip the first 5 bytes and any JSON tool can read it, without the schema. That's the format's main appeal over Avro and Protobuf, at the cost of size.
+- **The serializer only validates if told to.** With `json.fail.invalid.schema=true` (it's `false` by default), Confluent's serializer checks each event against the registered schema before sending. Run this way, an event with `"amountMinor": 10.5` and no `paymentId` was refused with a `SerializationException` ("Validation error in JSON"). With the default, it would have been sent.
+- **The schema id is the registry's.** A consumer fetches the schema with `GET /schemas/ids/1` and can validate what it reads, which is what makes the [evolution rules](#evolving-the-schema) matter.
+
 ## How it's tested
 
 [EventSchemasSpec](../../modules/client-example/src/test/scala/example/EventSchemasSpec.scala) exports schemas for Weather's `GetForecastOutput` (rpcv2Json: a union with a `Unit` member, a sparse list, a `date-time` timestamp) and DynamoDB's `TableDescription` and `Put` (awsJson: enums, longs, timestamps, the recursive `AttributeValue` union). It then:
@@ -197,4 +236,5 @@ Adding an enum value is the surprising one. Smithy enums are open, and generated
 
 - [JSON Schema: understanding JSON Schema](https://json-schema.org/understanding-json-schema/)
 - [Smithy: converting to JSON Schema and OpenAPI](https://smithy.io/2.0/guides/model-translations/converting-to-openapi.html), which lists the converter's settings
-- [Avro schemas from Smithy](avro-schema.md), [Building a fintech on Smithy](fintech.md), [Schemas in Scala](schema.md)
+- [Confluent: wire format](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#wire-format), and [JSON Schema serializer and deserializer](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/serdes-json.html)
+- [Avro schemas from Smithy](avro-schema.md), [Protobuf schemas and Confluent's wire format](protobuf-schema.md), [Building a fintech on Smithy](fintech.md), [Schemas in Scala](schema.md)
