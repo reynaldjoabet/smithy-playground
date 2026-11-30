@@ -231,6 +231,16 @@ The deserializer is where Protobuf differs most from JSON, XML and CBOR:
 
 ## Step 3: the protocol
 
+### gRPC is a protocol on HTTP/2, not a peer of HTTP
+
+HTTP is general-purpose: a browser fetching a page, a file download and an AWS API call all use it. gRPC is one specific use of HTTP/2, a set of rules for doing RPC over it, in the same category as `awsJson1_0` or `rpcv2Cbor`:
+- Always `POST /package.Service/Method`.
+- Always `content-type: application/grpc` (usually `+proto`).
+- Its own framing inside the body: a 5-byte prefix on every message, so one HTTP/2 stream can carry many messages. That's how streaming works.
+- Its own status codes (`grpc-status` 0–16) in HTTP/2 trailers. The HTTP status is `200` even when the call fails.
+
+That last point shows the relationship clearly. gRPC uses HTTP/2 mostly as a transport: it ignores HTTP's methods (always `POST`), status codes (always `200`) and caching, and keeps what it needs, namely streams, multiplexing, headers and trailers. `restJson1` is the opposite: it uses HTTP's methods and status codes for their meaning.
+
 ### gRPC on the wire
 
 gRPC defines the HTTP/2 mapping:

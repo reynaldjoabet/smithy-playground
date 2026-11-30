@@ -186,6 +186,8 @@ For Avro and JSON Schema:
 
 Protobuf adds a message index between the schema id and the payload, because one `.proto` file can define several messages: see [Protobuf schemas and Confluent's wire format](protobuf-schema.md#confluents-wire-format-for-protobuf).
 
+Notice that the header never says which format the payload is in. The consumer looks up the schema id in the registry, and the registry entry records the type along with the schema: `GET /schemas/ids/1` returns the schema text and a `schemaType` of `JSON` or `PROTOBUF`, and leaves `schemaType` out for Avro, the default. So the format is chosen by the id, not by a field in the bytes. In practice each consumer is also configured with one deserializer (`KafkaAvroDeserializer`, `KafkaJsonSchemaDeserializer` or `KafkaProtobufDeserializer`), so a message whose id points to a schema of another type fails instead of being decoded wrongly.
+
 ### On the wire
 
 The `PaymentSettled` event above, settled at `2026-11-30T10:15:00Z` for 10.50 EUR with no fee, as one Kafka message value. Produced by Confluent's own serializers (`kafka-avro-serializer`, `kafka-json-schema-serializer` and `kafka-protobuf-serializer` 8.0.0) against an in-memory mock registry, and read back by the matching deserializers. The registry gave each schema id 1, the first id it hands out.

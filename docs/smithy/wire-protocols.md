@@ -1,6 +1,15 @@
 # Wire protocols: PostgreSQL, Redis, MongoDB, Kafka, SSH and HTTP
 
-A **wire protocol** defines how a service and its clients exchange data: how values are encoded, how messages are framed and sent, and how they're decoded at the other end. Two programs written in different languages, by different people, can talk to each other because they agree on it. That's why wire protocols matter for interoperability: any client that speaks PostgreSQL's protocol can use any PostgreSQL server, and any server that speaks it, PostgreSQL or not, can serve those clients ([A protocol, not a product](#a-protocol-not-a-product-other-servers-and-clients)).
+A **wire protocol** is the set of message formats and rules that two systems use to exchange data over a network. It defines how bytes are arranged, framed and interpreted on the wire, so different implementations can interoperate, and a gateway or proxy can inspect, forward or block traffic correctly.
+
+Interoperability: two programs written in different languages, by different people, can talk to each other because they agree on the protocol. Any client that speaks PostgreSQL's protocol can use any PostgreSQL server, and any server that speaks it, PostgreSQL or not, can serve those clients ([A protocol, not a product](#a-protocol-not-a-product-other-servers-and-clients)).
+
+Inspection: a program in the middle that knows the protocol can work with whole messages instead of opaque bytes. For example:
+- PgBouncer and Amazon RDS Proxy read PostgreSQL's messages to pool connections, handing a server connection to a new client between transactions.
+- Envoy has filters for the PostgreSQL, Redis, MongoDB and Kafka protocols. They count and route requests by command or topic, and can reject the ones a policy forbids.
+- An API gateway reads HTTP's method, path and headers to route, authenticate and rate-limit requests.
+
+A proxy that only sees bytes can still forward them, but it can't tell where one message ends or what it asks for. Encryption limits this too: inside TLS, only a proxy that terminates TLS can read the messages. In SSH, after the key exchange, not even the packet lengths are visible ([SSH](#ssh)).
 
 This page takes six real protocols apart, with bytes captured from real exchanges: **PostgreSQL**, **Redis**, **MongoDB**, **Kafka**, **SSH** and **HTTP** (where Smithy's protocols live).
 
@@ -19,7 +28,7 @@ Most protocols also need a way to match a reply to its request, and some keep **
 - **Transmission errors** (corrupted or lost bytes) are mostly handled below the application protocol. TCP has a checksum and retransmits lost segments; TLS rejects any record that was changed. Few application protocols add their own check: Kafka puts a CRC-32C on every record batch, because batches are also stored on disk and copied between brokers, and SSH puts a MAC on every packet, because it provides the encryption itself.
 - **Application errors** (no such table, wrong password, wrong type) are reported, not corrected: the protocol defines how a server tells the client, so the client can retry, give up or show a message.
 
-**Wire format and wire protocol.** A wire format says what the bytes of one message mean. A wire protocol is the whole conversation: which messages exist, in what order, how errors and authentication work. Confluent's wire format, for example, describes one Kafka message value ([Protobuf schemas and Confluent's wire format](protobuf-schema.md)); Kafka's protocol carries it without looking inside ([below](#kafka)). Smithy draws the same line between a codec and a protocol ([Protocols are not wire formats](http-and-formats.md#protocols-are-not-wire-formats)).
+**Wire format and wire protocol.** A wire format says what the bytes of one message mean. A wire protocol is the whole conversation: which messages exist, in what order, how errors and authentication work. Confluent's wire format, for example, describes one Kafka message value ([Protobuf schemas and Confluent's wire format](protobuf-schema.md)); Kafka's protocol carries it without looking inside ([below](#kafka)). Smithy draws the same line between a codec and a protocol ([Protocols are not wire formats](http-and-formats.md#protocols-are-not-wire-formats)), and one protocol can carry several formats ([One protocol, many formats](#one-protocol-many-formats)).
 
 ## The six side by side
 
@@ -591,7 +600,7 @@ A Smithy protocol doesn't define all four components itself. Running on HTTP, it
 | **Matching replies, session state** | **HTTP.** One response per request and no session, so there's nothing to add. |
 
 That leaves three things every Smithy protocol must specify: the encoding rules, the [operation-to-HTTP mapping](#the-operation-to-http-mapping), and errors. In practice it pins down a few more:
-- **Which traits it honours,** listed in its `@protocolDefinition(traits: [...])`. `restJson1` honours `@httpHeader`, `@httpQuery` and the other binding traits; `awsJson1_0` ignores them all.
+- **Which traits it honours,** listed in its `@protocolDefinition(traits: [...])`. `restJson1` honours `@httpHeader`, `@httpQuery` and the other binding traits; `awsJson1_0` ignores them all. Every protocol's list is shown in [Smithy's protocol definitions](protocol-definitions.md).
 - **Event streams,** if it supports them: how `@streaming` unions are framed (`application/vnd.amazon.eventstream` for the AWS protocols).
 - **Compliance tests:** `@httpRequestTests` and `@httpResponseTests` cases that every implementation must pass. A protocol's description is prose, so the tests are what make it exact ([One test suite for every language](protocol-stack.md#one-test-suite-for-every-language)).
 
@@ -600,6 +609,29 @@ The further a protocol moves from plain HTTP request/response, the more of the t
 - **JSON-RPC 2.0** must match replies itself once it leaves HTTP for WebSockets or stdio, which is what its `"id"` is for ([Adding a protocol: JSON-RPC 2.0](json-rpc.md)).
 - **MQTT** (`smithy.mqtt#mqttJson`) leaves HTTP entirely: operations map to topics, and there are no replies and no errors ([A Smithy protocol without HTTP: MQTT](#a-smithy-protocol-without-http-mqtt)).
 - **A Smithy protocol over raw TCP** would have to define every row, the way PostgreSQL and Redis do.
+
+### One protocol, many formats
+
+Swapping the format doesn't have to mean a new protocol. In this repo's runtime, `rpcv2Json` and `rpcv2Cbor` are one class with a different codec plugged in ([Protocols.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Protocols.scala)):
+
+```scala
+abstract class RpcV2Protocol(service: ServiceInfo, codec: TreeCodec, smithyProtocol: String) ...
+
+final class RpcV2JsonProtocol(service: ServiceInfo)
+    extends RpcV2Protocol(service, new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = false)), "rpc-v2-json")
+
+final class RpcV2CborProtocol(service: ServiceInfo) extends RpcV2Protocol(service, new CborCodec, "rpc-v2-cbor")
+```
+
+The path (`/service/X/operation/Y`), the `Smithy-Protocol` header, the success rule and the error envelope (`__type`) are all shared. Only three things change: the codec, the media type in `Content-Type`, and the header value. So `rpcv2Json` and `rpcv2Cbor` are one protocol with a format parameter.
+
+The same holds outside Smithy. A wire protocol can carry many wire formats:
+- **HTTP** carries any body; `Content-Type` names the format.
+- **gRPC** usually carries Protobuf, but its codec can be swapped (`application/grpc+json` exists).
+- **MQTT** and **Kafka** carry opaque bytes; the protocol never looks inside.
+- **Confluent's wire format** is the same 5-byte header for Avro, JSON Schema and Protobuf messages ([Protobuf schemas and Confluent's wire format](protobuf-schema.md)).
+
+It only works when the protocol was designed to keep the format separate, as RPC v2 was. Older protocols build the format into their rules: `restXml` needs an `<ErrorResponse>` envelope and XML namespaces that `restJson1` has no use for, so the two are separate protocols, not one protocol with two codecs.
 
 ### The operation-to-HTTP mapping
 
@@ -877,6 +909,109 @@ So "compatible" is a claim to test, with your own queries against the real targe
 - **Every message says what it is:** a type letter in Postgres, a type character in Redis, a command name in MongoDB, an API key in Kafka, a message number in SSH, a method and path in HTTP.
 - **Errors carry a code for programs and a message for people:** `42P01`, `WRONGTYPE`, `11000`, error code 3, `404` with `ResourceNotFoundException`.
 - **The protocol fixes the conversation, not just the bytes:** who speaks first (the client, in all but SSH, where both sides send their version line at once), what must come before what (authentication before queries), and how a reply is matched to its request.
+
+## When the two sides disagree
+
+"Speaking the same protocol" usually means agreeing on the *conversation*: send a query, get rows back; send a request, get a response. Parsing the other side's bytes needs agreement on details that the conversation doesn't settle:
+- how big a message is;
+- in what order the fields come;
+- how each value is encoded;
+- which version of the layout is in use;
+- how a failure looks.
+
+### 1. Message boundaries: where does a message end?
+
+**Byte order of a length field.** The same four bytes give two different lengths:
+
+```text
+00 00 00 10    big-endian    →  16 bytes
+               little-endian →  268,435,456 bytes
+```
+
+PostgreSQL and Kafka write lengths big-endian; MongoDB writes them little-endian. A client that reads a MongoDB header as big-endian waits for 268 MB that will never arrive.
+
+**What the length counts.** Protocols disagree on whether the length includes itself:
+
+| Protocol | The length field counts |
+|---|---|
+| PostgreSQL | itself + the body, but not the type byte |
+| Kafka | everything after it, not itself |
+| MongoDB | the whole message, header included |
+
+A PostgreSQL `Query` for `SELECT 1`:
+
+```text
+51            'Q'
+00 00 00 0D   length 13 = 4 (the length itself) + 9 ("SELECT 1" + NUL)
+53 45 4C 45 43 54 20 31 00
+```
+
+A client that thinks the length excludes itself reads 13 bytes after the length field: the 9 real ones plus the first 4 bytes of the *next* message. From then on every message is parsed from the wrong offset, and the connection fails with garbage type letters. This is called a **desync**: one off-by-four error, and nothing after it can be read.
+
+**Two ways to state the length at once.** HTTP/1.1 can mark the end of a body with `Content-Length` or with `Transfer-Encoding: chunked`. Here's a request with both:
+
+```http
+POST / HTTP/1.1
+Host: example.com
+Content-Length: 6
+Transfer-Encoding: chunked
+
+0
+
+G
+```
+
+- A front proxy that trusts `Content-Length` forwards 6 bytes of body: `0\r\n\r\nG`.
+- A back-end server that trusts chunked encoding sees the `0` chunk as the end of the body. The leftover `G` becomes the start of the *next* request on that connection, for example `GPOST /admin …`.
+
+This is **HTTP request smuggling**, a real class of vulnerability. Both servers "speak HTTP/1.1", but they draw message boundaries differently. RFC 9112 now says that `Transfer-Encoding` wins and that such a message should be treated as an error. It's also exactly why a proxy has to parse the protocol the same way as the server behind it.
+
+**Line endings.** SMTP ends a message body with `\r\n.\r\n`. In 2023, "SMTP smuggling" showed that some servers also accepted `\n.\n`. A sender could hide a second, forged email inside the first: the outbound server saw one message, and the receiving server saw two. Redis's RESP is similar: lines must end in `\r\n`, and a client that splits on `\n` alone reads `+OK\r\n` as `"OK\r"`, which isn't equal to `"OK"`.
+
+### 2. Field order: who knows which value is which?
+
+Avro binary has no field names. Values are written in schema order:
+
+```text
+schema v1: { amountCents: long, settledAt: long }
+bytes:     B4 10  80 C4 8B EB F5 DE B0 06
+```
+
+A consumer decoding with a schema whose fields are swapped reads the timestamp as the amount and the amount as the timestamp. No error is raised, because both are longs, so the result is a wrong amount with nothing to catch it. That's the job of Confluent's schema id: it tells the reader the *writer's* exact field order.
+
+### 3. Data types: how is a value encoded?
+
+**Integers in Protobuf.** `int32` and `sint32` encode differently. `sint32` uses zigzag encoding so that negative numbers stay short:
+
+| Value | Written as `sint32` | Read back as `int32` |
+|---|---|---|
+| 1 | `02` | **2** |
+| -1 | `01` | **1** |
+
+If the two sides have different `.proto` files, one saying `int32` and the other `sint32`, every number is silently wrong.
+
+**Numbers in JSON.** The JSON text `9007199254740993` is a perfectly valid number. A JavaScript client parses it into a double, which can't hold it, and gets `9007199254740992`. Twitter hit this with tweet ids and added a string copy (`id_str`) to every response. Smithy protocols have the same issue with `long` and `bigInteger`, which is one reason codecs need protocol-specific rules.
+
+**Timestamps.** `1700000000` is a valid timestamp in epoch seconds: 14 November 2023. Read as milliseconds, it's 20 January 1970. Going the other way, `1700000000000` milliseconds read as seconds lands tens of thousands of years in the future. Smithy's `@timestampFormat` and each protocol's default (epoch seconds for `awsJson1_0`, for example) exist to pin this down.
+
+**Text.** `Zürich` is `5A C3 BC 72 69 63 68` in UTF-8. A side that assumes Latin-1 reads it as `ZÃ¼rich`. PostgreSQL makes the client and server agree on `client_encoding` at connection start for exactly this reason.
+
+### 4. Versioning signals: which layout is this?
+
+Every Kafka request header carries an API key and an **API version**, and a `Produce` request at version 3 has a different layout from one at version 9: different fields, and compact encodings with varints instead of fixed-width lengths. A client that sends the version 9 layout labelled as version 3 gets misparsed by the broker. That's why clients start with an `ApiVersions` request, to agree on a version the broker supports before sending anything else. PostgreSQL's startup message carries a protocol version (`3.0`, now `3.2`) for the same reason, and Confluent's magic byte `0x00` reserves room for a future layout.
+
+### 5. Error handling: how does a failure look?
+
+- **JSON-RPC 2.0 over HTTP** usually returns errors with HTTP status `200` and an `"error"` object in the body. A generic HTTP client that only checks the status code treats every failure as success.
+- **gRPC** does the same: HTTP `200`, with the real result in the `grpc-status` trailer. A client or proxy that ignores trailers can't tell success from failure.
+- **`awsJson1_0`** names the error in `__type` or the `X-Amzn-Errortype` header, and sometimes adds a namespace prefix and a `:URL` suffix (`aws.sqs#QueueDoesNotExist:http://…`). A client that matches the raw string against `QueueDoesNotExist` misses it and reports an unknown error. This repo's runtime strips both.
+
+### The common thread
+
+None of these failures comes from disagreeing about *what* is being said: both sides agree a query, a produce request or an error is being sent. They come from disagreeing about *how the bytes say it*. A protocol specification is only as good as its precision on exactly these points, which is why the serious ones are so pedantic:
+- PostgreSQL's "Message Formats" chapter lists every byte;
+- RFC 9112 spends pages on body length;
+- Smithy backs its protocols with `@httpRequestTests` and `@httpResponseTests`, so every implementation is checked against the same exact bytes, not against its reading of the prose ([One test suite for every language](protocol-stack.md#one-test-suite-for-every-language)).
 
 ## Further reading
 
