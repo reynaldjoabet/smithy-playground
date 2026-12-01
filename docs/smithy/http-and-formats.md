@@ -18,7 +18,7 @@ HTTP (HyperText Transfer Protocol) is a request/response protocol. A client send
 | Headers | `Name: value` lines describing the message: `Host`, `Content-Type`, `Content-Length`, `Authorization`... | the same kind of lines: `content-type`, `content-length`, `date`, request ids... |
 | Body | optional bytes: the data being sent | optional bytes: the answer |
 
-HTTP gives these parts their meaning ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)). It doesn't say what the body contains. A `Content-Type` header names the body's format, and the two sides must agree on it.
+HTTP gives these parts their meaning ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)). How they're encoded as bytes, and how a server parses them back, is in [HTTP on the wire](http.md). It doesn't say what the body contains. A `Content-Type` header names the body's format, and the two sides must agree on it.
 
 HTTP is also **stateless**: each request stands alone, and the server keeps nothing between requests unless something such as a cookie or a token carries it along.
 
