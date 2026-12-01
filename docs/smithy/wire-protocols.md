@@ -13,6 +13,42 @@ A proxy that only sees bytes can still forward them, but it can't tell where one
 
 This page takes six real protocols apart, with bytes captured from real exchanges: **PostgreSQL**, **Redis**, **MongoDB**, **Kafka**, **SSH** and **HTTP** (where Smithy's protocols live).
 
+## Why framing and interpretation matter on the network
+
+The most important job of a wire protocol is to turn an unreliable byte stream or packet exchange into structured communication. Framing tells a receiver where one message ends and the next begins, while encoding rules determine how values such as integers, strings, flags and identifiers are represented on the wire.
+
+These details matter because middleboxes and intermediaries often depend on them. A gateway, proxy or broker must understand the message structure well enough to forward traffic, enforce policy, or terminate unsupported messages without corrupting the exchange.
+
+## Interoperability across implementations
+
+Wire protocols become valuable when multiple products, languages or services need to communicate reliably. A protocol specification reduces ambiguity so that independent implementations can be built against the same rules, even if their internal data models, memory layouts or programming languages differ.
+
+That is why a wire protocol is usually specified separately from any one implementation. The protocol defines the external contract, while each product decides how to translate its internal state into wire-compatible messages and back again.
+
+## Versioning, inspection and failure modes
+
+Wire protocols age over time, so they usually need version negotiation, extensibility rules or backward-compatible parsing behavior. If those rules are weak, new features can break older clients, older servers may reject newer fields, or intermediaries may mishandle traffic they do not fully understand.
+
+**Failure mechanism:** Attackers and malformed clients exploit ambiguities in framing, encoding or version handling, or they send edge-case messages that one parser accepts and another rejects. That disagreement can hide malicious content, break inspection logic or cause downstream systems to process unexpected data.
+
+Some real examples, each a case of two parsers reading the same bytes differently:
+
+| Ambiguity | Example | What goes wrong |
+|---|---|---|
+| Framing | **HTTP request smuggling:** a request with both `Content-Length` and `Transfer-Encoding: chunked` | The proxy and the server end the body in different places, so leftover bytes become a second, hidden request that the proxy never inspected ([details below](#1-message-boundaries-where-does-a-message-end)). |
+| Framing | **SMTP smuggling** (2023): `\n.\n` accepted as the end of a message where the standard says `\r\n.\r\n` | The outbound server sees one email and the receiving server two. The hidden second email really was sent by the legitimate outbound server, so SPF checks pass even when its `From` is forged as another domain that server sends for. |
+| Framing, across versions | **HTTP/2 downgrade smuggling:** a proxy accepts HTTP/2 from the client and forwards HTTP/1.1 to the server | HTTP/2 frames carry their own lengths, so a header value containing `\r\n` is harmless there. If the proxy copies it into HTTP/1.1 text unchecked, it becomes a new header or a new request on the back-end connection. |
+| Encoding | **Duplicate JSON keys:** `{"role": "user", "role": "admin"}` | The JSON specification leaves duplicates undefined. A validator that keeps the first value approves `user`; a back end whose parser keeps the last one acts on `admin`. |
+| Encoding | **Overlong UTF-8:** `/` written as the two bytes `C0 AF` instead of `2F` | A path filter that searches for `../` doesn't match, but a decoder that accepts overlong forms turns it back into `../`. This was a real directory traversal in old versions of Microsoft IIS; strict UTF-8 decoders now reject overlong forms. |
+| Encoding | **An embedded NUL:** a file name `report.php%00.jpg` | A check written in a language with counted strings sees a name ending in `.jpg`. Code that treats NUL as the end of a C string opens `report.php`. |
+| Version handling | **TLS downgrade, POODLE** (2014) | Clients retried a failed handshake with an older protocol version. An attacker in the middle could force that failure and push the connection down to SSL 3.0, whose padding could then be attacked. The fix was a signal (`TLS_FALLBACK_SCSV`) that lets the server refuse a downgrade it didn't ask for. |
+| Inspection vs routing | **Domain fronting:** TLS `SNI` names an allowed domain, the HTTP `Host` header inside names another | A filter that inspects only the unencrypted SNI lets the connection through; the CDN routes by `Host` to the hidden destination. |
+
+The defences are the same in every case:
+- parse strictly, and reject what the specification doesn't allow instead of guessing;
+- make every hop (proxy, gateway, server) parse the same way, or have the first hop rewrite the message into one canonical form;
+- treat an ambiguous message as an error, as RFC 9112 now requires for a request with both `Content-Length` and `Transfer-Encoding`.
+
 ## What a wire protocol is made of
 
 | Component | What it does | In this page |
@@ -41,6 +77,32 @@ Most protocols also need a way to match a reply to its request, and some keep **
 | Errors | `ErrorResponse` with an SQLSTATE code | `-CODE message` | `ok: 0` with a code, or `writeErrors` | An int16 error code per topic and partition | `DISCONNECT` with a reason; per-packet MAC | Status code, plus a typed error in the body |
 | Authentication | In the protocol, once per connection: SCRAM-SHA-256, and others | A command, once per connection: `AUTH` or `HELLO` | Commands, once per connection: SCRAM-SHA-256 via `saslStart` | SASL requests, or TLS client certificates, once per connection | Inside the encryption: public key, password, and others | A header on every request: SigV4, a bearer token |
 | Session state | A lot: user, settings, transaction, prepared statements | Some: user, selected database, protocol version | Some: user, and sessions by `lsid` | Little beyond authentication | A lot: keys, channels | None: each request stands alone |
+
+## Why Databases Build Custom Protocols
+
+Databases like MySQL, PostgreSQL, and Redis do not use standard HTTP for their primary query engine:
+- **MySQL / PostgreSQL Wire Protocols:** Use optimized binary packet structures containing length prefixes, sequence numbers, parameter type markers, and raw byte buffers for tabular data.
+- **Redis (RESP):** Uses prefix bytes (`+` for simple strings, `-` for errors, `:` for integers, `$` for bulk strings, `*` for arrays) to allow fast, allocation-free parsing in C without complex regex or string searches.
+
+Because these protocols are proprietary to the storage engines, developers cannot query MySQL or Redis directly via a standard web browser. Instead, engineers install dedicated database drivers or client SDKs.
+
+How those points look in the captures on this page:
+- **Length prefixes and type markers:** every PostgreSQL message is a type letter and a 4-byte length ([Message formatting](#message-formatting)). The `Parse` message of the extended query protocol carries a type OID for each parameter, `1043` (varchar) in the capture ([The extended query protocol](#the-extended-query-protocol)), and `RowDescription` a type OID for each column, such as `20` (int8) ([Data encoding: a simple query](#data-encoding-a-simple-query)).
+- **Sequence numbers are MySQL's, not PostgreSQL's.** Each MySQL packet starts with a 3-byte length and a 1-byte sequence id, which counts the packets of one exchange. PostgreSQL has no sequence number: replies come back in the order of the requests.
+- **Raw bytes for values:** PostgreSQL sends column values as text by default (`1050` travels as the four characters `"1050"`), and as binary only when the client asks for it. Either way, each value is length-prefixed, so it's copied out without scanning.
+- **Redis's prefix bytes:** the first byte of every RESP value says its type, and bulk strings carry their length, so a C parser switches on one byte and copies a known number of bytes ([Redis](#redis)).
+
+What a database protocol gets that HTTP wouldn't give it:
+- **Small messages.** A PostgreSQL `Query` for `SELECT 1` is 14 bytes in all. The smallest `GET` in [HTTP on the wire](http.md#a-get-byte-by-byte) has a 104-byte header block before any data. For a database answering many small queries a second over one connection, that overhead adds up.
+- **A session.** The logged-in user, open transactions, prepared statements and settings live on the connection, for its whole life. HTTP is built for each request standing alone.
+- **Many replies to one request.** A query streams back a row description, any number of `DataRow`s and a completion message. Redis can push messages for subscriptions at any time.
+
+"Proprietary" should be read as *specific to one engine*, not *secret*: the PostgreSQL, MySQL and RESP protocols are all publicly documented, and other products implement them, which is how CockroachDB serves PostgreSQL clients and Valkey serves Redis clients ([A protocol, not a product](#a-protocol-not-a-product-other-servers-and-clients)).
+
+The browser limit is real, though, and it's about what browsers allow, not about secrecy: a web page can open HTTP(S) and WebSocket connections, but not a raw TCP connection, so it can't speak a database protocol at all. When a browser or an edge function needs a database, something speaks HTTP in front of it:
+- an application's own API, the usual case, which also keeps the database off the public internet;
+- a gateway that turns HTTP into queries, such as PostgREST, which generates a REST API from a PostgreSQL schema;
+- a database service with an HTTP interface, such as Upstash's REST API for Redis, or Neon's serverless driver, which sends PostgreSQL queries over HTTP or WebSockets.
 
 ## How these were captured
 
@@ -578,7 +640,7 @@ SSH is the one protocol on this page that also handles **transmission errors** i
 
 ## HTTP and Smithy's protocols
 
-HTTP/1.1 is a text protocol: a request line, header lines, a blank line, then a body whose end is given by `Content-Length` or by chunked encoding. The four components are split between HTTP and the protocol on top of it:
+HTTP/1.1 is a text protocol: a request line, header lines, a blank line, then a body whose end is given by `Content-Length` or by chunked encoding ([HTTP on the wire](http.md) takes real requests and responses apart byte by byte). The four components are split between HTTP and the protocol on top of it:
 
 - **Data encoding** is the body's wire format, which the Smithy protocol picks: JSON for `awsJson1_0` and `restJson1`, CBOR for `rpcv2Cbor`, a form and XML for `awsQuery`.
 - **Message formatting** is partly HTTP's (method, path, headers) and partly the protocol's: `awsJson1_0` names the operation in an `X-Amz-Target` header; `restJson1` maps it to a method and a URL.
@@ -894,6 +956,40 @@ A wire protocol is a written agreement, not a piece of software. So the program 
 Others speak PostgreSQL's protocol too, such as Materialize, RisingWave, QuestDB and CrateDB. When a new database wants instant access to drivers in every language, picking this protocol is the usual move.
 
 It works in the other direction too: **every client is an independent implementation**. The PostgreSQL JDBC driver used for the captures on this page is pure Java and doesn't use the C library `libpq`. Jedis, the MongoDB Java driver and `kafka-clients` were each written from the protocol, as were their counterparts in Go, Rust, Python and Scala (Skunk, for example, speaks PostgreSQL's protocol directly). Nobody needs the server's code to write a client, only the spec.
+
+### What is a Database Driver?
+
+A driver is simply a client-side encoder/decoder library that:
+1. Accepts an API call or query string in the host programming language.
+2. Serializes that call into the database’s specific wire protocol specification.
+3. Writes the bytes over a raw TCP socket.
+4. Reads the response bytes from the socket, parses them according to the wire format, and returns native objects to your application.
+
+Skunk is one. It's a client library that implements PostgreSQL's wire protocol itself, in pure Scala. All four steps in this definition happen inside Skunk.
+
+How Skunk does each of the four steps:
+
+```scala
+import cats.effect.*
+import skunk.*
+import skunk.implicits.*
+import skunk.codec.all.*
+
+val session: Resource[IO, Session[IO]] =
+  Session.single(host = "localhost", port = 5432, user = "app", database = "payments", password = Some("…"))
+
+val byId: Query[String, (String, Long)] =
+  sql"SELECT currency, amount_minor FROM payments WHERE id = $varchar".query(varchar ~ int8)
+```
+
+| Driver step | What Skunk does |
+|---|---|
+| 1. Accept a call in the host language | the `sql"…"` interpolator and `Query[String, (String, Long)]`: a typed Scala value, not a string |
+| 2. Serialize into the wire protocol | encodes PostgreSQL's messages with scodec: `Parse` (with the parameter's type OID, from the `varchar` encoder), `Bind`, `Execute`, `Sync`, the [extended query protocol](#the-extended-query-protocol) |
+| 3. Write the bytes to a TCP socket | an fs2 `Socket` on Cats Effect, non-blocking, optionally with TLS; it also runs the startup message and the [SCRAM-SHA-256](#authentication-scram-sha-256) login itself |
+| 4. Read and parse the response | decodes `RowDescription` and `DataRow` messages, then turns each text value into Scala with the decoders: `varchar ~ int8` gives `(String, Long)` |
+
+Because Skunk is the driver, it needs no JDBC driver: `skunk-core` is the whole dependency. On the JVM, "driver" usually means a JDBC driver, which for PostgreSQL is pgJDBC (`org.postgresql:postgresql`, class `org.postgresql.Driver`). Libraries built on JDBC need it underneath: Doobie, Hibernate, jOOQ, the HikariCP pool and Flyway's migrations all reach PostgreSQL through pgJDBC, which does the same four steps in Java.
 
 **Speaking the protocol isn't the same as behaving the same.** The protocol guarantees that the bytes are understood, not what the server does with them:
 - **Features can be missing.** Cosmos DB for MongoDB and DocumentDB each support a stated MongoDB API version, and not every command, operator or index type in it. CockroachDB accepts PostgreSQL's messages but not every PostgreSQL extension or SQL feature.
