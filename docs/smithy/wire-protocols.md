@@ -566,6 +566,19 @@ The Produce request that carried the Avro event from [Confluent's wire format](a
 - **Errors** come back as an int16 error code for each topic and partition in the response: 0 for none, others such as `UNKNOWN_TOPIC_OR_PARTITION` or `NOT_LEADER_OR_FOLLOWER`. Each code is documented as retriable or not, so a client knows whether to try again, for example after refreshing which broker leads the partition.
 - **Authentication** uses SASL: a `SaslHandshake` request picks a mechanism (`PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`, `OAUTHBEARER` or `GSSAPI`), and `SaslAuthenticate` requests carry its messages. TLS client certificates are the other option. The capture used neither.
 
+### The value is opaque bytes
+
+To the broker, a record's value is just a length-prefixed byte array. It never parses, validates or converts it. Fory binary, Avro, JSON, a JPEG: they're all stored and delivered byte for byte.
+
+```text
+length · attributes · timestamp delta · offset delta
+key length   · key bytes          ← opaque bytes
+value length · value bytes        ← opaque bytes: Fory, Avro, JSON… anything
+header count · headers            ← optional name/bytes pairs
+```
+
+The producer's `Serializer` turns your object into those bytes, and the consumer's `Deserializer` turns them back. Kafka stores, replicates and serves them unchanged.
+
 ## SSH
 
 SSH (Secure Shell, RFC 4253 and the RFCs around it) is different from every protocol above: **after a few messages, everything is encrypted**, including the login. A proxy in the middle sees only the start. That's the point of SSH, and the capture shows exactly where the readable part ends.

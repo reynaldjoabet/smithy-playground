@@ -46,4 +46,21 @@ The repo already exports JSON Schema and Avro schemas for event shapes (`EventSc
 - Kafka events in Fory binary, registered by shape id, readable by Python or Go consumers that use Fory.
 - Caching generated responses (a DynamoDB item in Redis, say) with `fory-scala`.
 
+## Setting Fory's mode
+
+The mode is set on the builder, when the `Fory` instance is created:
+
+```scala
+import org.apache.fory.config.CompatibleMode
+import org.apache.fory.scala.ForyScala
+
+val fory = ForyScala.builder()
+  .withCompatibleMode(CompatibleMode.COMPATIBLE)   // or CompatibleMode.SCHEMA_CONSISTENT
+  .build()
+
+fory.register(classOf[PaymentSettled], "example.payments#PaymentSettled")
+```
+
+An instance built with no options, `ForyScala.builder().build()`, reports `getConfig.isCompatible` as `true`. So Fory 1.7.8 defaults to `COMPATIBLE` mode.
+
 Back to [the overview](README.md).

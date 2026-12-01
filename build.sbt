@@ -85,7 +85,7 @@ val zioBlocks = Seq(
 )
 
 // Kindlings (https://github.com/kubuszok/kindlings): type class derivations built on Hearth.
-val kindlingsVersion = "0.4.0"
+val kindlingsVersion = "0.4.1"
 
 val kindlings = Seq(
   // derivations
@@ -194,7 +194,7 @@ lazy val clientExample = project
 
 // The codec derivation generated code uses by default, built on Hearth (https://github.com/kubuszok/hearth).
 // The runtime's own Mirror derivation stays available with the generator's --derivation=mirror.
-val hearthVersion = "0.4.5"
+val hearthVersion = "0.4.6"
 
 lazy val clientHearth = project
   .in(file("modules/hearth"))
