@@ -342,7 +342,7 @@ What *doesn't* need a protocol is the JSON Schema converter (`smithy-jsonschema`
 new AvroSchemaCodec().serialize(w => OrderPlaced.codec.write(w, OrderPlaced.schema, event))
 ```
 
-The shape codec is the same in every case; only the code that calls `serialize` differs. `ProtobufCodec` in [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) are placeholders (`PlannedCodec`), which throw `CodecNotImplemented` until a protocol needs them.
+The shape codec is the same in every case; only the code that calls `serialize` differs. `ProtobufCodec` and `ForyJsonCodec` in [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) are placeholders (`PlannedCodec`), which throw `CodecNotImplemented` until a protocol needs them.
 
 ### restJson1: HTTP bindings
 
@@ -899,6 +899,79 @@ Encoded sizes in bytes, from `clientBench/runMain smithy.scala.bench.Sizes`:
 | YAML | 184 | 2741 |
 
 ZIO Blocks JSON is 36 bytes larger than Jackson on the small payload. Its three timestamps are ISO strings (`"2026-11-28T00:00:00Z"`), where Jackson writes epoch seconds (`1795737600`). On `Put`, which has no timestamps, the two are the same size.
+
+### A second JSON engine: Fory (planned)
+
+[`ForyJsonCodec`](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/ForyJsonCodec.scala) is a placeholder for Smithy JSON written with Apache Fory's JSON library (`org.apache.fory:fory-json`) instead of Jackson: the same format and rules as `JsonCodec`, with a different engine, to compare the two. [Smithy and Apache Fory](fory.md) sets this beside the other ways Fory could be used here, including a protocol with Fory's binary on the wire.
+
+fory-json converts between JVM objects and JSON, and the JSON is itself the bytes. It works at three levels:
+
+| Level | API | What you give it | What it does |
+|---|---|---|---|
+| **Data binding**, like Jackson's `ObjectMapper` | `toJson(obj)`, `toJsonBytes(obj)`, `fromJson(bytes, classOf[T])` | an object and its class | finds or generates a codec for the class, walks its fields, and writes or reads the JSON. `fory-json-scala` adds codecs for case classes, `Option`, Scala collections and so on. |
+| **Streaming** | `writeUtf8(Utf8JsonWriter => …)`, `readUtf8(bytes, …, Utf8JsonReader => …)` | your own calls: `writeObjectStart`, `writeFieldName("city")`, `writeString("Oslo")`… | turns each call into bytes, or the bytes into tokens you read one at a time. It knows JSON syntax but nothing about your types. |
+| **Streams of documents** | `newNdjsonStreamDecoder`, `newArrayStreamDecoder` | a large JSON array or newline-delimited JSON | decodes the elements one by one instead of loading everything at once |
+
+`ForyJsonCodec` would use the streaming level. Shape codecs already know the types, from the Smithy schemas, so they need a JSON engine that only does the syntax: escaping strings, formatting numbers, base64, finding tokens. That's exactly what `JsonCodec` uses Jackson's generator and parser for:
+
+```text
+GetForecastOutput(city = "Oslo", high = 4)
+   │  shape codec (from the Smithy schema): which members, in what order, with which JSON rules
+   ▼
+writeStruct, writeString("city", "Oslo"), writeInteger("high", 4)      ← ShapeWriter calls
+   │  format codec: JsonCodec on Jackson today, ForyJsonCodec on fory-json later
+   ▼
+{"city":"Oslo","high":4}                                               ← UTF-8 bytes
+```
+
+#### What `fory-json-scala` adds
+
+fory-json only knows Java's types: POJOs, records, `java.util` collections, `java.time`, boxed numbers and so on. `fory-json-scala` is a plug-in module that teaches it Scala's types, so that Scala values become natural JSON and come back as the same Scala values.
+
+This value was run through fory-json 1.7.8, once without the module and once with it:
+
+```scala
+enum Units { case METRIC, IMPERIAL }
+final case class Reading(city: String, high: Option[Int], low: Option[Int], tags: List[String],
+                         byHour: Map[String, Int], units: Units, amount: BigDecimal)
+
+Reading("Oslo", Some(4), None, List("cold", "clear"), Map("09" -> 2, "15" -> 4), Units.METRIC, BigDecimal("10.50"))
+```
+
+Without the module (`ForyJson.builder().build()`), it fails at the first Scala type it meets:
+
+```text
+ForyJsonException: Unsupported JSON object type class scala.Option
+```
+
+With the module (`ForyJson.builder().withModule(ForyJsonScala).build()`), it writes natural JSON:
+
+```json
+{"city":"Oslo","high":4,"low":null,"tags":["cold","clear"],"byHour":{"09":2,"15":4},"units":"METRIC","amount":10.50}
+```
+
+And `fromJson(json, classOf[Reading])` gave back `Reading(Oslo,Some(4),None,List(cold, clear),HashMap(09 -> 2, 15 -> 4),METRIC,10.50)`.
+
+#### Why not `fory-json-scala`, given that the generated code is full of `Option`s?
+
+Because in our design, Scala types are handled above the format codec. They never reach it.
+
+`fory-json-scala` would do the same job our generated shape codecs already do, turning a Scala case class into JSON, but it does it from the Scala class instead of the Smithy schema. So it wouldn't sit under our codecs; it would replace them, and lose the Smithy rules.
+
+**Where `Option` and friends are already handled.** The generated code doesn't hand case classes to a JSON library. Every generated type comes with a shape codec, derived with Hearth or Mirror from the schema, that walks its members:
+
+```text
+GetForecastInput(city = "Oslo", size = None, token = None, units = Units.METRIC, detail = …)
+   │  shape codec, from the Smithy schema:
+   │    None → leave the member out; Units → its enum value; Instant → the protocol's timestamp format
+   ▼
+writeStruct · writeString("city", "Oslo") · writeString("units", "METRIC") · …
+   │  format codec: JSON syntax only
+   ▼
+{"city":"Oslo","units":"METRIC",…}
+```
+
+By the time the format codec runs, there's no `Option` left. The format codec only needs to write `{`, `"city"`, `"Oslo"` correctly and fast. That's the streaming level of plain fory-json, the same role Jackson's generator plays in `JsonCodec` today. `fory-json-scala` adds Scala type support, which that layer never sees.
 
 ### Speed: Jackson against ZIO Blocks
 
