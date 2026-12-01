@@ -56,6 +56,13 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
     final case class NotConstructible(tpe: String) extends DerivationError {
       def message: String = s"$tpe: its primary constructor is not accessible here"
     }
+    final case class AmbiguousProvidedCodec(codec: String, reason: String) extends DerivationError {
+      def message: String = s"$codec: more than one is provided, so none was used: $reason"
+    }
+    final case class ProvidedCodecFailed(codec: String, reason: String) extends DerivationError {
+      def message: String =
+        s"$codec: one is provided but its own macro failed, so it wasn't replaced by a derived one: $reason"
+    }
   }
 
   // ------------------------------------------------------------------------------------------------ types
@@ -204,18 +211,34 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
     }
   }
 
-  /** A codec someone else provides for `B`: generated code, or the user. Never `B` itself, nor library fallbacks. */
+  /**
+    * A codec someone else provides for `B`: generated code, or the user. Never `B` itself, nor library fallbacks.
+    *
+    * Only "there is none" falls back to deriving `B`. A provided codec that is ambiguous, or whose own macro failed
+    * while expanding, is reported with the compiler's reason (Hearth 0.4.6's `SummoningResult#reason`): deriving `B`
+    * instead would silently replace the codec the user meant to use. A diverging search is logged and derived, since
+    * it says nothing about a codec the user wrote.
+    */
   private def provided[B: Type](shared: Shared): MIO[Option[Expr[ShapeCodec[B]]]] = {
     implicit val CodecB: Type[ShapeCodec[B]] = Types.Codec[B]
     import shared.self.Underlying as Self
     if (Type[B] =:= Type[Self]) MIO.pure(None)
-    else
-      Expr.summonImplicitIgnoring[ShapeCodec[B]](ignoredImplicits*).toOption match {
-        case Some(instance) =>
-          Log.info(s"Using the provided ${Type.prettyPrint[ShapeCodec[B]]}") >>
-            cachedInstance[B](shared, instance).map(Some(_))
-        case None => MIO.pure(None)
-      }
+    else {
+      val result = Expr.summonImplicitIgnoring[ShapeCodec[B]](ignoredImplicits*)
+      val codec  = Type.plainPrint[ShapeCodec[B]]
+      def why    = result.reason.getOrElse("the compiler gave no reason")
+      if (result.isEmpty && result.isCandidateMacroFailure)
+        MIO.fail(DerivationError.ProvidedCodecFailed(codec, why))
+      else
+        result.fold(
+          instance =>
+            Log.info(s"Using the provided ${Type.prettyPrint[ShapeCodec[B]]}") >>
+              cachedInstance[B](shared, instance).map(Some(_)),
+          _ => MIO.fail(DerivationError.AmbiguousProvidedCodec(codec, why)),
+          _ => Log.info(s"$codec: the implicit search diverged ($why); deriving it") >> MIO.pure(None),
+          _ => MIO.pure(None)
+        )
+    }
   }
 
   // ------------------------------------------------------------------------------------------------ simple types
@@ -339,6 +362,7 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
             })
           ),
           "a Smithy simple type" -> (() => MIO.pure(simple[B].toRight("not one of them").map(_.write(w, s, v)))),
+          "a Java enum" -> (() => MIO.pure(writeJavaEnum[B](w, s, v))),
           "an Option" -> (() => writeOption[B](shared, w, s, v)),
           "a list or a map" -> (() => writeCollection[B](shared, w, s, v)),
           "a value type" -> (() => writeValueType[B](shared, w, s, v)),
@@ -359,6 +383,7 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
             })
           ),
           "a Smithy simple type" -> (() => MIO.pure(simple[B].toRight("not one of them").map(_.read(r, s)))),
+          "a Java enum" -> (() => MIO.pure(readJavaEnum[B](r, s))),
           "an Option" -> (() => readOption[B](shared, r, s)),
           "a list or a map" -> (() => readCollection[B](shared, r, s)),
           "a value type" -> (() => readValueType[B](shared, r, s)),
@@ -367,6 +392,41 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
         )
       )
     }
+
+  // ------------------------------------------------------------------------------------------------ Java enums
+
+  /**
+    * A Java enum's constants by name, in declaration order: `java.time.DayOfWeek` gives `MONDAY` to `SUNDAY`. Since
+    * Hearth 0.4.6 this works for an enum read from a class file (the JDK, a library jar) too, where it used to find
+    * no constants. Such an enum also parses as an `Enum` now, so this rule has to come before the union rule, which
+    * would write a constant as a union member.
+    */
+  private def javaEnumConstants[B: Type]: Either[String, List[(String, Expr[B])]] =
+    if (!Type.isJavaEnum[B]) Left("not a Java enum")
+    else
+      Enum.parse[B].toEither.map(_.directChildren.toList.flatMap { case (name, child) =>
+        import child.Underlying as C
+        Expr.singletonOf[C].map(constant => name -> constant.upcast[B])
+      })
+
+  /** A Java enum constant, written as its name, as a Smithy string enum is: `MONDAY` is `"MONDAY"`. */
+  private def writeJavaEnum[B: Type](w: Expr[ShapeWriter], s: Expr[Schema], v: Expr[B]): Either[String, Expr[Unit]] =
+    javaEnumConstants[B].map { _ =>
+      Expr.quote(Expr.splice(w).writeString(Expr.splice(s), Expr.splice(v).asInstanceOf[java.lang.Enum[?]].name()))
+    }
+
+  /** A Java enum constant, read by name; a name that isn't one of its constants is a SerializationException. */
+  private def readJavaEnum[B: Type](r: Expr[ShapeReader], s: Expr[Schema]): Either[String, Expr[B]] = {
+    implicit val ListB: Type[List[B]] = Types.List[B]
+    javaEnumConstants[B].map { constants =>
+      val all = constants.foldRight(Expr.quote(List.empty[B])) { case ((_, constant), tail) =>
+        Expr.quote(Expr.splice(constant) :: Expr.splice(tail))
+      }
+      Expr.quote(
+        smithy.scala.hearth.HearthCodec.javaEnumConstant(Expr.splice(all), Expr.splice(r).readString(Expr.splice(s)), Expr.splice(s))
+      )
+    }
+  }
 
   // ------------------------------------------------------------------------------------------------ value types
 

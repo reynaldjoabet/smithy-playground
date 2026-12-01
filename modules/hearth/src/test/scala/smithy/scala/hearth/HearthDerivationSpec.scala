@@ -47,6 +47,22 @@ class HearthDerivationSpec extends munit.FunSuite {
     assertEquals(read[Meter]("""{"reading":7}""").reading, java.lang.Integer.valueOf(7))
   }
 
+  test("a Java enum from a class file is written and read as its constant's name") {
+    val shift = Shift(java.time.DayOfWeek.MONDAY, java.lang.Thread.State.RUNNABLE)
+    assertEquals(write(shift), """{"day":"MONDAY","state":"RUNNABLE"}""")
+    assertEquals(read[Shift]("""{"day":"SUNDAY","state":"TERMINATED"}"""), Shift(java.time.DayOfWeek.SUNDAY, java.lang.Thread.State.TERMINATED))
+    val unknown = intercept[SerializationException](read[Shift]("""{"day":"FUNDAY","state":"NEW"}"""))
+    assert(unknown.getMessage.contains("FUNDAY is not one of MONDAY, TUESDAY"), unknown.getMessage)
+  }
+
+  test("an ambiguous provided codec is reported, not silently replaced by a derived one") {
+    val errors = compileErrors(
+      """smithy.scala.hearth.HearthCodec.derived[smithy.scala.hearth.HearthDerivationSpec.Thermostat](smithy.scala.runtime.Prelude.Unit)"""
+    )
+    assert(errors.contains("more than one is provided, so none was used"), errors)
+    assert(errors.contains("Kelvin"), errors)
+  }
+
   test("every unsupported field is reported at once, with the reasons and how to see the derivation log") {
     val errors = compileErrors(
       """smithy.scala.hearth.HearthCodec.derived[smithy.scala.hearth.HearthDerivationSpec.Unsupported](smithy.scala.runtime.Prelude.Unit)"""
@@ -89,6 +105,30 @@ object HearthDerivationSpec {
   }
 
   final case class Unsupported(byNumber: Map[Int, String], id: java.util.UUID)
+
+  /** Two JDK enums, which the derivation only sees as class files. */
+  final case class Shift(day: java.time.DayOfWeek, state: java.lang.Thread.State)
+  object Shift {
+    lazy val schema: Schema = Schema.aggregate(ShapeId("test", "Shift"), ShapeType.Structure)(
+      MemberDef("day", () => Prelude.String),
+      MemberDef("state", () => Prelude.String)
+    )
+    given codec: SchemaCodec[Shift] = HearthCodec.derived[Shift](schema)
+  }
+
+  /** Two codecs provided for one type: the derivation must not pick neither and derive its own. */
+  final case class Kelvin(degrees: Double)
+  object Kelvin {
+    given asText: ShapeCodec[Kelvin] with {
+      def write(w: ShapeWriter, s: Schema, value: Kelvin): Unit = w.writeString(s, s"${value.degrees}K")
+      def read(r: ShapeReader, s: Schema): Kelvin               = Kelvin(r.readString(s).stripSuffix("K").toDouble)
+    }
+    given asNumber: ShapeCodec[Kelvin] with {
+      def write(w: ShapeWriter, s: Schema, value: Kelvin): Unit = w.writeDouble(s, value.degrees)
+      def read(r: ShapeReader, s: Schema): Kelvin               = Kelvin(r.readDouble(s))
+    }
+  }
+  final case class Thermostat(target: Kelvin)
 
   final case class Meter(reading: java.lang.Integer)
   object Meter {
