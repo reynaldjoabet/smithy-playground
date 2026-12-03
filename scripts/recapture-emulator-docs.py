@@ -305,12 +305,14 @@ class State:
 
     def map_unseen(self, text):
         """An old EC2-style id that no response taught us (its body was cut off) maps to the next new id
-        with the same prefix that nothing else maps to yet."""
+        with the same prefix and the same length that nothing else maps to yet. The length keeps a legacy
+        8-digit id a page uses on purpose (CloudHSM Classic accepts only those) from becoming a 17-digit one."""
         for m in self.EC2_ID.finditer(text):
             o = m.group(0)
             if o in self.ids or o in self.new_order: continue
             used = set(self.ids.values())
-            n = next((n for n in self.new_order if n.split("-")[0] == o.split("-")[0] and n not in used), None)
+            n = next((n for n in self.new_order
+                      if n.split("-")[0] == o.split("-")[0] and len(n) == len(o) and n not in used), None)
             if n: self.ids[o] = n
 
     def substitute(self, s):
@@ -420,8 +422,11 @@ def run_page(page):
         if old_tree is not None and new_tree is not None: st.learn(old_tree, new_tree)
         st.learn_text(e["resp"]["body"], new_text)
         st.see_new(new_text)
-        for (ok, ov), (nk, nv) in zip(e["resp"]["headers"], r["headers"]):
-            if ok.lower() == nk.lower() == "location" and ov != nv: st.ids[ov] = nv
+        # Location (a created resource) and ETag (CloudFront's If-Match on later updates) carry new values in headers.
+        old_h = {k.lower(): v for k, v in e["resp"]["headers"]}
+        for nk, nv in r["headers"]:
+            ov = old_h.get(nk.lower())
+            if nk.lower() in ("location", "etag") and ov and ov != nv: st.ids[ov] = nv
         results.append({"e": e, "headers": hs, "body": wire_body, "ct": ct, "target": target, "resp": r,
                         "retries": attempt})
     conn.close()

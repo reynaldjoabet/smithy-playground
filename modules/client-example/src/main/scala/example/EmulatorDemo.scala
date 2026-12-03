@@ -22,7 +22,8 @@ import example.sqs.*
   * its headers. The access key id and signatures are redacted.
   *
   * Run with: sbt --client "clientExample/runMain example.EmulatorDemo [sqs] [dynamodb] [secretsmanager] [cognito]"
-  * With no service named it runs SQS and DynamoDB. (KMS has no emulator to run against.)
+  * With no service named it runs SQS and DynamoDB. (Emulator 1.0.1031 implements KMS, but there is no KMS demo here yet;
+  * docs/aws-emulator/kms.md shows its calls.)
   */
 object EmulatorDemo {
   private[example] val emulatorDir: Path = Paths.get(sys.props("user.home"), ".aws", "emulator", "9297")

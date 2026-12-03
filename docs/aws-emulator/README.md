@@ -39,6 +39,15 @@
 | [AWS CloudHSM Classic](cloudhsm.md) | `awsJson1_1` |
 | [Amazon Cognito User Pools](cognito-identity-provider.md) | `awsJson1_1` |
 | [Amazon Cognito Identity Pools](cognito-identity.md) | `awsJson1_1` |
+| [AWS Key Management Service](kms.md) | `awsJson1_1` |
+| [Amazon CloudWatch Logs](cloudwatch-logs.md) | `awsJson1_1` |
+| [AWS Lambda](lambda.md) | `restJson1` |
+| [Amazon DynamoDB Streams](dynamodb-streams.md) | `awsJson1_0` |
+| [Amazon CloudFront](cloudfront.md) | `restXml` |
+| [AWS Certificate Manager](acm.md) | `awsJson1_1` |
+| [AWS CloudFormation](cloudformation.md) | `awsQuery` |
+| [Amazon Bedrock](bedrock.md) | `restJson1` |
+| [Amazon Bedrock Runtime](bedrock-runtime.md) | `restJson1` |
 | [AWS Network Firewall](network-firewall.md) | `awsJson1_0` |
 
 
@@ -105,7 +114,7 @@ Walkthrough steps reuse ids that earlier steps returned. The script learns how e
 ```sh
 docker restart <container>                                # start from an empty emulator
 scripts/recapture-emulator-docs.py                        # report what differs, without writing
-scripts/recapture-emulator-docs.py --write --emulator-version 1.0.629
+scripts/recapture-emulator-docs.py --write --emulator-version 1.0.1031
 ```
 
 The report lists every exchange whose status or error code differs from the page:
@@ -114,3 +123,15 @@ The report lists every exchange whose status or error code differs from the page
 - **A reference difference** is the emulator's behaviour changing. With `--write`, the script updates that operation's explanation line, the page's counts and the *Implemented as of* markers.
 
 Prose around a walkthrough step that changed has to be updated by hand.
+
+## Adding a page
+
+[scripts/capture-emulator-pages.py](../../scripts/capture-emulator-pages.py) writes a new page from a service's vendored model: the wire protocol facts, a curl example, the walkthrough, and every operation called with placeholders. It serializes requests from the model itself (`awsJson1_0`, `awsJson1_1`, `restJson1`, `restXml` and `awsQuery`) and signs, redacts and explains them with the recapture script's code, so the recapture script can refresh the page later like any other.
+
+A page's walkthrough is a list of steps in the script's `PAGES`. Each step names the model and operation, a sentence for the page, and the input, built from the responses of earlier steps. A step may call another service, such as IAM's `CreateRole` before Lambda's `CreateFunction`. A step that answers with an error is tried again for up to 30 seconds, for resources that are still being created. A step can also wait for a condition, such as a stream that has a shard.
+
+```sh
+docker restart <container>
+scripts/capture-emulator-pages.py --walkthrough-only lambda               # try the steps, write nothing
+scripts/capture-emulator-pages.py --emulator-version 1.0.1031 lambda kms  # write the pages
+```

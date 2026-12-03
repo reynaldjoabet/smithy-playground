@@ -28,6 +28,12 @@ SERVICES=(
     "cognito-identity:cognito-identity"
     "cognito-identity-provider:cognito-identity-provider"
     "identitystore:identitystore"
+    # AI
+    "bedrock:bedrock"
+    "bedrock-runtime:bedrock-runtime"
+    # CDN and infrastructure as code
+    "cloudfront:cloudfront"
+    "cloudformation:cloudformation"
     # Certificates & key storage
     "acm:acm"
     "kms:kms"
