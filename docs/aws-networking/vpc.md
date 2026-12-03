@@ -217,7 +217,7 @@ The reply comes back to `198.51.100.4`. The internet gateway maps it to the NAT 
 
 ## Security groups
 
-A security group is a **stateful firewall attached to a network interface** (an instance, a task, a load balancer, a database). It decides which traffic may reach that interface and leave it.
+A security group is a **stateful firewall attached to a network interface** (an instance, a task, a load balancer, a database). It decides which traffic may reach that interface and leave it. Its rules are written per protocol and port, which is to say per program: [Ports and sockets](ports.md) explains why.
 
 - **Allow rules only.** There's no "deny": anything not allowed is dropped.
 - **Stateful.** If a request is allowed in, its reply is allowed out automatically, and the other way round. You never write rules for return traffic.
