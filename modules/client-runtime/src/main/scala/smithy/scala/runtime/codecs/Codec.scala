@@ -14,7 +14,7 @@ package codecs
   * | [[FormUrlCodec]] | `application/x-www-form-urlencoded` | awsQuery and ec2Query requests         | awsQuery names  |
   * | [[CborCodec]]    | CBOR (RFC 8949)            | rpcv2Cbor                                       | implemented     |
   * | [[ProtobufCodec]]| Protocol Buffers           | the gRPC design in docs/smithy/protobuf.md      | not implemented |
-  * | [[ForyJsonCodec]]| JSON, with Fory's engine   | same as JsonCodec; to compare with Jackson      | not implemented |
+  * | `ForyJsonCodec`  | JSON, with Fory's engine   | same as JsonCodec, through a [[JsonEngine]]     | `modules/fory`  |
   *
   * Formats no Smithy protocol uses come from ZIO Blocks, through a `DynamicValue` (see [[DynamicValueCodec]]):
   *

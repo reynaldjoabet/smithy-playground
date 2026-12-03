@@ -37,6 +37,7 @@ object Payloads {
 
   def codec(name: String): Codec = name match {
     case "jackson"  => new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = false))
+    case "fory-json" => new smithy.scala.runtime.fory.ForyJsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = false))
     case "zio-json" => new ZioBlocksJsonCodec
     case "msgpack"  => new MessagePackCodec
     case "avro"     => new AvroCodec
@@ -64,7 +65,7 @@ abstract class PayloadBench[A](value: A)(using c: SchemaCodec[A]) {
 @BenchmarkMode(Array(Mode.AverageTime))
 @OutputTimeUnit(TimeUnit.MICROSECONDS)
 class ForecastBench extends PayloadBench(Payloads.forecast) {
-  @Param(Array("jackson", "zio-json", "msgpack", "avro", "avro-schema", "yaml"))
+  @Param(Array("jackson", "fory-json", "zio-json", "msgpack", "avro", "avro-schema", "yaml"))
   var format: String = scala.compiletime.uninitialized
 
   @Setup def setup(): Unit = setUp(format)
@@ -77,7 +78,7 @@ class ForecastBench extends PayloadBench(Payloads.forecast) {
 @BenchmarkMode(Array(Mode.AverageTime))
 @OutputTimeUnit(TimeUnit.MICROSECONDS)
 class PutBench extends PayloadBench(Payloads.put) {
-  @Param(Array("jackson", "zio-json", "msgpack", "avro", "avro-schema", "yaml"))
+  @Param(Array("jackson", "fory-json", "zio-json", "msgpack", "avro", "avro-schema", "yaml"))
   var format: String = scala.compiletime.uninitialized
 
   @Setup def setup(): Unit = setUp(format)
@@ -105,7 +106,7 @@ object Sizes {
     val f = summon[SchemaCodec[GetForecastOutput]]
     val p = summon[SchemaCodec[Put]]
     println("format        forecast      put")
-    List("jackson", "zio-json", "msgpack", "avro", "avro-schema", "yaml", "thrift").foreach { name =>
+    List("jackson", "fory-json", "zio-json", "msgpack", "avro", "avro-schema", "yaml", "thrift").foreach { name =>
       val codec = Payloads.codec(name)
       val small = codec.serialize(w => f.write(w, f.schema, Payloads.forecast)).length
       val large = codec.serialize(w => p.write(w, p.schema, Payloads.put)).length

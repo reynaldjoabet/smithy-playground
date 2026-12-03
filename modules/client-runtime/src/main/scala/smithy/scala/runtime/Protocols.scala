@@ -17,12 +17,14 @@ trait ClientProtocol {
 }
 
 object ClientProtocol {
-  def forService(service: ServiceInfo): ClientProtocol = service.protocol match {
-    case ProtocolInfo.AwsJson1_0 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_0)
-    case ProtocolInfo.AwsJson1_1 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_1)
-    case ProtocolInfo.RpcV2Json  => new RpcV2JsonProtocol(service)
+
+  /** The protocol `service` declares; `json` is the engine its JSON protocols write and read bodies with. */
+  def forService(service: ServiceInfo, json: JsonEngine = JsonEngine.Jackson): ClientProtocol = service.protocol match {
+    case ProtocolInfo.AwsJson1_0 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_0, json)
+    case ProtocolInfo.AwsJson1_1 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_1, json)
+    case ProtocolInfo.RpcV2Json  => new RpcV2JsonProtocol(service, json)
     case ProtocolInfo.RpcV2Cbor  => new RpcV2CborProtocol(service)
-    case ProtocolInfo.RestJson1  => new RestJson1Protocol
+    case ProtocolInfo.RestJson1  => new RestJson1Protocol(json)
     case ProtocolInfo.AwsQuery   => new AwsQueryProtocol(service)
     case other =>
       throw new UnsupportedOperationException(s"${service.id}: the ${other.traitId} protocol isn't implemented in this runtime")
@@ -185,8 +187,11 @@ abstract class RpcProtocolBase(protected val codec: TreeCodec) extends ClientPro
   * `aws.protocols#awsJson1_0` / `awsJson1_1`: `POST /`, the operation in `X-Amz-Target`, the input as
   * the JSON body. `@jsonName` is ignored, `@timestampFormat` is honoured.
   */
-final class AwsJsonProtocol(service: ServiceInfo, protocol: ProtocolInfo.AwsJson1_0.type | ProtocolInfo.AwsJson1_1.type)
-    extends RpcProtocolBase(new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = true))) {
+final class AwsJsonProtocol(
+    service: ServiceInfo,
+    protocol: ProtocolInfo.AwsJson1_0.type | ProtocolInfo.AwsJson1_1.type,
+    json: JsonEngine = JsonEngine.Jackson
+) extends RpcProtocolBase(json.codec(JsonSettings(useJsonName = false, useTimestampFormat = true))) {
 
   val id: String = protocol.traitId
 
@@ -232,8 +237,8 @@ abstract class RpcV2Protocol(service: ServiceInfo, codec: TreeCodec, smithyProto
 }
 
 /** `smithy.protocols#rpcv2Json`: RPC v2 with JSON bodies. `@jsonName` and `@timestampFormat` are ignored. */
-final class RpcV2JsonProtocol(service: ServiceInfo)
-    extends RpcV2Protocol(service, new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = false)), "rpc-v2-json") {
+final class RpcV2JsonProtocol(service: ServiceInfo, json: JsonEngine = JsonEngine.Jackson)
+    extends RpcV2Protocol(service, json.codec(JsonSettings(useJsonName = false, useTimestampFormat = false)), "rpc-v2-json") {
   val id: String = ProtocolInfo.RpcV2Json.traitId
 }
 

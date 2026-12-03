@@ -21,8 +21,8 @@ import tools.jackson.databind.json.JsonMapper
   * [[HttpBindingProtocol]]), and the rest form a JSON object body. `@jsonName` and `@timestampFormat` apply.
   * Errors carry their code in the `X-Amzn-Errortype` header, or in the body's `code` or `__type` field.
   */
-final class RestJson1Protocol
-    extends HttpBindingProtocol(new JsonCodec(JsonSettings(useJsonName = true, useTimestampFormat = true))) {
+final class RestJson1Protocol(json: JsonEngine = JsonEngine.Jackson)
+    extends HttpBindingProtocol(json.codec(JsonSettings(useJsonName = true, useTimestampFormat = true))) {
 
   val id: String = ProtocolInfo.RestJson1.traitId
 

@@ -1,12 +1,12 @@
 # Smithy and Apache Fory
 
-Three ways Smithy and [Apache Fory](https://fory.apache.org/) could be used together, from a drop-in engine to a new protocol. None of them is implemented yet: `ForyJsonCodec` is a placeholder, and the protocol below is a design.
+Three ways Smithy and [Apache Fory](https://fory.apache.org/) could be used together, from a drop-in engine to a new protocol. The first is implemented: `ForyJsonCodec`. The protocol and the data-at-rest uses are designs.
 
-## 1. Codec: Fory as the JSON engine (already planned)
+## 1. Codec: Fory as the JSON engine (implemented)
 
-This is [`ForyJsonCodec`](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/ForyJsonCodec.scala): the existing protocols (`awsJson1_0`, `restJson1`, `rpcv2Json`) and the same JSON on the wire, with `fory-json` doing the byte-level work instead of Jackson.
+This is [`ForyJsonCodec`](../../modules/fory/src/main/scala/smithy/scala/runtime/fory/ForyJsonCodec.scala): the existing protocols (`awsJson1_0`, `restJson1`, `rpcv2Json`) and the same JSON on the wire, with `fory-json` doing the byte-level work instead of Jackson.
 
-How it would work, and why it uses `fory-json` and not `fory-json-scala`, is in [A second JSON engine: Fory](scala-client.md#a-second-json-engine-fory-planned).
+How it works, how it's tested, and why it uses `fory-json` and not `fory-json-scala`, is in [A second JSON engine: Fory](scala-client.md#a-second-json-engine-fory).
 
 ## 2. A new protocol: Smithy operations, Fory binary on the wire
 

@@ -60,8 +60,10 @@ val commonDependencies: Seq[ModuleID] = Seq(
   "software.amazon.smithy" % "smithy-docgen" % smithyVersion
 )
 
+val foryVersion = "1.7.8"
+
 val fory =
-  Seq("org.apache.fory" %% "fory-json-scala" % "1.7.8", "org.apache.fory" %% "fory-scala" % "1.7.8")
+  Seq("org.apache.fory" %% "fory-json-scala" % foryVersion, "org.apache.fory" %% "fory-scala" % foryVersion)
 
 val jackson = Seq(
   "tools.jackson.core"    % "jackson-databind"     % "3.3.0",
@@ -214,6 +216,17 @@ lazy val clientHearth = project
     )
   )
 
+// ForyJsonCodec: Smithy JSON written and read with Apache Fory's JSON engine (fory-json) instead of Jackson. Its own
+// module, so the runtime doesn't depend on Fory; the JSON protocols take it through ClientProtocol.forService's
+// `json` parameter, and ProtocolComplianceSpec runs the restJson1 suite through it as well.
+lazy val clientFory = project
+  .in(file("modules/fory"))
+  .dependsOn(clientRuntime)
+  .settings(
+    name                 := "smithy-scala-client-fory",
+    libraryDependencies ++= Seq("org.apache.fory" % "fory-json" % foryVersion, munit % Test)
+  )
+
 // Smithy's own protocol compliance tests (smithy-protocol-tests, smithy-aws-protocol-tests), run against generated
 // clients for the test services. scripts/generate-scala-clients.sh generates them; ProtocolComplianceSpec runs every
 // request and response test case of the implemented protocols through the runtime's protocols.
@@ -225,7 +238,7 @@ val protocolTestModels = Seq(
 
 lazy val clientProtocolTests = project
   .in(file("modules/protocol-tests"))
-  .dependsOn(clientRuntime, clientHearth, clientCodegen % Test)
+  .dependsOn(clientRuntime, clientHearth, clientCodegen % Test, clientFory % Test)
   .settings(
     name                 := "smithy-scala-client-protocol-tests",
     publish / skip       := true,
@@ -243,11 +256,11 @@ lazy val clientProtocolTestsGen = project
     libraryDependencies ++= protocolTestModels
   )
 
-// JMH benchmarks for the format codecs: Jackson's JsonCodec against the ZIO Blocks bridge.
+// JMH benchmarks for the format codecs: Jackson's JsonCodec against fory-json's ForyJsonCodec and the ZIO Blocks bridge.
 // Run with: sbt --client "clientBench/Jmh/run -i 5 -wi 3 -f 1"
 lazy val clientBench = project
   .in(file("modules/bench"))
-  .dependsOn(clientExample)
+  .dependsOn(clientExample, clientFory)
   .enablePlugins(JmhPlugin)
   .settings(
     name           := "smithy-scala-client-bench",

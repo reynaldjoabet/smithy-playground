@@ -342,7 +342,7 @@ What *doesn't* need a protocol is the JSON Schema converter (`smithy-jsonschema`
 new AvroSchemaCodec().serialize(w => OrderPlaced.codec.write(w, OrderPlaced.schema, event))
 ```
 
-The shape codec is the same in every case; only the code that calls `serialize` differs. `ProtobufCodec` and `ForyJsonCodec` in [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) are placeholders (`PlannedCodec`), which throw `CodecNotImplemented` until a protocol needs them.
+The shape codec is the same in every case; only the code that calls `serialize` differs. `ProtobufCodec` in [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) is a placeholder (`PlannedCodec`), which throws `CodecNotImplemented` until a protocol needs it. `ForyJsonCodec`, JSON on Apache Fory's engine, lives in its own module: see [A second JSON engine: Fory](#a-second-json-engine-fory).
 
 ### restJson1: HTTP bindings
 
@@ -900,9 +900,9 @@ Encoded sizes in bytes, from `clientBench/runMain smithy.scala.bench.Sizes`:
 
 ZIO Blocks JSON is 36 bytes larger than Jackson on the small payload. Its three timestamps are ISO strings (`"2026-11-28T00:00:00Z"`), where Jackson writes epoch seconds (`1795737600`). On `Put`, which has no timestamps, the two are the same size.
 
-### A second JSON engine: Fory (planned)
+### A second JSON engine: Fory
 
-[`ForyJsonCodec`](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/ForyJsonCodec.scala) is a placeholder for Smithy JSON written with Apache Fory's JSON library (`org.apache.fory:fory-json`) instead of Jackson: the same format and rules as `JsonCodec`, with a different engine, to compare the two. [Smithy and Apache Fory](fory.md) sets this beside the other ways Fory could be used here, including a protocol with Fory's binary on the wire.
+[`ForyJsonCodec`](../../modules/fory/src/main/scala/smithy/scala/runtime/fory/ForyJsonCodec.scala) writes and reads Smithy JSON with Apache Fory's JSON library (`org.apache.fory:fory-json`) instead of Jackson: the same format and rules as `JsonCodec`, with a different engine. It's in its own module, `modules/fory`, so the runtime doesn't depend on Fory. [Smithy and Apache Fory](fory.md) sets this beside the other ways Fory could be used here, including a protocol with Fory's binary on the wire.
 
 fory-json converts between JVM objects and JSON, and the JSON is itself the bytes. It works at three levels:
 
@@ -912,17 +912,51 @@ fory-json converts between JVM objects and JSON, and the JSON is itself the byte
 | **Streaming** | `writeUtf8(Utf8JsonWriter => …)`, `readUtf8(bytes, …, Utf8JsonReader => …)` | your own calls: `writeObjectStart`, `writeFieldName("city")`, `writeString("Oslo")`… | turns each call into bytes, or the bytes into tokens you read one at a time. It knows JSON syntax but nothing about your types. |
 | **Streams of documents** | `newNdjsonStreamDecoder`, `newArrayStreamDecoder` | a large JSON array or newline-delimited JSON | decodes the elements one by one instead of loading everything at once |
 
-`ForyJsonCodec` would use the streaming level. Shape codecs already know the types, from the Smithy schemas, so they need a JSON engine that only does the syntax: escaping strings, formatting numbers, base64, finding tokens. That's exactly what `JsonCodec` uses Jackson's generator and parser for:
+`ForyJsonCodec` uses the streaming level. Shape codecs already know the types, from the Smithy schemas, so they need a JSON engine that only does the syntax: escaping strings, formatting numbers, base64, finding tokens. That's exactly what `JsonCodec` uses Jackson's generator and parser for:
 
 ```text
 GetForecastOutput(city = "Oslo", high = 4)
    │  shape codec (from the Smithy schema): which members, in what order, with which JSON rules
    ▼
 writeStruct, writeString("city", "Oslo"), writeInteger("high", 4)      ← ShapeWriter calls
-   │  format codec: JsonCodec on Jackson today, ForyJsonCodec on fory-json later
+   │  format codec: JsonCodec on Jackson, or ForyJsonCodec on fory-json
    ▼
 {"city":"Oslo","high":4}                                               ← UTF-8 bytes
 ```
+
+#### Using it, and how it's tested
+
+The JSON protocols take their engine as a parameter, a `JsonEngine` (protocol settings to codec), with Jackson as the default:
+
+```scala
+import smithy.scala.runtime.fory.ForyJsonCodec
+
+val protocol = ClientProtocol.forService(WeatherClient.service, ForyJsonCodec.engine)
+```
+
+Two things differ from `JsonCodec` inside:
+- **No current token.** Jackson's parser always sits on a token; fory-json's reader sits *before* the next value. So `isNull` and the type checks peek at the next character, and a value a callback didn't read (an unknown member, or a null only checked with `isNull`) is skipped with `skipValue` afterwards.
+- **Commas are explicit.** fory-json writes a comma only on `writeComma(index)`, so the writers keep a count per open object or array.
+
+`readTree`, which protocols use to find an error's code before they know its shape, stays on Jackson: it returns Jackson's `JsonNode`.
+
+The tests, in [modules/fory](../../modules/fory/src/test/scala/smithy/scala/runtime/fory):
+- **One suite, both engines:** `JsonEngineSuite` runs the same 16 cases against Jackson and fory-json (skipping, whitespace, empty containers, wrong types, overflow, invalid JSON, documents, timestamps, blobs, non-finite numbers), so any difference fails.
+- **Byte for byte:** `ForyVsJacksonSpec` writes a shape with every Smithy type (escapes, non-ASCII, extremes, all three timestamp formats, sparse lists, nested maps) with both engines, under both protocol settings. The bytes are identical, and each engine reads the other's output, and a pretty-printed copy, into the same values.
+- **Smithy's compliance suite:** `ProtocolComplianceSpec` runs the restJson1 cases a second time with `ForyJsonCodec.engine`. All 240 pass; the 4 skipped are the same features skipped for Jackson (`@httpChecksumRequired`, `@requestCompression`).
+
+Writing the shared suite showed that `JsonCodec` accepted content after the value (`{"Name":"x"} trailing` read as `x`). fory-json refuses it, and `JsonCodec` now does too.
+
+A short JMH run (`clientBench/Jmh/run -i 5 -wi 3 -r 1 -w 1 -f 1 -p format=jackson,fory-json`), in µs per operation, lower is better:
+
+| Benchmark | Jackson | fory-json |
+|---|---|---|
+| `GetForecastOutput` read | 0.618 | 0.527 |
+| `GetForecastOutput` write | 0.497 | 0.282 |
+| `Put` (50 attributes) read | 12.647 | 10.089 |
+| `Put` write | 5.497 | 4.593 |
+
+One run, one fork, one machine: indicative, not a verdict. fory-json also prints a JDK warning that it calls `sun.misc.Unsafe`, which a future JDK will remove.
 
 #### What `fory-json-scala` adds
 

@@ -55,6 +55,16 @@ class ProtocolComplianceSpec extends munit.FunSuite {
       restjson.RestJsonProtocolClient.Operations,
       "protocoltests.restjson"
     ),
+    // The same restJson1 cases with Apache Fory's JSON engine (ForyJsonCodec) in place of Jackson.
+    Suite(
+      SmithyShapeId.from("aws.protocoltests.restjson#RestJson"),
+      SmithyShapeId.from("aws.protocols#restJson1"),
+      restjson.RestJsonProtocolClient.service,
+      restjson.RestJsonProtocolClient.Operations,
+      "protocoltests.restjson",
+      json = smithy.scala.runtime.fory.ForyJsonCodec.engine,
+      engine = " (fory-json)"
+    ),
     Suite(
       SmithyShapeId.from("smithy.protocoltests.rpcv2Cbor#RpcV2Protocol"),
       SmithyShapeId.from("smithy.protocols#rpcv2Cbor"),
@@ -73,10 +83,10 @@ class ProtocolComplianceSpec extends munit.FunSuite {
 
   for (suite <- suites) {
     val service  = model.expectShape(suite.serviceId, classOf[ServiceShape])
-    val protocol = ClientProtocol.forService(suite.info)
+    val protocol = ClientProtocol.forService(suite.info, suite.json)
     val ops      = TopDownIndex.of(model).getContainedOperations(service).asScala.toList.sortBy(_.getId.getName)
     val errorsOf = OperationIndex.of(model)
-    val label    = suite.protocolId.getName
+    val label    = suite.protocolId.getName + suite.engine
     val seenErrors = scala.collection.mutable.Set.empty[SmithyShapeId]
 
     // An operation without a generated counterpart is an event stream (the generator leaves those out); anything else
@@ -220,7 +230,15 @@ object ProtocolComplianceSpec {
   private val plain = new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = false))
 
   /** A test service, its protocol, and the generated client for it. */
-  final case class Suite(serviceId: SmithyShapeId, protocolId: SmithyShapeId, info: ServiceInfo, operations: AnyRef, pkg: String) {
+  final case class Suite(
+      serviceId: SmithyShapeId,
+      protocolId: SmithyShapeId,
+      info: ServiceInfo,
+      operations: AnyRef,
+      pkg: String,
+      json: JsonEngine = JsonEngine.Jackson,
+      engine: String = ""
+  ) {
 
     /** The generated `Operations.<Name>`; none for operations the generator leaves out (event streams). */
     def operation(name: String): Option[Operation[Any, Any]] =

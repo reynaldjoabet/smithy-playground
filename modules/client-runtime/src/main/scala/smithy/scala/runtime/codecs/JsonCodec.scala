@@ -27,6 +27,19 @@ import tools.jackson.databind.json.JsonMapper
 final case class JsonSettings(useJsonName: Boolean, useTimestampFormat: Boolean)
 
 /**
+  * The engine behind the JSON protocols: makes the codec a protocol uses from that protocol's settings. Jackson's
+  * [[JsonCodec]] by default; `ForyJsonCodec.engine` (module `modules/fory`) writes and reads the same JSON with
+  * Apache Fory's fory-json instead. Pass one to [[smithy.scala.runtime.ClientProtocol.forService]].
+  */
+trait JsonEngine {
+  def codec(settings: JsonSettings): TreeCodec
+}
+
+object JsonEngine {
+  val Jackson: JsonEngine = settings => new JsonCodec(settings)
+}
+
+/**
   * The JSON codec: knows the format, nothing about HTTP. Used by awsJson1_0/1_1, rpcv2Json and restJson1.
   *
   * Both directions stream: writing goes from the shape codec straight to a Jackson generator, and
@@ -46,12 +59,15 @@ final class JsonCodec(val settings: JsonSettings) extends TreeCodec {
     out.toByteArray
   }
 
-  /** Reads a body as it streams; an empty body reads as `{}`. */
+  /** Reads a body as it streams; an empty body reads as `{}`. Content after the value is an error. */
   def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A = {
     val parser = mapper.createParser(if (bytes.isEmpty) JsonCodec.EmptyObject else bytes)
     try {
       parser.nextToken(): Unit
-      read(new JsonShapeReader(parser, this))
+      val value = read(new JsonShapeReader(parser, this))
+      parser.skipChildren(): Unit // the root, if `read` didn't read it
+      if (parser.nextToken() ne null) throw new SerializationException("Invalid JSON body: trailing content after the value")
+      value
     } catch {
       case e: JacksonException => throw new SerializationException(s"Invalid JSON body: ${e.getOriginalMessage}", e)
     } finally parser.close()
