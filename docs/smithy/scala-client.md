@@ -1148,7 +1148,7 @@ It now computes the list from the model, in [ScalaClientGenerator.scala](../../m
 
 ```scala
 private val coreTraits: List[ShapeId] =
-  List(RequiredTrait.ID, SparseTrait.ID, ErrorTrait.ID, RetryableTrait.ID, IdempotencyTokenTrait.ID)
+  List(RequiredTrait.ID, SparseTrait.ID, ErrorTrait.ID, RetryableTrait.ID, IdempotencyTokenTrait.ID, MediaTypeTrait.ID)
 
 private val protocolTraits: List[ShapeId] =
   serviceIndex.getProtocols(service).keySet.asScala.toList.sortBy(_.toString).flatMap { protocol =>
@@ -1178,6 +1178,75 @@ What changed in the generated example clients (30 files):
 | Weather | `rpcv2Json` | `@timestampFormat` is no longer copied onto `Day.date`; rpcv2Json doesn't list it and always writes epoch seconds. |
 
 A [generator test](../../modules/client-codegen/src/test/scala/smithy/scala/codegen/ScalaClientGeneratorSpec.scala) checks this on a small awsJson1_0 model: `timestampFormat`, `required` and `error` are kept, while `jsonName`, `xmlName` and `httpError` are dropped.
+
+#### On operations: the `traits` of `Operation.of`
+
+`Operation.of` takes `traits: Traits = Traits.empty`, but the default only applies when the generator passes nothing.
+
+What the generator writes ([ScalaClientGenerator.scala:484](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L484)):
+
+```scala
+val traits = runtimeTraits(o.op) match {
+  case Nil => ""                         // nothing to keep: the argument is left out, so Traits.empty
+  case ts  => s", ${traitsExpr(ts)}"     // e.g. , rt.Traits("smithy.api#http" -> "{\"uri\":...}")
+}
+```
+
+`runtimeTraits` keeps the operation's traits from two lists ([lines 224–238](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L224-L238)):
+- **The protocol's own list:** the traits in the service's protocol trait's `@protocolDefinition(traits: [...])`, the lists shown in [protocol-definitions.md](protocol-definitions.md). On an operation, that's mainly `@http` for REST protocols and `@endpoint` for any of them.
+- **A fixed core list:** `@required`, `@sparse`, `@error`, `@retryable`, `@idempotencyToken`, `@mediaType`. These apply to members and shapes, not operations, so in practice they never appear here.
+
+```scala
+private def runtimeTraits(s: Shape): List[(String, String)] =
+  keptTraits.flatMap(id => s.findTrait(id).toScala.map(t => id.toString -> traitValue(t)))
+```
+
+For each id in `keptTraits`, it asks the shape `s.findTrait(id)`. If the shape doesn't carry that trait, the result is empty and nothing is added. So the core list is a list of what to keep if present, not what to add.
+
+**An operation is a shape.** In Smithy, an operation is a shape. Smithy models everything as shapes: values (strings, structures, lists), members, and the service-level parts (services, resources, operations).
+
+```text
+Shape (abstract)
+├── SimpleShape → StringShape, IntegerShape, BlobShape, TimestampShape, …
+├── StructureShape, UnionShape, ListShape, MapShape
+├── MemberShape
+├── OperationShape                       ← extends Shape directly
+└── EntityShape → ServiceShape, ResourceShape
+```
+
+`ShapeType` lists `OPERATION` alongside `STRING`, `STRUCTURE`, `MEMBER`, `SERVICE` and the rest. So `runtimeTraits(o.op)` compiles because `o.op` is an `OperationShape`, which is a `Shape`.
+
+**Selectors, which is where the difference lies.** Because traits could be attached to any shape, each trait's selector restricts where it may go. `@http` says `operation`; `@required` says `structure > member`. The method accepts any shape, and the model guarantees which traits a given kind of shape can have.
+
+Each trait's definition has a selector that says which kind of shape it can be applied to:
+
+| Trait | Selector (from Smithy's prelude) | Can it be on an operation? |
+|---|---|---|
+| `@required` | `structure > member` | no: members of structures only |
+| `@sparse` | `:is(list, map)` | no |
+| `@error` | `structure` | no |
+| `@retryable` | `structure[trait\|error]` | no: error structures only |
+| `@idempotencyToken` | `structure > :test(member > string)` | no: string members only |
+| `@mediaType` | `:is(blob, string)` | no |
+| `@http` | `operation` | yes |
+| `@endpoint` | `operation` | yes |
+
+Smithy enforces selectors when the model is loaded: putting `@required` on an operation is a validation error (`TraitTarget`), so a valid model can't contain it. So when `runtimeTraits(o.op)` asks an operation for `@required`, `@error` and the rest, `findTrait` always comes back empty, and only the operation-level traits (`@http`, `@endpoint`) can survive. That's why `traits` on `Operation.of` never shows them.
+
+**Why they're in the list anyway.** `keptTraits` isn't only for operations. The same `runtimeTraits` runs on every kind of shape the generator writes:
+
+| Call site in `ScalaClientGenerator.scala` | Shape | What it can find |
+|---|---|---|
+| [line 268](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L268) | structure members | `@required`, `@idempotencyToken`, and protocol traits such as `@jsonName` or `@timestampFormat` |
+| [lines 274](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L274), [422](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L422) | structures, lists, maps | `@error`, `@retryable`, `@sparse` |
+| [line 263](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L263) | simple target shapes | `@mediaType` |
+| [line 485](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L485) | operations | `@http`, `@endpoint` |
+
+One shared list, and each call site keeps only what its kind of shape can carry. The core traits are used in the schemas the generator writes (member schemas with `@required`, error structures with `@error` and `@retryable`), not in `Operation.of`.
+
+Where the runtime reads them:
+- **REST protocols:** [HttpBindings.scala:154](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/HttpBindings.scala#L154) needs `@http` (method, URI, status) and throws `"… has no @http trait"` if it's missing. So for `restJson1`, `traits` is never empty.
+- **Any protocol:** [Protocols.scala:105](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Protocols.scala#L105) reads `@endpoint` for a host prefix: an operation with `@endpoint(hostPrefix: "data-")` is sent to `data-<endpoint host>`. RPC protocols list `endpoint` in their protocol definition, so an `awsJson1_0` or `rpcv2` operation with that trait gets a non-empty `traits` too. None of the example clients' operations have one, which is why all 541 are empty.
 
 ## What the generator writes
 
