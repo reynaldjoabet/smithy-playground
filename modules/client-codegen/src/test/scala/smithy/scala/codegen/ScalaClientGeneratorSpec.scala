@@ -129,6 +129,47 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
     assert(out.contains("e: rt.Document = rt.Document.DObject(scala.collection.immutable.Map())"), out)
   }
 
+  test("@required with @default: the default wins, so a response that leaves the member out gets the model's value") {
+    val m = Model.assembler().discoverModels()
+      .addUnparsedModel(
+        "r.smithy",
+        """$version: "2"
+          |namespace x
+          |use smithy.protocols#rpcv2Json
+          |@rpcv2Json
+          |service S { operations: [Op] }
+          |operation Op {
+          |  input := {
+          |    @required
+          |    n: Integer = 10
+          |    @required
+          |    s: String
+          |  }
+          |  output := {
+          |    @required
+          |    n: Integer = 10
+          |    @required
+          |    b: Boolean = true
+          |    @required
+          |    @clientOptional
+          |    c: String = "hi"
+          |  }
+          |}
+          |""".stripMargin
+      )
+      .assemble().unwrap()
+    val gen = ScalaClientGenerator.generate(m, ShapeId.from("x#S"), "x")
+    val out = gen("x/OpOutput.scala")
+    assert(out.contains("n: scala.Int = 10"), out)
+    assert(out.contains("b: scala.Boolean = true"), out)
+    // @clientOptional still wins over both: the member is an Option.
+    assert(out.contains("c: scala.Option[java.lang.String] = scala.None"), out)
+    val in = gen("x/OpInput.scala")
+    // In an @input structure a @required member is never client-optional, so its default is kept too.
+    assert(in.contains("n: scala.Int = 10"), in)
+    assert(in.contains("s: java.lang.String\n"), in)
+  }
+
   test("names that clash with Scala keywords or case class members are escaped") {
     assert(src("GetForecastOutput").contains("`type`: Kind"))
     assert(src("Day").contains("copy_ : scala.Option[java.lang.String]"))

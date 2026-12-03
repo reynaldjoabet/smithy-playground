@@ -5,7 +5,7 @@ import smithy.scala.{runtime as rt}
 
 /** The response from the server for a registration request. */
 final case class SignUpResponse(
-    userConfirmed: scala.Boolean,
+    userConfirmed: scala.Boolean = false,
     codeDeliveryDetails: scala.Option[CodeDeliveryDetailsType] = scala.None,
     userSub: java.lang.String,
     session: scala.Option[java.lang.String] = scala.None

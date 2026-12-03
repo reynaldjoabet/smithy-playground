@@ -6,7 +6,7 @@ import smithy.scala.{runtime as rt}
 /** An endpoint information details. */
 final case class Endpoint(
     address: java.lang.String,
-    cachePeriodInMinutes: scala.Long
+    cachePeriodInMinutes: scala.Long = 0L
 )
 
 object Endpoint {

@@ -307,13 +307,14 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
       while (used.contains(name)) name = name.stripSuffix("`") + "_"
       used += name
       val clientOptional = m.hasTrait(classOf[ClientOptionalTrait]) || (input && !m.hasTrait(classOf[RequiredTrait]))
-      val mode =
-        if (m.hasTrait(classOf[RequiredTrait]) && !clientOptional) Mode.Required
-        else
-          m.getTrait(classOf[DefaultTrait]).toScala.filter(_ => !clientOptional).flatMap(t => defaultExpr(t.toNode, m.getTarget)) match {
-            case Some(expr) => Mode.Default(expr)
-            case None       => Mode.Optional
-          }
+      // The default comes first: a member that is both @required and @default is never null, and when a response
+      // leaves it out, the client fills in the model's default rather than the type's zero value.
+      val default = m.getTrait(classOf[DefaultTrait]).toScala.filter(_ => !clientOptional).flatMap(t => defaultExpr(t.toNode, m.getTarget))
+      val mode = default match {
+        case Some(expr)                                                  => Mode.Default(expr)
+        case None if m.hasTrait(classOf[RequiredTrait]) && !clientOptional => Mode.Required
+        case None                                                        => Mode.Optional
+      }
       Field(m, i, name, scalaType(m.getTarget), mode)
     }
   }

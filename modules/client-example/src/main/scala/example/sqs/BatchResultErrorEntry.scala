@@ -6,7 +6,7 @@ import smithy.scala.{runtime as rt}
 /** Gives a detailed description of the result of an action on each entry in the request. */
 final case class BatchResultErrorEntry(
     id: java.lang.String,
-    senderFault: scala.Boolean,
+    senderFault: scala.Boolean = false,
     code: java.lang.String,
     message: scala.Option[java.lang.String] = scala.None
 )

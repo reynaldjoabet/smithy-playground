@@ -6,8 +6,8 @@ import smithy.scala.{runtime as rt}
 /** The limit definition and current limit values for a provisioned limit. */
 final case class LimitType(
     limitDefinition: LimitDefinitionType,
-    provisionedLimitValue: scala.Int,
-    freeLimitValue: scala.Int
+    provisionedLimitValue: scala.Int = 0,
+    freeLimitValue: scala.Int = 0
 )
 
 object LimitType {

@@ -5,7 +5,7 @@ import smithy.scala.{runtime as rt}
 
 /** The automated response to a risk level for adaptive authentication in full-function, or ENFORCED, mode. */
 final case class AccountTakeoverActionType(
-    notify_ : scala.Boolean,
+    notify_ : scala.Boolean = false,
     eventAction: AccountTakeoverEventActionType
 )
 
