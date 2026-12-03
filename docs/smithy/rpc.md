@@ -77,13 +77,49 @@ Every RPC system, from Sun RPC and CORBA to gRPC and Smithy, needs the same piec
 | Piece | Its job | In gRPC | In Smithy (this repo) |
 |---|---|---|---|
 | Interface definition | Both sides agree on the operations and their types | a `service` in a `.proto` file | `service` and `operation` shapes in a model |
-| Stubs | Generated code that makes the call look local | `protoc` plugins | [`ScalaClientGenerator`](../../modules/client-codegen/src/main/scala/smithyscala/codegen/ScalaClientGenerator.scala) (client side only) |
+| Stubs | Generated code that makes the call look local | `protoc` plugins | [`ScalaClientGenerator`](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala) (client side only) |
 | Naming the operation | Which procedure to run | the path, `/package.Service/Method` | the protocol: the `X-Amz-Target` header (`awsJson1_0`) or the path `/service/Weather/operation/GetForecast` (`rpcv2Json`) |
 | Serialization | Arguments and results as bytes | Protobuf | a codec: JSON, CBOR |
 | Transport | Moving the bytes | HTTP/2 | HTTP/1.1 or HTTP/2 |
 | Errors | How a failure comes back, and which one it was | `grpc-status` in trailers | error shapes, named by `__type` or `X-Amzn-Errortype` |
 
 The interface definition is what makes RPC work between teams: it is the contract, and both stubs are generated from it, so neither side writes serialization by hand.
+
+### How it looks local: the stub
+
+RPC isn't a kind of socket; it sits on top of one. A TCP socket only carries bytes both ways, a wire protocol such as HTTP says where each message ends, and a wire format such as JSON turns values into bytes. RPC adds the meaning: this message is "call operation X with these arguments", and that one is "here's the result" or "here's the error".
+
+The trick is generated code called a **stub** (or client proxy). It has the same signature as the real method, but its body does network I/O instead of the work. A sketch of what a generator could write for an `awsJson1_0` service:
+
+```scala
+// What you call:
+trait Inventory {
+  def getItem(in: GetItemInput): GetItemOutput
+}
+
+// What the generator writes for the client side:
+final class InventoryClient(http: HttpClient, codec: Codec) extends Inventory {
+  def getItem(in: GetItemInput): GetItemOutput = {
+    val body    = codec.serialize(w => GetItemInput.write(in, w))  // 1. arguments → bytes
+    val headers = Map("X-Amz-Target" -> "Inventory.GetItem")       //    which operation
+    val reply   = http.post("/", headers, body)                    // 2. send, wait
+    if (reply.status == 200)
+      codec.deserialize(reply.body)(GetItemOutput.read)            // 3. bytes → result
+    else
+      throw decodeError(reply)                                     // 4. remote error → exception
+  }
+}
+```
+
+The caller writes `client.getItem(GetItemInput("A-100"))` and gets back a `GetItemOutput` or an exception, just like a local call. All the networking is inside the method body.
+
+The server has the mirror image, often called a skeleton or dispatcher. It:
+1. reads the operation name (`Inventory.GetItem`);
+2. decodes the arguments;
+3. calls the real implementation;
+4. encodes the result or the error and sends it back.
+
+This repo's generated stubs are shorter than the sketch because the four steps live in a shared runtime: each method is one call to the pipeline, as [RPC in this repo](#rpc-in-this-repo) shows. What the illusion can't hide is in [What a local call never has to deal with](#what-a-local-call-never-has-to-deal-with).
 
 ## Remote Procedure Invocation: REST vs gRPC
 
