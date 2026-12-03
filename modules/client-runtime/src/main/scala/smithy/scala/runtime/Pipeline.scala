@@ -57,7 +57,7 @@ object RetryStrategy {
 final case class ClientConfig(
     region: String = sys.env.getOrElse("AWS_REGION", "us-east-1"),
     endpoint: Option[URI] = None,
-    credentials: CredentialsProvider = CredentialsProvider.defaultChain(),
+    credentials: CredentialsProvider = CredentialsProvider.Default,
     transport: HttpTransport = JavaHttpTransport.default,
     retry: RetryStrategy = RetryStrategy(),
     interceptors: List[Interceptor] = Nil,
@@ -72,6 +72,8 @@ final case class ClientConfig(
   */
 final class ClientPipeline(val service: ServiceInfo, val config: ClientConfig) {
   private val protocol = ClientProtocol.forService(service)
+
+  private val credentials: CredentialsProvider = ClientPipeline.credentials(config)
 
   def invoke[I, O](operation: Operation[I, O], input: I): O = {
     val endpoint = resolveEndpoint()
@@ -124,8 +126,17 @@ final class ClientPipeline(val service: ServiceInfo, val config: ClientConfig) {
       val signingName = service.signingName.getOrElse(
         throw new IllegalStateException(s"${service.sdkId} uses SigV4 but has no signing name")
       )
-      SigV4.sign(request, config.credentials.resolve(), config.region, signingName, config.clock())
+      SigV4.sign(request, credentials.resolve(), config.region, signingName, config.clock())
     } else request
+}
+
+object ClientPipeline {
+
+  /** [[CredentialsProvider.Default]] becomes the default chain on the client's transport and clock. */
+  private[runtime] def credentials(config: ClientConfig, env: Map[String, String] = sys.env): CredentialsProvider =
+    if (config.credentials eq CredentialsProvider.Default)
+      CredentialsProvider.defaultChain(env, config.transport, config.clock)
+    else config.credentials
 }
 
 /** Pagination over `@paginated` operations: one page per call, until there is no next token. */

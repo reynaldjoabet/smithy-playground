@@ -369,4 +369,23 @@ class CredentialsSpec extends munit.FunSuite {
     for (source <- List("environment", "web identity", "profile", "container", "instance metadata"))
       assert(e.getMessage.contains(s"$source:"), e.getMessage)
   }
+
+  test("ClientConfig's default: the chain's STS calls go through the client's transport; an explicit provider is kept") {
+    withStub(_ => 200 -> stsResponse("AssumeRole", "ASIACLIENT")) { sts =>
+      val dir = tempDir()
+      write(dir, ".aws/credentials", "[base]\naws_access_key_id = AK\naws_secret_access_key = SK\n")
+      write(dir, ".aws/config", "[default]\nrole_arn = arn:aws:iam::1:role/app\nsource_profile = base\n")
+      val sent = new ConcurrentLinkedQueue[String]()
+      val clientTransport: HttpTransport = r => { sent.add(r.uri.toString); transport.send(r) }
+
+      val config = ClientConfig(transport = clientTransport)
+      assert(config.credentials eq CredentialsProvider.Default)
+      val provider = ClientPipeline.credentials(config, isolated(dir, "AWS_ENDPOINT_URL_STS" -> sts.url))
+      assertEquals(provider.resolve().accessKeyId, "ASIACLIENT")
+      assertEquals(sent.asScala.toList, List(s"${sts.url}/"))
+
+      val explicit = CredentialsProvider.static(Credentials("AK", "SK"))
+      assert(ClientPipeline.credentials(config.copy(credentials = explicit)) eq explicit)
+    }
+  }
 }

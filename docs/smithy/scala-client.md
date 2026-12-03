@@ -1724,8 +1724,8 @@ val sqs = SQSClient(
   ClientConfig(
     region = "us-east-1",
     endpoint = Some(URI.create("https://127.0.0.1:9297")), // omit for https://sqs.<region>.amazonaws.com
-    // The default; shown here for clarity. See "Credentials" below.
-    credentials = CredentialsProvider.defaultChain()
+    // The default, shown for clarity: the AWS chain on this client's transport. See "Credentials" below.
+    credentials = CredentialsProvider.Default
   )
 )
 
@@ -1741,7 +1741,7 @@ To talk to the [AWS Emulator](../aws-emulator/README.md), pass `transport = Java
 
 ### Credentials
 
-`ClientConfig.credentials` defaults to `CredentialsProvider.defaultChain()`, the AWS SDKs' chain in their order, in [Credentials.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Credentials.scala):
+`ClientConfig.credentials` defaults to `CredentialsProvider.Default`. Each client replaces it with `CredentialsProvider.defaultChain()`, built on the client's own `transport` and `clock`. That is the AWS SDKs' chain, in their order, in [Credentials.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Credentials.scala):
 
 | Order | Provider | Configured by | Where it's used |
 |---|---|---|---|
@@ -1762,7 +1762,7 @@ How the pieces behave:
 - **Chain:** a provider that isn't configured throws `CredentialsUnavailable`, and the chain moves on to the next one. If none is configured, the error lists what each provider looked for. A provider that is configured but fails throws `CredentialsException`, and the chain stops there. For example, STS refusing the role is reported; it doesn't fall through to the instance role, a different identity.
 - **Cache:** `cached` keeps the credentials until 5 minutes before their `expiration`. The refresh runs on the calling thread, one thread at a time. If it fails while the old credentials are still valid, the old ones are used, and the next call tries again.
 - **STS:** the two operations are plain Query-protocol forms, built by hand, with the response parsed by `XmlCodec`. Their endpoint is `AWS_ENDPOINT_URL_STS`, then `AWS_ENDPOINT_URL`, then `https://sts.<region>.amazonaws.com`.
-- **TLS:** calls to STS and to IAM Identity Center use the `transport` you pass. Pass one with your `SSLContext` to reach the emulator or a private CA.
+- **TLS:** with the default, calls to STS and to IAM Identity Center go through the client's `transport`, so a client that trusts the emulator's CA assumes roles through it too. A provider built by hand uses the `transport` passed to it. The container and IMDS providers keep their own short-timeout transports: those endpoints are local and plain HTTP.
 - **Re-read files:** the web identity token file and the container authorization token file are read on every refresh, because Kubernetes and ECS rotate them in place.
 - **Container URIs:** a full URI over plain HTTP must point at a loopback address or one of the container agents' addresses (`169.254.170.2`, `169.254.170.23`, `fd00:ec2::23`), so credentials never cross the network in clear.
 

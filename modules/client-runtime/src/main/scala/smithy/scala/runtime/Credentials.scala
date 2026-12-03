@@ -69,6 +69,18 @@ object CredentialsProvider {
     }
 
   /**
+    * `ClientConfig`'s default. Each client replaces it with a [[defaultChain]] built on the client's own
+    * `transport` and `clock`, so STS and IAM Identity Center calls use the same TLS settings (an emulator's CA,
+    * a corporate proxy's) as the service calls. Resolved outside a client, it is a `defaultChain()` with the
+    * default transport.
+    */
+  object Default extends CredentialsProvider {
+    private lazy val standalone = defaultChain()
+    def resolve(): Credentials  = standalone.resolve()
+    override def toString: String = "CredentialsProvider.Default"
+  }
+
+  /**
     * The default chain, in the AWS SDKs' order, cached:
     *   1. environment variables;
     *   2. web identity (`AWS_WEB_IDENTITY_TOKEN_FILE`, `AWS_ROLE_ARN`): EKS IRSA, GitHub Actions OIDC;
