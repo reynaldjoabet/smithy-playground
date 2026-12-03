@@ -31,7 +31,7 @@ The script runs `sbt --client "clientCodegen/runMain smithy.scala.codegen.Main <
 | Codec | [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) | [JsonCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala) and [CborCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/CborCodec.scala) are the implemented ones, both streaming on Jackson 3. `JsonSettings` says whether to honour `@jsonName` and `@timestampFormat`, because protocols differ on that. [FormUrlCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala) writes awsQuery's forms and [XmlCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala) reads its XML (writing XML, which restXml needs, isn't done). `ProtobufCodec` is a placeholder behind the same `Codec` trait. Each documents the traits and rules it would follow, and fails with `CodecNotImplemented` if used. ZIO Blocks' own JSON, MessagePack, Avro, YAML and Thrift go through ZIO Blocks ([below](#other-formats-through-zio-blocks)). |
 | Protocols | [Protocols.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Protocols.scala), [HttpBindings.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/HttpBindings.scala) | `AwsJsonProtocol` (`X-Amz-Target`, `application/x-amz-json-1.0`); `RpcV2JsonProtocol` and `RpcV2CborProtocol` (`/service/<S>/operation/<O>`, `Smithy-Protocol: rpc-v2-json` or `rpc-v2-cbor`); `RestJson1Protocol`, which puts each member where its HTTP binding trait says ([below](#restjson1-http-bindings)); and `AwsQueryProtocol` ([AwsQuery.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/AwsQuery.scala)): forms out, XML back, errors by `@awsQueryError` code. All share the error handling: find the code, look it up in the `TypeRegistry` (or by `@httpError` status), let the codec fill the error. `@endpoint` host prefixes apply in all of them. Checked against Smithy's protocol compliance tests ([below](#protocol-compliance-tests)). |
 | Errors | [Operation.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Operation.scala) | `ServiceException` (generated errors extend it), `UnknownServiceException`, `TypeRegistry.of[E1 *: E2 *: EmptyTuple]`, and `Operation.of[I, O]`, which bundles one operation's codecs, errors and auth schemes. |
-| Auth | [Auth.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Auth.scala) | `CredentialsProvider` (the identity resolver) and `SigV4`, checked against cases from the AWS SigV4 test suite. |
+| Auth | [Credentials.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Credentials.scala), [Auth.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Auth.scala) | `CredentialsProvider` (the identity resolver) with the AWS default chain ([below](#credentials)), and `SigV4`, checked against cases from the AWS SigV4 test suite. |
 | Transport | [Http.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Http.scala) | `HttpTransport`, with `JavaHttpTransport` on `java.net.http`. It can take an `SSLContext`, for example one that trusts the AWS Emulator's certificate. |
 | Pipeline | [Pipeline.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Pipeline.scala) | `ClientPipeline.invoke`: resolve the endpoint and serialize once, then per attempt run interceptors, sign, send and deserialize, inside the retry loop. Also `RetryStrategy`, `Interceptor` and `Paginator`. |
 
@@ -364,7 +364,7 @@ The shape codecs know none of this. `RestJson1Protocol` (an `HttpBindingProtocol
 
 ### Protocol compliance tests
 
-Smithy publishes compliance tests for each protocol, as `@httpRequestTests` and `@httpResponseTests` traits on the operations and errors of test services (`smithy-protocol-tests`, `smithy-aws-protocol-tests`). [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) loads those models, finds each client test case for restJson1, rpcv2Cbor and awsQuery, and runs it against the generated client for the test service:
+Smithy publishes compliance tests for each protocol, as `@httpRequestTests` and `@httpResponseTests` traits on the operations and errors of test services (`smithy-protocol-tests`, `smithy-aws-protocol-tests`). [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) loads those models, finds each client test case for restJson1, rpcv2Cbor, awsQuery, awsJson1_0 and awsJson1_1, and runs it against the generated client for the test service:
 - **A request test** builds the input from the test's `params` (through the generated codec, with [NodeShapeReader](../../modules/protocol-tests/src/test/scala/protocoltests/NodeShapeReader.scala)), serializes it with the protocol, and checks the method, host, path, query, headers and body. JSON and CBOR bodies are compared as data, not bytes.
 - **A response test** deserializes the test's response with the protocol and compares it with the output, or error, built from `params`.
 
@@ -373,12 +373,15 @@ Smithy publishes compliance tests for each protocol, as `@httpRequestTests` and 
 | `restJson1` | 244 (the 86 event-stream tests are a separate kind) | 240 | `@httpChecksumRequired`, `@requestCompression` (2), and a test that expects a fixed idempotency token |
 | `rpcv2Cbor` | 72 | 72 | none |
 | `awsQuery` | 77 | 74 | `@requestCompression` (2), and a test that expects a fixed idempotency token |
+| `awsJson1_0` | 67 | 65 | `@requestCompression` (2) |
+| `awsJson1_1` | 118 | 116 | `@requestCompression` (2) |
 
 An operation the generated client lacks fails the run, so a test case can't be dropped silently. [OverHttpSpec](../../modules/protocol-tests/src/test/scala/protocoltests/OverHttpSpec.scala) then makes one call per protocol through the whole client (pipeline, SigV4, `java.net.http`) against a local server.
 
 Running them showed things that weren't in this page or the generator before, now fixed:
 - An `@input` structure's members are client-optional in Smithy, so a member with a `@default` is `Option` in the generated input, and an unset one isn't sent: the service applies its own default. Elsewhere, defaults are still Scala default values. Required members stay required.
 - `@default` values for timestamps, non-empty blobs and documents are generated.
+- A member that is both `@required` and `@default` gets the Scala default too. It used to be a plain required parameter, so when a response left it out, error correction filled in `""`, `false` or `0` instead of the model's default (found by the awsJson1_0 test `AwsJson10ClientErrorCorrectsWithDefaultValuesWhenServerFailsToSerializeRequiredValues`).
 - `http-date` timestamps are written with two-digit days (`Mon, 02 Dec 2019 ...`); `RFC_1123_DATE_TIME`, used before, writes `2 Dec`.
 - An error body that isn't in the protocol's format (a proxy's HTML `502`) is an error with the status code, which the retry loop sees, not a `SerializationException`.
 
@@ -1288,7 +1291,7 @@ For each shape in the service closure ([Walker](https://github.com/smithy-lang/s
 
 | Smithy | Scala |
 |---|---|
-| `structure` | a `final case class`. `@required` members are plain types, `@default` members get the default value (except in an `@input` structure, where they're `Option`: an unset default isn't sent), everything else is an `Option` defaulting to `None`. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.struct[X](schema)` with `--derivation=mirror`): no serialization code. |
+| `structure` | a `final case class`. `@required` members are plain types, `@default` members get the default value (except in an `@input` structure, where they're `Option`: an unset default isn't sent, unless the member is also `@required`), and a member with both is a plain type with the default value, everything else is an `Option` defaulting to `None`. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.struct[X](schema)` with `--derivation=mirror`): no serialization code. |
 | `@error` structure | the same, extending `rt.ServiceException`; `@retryable` overrides `smithyRetryable` (and `smithyThrottling`). |
 | `union` | an `enum` with one case per member, in member order (no fields for `Unit` members), plus `UnknownMember(name)` last. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.union[X](schema)` with `--derivation=mirror`). |
 | `enum`, `intEnum` | an `enum` with a `value`, plus `UnknownValue(raw)`. `knownValues` is `smithy.scala.hearth.HearthCodec.enumValues[X]` (`rt.ShapeCodec.enumValues[X]` with `--derivation=mirror`), `fromValue` looks a value up, and the codec is built from the two. |
@@ -1721,7 +1724,8 @@ val sqs = SQSClient(
   ClientConfig(
     region = "us-east-1",
     endpoint = Some(URI.create("https://127.0.0.1:9297")), // omit for https://sqs.<region>.amazonaws.com
-    credentials = CredentialsProvider.environment
+    // The default; shown here for clarity. See "Credentials" below.
+    credentials = CredentialsProvider.defaultChain()
   )
 )
 
@@ -1735,10 +1739,46 @@ val allQueues = sqs.listQueuesPaginator(ListQueuesRequest()).flatMap(_.queueUrls
 
 To talk to the [AWS Emulator](../aws-emulator/README.md), pass `transport = JavaHttpTransport(sslContext = Some(ctx))` with an `SSLContext` that trusts its certificate.
 
+### Credentials
+
+`ClientConfig.credentials` defaults to `CredentialsProvider.defaultChain()`, the AWS SDKs' chain in their order, in [Credentials.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Credentials.scala):
+
+| Order | Provider | Configured by | Where it's used |
+|---|---|---|---|
+| 1 | `fromEnvironment` | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` | CI, local runs |
+| 2 | `webIdentity` | `AWS_WEB_IDENTITY_TOKEN_FILE`, `AWS_ROLE_ARN`, `AWS_ROLE_SESSION_NAME` | EKS IRSA, GitHub Actions OIDC |
+| 3 | `profile` | `AWS_PROFILE` (else `default`) in `~/.aws/credentials` and `~/.aws/config` | developer machines |
+| 4 | `container` | `AWS_CONTAINER_CREDENTIALS_RELATIVE_URI` or `_FULL_URI`, `AWS_CONTAINER_AUTHORIZATION_TOKEN[_FILE]` | ECS tasks, EKS Pod Identity |
+| 5 | `instanceMetadata` | IMDSv2 at `169.254.169.254`; `AWS_EC2_METADATA_DISABLED`, `AWS_EC2_METADATA_SERVICE_ENDPOINT` | EC2 |
+
+A profile resolves in this order:
+- **`role_arn` with `web_identity_token_file`:** `AssumeRoleWithWebIdentity`.
+- **`role_arn` with `source_profile` or `credential_source`:** `AssumeRole`, signed with the source's credentials. `source_profile` is resolved recursively, and a loop is an error. `credential_source` is `Environment`, `EcsContainer` or `Ec2InstanceMetadata`. `external_id` and `role_session_name` are passed on.
+- **`sso_session` or `sso_start_url`:** IAM Identity Center's `GetRoleCredentials`, with the token `aws sso login` cached under `~/.aws/sso/cache`.
+- **`credential_process`:** the command's JSON output.
+- **The static keys.**
+
+How the pieces behave:
+- **Chain:** a provider that isn't configured throws `CredentialsUnavailable`, and the chain moves on to the next one. If none is configured, the error lists what each provider looked for. A provider that is configured but fails throws `CredentialsException`, and the chain stops there. For example, STS refusing the role is reported; it doesn't fall through to the instance role, a different identity.
+- **Cache:** `cached` keeps the credentials until 5 minutes before their `expiration`. The refresh runs on the calling thread, one thread at a time. If it fails while the old credentials are still valid, the old ones are used, and the next call tries again.
+- **STS:** the two operations are plain Query-protocol forms, built by hand, with the response parsed by `XmlCodec`. Their endpoint is `AWS_ENDPOINT_URL_STS`, then `AWS_ENDPOINT_URL`, then `https://sts.<region>.amazonaws.com`.
+- **TLS:** calls to STS and to IAM Identity Center use the `transport` you pass. Pass one with your `SSLContext` to reach the emulator or a private CA.
+- **Re-read files:** the web identity token file and the container authorization token file are read on every refresh, because Kubernetes and ECS rotate them in place.
+- **Container URIs:** a full URI over plain HTTP must point at a loopback address or one of the container agents' addresses (`169.254.170.2`, `169.254.170.23`, `fd00:ec2::23`), so credentials never cross the network in clear.
+
+```scala
+// A named profile, with STS behind the emulator's certificate:
+val creds = CredentialsProvider.cached(CredentialsProvider.profile(Some("app"), transport = emulatorTransport))
+// An explicit chain, without instance metadata:
+val chain = CredentialsProvider.cached(CredentialsProvider.chain(CredentialsProvider.environment, CredentialsProvider.profile()))
+```
+
 ## Tests
 
 | Test | What it checks |
 |---|---|
+| [CredentialsSpec](../../modules/client-runtime/src/test/scala/smithy/scala/runtime/CredentialsSpec.scala) | Every credential provider against stub servers and temporary files: the chain's skip-or-stop rule, the cache's refresh window, both profile files, `credential_process`, `source_profile` (signed `AssumeRole`, loops), STS errors, SSO, web identity token rotation, container URIs and tokens, and IMDSv2. |
+| [EmulatorCredentialsSpec](../../modules/client-example/src/test/scala/example/EmulatorCredentialsSpec.scala) | A `role_arn` + `source_profile` profile against the AWS Emulator's STS: it assumes a role created for the test, then signs an SQS call with the session credentials. Skipped when the emulator isn't running. |
 | [SigV4Spec](../../modules/client-runtime/src/test/scala/smithy/scala/runtime/SigV4Spec.scala) | Signatures from the AWS SigV4 test suite (`get-vanilla`, `post-vanilla`, `get-vanilla-query-order-key`) and session tokens. |
 | [JsonCodecSpec](../../modules/client-runtime/src/test/scala/smithy/scala/runtime/JsonCodecSpec.scala) | `@jsonName` and `@timestampFormat` per protocol settings, `NaN`, base64 blobs, skipping unknown fields. |
 | [ScalaClientGeneratorSpec](../../modules/client-codegen/src/test/scala/smithy/scala/codegen/ScalaClientGeneratorSpec.scala) | Generator output for a small model, rejection of unsupported protocols, and a run through `SmithyBuild` as a plugin. |
@@ -1747,7 +1787,7 @@ To talk to the [AWS Emulator](../aws-emulator/README.md), pass `transport = Java
 | [DerivationSpec](../../modules/client-example/src/test/scala/example/DerivationSpec.scala) | The derived codecs on the generated clients: default values, error correction, enum values, union ordinals, recursive round-trips, and the compile error from `TypeRegistry.of`. |
 | [AvroSchemaCodecSpec](../../modules/client-example/src/test/scala/example/AvroSchemaCodecSpec.scala) | Avro for the shape: round-trips (recursive unions, `@sparse` nulls, microsecond timestamps), the derived Avro schema, Apache Avro's `GenericDatumReader` reading our bytes and our reader reading `GenericDatumWriter` output, and sizes against the other codecs. |
 | [FormatBridgeSpec](../../modules/client-example/src/test/scala/example/FormatBridgeSpec.scala) | Generated DynamoDB and Weather shapes written as ZIO Blocks JSON, MessagePack, Avro and YAML and read back. Also checks the JSON text, Thrift writing only, and the `DynamicValue` shape. |
-| [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) | Smithy's protocol compliance tests for restJson1, rpcv2Cbor and awsQuery, every client request and response test case ([above](#protocol-compliance-tests)). |
+| [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) | Smithy's protocol compliance tests for restJson1, rpcv2Cbor, awsQuery, awsJson1_0 and awsJson1_1, every client request and response test case ([above](#protocol-compliance-tests)). |
 | [AwsQueryClientSpec](../../modules/client-example/src/test/scala/example/AwsQueryClientSpec.scala) | The generated IAM and Elastic Load Balancing v2 clients against a local server: forms, XML lists, nested structures, enums, timestamps, paginators, `@awsQueryError` codes, and the exchanges recorded from the AWS Emulator. |
 | [XmlCodecSpec](../../modules/client-runtime/src/test/scala/smithy/scala/runtime/XmlCodecSpec.scala) | The XML parser refuses external entities (XXE) and entity expansion. |
 | [OverHttpSpec](../../modules/protocol-tests/src/test/scala/protocoltests/OverHttpSpec.scala) | One restJson1 and one rpcv2Cbor call through the whole client against a local server. |
@@ -1759,11 +1799,11 @@ Run them all with `sbt --client "clientRuntime/test; clientCodegen/test; clientE
 
 - **Protocols:** `awsJson1_0`, `awsJson1_1`, `rpcv2Json`, `rpcv2Cbor`, `restJson1` and `awsQuery`. The generator refuses other services and names their protocol, so S3 or EC2 need `restXml` or `ec2Query` support first. There are no `@httpChecksumRequired` / `@httpChecksum` and no `@requestCompression`.
 - **Endpoints:** no rules engine. An explicit endpoint wins; otherwise `https://<endpointPrefix>.<region>.amazonaws.com`. That's wrong for global services such as IAM (`https://iam.amazonaws.com`, region `us-east-1`), which need the endpoint set. FIPS, dual-stack and partitions other than `aws` aren't handled.
-- **Credentials:** static and environment variables only; no profiles, SSO or instance metadata.
+- **Credentials:** the default chain [above](#credentials), with gaps. An expired SSO token isn't refreshed (run `aws sso login`). There is no IMDSv1 fallback, and no retries inside the container and IMDS providers (the cache retries on the next call). A role assumed from a profile always gets STS's default session length.
 - **Streaming:** no event streams (such operations are skipped) and no streaming bodies: a `@streaming` blob payload works, but is held in memory.
 - **API style:** calls are blocking. They run well on virtual threads, but there is no async or effect-typed API.
 - **Not generated:** waiters, client-side validation beyond `@required` being a non-optional type, and endpoint discovery (DynamoDB doesn't need it).
-- **Error correction:** a required member missing from a response gets a zero value, as the Smithy spec suggests. A missing required structure is the exception: it fails deserialization.
+- **Error correction:** a required member missing from a response gets its `@default` if it has one, otherwise a zero value, as the Smithy spec suggests. A missing required structure is the exception: it fails deserialization.
 
 For production Scala clients, [smithy4s](https://disneystreaming.github.io/smithy4s/) is the established generator; it's already in this playground's `project/plugins.sbt`.
 

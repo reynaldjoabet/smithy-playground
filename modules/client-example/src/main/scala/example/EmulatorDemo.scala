@@ -3,7 +3,6 @@ package example
 import java.io.FileInputStream
 import java.net.URI
 import java.nio.charset.StandardCharsets.UTF_8
-import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.security.KeyStore
@@ -26,7 +25,7 @@ import example.sqs.*
   * With no service named it runs SQS and DynamoDB. (KMS has no emulator to run against.)
   */
 object EmulatorDemo {
-  private val emulatorDir: Path = Paths.get(sys.props("user.home"), ".aws", "emulator", "9297")
+  private[example] val emulatorDir: Path = Paths.get(sys.props("user.home"), ".aws", "emulator", "9297")
 
   def main(args: Array[String]): Unit = {
     // --jdk-log also prints java.net.http's own header log, to compare with the one below.
@@ -36,7 +35,8 @@ object EmulatorDemo {
     val config = ClientConfig(
       region = "us-east-1",
       endpoint = Some(endpoint),
-      credentials = CredentialsProvider.static(emulatorCredentials()),
+      // The [default] profile of the credentials file the emulator writes, read by the runtime's profile provider.
+      credentials = CredentialsProvider.profile(env = emulatorEnv),
       transport = JavaHttpTransport(sslContext = Some(trusting(emulatorDir.resolve("ca.pem")))),
       interceptors = List(WireLog)
     )
@@ -253,24 +253,16 @@ object EmulatorDemo {
 
   // -------------------------------------------------------------------------------------------- setup
 
-  /** The `[default]` keys from the credentials file the emulator writes. */
-  private def emulatorCredentials(): Credentials = {
-    val kv = Files
-      .readAllLines(emulatorDir.resolve("emulator_credentials"), UTF_8)
-      .toArray(Array.empty[String])
-      .toList
-      .flatMap { line =>
-        line.split("=", 2) match {
-          case Array(k, v) => List(k.trim -> v.trim)
-          case _           => Nil
-        }
-      }
-      .toMap
-    Credentials(kv("aws_access_key_id"), kv("aws_secret_access_key"), kv.get("aws_session_token"))
-  }
+  /** The process environment, pointed at the emulator's credentials and config files. */
+  private[example] def emulatorEnv: Map[String, String] =
+    sys.env ++ Map(
+      "AWS_SHARED_CREDENTIALS_FILE" -> emulatorDir.resolve("emulator_credentials").toString,
+      "AWS_CONFIG_FILE"             -> emulatorDir.resolve("config").toString,
+      "AWS_ENDPOINT_URL"            -> sys.env.getOrElse("AWS_ENDPOINT_URL", "https://127.0.0.1:9297")
+    ) - "AWS_PROFILE"
 
   /** An SSLContext that trusts the emulator's self-signed certificate authority. */
-  private def trusting(caPem: Path): SSLContext = {
+  private[example] def trusting(caPem: Path): SSLContext = {
     val cert  = CertificateFactory.getInstance("X.509").generateCertificate(new FileInputStream(caPem.toFile))
     val store = KeyStore.getInstance(KeyStore.getDefaultType)
     store.load(null, null)

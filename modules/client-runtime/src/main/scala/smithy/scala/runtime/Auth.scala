@@ -11,28 +11,6 @@ import java.time.format.DateTimeFormatter
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 
-final case class Credentials(accessKeyId: String, secretAccessKey: String, sessionToken: Option[String] = None) {
-  override def toString: String = s"Credentials($accessKeyId, ****)"
-}
-
-/** The identity resolver: called once per attempt, so it can refresh. */
-trait CredentialsProvider {
-  def resolve(): Credentials
-}
-
-object CredentialsProvider {
-  def static(credentials: Credentials): CredentialsProvider = () => credentials
-
-  /** `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and optional `AWS_SESSION_TOKEN`. */
-  val environment: CredentialsProvider = () => {
-    val env = sys.env
-    (env.get("AWS_ACCESS_KEY_ID"), env.get("AWS_SECRET_ACCESS_KEY")) match {
-      case (Some(id), Some(secret)) => Credentials(id, secret, env.get("AWS_SESSION_TOKEN"))
-      case _ => throw new IllegalStateException("AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY are not set")
-    }
-  }
-}
-
 /**
   * AWS Signature Version 4 for a request body held in memory. It signs `host`, every header the
   * request carries, and `x-amz-date` (plus `x-amz-security-token` for session credentials).

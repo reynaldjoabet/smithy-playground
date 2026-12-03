@@ -57,7 +57,7 @@ object RetryStrategy {
 final case class ClientConfig(
     region: String = sys.env.getOrElse("AWS_REGION", "us-east-1"),
     endpoint: Option[URI] = None,
-    credentials: CredentialsProvider = CredentialsProvider.environment,
+    credentials: CredentialsProvider = CredentialsProvider.defaultChain(),
     transport: HttpTransport = JavaHttpTransport.default,
     retry: RetryStrategy = RetryStrategy(),
     interceptors: List[Interceptor] = Nil,

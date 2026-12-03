@@ -82,8 +82,12 @@ object JavaHttpTransport {
 
   lazy val default: JavaHttpTransport = apply()
 
-  def apply(sslContext: Option[SSLContext] = None, timeout: Duration = Duration.ofSeconds(30)): JavaHttpTransport = {
-    val b = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10))
+  def apply(
+      sslContext: Option[SSLContext] = None,
+      timeout: Duration = Duration.ofSeconds(30),
+      connectTimeout: Duration = Duration.ofSeconds(10)
+  ): JavaHttpTransport = {
+    val b = HttpClient.newBuilder().connectTimeout(connectTimeout)
     sslContext.foreach(b.sslContext)
     new JavaHttpTransport(b.build(), timeout)
   }
