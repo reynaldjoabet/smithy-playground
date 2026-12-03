@@ -19,7 +19,7 @@ This page follows one real operation through this repo's generator and runtime, 
 
 | Protocol | Example | Client generated? | Protocol class | Format codec | Status |
 |---|---|---|---|---|---|
-| `awsJson1_0` / `awsJson1_1` | SQS `SendMessage` | ✓ | ✓ `AwsJsonProtocol` | ✓ `JsonCodec` | **Works** (tested, and run against the emulator) |
+| `awsJson1_0` / `awsJson1_1` | SQS `SendMessage` | ✓ | ✓ `AwsJsonProtocol` | ✓ `JsonCodec` | **Works** (65 of 67 awsJson1_0 and 116 of 118 awsJson1_1 client compliance tests; run against the emulator) |
 | `rpcv2Json` | Weather `GetForecast` | ✓ | ✓ `RpcV2JsonProtocol` | ✓ `JsonCodec` | **Works** (tested against a local server) |
 | `rpcv2Cbor` | `SimpleScalarProperties` (Smithy's test service) | ✓ | ✓ `RpcV2CborProtocol` | ✓ `CborCodec` | **Works** (all 72 client compliance tests) |
 | `restJson1` | `HttpPayloadTraits` (AWS's test service) | ✓ | ✓ `RestJson1Protocol` (HTTP bindings) | ✓ `JsonCodec` | **Works** (240 of 244 client compliance tests; 4 skipped, [below](#restjson1-httppayloadtraits)) |
@@ -30,7 +30,7 @@ This page follows one real operation through this repo's generator and runtime, 
 
 In every diagram, steps 1-4, 6, 8, 11 and 13 are the same. Model loading, schemas, the Hearth shape codecs, the pipeline and the transport don't depend on the protocol. What changes is the protocol (steps 5, 7 and 14) and the format codec (steps 9 and 12), plus SigV4 for S3.
 
-The implemented protocols other than awsJson are checked against Smithy's own protocol compliance tests: `@httpRequestTests` and `@httpResponseTests` from the `smithy-protocol-tests` and `smithy-aws-protocol-tests` jars, run by [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) against clients generated for the test services. Each request test builds the input from the test's `params`, serializes it, and checks the method, host, path, query, headers and body; each response test reads the test's response and compares it with the output or error built from `params`. A test for a feature the runtime doesn't have is listed with its reason and reported as ignored, not left out.
+The implemented protocols are checked against Smithy's own protocol compliance tests: `@httpRequestTests` and `@httpResponseTests` from the `smithy-protocol-tests` and `smithy-aws-protocol-tests` jars, run by [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) against clients generated for the test services. Each request test builds the input from the test's `params`, serializes it, and checks the method, host, path, query, headers and body; each response test reads the test's response and compares it with the output or error built from `params`. A test for a feature the runtime doesn't have is listed with its reason and reported as ignored, not left out. For awsJson that is `@requestCompression` (2 tests per version). The awsJson suites also caught a code generator bug: a member that is both `@required` and `@default` got no Scala default, so when a response left it out, error correction filled in the type's zero value (`""`, `false`, `0`) instead of the model's default.
 
 ## `awsJson1_0` and `awsJson1_1`: SQS `SendMessage`
 

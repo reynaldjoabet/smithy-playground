@@ -78,6 +78,20 @@ class ProtocolComplianceSpec extends munit.FunSuite {
       awsquery.QueryProtocolClient.service,
       awsquery.QueryProtocolClient.Operations,
       "protocoltests.awsquery"
+    ),
+    Suite(
+      SmithyShapeId.from("aws.protocoltests.json10#JsonRpc10"),
+      SmithyShapeId.from("aws.protocols#awsJson1_0"),
+      awsjson10.JSONRPC10Client.service,
+      awsjson10.JSONRPC10Client.Operations,
+      "protocoltests.awsjson10"
+    ),
+    Suite(
+      SmithyShapeId.from("aws.protocoltests.json#JsonProtocol"),
+      SmithyShapeId.from("aws.protocols#awsJson1_1"),
+      awsjson11.JsonProtocolClient.service,
+      awsjson11.JsonProtocolClient.Operations,
+      "protocoltests.awsjson11"
     )
   )
 
@@ -288,6 +302,10 @@ object ProtocolComplianceSpec {
     "RestJsonQueryIdempotencyTokenAutoFill" -> "expects a fixed token; the runtime generates a random UUID",
     "SDKAppliedContentEncoding_awsQuery"                     -> "@requestCompression isn't implemented",
     "SDKAppendsGzipAndIgnoresHttpProvidedEncoding_awsQuery"  -> "@requestCompression isn't implemented",
-    "QueryProtocolIdempotencyTokenAutoFill"                  -> "expects a fixed token; the runtime generates a random UUID"
+    "QueryProtocolIdempotencyTokenAutoFill"                  -> "expects a fixed token; the runtime generates a random UUID",
+    "SDKAppliedContentEncoding_awsJson1_0"                     -> "@requestCompression isn't implemented",
+    "SDKAppendsGzipAndIgnoresHttpProvidedEncoding_awsJson1_0"  -> "@requestCompression isn't implemented",
+    "SDKAppliedContentEncoding_awsJson1_1"                     -> "@requestCompression isn't implemented",
+    "SDKAppendsGzipAndIgnoresHttpProvidedEncoding_awsJson1_1"  -> "@requestCompression isn't implemented"
   )
 }

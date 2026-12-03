@@ -40,3 +40,5 @@ generate_test() { # <service shape id> <scala package>
 generate_test 'aws.protocoltests.restjson#RestJson'           protocoltests.restjson
 generate_test 'smithy.protocoltests.rpcv2Cbor#RpcV2Protocol'  protocoltests.rpcv2cbor
 generate_test 'aws.protocoltests.query#AwsQuery'              protocoltests.awsquery
+generate_test 'aws.protocoltests.json10#JsonRpc10'           protocoltests.awsjson10
+generate_test 'aws.protocoltests.json#JsonProtocol'          protocoltests.awsjson11
