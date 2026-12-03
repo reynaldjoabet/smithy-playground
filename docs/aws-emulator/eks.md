@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `eks`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `eks`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListClusters`:
 
@@ -36,9 +36,9 @@ EKS needs a role it can assume.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182913Z
+X-Amz-Date: 20261203T155657Z
 Content-Length: 315
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateRole
 &Version=2010-05-08
@@ -51,8 +51,8 @@ Action=CreateRole
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 820
-date: Thu, 26 Nov 2026 18:29:13 GMT
+content-length: 847
+date: Thu, 03 Dec 2026 15:56:57 GMT
 
 <CreateRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateRoleResult>
@@ -61,15 +61,15 @@ date: Thu, 26 Nov 2026 18:29:13 GMT
       <RoleName>docs-demo-eks</RoleName>
       <RoleId>AROAN7DDQNT4UYC2BHD35</RoleId>
       <Arn>arn:aws:iam::000000000000:role/docs-demo-eks</Arn>
-      <CreateDate>2026-11-26T18:29:13.812Z</CreateDate>
-      <AssumeRolePolicyDocument>%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22eks.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D</AssumeRolePolicyDocument>
+      <CreateDate>2026-12-03T15:56:57.901Z</CreateDate>
+      <AssumeRolePolicyDocument>%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Principal%22%3A%20%7B%22Service%22%3A%20%22eks.amazonaws.com%22%7D%2C%20%22Action%22%3A%20%22sts%3AAssumeRole%22%7D%5D%7D</AssumeRolePolicyDocument>
       <MaxSessionDuration>3600</MaxSessionDuration>
       <Tags></Tags>
       <RoleLastUsed></RoleLastUsed>
     </Role>
   </CreateRoleResult>
   <ResponseMetadata>
-    <RequestId>c5a022b3-28e6-44af-9ef7-5724d88fe09c</RequestId>
+    <RequestId>c52bad66-324b-4937-b305-a1f9c246e110</RequestId>
   </ResponseMetadata>
 </CreateRoleResponse>
 ```
@@ -84,9 +84,9 @@ The subnets come from EC2; the cluster starts in `CREATING`.
 POST /clusters HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182913Z
+X-Amz-Date: 20261203T155657Z
 Content-Length: 245
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "docs-demo",
@@ -108,13 +108,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ek
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 1462
-date: Thu, 26 Nov 2026 18:29:13 GMT
+date: Thu, 03 Dec 2026 15:56:57 GMT
 
 {
   "cluster": {
     "name": "docs-demo",
     "arn": "arn:aws:eks:us-east-1:000000000000:cluster/docs-demo",
-    "createdAt": 1795717753.816,
+    "createdAt": 1796313417.905,
     "version": "1.34",
     "roleArn": "arn:aws:iam::000000000000:role/docs-demo-eks",
     "resourcesVpcConfig": {
@@ -132,7 +132,7 @@ date: Thu, 26 Nov 2026 18:29:13 GMT
       "controlPlaneEgressMode": "AWS_MANAGED"
     },
     "kubernetesNetworkConfig": {
-      "serviceIpv4Cidr": "172.20.0.0/16",
+      "serviceIpv4Cidr": "10.100.0.0/16",
       "ipFamily": "ipv4",
       "elasticLoadBalancing": {
         "enabled": false
@@ -184,8 +184,8 @@ Poll until `ACTIVE`. The cluster then reports its certificate authority and an A
 ```http
 GET /clusters/docs-demo HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182913Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155657Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -193,15 +193,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ek
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 1415
-date: Thu, 26 Nov 2026 18:29:13 GMT
+content-length: 2418
+date: Thu, 03 Dec 2026 15:56:58 GMT
 
 {
   "cluster": {
     "name": "docs-demo",
     "arn": "arn:aws:eks:us-east-1:000000000000:cluster/docs-demo",
-    "createdAt": 1795717753.816,
+    "createdAt": 1796313417.905,
     "version": "1.34",
+    "endpoint": "https://127.0.0.1:43689",
     "roleArn": "arn:aws:iam::000000000000:role/docs-demo-eks",
     "resourcesVpcConfig": {
       "subnetIds": [
@@ -209,6 +210,7 @@ date: Thu, 26 Nov 2026 18:29:13 GMT
         "subnet-00000000000000009"
       ],
       "securityGroupIds": [],
+      "clusterSecurityGroupId": "sg-0000000000000010a",
       "vpcId": "vpc-00000000000000001",
       "endpointPublicAccess": true,
       "endpointPrivateAccess": false,
@@ -218,7 +220,7 @@ date: Thu, 26 Nov 2026 18:29:13 GMT
       "controlPlaneEgressMode": "AWS_MANAGED"
     },
     "kubernetesNetworkConfig": {
-      "serviceIpv4Cidr": "172.20.0.0/16",
+      "serviceIpv4Cidr": "10.100.0.0/16",
       "ipFamily": "ipv4",
       "elasticLoadBalancing": {
         "enabled": false
@@ -238,25 +240,23 @@ date: Thu, 26 Nov 2026 18:29:13 GMT
         }
       ]
     },
-    "status": "CREATING",
-    "certificateAuthority": {},
+    "identity": {
+      "oidc": {
+        "issuer": "https://127.0.0.1:9297/id/3FA665443E5D315DA0C3B70B71F19C7B"
+      }
+    },
+    "status": "ACTIVE",
+    "certificateAuthority": {
+      "data": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJjRENDQVJXZ0F3SUJBZ0lVSXM4Ryt0WmtLWHR2cXFxVHp1bnF5cUY4Tlk4d0NnWUlLb1pJemowRUF3SXcKRlRFVE1CRUdBMVVFQXd3S2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1ETXhOVFUyTlRkYUZ3MHpOakV4TXpBeApOVFUyTlRkYU1CVXhFekFSQmdOVkJBTU1DbXQxWW1WeWJtVjBaWE13V1RBVEJnY3Foa2pPUFFJQkJnZ3Foa2pPClBRTUJCd05DQUFTSW5QUDJTYXdXWUZjWDkrM3pjK2pTV3RXa2VLMXJqT1VKdERuMkxVVWxDYUUreHNzb29hV2QKOStKdGF3MHAyamtkZWJ1aFNZV2hFUGZINExDTWo2bmpvME13UVRBUEJnTlZIUThCQWY4RUJRTURCNFlBTUIwRwpBMVVkRGdRV0JCUUpJanV4bFV3V0pFNERSeFYzWlEzZkNpSXNxekFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQW9HCkNDcUdTTTQ5QkFNQ0Ewa0FNRVlDSVFDSjZWcHhYdTBKdXlLZEgvUlBIT0VxMmRGcWdRcjduQ1hBdk1Jd0M4USsKeFFJaEFNNnp0UWNZRW43WFBHTm9BM1Q0V0oyNFhwYnZCa0VnUzYvYTllTWFKU1FVCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+      "active": {
+        "id": "cfaeca89-c5f1-4169-9ae0-d2767d57d077",
+        "activatedBy": "EKS"
+      }
+    },
     "platformVersion": "eks.4",
     "tags": {},
     "accessConfig": {
-      "authenticationMode": "CONFIG_MAP"
-    },
-    "upgradePolicy": {
-      "supportType": "EXTENDED"
-    },
-    "deletionProtection": false,
-    "controlPlaneScalingConfig": {
-      "tier": "standard"
-    },
-    "kubeApiServerConfig": {
-      "eventTtl": "60m",
-      "serviceNodePortRange": {
-        "minPort": 30000,
-… (31 more lines)
+… (44 more lines)
 ```
 
 ### 4. ListClusters
@@ -268,8 +268,8 @@ Cluster names of the account in this Region.
 ```http
 GET /clusters HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182913Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155658Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -278,7 +278,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ek
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 26
-date: Thu, 26 Nov 2026 18:29:13 GMT
+date: Thu, 03 Dec 2026 15:56:58 GMT
 
 {
   "clusters": [
@@ -296,8 +296,8 @@ An unknown name answers 404 `ResourceNotFoundException`.
 ```http
 GET /clusters/nope HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182913Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155658Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -307,7 +307,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 104
-date: Thu, 26 Nov 2026 18:29:13 GMT
+date: Thu, 03 Dec 2026 15:56:58 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -325,8 +325,8 @@ The cluster moves to `DELETING`.
 ```http
 DELETE /clusters/docs-demo HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182913Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155658Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -334,15 +334,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ek
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 982
-date: Thu, 26 Nov 2026 18:29:13 GMT
+content-length: 1987
+date: Thu, 03 Dec 2026 15:56:58 GMT
 
 {
   "cluster": {
     "name": "docs-demo",
     "arn": "arn:aws:eks:us-east-1:000000000000:cluster/docs-demo",
-    "createdAt": 1795717753.816,
+    "createdAt": 1796313417.905,
     "version": "1.34",
+    "endpoint": "https://127.0.0.1:43689",
     "roleArn": "arn:aws:iam::000000000000:role/docs-demo-eks",
     "resourcesVpcConfig": {
       "subnetIds": [
@@ -350,6 +351,7 @@ date: Thu, 26 Nov 2026 18:29:13 GMT
         "subnet-00000000000000009"
       ],
       "securityGroupIds": [],
+      "clusterSecurityGroupId": "sg-0000000000000010a",
       "vpcId": "vpc-00000000000000001",
       "endpointPublicAccess": true,
       "endpointPrivateAccess": false,
@@ -359,7 +361,7 @@ date: Thu, 26 Nov 2026 18:29:13 GMT
       "controlPlaneEgressMode": "AWS_MANAGED"
     },
     "kubernetesNetworkConfig": {
-      "serviceIpv4Cidr": "172.20.0.0/16",
+      "serviceIpv4Cidr": "10.100.0.0/16",
       "ipFamily": "ipv4",
       "elasticLoadBalancing": {
         "enabled": false
@@ -379,23 +381,23 @@ date: Thu, 26 Nov 2026 18:29:13 GMT
         }
       ]
     },
+    "identity": {
+      "oidc": {
+        "issuer": "https://127.0.0.1:9297/id/3FA665443E5D315DA0C3B70B71F19C7B"
+      }
+    },
     "status": "DELETING",
-    "certificateAuthority": {},
+    "certificateAuthority": {
+      "data": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJjRENDQVJXZ0F3SUJBZ0lVSXM4Ryt0WmtLWHR2cXFxVHp1bnF5cUY4Tlk4d0NnWUlLb1pJemowRUF3SXcKRlRFVE1CRUdBMVVFQXd3S2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1ETXhOVFUyTlRkYUZ3MHpOakV4TXpBeApOVFUyTlRkYU1CVXhFekFSQmdOVkJBTU1DbXQxWW1WeWJtVjBaWE13V1RBVEJnY3Foa2pPUFFJQkJnZ3Foa2pPClBRTUJCd05DQUFTSW5QUDJTYXdXWUZjWDkrM3pjK2pTV3RXa2VLMXJqT1VKdERuMkxVVWxDYUUreHNzb29hV2QKOStKdGF3MHAyamtkZWJ1aFNZV2hFUGZINExDTWo2bmpvME13UVRBUEJnTlZIUThCQWY4RUJRTURCNFlBTUIwRwpBMVVkRGdRV0JCUUpJanV4bFV3V0pFNERSeFYzWlEzZkNpSXNxekFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQW9HCkNDcUdTTTQ5QkFNQ0Ewa0FNRVlDSVFDSjZWcHhYdTBKdXlLZEgvUlBIT0VxMmRGcWdRcjduQ1hBdk1Jd0M4USsKeFFJaEFNNnp0UWNZRW43WFBHTm9BM1Q0V0oyNFhwYnZCa0VnUzYvYTllTWFKU1FVCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+      "active": {
+        "id": "cfaeca89-c5f1-4169-9ae0-d2767d57d077",
+        "activatedBy": "EKS"
+      }
+    },
     "platformVersion": "eks.4",
     "tags": {},
     "accessConfig": {
-      "authenticationMode": "CONFIG_MAP"
-    },
-    "upgradePolicy": {
-      "supportType": "EXTENDED"
-    },
-    "deletionProtection": false,
-    "controlPlaneScalingConfig": {
-      "tier": "standard"
-    },
-    "vendedLogs": false
-  }
-}
+… (12 more lines)
 ```
 
 ### 7. DescribeCluster
@@ -407,8 +409,8 @@ Poll until it is gone.
 ```http
 GET /clusters/docs-demo HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155658Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -418,7 +420,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 114
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -437,9 +439,9 @@ Clean up the role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteRole
 &Version=2010-05-08
@@ -452,12 +454,12 @@ Action=DeleteRole
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 224
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 <DeleteRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteRoleResult></DeleteRoleResult>
   <ResponseMetadata>
-    <RequestId>e1253a11-ed9a-459f-9d90-ee6c1317ee8d</RequestId>
+    <RequestId>88ac1408-f2c2-41cd-8c0c-c6fa82d65288</RequestId>
   </ResponseMetadata>
 </DeleteRoleResponse>
 ```
@@ -476,9 +478,9 @@ Activates a successor certificate authority (CA) as the signing certificate auth
 POST /clusters/example/certificate-authorities/example/activate HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientRequestToken": "47f6ad46-a4de-4788-8eb9-b70502e05305"
@@ -490,7 +492,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -509,9 +511,9 @@ Associates an access policy and its scope to an access entry.
 POST /clusters/example/access-entries/arn%3Aaws%3Aeks%3Aus-east-1%3A000000000000%3Aexample%2Fexample/access-policies HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "policyArn": "arn:aws:eks:us-east-1:000000000000:example/example",
@@ -524,7 +526,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -542,9 +544,9 @@ Associates an encryption configuration to an existing cluster.
 POST /clusters/example/encryption-config/associate HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 85
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "encryptionConfig": [
@@ -559,7 +561,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -578,9 +580,9 @@ Associates an identity provider configuration to a cluster.
 POST /clusters/example/identity-provider-configs/associate HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 152
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "oidc": {
@@ -597,7 +599,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -616,9 +618,9 @@ Cancels an in-progress update to an Amazon EKS cluster on a best-effort basis.
 POST /clusters/example/updates/example/cancel-update HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientRequestToken": "63a700e0-adbc-4a74-a269-8df9b226747a"
@@ -630,7 +632,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -649,9 +651,9 @@ Creates an access entry.
 POST /clusters/example/access-entries HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 129
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "principalArn": "arn:aws:eks:us-east-1:000000000000:example/example",
@@ -664,7 +666,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -683,9 +685,9 @@ Creates an Amazon EKS add-on.
 POST /clusters/example/addons HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "addonName": "example",
@@ -698,7 +700,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -717,9 +719,9 @@ Creates a managed capability resource for an Amazon EKS cluster.
 POST /clusters/example/capabilities HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 199
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "capabilityName": "example",
@@ -735,7 +737,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 86
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -753,9 +755,9 @@ Appends a successor certificate authority (CA) to your cluster, beginning the CA
 POST /clusters/example/certificate-authorities HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientRequestToken": "6acf5df2-6b00-4770-82cf-8ad1ff54cadd"
@@ -767,7 +769,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -786,9 +788,9 @@ Creates an Amazon EKS control plane.
 POST /clusters HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 165
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -803,7 +805,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 86
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -821,9 +823,9 @@ Creates an EKS Anywhere subscription.
 POST /eks-anywhere-subscriptions HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -837,7 +839,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: InvalidParameterException
 content-length: 82
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -855,9 +857,9 @@ Creates an Fargate profile for your Amazon EKS cluster.
 POST /clusters/example/fargate-profiles HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 167
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "fargateProfileName": "example",
@@ -871,7 +873,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 86
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -889,9 +891,9 @@ Creates a managed node group for an Amazon EKS cluster.
 POST /clusters/example/node-groups HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 130
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "nodegroupName": "example",
@@ -908,7 +910,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 86
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -926,9 +928,9 @@ Creates an EKS Pod Identity association between a service account in an Amazon E
 POST /clusters/example/pod-identity-associations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 173
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "namespace": "example",
@@ -943,7 +945,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 86
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -960,8 +962,8 @@ Deletes an access entry.
 ```http
 DELETE /clusters/example/access-entries/arn%3Aaws%3Aeks%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -969,7 +971,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -986,8 +988,8 @@ Deletes an Amazon EKS add-on.
 ```http
 DELETE /clusters/example/addons/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -995,7 +997,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1012,8 +1014,8 @@ Deletes a managed capability from your Amazon EKS cluster.
 ```http
 DELETE /clusters/example/capabilities/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1021,7 +1023,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1038,8 +1040,8 @@ Deletes a certificate authority (CA) from your cluster.
 ```http
 DELETE /clusters/example/certificate-authorities/example?clientRequestToken=db8d0ab1-9fc8-4eb6-a323-eef278062129 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1047,7 +1049,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1065,8 +1067,8 @@ Deletes an Amazon EKS cluster control plane.
 ```http
 DELETE /clusters/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1074,7 +1076,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1092,8 +1094,8 @@ Deletes an expired or inactive subscription.
 ```http
 DELETE /eks-anywhere-subscriptions/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1101,7 +1103,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 74
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1118,8 +1120,8 @@ Deletes an Fargate profile.
 ```http
 DELETE /clusters/example/fargate-profiles/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1127,7 +1129,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1144,8 +1146,8 @@ Deletes a managed node group.
 ```http
 DELETE /clusters/example/node-groups/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1153,7 +1155,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1170,8 +1172,8 @@ Deletes a EKS Pod Identity association.
 ```http
 DELETE /clusters/example/pod-identity-associations/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1179,7 +1181,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: InvalidParameterException
 content-length: 132
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1197,8 +1199,8 @@ Deregisters a connected cluster to remove it from the Amazon EKS control plane.
 ```http
 DELETE /cluster-registrations/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1206,7 +1208,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1224,8 +1226,8 @@ Describes an access entry.
 ```http
 GET /clusters/example/access-entries/arn%3Aaws%3Aeks%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1233,7 +1235,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1250,8 +1252,8 @@ Describes an Amazon EKS add-on.
 ```http
 GET /clusters/example/addons/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1259,7 +1261,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1276,8 +1278,8 @@ Returns configuration options.
 ```http
 GET /addons/configuration-schemas?addonName=example&addonVersion=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1285,7 +1287,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 128
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1302,15 +1304,15 @@ Describes the versions for an add-on.
 ```http
 GET /addons/supported-versions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 202478
-date: Thu, 26 Nov 2026 18:29:16 GMT
+content-length: 194688
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "addons": [
@@ -1332,7 +1334,7 @@ date: Thu, 26 Nov 2026 18:29:16 GMT
               "clusterVersion": "1.27",
               "platformVersions": [
                 "*"
-… (17980 more lines)
+… (17277 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1344,8 +1346,8 @@ Returns detailed information about a specific managed capability in your Amazon 
 ```http
 GET /clusters/example/capabilities/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1353,7 +1355,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1370,8 +1372,8 @@ Returns detailed information about a certificate authority (CA) in your cluster,
 ```http
 GET /clusters/example/certificate-authorities/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1379,7 +1381,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1397,8 +1399,8 @@ Describes an Amazon EKS cluster.
 ```http
 GET /clusters/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1406,7 +1408,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1424,15 +1426,15 @@ Lists available Kubernetes versions for Amazon EKS clusters.
 ```http
 GET /cluster-versions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182916Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 34904
-date: Thu, 26 Nov 2026 18:29:16 GMT
+content-length: 28160
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "clusterVersions": [
@@ -1454,7 +1456,7 @@ date: Thu, 26 Nov 2026 18:29:16 GMT
           "podSchedulingRatePerSecond": 167,
           "clusterDatabaseSizeGb": 16,
           "controlPlaneComponentConfigOverrides": {
-… (2882 more lines)
+… (2312 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1466,8 +1468,8 @@ Returns descriptive information about a subscription.
 ```http
 GET /eks-anywhere-subscriptions/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1475,7 +1477,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 74
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1492,8 +1494,8 @@ Describes an Fargate profile.
 ```http
 GET /clusters/example/fargate-profiles/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1501,7 +1503,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:16 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1519,9 +1521,9 @@ Describes an identity provider configuration.
 POST /clusters/example/identity-provider-configs/describe HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "identityProviderConfig": {
@@ -1536,7 +1538,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1553,8 +1555,8 @@ Returns details about an insight that you specify using its ID.
 ```http
 GET /clusters/example/insights/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1562,7 +1564,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1580,8 +1582,8 @@ Returns the status of the latest on-demand cluster insights refresh operation.
 ```http
 GET /clusters/example/insights-refresh HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1589,7 +1591,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1607,8 +1609,8 @@ Describes a managed node group.
 ```http
 GET /clusters/example/node-groups/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1616,7 +1618,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1633,8 +1635,8 @@ Returns descriptive information about an EKS Pod Identity association.
 ```http
 GET /clusters/example/pod-identity-associations/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1642,7 +1644,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: InvalidParameterException
 content-length: 132
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1660,8 +1662,8 @@ Describes an update to an Amazon EKS resource.
 ```http
 GET /clusters/example/updates/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1669,7 +1671,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1687,8 +1689,8 @@ Disassociates an access policy from an access entry.
 ```http
 DELETE /clusters/example/access-entries/arn%3Aaws%3Aeks%3Aus-east-1%3A000000000000%3Aexample%2Fexample/access-policies/arn%3Aaws%3Aeks%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1696,7 +1698,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1714,9 +1716,9 @@ Disassociates an identity provider configuration from a cluster.
 POST /clusters/example/identity-provider-configs/disassociate HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 122
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "identityProviderConfig": {
@@ -1732,7 +1734,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: InvalidParameterException
 content-length: 128
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1750,8 +1752,8 @@ Lists the access entries for your cluster.
 ```http
 GET /clusters/example/access-entries HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1759,7 +1761,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1777,15 +1779,15 @@ Lists the available access policies.
 ```http
 GET /access-policies HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 4540
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "accessPolicies": [
@@ -1819,8 +1821,8 @@ Lists the installed add-ons.
 ```http
 GET /clusters/example/addons HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1828,7 +1830,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1846,8 +1848,8 @@ Lists the access policies associated with an access entry.
 ```http
 GET /clusters/example/access-entries/arn%3Aaws%3Aeks%3Aus-east-1%3A000000000000%3Aexample%2Fexample/access-policies HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1855,7 +1857,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1872,8 +1874,8 @@ Lists all managed capabilities in your Amazon EKS cluster.
 ```http
 GET /clusters/example/capabilities HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1881,7 +1883,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1899,8 +1901,8 @@ Lists the certificate authorities (CAs) for your cluster.
 ```http
 GET /clusters/example/certificate-authorities HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1908,7 +1910,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1926,15 +1928,15 @@ Lists the Amazon EKS clusters in your Amazon Web Services account in the specifi
 ```http
 GET /clusters HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "clusters": []
@@ -1950,15 +1952,15 @@ Displays the full description of the subscription.
 ```http
 GET /eks-anywhere-subscriptions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 20
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "subscriptions": []
@@ -1976,8 +1978,8 @@ Lists the Fargate profiles associated with the specified cluster in your Amazon 
 ```http
 GET /clusters/example/fargate-profiles HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1985,7 +1987,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2005,8 +2007,8 @@ Lists the identity provider configurations for your cluster.
 ```http
 GET /clusters/example/identity-provider-configs HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2014,7 +2016,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2032,8 +2034,8 @@ Returns a list of all insights checked for against the specified cluster.
 ```http
 POST /clusters/example/insights HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2041,7 +2043,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2059,8 +2061,8 @@ Lists the managed node groups associated with the specified cluster in your Amaz
 ```http
 GET /clusters/example/node-groups HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2068,7 +2070,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2086,8 +2088,8 @@ List the EKS Pod Identity associations in a cluster.
 ```http
 GET /clusters/example/pod-identity-associations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2095,7 +2097,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2113,8 +2115,8 @@ List the tags for an Amazon EKS resource.
 ```http
 GET /tags/arn%3Aaws%3Aeks%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2122,7 +2124,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "NotFoundException",
@@ -2139,8 +2141,8 @@ Lists the updates associated with an Amazon EKS resource in your Amazon Web Serv
 ```http
 GET /clusters/example/updates HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2148,7 +2150,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2167,9 +2169,9 @@ Connects a Kubernetes cluster to the Amazon EKS control plane.
 POST /cluster-registrations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 187
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -2186,7 +2188,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: InvalidParameterException
 content-length: 107
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2204,8 +2206,8 @@ Initiates an on-demand refresh operation for cluster insights, getting the lates
 ```http
 POST /clusters/example/insights-refresh HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2213,7 +2215,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2232,9 +2234,9 @@ Associates the specified tags to an Amazon EKS resource with the specified resou
 POST /tags/arn%3Aaws%3Aeks%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tags": {
@@ -2248,7 +2250,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "NotFoundException",
@@ -2265,8 +2267,8 @@ Deletes specified tags from an Amazon EKS resource.
 ```http
 DELETE /tags/arn%3Aaws%3Aeks%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155701Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2274,7 +2276,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "NotFoundException",
@@ -2292,9 +2294,9 @@ Updates an access entry.
 POST /clusters/example/access-entries/arn%3Aaws%3Aeks%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientRequestToken": "bc12dfee-8101-4f61-a189-43aaac908457"
@@ -2306,7 +2308,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2324,9 +2326,9 @@ Updates an Amazon EKS add-on.
 POST /clusters/example/addons/example/update HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientRequestToken": "11fc329b-2747-40c1-a58e-d38d1d6b46e5"
@@ -2338,7 +2340,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2356,9 +2358,9 @@ Updates the configuration of a managed capability in your Amazon EKS cluster.
 POST /clusters/example/capabilities/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientRequestToken": "d6121380-d96c-476b-a931-561124527478"
@@ -2370,7 +2372,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2388,9 +2390,9 @@ Updates an Amazon EKS cluster configuration.
 POST /clusters/example/update-config HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientRequestToken": "090a7ca0-24c4-4e37-9181-f3f3b79bbc8c"
@@ -2402,7 +2404,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2421,9 +2423,9 @@ Updates an Amazon EKS cluster to the specified Kubernetes version.
 POST /clusters/example/updates HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "version": "example",
@@ -2436,7 +2438,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 110
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2455,9 +2457,9 @@ Update an EKS Anywhere Subscription.
 POST /eks-anywhere-subscriptions/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "autoRenew": false,
@@ -2470,7 +2472,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 74
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2488,9 +2490,9 @@ Updates an Amazon EKS managed node group configuration.
 POST /clusters/example/node-groups/example/update-config HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientRequestToken": "2de304ed-2024-4179-a09d-a3953652dbba"
@@ -2502,7 +2504,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2520,9 +2522,9 @@ Updates the Kubernetes version or AMI version of an Amazon EKS managed node grou
 POST /clusters/example/node-groups/example/update-version HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientRequestToken": "e03a826d-9773-4fe5-8c91-f02cc80df8dc"
@@ -2534,7 +2536,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 89
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2552,9 +2554,9 @@ Updates a EKS Pod Identity association.
 POST /clusters/example/pod-identity-associations/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182917Z
+X-Amz-Date: 20261203T155701Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientRequestToken": "f1fabcf4-8359-4351-8344-9873a4e2ee50"
@@ -2566,7 +2568,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: InvalidParameterException
 content-length: 132
-date: Thu, 26 Nov 2026 18:29:17 GMT
+date: Thu, 03 Dec 2026 15:57:01 GMT
 
 {
   "__type": "InvalidParameterException",

@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `eks-auth`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `eks-auth`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `AssumeRoleForPodIdentity`:
 
@@ -41,9 +41,9 @@ The token must be a service account token (a JWT) that the cluster issued for a 
 POST /clusters/docs-demo/assume-role-for-pod-identity HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182913Z
+X-Amz-Date: 20261203T155657Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks-auth/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks-auth/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "token": "eyJhbGciOiJSUzI1NiJ9.e30.c2ln"
@@ -57,7 +57,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: InvalidTokenException
 content-length: 106
-date: Thu, 26 Nov 2026 18:29:13 GMT
+date: Thu, 03 Dec 2026 15:56:57 GMT
 
 {
   "__type": "InvalidTokenException",
@@ -79,9 +79,9 @@ The Amazon EKS Auth API and the AssumeRoleForPodIdentity action are only used by
 POST /clusters/example/assume-role-for-pod-identity HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182913Z
+X-Amz-Date: 20261203T155657Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/eks-auth/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/eks-auth/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "token": "example"
@@ -93,7 +93,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: InvalidParameterException
 content-length: 226
-date: Thu, 26 Nov 2026 18:29:13 GMT
+date: Thu, 03 Dec 2026 15:56:57 GMT
 
 {
   "__type": "InvalidParameterException",

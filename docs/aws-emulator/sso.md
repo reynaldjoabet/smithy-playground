@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `awsssoportal`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `awsssoportal`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListAccounts`:
 
@@ -48,7 +48,7 @@ HTTP/1.1 401 Unauthorized
 content-type: application/json
 x-amzn-errortype: UnauthorizedException
 content-length: 81
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "UnauthorizedException",
@@ -75,7 +75,7 @@ HTTP/1.1 401 Unauthorized
 content-type: application/json
 x-amzn-errortype: UnauthorizedException
 content-length: 81
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "UnauthorizedException",
@@ -104,7 +104,7 @@ HTTP/1.1 401 Unauthorized
 content-type: application/json
 x-amzn-errortype: UnauthorizedException
 content-length: 81
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "UnauthorizedException",
@@ -129,7 +129,7 @@ HTTP/1.1 401 Unauthorized
 content-type: application/json
 x-amzn-errortype: UnauthorizedException
 content-length: 81
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "UnauthorizedException",
@@ -154,7 +154,7 @@ HTTP/1.1 401 Unauthorized
 content-type: application/json
 x-amzn-errortype: UnauthorizedException
 content-length: 81
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "UnauthorizedException",
@@ -179,7 +179,7 @@ HTTP/1.1 401 Unauthorized
 content-type: application/json
 x-amzn-errortype: UnauthorizedException
 content-length: 81
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "UnauthorizedException",

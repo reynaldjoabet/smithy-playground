@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `sqs`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `sqs`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListQueues`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.CreateQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueName": "orders",
@@ -59,9 +59,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 29babfc6-1dfd-495d-abaf-69bb2c2a6eb5
+x-amzn-requestid: defd90e0-c1a6-4f1b-a5cb-1bfe7ffb22e4
 content-length: 57
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/orders"
@@ -79,9 +79,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.SendMessage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/orders",
@@ -94,13 +94,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: f83e4318-d291-4cc8-96c1-8ad177cc4116
+x-amzn-requestid: 3e4cf5da-d744-4b42-9bad-8b1e3f1fa9cf
 content-length: 106
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "MD5OfMessageBody": "654fc194a6077496f7f45fa26024c821",
-  "MessageId": "ff3e73f6-7d5e-432b-a170-5ca4db683eed"
+  "MessageId": "93ec9747-db82-4f25-9a1f-1112b4ab03c1"
 }
 ```
 
@@ -115,9 +115,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.ReceiveMessage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 101
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/orders",
@@ -131,15 +131,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: fb1115e6-0191-4cb9-bfa4-1ad2cf04025a
+x-amzn-requestid: 9fe4833f-da2d-46df-953f-1153ee9bf31c
 content-length: 316
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "Messages": [
     {
-      "MessageId": "ff3e73f6-7d5e-432b-a170-5ca4db683eed",
-      "ReceiptHandle": "ZmMzYWRjYzctN2Q0NC00MjNhLWJjYzgtYTZiZTdiMjQ1MTBkIDNlNTI2YzQzLWI5MWItNGI2Ni05OTQzLTlmNDMxNDZhMWRmMyBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm9yZGVycw==",
+      "MessageId": "93ec9747-db82-4f25-9a1f-1112b4ab03c1",
+      "ReceiptHandle": "MWQ5ODY5NDYtYTQ3Mi00MTU4LWI5YWMtYzEyNWU3YWU1YjJmIDllMjlhNTlkLTg2ODktNDQ5Mi05MmQzLTljNmI0NGQzOTJiMiBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm9yZGVycw==",
       "MD5OfBody": "654fc194a6077496f7f45fa26024c821",
       "Body": "{\"orderId\": 42}"
     }
@@ -158,13 +158,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.DeleteMessage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 232
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/orders",
-  "ReceiptHandle": "ZmMzYWRjYzctN2Q0NC00MjNhLWJjYzgtYTZiZTdiMjQ1MTBkIDNlNTI2YzQzLWI5MWItNGI2Ni05OTQzLTlmNDMxNDZhMWRmMyBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm9yZGVycw=="
+  "ReceiptHandle": "MWQ5ODY5NDYtYTQ3Mi00MTU4LWI5YWMtYzEyNWU3YWU1YjJmIDllMjlhNTlkLTg2ODktNDQ5Mi05MmQzLTljNmI0NGQzOTJiMiBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm9yZGVycw=="
 }
 ```
 
@@ -173,9 +173,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: c0480ec0-901e-4120-aa6d-e9b5197e7bbc
+x-amzn-requestid: 540ca196-44d6-4bf2-9ba8-a88f446d9d68
 content-length: 2
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {}
 ```
@@ -191,9 +191,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.GetQueueAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/orders",
@@ -208,24 +208,24 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 58e09dd9-e102-4c10-af02-4d754b748271
+x-amzn-requestid: 8c3c3a9e-a676-4689-a23a-f060fdb2ca77
 content-length: 434
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "Attributes": {
-    "SqsManagedSseEnabled": "true",
-    "LastModifiedTimestamp": "1795717851",
-    "CreatedTimestamp": "1795717851",
+    "ApproximateNumberOfMessagesDelayed": "0",
+    "ReceiveMessageWaitTimeSeconds": "0",
     "MaximumMessageSize": "1048576",
     "MessageRetentionPeriod": "345600",
-    "QueueArn": "arn:aws:sqs:us-east-1:000000000000:orders",
-    "DelaySeconds": "0",
-    "ReceiveMessageWaitTimeSeconds": "0",
-    "VisibilityTimeout": "30",
+    "SqsManagedSseEnabled": "true",
+    "CreatedTimestamp": "1796313439",
     "ApproximateNumberOfMessagesNotVisible": "0",
-    "ApproximateNumberOfMessagesDelayed": "0",
-    "ApproximateNumberOfMessages": "0"
+    "LastModifiedTimestamp": "1796313439",
+    "VisibilityTimeout": "30",
+    "ApproximateNumberOfMessages": "0",
+    "QueueArn": "arn:aws:sqs:us-east-1:000000000000:orders",
+    "DelaySeconds": "0"
   }
 }
 ```
@@ -241,9 +241,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.DeleteQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/orders"
@@ -255,9 +255,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: e5464e80-f7b9-4121-a859-2890b26635ab
+x-amzn-requestid: 38f139b2-e8fb-4b10-8020-62c2cbd120c8
 content-length: 2
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {}
 ```
@@ -273,9 +273,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.GetQueueUrl
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueName": "orders"
@@ -287,10 +287,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 0cb9d2e4-6b21-4663-bdb5-944153dbd22a
+x-amzn-requestid: 1880e4d3-e98c-45c5-a1e9-f21e73a05dc6
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -313,9 +313,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.AddPermission
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -332,10 +332,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 7edbf66b-4101-46f3-8048-02f389ce3807
+x-amzn-requestid: b0349c00-e895-459b-9fe6-f046ba0e045f
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -354,9 +354,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.CancelMessageMoveTask
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TaskHandle": "example"
@@ -366,10 +366,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 84980a2a-3992-44d1-bb52-84682a869672
+x-amzn-requestid: 91c84f99-dc2d-4dc1-aa17-749e4633056b
 x-amzn-query-error: InvalidParameterValue;Sender
 content-length: 123
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazon.coral.service#InvalidParameterValueException",
@@ -388,9 +388,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.ChangeMessageVisibility
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -403,9 +403,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
-x-amzn-requestid: aef4e0e0-f86d-4c89-a10b-a7e7635a1f32
+x-amzn-requestid: d3c8082c-6dac-4f2f-80ae-1a5bdd275333
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -424,9 +424,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.ChangeMessageVisibilityBatch
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -443,9 +443,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
-x-amzn-requestid: c25b1775-d1fb-4aae-9504-164d47e3e068
+x-amzn-requestid: 22f2d355-a885-4df0-a343-dfc2ce78f173
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -464,9 +464,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.CreateQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueName": "example"
@@ -476,9 +476,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: b3e741ba-f780-4fa6-8f8f-06d9ac8c9b91
+x-amzn-requestid: 1b4287a5-831f-4446-8a16-260fb3235e2c
 content-length: 58
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/example"
@@ -496,9 +496,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.DeleteMessage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -510,13 +510,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.0
 x-amzn-query-error: ReceiptHandleIsInvalid;Sender
-x-amzn-requestid: a1c0fbce-d277-4c79-bc8c-1e79bedeaec9
-content-length: 102
-date: Thu, 26 Nov 2026 18:30:51 GMT
+x-amzn-requestid: ca190ad9-7afa-4d38-8021-5b5193d11b68
+content-length: 133
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#ReceiptHandleIsInvalid",
-  "message": "The input receipt handle is invalid."
+  "message": "The input receipt handle \"example\" is not a valid receipt handle."
 }
 ```
 
@@ -531,9 +531,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.DeleteMessageBatch
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -549,9 +549,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 44ed229f-de58-41c2-8ad7-6ca12de8dd7d
-content-length: 145
-date: Thu, 26 Nov 2026 18:30:51 GMT
+x-amzn-requestid: d9bcc51c-3ef8-4a28-a714-f594559cd546
+content-length: 176
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "Successful": [],
@@ -560,7 +560,7 @@ date: Thu, 26 Nov 2026 18:30:51 GMT
       "Id": "example",
       "SenderFault": true,
       "Code": "ReceiptHandleIsInvalid",
-      "Message": "The input receipt handle is invalid."
+      "Message": "The input receipt handle \"example\" is not a valid receipt handle."
     }
   ]
 }
@@ -577,9 +577,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.DeleteQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example"
@@ -589,9 +589,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 3848d42c-1792-4380-a0eb-20d9ad9ec593
+x-amzn-requestid: 8ae4a4f0-a5d2-46fa-a07a-de182a183fc2
 content-length: 2
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {}
 ```
@@ -607,9 +607,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.GetQueueAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example"
@@ -619,10 +619,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: d2d326c0-3d33-443b-b937-6a2aa2caa00c
+x-amzn-requestid: 9bb8a340-23b4-4ea3-b1ee-3cbf85715ed0
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -641,9 +641,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.GetQueueUrl
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueName": "example"
@@ -653,10 +653,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: aa40b1bd-1331-4365-929b-342f05230931
+x-amzn-requestid: f91e7dae-ac86-41fe-bfe8-6e1599a92e07
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -675,9 +675,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.ListDeadLetterSourceQueues
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example"
@@ -687,10 +687,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: d476c8a0-f531-4888-8a8a-181e3f4a611d
+x-amzn-requestid: 4aebfa23-4fdf-40eb-b164-af69524d452a
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -709,9 +709,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.ListMessageMoveTasks
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SourceArn": "arn:aws:sqs:us-east-1:000000000000:example/example"
@@ -721,10 +721,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 4c222bb8-d5c8-4066-88ea-410fcc99e303
+x-amzn-requestid: d9d69026-3d77-4c37-8101-71005c91b61c
 x-amzn-query-error: ResourceNotFoundException;Sender
 content-length: 143
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#ResourceNotFoundException",
@@ -743,9 +743,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.ListQueueTags
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example"
@@ -755,10 +755,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 00a5278b-ef93-4285-ae93-f6157f843f9b
+x-amzn-requestid: bac030c3-4ab4-4b24-8ec8-193f1523ff88
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -777,9 +777,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.ListQueues
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -787,9 +787,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 442da32f-0240-4743-9720-82c53a5deea2
+x-amzn-requestid: 80521dff-a400-458d-9088-41313a93b6c2
 content-length: 2
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {}
 ```
@@ -805,9 +805,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.PurgeQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example"
@@ -817,10 +817,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 5eb384fa-f798-4fe5-8b8e-f32275928443
+x-amzn-requestid: a4dc049c-3250-4fb9-9943-7c4b85d02023
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -839,9 +839,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.ReceiveMessage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example"
@@ -852,9 +852,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
-x-amzn-requestid: 4ab8507c-757b-434d-b5ce-5c9c105e19ae
+x-amzn-requestid: 16055e61-add8-4ece-a23a-2aef7f7d07f6
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -873,9 +873,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.RemovePermission
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -886,10 +886,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: a055355e-a762-4ed5-919f-fc91b6dc5cc1
+x-amzn-requestid: 7c76b389-9ba4-4c04-a5dd-4295f41fed6e
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -908,9 +908,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.SendMessage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -922,9 +922,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
-x-amzn-requestid: 5890e2be-4ec1-476d-b466-fb5c3605a1db
+x-amzn-requestid: 33b548ef-ed5a-40df-a666-c6f5bce24dae
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -943,9 +943,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.SendMessageBatch
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -962,9 +962,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
-x-amzn-requestid: 6ba44906-aa7d-4a41-ae12-0a31e37b7e47
+x-amzn-requestid: c85549ab-80c5-4be8-b780-0139e5c68856
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -983,9 +983,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.SetQueueAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -998,10 +998,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 8bba09b7-0657-41aa-8c46-b0f648e42b15
+x-amzn-requestid: 590ffe27-ce45-4adb-bffa-41de218b60d4
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -1020,9 +1020,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.StartMessageMoveTask
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SourceArn": "arn:aws:sqs:us-east-1:000000000000:example/example"
@@ -1032,10 +1032,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 18a52047-947e-4825-8b77-649c3740e2ff
+x-amzn-requestid: 282f83ed-f092-4111-b355-89fee819f126
 x-amzn-query-error: ResourceNotFoundException;Sender
 content-length: 143
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#ResourceNotFoundException",
@@ -1054,9 +1054,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.TagQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -1069,10 +1069,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 51f0662b-1717-4797-874e-6badabd2d0e7
+x-amzn-requestid: 1072bf4a-b169-4894-8594-14390ae3bc74
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",
@@ -1091,9 +1091,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.UntagQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "example",
@@ -1106,10 +1106,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sq
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: c95d60c4-fedc-47a9-84e9-97dd7afedc33
+x-amzn-requestid: c1f98ed8-c3d5-481e-a3f3-7e3483014fa2
 x-amzn-query-error: AWS.SimpleQueueService.NonExistentQueue;Sender
 content-length: 96
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 {
   "__type": "com.amazonaws.sqs#QueueDoesNotExist",

@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `identitystore`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `identitystore`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListUsers`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListInstances
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -54,8 +54,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ss
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 624
-date: Thu, 26 Nov 2026 18:30:06 GMT
+content-length: 622
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "Instances": [
@@ -65,14 +65,14 @@ date: Thu, 26 Nov 2026 18:30:06 GMT
       "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2",
       "OwnerAccountId": "000000000000",
       "Name": "IdentityCenter",
-      "CreatedDate": 1795717806.1406298,
+      "CreatedDate": 1796313433.6206634,
       "Status": "ACTIVE",
       "PrimaryRegion": "us-east-1",
       "Regions": [
         {
           "RegionName": "us-east-1",
           "Status": "ACTIVE",
-          "AddedDate": 1795717806.1406298,
+          "AddedDate": 1796313433.6206634,
           "IsPrimaryRegion": true
         }
       ],
@@ -96,9 +96,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 199
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
@@ -124,12 +124,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 175
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "UserId": "207a7102-8112-4d83-874e-b6459bdefd23",
-  "UserArn": "arn:aws:identitystore:::user/207a7102-8112-4d83-874e-b6459bdefd23",
+  "UserId": "8b45eb3b-5bbe-49ae-8bd1-689490da0f1b",
+  "UserArn": "arn:aws:identitystore:::user/8b45eb3b-5bbe-49ae-8bd1-689490da0f1b",
   "Revision": "1"
 }
 ```
@@ -145,9 +145,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
@@ -162,12 +162,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 178
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "GroupId": "75d8f6a0-3d1c-4e65-a2a7-c2a52aec14de",
-  "GroupArn": "arn:aws:identitystore:::group/75d8f6a0-3d1c-4e65-a2a7-c2a52aec14de",
+  "GroupId": "a876d257-1a10-4bea-a590-c3ecc15e29b7",
+  "GroupArn": "arn:aws:identitystore:::group/a876d257-1a10-4bea-a590-c3ecc15e29b7",
   "Revision": "1"
 }
 ```
@@ -183,15 +183,15 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateGroupMembership
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 144
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "GroupId": "75d8f6a0-3d1c-4e65-a2a7-c2a52aec14de",
+  "GroupId": "a876d257-1a10-4bea-a590-c3ecc15e29b7",
   "MemberId": {
-    "UserId": "207a7102-8112-4d83-874e-b6459bdefd23"
+    "UserId": "8b45eb3b-5bbe-49ae-8bd1-689490da0f1b"
   }
 }
 ```
@@ -202,12 +202,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 178
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "MembershipId": "1da722ba-2b19-4676-9e0b-2efdedc9fe9f",
-  "MembershipArn": "arn:aws:identitystore:::membership/1da722ba-2b19-4676-9e0b-2efdedc9fe9f"
+  "MembershipId": "65204b54-53b8-4b40-8017-7ad640c80576",
+  "MembershipArn": "arn:aws:identitystore:::membership/65204b54-53b8-4b40-8017-7ad640c80576"
 }
 ```
 
@@ -222,13 +222,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListGroupMemberships
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "GroupId": "75d8f6a0-3d1c-4e65-a2a7-c2a52aec14de"
+  "GroupId": "a876d257-1a10-4bea-a590-c3ecc15e29b7"
 }
 ```
 
@@ -238,20 +238,20 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 449
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "GroupMemberships": [
     {
       "IdentityStoreId": "d-9067f3a1c2",
-      "MembershipId": "1da722ba-2b19-4676-9e0b-2efdedc9fe9f",
-      "MembershipArn": "arn:aws:identitystore:::membership/1da722ba-2b19-4676-9e0b-2efdedc9fe9f",
-      "GroupId": "75d8f6a0-3d1c-4e65-a2a7-c2a52aec14de",
+      "MembershipId": "65204b54-53b8-4b40-8017-7ad640c80576",
+      "MembershipArn": "arn:aws:identitystore:::membership/65204b54-53b8-4b40-8017-7ad640c80576",
+      "GroupId": "a876d257-1a10-4bea-a590-c3ecc15e29b7",
       "MemberId": {
-        "UserId": "207a7102-8112-4d83-874e-b6459bdefd23"
+        "UserId": "8b45eb3b-5bbe-49ae-8bd1-689490da0f1b"
       },
-      "CreatedAt": 1795717806.1467752,
-      "UpdatedAt": 1795717806.1467752,
+      "CreatedAt": 1796313433.6270926,
+      "UpdatedAt": 1796313433.6270926,
       "CreatedBy": "AIDAH5I7GEMO7ADXNFAZU",
       "UpdatedBy": "AIDAH5I7GEMO7ADXNFAZU"
     }
@@ -270,9 +270,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 128
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
@@ -291,12 +291,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 409 Conflict
 content-type: application/x-amz-json-1.1
 content-length: 155
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ConflictException",
   "Message": "Duplicate UserName",
-  "RequestId": "008b1c9c-b68f-45e1-adb9-4334bf704230",
+  "RequestId": "f2e40a68-e3b7-4e06-8432-2d42431ad222",
   "Reason": "UNIQUENESS_CONSTRAINT_VIOLATION"
 }
 ```
@@ -312,13 +312,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteGroupMembership
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "MembershipId": "1da722ba-2b19-4676-9e0b-2efdedc9fe9f"
+  "MembershipId": "65204b54-53b8-4b40-8017-7ad640c80576"
 }
 ```
 
@@ -328,7 +328,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {}
 ```
@@ -344,13 +344,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "GroupId": "75d8f6a0-3d1c-4e65-a2a7-c2a52aec14de"
+  "GroupId": "a876d257-1a10-4bea-a590-c3ecc15e29b7"
 }
 ```
 
@@ -360,7 +360,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {}
 ```
@@ -376,13 +376,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "UserId": "207a7102-8112-4d83-874e-b6459bdefd23"
+  "UserId": "8b45eb3b-5bbe-49ae-8bd1-689490da0f1b"
 }
 ```
 
@@ -392,7 +392,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {}
 ```
@@ -401,7 +401,7 @@ date: Thu, 26 Nov 2026 18:30:06 GMT
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 22 operations, 0 accepted the placeholder call, 1 answer `501 NotImplemented`, and the rest refused it with a modelled error.
+Of 22 operations, 1 accepted the placeholder call, 0 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.1031* answered `501` in 1.0.629.
 
 ### CreateGroup
 
@@ -412,9 +412,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -425,7 +425,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 332
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -444,9 +444,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateGroupMembership
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -461,7 +461,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 602
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -480,9 +480,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -493,7 +493,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 332
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -512,9 +512,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -526,7 +526,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 602
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -545,9 +545,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteGroupMembership
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -559,7 +559,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 607
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -578,9 +578,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -592,7 +592,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 601
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -611,9 +611,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DescribeGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -625,7 +625,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 602
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -644,9 +644,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DescribeGroupMembership
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -658,7 +658,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 607
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -677,9 +677,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DescribeIdentityStore
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -690,7 +690,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 332
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -709,9 +709,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DescribeUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -723,7 +723,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 601
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -742,9 +742,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.GetGroupId
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -761,7 +761,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 332
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -780,9 +780,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.GetGroupMembershipId
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -797,7 +797,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 602
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -816,9 +816,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.GetUserId
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -835,7 +835,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 332
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -854,9 +854,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.IsMemberInGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -873,7 +873,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 767
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -892,9 +892,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListGroupMemberships
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -906,7 +906,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 602
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -925,9 +925,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListGroupMembershipsForMember
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -941,7 +941,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 332
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -960,9 +960,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -973,7 +973,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 332
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -987,31 +987,37 @@ date: Thu, 26 Nov 2026 18:30:06 GMT
 
 Lists the identity stores that you have access to.
 
+*Implemented as of emulator 1.0.1031 (captured 2026-12-03).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListIdentityStores
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 119
-date: Thu, 26 Nov 2026 18:30:06 GMT
+content-length: 139
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
-  "__type": "NotImplemented",
-  "message": "operation ListIdentityStores is scaffolded but not implemented in this emulator"
+  "IdentityStores": [
+    {
+      "IdentityStoreId": "d-9067f3a1c2",
+      "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2"
+    }
+  ]
 }
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+Accepted: the emulator answered `200 OK` even with placeholder values.
 
 ### ListUsers
 
@@ -1022,9 +1028,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListUsers
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -1035,7 +1041,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 332
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -1054,9 +1060,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.UpdateGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 92
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -1073,7 +1079,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 602
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -1092,9 +1098,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.UpdateIdentityStore
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -1105,7 +1111,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 332
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",
@@ -1124,9 +1130,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.UpdateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183006Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -1143,7 +1149,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/id
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 601
-date: Thu, 26 Nov 2026 18:30:06 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "__type": "ValidationException",

@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `kafka`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `kafka`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListClustersV2`:
 
@@ -36,9 +36,9 @@ Server properties are sent as base64 in the JSON body.
 POST /v1/configurations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183218Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 140
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "kafkaVersions": [
@@ -55,13 +55,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ka
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 267
-date: Thu, 26 Nov 2026 18:32:18 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "arn": "arn:aws:kafka:us-east-1:000000000000:configuration/docs-demo/981502e4-1d54-46e4-8769-25c093886117-1",
-  "creationTime": "2026-11-26T18:32:18.934109Z",
+  "creationTime": "2026-12-03T15:57:13.758969Z",
   "latestRevision": {
-    "creationTime": "2026-11-26T18:32:18.934109Z",
+    "creationTime": "2026-12-03T15:57:13.758969Z",
     "revision": 1
   },
   "name": "docs-demo",
@@ -79,9 +79,9 @@ The broker count must be a multiple of the number of subnets.
 POST /v1/clusters HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183218Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 345
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "brokerNodeGroupInfo": {
@@ -107,7 +107,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ka
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 155
-date: Thu, 26 Nov 2026 18:32:18 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "clusterArn": "arn:aws:kafka:us-east-1:000000000000:cluster/docs-demo/811b4fb5-6c23-45b1-af78-82334e27ae03-1",
@@ -127,8 +127,8 @@ Poll until `ACTIVE`.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Acluster%2Fdocs-demo%2F811b4fb5-6c23-45b1-af78-82334e27ae03-1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183218Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -137,7 +137,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ka
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 1474
-date: Thu, 26 Nov 2026 18:32:18 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 {
   "clusterInfo": {
@@ -153,7 +153,7 @@ date: Thu, 26 Nov 2026 18:32:18 GMT
     },
     "clusterArn": "arn:aws:kafka:us-east-1:000000000000:cluster/docs-demo/811b4fb5-6c23-45b1-af78-82334e27ae03-1",
     "clusterName": "docs-demo",
-    "creationTime": "2026-11-26T18:32:18.939718Z",
+    "creationTime": "2026-12-03T15:57:13.764856Z",
     "currentBrokerSoftwareInfo": {
       "configurationArn": "arn:aws:kafka:us-east-1:000000000000:configuration/docs-demo/981502e4-1d54-46e4-8769-25c093886117-1",
       "configurationRevision": 1,
@@ -200,8 +200,8 @@ The broker addresses a Kafka client connects to, in MSK's hostname format.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Acluster%2Fdocs-demo%2F811b4fb5-6c23-45b1-af78-82334e27ae03-1/bootstrap-brokers HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -210,11 +210,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ka
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 120
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
-  "bootstrapBrokerString": "127.0.0.1:44349,127.0.0.1:44349",
-  "bootstrapBrokerStringTls": "127.0.0.1:36041,127.0.0.1:36041"
+  "bootstrapBrokerString": "127.0.0.1:45125,127.0.0.1:45125",
+  "bootstrapBrokerStringTls": "127.0.0.1:34045,127.0.0.1:34045"
 }
 ```
 
@@ -227,8 +227,8 @@ Deletion is asynchronous.
 ```http
 DELETE /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Acluster%2Fdocs-demo%2F811b4fb5-6c23-45b1-af78-82334e27ae03-1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -237,7 +237,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ka
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 129
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "clusterArn": "arn:aws:kafka:us-east-1:000000000000:cluster/docs-demo/811b4fb5-6c23-45b1-af78-82334e27ae03-1",
@@ -254,8 +254,8 @@ Poll until it is gone.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Acluster%2Fdocs-demo%2F811b4fb5-6c23-45b1-af78-82334e27ae03-1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -265,7 +265,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 114
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "NotFoundException",
@@ -283,8 +283,8 @@ A configuration no cluster uses can be deleted.
 ```http
 DELETE /v1/configurations/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aconfiguration%2Fdocs-demo%2F981502e4-1d54-46e4-8769-25c093886117-1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -293,7 +293,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ka
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 128
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "arn": "arn:aws:kafka:us-east-1:000000000000:configuration/docs-demo/981502e4-1d54-46e4-8769-25c093886117-1",
@@ -315,9 +315,9 @@ Associates one or more Scram Secrets with an Amazon MSK cluster.
 POST /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/scram-secrets HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "secretArnList": [
@@ -331,7 +331,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 161
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -350,9 +350,9 @@ Disassociates one or more Scram Secrets from an Amazon MSK cluster.
 PATCH /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/scram-secrets HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "secretArnList": [
@@ -366,7 +366,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 161
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -385,9 +385,9 @@ Creates a Channel that streams records from an Amazon MSK Express cluster topic 
 POST /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/channels HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 170
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "channelName": "example",
@@ -407,7 +407,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -426,9 +426,9 @@ Creates a new MSK cluster.
 POST /v1/clusters HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 151
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "brokerNodeGroupInfo": {
@@ -448,7 +448,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 228
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -467,9 +467,9 @@ Creates a new MSK cluster.
 POST /api/v2/clusters HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clusterName": "example"
@@ -481,7 +481,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 144
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -500,9 +500,9 @@ Creates a new MSK configuration.
 POST /v1/configurations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -514,13 +514,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ka
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
-content-length: 565
-date: Thu, 26 Nov 2026 18:32:19 GMT
+content-length: 384
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
   "invalidParameter": "serverProperties",
-  "message": "[ {\n  \"name\" : \"example\",\n  \"value\" : \"\",\n  \"errorMessages\" : [ \"Key 'example' is not supported by at least one Apache Kafka version. Key checked against versions: [1.1.1, 2.1.0, 2.2.1, 2.3.1, 2.4.1, 2.4.1.1, 2.5.1, 2.6.0, 2.6.1, 2.6.2, 2.6.3, 2.7.0, 2.7.1, 2.7.2, 2.8.0, 2.8.1, 2.8.2.tiered, 3.1.1, 3.2.0, 3.3.1, 3.3.2, 3.4.0, 3.5.1, 3.6.0, 3.6.0.1, 3.7.x, 3.7.x.kraft, 3.8.x, 3.8.x.kraft, 3.8.link, 3.9.x, 3.9.x.kraft, 4.0.x.kraft, 4.1.x.kraft, 4.2.x.kraft]\" ]\n} ]"
+  "message": "[ {\n  \"name\" : \"example\",\n  \"value\" : \"\",\n  \"errorMessages\" : [ \"Key 'example' is not supported by at least one Apache Kafka version. Key checked against versions: [3.7.x.kraft, 4.1.x.kraft, 3.9.x, 3.6.0, 3.8.x.kraft, 3.9.x.kraft, 3.7.x, 3.8.x, 4.2.x, 3.8.x, 3.9.x, 4.0.x.kraft]\" ]\n} ]"
 }
 ```
 
@@ -534,9 +534,9 @@ Creates the replicator.
 POST /replication/v1/replicators HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 378
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "kafkaClusters": [
@@ -566,7 +566,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 127
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "ValidationException",
@@ -584,9 +584,9 @@ Creates a topic in the specified MSK cluster.
 POST /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/topics HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "topicName": "example",
@@ -600,7 +600,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -619,9 +619,9 @@ Creates a new MSK VPC connection.
 POST /v1/vpc-connection HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 177
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "targetClusterArn": "arn:aws:kafka:us-east-1:000000000000:example/example",
@@ -640,12 +640,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/ka
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
-content-length: 127
-date: Thu, 26 Nov 2026 18:32:19 GMT
+content-length: 121
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
-  "invalidParameter": "targetClusterArn",
+  "invalidParameter": "clusterArn",
   "message": "One or more of the parameters are not valid."
 }
 ```
@@ -659,8 +659,8 @@ Deletes the channel specified by channelArn from the cluster specified by cluste
 ```http
 DELETE /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/channels/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -668,7 +668,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -686,8 +686,8 @@ Deletes the MSK cluster specified by the Amazon Resource Name (ARN) in the reque
 ```http
 DELETE /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -695,7 +695,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -713,8 +713,8 @@ Deletes the MSK cluster policy specified by the Amazon Resource Name (ARN) in th
 ```http
 DELETE /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -722,7 +722,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -740,8 +740,8 @@ Deletes an MSK Configuration.
 ```http
 DELETE /v1/configurations/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -749,7 +749,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 103
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -767,8 +767,8 @@ Deletes a replicator.
 ```http
 DELETE /replication/v1/replicators/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -776,7 +776,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 112
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -794,8 +794,8 @@ Deletes a topic in the specified MSK cluster.
 ```http
 DELETE /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/topics/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -803,7 +803,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -821,8 +821,8 @@ Deletes a MSK VPC connection.
 ```http
 DELETE /v1/vpc-connection/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -830,7 +830,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 127
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -848,8 +848,8 @@ Returns the current configuration and state of a channel.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/channels/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -857,7 +857,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -875,8 +875,8 @@ Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is spe
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -884,7 +884,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 114
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "NotFoundException",
@@ -902,8 +902,8 @@ Returns a description of the cluster operation specified by the ARN.
 ```http
 GET /v1/operations/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -911,7 +911,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 130
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -929,8 +929,8 @@ Returns a description of the cluster operation specified by the ARN.
 ```http
 GET /api/v2/operations/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -938,7 +938,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 130
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -956,8 +956,8 @@ Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is spe
 ```http
 GET /api/v2/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -965,7 +965,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 114
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "NotFoundException",
@@ -983,8 +983,8 @@ Returns a description of this MSK configuration.
 ```http
 GET /v1/configurations/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -992,7 +992,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 103
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1010,8 +1010,8 @@ Returns a description of this revision of the configuration.
 ```http
 GET /v1/configurations/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/revisions/1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1019,7 +1019,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 103
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1037,8 +1037,8 @@ Describes a replicator.
 ```http
 GET /replication/v1/replicators/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1046,7 +1046,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 112
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1064,8 +1064,8 @@ Returns topic details of this topic on a MSK cluster.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/topics/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1073,7 +1073,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1091,8 +1091,8 @@ Returns partition details of this topic on a MSK cluster.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/topics/example/partitions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1100,7 +1100,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1118,8 +1118,8 @@ Returns a description of this MSK VPC connection.
 ```http
 GET /v1/vpc-connection/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1127,7 +1127,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 127
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1145,8 +1145,8 @@ A list of brokers that a client application can use to bootstrap.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/bootstrap-brokers HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1154,7 +1154,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 114
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "NotFoundException",
@@ -1172,8 +1172,8 @@ Get the MSK cluster policy specified by the Amazon Resource Name (ARN) in the re
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1181,7 +1181,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1199,26 +1199,21 @@ Gets the Apache Kafka versions to which you can update the MSK cluster.
 ```http
 GET /v1/compatible-kafka-versions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 2799
-date: Thu, 26 Nov 2026 18:32:19 GMT
+content-length: 2699
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "compatibleKafkaVersions": [
     {
       "sourceVersion": "1.1.1",
-      "targetVersions": [
-        "3.6.0",
-        "3.7.x",
-        "3.8.x",
-        "3.9.x"
-      ]
+      "targetVersions": []
     },
     {
       "sourceVersion": "2.1.0",
@@ -1229,7 +1224,12 @@ date: Thu, 26 Nov 2026 18:32:19 GMT
         "3.9.x"
       ]
     },
-… (284 more lines)
+    {
+      "sourceVersion": "2.2.1",
+      "targetVersions": [
+        "3.6.0",
+        "3.7.x",
+… (273 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1241,8 +1241,8 @@ Returns the list of channels in a cluster.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/channels HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1250,7 +1250,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1268,8 +1268,8 @@ Returns a list of all the VPC connections in this Region.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/client-vpc-connections HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1277,7 +1277,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 161
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1295,8 +1295,8 @@ Returns a list of all the operations that have been performed on the specified M
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/operations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1304,7 +1304,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1322,8 +1322,8 @@ Returns a list of all the operations that have been performed on the specified M
 ```http
 GET /api/v2/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/operations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1331,7 +1331,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1349,15 +1349,15 @@ Returns a list of all the MSK clusters in the current Region.
 ```http
 GET /v1/clusters HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 22
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "clusterInfoList": []
@@ -1373,15 +1373,15 @@ Returns a list of all the MSK clusters in the current Region.
 ```http
 GET /api/v2/clusters HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 22
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "clusterInfoList": []
@@ -1397,8 +1397,8 @@ Returns a list of all the MSK configurations in this Region.
 ```http
 GET /v1/configurations/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/revisions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1406,7 +1406,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 103
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1424,27 +1424,27 @@ Returns a list of all the MSK configurations in this Region.
 ```http
 GET /v1/configurations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 333
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "configurations": [
     {
       "arn": "arn:aws:kafka:us-east-1:000000000000:configuration/docs-demo/981502e4-1d54-46e4-8769-25c093886117-1",
-      "creationTime": "2026-11-26T18:32:18.934109Z",
+      "creationTime": "2026-12-03T15:57:13.758969Z",
       "description": "",
       "kafkaVersions": [
         "3.9.x"
       ],
       "latestRevision": {
-        "creationTime": "2026-11-26T18:32:18.934109Z",
+        "creationTime": "2026-12-03T15:57:13.758969Z",
         "revision": 1
       },
       "name": "docs-demo",
@@ -1463,15 +1463,15 @@ Returns a list of Apache Kafka versions.
 ```http
 GET /v1/kafka-versions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 1589
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "kafkaVersions": [
@@ -1505,8 +1505,8 @@ Returns a list of the broker nodes in the cluster.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/nodes HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1514,7 +1514,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1532,15 +1532,15 @@ Lists the replicators.
 ```http
 GET /replication/v1/replicators HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 18
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "replicators": []
@@ -1556,8 +1556,8 @@ Returns a list of the Scram Secrets associated with an Amazon MSK cluster.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/scram-secrets HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1565,7 +1565,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1583,8 +1583,8 @@ Returns a list of the tags associated with the specified resource.
 ```http
 GET /v1/tags/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1592,7 +1592,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 71
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1609,8 +1609,8 @@ List topics in a MSK cluster.
 ```http
 GET /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/topics HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1618,7 +1618,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1636,15 +1636,15 @@ Returns a list of all the VPC connections in this Region.
 ```http
 GET /v1/vpc-connections HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 21
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "vpcConnections": []
@@ -1661,9 +1661,9 @@ Creates or updates the MSK cluster policy specified by the cluster Amazon Resour
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/policy HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "policy": "example"
@@ -1675,7 +1675,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1694,9 +1694,9 @@ Reboots brokers.
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/reboot-broker HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "brokerIds": [
@@ -1710,7 +1710,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1729,9 +1729,9 @@ Returns empty response.
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/client-vpc-connection HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vpcConnectionArn": "arn:aws:kafka:us-east-1:000000000000:example/example"
@@ -1743,7 +1743,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 161
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1762,9 +1762,9 @@ Adds tags to the specified MSK resource.
 POST /v1/tags/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tags": {
@@ -1778,7 +1778,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 71
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1795,8 +1795,8 @@ Removes the tags associated with the keys that are provided in the query.
 ```http
 DELETE /v1/tags/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1804,7 +1804,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 71
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1822,9 +1822,9 @@ Updates the number of broker nodes in the cluster.
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/nodes/count HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "currentVersion": "example",
@@ -1837,7 +1837,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1856,9 +1856,9 @@ Updates the EBS storage associated with MSK brokers.
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/nodes/storage HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "currentVersion": "example",
@@ -1875,7 +1875,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1894,9 +1894,9 @@ Updates EC2 instance type.
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/nodes/type HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "currentVersion": "example",
@@ -1909,7 +1909,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1927,8 +1927,8 @@ Updates the destination configuration of an existing channel.
 ```http
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/channels/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1936,7 +1936,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1955,9 +1955,9 @@ Updates the cluster with the configuration that is specified in the request body
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/configuration HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 124
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "configurationInfo": {
@@ -1973,7 +1973,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -1992,9 +1992,9 @@ Updates the Apache Kafka version for the cluster.
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/version HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "currentVersion": "example",
@@ -2007,7 +2007,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -2026,9 +2026,9 @@ Updates an MSK configuration.
 PUT /v1/configurations/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "serverProperties": "ZXhhbXBsZQ=="
@@ -2040,7 +2040,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 103
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -2059,9 +2059,9 @@ Updates the cluster's connectivity configuration.
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/connectivity HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "currentVersion": "example"
@@ -2073,7 +2073,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -2092,9 +2092,9 @@ Updates the monitoring settings for the cluster.
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/monitoring HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "currentVersion": "example"
@@ -2106,7 +2106,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -2125,9 +2125,9 @@ Use this resource to update the intelligent rebalancing status of an Amazon MSK 
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/rebalancing HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "currentVersion": "example",
@@ -2140,7 +2140,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -2159,9 +2159,9 @@ Updates replication info of a replicator.
 PUT /replication/v1/replicators/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/replication-info HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "currentVersion": "example"
@@ -2173,7 +2173,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 112
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -2192,9 +2192,9 @@ Updates the security settings for the cluster.
 PATCH /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/security HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "currentVersion": "example"
@@ -2206,7 +2206,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -2225,9 +2225,9 @@ Updates cluster broker volume size (or) sets cluster storage mode to TIERED.
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/storage HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
+X-Amz-Date: 20261203T155714Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "currentVersion": "example"
@@ -2239,7 +2239,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",
@@ -2257,8 +2257,8 @@ Updates the configuration of the specified topic.
 ```http
 PUT /v1/clusters/arn%3Aaws%3Akafka%3Aus-east-1%3A000000000000%3Aexample%2Fexample/topics/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183219Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155714Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/kafka/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2266,7 +2266,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 121
-date: Thu, 26 Nov 2026 18:32:19 GMT
+date: Thu, 03 Dec 2026 15:57:14 GMT
 
 {
   "__type": "BadRequestException",

@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `secretsmanager`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `secretsmanager`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListSecrets`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.CreateSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 121
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "prod/db/password",
@@ -59,10 +59,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 163
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-rVzQGu",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-lD6EQq",
   "Name": "prod/db/password",
   "VersionId": "11111111-2222-3333-4444-555555555555"
 }
@@ -79,9 +79,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.GetSecretValue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "prod/db/password"
@@ -94,17 +94,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 257
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-rVzQGu",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-lD6EQq",
   "Name": "prod/db/password",
   "VersionId": "11111111-2222-3333-4444-555555555555",
   "SecretString": "<redacted>",
   "VersionStages": [
     "AWSCURRENT"
   ],
-  "CreatedDate": 1795717851.456
+  "CreatedDate": 1796313438.951
 }
 ```
 
@@ -119,9 +119,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.PutSecretValue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 125
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "prod/db/password",
@@ -136,10 +136,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 194
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-rVzQGu",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-lD6EQq",
   "Name": "prod/db/password",
   "VersionId": "fda5fc4f-3168-415f-b711-a7f73fb034a7",
   "VersionStages": [
@@ -159,9 +159,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.ListSecretVersionIds
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "prod/db/password"
@@ -173,8 +173,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 455
-date: Thu, 26 Nov 2026 18:30:51 GMT
+content-length: 456
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "Versions": [
@@ -183,8 +183,8 @@ date: Thu, 26 Nov 2026 18:30:51 GMT
       "VersionStages": [
         "AWSPREVIOUS"
       ],
-      "LastAccessedDate": 1795651200,
-      "CreatedDate": 1795717851.456,
+      "LastAccessedDate": 1796256000,
+      "CreatedDate": 1796313438.951,
       "KmsKeyIds": [
         "DefaultEncryptionKey"
       ]
@@ -194,13 +194,13 @@ date: Thu, 26 Nov 2026 18:30:51 GMT
       "VersionStages": [
         "AWSCURRENT"
       ],
-      "CreatedDate": 1795717851.46,
+      "CreatedDate": 1796313438.957,
       "KmsKeyIds": [
         "DefaultEncryptionKey"
       ]
     }
   ],
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-rVzQGu",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-lD6EQq",
   "Name": "prod/db/password"
 }
 ```
@@ -216,12 +216,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.DescribeSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "SecretId": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-rVzQGu"
+  "SecretId": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-lD6EQq"
 }
 ```
 
@@ -230,14 +230,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 335
-date: Thu, 26 Nov 2026 18:30:51 GMT
+content-length: 336
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-rVzQGu",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-lD6EQq",
   "Name": "prod/db/password",
-  "LastChangedDate": 1795717851.46,
-  "LastAccessedDate": 1795651200,
+  "LastChangedDate": 1796313438.957,
+  "LastAccessedDate": 1796256000,
   "VersionIdsToStages": {
     "fda5fc4f-3168-415f-b711-a7f73fb034a7": [
       "AWSCURRENT"
@@ -246,7 +246,7 @@ date: Thu, 26 Nov 2026 18:30:51 GMT
       "AWSPREVIOUS"
     ]
   },
-  "CreatedDate": 1795717851.456
+  "CreatedDate": 1796313438.951
 }
 ```
 
@@ -261,9 +261,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.DeleteSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "prod/db/password",
@@ -277,12 +277,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 142
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-rVzQGu",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:prod/db/password-lD6EQq",
   "Name": "prod/db/password",
-  "DeletionDate": 1795717851.463
+  "DeletionDate": 1796313438.961
 }
 ```
 
@@ -297,9 +297,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.GetSecretValue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "prod/db/password"
@@ -312,7 +312,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 131
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -335,9 +335,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.BatchGetSecretValue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -346,7 +346,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 107
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -365,9 +365,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.CancelRotateSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example"
@@ -378,7 +378,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 99
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -397,9 +397,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.CreateSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -411,10 +411,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 94
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-D5ytA8",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-gb6LAO",
   "Name": "example"
 }
 ```
@@ -430,9 +430,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.DeleteResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example"
@@ -442,12 +442,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 94
-date: Thu, 26 Nov 2026 18:30:51 GMT
+content-length: 117
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-D5ytA8",
-  "Name": "example"
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-gb6LAO",
+  "Name": "example",
+  "PolicyName": "default"
 }
 ```
 
@@ -462,9 +463,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.DeleteSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example"
@@ -475,12 +476,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 124
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-D5ytA8",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-gb6LAO",
   "Name": "example",
-  "DeletionDate": 1798309851.468
+  "DeletionDate": 1798905438.968
 }
 ```
 
@@ -495,9 +496,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.DescribeSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example"
@@ -508,14 +509,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 185
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-D5ytA8",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-gb6LAO",
   "Name": "example",
-  "LastChangedDate": 1795717851.468,
-  "DeletedDate": 1795717851.468,
-  "CreatedDate": 1795717851.466
+  "LastChangedDate": 1796313438.968,
+  "DeletedDate": 1796313438.968,
+  "CreatedDate": 1796313438.965
 }
 ```
 
@@ -530,9 +531,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.GetRandomPassword
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -541,7 +542,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 53
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "RandomPassword": "<redacted>"
@@ -559,9 +560,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.GetResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example"
@@ -572,7 +573,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 131
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -591,9 +592,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.GetSecretValue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example"
@@ -604,7 +605,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 131
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -623,9 +624,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.ListSecretVersionIds
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example"
@@ -636,11 +637,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 108
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "Versions": [],
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-D5ytA8",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-gb6LAO",
   "Name": "example"
 }
 ```
@@ -656,9 +657,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.ListSecrets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -667,7 +668,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 17
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "SecretList": []
@@ -685,9 +686,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.PutResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example",
@@ -699,7 +700,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 103
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "MalformedPolicyDocumentException",
@@ -718,9 +719,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.PutSecretValue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example",
@@ -732,7 +733,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 102
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -751,9 +752,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.RemoveRegionsFromReplication
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example",
@@ -766,16 +767,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 131
-date: Thu, 26 Nov 2026 18:30:51 GMT
+content-length: 74
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "__type": "InvalidRequestException",
-  "Message": "You can't perform this operation on the secret because it was marked for deletion."
+  "__type": "InvalidParameterException",
+  "Message": "Invalid replica region."
 }
 ```
 
-`400` `InvalidRequestException`: the placeholder values failed the operation's input validation.
+`400` `InvalidParameterException`: the placeholder values failed the operation's input validation.
 
 ### ReplicateSecretToRegions
 
@@ -786,9 +787,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.ReplicateSecretToRegions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example",
@@ -802,7 +803,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 131
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -821,9 +822,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.RestoreSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example"
@@ -834,10 +835,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 94
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-D5ytA8",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-gb6LAO",
   "Name": "example"
 }
 ```
@@ -853,9 +854,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.RotateSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example",
@@ -867,7 +868,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -886,9 +887,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.StopReplicationToReplica
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example"
@@ -899,7 +900,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 106
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -918,9 +919,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 34
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example",
@@ -934,7 +935,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 91
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -953,9 +954,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example",
@@ -969,7 +970,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {}
 ```
@@ -985,9 +986,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.UpdateSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example",
@@ -999,10 +1000,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 94
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-D5ytA8",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:example-gb6LAO",
   "Name": "example"
 }
 ```
@@ -1018,9 +1019,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.UpdateSecretVersionStage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "example",
@@ -1032,7 +1033,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1051,9 +1052,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.ValidateResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183051Z
+X-Amz-Date: 20261203T155718Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourcePolicy": "example"
@@ -1064,7 +1065,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/se
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 103
-date: Thu, 26 Nov 2026 18:30:51 GMT
+date: Thu, 03 Dec 2026 15:57:18 GMT
 
 {
   "__type": "MalformedPolicyDocumentException",

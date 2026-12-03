@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `cognito-idp`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `cognito-idp`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListUserPools`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateUserPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183322Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 239
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "PoolName": "docs-demo-users",
@@ -71,13 +71,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: db439e14-c9de-4242-a568-c1b9b483105d
+x-amzn-requestid: c43ab4ad-ae3f-49ed-a02e-791e7974e24e
 content-length: 4828
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "UserPool": {
-    "Id": "us-east-1_54b513520",
+    "Id": "us-east-1_eaa80d7e3",
     "Name": "docs-demo-users",
     "Policies": {
       "PasswordPolicy": {
@@ -96,8 +96,8 @@ date: Thu, 26 Nov 2026 18:33:23 GMT
     },
     "DeletionProtection": "INACTIVE",
     "LambdaConfig": {},
-    "LastModifiedDate": 1795718002.913,
-    "CreationDate": 1795718002.913,
+    "LastModifiedDate": 1796313396.942,
+    "CreationDate": 1796313396.942,
     "SchemaAttributes": [
       {
         "Name": "sub",
@@ -149,12 +149,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateUserPoolClient
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 141
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "UserPoolId": "us-east-1_54b513520",
+  "UserPoolId": "us-east-1_eaa80d7e3",
   "ClientName": "docs-demo-web",
   "ExplicitAuthFlows": [
     "ALLOW_USER_PASSWORD_AUTH",
@@ -168,17 +168,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f3537ca8-f578-4f37-90a4-bab1d3a8577c
+x-amzn-requestid: cbab1837-5566-45bc-9efa-97114079d6b7
 content-length: 517
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "UserPoolClient": {
-    "UserPoolId": "us-east-1_54b513520",
+    "UserPoolId": "us-east-1_eaa80d7e3",
     "ClientName": "docs-demo-web",
-    "ClientId": "447520a5b6d246f5ba960af563",
-    "LastModifiedDate": 1795718003.477,
-    "CreationDate": 1795718003.477,
+    "ClientId": "bc9824f6aa8844daa75b6976f8",
+    "LastModifiedDate": 1796313397.344,
+    "CreationDate": 1796313397.344,
     "RefreshTokenValidity": 30,
     "TokenValidityUnits": {},
     "ExplicitAuthFlows": [
@@ -206,12 +206,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminCreateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 232
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "UserPoolId": "us-east-1_54b513520",
+  "UserPoolId": "us-east-1_eaa80d7e3",
   "Username": "ada@example.com",
   "UserAttributes": [
     {
@@ -233,13 +233,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4a40abb3-8256-4824-9e3b-1b67cd62589a
-content-length: 341
-date: Thu, 26 Nov 2026 18:33:23 GMT
+x-amzn-requestid: 9c45aae9-79ac-4223-bd5a-167416aa5fe3
+content-length: 343
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "User": {
-    "Username": "8436801b-50b9-41ec-a3f0-118eb00c8897",
+    "Username": "804e9da1-c45e-4f27-a983-f8b35fc7e726",
     "Attributes": [
       {
         "Name": "email",
@@ -251,11 +251,11 @@ date: Thu, 26 Nov 2026 18:33:23 GMT
       },
       {
         "Name": "sub",
-        "Value": "8436801b-50b9-41ec-a3f0-118eb00c8897"
+        "Value": "804e9da1-c45e-4f27-a983-f8b35fc7e726"
       }
     ],
-    "UserCreateDate": 1795718003.48,
-    "UserLastModifiedDate": 1795718003.48,
+    "UserCreateDate": 1796313397.346,
+    "UserLastModifiedDate": 1796313397.346,
     "Enabled": true,
     "UserStatus": "FORCE_CHANGE_PASSWORD"
   }
@@ -273,9 +273,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.InitiateAuth
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 149
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AuthFlow": "USER_PASSWORD_AUTH",
@@ -283,7 +283,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
     "USERNAME": "ada@example.com",
     "PASSWORD": "<redacted>"
   },
-  "ClientId": "447520a5b6d246f5ba960af563"
+  "ClientId": "bc9824f6aa8844daa75b6976f8"
 }
 ```
 
@@ -292,17 +292,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7645ea71-2132-48d1-aa36-d5d125914b0c
+x-amzn-requestid: dbe5d119-97f7-41b1-afc8-9c609eceb027
 content-length: 624
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "ChallengeName": "NEW_PASSWORD_REQUIRED",
   "Session": "<redacted>",
   "ChallengeParameters": {
-    "userAttributes": "{\"email\":\"ada@example.com\",\"email_verified\":\"true\"}",
     "requiredAttributes": "[]",
-    "USER_ID_FOR_SRP": "8436801b-50b9-41ec-a3f0-118eb00c8897"
+    "userAttributes": "{\"email\":\"ada@example.com\",\"email_verified\":\"true\"}",
+    "USER_ID_FOR_SRP": "804e9da1-c45e-4f27-a983-f8b35fc7e726"
   }
 }
 ```
@@ -318,12 +318,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.RespondToAuthChallenge
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 567
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "ClientId": "447520a5b6d246f5ba960af563",
+  "ClientId": "bc9824f6aa8844daa75b6976f8",
   "ChallengeName": "NEW_PASSWORD_REQUIRED",
   "Session": "<redacted>",
   "ChallengeResponses": {
@@ -338,9 +338,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ce4162a6-5987-4615-8a1d-cd7586b70a06
+x-amzn-requestid: 3bea2376-09e9-48b3-a635-1a66cf796e2d
 content-length: 3506
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "ChallengeParameters": {},
@@ -365,12 +365,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminSetUserPassword
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "UserPoolId": "us-east-1_54b513520",
+  "UserPoolId": "us-east-1_eaa80d7e3",
   "Username": "ada@example.com",
   "Password": "<redacted>",
   "Permanent": true
@@ -382,9 +382,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: cd4664b0-35b1-49ec-86ad-3a87ed9eaceb
+x-amzn-requestid: df1ee26b-d26f-4e24-8a5b-fe85db4ec3fd
 content-length: 2
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {}
 ```
@@ -400,9 +400,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.InitiateAuth
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 154
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AuthFlow": "USER_PASSWORD_AUTH",
@@ -410,7 +410,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
     "USERNAME": "ada@example.com",
     "PASSWORD": "<redacted>"
   },
-  "ClientId": "447520a5b6d246f5ba960af563"
+  "ClientId": "bc9824f6aa8844daa75b6976f8"
 }
 ```
 
@@ -419,9 +419,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f6ddf38b-7a74-45b5-b9d3-37d906f68511
+x-amzn-requestid: 39369a04-e109-42bc-afe8-eb28fa721b0d
 content-length: 3506
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "ChallengeParameters": {},
@@ -446,9 +446,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1006
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>"
@@ -460,12 +460,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 46deb47e-0993-4039-b23f-97c3f748a147
+x-amzn-requestid: 3fe3119d-81c2-451f-a6ac-9c03fafc6eb0
 content-length: 216
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
-  "Username": "8436801b-50b9-41ec-a3f0-118eb00c8897",
+  "Username": "804e9da1-c45e-4f27-a983-f8b35fc7e726",
   "UserAttributes": [
     {
       "Name": "email",
@@ -477,7 +477,7 @@ date: Thu, 26 Nov 2026 18:33:23 GMT
     },
     {
       "Name": "sub",
-      "Value": "8436801b-50b9-41ec-a3f0-118eb00c8897"
+      "Value": "804e9da1-c45e-4f27-a983-f8b35fc7e726"
     }
   ]
 }
@@ -494,9 +494,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.InitiateAuth
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 150
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AuthFlow": "USER_PASSWORD_AUTH",
@@ -504,7 +504,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
     "USERNAME": "ada@example.com",
     "PASSWORD": "<redacted>"
   },
-  "ClientId": "447520a5b6d246f5ba960af563"
+  "ClientId": "bc9824f6aa8844daa75b6976f8"
 }
 ```
 
@@ -514,9 +514,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: 5b5b775d-f726-4a3f-9491-6654f055eea3
+x-amzn-requestid: 9813a2c5-6cbd-4a7f-ac9a-d221c609c2f7
 content-length: 79
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -535,12 +535,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminGetUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "UserPoolId": "us-east-1_54b513520",
+  "UserPoolId": "us-east-1_eaa80d7e3",
   "Username": "ada@example.com"
 }
 ```
@@ -550,12 +550,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 8586b9b3-85e5-4396-b140-a83a1cceddf1
-content-length: 325
-date: Thu, 26 Nov 2026 18:33:23 GMT
+x-amzn-requestid: af182fb9-dc1c-46bc-8110-51447797b6ff
+content-length: 326
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
-  "Username": "8436801b-50b9-41ec-a3f0-118eb00c8897",
+  "Username": "804e9da1-c45e-4f27-a983-f8b35fc7e726",
   "UserAttributes": [
     {
       "Name": "email",
@@ -567,11 +567,11 @@ date: Thu, 26 Nov 2026 18:33:23 GMT
     },
     {
       "Name": "sub",
-      "Value": "8436801b-50b9-41ec-a3f0-118eb00c8897"
+      "Value": "804e9da1-c45e-4f27-a983-f8b35fc7e726"
     }
   ],
-  "UserCreateDate": 1795718003.48,
-  "UserLastModifiedDate": 1795718003.489,
+  "UserCreateDate": 1796313397.346,
+  "UserLastModifiedDate": 1796313397.353,
   "Enabled": true,
   "UserStatus": "CONFIRMED"
 }
@@ -588,12 +588,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteUserPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 36
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "UserPoolId": "us-east-1_54b513520"
+  "UserPoolId": "us-east-1_eaa80d7e3"
 }
 ```
 
@@ -602,9 +602,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 0e5539db-8fd1-4162-9e45-a1bb203f1934
+x-amzn-requestid: 08f79a30-4d4b-4ab6-ad88-f0c231759c47
 content-length: 2
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {}
 ```
@@ -624,9 +624,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AddCustomAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -639,10 +639,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 699d9eaf-572f-4fce-a54b-5f9705581fdc
+x-amzn-requestid: 9c6bb54a-d2d5-41e6-8db0-75596877893c
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -661,9 +661,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AddUserPoolClientSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -674,10 +674,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 90e81396-ea76-4caf-8d68-b1695c76ca4a
+x-amzn-requestid: 33ee6178-5d33-4f95-b016-8549784bf422
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -696,9 +696,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminAddUserToGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -710,10 +710,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 8fa2eb07-f3b0-4bef-8bb9-9dfa12cd60fe
+x-amzn-requestid: b86a0aa0-0c1d-4a7f-950c-32a104014662
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -732,9 +732,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminConfirmSignUp
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -745,10 +745,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f2dadc8c-90ba-4203-a1e3-cf9d93485eb5
+x-amzn-requestid: 83896b37-d34a-45eb-9b72-c809898c6732
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -767,9 +767,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminCreateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -780,10 +780,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 21810dc4-007a-4341-9a6b-de0592dfd1c9
+x-amzn-requestid: 9556d79c-1a17-4045-ab3c-ea86c481e760
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -802,9 +802,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminDeleteSoftwareToken
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -815,10 +815,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7927e0dc-6f5e-4cf5-b6d7-269e688c0bb5
+x-amzn-requestid: 7eacd15c-e1fb-4083-8917-4c06be29bcfa
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -837,9 +837,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminDeleteUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -850,10 +850,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: da522f59-d3e3-4432-b768-18c991e2e509
+x-amzn-requestid: 6462d52c-2c65-4987-a077-04fe14da83dc
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -872,9 +872,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminDeleteUserAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -888,10 +888,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 548006be-e508-4e9a-935c-efd122c275f3
+x-amzn-requestid: b2ae6249-31b3-4fcf-b9f9-3cb2b40e378e
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -910,9 +910,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminDisableProviderForUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 34
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -924,9 +924,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: InvalidParameterException:
-x-amzn-requestid: 7ec4b4b1-0427-46d1-bacb-971b2391448b
+x-amzn-requestid: 9000040a-11a0-40bb-b7c4-e9b30f6437e0
 content-length: 90
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -945,9 +945,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminDisableUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -958,10 +958,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 98b64987-58d6-45d5-aec5-2f5ffde9d5a9
+x-amzn-requestid: 3419c572-fdf8-44bd-86a1-0d996f2fbc6e
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -980,9 +980,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminEnableUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -993,10 +993,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 37adfcc6-cf75-4f35-a874-125d4f4db43e
+x-amzn-requestid: 7e3c0352-172f-4cb8-9abb-669f70a2fa2f
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1015,9 +1015,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminForgetDevice
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1029,10 +1029,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 6ecaee0d-f440-40d8-bcd5-6d6130854e15
+x-amzn-requestid: 4c3598bd-7d4f-4505-826e-456891483000
 x-amzn-errortype: InvalidParameterException:
 content-length: 340
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1051,9 +1051,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminGetDevice
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DeviceKey": "example",
@@ -1065,10 +1065,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7c4c2db9-f3cd-4428-beac-7d9b11a2c570
+x-amzn-requestid: f24c4d46-5ca8-4464-a287-7b71f3b151a3
 x-amzn-errortype: InvalidParameterException:
 content-length: 340
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1087,9 +1087,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminGetUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1100,10 +1100,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: df09fad5-cfab-4f5b-8b87-e41ae11ecb6c
+x-amzn-requestid: 96266026-e972-4389-b094-89eb8352d2e3
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1122,9 +1122,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminGetUserAuthFactors
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1135,10 +1135,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f268b68f-c8d0-4843-b737-0b61f01dfea7
+x-amzn-requestid: 8c0943cd-ed64-455c-b485-d28f6a8b86c5
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1157,9 +1157,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminInitiateAuth
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1171,10 +1171,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 1276f935-5d26-46bb-81f3-911bcbe1cd71
+x-amzn-requestid: c21a225c-23bc-47e6-ade0-049aef2f7d10
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1193,9 +1193,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminLinkProviderForUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1208,9 +1208,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: InvalidParameterException:
-x-amzn-requestid: c9005895-52a4-445b-b4fe-97345bc39173
+x-amzn-requestid: a10c647a-54fa-4ce0-99de-0347720ad438
 content-length: 90
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1229,9 +1229,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminListDevices
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1242,10 +1242,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: b249a4a6-32ff-44ef-949f-86254891d6a5
+x-amzn-requestid: 3e083ff6-a64e-4653-aa51-46b8a934188d
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1264,9 +1264,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminListGroupsForUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Username": "example",
@@ -1277,10 +1277,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 9c2520a1-6d18-4193-823c-933f2606121d
+x-amzn-requestid: 7c0ccc0a-6734-43a8-821c-dbe750d5b6e5
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1299,9 +1299,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminListUserAuthEvents
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1312,10 +1312,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f19dd093-617d-47c5-bffe-be968db82d36
+x-amzn-requestid: 09c1edf6-1862-4148-a14b-649b9e1ad4d8
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1334,9 +1334,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminRemoveUserFromGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1348,10 +1348,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4131684c-46dd-48f1-ba2b-1d0dd7d5860a
+x-amzn-requestid: 6e4ddcf7-a726-4ecb-9d3d-c6fa1836d7f9
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1370,9 +1370,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminResetUserPassword
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1383,10 +1383,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: e9945f37-28b9-4677-966b-2e5162ed3a26
+x-amzn-requestid: f9f9a08e-a879-4a76-9a32-2c0e27d00b37
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1405,9 +1405,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminRespondToAuthChallenge
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1419,10 +1419,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5ff5eaed-b627-4f86-83df-ffef6069ed69
+x-amzn-requestid: 85a67f5d-a929-4aa2-944d-1bc9cf7d0ea5
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1441,9 +1441,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminSetUserMFAPreference
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Username": "example",
@@ -1454,10 +1454,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 0da71bcc-eb48-47fc-af4a-24487c760195
+x-amzn-requestid: 8eb19764-69f9-4ca4-82ed-5326e94c03fc
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1476,9 +1476,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminSetUserPassword
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1490,10 +1490,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: af528c7c-bf88-4318-9a7d-439c7d8605ef
+x-amzn-requestid: df303936-5af3-432e-9839-069cf71d62c6
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1512,9 +1512,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminSetUserSettings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1528,10 +1528,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 55a38c62-c963-46ec-bb5d-9447eba1a7c8
+x-amzn-requestid: 1516a38b-74b4-461f-a15a-677ddba5e74a
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1550,9 +1550,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminUpdateAuthEventFeedback
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 89
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1565,10 +1565,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 2eb7ed65-c30b-4bc1-affc-b642fd1f032b
+x-amzn-requestid: b54d9c0b-e2b1-4150-9afc-f03b4bb62488
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1587,9 +1587,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminUpdateDeviceStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1601,10 +1601,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: e2d3a569-9e73-4693-9bc5-4fd886b1bbc7
+x-amzn-requestid: 384ed75b-6c11-4d54-8ce5-4d93ede13235
 x-amzn-errortype: InvalidParameterException:
 content-length: 340
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1623,9 +1623,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminUpdateUserAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1641,10 +1641,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4553c09c-8844-47a7-8b48-c3fcdce6593a
+x-amzn-requestid: d0cbd7ec-87c0-44b8-89ce-a8485a79484f
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1663,9 +1663,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AdminUserGlobalSignOut
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1676,10 +1676,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: a3cbfbda-a25d-42fc-ab51-b5c44b448356
+x-amzn-requestid: c4f577a1-56e3-495f-9fc6-2a74cac5b420
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1698,9 +1698,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.AssociateSoftwareToken
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1709,9 +1709,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: f5655983-0391-4d7d-acb1-696b455282bf
+x-amzn-requestid: 3ed84a4a-6bfd-4ddb-8bbd-2ce738feebd4
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -1730,9 +1730,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ChangePassword
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
-Content-Length: 1035
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+X-Amz-Date: 20261203T155637Z
+Content-Length: 1047
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ProposedPassword": "<redacted>",
@@ -1744,9 +1744,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: b7e0f1a2-d4f8-4cb6-9f2e-00426ca70b39
+x-amzn-requestid: 9410c5b4-04da-4311-ad3b-b23d805b8de9
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -1765,9 +1765,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CompleteWebAuthnRegistration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1022
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>",
@@ -1779,9 +1779,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: 6706ee66-f5df-4310-acf9-de1ee18b7ea9
+x-amzn-requestid: 7372d9a1-2c73-4a99-b81f-f9f730d7a5e9
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -1800,9 +1800,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ConfirmDevice
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1028
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>",
@@ -1813,10 +1813,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 058f1599-baa5-45fe-80dd-43db9b3afb56
+x-amzn-requestid: 3d9f6d39-991e-4bf3-8ae5-f232de2cf103
 x-amzn-errortype: InvalidParameterException:
 content-length: 207
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1835,9 +1835,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ConfirmForgotPassword
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 105
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClientId": "example",
@@ -1851,9 +1851,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException:
-x-amzn-requestid: 3574e23d-3498-43ef-9c1f-87e133e5b80e
+x-amzn-requestid: 93c78a44-c522-41e3-bc83-601b4993b5fe
 content-length: 92
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1872,9 +1872,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ConfirmSignUp
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClientId": "example",
@@ -1887,9 +1887,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException:
-x-amzn-requestid: 44c3bc67-9353-419c-bfda-d7ccfdc63fc9
+x-amzn-requestid: 8d0b4a61-9330-486b-88e1-efcde60a374c
 content-length: 92
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1908,9 +1908,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "GroupName": "example",
@@ -1921,10 +1921,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 1af0afc9-c8ea-4d31-a151-e9b773019bc1
+x-amzn-requestid: 79fdbf12-dd20-42b5-a8f0-b486c59b2f57
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1943,9 +1943,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateIdentityProvider
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 107
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1960,10 +1960,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 25f0b147-86f2-4146-8416-f812e727239a
+x-amzn-requestid: 1cf1d632-977e-4b9b-8688-8267d63cba9c
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1982,9 +1982,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateManagedLoginBranding
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -1995,10 +1995,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: a1f3bfd4-d8d1-43d0-ad4b-b19043a4391e
+x-amzn-requestid: cd0f0c65-01b0-49ce-8b76-0787be95d462
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2017,9 +2017,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateResourceServer
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2031,10 +2031,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4c78883c-06f9-4901-a827-ecdb4d8486de
+x-amzn-requestid: 5f819ed8-5609-41e5-8943-3968c50b7c75
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2053,9 +2053,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateTerms
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 109
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2069,10 +2069,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c86250ec-1057-4ffd-962b-f857701ca9ed
+x-amzn-requestid: 9136ed37-a00c-4c44-bd75-5b4dec9cd7ba
 x-amzn-errortype: InvalidParameterException:
 content-length: 353
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2091,9 +2091,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateUserImportJob
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 141
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "JobName": "example",
@@ -2105,10 +2105,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ed943e1a-b828-44d0-8d49-b147b3014a3b
+x-amzn-requestid: 50906e9c-ed11-4c6c-ad43-dcb93b352ab0
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2127,9 +2127,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateUserPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "PoolName": "example"
@@ -2139,13 +2139,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 71b66eff-b8b9-4661-bb27-e1b49b528c06
-content-length: 4753
-date: Thu, 26 Nov 2026 18:33:23 GMT
+x-amzn-requestid: 40b5bda6-1cfc-4e1d-ae41-2c4ce8389a10
+content-length: 4751
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "UserPool": {
-    "Id": "us-east-1_e921068cb",
+    "Id": "us-east-1_88190a93e",
     "Name": "example",
     "Policies": {
       "PasswordPolicy": {
@@ -2177,9 +2177,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateUserPoolClient
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2190,10 +2190,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 25b5bba1-edb2-4373-ad2a-7b2d488bd3d6
+x-amzn-requestid: c4095355-294e-4a6a-b2b0-ab7c6f0ae9e6
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2212,9 +2212,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateUserPoolDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Domain": "example",
@@ -2225,10 +2225,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: efb4645a-8405-48a3-ae26-27b8d55ebc11
+x-amzn-requestid: 77acdf4c-3091-49d0-a80e-c0e72892af70
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2247,9 +2247,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.CreateUserPoolReplica
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2260,10 +2260,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 8b17949b-21d1-4f76-8078-5a0de1b5e7b0
+x-amzn-requestid: e409b716-d312-4bcd-be15-938e927a511a
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2282,9 +2282,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "GroupName": "example",
@@ -2295,10 +2295,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 52c8c6d1-931c-4faa-974d-3e59bc085de9
+x-amzn-requestid: fa9764b2-bb65-400a-9909-ec742c696a7c
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2317,9 +2317,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteIdentityProvider
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2330,10 +2330,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5be40c62-f501-42e5-9e2b-b08e41970f01
+x-amzn-requestid: c412420d-e2ed-4500-87a1-684dd09af9d4
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2352,9 +2352,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteManagedLoginBranding
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ManagedLoginBrandingId": "example",
@@ -2365,10 +2365,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 2086f58a-d3b1-48d3-83a2-452abe711fd0
+x-amzn-requestid: 150f0d04-dea9-4d48-8f90-0667e0195ba7
 x-amzn-errortype: InvalidParameterException:
 content-length: 421
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2387,9 +2387,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteResourceServer
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2400,10 +2400,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ba628c23-2e78-4f86-9e99-a6cef39c0fbe
+x-amzn-requestid: 010f2311-7257-4be0-bffb-f34ca291a2fc
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2422,9 +2422,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteTerms
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TermsId": "example",
@@ -2435,10 +2435,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 6eed3b0d-e1b5-4209-90d6-4fe5261a5454
+x-amzn-requestid: f54cc42a-c8e3-456a-8281-1b0b4a0b826e
 x-amzn-errortype: InvalidParameterException:
 content-length: 408
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2457,9 +2457,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1006
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>"
@@ -2470,9 +2470,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: 4eabafba-4765-44e6-994e-c8c7feab7172
+x-amzn-requestid: 8724624c-093d-4def-965a-c933974b5345
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -2491,9 +2491,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteUserAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1039
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserAttributeNames": [
@@ -2507,9 +2507,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: 311d25b5-eb2d-487e-826e-b84f90629828
+x-amzn-requestid: 0cf90e27-7dd3-49c5-8cdb-1e54e9aa56ce
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -2528,9 +2528,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteUserPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -2540,10 +2540,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d5088445-d0bc-48c8-9a89-6306b94a19b2
+x-amzn-requestid: a8f31993-d922-448d-8d6a-3e09639aa25c
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2562,9 +2562,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteUserPoolClient
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2575,10 +2575,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 54cd1f14-43fa-456a-845f-96dadf031bd5
+x-amzn-requestid: b523780e-9365-434f-b605-115d2f2ff33c
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2597,9 +2597,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteUserPoolClientSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2611,10 +2611,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 8938b461-b0b8-423f-8ce7-ff1a4997a08d
+x-amzn-requestid: 6f3f0a3e-6857-406c-9763-39f9ef5376a7
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2633,9 +2633,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteUserPoolDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Domain": "example",
@@ -2646,10 +2646,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d6f14160-4c45-4ec1-b27d-4b7d60f1868b
+x-amzn-requestid: 3905ce4b-076f-4a82-8790-ee5c866946d8
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2668,9 +2668,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteUserPoolReplica
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2681,10 +2681,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: e6fee0ab-7429-4c18-8424-f1b5413c001c
+x-amzn-requestid: 2c624e07-1a0d-4ba0-8a8c-8335e3d4d9b6
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2703,9 +2703,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DeleteWebAuthnCredential
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1031
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>",
@@ -2717,9 +2717,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: d406b6c5-4586-4343-914d-a43328e83aa1
+x-amzn-requestid: aa6fa550-a237-4567-b053-740fc063d18e
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -2738,9 +2738,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeIdentityProvider
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2751,10 +2751,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f434cba2-526f-40fa-9eda-015ac0181fdc
+x-amzn-requestid: efdda396-a542-43c9-acfd-85406d4353ce
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2773,9 +2773,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeManagedLoginBranding
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2786,10 +2786,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5393dcba-4db1-486a-8caf-2cbcb16e1d30
+x-amzn-requestid: 714bae94-22e5-49e9-9964-ebbdd358532c
 x-amzn-errortype: InvalidParameterException:
 content-length: 421
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2808,9 +2808,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeManagedLoginBrandingByClient
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2821,10 +2821,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 9777c822-055c-4de4-96b8-098d4d27f245
+x-amzn-requestid: c71be6ee-5438-43cd-98e5-74c8c3c542df
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2843,9 +2843,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeResourceServer
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2856,10 +2856,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c208885e-f4d9-4917-be1e-9f2ce1d4c96b
+x-amzn-requestid: de445566-12e3-4aac-b327-e654214a1b72
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2878,9 +2878,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeRiskConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -2890,10 +2890,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: e691426d-21b1-4458-b2b2-b8f6945d1f84
+x-amzn-requestid: eca5ec0f-9ce2-49e3-80f0-bf074ccbdd8b
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2912,9 +2912,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeTerms
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TermsId": "example",
@@ -2925,10 +2925,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 98555573-9b76-4e5c-b40d-8dabefc2365b
+x-amzn-requestid: 9e0f71cd-33c3-46d3-8ae2-dc2ddeeb562a
 x-amzn-errortype: InvalidParameterException:
 content-length: 408
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2947,9 +2947,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeTermsByClient
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClientId": "example",
@@ -2961,10 +2961,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: bebe4ebd-40dc-41c0-be8c-fe9c827fa623
+x-amzn-requestid: 6e428647-7b9c-4888-be13-23230fa7c92a
 x-amzn-errortype: InvalidParameterException:
 content-length: 353
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2983,9 +2983,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeUserImportJob
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -2996,10 +2996,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7db71e72-9f55-46a4-b1a1-e222ff0bdc96
+x-amzn-requestid: 6abd1e56-dc68-4390-a242-106e3ebcefde
 x-amzn-errortype: InvalidParameterException:
 content-length: 338
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3018,9 +3018,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeUserPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -3030,10 +3030,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 78e3d811-34e2-423c-a549-b898b5c6e4e5
+x-amzn-requestid: fdb3e70c-1b09-4b35-b5d4-f08ea5dcc2b7
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3052,9 +3052,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeUserPoolClient
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -3065,10 +3065,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 9cf841f8-13b7-4779-9f15-12cc8aaceca5
+x-amzn-requestid: a135c860-731e-4f07-9bba-54ad01f4aa9a
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3087,9 +3087,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.DescribeUserPoolDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Domain": "example"
@@ -3099,9 +3099,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: fa73211d-ce5b-4f8b-b726-40f3cfd12241
+x-amzn-requestid: 15f6e1b4-4885-4c22-bf7e-ea1f48443028
 content-length: 24
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "DomainDescription": {}
@@ -3119,9 +3119,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ForgetDevice
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DeviceKey": "example"
@@ -3131,10 +3131,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4d44c6fa-8223-4878-aa8c-fc55d1c2baa4
+x-amzn-requestid: 4776b1e3-0139-4919-9b5b-eaa661a79379
 x-amzn-errortype: InvalidParameterException:
 content-length: 207
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3153,9 +3153,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ForgotPassword
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClientId": "example",
@@ -3167,9 +3167,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException:
-x-amzn-requestid: 3eb08085-02f4-4f84-a0fc-72e359de713e
+x-amzn-requestid: 16ae3451-eaeb-4948-9b95-95f444554efc
 content-length: 92
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3188,9 +3188,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetCSVHeader
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -3200,10 +3200,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c63afc81-b0be-46ba-ab4c-732ad8d8e883
+x-amzn-requestid: fd5a5276-2f47-46fd-b6e1-e39ba31cd2e5
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3222,9 +3222,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetClientToken
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClientId": "example",
@@ -3236,9 +3236,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException:
-x-amzn-requestid: 66e8bd6d-25cb-4879-bdb7-f0f48d295ce3
+x-amzn-requestid: 6c7cde1a-d0cb-48c1-b3ad-e6ecd49efe24
 content-length: 91
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3257,9 +3257,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetDevice
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DeviceKey": "example"
@@ -3269,10 +3269,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3575d025-c188-493b-b6c5-6c8d569f0e4e
+x-amzn-requestid: 137af04e-d6da-4698-9d39-a56719a5d01c
 x-amzn-errortype: InvalidParameterException:
 content-length: 207
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3291,9 +3291,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "GroupName": "example",
@@ -3304,10 +3304,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5366c5fc-9319-41ed-9c8f-1a25fc77b49a
+x-amzn-requestid: df2aa1d1-6476-4639-a976-ec78c06a7280
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3326,9 +3326,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetIdentityProviderByIdentifier
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -3339,10 +3339,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 58521218-0f7f-4967-868a-e7c67a726826
+x-amzn-requestid: 7a5b2631-dbcf-4c5b-b4a4-a71c99927b08
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3361,9 +3361,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetLogDeliveryConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -3373,10 +3373,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 963a2b3f-b5e5-4a7b-bc0e-68b3735eb62b
+x-amzn-requestid: fdd755df-5e1a-4244-8662-0b34a7a8db9e
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3395,9 +3395,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetProvisionedLimit
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "LimitDefinition": {
@@ -3413,9 +3413,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: InvalidParameterException:
-x-amzn-requestid: 02730be6-dde7-411d-b268-c8e28094deef
+x-amzn-requestid: e08bbe59-4c24-42bb-9f01-d65d83c1d8e4
 content-length: 152
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3434,9 +3434,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetSigningCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -3446,10 +3446,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7e17fff9-524b-4141-83e9-e0c91ef7f755
+x-amzn-requestid: 95b97319-bbad-4b31-93a4-f55ef7808de5
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3468,9 +3468,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetTokensFromRefreshToken
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1425
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RefreshToken": "<redacted>",
@@ -3482,9 +3482,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException:
-x-amzn-requestid: df889a70-3c8f-45a2-940a-7681180c0ea1
+x-amzn-requestid: 40e3a595-277f-49ae-8cf0-e45926ec5e81
 content-length: 91
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3503,9 +3503,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetUICustomization
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -3515,10 +3515,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 6b983fd4-c62f-4ab3-853a-16122d063def
+x-amzn-requestid: 4d2c55c9-bdf1-48d1-ab9c-0cd267171ff5
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3537,9 +3537,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1006
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>"
@@ -3550,9 +3550,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: ce5dc8fb-e277-4e76-914d-c1c444629230
+x-amzn-requestid: 490bdbad-43f5-4701-aa32-fedae34b07e4
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -3571,9 +3571,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetUserAttributeVerificationCode
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1032
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>",
@@ -3585,9 +3585,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: cea0ee21-4a26-400f-bc9b-7e7ab1a8cb20
+x-amzn-requestid: 0a03c7b1-b161-44cf-9f16-f3806215581b
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -3606,9 +3606,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetUserAuthFactors
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1006
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>"
@@ -3619,9 +3619,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: bc352de7-3e8e-41cc-bf77-6f1ae32990e1
+x-amzn-requestid: 601602a7-23cb-4063-805a-af04cb2cac13
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -3640,9 +3640,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GetUserPoolMfaConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -3652,10 +3652,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 8cb37e62-945b-447e-84bc-40a98e41d761
+x-amzn-requestid: 23c20de7-4ee0-4d2e-86f7-b0b1483700a6
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3674,9 +3674,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.GlobalSignOut
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1006
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>"
@@ -3687,9 +3687,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: 85b65e04-273c-4ff4-9e35-12368520c749
+x-amzn-requestid: 51e43540-853b-46aa-8aed-44f4dccc0adc
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -3710,9 +3710,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.InitiateAuth
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AuthFlow": "USER_SRP_AUTH",
@@ -3724,9 +3724,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: InvalidParameterException:
-x-amzn-requestid: d28e69ad-c9c7-4ae2-9043-2a3d0e185a5f
+x-amzn-requestid: 6df9dcd6-6dde-4d11-9201-5aa73c145132
 content-length: 86
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3745,9 +3745,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListDevices
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1006
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>"
@@ -3758,9 +3758,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: 95650d68-09c7-4a16-9ac2-5db8d7935ea5
+x-amzn-requestid: 896c9a92-5b21-4126-ac87-1b56ac853c5c
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -3779,9 +3779,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -3791,10 +3791,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 317d185d-9cc7-4b7e-acf0-030e24fc6da6
+x-amzn-requestid: 748b3ade-46c0-407c-9b7f-444ec5c07821
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3813,9 +3813,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListIdentityProviders
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -3825,10 +3825,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 17bf3ff4-27c6-4382-b3a8-94cdb480f1a3
+x-amzn-requestid: 04662128-3a1c-48ae-a13e-6ea66f4939f2
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3847,9 +3847,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListResourceServers
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -3859,10 +3859,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: fe49289f-280d-4661-a379-5ea637d3c122
+x-amzn-requestid: 67d247b4-956a-4623-84c4-76dabcc48c6c
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3881,9 +3881,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:cognitoidentityprovider:us-east-1:000000000000:example/example"
@@ -3894,9 +3894,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: InvalidParameterException:
-x-amzn-requestid: b814b23b-e086-4d8a-88ed-d4fd6434384c
+x-amzn-requestid: a0d58223-830a-42b8-a89b-13782f00a2be
 content-length: 144
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3915,9 +3915,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListTerms
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -3927,10 +3927,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 570e61ab-0269-455b-8250-8c2db3b00199
+x-amzn-requestid: 3f2c9b76-5541-4441-a7d4-c285c3417e03
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3949,9 +3949,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListUserImportJobs
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 39
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -3962,10 +3962,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: bc99fbc8-8661-4077-b025-a58adc5235a4
+x-amzn-requestid: 94c253dd-7b48-4086-8ef5-dbb1d7063f28
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -3984,9 +3984,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListUserPoolClientSecrets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -3997,10 +3997,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 37bec9b0-e847-4d5f-a626-7e8d60ada2cb
+x-amzn-requestid: 8d9f7f53-19be-4ea5-afd2-68eb100c6018
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4019,9 +4019,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListUserPoolClients
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -4031,10 +4031,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 59db830b-e543-4466-ac7e-5a004a707abc
+x-amzn-requestid: 731919c4-c57d-4983-8659-04f53611f794
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4053,9 +4053,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListUserPoolReplicas
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -4065,10 +4065,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 88136ee6-8308-4e79-b790-710c48946ef5
+x-amzn-requestid: 23917dd1-fd74-456f-8aca-9909df19256e
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4087,9 +4087,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListUserPools
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 16
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "MaxResults": 1
@@ -4099,18 +4099,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 1a0fed41-4af5-488f-a1cd-a53fe711982c
-content-length: 174
-date: Thu, 26 Nov 2026 18:33:23 GMT
+x-amzn-requestid: 007c2db1-0da6-4da0-b362-d5a2b054cd1b
+content-length: 172
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "UserPools": [
     {
-      "Id": "us-east-1_e921068cb",
+      "Id": "us-east-1_88190a93e",
       "Name": "example",
       "LambdaConfig": {},
-      "LastModifiedDate": 1795718003.569,
-      "CreationDate": 1795718003.569,
+      "LastModifiedDate": 1796313397.42,
+      "CreationDate": 1796313397.42,
       "ReplicaRegions": [
         "us-east-1"
       ]
@@ -4130,9 +4130,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListUsers
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -4142,10 +4142,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 90a9189b-a004-4a03-9a4d-4d2e55298678
+x-amzn-requestid: 021bcbc1-40d8-4c9a-8827-c88915fe3edf
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4164,9 +4164,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListUsersInGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -4177,10 +4177,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 69c3b249-dded-41ee-aba8-cbc0ef9406c4
+x-amzn-requestid: c827e3b7-71b6-4d54-bf73-b42cc826394d
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4199,9 +4199,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ListWebAuthnCredentials
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1006
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>"
@@ -4212,9 +4212,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: cd3de558-de73-4837-9e3d-7e339832903d
+x-amzn-requestid: 36dd49e0-a51e-4088-963e-1d772083524d
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -4233,9 +4233,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.ResendConfirmationCode
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClientId": "example",
@@ -4247,9 +4247,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException:
-x-amzn-requestid: 3a162a13-c74c-4467-8c4c-30b4d5d439cd
+x-amzn-requestid: ff2a881d-5615-41c4-b7d3-bf0479440483
 content-length: 92
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -4268,9 +4268,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.RespondToAuthChallenge
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClientId": "example",
@@ -4282,9 +4282,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: InvalidParameterException:
-x-amzn-requestid: 44814015-02e7-4511-be10-8aedacf3239d
+x-amzn-requestid: be372556-fabb-4342-bc26-59b1eddf3a70
 content-length: 85
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4303,9 +4303,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.RevokeToken
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1029
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Token": "<redacted>",
@@ -4317,9 +4317,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: UnauthorizedException:
-x-amzn-requestid: 2de042b2-31ff-4cf6-af9f-7d47d4847250
+x-amzn-requestid: 6785f832-638e-47bd-87f4-4756b1725bde
 content-length: 65
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "UnauthorizedException",
@@ -4338,9 +4338,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.SetLogDeliveryConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 100
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -4356,10 +4356,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c6e32c00-b9ee-44db-b761-7a6ef9996777
+x-amzn-requestid: d6ba7da1-9303-4bf6-b7d3-3d4d749391e0
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4378,9 +4378,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.SetRiskConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -4390,10 +4390,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 191a0ead-54f3-44e4-abb2-3914c60c8c0a
+x-amzn-requestid: 01a8f696-90d4-4fac-9e36-704473ceb5e6
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4412,9 +4412,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.SetUICustomization
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -4424,10 +4424,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 83c03684-7f18-45bf-bb27-4d77829e5709
+x-amzn-requestid: ef8bfdf7-b74a-4d25-94de-1a5e766ed52b
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4446,9 +4446,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.SetUserMFAPreference
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1006
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>"
@@ -4459,9 +4459,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: 3a3bf856-d033-4bd7-92b4-61f10b0e6194
+x-amzn-requestid: d516f1ac-1758-43ff-beb6-f0a5cbd3a0f8
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -4480,9 +4480,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.SetUserPoolMfaConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -4492,10 +4492,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 0654e397-80c7-4107-8d56-816458a646fb
+x-amzn-requestid: 19434e14-6f7c-48cd-93d4-2630dbddd1d3
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4514,9 +4514,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.SetUserSettings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1024
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>",
@@ -4530,9 +4530,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: cf93d768-7171-4f01-a84b-7fc13764196b
+x-amzn-requestid: 16b1abc1-2395-4f77-8d1f-bf5d0623c382
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -4551,9 +4551,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.SignUp
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClientId": "example",
@@ -4565,9 +4565,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException:
-x-amzn-requestid: 6fa7dee9-8cce-4259-8c20-5072ba9bc0ee
+x-amzn-requestid: 70d63cf2-54d5-4b46-ac2a-2443c67fbb45
 content-length: 91
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -4586,9 +4586,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.StartUserImportJob
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -4599,10 +4599,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 9f69a612-9ddb-4c8b-b3fa-5082d0edbe22
+x-amzn-requestid: 9b3f8c58-93a5-4012-ae36-b065a96c00e0
 x-amzn-errortype: InvalidParameterException:
 content-length: 338
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4621,9 +4621,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.StartWebAuthnRegistration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1006
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>"
@@ -4634,9 +4634,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: 91cbe5c5-91a5-48c8-8d61-e6e6d0beea61
+x-amzn-requestid: 08fc67ea-ff6d-4ca0-b455-68f25f984702
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -4655,9 +4655,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.StopUserImportJob
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -4668,10 +4668,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 29a6ef8b-b7dd-4599-8790-fb0521aa93f4
+x-amzn-requestid: 4159254d-6ee1-4af9-af08-dcab3aeb3ce9
 x-amzn-errortype: InvalidParameterException:
 content-length: 338
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4690,9 +4690,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 113
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:cognitoidentityprovider:us-east-1:000000000000:example/example",
@@ -4706,9 +4706,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: InvalidParameterException:
-x-amzn-requestid: a4ee0ea7-644d-44ff-8d83-e4890fab8655
+x-amzn-requestid: cefdec17-3adc-4df2-bc68-dc7120c53de9
 content-length: 144
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4727,9 +4727,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 110
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:cognitoidentityprovider:us-east-1:000000000000:example/example",
@@ -4743,9 +4743,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: InvalidParameterException:
-x-amzn-requestid: 0657251a-5f2a-4a6a-bb83-4ab4c83fdca9
+x-amzn-requestid: c93b320a-9742-42c7-8707-c85484221ac7
 content-length: 144
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4764,9 +4764,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateAuthEventFeedback
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -4780,10 +4780,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 071ee92e-08cc-4cbb-82ee-dfc0a50480ec
+x-amzn-requestid: a23745c0-cbc2-4685-a7fe-058eb0792113
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4802,9 +4802,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateDeviceStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1028
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>",
@@ -4815,10 +4815,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4c0fc084-71e8-4e4b-8600-b2efe5eb36a3
+x-amzn-requestid: 93e027f6-c196-4b5f-b590-4ea4f2883661
 x-amzn-errortype: InvalidParameterException:
 content-length: 207
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4837,9 +4837,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "GroupName": "example",
@@ -4850,10 +4850,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: fe4aa768-91c4-46f7-a254-1cdfc11d628f
+x-amzn-requestid: 74bd78cb-a9e5-4468-b1c7-52ea43d5f3ba
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4872,9 +4872,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateIdentityProvider
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -4885,10 +4885,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 9eadb287-51dd-4e24-aeae-cc3829961c96
+x-amzn-requestid: 9a438324-4baa-4e32-82e0-c082c16f7b7a
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4907,9 +4907,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateManagedLoginBranding
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -4918,9 +4918,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: InvalidParameterException:
-x-amzn-requestid: 49183679-af2e-4e7c-851f-3b9f7e714d49
+x-amzn-requestid: e1b7bce9-d76c-4eb1-8957-8aea5d7153b4
 content-length: 88
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4939,9 +4939,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateProvisionedLimit
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "LimitDefinition": {
@@ -4958,9 +4958,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: InvalidParameterException:
-x-amzn-requestid: 79a21361-250f-4623-927c-03f31900934b
+x-amzn-requestid: db65896d-dec5-48fb-ad62-1478944dd139
 content-length: 152
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -4979,9 +4979,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateResourceServer
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -4993,10 +4993,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 99745ed8-aa7b-435b-b256-72526b5a21e7
+x-amzn-requestid: c700daef-fd0b-4b19-b0aa-013d54943df3
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -5015,9 +5015,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateTerms
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TermsId": "example",
@@ -5028,10 +5028,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7b8ad937-59a2-4fef-ad80-5ef115e67724
+x-amzn-requestid: f36033f4-9acb-42d2-9f7b-280fdc500430
 x-amzn-errortype: InvalidParameterException:
 content-length: 408
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -5050,9 +5050,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateUserAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1044
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserAttributes": [
@@ -5068,9 +5068,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: beb84dbb-b5f9-4282-824b-b1c8ea5dc79d
+x-amzn-requestid: f482af7d-e7ed-41fa-b9f3-464f7a798902
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -5089,9 +5089,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateUserPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example"
@@ -5101,10 +5101,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d29b061b-ad22-4ca5-8e02-7026e2955aaf
+x-amzn-requestid: 844f787a-805f-42ea-95a9-2a26ce4bbd26
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -5123,9 +5123,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateUserPoolClient
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -5136,10 +5136,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 9774cf2b-b83d-413f-9bab-b4564200c8bb
+x-amzn-requestid: 51538be3-88f4-44bd-8be5-66fd12a7bd4d
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -5158,9 +5158,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateUserPoolDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Domain": "example",
@@ -5171,10 +5171,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3852cd37-5970-4dc5-aba6-bba757ddffda
+x-amzn-requestid: 2c958643-614f-43a3-b1d6-18ad06d0daed
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -5193,9 +5193,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.UpdateUserPoolReplica
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserPoolId": "example",
@@ -5207,10 +5207,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7bd894ae-b62e-4949-bc18-81ba68851eb0
+x-amzn-requestid: 349e4a4c-0f2c-4cc6-b5cb-90bf0aacfe2d
 x-amzn-errortype: InvalidParameterException:
 content-length: 210
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -5229,9 +5229,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.VerifySoftwareToken
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 21
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserCode": "100000"
@@ -5242,9 +5242,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: 3e0fed99-9f94-42ef-b64a-cfed5b2b2e0e
+x-amzn-requestid: f9f3b157-d5f5-43fa-8375-aa0857d4b36e
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",
@@ -5263,9 +5263,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityProviderService.VerifyUserAttribute
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183323Z
+X-Amz-Date: 20261203T155637Z
 Content-Length: 1049
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cognito-idp/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccessToken": "<redacted>",
@@ -5278,9 +5278,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/co
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: NotAuthorizedException:
-x-amzn-requestid: 962d10dc-ae93-43ca-ac04-15c9ee936f39
+x-amzn-requestid: 2f1b097b-b069-4442-b82d-ffb21e689d38
 content-length: 68
-date: Thu, 26 Nov 2026 18:33:23 GMT
+date: Thu, 03 Dec 2026 15:56:37 GMT
 
 {
   "__type": "NotAuthorizedException",

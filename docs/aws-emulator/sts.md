@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `sts`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `sts`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `GetCallerIdentity`:
 
@@ -39,9 +39,9 @@ Every request is signed with the emulator's credentials, which belong to IAM use
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetCallerIdentity
 &Version=2011-06-15
@@ -53,7 +53,7 @@ Action=GetCallerIdentity
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 371
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <GetCallerIdentityResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <GetCallerIdentityResult>
@@ -62,7 +62,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Arn>arn:aws:iam::000000000000:user/emulator</Arn>
   </GetCallerIdentityResult>
   <ResponseMetadata>
-    <RequestId>fdf8c6b8-9c78-4950-9f16-a948176fadde</RequestId>
+    <RequestId>3ea28b57-5fd8-48e6-b486-9ebbe5393584</RequestId>
   </ResponseMetadata>
 </GetCallerIdentityResponse>
 ```
@@ -77,9 +77,9 @@ Temporary credentials for the same user. The secret key and session token are re
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetSessionToken
 &Version=2011-06-15
@@ -92,21 +92,21 @@ Action=GetSessionToken
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1322
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <GetSessionTokenResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <GetSessionTokenResult>
     <Credentials xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
-      <AccessKeyId>EMULATORAS73WNJGKPIB</AccessKeyId>
+      <AccessKeyId>EMULATORASTLITZ2WDSR</AccessKeyId>
       <SecretAccessKey><redacted></SecretAccessKey>
       <SessionToken><redacted></SessionToken>
-      <Expiration>2026-11-26T18:45:52Z</Expiration>
+      <Expiration>2026-12-03T16:12:19Z</Expiration>
     </Credentials>
     <SessionTokenUtilization>17</SessionTokenUtilization>
     <SessionTokenSize>712</SessionTokenSize>
   </GetSessionTokenResult>
   <ResponseMetadata>
-    <RequestId>4a9891b4-d8a1-4ab1-a6de-aeae9d9dd32d</RequestId>
+    <RequestId>6fc2b382-fa2f-4e1c-8ee2-a8519d146163</RequestId>
   </ResponseMetadata>
 </GetSessionTokenResponse>
 ```
@@ -121,9 +121,9 @@ An IAM role whose trust policy lets principals of this account assume it.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 335
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateRole
 &Version=2010-05-08
@@ -136,8 +136,8 @@ Action=CreateRole
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 841
-date: Thu, 26 Nov 2026 18:30:52 GMT
+content-length: 868
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <CreateRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateRoleResult>
@@ -146,15 +146,15 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
       <RoleName>docs-demo-role</RoleName>
       <RoleId>AROAKWCHDRLOD744GNFOK</RoleId>
       <Arn>arn:aws:iam::000000000000:role/docs-demo-role</Arn>
-      <CreateDate>2026-11-26T18:30:52.133Z</CreateDate>
-      <AssumeRolePolicyDocument>%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22AWS%22%3A%22arn%3Aaws%3Aiam%3A%3A000000000000%3Aroot%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D</AssumeRolePolicyDocument>
+      <CreateDate>2026-12-03T15:57:19.844Z</CreateDate>
+      <AssumeRolePolicyDocument>%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Principal%22%3A%20%7B%22AWS%22%3A%20%22arn%3Aaws%3Aiam%3A%3A000000000000%3Aroot%22%7D%2C%20%22Action%22%3A%20%22sts%3AAssumeRole%22%7D%5D%7D</AssumeRolePolicyDocument>
       <MaxSessionDuration>3600</MaxSessionDuration>
       <Tags></Tags>
       <RoleLastUsed></RoleLastUsed>
     </Role>
   </CreateRoleResult>
   <ResponseMetadata>
-    <RequestId>8178d9a3-9a39-4ffe-8585-e8b6045dfe9f</RequestId>
+    <RequestId>3c6e05d1-9d2d-4074-9f6a-9dde3397cac4</RequestId>
   </ResponseMetadata>
 </CreateRoleResponse>
 ```
@@ -169,9 +169,9 @@ STS checks the role's trust policy and returns credentials for the role session,
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 148
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AssumeRole
 &Version=2011-06-15
@@ -186,15 +186,15 @@ Action=AssumeRole
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1511
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <AssumeRoleResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <AssumeRoleResult>
     <Credentials xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
-      <AccessKeyId>EMULATORASVYYK2CIMMO</AccessKeyId>
+      <AccessKeyId>EMULATORAS55XIVBOLDN</AccessKeyId>
       <SecretAccessKey><redacted></SecretAccessKey>
       <SessionToken><redacted></SessionToken>
-      <Expiration>2026-11-26T18:45:52Z</Expiration>
+      <Expiration>2026-12-03T16:12:19Z</Expiration>
     </Credentials>
     <AssumedRoleUser>
       <AssumedRoleId>AROAKWCHDRLOD744GNFOK:docs-demo</AssumedRoleId>
@@ -205,7 +205,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <SessionTokenSize>712</SessionTokenSize>
   </AssumeRoleResult>
   <ResponseMetadata>
-    <RequestId>d18f9403-d732-4385-9cd1-b6cc8ea935d1</RequestId>
+    <RequestId>173ecafe-352c-4bc8-b2ec-c62a1a836ea2</RequestId>
   </ResponseMetadata>
 </AssumeRoleResponse>
 ```
@@ -220,9 +220,9 @@ A role that does not exist is refused with 403 `AccessDenied`, as AWS does, so a
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 128
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AssumeRole
 &Version=2011-06-15
@@ -235,9 +235,9 @@ Action=AssumeRole
 ```http
 HTTP/1.1 403 Forbidden
 content-type: text/xml
-x-amzn-requestid: 748cb7a4-4c60-4a93-89cf-bc9fb542886c
+x-amzn-requestid: 841781a6-6174-42bd-a310-b1faa42e86dd
 content-length: 367
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <Error>
@@ -245,7 +245,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Code>AccessDenied</Code>
     <Message>User: arn:aws:iam::000000000000:user/emulator is not authorized to perform: sts:AssumeRole on resource: arn:aws:iam::000000000000:role/does-not-exist</Message>
   </Error>
-  <RequestId>748cb7a4-4c60-4a93-89cf-bc9fb542886c</RequestId>
+  <RequestId>841781a6-6174-42bd-a310-b1faa42e86dd</RequestId>
 </ErrorResponse>
 ```
 
@@ -259,9 +259,9 @@ Clean up.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteRole
 &Version=2010-05-08
@@ -274,12 +274,12 @@ Action=DeleteRole
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 224
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <DeleteRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteRoleResult></DeleteRoleResult>
   <ResponseMetadata>
-    <RequestId>9015dc6d-5374-4414-9402-6b5a363f8b89</RequestId>
+    <RequestId>40d3a497-7336-4136-8dbf-5f1cb0b9d580</RequestId>
   </ResponseMetadata>
 </DeleteRoleResponse>
 ```
@@ -298,9 +298,9 @@ Returns a set of temporary security credentials that you can use to access Amazo
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 131
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AssumeRole
 &Version=2011-06-15
@@ -311,9 +311,9 @@ Action=AssumeRole
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: cfe515ae-edc6-4413-920a-abc6a7e472c6
+x-amzn-requestid: 8dc781c3-92b6-4ebc-a7b3-a1e6fcc96eaa
 content-length: 368
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <Error>
@@ -321,7 +321,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Code>ValidationError</Code>
     <Message>RoleArn 'arn:aws:sts:us-east-1:000000000000:example/example' is not an IAM role ARN of the form arn:&lt;partition>:iam::&lt;account>:role/&lt;name></Message>
   </Error>
-  <RequestId>cfe515ae-edc6-4413-920a-abc6a7e472c6</RequestId>
+  <RequestId>8dc781c3-92b6-4ebc-a7b3-a1e6fcc96eaa</RequestId>
 </ErrorResponse>
 ```
 
@@ -335,9 +335,9 @@ Returns a set of temporary security credentials for users who have been authenti
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 213
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AssumeRoleWithSAML
 &Version=2011-06-15
@@ -349,9 +349,9 @@ Action=AssumeRoleWithSAML
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 09c4ae08-512e-4945-81b8-168a529d59e5
+x-amzn-requestid: 1430f322-391d-4f43-8aef-d62b3df8c26e
 content-length: 368
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <Error>
@@ -359,7 +359,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Code>ValidationError</Code>
     <Message>RoleArn 'arn:aws:sts:us-east-1:000000000000:example/example' is not an IAM role ARN of the form arn:&lt;partition>:iam::&lt;account>:role/&lt;name></Message>
   </Error>
-  <RequestId>09c4ae08-512e-4945-81b8-168a529d59e5</RequestId>
+  <RequestId>1430f322-391d-4f43-8aef-d62b3df8c26e</RequestId>
 </ErrorResponse>
 ```
 
@@ -373,9 +373,9 @@ Returns a set of temporary security credentials for users who have been authenti
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 171
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AssumeRoleWithWebIdentity
 &Version=2011-06-15
@@ -387,9 +387,9 @@ Action=AssumeRoleWithWebIdentity
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 96342659-1d45-46ce-952a-2d718cac74e6
+x-amzn-requestid: bf57500f-30f6-4220-850c-1d934143101a
 content-length: 320
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <Error>
@@ -397,7 +397,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Code>InvalidIdentityToken</Code>
     <Message>The ID Token provided is not a valid JWT. (You may see this error if you sent an Access Token)</Message>
   </Error>
-  <RequestId>96342659-1d45-46ce-952a-2d718cac74e6</RequestId>
+  <RequestId>bf57500f-30f6-4220-850c-1d934143101a</RequestId>
 </ErrorResponse>
 ```
 
@@ -411,9 +411,9 @@ Returns a set of short term credentials you can use to perform privileged tasks 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AssumeRoot
 &Version=2011-06-15
@@ -423,9 +423,9 @@ Action=AssumeRoot
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 67800246-55ce-40b8-8c6b-2cbbeced00dd
+x-amzn-requestid: be80458c-1db3-4e53-a8d4-fa23e94ca91a
 content-length: 304
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -434,7 +434,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value null at 'taskPolicyArn' failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>67800246-55ce-40b8-8c6b-2cbbeced00dd</RequestId>
+  <RequestId>be80458c-1db3-4e53-a8d4-fa23e94ca91a</RequestId>
 </ErrorResponse>
 ```
 
@@ -448,9 +448,9 @@ Decodes additional information about the authorization status of a request from 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DecodeAuthorizationMessage
 &Version=2011-06-15
@@ -460,9 +460,9 @@ Action=DecodeAuthorizationMessage
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b4eab68e-bf68-45ce-9917-2db7f0421030
+x-amzn-requestid: 90e9ea62-3a8c-4b8f-aaa4-756973cd45ae
 content-length: 287
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <Error>
@@ -470,7 +470,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Code>InvalidAuthorizationMessageException</Code>
     <Message>Message is not valid: [123, 22, -90, -90, 87]</Message>
   </Error>
-  <RequestId>b4eab68e-bf68-45ce-9917-2db7f0421030</RequestId>
+  <RequestId>90e9ea62-3a8c-4b8f-aaa4-756973cd45ae</RequestId>
 </ErrorResponse>
 ```
 
@@ -484,9 +484,9 @@ Returns the account identifier for the specified access key ID.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetAccessKeyInfo
 &Version=2011-06-15
@@ -496,9 +496,9 @@ Action=GetAccessKeyInfo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 7250c79f-c594-4809-b6f5-0b54b9f8c60b
+x-amzn-requestid: 77f15086-cc59-4367-99cd-18220c83ba26
 content-length: 248
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <Error>
@@ -506,7 +506,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Code>ValidationError</Code>
     <Message>Access key ID is not valid.</Message>
   </Error>
-  <RequestId>7250c79f-c594-4809-b6f5-0b54b9f8c60b</RequestId>
+  <RequestId>77f15086-cc59-4367-99cd-18220c83ba26</RequestId>
 </ErrorResponse>
 ```
 
@@ -520,9 +520,9 @@ Returns details about the IAM user or role whose credentials are used to call th
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetCallerIdentity
 &Version=2011-06-15
@@ -532,7 +532,7 @@ Action=GetCallerIdentity
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 371
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <GetCallerIdentityResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <GetCallerIdentityResult>
@@ -541,7 +541,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Arn>arn:aws:iam::000000000000:user/emulator</Arn>
   </GetCallerIdentityResult>
   <ResponseMetadata>
-    <RequestId>1f89ffd3-0fab-4f93-a365-8739f095d1c9</RequestId>
+    <RequestId>373dab7e-e8a7-455d-9bc1-0056e744228d</RequestId>
   </ResponseMetadata>
 </GetCallerIdentityResponse>
 ```
@@ -556,9 +556,9 @@ Exchanges a trade-in token for temporary Amazon Web Services credentials with th
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetDelegatedAccessToken
 &Version=2011-06-15
@@ -568,9 +568,9 @@ Action=GetDelegatedAccessToken
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e8a57fe7-5ce1-4cb0-afa2-558046fd0ab9
+x-amzn-requestid: b19ec6b0-4dce-4510-9d9f-f96bb66cd86b
 content-length: 243
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <Error>
@@ -578,7 +578,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Code>ValidationError</Code>
     <Message>Invalid trade-in token</Message>
   </Error>
-  <RequestId>e8a57fe7-5ce1-4cb0-afa2-558046fd0ab9</RequestId>
+  <RequestId>b19ec6b0-4dce-4510-9d9f-f96bb66cd86b</RequestId>
 </ErrorResponse>
 ```
 
@@ -592,9 +592,9 @@ Returns a set of temporary security credentials (consisting of an access key ID,
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetFederationToken
 &Version=2011-06-15
@@ -605,15 +605,15 @@ Action=GetFederationToken
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1517
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <GetFederationTokenResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <GetFederationTokenResult>
     <Credentials xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
-      <AccessKeyId>EMULATORASXRXCDPOB5C</AccessKeyId>
+      <AccessKeyId>EMULATORASMFTDTHGLNY</AccessKeyId>
       <SecretAccessKey><redacted></SecretAccessKey>
       <SessionToken><redacted></SessionToken>
-      <Expiration>2026-11-27T06:30:52Z</Expiration>
+      <Expiration>2026-12-04T03:57:19Z</Expiration>
     </Credentials>
     <FederatedUser>
       <FederatedUserId>000000000000:example</FederatedUserId>
@@ -624,7 +624,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <SessionTokenSize>712</SessionTokenSize>
   </GetFederationTokenResult>
   <ResponseMetadata>
-    <RequestId>f5fbb70e-1116-402a-a316-41f70ce9a364</RequestId>
+    <RequestId>1bef410e-7813-47eb-9368-baf1385c3455</RequestId>
   </ResponseMetadata>
 </GetFederationTokenResponse>
 ```
@@ -639,9 +639,9 @@ Returns a set of temporary credentials for an Amazon Web Services account or IAM
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetSessionToken
 &Version=2011-06-15
@@ -651,21 +651,21 @@ Action=GetSessionToken
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1322
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <GetSessionTokenResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <GetSessionTokenResult>
     <Credentials xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
-      <AccessKeyId>EMULATORASKRE5UZWO7V</AccessKeyId>
+      <AccessKeyId>EMULATORASXG7NPRPWNX</AccessKeyId>
       <SecretAccessKey><redacted></SecretAccessKey>
       <SessionToken><redacted></SessionToken>
-      <Expiration>2026-11-27T06:30:52Z</Expiration>
+      <Expiration>2026-12-04T03:57:19Z</Expiration>
     </Credentials>
     <SessionTokenUtilization>17</SessionTokenUtilization>
     <SessionTokenSize>712</SessionTokenSize>
   </GetSessionTokenResult>
   <ResponseMetadata>
-    <RequestId>63a66d8c-68b5-420e-ad52-4c14dea38dbf</RequestId>
+    <RequestId>445b4607-1b2b-4761-8cfe-2597bbce3d17</RequestId>
   </ResponseMetadata>
 </GetSessionTokenResponse>
 ```
@@ -680,9 +680,9 @@ Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Ser
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183052Z
+X-Amz-Date: 20261203T155719Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetWebIdentityToken
 &Version=2011-06-15
@@ -693,9 +693,9 @@ Action=GetWebIdentityToken
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a8d0f7ec-ca85-47e3-9faf-74801a07bc0b
+x-amzn-requestid: beb4df64-cea9-4aa7-9677-b14913703bf5
 content-length: 332
-date: Thu, 26 Nov 2026 18:30:52 GMT
+date: Thu, 03 Dec 2026 15:57:19 GMT
 
 <ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
   <Error>
@@ -703,7 +703,7 @@ date: Thu, 26 Nov 2026 18:30:52 GMT
     <Code>ValidationError</Code>
     <Message>Requested SigningAlgorithm is not supported. See the GetWebIdentityToken documentation for supported algorithms</Message>
   </Error>
-  <RequestId>a8d0f7ec-ca85-47e3-9faf-74801a07bc0b</RequestId>
+  <RequestId>beb4df64-cea9-4aa7-9677-b14913703bf5</RequestId>
 </ErrorResponse>
 ```
 

@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `iam`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `iam`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListUsers`:
 
@@ -39,9 +39,9 @@ IAM is global: the ARN has no Region. The user id starts with `AIDA`.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 108
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateUser
 &Version=2010-05-08
@@ -55,8 +55,8 @@ Action=CreateUser
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 542
-date: Thu, 26 Nov 2026 18:30:05 GMT
+content-length: 543
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <CreateUserResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateUserResult>
@@ -65,7 +65,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
       <UserName>docs-demo-user</UserName>
       <UserId>AIDABGXEQES5NRCCJJWAN</UserId>
       <Arn>arn:aws:iam::000000000000:user/docs-demo-user</Arn>
-      <CreateDate>2026-11-26T18:30:05.49Z</CreateDate>
+      <CreateDate>2026-12-03T15:57:12.724Z</CreateDate>
       <Tags>
         <member>
           <Key>team</Key>
@@ -75,7 +75,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     </User>
   </CreateUserResult>
   <ResponseMetadata>
-    <RequestId>ae14c80b-631e-43a3-9629-db98e193ce4c</RequestId>
+    <RequestId>64c068de-d82f-4237-a589-a30a1e5158b6</RequestId>
   </ResponseMetadata>
 </CreateUserResponse>
 ```
@@ -90,9 +90,9 @@ A customer managed policy, created at version `v1`.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 301
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreatePolicy
 &Version=2010-05-08
@@ -106,7 +106,7 @@ Action=CreatePolicy
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 735
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <CreatePolicyResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreatePolicyResult>
@@ -119,13 +119,13 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
       <AttachmentCount>0</AttachmentCount>
       <PermissionsBoundaryUsageCount>0</PermissionsBoundaryUsageCount>
       <IsAttachable>true</IsAttachable>
-      <CreateDate>2026-11-26T18:30:05.492Z</CreateDate>
-      <UpdateDate>2026-11-26T18:30:05.492Z</UpdateDate>
+      <CreateDate>2026-12-03T15:57:12.726Z</CreateDate>
+      <UpdateDate>2026-12-03T15:57:12.726Z</UpdateDate>
       <Tags></Tags>
     </Policy>
   </CreatePolicyResult>
   <ResponseMetadata>
-    <RequestId>333f0390-af6c-4f65-b604-0aee843769b9</RequestId>
+    <RequestId>0e9c3bf2-3308-4666-8306-669983de93ad</RequestId>
   </ResponseMetadata>
 </CreatePolicyResponse>
 ```
@@ -140,9 +140,9 @@ Attaching returns an empty result.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 136
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AttachUserPolicy
 &Version=2010-05-08
@@ -156,12 +156,12 @@ Action=AttachUserPolicy
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 248
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <AttachUserPolicyResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <AttachUserPolicyResult></AttachUserPolicyResult>
   <ResponseMetadata>
-    <RequestId>0e29dffc-4da5-4468-a438-a70c01e3d90b</RequestId>
+    <RequestId>c5114ce9-815e-4b6a-b53d-f4b0e03115e5</RequestId>
   </ResponseMetadata>
 </AttachUserPolicyResponse>
 ```
@@ -176,9 +176,9 @@ The attachment is visible on the user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListAttachedUserPolicies
 &Version=2010-05-08
@@ -191,7 +191,7 @@ Action=ListAttachedUserPolicies
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 525
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ListAttachedUserPoliciesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListAttachedUserPoliciesResult>
@@ -204,7 +204,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <IsTruncated>false</IsTruncated>
   </ListAttachedUserPoliciesResult>
   <ResponseMetadata>
-    <RequestId>5eb5a028-8ec5-4ebe-be82-86f070d198ef</RequestId>
+    <RequestId>fc3eefe1-0672-477d-80f5-0e5fd348061f</RequestId>
   </ResponseMetadata>
 </ListAttachedUserPoliciesResponse>
 ```
@@ -219,9 +219,9 @@ The secret access key is only ever returned here; it is redacted on this page.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateAccessKey
 &Version=2010-05-08
@@ -234,20 +234,20 @@ Action=CreateAccessKey
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 546
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <CreateAccessKeyResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateAccessKeyResult>
     <AccessKey xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
       <UserName>docs-demo-user</UserName>
-      <AccessKeyId>EMULATORAKXOBG24MQ4E</AccessKeyId>
+      <AccessKeyId>EMULATORAKJRQN7HZQ6G</AccessKeyId>
       <Status>Active</Status>
       <SecretAccessKey><redacted></SecretAccessKey>
-      <CreateDate>2026-11-26T18:30:05.495Z</CreateDate>
+      <CreateDate>2026-12-03T15:57:12.734Z</CreateDate>
     </AccessKey>
   </CreateAccessKeyResult>
   <ResponseMetadata>
-    <RequestId>a4dc0dbe-9e2c-4406-a598-78206465b9f8</RequestId>
+    <RequestId>2c474b26-03c2-4e53-9559-f44ae0908a32</RequestId>
   </ResponseMetadata>
 </CreateAccessKeyResponse>
 ```
@@ -262,9 +262,9 @@ A user that still has keys and policies cannot be deleted: 409 `DeleteConflict`.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteUser
 &Version=2010-05-08
@@ -276,9 +276,9 @@ Action=DeleteUser
 ```http
 HTTP/1.1 409 Conflict
 content-type: text/xml
-x-amzn-requestid: e633372b-a70f-4010-8d50-2b4aa660deac
+x-amzn-requestid: 0605272e-ed01-4857-9af9-ed7a0bd8be24
 content-length: 273
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -286,7 +286,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>DeleteConflict</Code>
     <Message>Cannot delete entity, must detach all policies first.</Message>
   </Error>
-  <RequestId>e633372b-a70f-4010-8d50-2b4aa660deac</RequestId>
+  <RequestId>0605272e-ed01-4857-9af9-ed7a0bd8be24</RequestId>
 </ErrorResponse>
 ```
 
@@ -300,14 +300,14 @@ Remove the key ...
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteAccessKey
 &Version=2010-05-08
 &UserName=docs-demo-user
-&AccessKeyId=EMULATORAKXOBG24MQ4E
+&AccessKeyId=EMULATORAKJRQN7HZQ6G
 ```
 
 **Response**
@@ -316,12 +316,12 @@ Action=DeleteAccessKey
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 244
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <DeleteAccessKeyResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteAccessKeyResult></DeleteAccessKeyResult>
   <ResponseMetadata>
-    <RequestId>9fa2dc3d-a42a-4dca-a77d-9fd6507c9003</RequestId>
+    <RequestId>a97bbeee-f762-4379-b902-bab837303c4e</RequestId>
   </ResponseMetadata>
 </DeleteAccessKeyResponse>
 ```
@@ -336,9 +336,9 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 136
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetachUserPolicy
 &Version=2010-05-08
@@ -352,12 +352,12 @@ Action=DetachUserPolicy
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 248
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <DetachUserPolicyResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DetachUserPolicyResult></DetachUserPolicyResult>
   <ResponseMetadata>
-    <RequestId>c6db1519-da52-4927-b443-7967fe9910e5</RequestId>
+    <RequestId>56e1c4b7-91af-44bb-8252-f281a4583d96</RequestId>
   </ResponseMetadata>
 </DetachUserPolicyResponse>
 ```
@@ -372,9 +372,9 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 108
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeletePolicy
 &Version=2010-05-08
@@ -387,12 +387,12 @@ Action=DeletePolicy
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 232
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <DeletePolicyResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeletePolicyResult></DeletePolicyResult>
   <ResponseMetadata>
-    <RequestId>45cd48e1-8d12-4524-b8ae-3c104f9464df</RequestId>
+    <RequestId>e231636a-5ab9-4604-8b95-e1515024fd0b</RequestId>
   </ResponseMetadata>
 </DeletePolicyResponse>
 ```
@@ -407,9 +407,9 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteUser
 &Version=2010-05-08
@@ -422,12 +422,12 @@ Action=DeleteUser
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 224
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <DeleteUserResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteUserResult></DeleteUserResult>
   <ResponseMetadata>
-    <RequestId>031358a4-498a-48e6-ba12-d1230cfdbbb1</RequestId>
+    <RequestId>c6fa2202-7f3d-4f95-af8b-28228fa7c94a</RequestId>
   </ResponseMetadata>
 </DeleteUserResponse>
 ```
@@ -436,7 +436,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 180 operations, 34 accepted the placeholder call, 4 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.595* answered `501` in 1.0.385 and were captured again on 2026-11-24.
+Of 180 operations, 33 accepted the placeholder call, 4 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.595* answered `501` in 1.0.385 and were captured again on 2026-11-24.
 
 ### AcceptDelegationRequest
 
@@ -446,9 +446,9 @@ Accepts a delegation request, granting the requested temporary access.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AcceptDelegationRequest
 &Version=2010-05-08
@@ -458,9 +458,9 @@ Action=AcceptDelegationRequest
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: f7e308c9-6e13-4e37-81e5-8db865292801
+x-amzn-requestid: f80c23c6-6ed5-4475-8a19-5712ee00b72b
 content-length: 263
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -468,7 +468,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>DelegationRequest not found: example000000000</Message>
   </Error>
-  <RequestId>f7e308c9-6e13-4e37-81e5-8db865292801</RequestId>
+  <RequestId>f80c23c6-6ed5-4475-8a19-5712ee00b72b</RequestId>
 </ErrorResponse>
 ```
 
@@ -482,9 +482,9 @@ Creates an IAM role from the specified role template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 112
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AcquireRole
 &Version=2010-05-08
@@ -494,9 +494,9 @@ Action=AcquireRole
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 7feede69-0f0a-4591-beaf-01a16c15211b
+x-amzn-requestid: a2f194b1-603a-4baf-81cc-e16bb99f6cd7
 content-length: 293
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -504,7 +504,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Role template not found: arn:aws:iam:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>7feede69-0f0a-4591-beaf-01a16c15211b</RequestId>
+  <RequestId>a2f194b1-603a-4baf-81cc-e16bb99f6cd7</RequestId>
 </ErrorResponse>
 ```
 
@@ -518,9 +518,9 @@ Adds a new client ID (also known as audience) to the list of client IDs already 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 165
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AddClientIDToOpenIDConnectProvider
 &Version=2010-05-08
@@ -531,9 +531,9 @@ Action=AddClientIDToOpenIDConnectProvider
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 5f338f33-5c8f-46e6-8e8d-43549ab5a795
+x-amzn-requestid: 421d4d14-49a3-4eb7-baa4-5cd9cf6ba40b
 content-length: 309
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -541,7 +541,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>OpenIDConnect Provider not found for arn arn:aws:iam:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>5f338f33-5c8f-46e6-8e8d-43549ab5a795</RequestId>
+  <RequestId>421d4d14-49a3-4eb7-baa4-5cd9cf6ba40b</RequestId>
 </ErrorResponse>
 ```
 
@@ -555,9 +555,9 @@ Adds the specified IAM role to the specified instance profile.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AddRoleToInstanceProfile
 &Version=2010-05-08
@@ -568,9 +568,9 @@ Action=AddRoleToInstanceProfile
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 387ba8b7-44ab-4504-b499-f1ca4f609a0f
+x-amzn-requestid: 53a8e811-15bd-4d59-8725-9053f70d5cb0
 content-length: 259
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -578,7 +578,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Instance Profile example cannot be found.</Message>
   </Error>
-  <RequestId>387ba8b7-44ab-4504-b499-f1ca4f609a0f</RequestId>
+  <RequestId>53a8e811-15bd-4d59-8725-9053f70d5cb0</RequestId>
 </ErrorResponse>
 ```
 
@@ -592,9 +592,9 @@ Adds the specified user to the specified group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AddUserToGroup
 &Version=2010-05-08
@@ -605,9 +605,9 @@ Action=AddUserToGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 3d46b931-c57f-4ea3-b296-bf962dd9ef48
+x-amzn-requestid: 7413cf3e-5af7-4c90-8b46-885fb36192b4
 content-length: 262
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -615,7 +615,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The group with name example cannot be found.</Message>
   </Error>
-  <RequestId>3d46b931-c57f-4ea3-b296-bf962dd9ef48</RequestId>
+  <RequestId>7413cf3e-5af7-4c90-8b46-885fb36192b4</RequestId>
 </ErrorResponse>
 ```
 
@@ -629,9 +629,9 @@ Associates a delegation request with the current identity.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 89
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AssociateDelegationRequest
 &Version=2010-05-08
@@ -641,9 +641,9 @@ Action=AssociateDelegationRequest
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 9be304a4-a6c4-4698-826b-3b9f8ff95967
+x-amzn-requestid: 2adaa571-330d-4903-ac80-564f0902e116
 content-length: 264
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -651,7 +651,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Delegation request not found: example000000000</Message>
   </Error>
-  <RequestId>9be304a4-a6c4-4698-826b-3b9f8ff95967</RequestId>
+  <RequestId>2adaa571-330d-4903-ac80-564f0902e116</RequestId>
 </ErrorResponse>
 ```
 
@@ -665,9 +665,9 @@ Attaches the specified managed policy to the specified IAM group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 134
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AttachGroupPolicy
 &Version=2010-05-08
@@ -678,9 +678,9 @@ Action=AttachGroupPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 07bd2a97-b228-4e0d-ae87-7f033dba16fe
+x-amzn-requestid: 0ac62992-7424-4f50-96d6-e284187da546
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -688,7 +688,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>07bd2a97-b228-4e0d-ae87-7f033dba16fe</RequestId>
+  <RequestId>0ac62992-7424-4f50-96d6-e284187da546</RequestId>
 </ErrorResponse>
 ```
 
@@ -702,9 +702,9 @@ Attaches the specified managed policy to the specified IAM role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 132
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AttachRolePolicy
 &Version=2010-05-08
@@ -715,9 +715,9 @@ Action=AttachRolePolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: bd18e98e-c2c4-4191-8b04-a2669c943dc0
+x-amzn-requestid: 44a9cd49-c4e8-4fce-b4a5-a6910a7f1b4a
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -725,7 +725,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>bd18e98e-c2c4-4191-8b04-a2669c943dc0</RequestId>
+  <RequestId>44a9cd49-c4e8-4fce-b4a5-a6910a7f1b4a</RequestId>
 </ErrorResponse>
 ```
 
@@ -739,9 +739,9 @@ Attaches the specified managed policy to the specified user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 132
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AttachUserPolicy
 &Version=2010-05-08
@@ -752,9 +752,9 @@ Action=AttachUserPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 5bd71575-2e92-47a1-9205-6d882f35efa6
+x-amzn-requestid: b3769b97-bbd1-4183-be24-e486e4b6b32c
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -762,7 +762,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>5bd71575-2e92-47a1-9205-6d882f35efa6</RequestId>
+  <RequestId>b3769b97-bbd1-4183-be24-e486e4b6b32c</RequestId>
 </ErrorResponse>
 ```
 
@@ -776,9 +776,9 @@ Changes the password of the IAM user who is calling this operation.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155712Z
+Content-Length: 108
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ChangePassword
 &Version=2010-05-08
@@ -789,9 +789,9 @@ Action=ChangePassword
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: fb6cc254-4cdc-4ade-9780-e20e8b5a6b1e
+x-amzn-requestid: caf710d7-c109-4ae6-b232-993560f2d8fd
 content-length: 266
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -799,7 +799,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Login Profile for User emulator cannot be found.</Message>
   </Error>
-  <RequestId>fb6cc254-4cdc-4ade-9780-e20e8b5a6b1e</RequestId>
+  <RequestId>caf710d7-c109-4ae6-b232-993560f2d8fd</RequestId>
 </ErrorResponse>
 ```
 
@@ -813,9 +813,9 @@ Creates a new Amazon Web Services secret access key and corresponding Amazon Web
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateAccessKey
 &Version=2010-05-08
@@ -824,21 +824,21 @@ Action=CreateAccessKey
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 539
-date: Thu, 26 Nov 2026 18:30:05 GMT
+content-length: 540
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <CreateAccessKeyResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateAccessKeyResult>
     <AccessKey xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
       <UserName>emulator</UserName>
-      <AccessKeyId>EMULATORAKNGDWTSXFHM</AccessKeyId>
+      <AccessKeyId>EMULATORAKEVFFSLZSLU</AccessKeyId>
       <Status>Active</Status>
       <SecretAccessKey><redacted></SecretAccessKey>
-      <CreateDate>2026-11-26T18:30:05.51Z</CreateDate>
+      <CreateDate>2026-12-03T15:57:12.759Z</CreateDate>
     </AccessKey>
   </CreateAccessKeyResult>
   <ResponseMetadata>
-    <RequestId>9f9191ae-6359-4f3f-b048-8bae1228d378</RequestId>
+    <RequestId>772e8976-4efc-45c7-83fa-d0c5a00ce1f0</RequestId>
   </ResponseMetadata>
 </CreateAccessKeyResponse>
 ```
@@ -853,9 +853,9 @@ Creates an alias for your Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateAccountAlias
 &Version=2010-05-08
@@ -866,12 +866,12 @@ Action=CreateAccountAlias
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 256
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <CreateAccountAliasResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateAccountAliasResult></CreateAccountAliasResult>
   <ResponseMetadata>
-    <RequestId>a7d67242-460a-4552-9e6d-baf3e105b4b9</RequestId>
+    <RequestId>ca6f2dbb-0bdf-4349-a3d3-fd475d5cbf5d</RequestId>
   </ResponseMetadata>
 </CreateAccountAliasResponse>
 ```
@@ -886,9 +886,9 @@ Creates an IAM delegation request for temporary access delegation.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 145
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDelegationRequest
 &Version=2010-05-08
@@ -901,9 +901,9 @@ Action=CreateDelegationRequest
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6fdf2d83-cfb4-4e89-bfca-de4fb34dcbaa
+x-amzn-requestid: 8e6d35a6-ec51-4644-8c71-b8fd75abf723
 content-length: 307
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -912,7 +912,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value at &apos;permissions&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>6fdf2d83-cfb4-4e89-bfca-de4fb34dcbaa</RequestId>
+  <RequestId>8e6d35a6-ec51-4644-8c71-b8fd75abf723</RequestId>
 </ErrorResponse>
 ```
 
@@ -926,9 +926,9 @@ Creates a new group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateGroup
 &Version=2010-05-08
@@ -939,7 +939,7 @@ Action=CreateGroup
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 476
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <CreateGroupResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateGroupResult>
@@ -948,11 +948,11 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
       <GroupName>example</GroupName>
       <GroupId>AGPABGXEQES5NRCCJJWAN</GroupId>
       <Arn>arn:aws:iam::000000000000:group/example</Arn>
-      <CreateDate>2026-11-26T18:30:05.513Z</CreateDate>
+      <CreateDate>2026-12-03T15:57:12.763Z</CreateDate>
     </Group>
   </CreateGroupResult>
   <ResponseMetadata>
-    <RequestId>1aca7bf8-e3d4-4f82-b564-e85524a9c5e4</RequestId>
+    <RequestId>f5e3bbf2-4fc4-40a5-a301-ccb072df923e</RequestId>
   </ResponseMetadata>
 </CreateGroupResponse>
 ```
@@ -967,9 +967,9 @@ Creates a new instance profile.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateInstanceProfile
 &Version=2010-05-08
@@ -980,7 +980,7 @@ Action=CreateInstanceProfile
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 615
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <CreateInstanceProfileResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateInstanceProfileResult>
@@ -989,13 +989,13 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
       <InstanceProfileName>example</InstanceProfileName>
       <InstanceProfileId>AIPABGXEQES5NRCCJJWAN</InstanceProfileId>
       <Arn>arn:aws:iam::000000000000:instance-profile/example</Arn>
-      <CreateDate>2026-11-26T18:30:05.514Z</CreateDate>
+      <CreateDate>2026-12-03T15:57:12.764Z</CreateDate>
       <Roles></Roles>
       <Tags></Tags>
     </InstanceProfile>
   </CreateInstanceProfileResult>
   <ResponseMetadata>
-    <RequestId>c3796a0b-d1ba-4dd7-883d-4610f2b7c4aa</RequestId>
+    <RequestId>0e675851-226b-406f-a25f-9486ff214d0a</RequestId>
   </ResponseMetadata>
 </CreateInstanceProfileResponse>
 ```
@@ -1010,9 +1010,9 @@ Creates a password for the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateLoginProfile
 &Version=2010-05-08
@@ -1021,9 +1021,9 @@ Action=CreateLoginProfile
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a18c9a1a-d93c-4c8b-bfa5-711a44ffbb5b
+x-amzn-requestid: 91154896-3a82-445f-a20b-98e086d9448e
 content-length: 301
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1031,7 +1031,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>Password must be specified unless the request is made with an AssumeRoot session</Message>
   </Error>
-  <RequestId>a18c9a1a-d93c-4c8b-bfa5-711a44ffbb5b</RequestId>
+  <RequestId>91154896-3a82-445f-a20b-98e086d9448e</RequestId>
 </ErrorResponse>
 ```
 
@@ -1045,9 +1045,9 @@ Creates an IAM entity to describe an identity provider (IdP) that supports OpenI
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateOpenIDConnectProvider
 &Version=2010-05-08
@@ -1057,16 +1057,16 @@ Action=CreateOpenIDConnectProvider
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1ad00b57-2ee4-4861-beef-fd3bd3d017a1
+x-amzn-requestid: 291540b5-bb0b-4a35-bb2e-1178de016460
 content-length: 199
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
     <Type>Sender</Type>
     <Code>InvalidInput</Code>
   </Error>
-  <RequestId>1ad00b57-2ee4-4861-beef-fd3bd3d017a1</RequestId>
+  <RequestId>291540b5-bb0b-4a35-bb2e-1178de016460</RequestId>
 </ErrorResponse>
 ```
 
@@ -1080,9 +1080,9 @@ Creates a new managed policy for your Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreatePolicy
 &Version=2010-05-08
@@ -1093,9 +1093,9 @@ Action=CreatePolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 823752a9-2ddb-4533-ab23-1cce88567947
+x-amzn-requestid: ba81c21e-bd23-4255-91d7-f9abee25c9ca
 content-length: 253
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1103,7 +1103,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>MalformedPolicyDocument</Code>
     <Message>Syntax errors in policy.</Message>
   </Error>
-  <RequestId>823752a9-2ddb-4533-ab23-1cce88567947</RequestId>
+  <RequestId>ba81c21e-bd23-4255-91d7-f9abee25c9ca</RequestId>
 </ErrorResponse>
 ```
 
@@ -1117,9 +1117,9 @@ Creates a new version of the specified managed policy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 141
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreatePolicyVersion
 &Version=2010-05-08
@@ -1130,9 +1130,9 @@ Action=CreatePolicyVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 770cde9e-11b1-4731-8a6d-f7d2ad2cc643
+x-amzn-requestid: b2ed71a0-25ea-474e-ae53-07e5714184a5
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1140,7 +1140,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>770cde9e-11b1-4731-8a6d-f7d2ad2cc643</RequestId>
+  <RequestId>b2ed71a0-25ea-474e-ae53-07e5714184a5</RequestId>
 </ErrorResponse>
 ```
 
@@ -1154,9 +1154,9 @@ Creates a new role for your Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateRole
 &Version=2010-05-08
@@ -1167,9 +1167,9 @@ Action=CreateRole
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c761b718-8b4e-4acd-9774-69759a12fe69
+x-amzn-requestid: f39deffa-6ea4-4729-8c7d-bac91153354b
 content-length: 262
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1177,7 +1177,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>MalformedPolicyDocument</Code>
     <Message>This policy contains invalid Json</Message>
   </Error>
-  <RequestId>c761b718-8b4e-4acd-9774-69759a12fe69</RequestId>
+  <RequestId>f39deffa-6ea4-4729-8c7d-bac91153354b</RequestId>
 </ErrorResponse>
 ```
 
@@ -1191,9 +1191,9 @@ Creates an IAM resource that describes an identity provider (IdP) that supports 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 1079
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateSAMLProvider
 &Version=2010-05-08
@@ -1204,9 +1204,9 @@ Action=CreateSAMLProvider
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 668dd01c-58b6-4a03-919c-bbe9565073df
+x-amzn-requestid: 9078ebc6-38b8-4b7a-8acb-4aea587e4f38
 content-length: 248
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1214,7 +1214,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>Invalid SAML metadata document</Message>
   </Error>
-  <RequestId>668dd01c-58b6-4a03-919c-bbe9565073df</RequestId>
+  <RequestId>9078ebc6-38b8-4b7a-8acb-4aea587e4f38</RequestId>
 </ErrorResponse>
 ```
 
@@ -1228,9 +1228,9 @@ Creates an IAM role that is linked to a specific Amazon Web Services service.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateServiceLinkedRole
 &Version=2010-05-08
@@ -1240,9 +1240,9 @@ Action=CreateServiceLinkedRole
 ```http
 HTTP/1.1 403 Forbidden
 content-type: text/xml
-x-amzn-requestid: 249a8c1f-2a79-4be5-98e7-dfdaf4d24503
+x-amzn-requestid: e3f75e4d-07cf-4674-bef9-2bd96d8f0f1f
 content-length: 277
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1250,7 +1250,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>AccessDenied</Code>
     <Message>example is not a valid AWS service name (Service Principal)</Message>
   </Error>
-  <RequestId>249a8c1f-2a79-4be5-98e7-dfdaf4d24503</RequestId>
+  <RequestId>e3f75e4d-07cf-4674-bef9-2bd96d8f0f1f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1264,9 +1264,9 @@ Generates a set of credentials consisting of a user name and password that can b
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateServiceSpecificCredential
 &Version=2010-05-08
@@ -1277,9 +1277,9 @@ Action=CreateServiceSpecificCredential
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: bd30cfdb-33f3-4b18-b991-b748ef38e1c4
+x-amzn-requestid: 3564cad8-7529-4666-a837-bdfd3caa2932
 content-length: 287
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1287,7 +1287,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>No such service example is supported for Service Specific Credentials</Message>
   </Error>
-  <RequestId>bd30cfdb-33f3-4b18-b991-b748ef38e1c4</RequestId>
+  <RequestId>3564cad8-7529-4666-a837-bdfd3caa2932</RequestId>
 </ErrorResponse>
 ```
 
@@ -1301,9 +1301,9 @@ Creates a new IAM user for your Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateUser
 &Version=2010-05-08
@@ -1314,7 +1314,7 @@ Action=CreateUser
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 478
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <CreateUserResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateUserResult>
@@ -1323,12 +1323,12 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
       <UserName>example</UserName>
       <UserId>AIDAOWVOJOY3VBWOJCSHY</UserId>
       <Arn>arn:aws:iam::000000000000:user/example</Arn>
-      <CreateDate>2026-11-26T18:30:05.521Z</CreateDate>
+      <CreateDate>2026-12-03T15:57:12.781Z</CreateDate>
       <Tags></Tags>
     </User>
   </CreateUserResult>
   <ResponseMetadata>
-    <RequestId>0d2d71e4-808c-4b0f-809e-30fb07a3896e</RequestId>
+    <RequestId>2fee609f-578d-4d56-b2f3-2b94e27ece91</RequestId>
   </ResponseMetadata>
 </CreateUserResponse>
 ```
@@ -1343,9 +1343,9 @@ Creates a new virtual MFA device for the Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateVirtualMFADevice
 &Version=2010-05-08
@@ -1355,20 +1355,20 @@ Action=CreateVirtualMFADevice
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1826
-date: Thu, 26 Nov 2026 18:30:05 GMT
+content-length: 1822
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <CreateVirtualMFADeviceResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateVirtualMFADeviceResult>
     <VirtualMFADevice xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
       <SerialNumber>arn:aws:iam::000000000000:mfa/example</SerialNumber>
-      <Base32StringSeed>SUZKVU1TRE9HWlhGTTJMR0pSTFVNWkJZSEJCRVFUU0k=</Base32StringSeed>
+      <Base32StringSeed>STQzWElUVFhPRk1XTzRDSUc1REZBUktVSVZMVElaQlg=</Base32StringSeed>
       <QRCodePNG><redacted></QRCodePNG>
       <Tags></Tags>
     </VirtualMFADevice>
   </CreateVirtualMFADeviceResult>
   <ResponseMetadata>
-    <RequestId>06c9d216-4e9e-4f3f-9265-f410817a7b32</RequestId>
+    <RequestId>3d649ab0-fade-478e-a3f5-0e941d9e90a0</RequestId>
   </ResponseMetadata>
 </CreateVirtualMFADeviceResponse>
 ```
@@ -1385,9 +1385,9 @@ Deactivates the specified MFA device and removes it from association with the us
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeactivateMFADevice
 &Version=2010-05-08
@@ -1397,9 +1397,9 @@ Action=DeactivateMFADevice
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: d4e8087e-2607-4b69-84f7-fd95124a5669
+x-amzn-requestid: 8fb7a3d8-c8c0-4078-9ea7-7d7562734ddb
 content-length: 273
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1407,7 +1407,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>MFA Device with serial number example00 does not exist.</Message>
   </Error>
-  <RequestId>d4e8087e-2607-4b69-84f7-fd95124a5669</RequestId>
+  <RequestId>8fb7a3d8-c8c0-4078-9ea7-7d7562734ddb</RequestId>
 </ErrorResponse>
 ```
 
@@ -1421,9 +1421,9 @@ Deletes the access key pair associated with the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteAccessKey
 &Version=2010-05-08
@@ -1433,9 +1433,9 @@ Action=DeleteAccessKey
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: b3b89230-efb1-4e91-84e1-7f0b8cddc376
+x-amzn-requestid: f2246bb7-877e-4420-966e-f914da99547f
 content-length: 274
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1443,7 +1443,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Access Key with id example000000000 cannot be found.</Message>
   </Error>
-  <RequestId>b3b89230-efb1-4e91-84e1-7f0b8cddc376</RequestId>
+  <RequestId>f2246bb7-877e-4420-966e-f914da99547f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1457,9 +1457,9 @@ Deletes the specified Amazon Web Services account alias.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteAccountAlias
 &Version=2010-05-08
@@ -1470,12 +1470,12 @@ Action=DeleteAccountAlias
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 256
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <DeleteAccountAliasResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteAccountAliasResult></DeleteAccountAliasResult>
   <ResponseMetadata>
-    <RequestId>99595f52-f111-4f22-ad70-d1300c719b39</RequestId>
+    <RequestId>4f3c5a8e-3c1f-4cef-9241-46da74ff914f</RequestId>
   </ResponseMetadata>
 </DeleteAccountAliasResponse>
 ```
@@ -1490,9 +1490,9 @@ Deletes the password policy for the Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteAccountPasswordPolicy
 &Version=2010-05-08
@@ -1501,9 +1501,9 @@ Action=DeleteAccountPasswordPolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 8995e220-9288-4f18-a521-f8b973381f8a
+x-amzn-requestid: 447d64fa-8490-4a58-b556-e23730ec270e
 content-length: 278
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1511,7 +1511,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The account policy with name PasswordPolicy cannot be found.</Message>
   </Error>
-  <RequestId>8995e220-9288-4f18-a521-f8b973381f8a</RequestId>
+  <RequestId>447d64fa-8490-4a58-b556-e23730ec270e</RequestId>
 </ErrorResponse>
 ```
 
@@ -1525,9 +1525,9 @@ Deletes the specified IAM group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteGroup
 &Version=2010-05-08
@@ -1538,12 +1538,12 @@ Action=DeleteGroup
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 228
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <DeleteGroupResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteGroupResult></DeleteGroupResult>
   <ResponseMetadata>
-    <RequestId>f7e84dc7-a641-4069-81ce-647ac103570e</RequestId>
+    <RequestId>7a3a809b-b1b2-470d-ab42-52416d95a66e</RequestId>
   </ResponseMetadata>
 </DeleteGroupResponse>
 ```
@@ -1558,9 +1558,9 @@ Deletes the specified inline policy that is embedded in the specified IAM group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteGroupPolicy
 &Version=2010-05-08
@@ -1571,9 +1571,9 @@ Action=DeleteGroupPolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 0df24ae7-51e6-441b-9b6f-f97aa91ccb77
+x-amzn-requestid: 62a6faee-3c68-4955-a9bb-0a949f466446
 content-length: 262
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1581,7 +1581,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The group with name example cannot be found.</Message>
   </Error>
-  <RequestId>0df24ae7-51e6-441b-9b6f-f97aa91ccb77</RequestId>
+  <RequestId>62a6faee-3c68-4955-a9bb-0a949f466446</RequestId>
 </ErrorResponse>
 ```
 
@@ -1595,9 +1595,9 @@ Deletes the specified instance profile.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteInstanceProfile
 &Version=2010-05-08
@@ -1608,12 +1608,12 @@ Action=DeleteInstanceProfile
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 268
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <DeleteInstanceProfileResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteInstanceProfileResult></DeleteInstanceProfileResult>
   <ResponseMetadata>
-    <RequestId>a130163c-1730-4c3a-80fa-9a0eb9818696</RequestId>
+    <RequestId>09b2e6fb-d519-4966-a025-9034bc89a528</RequestId>
   </ResponseMetadata>
 </DeleteInstanceProfileResponse>
 ```
@@ -1628,9 +1628,9 @@ Deletes the password for the specified IAM user or root user, For more informati
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteLoginProfile
 &Version=2010-05-08
@@ -1639,9 +1639,9 @@ Action=DeleteLoginProfile
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c2e41420-d3a1-4863-a3d6-c2cf3c427f9f
+x-amzn-requestid: b0afc350-b12a-4276-bde3-8f67dc4ddced
 content-length: 266
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1649,7 +1649,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Login Profile for User emulator cannot be found.</Message>
   </Error>
-  <RequestId>c2e41420-d3a1-4863-a3d6-c2cf3c427f9f</RequestId>
+  <RequestId>b0afc350-b12a-4276-bde3-8f67dc4ddced</RequestId>
 </ErrorResponse>
 ```
 
@@ -1663,9 +1663,9 @@ Deletes an OpenID Connect identity provider (IdP) resource object in IAM.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 141
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteOpenIDConnectProvider
 &Version=2010-05-08
@@ -1675,9 +1675,9 @@ Action=DeleteOpenIDConnectProvider
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 7258e7a8-70e4-4ad7-b752-38ef9ae59be2
+x-amzn-requestid: 1bbc2327-fe96-4663-87fb-3bd0052e4839
 content-length: 309
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1685,7 +1685,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>OpenId connect Provider arn:aws:iam:us-east-1:000000000000:example/example cannot be found.</Message>
   </Error>
-  <RequestId>7258e7a8-70e4-4ad7-b752-38ef9ae59be2</RequestId>
+  <RequestId>1bbc2327-fe96-4663-87fb-3bd0052e4839</RequestId>
 </ErrorResponse>
 ```
 
@@ -1699,9 +1699,9 @@ Deletes the specified managed policy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 111
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeletePolicy
 &Version=2010-05-08
@@ -1711,9 +1711,9 @@ Action=DeletePolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 01d34a1a-4425-4a2a-b03b-45f8b6484148
+x-amzn-requestid: 83c1d2a5-bd3d-4e90-a696-6e3ca914020b
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1721,7 +1721,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>01d34a1a-4425-4a2a-b03b-45f8b6484148</RequestId>
+  <RequestId>83c1d2a5-bd3d-4e90-a696-6e3ca914020b</RequestId>
 </ErrorResponse>
 ```
 
@@ -1735,9 +1735,9 @@ Deletes the specified version from the specified managed policy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 136
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeletePolicyVersion
 &Version=2010-05-08
@@ -1748,9 +1748,9 @@ Action=DeletePolicyVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: cd45ce39-d033-45d2-9e70-1d7bb01c7c5c
+x-amzn-requestid: 6d05a306-4597-4597-a7ef-b10880886ade
 content-length: 360
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -1759,7 +1759,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value at &apos;versionId&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: v[1-9][0-9]*(\.[A-Za-z0-9-]*)?</Message>
   </Error>
-  <RequestId>cd45ce39-d033-45d2-9e70-1d7bb01c7c5c</RequestId>
+  <RequestId>6d05a306-4597-4597-a7ef-b10880886ade</RequestId>
 </ErrorResponse>
 ```
 
@@ -1773,9 +1773,9 @@ Deletes the specified role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteRole
 &Version=2010-05-08
@@ -1785,9 +1785,9 @@ Action=DeleteRole
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 3a0039e6-1dd4-45e1-b21e-004b622ae078
+x-amzn-requestid: 02c62b1c-b4ce-490b-995e-e25f963ec835
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1795,7 +1795,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>3a0039e6-1dd4-45e1-b21e-004b622ae078</RequestId>
+  <RequestId>02c62b1c-b4ce-490b-995e-e25f963ec835</RequestId>
 </ErrorResponse>
 ```
 
@@ -1809,9 +1809,9 @@ Deletes the permissions boundary for the specified IAM role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteRolePermissionsBoundary
 &Version=2010-05-08
@@ -1821,9 +1821,9 @@ Action=DeleteRolePermissionsBoundary
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: b6340c70-4e7c-41fc-a05d-d24708034e8f
+x-amzn-requestid: a05456ab-fc8e-4e02-8a3c-2cc3f5f30f23
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1831,7 +1831,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>b6340c70-4e7c-41fc-a05d-d24708034e8f</RequestId>
+  <RequestId>a05456ab-fc8e-4e02-8a3c-2cc3f5f30f23</RequestId>
 </ErrorResponse>
 ```
 
@@ -1845,9 +1845,9 @@ Deletes the specified inline policy that is embedded in the specified IAM role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteRolePolicy
 &Version=2010-05-08
@@ -1858,9 +1858,9 @@ Action=DeleteRolePolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c72460bc-f1a6-425d-9e6a-a90e622709ae
+x-amzn-requestid: c5d7ddc0-636a-45ff-8b4a-5fd23b9aaf6b
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1868,7 +1868,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>c72460bc-f1a6-425d-9e6a-a90e622709ae</RequestId>
+  <RequestId>c5d7ddc0-636a-45ff-8b4a-5fd23b9aaf6b</RequestId>
 </ErrorResponse>
 ```
 
@@ -1882,9 +1882,9 @@ Deletes a SAML provider resource in IAM.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 123
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteSAMLProvider
 &Version=2010-05-08
@@ -1894,9 +1894,9 @@ Action=DeleteSAMLProvider
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: f763c4f5-8eb9-4eaa-9e2f-0a3140d59dbb
+x-amzn-requestid: b647679f-3b93-4329-964c-6b884bb3133d
 content-length: 249
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1904,7 +1904,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>Invalid resource type in ARN</Message>
   </Error>
-  <RequestId>f763c4f5-8eb9-4eaa-9e2f-0a3140d59dbb</RequestId>
+  <RequestId>b647679f-3b93-4329-964c-6b884bb3133d</RequestId>
 </ErrorResponse>
 ```
 
@@ -1920,9 +1920,9 @@ Deletes the specified SSH public key.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteSSHPublicKey
 &Version=2010-05-08
@@ -1933,9 +1933,9 @@ Action=DeleteSSHPublicKey
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: ee809424-b650-4172-852d-7ca8ee5031ff
+x-amzn-requestid: 3a666322-8fd1-4ca5-8e17-e69e1ae3d7f9
 content-length: 278
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1943,7 +1943,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Public Key with id example0000000000000 cannot be found.</Message>
   </Error>
-  <RequestId>ee809424-b650-4172-852d-7ca8ee5031ff</RequestId>
+  <RequestId>3a666322-8fd1-4ca5-8e17-e69e1ae3d7f9</RequestId>
 </ErrorResponse>
 ```
 
@@ -1957,9 +1957,9 @@ Deletes the specified server certificate.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteServerCertificate
 &Version=2010-05-08
@@ -1969,9 +1969,9 @@ Action=DeleteServerCertificate
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 101e2628-ccf4-425d-bd02-b1db47a4713b
+x-amzn-requestid: 4282f880-6817-467e-b50e-780ed10dd8a2
 content-length: 275
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -1979,7 +1979,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Server Certificate with name example cannot be found.</Message>
   </Error>
-  <RequestId>101e2628-ccf4-425d-bd02-b1db47a4713b</RequestId>
+  <RequestId>4282f880-6817-467e-b50e-780ed10dd8a2</RequestId>
 </ErrorResponse>
 ```
 
@@ -1993,9 +1993,9 @@ Submits a service-linked role deletion request and returns a DeletionTaskId , wh
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteServiceLinkedRole
 &Version=2010-05-08
@@ -2005,9 +2005,9 @@ Action=DeleteServiceLinkedRole
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 7275439e-9ff0-4f8d-9f9e-640fa63ed3ce
+x-amzn-requestid: fbc408e9-3b4a-49ec-84f4-58d04a85a7ba
 content-length: 257
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2015,7 +2015,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Cannot find the service role to delete.</Message>
   </Error>
-  <RequestId>7275439e-9ff0-4f8d-9f9e-640fa63ed3ce</RequestId>
+  <RequestId>fbc408e9-3b4a-49ec-84f4-58d04a85a7ba</RequestId>
 </ErrorResponse>
 ```
 
@@ -2029,9 +2029,9 @@ Deletes the specified service-specific credential.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 106
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteServiceSpecificCredential
 &Version=2010-05-08
@@ -2041,9 +2041,9 @@ Action=DeleteServiceSpecificCredential
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 4cbd9262-9eef-4785-959e-e06aecf3cc87
+x-amzn-requestid: 75686770-6da2-442a-860c-20cc9685c6e4
 content-length: 264
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2051,7 +2051,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>No such credential example0000000000000 exists</Message>
   </Error>
-  <RequestId>4cbd9262-9eef-4785-959e-e06aecf3cc87</RequestId>
+  <RequestId>75686770-6da2-442a-860c-20cc9685c6e4</RequestId>
 </ErrorResponse>
 ```
 
@@ -2065,9 +2065,9 @@ Deletes a signing certificate associated with the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 89
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteSigningCertificate
 &Version=2010-05-08
@@ -2077,9 +2077,9 @@ Action=DeleteSigningCertificate
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 91070b7a-eb31-47c8-a3c5-376138599475
+x-amzn-requestid: 5250afa8-e889-4154-9903-04717960f69a
 content-length: 283
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2087,7 +2087,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Certificate with id example00000000000000000 cannot be found.</Message>
   </Error>
-  <RequestId>91070b7a-eb31-47c8-a3c5-376138599475</RequestId>
+  <RequestId>5250afa8-e889-4154-9903-04717960f69a</RequestId>
 </ErrorResponse>
 ```
 
@@ -2101,9 +2101,9 @@ Deletes the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteUser
 &Version=2010-05-08
@@ -2114,12 +2114,12 @@ Action=DeleteUser
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 224
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <DeleteUserResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteUserResult></DeleteUserResult>
   <ResponseMetadata>
-    <RequestId>6b4f7623-1b7b-458d-8f38-6a581945569c</RequestId>
+    <RequestId>9d76eae1-eb59-47d0-9015-3a3fceb9ffa6</RequestId>
   </ResponseMetadata>
 </DeleteUserResponse>
 ```
@@ -2134,9 +2134,9 @@ Deletes the permissions boundary for the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteUserPermissionsBoundary
 &Version=2010-05-08
@@ -2146,9 +2146,9 @@ Action=DeleteUserPermissionsBoundary
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 8729b64c-b026-4a7a-b0e4-28b0534239e5
+x-amzn-requestid: cc35bcbd-7234-4562-8030-d2337d0cedec
 content-length: 245
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2156,7 +2156,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>User example was not found.</Message>
   </Error>
-  <RequestId>8729b64c-b026-4a7a-b0e4-28b0534239e5</RequestId>
+  <RequestId>cc35bcbd-7234-4562-8030-d2337d0cedec</RequestId>
 </ErrorResponse>
 ```
 
@@ -2170,9 +2170,9 @@ Deletes the specified inline policy that is embedded in the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteUserPolicy
 &Version=2010-05-08
@@ -2183,9 +2183,9 @@ Action=DeleteUserPolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: be34a367-d13a-4329-9dd6-6cc7751e8ecb
+x-amzn-requestid: 7abc0dc8-7257-4f52-a8a2-cc7f9ab75efe
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2193,7 +2193,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>be34a367-d13a-4329-9dd6-6cc7751e8ecb</RequestId>
+  <RequestId>7abc0dc8-7257-4f52-a8a2-cc7f9ab75efe</RequestId>
 </ErrorResponse>
 ```
 
@@ -2209,9 +2209,9 @@ Deletes a virtual MFA device.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteVirtualMFADevice
 &Version=2010-05-08
@@ -2221,9 +2221,9 @@ Action=DeleteVirtualMFADevice
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 9f3f2f78-17b4-4d55-8ce8-7455a739ea70
+x-amzn-requestid: c0c023e2-ac11-4f2b-ab15-6a3be79596bf
 content-length: 273
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2231,7 +2231,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>MFA Device with serial number example00 does not exist.</Message>
   </Error>
-  <RequestId>9f3f2f78-17b4-4d55-8ce8-7455a739ea70</RequestId>
+  <RequestId>c0c023e2-ac11-4f2b-ab15-6a3be79596bf</RequestId>
 </ErrorResponse>
 ```
 
@@ -2245,9 +2245,9 @@ Removes the specified managed policy from the specified IAM group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 134
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetachGroupPolicy
 &Version=2010-05-08
@@ -2258,9 +2258,9 @@ Action=DetachGroupPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: aaec8584-7a02-48d0-9d54-b98260c0487d
+x-amzn-requestid: 8c2ea254-88e7-4e02-bafc-8409ee88c107
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2268,7 +2268,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>aaec8584-7a02-48d0-9d54-b98260c0487d</RequestId>
+  <RequestId>8c2ea254-88e7-4e02-bafc-8409ee88c107</RequestId>
 </ErrorResponse>
 ```
 
@@ -2282,9 +2282,9 @@ Removes the specified managed policy from the specified role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 132
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetachRolePolicy
 &Version=2010-05-08
@@ -2295,9 +2295,9 @@ Action=DetachRolePolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2d510047-f211-41a9-90c4-3fc972801b09
+x-amzn-requestid: 4009546c-773f-4640-b9d5-bca9330bcc42
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2305,7 +2305,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>2d510047-f211-41a9-90c4-3fc972801b09</RequestId>
+  <RequestId>4009546c-773f-4640-b9d5-bca9330bcc42</RequestId>
 </ErrorResponse>
 ```
 
@@ -2319,9 +2319,9 @@ Removes the specified managed policy from the specified user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 132
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetachUserPolicy
 &Version=2010-05-08
@@ -2332,9 +2332,9 @@ Action=DetachUserPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8c79f901-d331-43c9-8459-240c5b6ee9d0
+x-amzn-requestid: 002761ec-668b-42a4-a299-7f760145d6bc
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2342,7 +2342,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>8c79f901-d331-43c9-8459-240c5b6ee9d0</RequestId>
+  <RequestId>002761ec-668b-42a4-a299-7f760145d6bc</RequestId>
 </ErrorResponse>
 ```
 
@@ -2356,9 +2356,9 @@ Disables the management of privileged root user credentials across member accoun
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DisableOrganizationsRootCredentialsManagement
 &Version=2010-05-08
@@ -2367,9 +2367,9 @@ Action=DisableOrganizationsRootCredentialsManagement
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: text/xml
-x-amzn-requestid: 6e1d6219-2629-4c13-971f-582ab050a281
+x-amzn-requestid: 210b0ea9-343e-464c-bad5-1b1a99b6a3cb
 content-length: 328
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2377,7 +2377,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NotImplemented</Code>
     <Message>operation DisableOrganizationsRootCredentialsManagement is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>6e1d6219-2629-4c13-971f-582ab050a281</RequestId>
+  <RequestId>210b0ea9-343e-464c-bad5-1b1a99b6a3cb</RequestId>
 </ErrorResponse>
 ```
 
@@ -2391,9 +2391,9 @@ Disables root user sessions for privileged tasks across member accounts in your 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DisableOrganizationsRootSessions
 &Version=2010-05-08
@@ -2402,9 +2402,9 @@ Action=DisableOrganizationsRootSessions
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: text/xml
-x-amzn-requestid: 7ea48d12-f5b8-4cdc-8d9f-76e720707d77
+x-amzn-requestid: bfe3d34d-a3f6-42db-9a3d-0ab67d04420d
 content-length: 315
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2412,7 +2412,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NotImplemented</Code>
     <Message>operation DisableOrganizationsRootSessions is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>7ea48d12-f5b8-4cdc-8d9f-76e720707d77</RequestId>
+  <RequestId>bfe3d34d-a3f6-42db-9a3d-0ab67d04420d</RequestId>
 </ErrorResponse>
 ```
 
@@ -2426,9 +2426,9 @@ Disables the outbound identity federation feature for your Amazon Web Services a
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DisableOutboundWebIdentityFederation
 &Version=2010-05-08
@@ -2437,9 +2437,9 @@ Action=DisableOutboundWebIdentityFederation
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: cc355538-b55d-4693-a1c0-1a396a91fdaa
+x-amzn-requestid: c03e9afd-f6cb-4893-b17e-b6d046b498f8
 content-length: 294
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2447,7 +2447,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>FeatureDisabled</Code>
     <Message>Outbound identity federation is already disabled for account 000000000000</Message>
   </Error>
-  <RequestId>cc355538-b55d-4693-a1c0-1a396a91fdaa</RequestId>
+  <RequestId>c03e9afd-f6cb-4893-b17e-b6d046b498f8</RequestId>
 </ErrorResponse>
 ```
 
@@ -2461,9 +2461,9 @@ Enables the specified MFA device and associates it with the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 135
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=EnableMFADevice
 &Version=2010-05-08
@@ -2476,9 +2476,9 @@ Action=EnableMFADevice
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 9aa780fe-d381-45c8-930d-e992ee9e8e1c
+x-amzn-requestid: f77684c6-2291-41df-a6b6-af1d0b675ed5
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2486,7 +2486,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>9aa780fe-d381-45c8-930d-e992ee9e8e1c</RequestId>
+  <RequestId>f77684c6-2291-41df-a6b6-af1d0b675ed5</RequestId>
 </ErrorResponse>
 ```
 
@@ -2500,9 +2500,9 @@ Enables the management of privileged root user credentials across member account
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=EnableOrganizationsRootCredentialsManagement
 &Version=2010-05-08
@@ -2511,9 +2511,9 @@ Action=EnableOrganizationsRootCredentialsManagement
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: text/xml
-x-amzn-requestid: 6389b778-6e20-4c85-aafa-e27ac964a90c
+x-amzn-requestid: 6aa2007c-def0-4145-ae5b-a38c6c3a1248
 content-length: 327
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2521,7 +2521,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NotImplemented</Code>
     <Message>operation EnableOrganizationsRootCredentialsManagement is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>6389b778-6e20-4c85-aafa-e27ac964a90c</RequestId>
+  <RequestId>6aa2007c-def0-4145-ae5b-a38c6c3a1248</RequestId>
 </ErrorResponse>
 ```
 
@@ -2535,9 +2535,9 @@ Allows the management account or delegated administrator to perform privileged t
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=EnableOrganizationsRootSessions
 &Version=2010-05-08
@@ -2546,9 +2546,9 @@ Action=EnableOrganizationsRootSessions
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: text/xml
-x-amzn-requestid: a9941b0c-cde3-4a87-976d-54c443c9136b
+x-amzn-requestid: 12f06385-30b2-4d6e-81c0-ebfde95d4d43
 content-length: 314
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2556,7 +2556,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NotImplemented</Code>
     <Message>operation EnableOrganizationsRootSessions is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>a9941b0c-cde3-4a87-976d-54c443c9136b</RequestId>
+  <RequestId>12f06385-30b2-4d6e-81c0-ebfde95d4d43</RequestId>
 </ErrorResponse>
 ```
 
@@ -2570,9 +2570,9 @@ Enables the outbound identity federation feature for your Amazon Web Services ac
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=EnableOutboundWebIdentityFederation
 &Version=2010-05-08
@@ -2582,14 +2582,14 @@ Action=EnableOutboundWebIdentityFederation
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 416
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <EnableOutboundWebIdentityFederationResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <EnableOutboundWebIdentityFederationResult>
     <IssuerIdentifier>https://127.0.0.1:9297/F7B11509F4D675C3C44F0DD37CA830BB</IssuerIdentifier>
   </EnableOutboundWebIdentityFederationResult>
   <ResponseMetadata>
-    <RequestId>d6805995-45e1-4905-b41b-01977d2b6d01</RequestId>
+    <RequestId>7a569b76-eaae-411d-9ed8-f31fe2ce2aff</RequestId>
   </ResponseMetadata>
 </EnableOutboundWebIdentityFederationResponse>
 ```
@@ -2604,9 +2604,9 @@ Generates a credential report for the Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GenerateCredentialReport
 &Version=2010-05-08
@@ -2616,7 +2616,7 @@ Action=GenerateCredentialReport
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 384
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <GenerateCredentialReportResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <GenerateCredentialReportResult>
@@ -2624,7 +2624,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Description>No report exists. Starting a new report generation task</Description>
   </GenerateCredentialReportResult>
   <ResponseMetadata>
-    <RequestId>cb277cf9-4afb-492a-af62-0b9221b7252d</RequestId>
+    <RequestId>aba69da2-db5e-4ffd-be7b-0050d2716d9a</RequestId>
   </ResponseMetadata>
 </GenerateCredentialReportResponse>
 ```
@@ -2639,9 +2639,9 @@ Generates a report for service last accessed data for Organizations.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GenerateOrganizationsAccessReport
 &Version=2010-05-08
@@ -2651,9 +2651,9 @@ Action=GenerateOrganizationsAccessReport
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1d89ef3a-6a4f-4ca7-b047-b67a79d0f023
+x-amzn-requestid: e6c151f2-8ae9-407e-b1d8-5b5f9ccd1b56
 content-length: 378
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -2662,7 +2662,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value at &apos;entityPath&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: o-[0-9a-z]{10,32}\/r-[0-9a-z]{4,32}[0-9a-z-\/]*</Message>
   </Error>
-  <RequestId>1d89ef3a-6a4f-4ca7-b047-b67a79d0f023</RequestId>
+  <RequestId>e6c151f2-8ae9-407e-b1d8-5b5f9ccd1b56</RequestId>
 </ErrorResponse>
 ```
 
@@ -2676,9 +2676,9 @@ Generates a report that includes details about when an IAM resource (user, group
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 127
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GenerateServiceLastAccessedDetails
 &Version=2010-05-08
@@ -2688,9 +2688,9 @@ Action=GenerateServiceLastAccessedDetails
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e261ef5c-afe4-4c5e-ae92-3f8cbd30ed7b
+x-amzn-requestid: 6aa82329-6e2d-4706-a23b-0f9759abe911
 content-length: 352
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2698,7 +2698,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid: Arn must be the ARN of an IAM user, group, role or managed policy</Message>
   </Error>
-  <RequestId>e261ef5c-afe4-4c5e-ae92-3f8cbd30ed7b</RequestId>
+  <RequestId>6aa82329-6e2d-4706-a23b-0f9759abe911</RequestId>
 </ErrorResponse>
 ```
 
@@ -2712,9 +2712,9 @@ Retrieves information about when the specified access key was last used.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetAccessKeyLastUsed
 &Version=2010-05-08
@@ -2724,9 +2724,9 @@ Action=GetAccessKeyLastUsed
 ```http
 HTTP/1.1 403 Forbidden
 content-type: text/xml
-x-amzn-requestid: 431db870-7c39-429d-bacb-01e4517ce88c
+x-amzn-requestid: b243777a-ccaa-4277-b6fb-97f59ce63208
 content-length: 358
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2734,7 +2734,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>AccessDenied</Code>
     <Message>User: arn:aws:iam::000000000000:user/emulator is not authorized to perform iam:GetAccessKeyLastUsed on resource: access key example000000000</Message>
   </Error>
-  <RequestId>431db870-7c39-429d-bacb-01e4517ce88c</RequestId>
+  <RequestId>b243777a-ccaa-4277-b6fb-97f59ce63208</RequestId>
 </ErrorResponse>
 ```
 
@@ -2748,9 +2748,9 @@ Retrieves information about all IAM users, groups, roles, and policies in your A
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 56
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetAccountAuthorizationDetails
 &Version=2010-05-08
@@ -2759,8 +2759,8 @@ Action=GetAccountAuthorizationDetails
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 7255
-date: Thu, 26 Nov 2026 18:30:05 GMT
+content-length: 8138
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <GetAccountAuthorizationDetailsResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <GetAccountAuthorizationDetailsResult>
@@ -2773,16 +2773,16 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
         <CreateDate>1970-01-01T00:00:00Z</CreateDate>
         <UserPolicyList></UserPolicyList>
         <GroupList></GroupList>
-        <AttachedManagedPolicies></AttachedManagedPolicies>
+        <AttachedManagedPolicies>
+          <member>
+            <PolicyName>AdministratorAccess</PolicyName>
+            <PolicyArn>arn:aws:iam::aws:policy/AdministratorAccess</PolicyArn>
+          </member>
+        </AttachedManagedPolicies>
         <Tags></Tags>
       </member>
     </UserDetailList>
-    <GroupDetailList></GroupDetailList>
-    <RoleDetailList>
-      <member>
-        <Path>/aws-service-role/dynamodb.application-autoscaling.amazonaws.com/</Path>
-        <RoleName>AWSServiceRoleForApplicationAutoScaling_DynamoDBTable</RoleName>
-… (120 more lines)
+… (145 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -2795,9 +2795,9 @@ Retrieves the password policy for the Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetAccountPasswordPolicy
 &Version=2010-05-08
@@ -2806,9 +2806,9 @@ Action=GetAccountPasswordPolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 6ec3b347-1ea0-4546-8113-79b67cd98466
+x-amzn-requestid: 9d2ac82d-f9ac-47f9-bf86-82e53c4ee934
 content-length: 284
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2816,7 +2816,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Password Policy with domain name 000000000000 cannot be found.</Message>
   </Error>
-  <RequestId>6ec3b347-1ea0-4546-8113-79b67cd98466</RequestId>
+  <RequestId>9d2ac82d-f9ac-47f9-bf86-82e53c4ee934</RequestId>
 </ErrorResponse>
 ```
 
@@ -2830,9 +2830,9 @@ Retrieves the account-level properties for the caller's Amazon Web Services acco
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetAccountProperties
 &Version=2010-05-08
@@ -2842,7 +2842,7 @@ Action=GetAccountProperties
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 354
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <GetAccountPropertiesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <GetAccountPropertiesResult>
@@ -2854,7 +2854,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     </Properties>
   </GetAccountPropertiesResult>
   <ResponseMetadata>
-    <RequestId>ad4d31f1-1acf-48b4-b9ad-19ede456d089</RequestId>
+    <RequestId>08af3555-8a7e-403f-83e5-34845a5d2d0b</RequestId>
   </ResponseMetadata>
 </GetAccountPropertiesResponse>
 ```
@@ -2869,9 +2869,9 @@ Retrieves information about IAM entity usage and IAM quotas in the Amazon Web Se
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetAccountSummary
 &Version=2010-05-08
@@ -2881,26 +2881,26 @@ Action=GetAccountSummary
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 2365
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <GetAccountSummaryResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <GetAccountSummaryResult>
     <SummaryMap>
       <entry>
-        <key>VersionsPerPolicyQuota</key>
-        <value>5</value>
+        <key>RolesQuota</key>
+        <value>1000</value>
       </entry>
       <entry>
-        <key>MFADevices</key>
-        <value>1</value>
-      </entry>
-      <entry>
-        <key>Groups</key>
+        <key>ServerCertificates</key>
         <value>0</value>
       </entry>
       <entry>
-        <key>SigningCertificatesPerUserQuota</key>
-        <value>2</value>
+        <key>InstanceProfiles</key>
+        <value>0</value>
+      </entry>
+      <entry>
+        <key>UserPolicySizeQuota</key>
+        <value>2048</value>
       </entry>
       <entry>
 … (125 more lines)
@@ -2916,9 +2916,9 @@ Gets a list of all of the context keys referenced in the input policies.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetContextKeysForCustomPolicy
 &Version=2010-05-08
@@ -2928,9 +2928,9 @@ Action=GetContextKeysForCustomPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e7d6f20f-ec77-4778-ae6b-eeebc2b5ce90
+x-amzn-requestid: dffcba21-abc4-473e-a344-c738fa91dd01
 content-length: 262
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2938,7 +2938,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>Policy input list item 1 has invalid content</Message>
   </Error>
-  <RequestId>e7d6f20f-ec77-4778-ae6b-eeebc2b5ce90</RequestId>
+  <RequestId>dffcba21-abc4-473e-a344-c738fa91dd01</RequestId>
 </ErrorResponse>
 ```
 
@@ -2952,9 +2952,9 @@ Gets a list of all of the context keys referenced in all the IAM policies that a
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetContextKeysForPrincipalPolicy
 &Version=2010-05-08
@@ -2964,9 +2964,9 @@ Action=GetContextKeysForPrincipalPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1048d480-0253-4062-bf23-e605a89fb0e2
+x-amzn-requestid: e1907af0-06a3-4000-8bdb-dad3a94fd8ee
 content-length: 305
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -2974,7 +2974,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>Invalid ARN provided in the request: arn:aws:iam:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>1048d480-0253-4062-bf23-e605a89fb0e2</RequestId>
+  <RequestId>e1907af0-06a3-4000-8bdb-dad3a94fd8ee</RequestId>
 </ErrorResponse>
 ```
 
@@ -2988,9 +2988,9 @@ Retrieves a credential report for the Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetCredentialReport
 &Version=2010-05-08
@@ -2999,16 +2999,16 @@ Action=GetCredentialReport
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 5fceb580-895e-4978-a136-43143d567c75
+x-amzn-requestid: d476b0f1-f969-4f9f-847e-d91d3190bf57
 content-length: 203
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
     <Type>Sender</Type>
     <Code>ReportInProgress</Code>
   </Error>
-  <RequestId>5fceb580-895e-4978-a136-43143d567c75</RequestId>
+  <RequestId>d476b0f1-f969-4f9f-847e-d91d3190bf57</RequestId>
 </ErrorResponse>
 ```
 
@@ -3022,9 +3022,9 @@ Retrieves information about a specific delegation request.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetDelegationRequest
 &Version=2010-05-08
@@ -3034,9 +3034,9 @@ Action=GetDelegationRequest
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 16c04dcc-c6b0-4ad7-bc80-ba5c6a9a00e9
+x-amzn-requestid: 7cd0cfee-338e-43a2-93da-242d19da1d7e
 content-length: 263
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3044,7 +3044,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>DelegationRequest not found: example000000000</Message>
   </Error>
-  <RequestId>16c04dcc-c6b0-4ad7-bc80-ba5c6a9a00e9</RequestId>
+  <RequestId>7cd0cfee-338e-43a2-93da-242d19da1d7e</RequestId>
 </ErrorResponse>
 ```
 
@@ -3058,9 +3058,9 @@ Returns a list of IAM users that are in the specified IAM group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetGroup
 &Version=2010-05-08
@@ -3070,9 +3070,9 @@ Action=GetGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: cd0b86f2-9391-40b5-8827-c08fff8a459b
+x-amzn-requestid: 3ca30807-78e1-4362-af37-dfa9264c32fd
 content-length: 262
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3080,7 +3080,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The group with name example cannot be found.</Message>
   </Error>
-  <RequestId>cd0b86f2-9391-40b5-8827-c08fff8a459b</RequestId>
+  <RequestId>3ca30807-78e1-4362-af37-dfa9264c32fd</RequestId>
 </ErrorResponse>
 ```
 
@@ -3094,9 +3094,9 @@ Retrieves the specified inline policy document that is embedded in the specified
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetGroupPolicy
 &Version=2010-05-08
@@ -3107,9 +3107,9 @@ Action=GetGroupPolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: cd70c251-582d-4399-bdf3-a813ce8a7e1d
+x-amzn-requestid: 1c3a0994-ebef-432b-ab54-4c2f68c904b5
 content-length: 262
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3117,7 +3117,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The group with name example cannot be found.</Message>
   </Error>
-  <RequestId>cd70c251-582d-4399-bdf3-a813ce8a7e1d</RequestId>
+  <RequestId>1c3a0994-ebef-432b-ab54-4c2f68c904b5</RequestId>
 </ErrorResponse>
 ```
 
@@ -3131,9 +3131,9 @@ Retrieves a human readable summary for a given entity.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 122
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetHumanReadableSummary
 &Version=2010-05-08
@@ -3143,9 +3143,9 @@ Action=GetHumanReadableSummary
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2456ef34-be37-4200-aa9f-37e0310e9353
+x-amzn-requestid: 7a2717ff-522f-4b9b-b091-5baa1061de59
 content-length: 249
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3153,7 +3153,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>Invalid resource type in ARN</Message>
   </Error>
-  <RequestId>2456ef34-be37-4200-aa9f-37e0310e9353</RequestId>
+  <RequestId>7a2717ff-522f-4b9b-b091-5baa1061de59</RequestId>
 </ErrorResponse>
 ```
 
@@ -3167,9 +3167,9 @@ Retrieves information about the specified instance profile, including the instan
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetInstanceProfile
 &Version=2010-05-08
@@ -3179,9 +3179,9 @@ Action=GetInstanceProfile
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: de8e00ff-236e-44ad-87ee-daa4baf0162a
+x-amzn-requestid: e9015a5c-f792-4c80-a301-43da1004002c
 content-length: 259
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3189,7 +3189,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Instance Profile example cannot be found.</Message>
   </Error>
-  <RequestId>de8e00ff-236e-44ad-87ee-daa4baf0162a</RequestId>
+  <RequestId>e9015a5c-f792-4c80-a301-43da1004002c</RequestId>
 </ErrorResponse>
 ```
 
@@ -3203,9 +3203,9 @@ Retrieves the user name for the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetLoginProfile
 &Version=2010-05-08
@@ -3214,9 +3214,9 @@ Action=GetLoginProfile
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: de0ea91c-8ebf-423b-b704-13915d4fd895
+x-amzn-requestid: 35efc7ce-016d-4b99-8b51-796ab71cdd3f
 content-length: 266
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3224,7 +3224,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Login Profile for User emulator cannot be found.</Message>
   </Error>
-  <RequestId>de0ea91c-8ebf-423b-b704-13915d4fd895</RequestId>
+  <RequestId>35efc7ce-016d-4b99-8b51-796ab71cdd3f</RequestId>
 </ErrorResponse>
 ```
 
@@ -3238,9 +3238,9 @@ Retrieves information about an MFA device for a specified user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetMFADevice
 &Version=2010-05-08
@@ -3250,9 +3250,9 @@ Action=GetMFADevice
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 888ef4b9-41c6-4646-9c6c-469148508048
+x-amzn-requestid: 2085cc18-408b-468b-85d1-8daebce54069
 content-length: 410
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3260,7 +3260,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>The MFA device serial number sent in the request is invalid or not supported by this API. Currently, only hardware FIDO security keys are supported. Please use the compatible device or API.</Message>
   </Error>
-  <RequestId>888ef4b9-41c6-4646-9c6c-469148508048</RequestId>
+  <RequestId>2085cc18-408b-468b-85d1-8daebce54069</RequestId>
 </ErrorResponse>
 ```
 
@@ -3274,9 +3274,9 @@ Returns information about the specified OpenID Connect (OIDC) provider resource 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 138
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetOpenIDConnectProvider
 &Version=2010-05-08
@@ -3286,9 +3286,9 @@ Action=GetOpenIDConnectProvider
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 91ad42ba-54d9-49f4-8044-701496f88b0a
+x-amzn-requestid: eec77f2b-5918-4ea7-8b07-14c89dc723ea
 content-length: 309
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3296,7 +3296,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>OpenIDConnect Provider not found for arn arn:aws:iam:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>91ad42ba-54d9-49f4-8044-701496f88b0a</RequestId>
+  <RequestId>eec77f2b-5918-4ea7-8b07-14c89dc723ea</RequestId>
 </ErrorResponse>
 ```
 
@@ -3310,9 +3310,9 @@ Retrieves the service last accessed data report for Organizations that was previ
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetOrganizationsAccessReport
 &Version=2010-05-08
@@ -3322,9 +3322,9 @@ Action=GetOrganizationsAccessReport
 ```http
 HTTP/1.1 403 Forbidden
 content-type: text/xml
-x-amzn-requestid: e4ac5dbc-aeb0-4d56-8cd3-61754c58a575
+x-amzn-requestid: b5fc25bc-2106-453b-b29e-611b049412d9
 content-length: 267
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3332,7 +3332,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>AccessDenied</Code>
     <Message>You are not authorized to perform this operation.</Message>
   </Error>
-  <RequestId>e4ac5dbc-aeb0-4d56-8cd3-61754c58a575</RequestId>
+  <RequestId>b5fc25bc-2106-453b-b29e-611b049412d9</RequestId>
 </ErrorResponse>
 ```
 
@@ -3346,9 +3346,9 @@ Retrieves the configuration information for the outbound identity federation fea
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetOutboundWebIdentityFederationInfo
 &Version=2010-05-08
@@ -3358,7 +3358,7 @@ Action=GetOutboundWebIdentityFederationInfo
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 463
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <GetOutboundWebIdentityFederationInfoResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <GetOutboundWebIdentityFederationInfoResult>
@@ -3366,7 +3366,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <JwtVendingEnabled>true</JwtVendingEnabled>
   </GetOutboundWebIdentityFederationInfoResult>
   <ResponseMetadata>
-    <RequestId>670d351f-4471-45e1-83e4-b8c58ce851c9</RequestId>
+    <RequestId>6964cbda-cf3e-4546-ba6f-0af1589175d5</RequestId>
   </ResponseMetadata>
 </GetOutboundWebIdentityFederationInfoResponse>
 ```
@@ -3381,9 +3381,9 @@ Retrieves information about the specified managed policy, including the policy's
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 108
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetPolicy
 &Version=2010-05-08
@@ -3393,9 +3393,9 @@ Action=GetPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: aa382f20-96a3-4c2d-bc77-d2c4513d07af
+x-amzn-requestid: 434c0b14-21a0-42df-bfae-4323ea49ce76
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3403,7 +3403,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>aa382f20-96a3-4c2d-bc77-d2c4513d07af</RequestId>
+  <RequestId>434c0b14-21a0-42df-bfae-4323ea49ce76</RequestId>
 </ErrorResponse>
 ```
 
@@ -3417,9 +3417,9 @@ Retrieves information about the specified version of the specified managed polic
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 133
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetPolicyVersion
 &Version=2010-05-08
@@ -3430,9 +3430,9 @@ Action=GetPolicyVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 36eaf6b9-e058-401a-a06e-e887d673cc80
+x-amzn-requestid: 532f0ee5-e185-423d-8117-330f73cfe6ce
 content-length: 360
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -3441,7 +3441,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value at &apos;versionId&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: v[1-9][0-9]*(\.[A-Za-z0-9-]*)?</Message>
   </Error>
-  <RequestId>36eaf6b9-e058-401a-a06e-e887d673cc80</RequestId>
+  <RequestId>532f0ee5-e185-423d-8117-330f73cfe6ce</RequestId>
 </ErrorResponse>
 ```
 
@@ -3455,9 +3455,9 @@ Retrieves information about the specified role, including the role's path, GUID,
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetRole
 &Version=2010-05-08
@@ -3467,9 +3467,9 @@ Action=GetRole
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: d7b6a1e3-6b62-44da-88e2-73cc0f4064a0
+x-amzn-requestid: 0e6f1e78-c215-4387-8332-e29e49cfa0ca
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3477,7 +3477,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>d7b6a1e3-6b62-44da-88e2-73cc0f4064a0</RequestId>
+  <RequestId>0e6f1e78-c215-4387-8332-e29e49cfa0ca</RequestId>
 </ErrorResponse>
 ```
 
@@ -3491,9 +3491,9 @@ Retrieves the specified inline policy document that is embedded with the specifi
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetRolePolicy
 &Version=2010-05-08
@@ -3504,9 +3504,9 @@ Action=GetRolePolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 70a7e708-b5e2-4feb-91dc-27ff260318e3
+x-amzn-requestid: 782f0886-a9a0-40d4-8e6a-e8a4cbd78bf5
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3514,7 +3514,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>70a7e708-b5e2-4feb-91dc-27ff260318e3</RequestId>
+  <RequestId>782f0886-a9a0-40d4-8e6a-e8a4cbd78bf5</RequestId>
 </ErrorResponse>
 ```
 
@@ -3528,9 +3528,9 @@ Retrieves information about a version of the specified role template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 123
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetRoleTemplateVersion
 &Version=2010-05-08
@@ -3540,9 +3540,9 @@ Action=GetRoleTemplateVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 7e5d57c7-5f34-46d3-89ac-db8c8b60dcea
+x-amzn-requestid: 6469d87a-6b2d-4844-a60f-26775777b5a7
 content-length: 439
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3550,7 +3550,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>The specified role template ARN is not valid. Expected format is: arn:{partition}:iam::aws:role-template/{servicePrincipal}/{templateName}:{majorVersion} (majorVersion must be a positive integer with no leading zeros).</Message>
   </Error>
-  <RequestId>7e5d57c7-5f34-46d3-89ac-db8c8b60dcea</RequestId>
+  <RequestId>6469d87a-6b2d-4844-a60f-26775777b5a7</RequestId>
 </ErrorResponse>
 ```
 
@@ -3564,9 +3564,9 @@ Returns the SAML provider metadocument that was uploaded when the IAM SAML provi
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 120
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetSAMLProvider
 &Version=2010-05-08
@@ -3576,9 +3576,9 @@ Action=GetSAMLProvider
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 933f9cb2-abc3-4e62-986a-6a5233085bc8
+x-amzn-requestid: 1c5abe33-62c4-4fc9-a7a5-70690cc6fbcd
 content-length: 249
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3586,7 +3586,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>Invalid resource type in ARN</Message>
   </Error>
-  <RequestId>933f9cb2-abc3-4e62-986a-6a5233085bc8</RequestId>
+  <RequestId>1c5abe33-62c4-4fc9-a7a5-70690cc6fbcd</RequestId>
 </ErrorResponse>
 ```
 
@@ -3600,9 +3600,9 @@ Retrieves the specified SSH public key, including metadata about the key.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 107
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetSSHPublicKey
 &Version=2010-05-08
@@ -3614,9 +3614,9 @@ Action=GetSSHPublicKey
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: a97922d6-afca-4242-9ea0-2fbc6c558bf4
+x-amzn-requestid: bf2e29ca-6fbf-4700-bb84-abd01b46e105
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3624,7 +3624,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>a97922d6-afca-4242-9ea0-2fbc6c558bf4</RequestId>
+  <RequestId>bf2e29ca-6fbf-4700-bb84-abd01b46e105</RequestId>
 </ErrorResponse>
 ```
 
@@ -3638,9 +3638,9 @@ Retrieves information about the specified server certificate stored in IAM.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetServerCertificate
 &Version=2010-05-08
@@ -3650,9 +3650,9 @@ Action=GetServerCertificate
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 2f04181b-cbea-40ee-8d79-4c9d62d20399
+x-amzn-requestid: e1fb3e55-2bbd-4b58-9302-16ebe9a97dae
 content-length: 275
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3660,7 +3660,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Server Certificate with name example cannot be found.</Message>
   </Error>
-  <RequestId>2f04181b-cbea-40ee-8d79-4c9d62d20399</RequestId>
+  <RequestId>e1fb3e55-2bbd-4b58-9302-16ebe9a97dae</RequestId>
 </ErrorResponse>
 ```
 
@@ -3674,9 +3674,9 @@ Retrieves a service last accessed report that was created using the GenerateServ
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetServiceLastAccessedDetails
 &Version=2010-05-08
@@ -3686,9 +3686,9 @@ Action=GetServiceLastAccessedDetails
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: ec96b532-617d-42dc-adb6-d66a1719a68c
+x-amzn-requestid: 22abb045-81b7-4e4e-9230-4b39e0044065
 content-length: 274
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3696,7 +3696,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Job example00000000000000000000000000000 does not exist.</Message>
   </Error>
-  <RequestId>ec96b532-617d-42dc-adb6-d66a1719a68c</RequestId>
+  <RequestId>22abb045-81b7-4e4e-9230-4b39e0044065</RequestId>
 </ErrorResponse>
 ```
 
@@ -3710,9 +3710,9 @@ After you generate a group or policy report using the GenerateServiceLastAccesse
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 135
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetServiceLastAccessedDetailsWithEntities
 &Version=2010-05-08
@@ -3723,9 +3723,9 @@ Action=GetServiceLastAccessedDetailsWithEntities
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: b8574e9e-4f6c-4819-885c-4289c7c8e202
+x-amzn-requestid: 6c7ae365-9ded-45e2-a1a8-12173e8f2c54
 content-length: 274
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3733,7 +3733,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Job example00000000000000000000000000000 does not exist.</Message>
   </Error>
-  <RequestId>b8574e9e-4f6c-4819-885c-4289c7c8e202</RequestId>
+  <RequestId>6c7ae365-9ded-45e2-a1a8-12173e8f2c54</RequestId>
 </ErrorResponse>
 ```
 
@@ -3747,9 +3747,9 @@ Retrieves the status of your service-linked role deletion.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetServiceLinkedRoleDeletionStatus
 &Version=2010-05-08
@@ -3759,9 +3759,9 @@ Action=GetServiceLinkedRoleDeletionStatus
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 90f891d8-1c83-4fbf-8b30-358aa6bcd1eb
+x-amzn-requestid: 8f09c726-eaf3-471b-be3b-66c8e6be7873
 content-length: 386
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3769,7 +3769,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>The deletion task ID example is not valid: DeletionTaskId must be in the format task/aws-service-role/&lt;service-principal-name&gt;/&lt;role-name&gt;/&lt;task-uuid&gt;</Message>
   </Error>
-  <RequestId>90f891d8-1c83-4fbf-8b30-358aa6bcd1eb</RequestId>
+  <RequestId>8f09c726-eaf3-471b-be3b-66c8e6be7873</RequestId>
 </ErrorResponse>
 ```
 
@@ -3783,9 +3783,9 @@ Retrieves information about the specified IAM user, including the user's creatio
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 33
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetUser
 &Version=2010-05-08
@@ -3795,7 +3795,7 @@ Action=GetUser
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 464
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <GetUserResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <GetUserResult>
@@ -3809,7 +3809,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     </User>
   </GetUserResult>
   <ResponseMetadata>
-    <RequestId>6cd566a2-39b8-4f99-bc71-f50eccdc9e13</RequestId>
+    <RequestId>5011fe54-283f-4900-9397-4cc0bbbf54d6</RequestId>
   </ResponseMetadata>
 </GetUserResponse>
 ```
@@ -3824,9 +3824,9 @@ Retrieves the specified inline policy document that is embedded in the specified
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetUserPolicy
 &Version=2010-05-08
@@ -3837,9 +3837,9 @@ Action=GetUserPolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 1749a03e-e37b-4235-90c8-30bac9be266b
+x-amzn-requestid: ec90d3bf-c051-418e-bf47-da5fa597eb11
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -3847,7 +3847,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>1749a03e-e37b-4235-90c8-30bac9be266b</RequestId>
+  <RequestId>ec90d3bf-c051-418e-bf47-da5fa597eb11</RequestId>
 </ErrorResponse>
 ```
 
@@ -3861,9 +3861,9 @@ Returns information about the access key IDs associated with the specified IAM u
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155712Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListAccessKeys
 &Version=2010-05-08
@@ -3872,29 +3872,29 @@ Action=ListAccessKeys
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 686
-date: Thu, 26 Nov 2026 18:30:05 GMT
+content-length: 687
+date: Thu, 03 Dec 2026 15:57:12 GMT
 
 <ListAccessKeysResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListAccessKeysResult>
     <AccessKeyMetadata>
       <member xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
         <UserName>emulator</UserName>
-        <AccessKeyId>EMULATORAKNGDWTSXFHM</AccessKeyId>
-        <Status>Active</Status>
-        <CreateDate>2026-11-26T18:30:05.51Z</CreateDate>
-      </member>
-      <member>
-        <UserName>emulator</UserName>
         <AccessKeyId><access-key-id></AccessKeyId>
         <Status>Active</Status>
         <CreateDate>1970-01-01T00:00:00Z</CreateDate>
+      </member>
+      <member>
+        <UserName>emulator</UserName>
+        <AccessKeyId>EMULATORAKEVFFSLZSLU</AccessKeyId>
+        <Status>Active</Status>
+        <CreateDate>2026-12-03T15:57:12.759Z</CreateDate>
       </member>
     </AccessKeyMetadata>
     <IsTruncated>false</IsTruncated>
   </ListAccessKeysResult>
   <ResponseMetadata>
-    <RequestId>c751d32e-c5a6-4933-98a1-af9220cac025</RequestId>
+    <RequestId>7e6825c4-8ccd-4fd4-a1e9-b50c76279b77</RequestId>
 … (2 more lines)
 ```
 
@@ -3908,9 +3908,9 @@ Lists the account alias associated with the Amazon Web Services account (Note: y
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListAccountAliases
 &Version=2010-05-08
@@ -3920,7 +3920,7 @@ Action=ListAccountAliases
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 321
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListAccountAliasesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListAccountAliasesResult>
@@ -3928,7 +3928,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <IsTruncated>false</IsTruncated>
   </ListAccountAliasesResult>
   <ResponseMetadata>
-    <RequestId>b899d419-5309-4366-9918-d50251ee2f5e</RequestId>
+    <RequestId>fa6bc04f-2474-48eb-9104-904c242077ae</RequestId>
   </ResponseMetadata>
 </ListAccountAliasesResponse>
 ```
@@ -3943,11 +3943,11 @@ Lists all managed policies that are attached to the specified IAM group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 79
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListAttachedGroupMFADevices
+Action=ListAttachedGroupServerCertificates
 &Version=2010-05-08
 &GroupName=example
 ```
@@ -3955,18 +3955,18 @@ Action=ListAttachedGroupMFADevices
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4deef908-3040-4f4c-b734-97e2b1b9befd
-content-length: 233
-date: Thu, 26 Nov 2026 18:30:05 GMT
+x-amzn-requestid: a56da370-d2bf-4e0f-bffb-054e18756aec
+content-length: 241
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListAttachedGroupMFADevices</Message>
+    <Message>unknown action: ListAttachedGroupServerCertificates</Message>
   </Error>
-  <RequestId>4deef908-3040-4f4c-b734-97e2b1b9befd</RequestId>
+  <RequestId>a56da370-d2bf-4e0f-bffb-054e18756aec</RequestId>
 </ErrorResponse>
 ```
 
@@ -3980,11 +3980,11 @@ Lists all managed policies that are attached to the specified IAM role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 77
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListAttachedRoleMFADevices
+Action=ListAttachedRoleServerCertificates
 &Version=2010-05-08
 &RoleName=example
 ```
@@ -3992,18 +3992,18 @@ Action=ListAttachedRoleMFADevices
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 48d08668-205a-4eb2-93c0-121659ef2ff8
-content-length: 232
-date: Thu, 26 Nov 2026 18:30:05 GMT
+x-amzn-requestid: 1948dd24-5ee9-4d33-a8a3-e1dcd28671e3
+content-length: 240
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListAttachedRoleMFADevices</Message>
+    <Message>unknown action: ListAttachedRoleServerCertificates</Message>
   </Error>
-  <RequestId>48d08668-205a-4eb2-93c0-121659ef2ff8</RequestId>
+  <RequestId>1948dd24-5ee9-4d33-a8a3-e1dcd28671e3</RequestId>
 </ErrorResponse>
 ```
 
@@ -4017,11 +4017,11 @@ Lists all managed policies that are attached to the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 77
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListAttachedUserMFADevices
+Action=ListAttachedUserServerCertificates
 &Version=2010-05-08
 &UserName=example
 ```
@@ -4029,18 +4029,18 @@ Action=ListAttachedUserMFADevices
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 17c1c006-422c-4635-a522-7c71e843e702
-content-length: 232
-date: Thu, 26 Nov 2026 18:30:05 GMT
+x-amzn-requestid: f2c66a20-52ff-4ddb-8cde-b326d4e95930
+content-length: 240
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListAttachedUserMFADevices</Message>
+    <Message>unknown action: ListAttachedUserServerCertificates</Message>
   </Error>
-  <RequestId>17c1c006-422c-4635-a522-7c71e843e702</RequestId>
+  <RequestId>f2c66a20-52ff-4ddb-8cde-b326d4e95930</RequestId>
 </ErrorResponse>
 ```
 
@@ -4054,9 +4054,9 @@ Lists delegation requests based on the specified criteria.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListDelegationRequests
 &Version=2010-05-08
@@ -4066,7 +4066,7 @@ Action=ListDelegationRequests
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 345
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListDelegationRequestsResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListDelegationRequestsResult>
@@ -4074,7 +4074,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <isTruncated>false</isTruncated>
   </ListDelegationRequestsResult>
   <ResponseMetadata>
-    <RequestId>e46c8449-a103-4613-b45b-e9b90027afba</RequestId>
+    <RequestId>14c89f74-5974-4da9-9573-c9101832ecd0</RequestId>
   </ResponseMetadata>
 </ListDelegationRequestsResponse>
 ```
@@ -4089,9 +4089,9 @@ Lists all IAM users, groups, and roles that the specified managed policy is atta
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 120
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListEntitiesForPolicy
 &Version=2010-05-08
@@ -4101,9 +4101,9 @@ Action=ListEntitiesForPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: f6966ba4-8c5c-4259-ac41-2fadb1ecbcf8
+x-amzn-requestid: 7325a5d4-3951-4906-aedd-05c13169511f
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4111,7 +4111,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>f6966ba4-8c5c-4259-ac41-2fadb1ecbcf8</RequestId>
+  <RequestId>7325a5d4-3951-4906-aedd-05c13169511f</RequestId>
 </ErrorResponse>
 ```
 
@@ -4125,11 +4125,11 @@ Lists the names of the inline policies that are embedded in the specified IAM gr
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 71
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListGroupMFADevices
+Action=ListGroupServerCertificates
 &Version=2010-05-08
 &GroupName=example
 ```
@@ -4137,18 +4137,18 @@ Action=ListGroupMFADevices
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 55b29485-b048-4df9-b072-bf8e0cdb08d9
-content-length: 225
-date: Thu, 26 Nov 2026 18:30:05 GMT
+x-amzn-requestid: e7469c67-c92f-415c-b021-f9a110f39f7f
+content-length: 233
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListGroupMFADevices</Message>
+    <Message>unknown action: ListGroupServerCertificates</Message>
   </Error>
-  <RequestId>55b29485-b048-4df9-b072-bf8e0cdb08d9</RequestId>
+  <RequestId>e7469c67-c92f-415c-b021-f9a110f39f7f</RequestId>
 </ErrorResponse>
 ```
 
@@ -4162,29 +4162,29 @@ Lists the IAM groups that have the specified path prefix.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 36
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 46
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListGroups
+Action=ListInstanceProfiles
 &Version=2010-05-08
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 273
-date: Thu, 26 Nov 2026 18:30:05 GMT
+content-length: 333
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
-<ListGroupsResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
-  <ListGroupsResult>
-    <Groups></Groups>
+<ListInstanceProfilesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
+  <ListInstanceProfilesResult>
+    <InstanceProfiles></InstanceProfiles>
     <IsTruncated>false</IsTruncated>
-  </ListGroupsResult>
+  </ListInstanceProfilesResult>
   <ResponseMetadata>
-    <RequestId>c169b3c4-6e4c-4fd2-a9fd-6a4d71c55241</RequestId>
+    <RequestId>83e8f395-0a88-4a66-90e7-93dc67abd881</RequestId>
   </ResponseMetadata>
-</ListGroupsResponse>
+</ListInstanceProfilesResponse>
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -4197,33 +4197,34 @@ Lists the IAM groups that the specified IAM user belongs to.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 70
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListGroupsForUser
+Action=ListInstanceProfilesForUser
 &Version=2010-05-08
 &UserName=example
 ```
 
 ```http
-HTTP/1.1 404 Not Found
+HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a89328e2-5062-429f-8f42-e0e459a12dd0
-content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+x-amzn-requestid: 710eb36c-e4ba-43fc-bd94-95a3fa9743b7
+content-length: 233
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
-<ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
+<?xml version="1.0"?>
+<ErrorResponse>
   <Error>
     <Type>Sender</Type>
-    <Code>NoSuchEntity</Code>
-    <Message>The user with name example cannot be found.</Message>
+    <Code>InvalidAction</Code>
+    <Message>unknown action: ListInstanceProfilesForUser</Message>
   </Error>
-  <RequestId>a89328e2-5062-429f-8f42-e0e459a12dd0</RequestId>
+  <RequestId>710eb36c-e4ba-43fc-bd94-95a3fa9743b7</RequestId>
 </ErrorResponse>
 ```
 
-`404` `NoSuchEntity`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
+`400` `InvalidAction`.
 
 ### ListInstanceProfileTags
 
@@ -4233,9 +4234,9 @@ Lists the tags that are attached to the specified IAM instance profile.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListInstanceProfileTags
 &Version=2010-05-08
@@ -4245,9 +4246,9 @@ Action=ListInstanceProfileTags
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 187c2d04-e9e0-45e6-a9f6-6f94392d0172
+x-amzn-requestid: 4587be31-ca96-46cd-86e9-6266f17f4d8a
 content-length: 259
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4255,7 +4256,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Instance Profile example cannot be found.</Message>
   </Error>
-  <RequestId>187c2d04-e9e0-45e6-a9f6-6f94392d0172</RequestId>
+  <RequestId>4587be31-ca96-46cd-86e9-6266f17f4d8a</RequestId>
 </ErrorResponse>
 ```
 
@@ -4269,9 +4270,9 @@ Lists the instance profiles that have the specified path prefix.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListInstanceProfiles
 &Version=2010-05-08
@@ -4281,7 +4282,7 @@ Action=ListInstanceProfiles
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 333
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListInstanceProfilesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListInstanceProfilesResult>
@@ -4289,7 +4290,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <IsTruncated>false</IsTruncated>
   </ListInstanceProfilesResult>
   <ResponseMetadata>
-    <RequestId>7a5dac64-a943-45dc-9635-490e10023aaa</RequestId>
+    <RequestId>c6ff2e90-22fe-445f-86e8-01e32882fa7c</RequestId>
   </ResponseMetadata>
 </ListInstanceProfilesResponse>
 ```
@@ -4304,9 +4305,9 @@ Lists the instance profiles that have the specified associated IAM role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListInstanceProfilesForRole
 &Version=2010-05-08
@@ -4316,9 +4317,9 @@ Action=ListInstanceProfilesForRole
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: a4e84886-a926-4073-b60a-4ef68c01deb6
+x-amzn-requestid: a0729247-f767-4911-9a7f-fa14a67821b6
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4326,7 +4327,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>a4e84886-a926-4073-b60a-4ef68c01deb6</RequestId>
+  <RequestId>a0729247-f767-4911-9a7f-fa14a67821b6</RequestId>
 </ErrorResponse>
 ```
 
@@ -4342,9 +4343,9 @@ Lists the tags that are attached to the specified IAM virtual multi-factor authe
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListMFADeviceTags
 &Version=2010-05-08
@@ -4354,9 +4355,9 @@ Action=ListMFADeviceTags
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 8095ba4f-ee4f-4fdd-8e20-a059a130d93c
+x-amzn-requestid: 70633fba-042c-4399-adb8-1e961559d385
 content-length: 273
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4364,7 +4365,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>MFA Device with serial number example00 does not exist.</Message>
   </Error>
-  <RequestId>8095ba4f-ee4f-4fdd-8e20-a059a130d93c</RequestId>
+  <RequestId>70633fba-042c-4399-adb8-1e961559d385</RequestId>
 </ErrorResponse>
 ```
 
@@ -4380,29 +4381,29 @@ Lists the MFA devices for an IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 48
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListMFADevices
+Action=ListServerCertificates
 &Version=2010-05-08
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 297
-date: Thu, 26 Nov 2026 18:30:05 GMT
+content-length: 367
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
-<ListMFADevicesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
-  <ListMFADevicesResult>
-    <MFADevices></MFADevices>
+<ListServerCertificatesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
+  <ListServerCertificatesResult>
+    <ServerCertificateMetadataList></ServerCertificateMetadataList>
     <IsTruncated>false</IsTruncated>
-  </ListMFADevicesResult>
+  </ListServerCertificatesResult>
   <ResponseMetadata>
-    <RequestId>c10ea78a-5d6d-420e-a746-bce63c9fe4e6</RequestId>
+    <RequestId>9fffd228-7733-49be-8126-5a2767351b20</RequestId>
   </ResponseMetadata>
-</ListMFADevicesResponse>
+</ListServerCertificatesResponse>
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -4415,9 +4416,9 @@ Lists the tags that are attached to the specified OpenID Connect (OIDC)-compatib
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 143
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListOpenIDConnectProviderTags
 &Version=2010-05-08
@@ -4427,9 +4428,9 @@ Action=ListOpenIDConnectProviderTags
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 6f7876aa-2520-4e11-bd1c-850a096f21bd
+x-amzn-requestid: 15187a90-8d80-49b7-9d11-12a8aa45eeca
 content-length: 309
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4437,7 +4438,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>OpenIDConnect Provider not found for arn arn:aws:iam:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>6f7876aa-2520-4e11-bd1c-850a096f21bd</RequestId>
+  <RequestId>15187a90-8d80-49b7-9d11-12a8aa45eeca</RequestId>
 </ErrorResponse>
 ```
 
@@ -4451,9 +4452,9 @@ Lists information about the IAM OpenID Connect (OIDC) provider resource objects 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListOpenIDConnectProviders
 &Version=2010-05-08
@@ -4463,14 +4464,14 @@ Action=ListOpenIDConnectProviders
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 343
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListOpenIDConnectProvidersResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListOpenIDConnectProvidersResult>
     <OpenIDConnectProviderList></OpenIDConnectProviderList>
   </ListOpenIDConnectProvidersResult>
   <ResponseMetadata>
-    <RequestId>44e858c2-6ac2-45e9-9297-e2426a2d9746</RequestId>
+    <RequestId>27f63e68-60da-44f3-8fb9-abe4e5249333</RequestId>
   </ResponseMetadata>
 </ListOpenIDConnectProvidersResponse>
 ```
@@ -4485,9 +4486,9 @@ Lists the centralized root access features enabled for your organization.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListOrganizationsFeatures
 &Version=2010-05-08
@@ -4496,9 +4497,9 @@ Action=ListOrganizationsFeatures
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 42f31931-42a3-40ab-9580-d4caf49bef5d
+x-amzn-requestid: 14740292-8f63-4e49-b162-4ab68319c4af
 content-length: 316
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4506,7 +4507,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>OrganizationNotFoundException</Code>
     <Message>The request was rejected because no organization is associated with your account.</Message>
   </Error>
-  <RequestId>42f31931-42a3-40ab-9580-d4caf49bef5d</RequestId>
+  <RequestId>14740292-8f63-4e49-b162-4ab68319c4af</RequestId>
 </ErrorResponse>
 ```
 
@@ -4520,29 +4521,29 @@ Lists all the managed policies that are available in your Amazon Web Services ac
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 48
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListMFADevices
+Action=ListServerCertificates
 &Version=2010-05-08
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 297
-date: Thu, 26 Nov 2026 18:30:05 GMT
+content-length: 367
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
-<ListMFADevicesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
-  <ListMFADevicesResult>
-    <MFADevices></MFADevices>
+<ListServerCertificatesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
+  <ListServerCertificatesResult>
+    <ServerCertificateMetadataList></ServerCertificateMetadataList>
     <IsTruncated>false</IsTruncated>
-  </ListMFADevicesResult>
+  </ListServerCertificatesResult>
   <ResponseMetadata>
-    <RequestId>6cde18f4-d4d9-4e44-b6cc-b5903e8818ea</RequestId>
+    <RequestId>96f1507f-e310-437a-bd9e-76a9f5b11a2c</RequestId>
   </ResponseMetadata>
-</ListMFADevicesResponse>
+</ListServerCertificatesResponse>
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -4555,11 +4556,11 @@ Retrieves a list of policies that the IAM identity (user, group, or role) can us
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 163
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 171
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListMFADevicesGrantingServiceAccess
+Action=ListServerCertificatesGrantingServiceAccess
 &Version=2010-05-08
 &Arn=arn%3Aaws%3Aiam%3Aus-east-1%3A000000000000%3Aexample%2Fexample
 &ServiceNamespaces.member.1=example
@@ -4568,18 +4569,18 @@ Action=ListMFADevicesGrantingServiceAccess
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 743900d6-edfe-4744-80ba-803be738b423
-content-length: 241
-date: Thu, 26 Nov 2026 18:30:05 GMT
+x-amzn-requestid: dba49b19-5505-4201-9456-22a3bcd3bf87
+content-length: 249
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListMFADevicesGrantingServiceAccess</Message>
+    <Message>unknown action: ListServerCertificatesGrantingServiceAccess</Message>
   </Error>
-  <RequestId>743900d6-edfe-4744-80ba-803be738b423</RequestId>
+  <RequestId>dba49b19-5505-4201-9456-22a3bcd3bf87</RequestId>
 </ErrorResponse>
 ```
 
@@ -4593,9 +4594,9 @@ Lists the tags that are attached to the specified IAM customer managed policy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 113
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListPolicyTags
 &Version=2010-05-08
@@ -4605,9 +4606,9 @@ Action=ListPolicyTags
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1fcaed96-e7e9-4730-a243-9ca1466cdaff
+x-amzn-requestid: 97857c26-8824-48ed-8fc6-5e2615744671
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4615,7 +4616,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>1fcaed96-e7e9-4730-a243-9ca1466cdaff</RequestId>
+  <RequestId>97857c26-8824-48ed-8fc6-5e2615744671</RequestId>
 </ErrorResponse>
 ```
 
@@ -4629,9 +4630,9 @@ Lists information about the versions of the specified managed policy, including 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 117
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListPolicyVersions
 &Version=2010-05-08
@@ -4641,9 +4642,9 @@ Action=ListPolicyVersions
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: daaa00c7-b6d4-4974-a01b-124e0467622c
+x-amzn-requestid: eaf0d366-4726-4219-af8b-d023cc5b4e92
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4651,7 +4652,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>daaa00c7-b6d4-4974-a01b-124e0467622c</RequestId>
+  <RequestId>eaf0d366-4726-4219-af8b-d023cc5b4e92</RequestId>
 </ErrorResponse>
 ```
 
@@ -4665,11 +4666,11 @@ Lists the names of the inline policies that are embedded in the specified IAM ro
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 69
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListRoleMFADevices
+Action=ListRoleServerCertificates
 &Version=2010-05-08
 &RoleName=example
 ```
@@ -4677,18 +4678,18 @@ Action=ListRoleMFADevices
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: fdac900d-ee19-4d71-9625-6120d88d6360
-content-length: 224
-date: Thu, 26 Nov 2026 18:30:05 GMT
+x-amzn-requestid: 6dbf842a-fdde-4317-9eba-d5dd00ac9295
+content-length: 232
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListRoleMFADevices</Message>
+    <Message>unknown action: ListRoleServerCertificates</Message>
   </Error>
-  <RequestId>fdac900d-ee19-4d71-9625-6120d88d6360</RequestId>
+  <RequestId>6dbf842a-fdde-4317-9eba-d5dd00ac9295</RequestId>
 </ErrorResponse>
 ```
 
@@ -4702,9 +4703,9 @@ Lists the tags that are attached to the specified role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListRoleTags
 &Version=2010-05-08
@@ -4714,9 +4715,9 @@ Action=ListRoleTags
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: f745cee0-d99b-4377-8f0b-6f26b8997778
+x-amzn-requestid: d4a92d01-bd2f-47ea-b638-1c62f676b0d5
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4724,7 +4725,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>f745cee0-d99b-4377-8f0b-6f26b8997778</RequestId>
+  <RequestId>d4a92d01-bd2f-47ea-b638-1c62f676b0d5</RequestId>
 </ErrorResponse>
 ```
 
@@ -4738,9 +4739,9 @@ Lists the IAM roles that have the specified path prefix.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListRoles
 &Version=2010-05-08
@@ -4749,8 +4750,8 @@ Action=ListRoles
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 2331
-date: Thu, 26 Nov 2026 18:30:05 GMT
+content-length: 2313
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListRolesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListRolesResult>
@@ -4760,8 +4761,8 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
         <RoleName>AWSServiceRoleForApplicationAutoScaling_DynamoDBTable</RoleName>
         <RoleId>AROABGXEQES5NRCCJJWAN</RoleId>
         <Arn>arn:aws:iam::000000000000:role/aws-service-role/dynamodb.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_DynamoDBTable</Arn>
-        <CreateDate>2026-11-26T18:27:29.281Z</CreateDate>
-        <AssumeRolePolicyDocument>%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22dynamodb.application-autoscaling.amazonaws.com%22%7D%2C%22Action%22%3A%5B%22sts%3AAssumeRole%22%5D%7D%5D%7D</AssumeRolePolicyDocument>
+        <CreateDate>2026-12-03T15:56:32.108Z</CreateDate>
+        <AssumeRolePolicyDocument>%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22dynamodb.application-autoscaling.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D</AssumeRolePolicyDocument>
         <MaxSessionDuration>3600</MaxSessionDuration>
       </member>
       <member>
@@ -4770,7 +4771,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
         <RoleId>AROA65WPD4XO6IA2PEUOZ</RoleId>
         <Arn>arn:aws:iam::000000000000:role/aws-service-role/support.amazonaws.com/AWSServiceRoleForSupport</Arn>
         <CreateDate>1970-01-01T00:00:00Z</CreateDate>
-        <AssumeRolePolicyDocument>%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22support.amazonaws.com%22%7D%2C%22Action%22%3A%5B%22sts%3AAssumeRole%22%5D%7D%5D%7D</AssumeRolePolicyDocument>
+        <AssumeRolePolicyDocument>%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22support.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D</AssumeRolePolicyDocument>
         <MaxSessionDuration>3600</MaxSessionDuration>
 … (17 more lines)
 ```
@@ -4785,9 +4786,9 @@ Lists the tags that are attached to the specified Security Assertion Markup Lang
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 125
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListSAMLProviderTags
 &Version=2010-05-08
@@ -4797,9 +4798,9 @@ Action=ListSAMLProviderTags
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6eca393e-ed74-44ac-8010-10d6745f527c
+x-amzn-requestid: 5213af5a-1288-4849-bfa7-1bf74f287426
 content-length: 249
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4807,7 +4808,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>Invalid resource type in ARN</Message>
   </Error>
-  <RequestId>6eca393e-ed74-44ac-8010-10d6745f527c</RequestId>
+  <RequestId>5213af5a-1288-4849-bfa7-1bf74f287426</RequestId>
 </ErrorResponse>
 ```
 
@@ -4821,9 +4822,9 @@ Lists the SAML provider resource objects defined in IAM in the account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListSAMLProviders
 &Version=2010-05-08
@@ -4833,14 +4834,14 @@ Action=ListSAMLProviders
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 289
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListSAMLProvidersResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListSAMLProvidersResult>
     <SAMLProviderList></SAMLProviderList>
   </ListSAMLProvidersResult>
   <ResponseMetadata>
-    <RequestId>c51e2548-ba1f-493d-afb3-7b0f0d6f1340</RequestId>
+    <RequestId>7d9413cd-074a-444a-a7d3-fa1f11308652</RequestId>
   </ResponseMetadata>
 </ListSAMLProvidersResponse>
 ```
@@ -4855,9 +4856,9 @@ Returns information about the SSH public keys associated with the specified IAM 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListSSHPublicKeys
 &Version=2010-05-08
@@ -4867,7 +4868,7 @@ Action=ListSSHPublicKeys
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 315
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListSSHPublicKeysResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListSSHPublicKeysResult>
@@ -4875,7 +4876,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <IsTruncated>false</IsTruncated>
   </ListSSHPublicKeysResult>
   <ResponseMetadata>
-    <RequestId>2106f62b-7a30-418f-b290-6cebffbce1b0</RequestId>
+    <RequestId>05041749-57e0-4d5c-9c1c-1a423886fc07</RequestId>
   </ResponseMetadata>
 </ListSSHPublicKeysResponse>
 ```
@@ -4890,9 +4891,9 @@ Lists the tags that are attached to the specified IAM server certificate.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListServerCertificateTags
 &Version=2010-05-08
@@ -4902,9 +4903,9 @@ Action=ListServerCertificateTags
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 27758c36-7a3e-417d-b6cf-00eeb9c6be25
+x-amzn-requestid: 1d64e58c-2de1-4958-ba71-cc203999e95b
 content-length: 275
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -4912,7 +4913,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Server Certificate with name example cannot be found.</Message>
   </Error>
-  <RequestId>27758c36-7a3e-417d-b6cf-00eeb9c6be25</RequestId>
+  <RequestId>1d64e58c-2de1-4958-ba71-cc203999e95b</RequestId>
 </ErrorResponse>
 ```
 
@@ -4926,9 +4927,9 @@ Lists the server certificates stored in IAM that have the specified path prefix.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListServerCertificates
 &Version=2010-05-08
@@ -4938,7 +4939,7 @@ Action=ListServerCertificates
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 367
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListServerCertificatesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListServerCertificatesResult>
@@ -4946,7 +4947,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <IsTruncated>false</IsTruncated>
   </ListServerCertificatesResult>
   <ResponseMetadata>
-    <RequestId>9263e363-cfd0-48e4-a638-79960d41c98f</RequestId>
+    <RequestId>53f08cfa-3e7d-4ec7-9854-5bb39559444c</RequestId>
   </ResponseMetadata>
 </ListServerCertificatesResponse>
 ```
@@ -4961,9 +4962,9 @@ Returns information about the service-specific credentials associated with the s
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 56
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListServiceSpecificCredentials
 &Version=2010-05-08
@@ -4973,7 +4974,7 @@ Action=ListServiceSpecificCredentials
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 393
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListServiceSpecificCredentialsResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListServiceSpecificCredentialsResult>
@@ -4981,7 +4982,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <IsTruncated>false</IsTruncated>
   </ListServiceSpecificCredentialsResult>
   <ResponseMetadata>
-    <RequestId>9044afdc-aca9-4bb3-8edb-ae52f5c92fa8</RequestId>
+    <RequestId>010501de-daaf-4032-8c3a-7a67a750f302</RequestId>
   </ResponseMetadata>
 </ListServiceSpecificCredentialsResponse>
 ```
@@ -4996,9 +4997,9 @@ Returns information about the signing certificates associated with the specified
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListSigningCertificates
 &Version=2010-05-08
@@ -5008,7 +5009,7 @@ Action=ListSigningCertificates
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 337
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListSigningCertificatesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListSigningCertificatesResult>
@@ -5016,7 +5017,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <IsTruncated>false</IsTruncated>
   </ListSigningCertificatesResult>
   <ResponseMetadata>
-    <RequestId>94ed494a-506d-4fad-9598-eb1347af0f30</RequestId>
+    <RequestId>90a5c24a-5332-4412-a487-08ab20b8c28f</RequestId>
   </ResponseMetadata>
 </ListSigningCertificatesResponse>
 ```
@@ -5031,11 +5032,11 @@ Lists the names of the inline policies embedded in the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 69
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListUserMFADevices
+Action=ListUserServerCertificates
 &Version=2010-05-08
 &UserName=example
 ```
@@ -5043,18 +5044,18 @@ Action=ListUserMFADevices
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a77cfd3c-7744-4383-8af9-ec30f8c11269
-content-length: 224
-date: Thu, 26 Nov 2026 18:30:05 GMT
+x-amzn-requestid: 7f577cc9-577f-45be-b892-38b915b2a379
+content-length: 232
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListUserMFADevices</Message>
+    <Message>unknown action: ListUserServerCertificates</Message>
   </Error>
-  <RequestId>a77cfd3c-7744-4383-8af9-ec30f8c11269</RequestId>
+  <RequestId>7f577cc9-577f-45be-b892-38b915b2a379</RequestId>
 </ErrorResponse>
 ```
 
@@ -5068,9 +5069,9 @@ Lists the tags that are attached to the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListUserTags
 &Version=2010-05-08
@@ -5080,9 +5081,9 @@ Action=ListUserTags
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: d7d01dba-71ed-4db2-8136-8ea1b111e8f4
+x-amzn-requestid: e1ef5f3d-8504-48a9-918c-decff4931b04
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5090,7 +5091,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>d7d01dba-71ed-4db2-8136-8ea1b111e8f4</RequestId>
+  <RequestId>e1ef5f3d-8504-48a9-918c-decff4931b04</RequestId>
 </ErrorResponse>
 ```
 
@@ -5104,9 +5105,9 @@ Lists the IAM users that have the specified path prefix.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListUsers
 &Version=2010-05-08
@@ -5116,7 +5117,7 @@ Action=ListUsers
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 510
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ListUsersResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <ListUsersResult>
@@ -5132,7 +5133,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <IsTruncated>false</IsTruncated>
   </ListUsersResult>
   <ResponseMetadata>
-    <RequestId>2a3375f7-1f19-47df-ba70-2c4245c88fa6</RequestId>
+    <RequestId>42e777b1-b338-4b62-95da-a75995706a61</RequestId>
   </ResponseMetadata>
 </ListUsersResponse>
 ```
@@ -5147,36 +5148,33 @@ Lists the virtual MFA devices defined in the Amazon Web Services account by assi
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 55
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
-Action=ListVirtualMFADevices
+Action=ListVirtualServerCertificates
 &Version=2010-05-08
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 400 Bad Request
 content-type: text/xml
-content-length: 472
-date: Thu, 26 Nov 2026 18:30:05 GMT
+x-amzn-requestid: e4acd26f-5b1a-4665-8802-04c8a696c43c
+content-length: 235
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
-<ListVirtualMFADevicesResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
-  <ListVirtualMFADevicesResult>
-    <VirtualMFADevices>
-      <member xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
-        <SerialNumber>arn:aws:iam::000000000000:mfa/example</SerialNumber>
-      </member>
-    </VirtualMFADevices>
-    <IsTruncated>false</IsTruncated>
-  </ListVirtualMFADevicesResult>
-  <ResponseMetadata>
-    <RequestId>37ffb0db-a977-40ce-af00-7e2ad81fc263</RequestId>
-  </ResponseMetadata>
-</ListVirtualMFADevicesResponse>
+<?xml version="1.0"?>
+<ErrorResponse>
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidAction</Code>
+    <Message>unknown action: ListVirtualServerCertificates</Message>
+  </Error>
+  <RequestId>e4acd26f-5b1a-4665-8802-04c8a696c43c</RequestId>
+</ErrorResponse>
 ```
 
-Accepted: the emulator answered `200 OK` even with placeholder values.
+`400` `InvalidAction`.
 
 ### PutAccountProperties
 
@@ -5186,9 +5184,9 @@ Sets account-level properties for the caller's Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 106
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutAccountProperties
 &Version=2010-05-08
@@ -5199,9 +5197,9 @@ Action=PutAccountProperties
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 67a30d7f-482e-4068-87ed-4c1f4d03c695
+x-amzn-requestid: ed3ee01f-867f-4f54-89fe-368a15c1b3b4
 content-length: 276
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5209,7 +5207,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>Property key must be in format Namespace/PropertyName: key</Message>
   </Error>
-  <RequestId>67a30d7f-482e-4068-87ed-4c1f4d03c695</RequestId>
+  <RequestId>ed3ee01f-867f-4f54-89fe-368a15c1b3b4</RequestId>
 </ErrorResponse>
 ```
 
@@ -5223,9 +5221,9 @@ Adds or updates an inline policy document that is embedded in the specified IAM 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 100
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutGroupPolicy
 &Version=2010-05-08
@@ -5237,9 +5235,9 @@ Action=PutGroupPolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: d29e0325-91fa-47e1-9ef4-a27e7192423e
+x-amzn-requestid: 2a529b5a-00fa-4e41-9196-db0dbb9a2254
 content-length: 262
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5247,7 +5245,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The group with name example cannot be found.</Message>
   </Error>
-  <RequestId>d29e0325-91fa-47e1-9ef4-a27e7192423e</RequestId>
+  <RequestId>2a529b5a-00fa-4e41-9196-db0dbb9a2254</RequestId>
 </ErrorResponse>
 ```
 
@@ -5261,9 +5259,9 @@ Adds or updates the policy that is specified as the IAM role's permissions bound
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 110
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutRolePermissionsBoundary
 &Version=2010-05-08
@@ -5274,9 +5272,9 @@ Action=PutRolePermissionsBoundary
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 31084b5d-26bf-49f9-814b-c5af85dd45b0
+x-amzn-requestid: a3f26aac-c98e-49ef-9150-58a55ba74aa7
 content-length: 259
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5284,7 +5282,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>ARN example0000000000000 is not valid.</Message>
   </Error>
-  <RequestId>31084b5d-26bf-49f9-814b-c5af85dd45b0</RequestId>
+  <RequestId>a3f26aac-c98e-49ef-9150-58a55ba74aa7</RequestId>
 </ErrorResponse>
 ```
 
@@ -5298,9 +5296,9 @@ Adds or updates an inline policy document that is embedded in the specified IAM 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutRolePolicy
 &Version=2010-05-08
@@ -5312,9 +5310,9 @@ Action=PutRolePolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 4b5d80a7-71eb-4b0a-8261-93bc3b81a4d3
+x-amzn-requestid: b5939e4c-4adc-43e0-a6a0-fd390b22178f
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5322,7 +5320,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>4b5d80a7-71eb-4b0a-8261-93bc3b81a4d3</RequestId>
+  <RequestId>b5939e4c-4adc-43e0-a6a0-fd390b22178f</RequestId>
 </ErrorResponse>
 ```
 
@@ -5336,9 +5334,9 @@ Adds or updates the policy that is specified as the IAM user's permissions bound
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 110
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutUserPermissionsBoundary
 &Version=2010-05-08
@@ -5349,9 +5347,9 @@ Action=PutUserPermissionsBoundary
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d4b27313-0a90-4122-a406-9f1c13314422
+x-amzn-requestid: 1c209521-2ec4-4cac-8e88-811cb2e15748
 content-length: 259
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5359,7 +5357,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>ARN example0000000000000 is not valid.</Message>
   </Error>
-  <RequestId>d4b27313-0a90-4122-a406-9f1c13314422</RequestId>
+  <RequestId>1c209521-2ec4-4cac-8e88-811cb2e15748</RequestId>
 </ErrorResponse>
 ```
 
@@ -5373,9 +5371,9 @@ Adds or updates an inline policy document that is embedded in the specified IAM 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutUserPolicy
 &Version=2010-05-08
@@ -5387,9 +5385,9 @@ Action=PutUserPolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: fa348538-7013-42c0-9eb0-b6d6b7ac3178
+x-amzn-requestid: a60f7ad9-8f46-4ced-8c82-f3dbd32d2541
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5397,7 +5395,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>fa348538-7013-42c0-9eb0-b6d6b7ac3178</RequestId>
+  <RequestId>a60f7ad9-8f46-4ced-8c82-f3dbd32d2541</RequestId>
 </ErrorResponse>
 ```
 
@@ -5411,9 +5409,9 @@ Rejects a delegation request, denying the requested temporary access.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RejectDelegationRequest
 &Version=2010-05-08
@@ -5423,9 +5421,9 @@ Action=RejectDelegationRequest
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 38560698-92a8-48ba-b9b8-343b1d23e641
+x-amzn-requestid: 21bb778f-a593-4cfb-8b6d-4db869f8fdc7
 content-length: 264
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5433,7 +5431,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Delegation request not found: example000000000</Message>
   </Error>
-  <RequestId>38560698-92a8-48ba-b9b8-343b1d23e641</RequestId>
+  <RequestId>21bb778f-a593-4cfb-8b6d-4db869f8fdc7</RequestId>
 </ErrorResponse>
 ```
 
@@ -5447,9 +5445,9 @@ Removes the specified client ID (also known as audience) from the list of client
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 170
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveClientIDFromOpenIDConnectProvider
 &Version=2010-05-08
@@ -5460,9 +5458,9 @@ Action=RemoveClientIDFromOpenIDConnectProvider
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 590a164d-3f61-46a1-bf6f-a9e3e515754f
+x-amzn-requestid: 5a801d87-efc2-4741-9c16-032255a1f481
 content-length: 309
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5470,7 +5468,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>OpenIDConnect Provider not found for arn arn:aws:iam:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>590a164d-3f61-46a1-bf6f-a9e3e515754f</RequestId>
+  <RequestId>5a801d87-efc2-4741-9c16-032255a1f481</RequestId>
 </ErrorResponse>
 ```
 
@@ -5484,9 +5482,9 @@ Removes the specified IAM role from the specified Amazon EC2 instance profile.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 100
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveRoleFromInstanceProfile
 &Version=2010-05-08
@@ -5497,9 +5495,9 @@ Action=RemoveRoleFromInstanceProfile
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: ed394713-00bb-4d57-919e-e4f5f14201e1
+x-amzn-requestid: 508fa154-f3a7-4747-ae1e-a943320e8d99
 content-length: 259
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5507,7 +5505,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Instance Profile example cannot be found.</Message>
   </Error>
-  <RequestId>ed394713-00bb-4d57-919e-e4f5f14201e1</RequestId>
+  <RequestId>508fa154-f3a7-4747-ae1e-a943320e8d99</RequestId>
 </ErrorResponse>
 ```
 
@@ -5521,9 +5519,9 @@ Removes the specified user from the specified group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveUserFromGroup
 &Version=2010-05-08
@@ -5534,9 +5532,9 @@ Action=RemoveUserFromGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: a84fe92c-819b-46cc-bf7c-5b1ab4dcfc7b
+x-amzn-requestid: 2377f5cb-74ee-45bd-93f4-673e5e83d8c3
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5544,7 +5542,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>a84fe92c-819b-46cc-bf7c-5b1ab4dcfc7b</RequestId>
+  <RequestId>2377f5cb-74ee-45bd-93f4-673e5e83d8c3</RequestId>
 </ErrorResponse>
 ```
 
@@ -5558,9 +5556,9 @@ Resets the password for a service-specific credential.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 105
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ResetServiceSpecificCredential
 &Version=2010-05-08
@@ -5570,9 +5568,9 @@ Action=ResetServiceSpecificCredential
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 5086532d-a6b4-4c7f-bebf-5a3c786156f1
+x-amzn-requestid: f73ac331-cdda-4162-ac25-948901325962
 content-length: 264
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5580,7 +5578,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>No such credential example0000000000000 exists</Message>
   </Error>
-  <RequestId>5086532d-a6b4-4c7f-bebf-5a3c786156f1</RequestId>
+  <RequestId>f73ac331-cdda-4162-ac25-948901325962</RequestId>
 </ErrorResponse>
 ```
 
@@ -5596,9 +5594,9 @@ Synchronizes the specified MFA device with its IAM resource object on the Amazon
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 135
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ResyncMFADevice
 &Version=2010-05-08
@@ -5611,9 +5609,9 @@ Action=ResyncMFADevice
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 1f40cecd-1231-465a-8908-411bc802e232
+x-amzn-requestid: bdf6395f-bbbf-4a28-b13c-04b05411cd6a
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5621,7 +5619,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>1f40cecd-1231-465a-8908-411bc802e232</RequestId>
+  <RequestId>bdf6395f-bbbf-4a28-b13c-04b05411cd6a</RequestId>
 </ErrorResponse>
 ```
 
@@ -5637,9 +5635,9 @@ Sends the exchange token for an accepted delegation request.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SendDelegationToken
 &Version=2010-05-08
@@ -5649,9 +5647,9 @@ Action=SendDelegationToken
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: d9a7f241-cb0e-482a-9495-e684b168d693
+x-amzn-requestid: 416a437b-c554-48b7-8d0c-ee29f8ceb7db
 content-length: 264
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5659,7 +5657,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Delegation request not found: example000000000</Message>
   </Error>
-  <RequestId>d9a7f241-cb0e-482a-9495-e684b168d693</RequestId>
+  <RequestId>416a437b-c554-48b7-8d0c-ee29f8ceb7db</RequestId>
 </ErrorResponse>
 ```
 
@@ -5673,9 +5671,9 @@ Sets the specified version of the specified policy as the policy's default (oper
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 140
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetDefaultPolicyVersion
 &Version=2010-05-08
@@ -5686,9 +5684,9 @@ Action=SetDefaultPolicyVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 184647bc-b982-43bc-961f-9164e92ab08a
+x-amzn-requestid: 7683087c-4a68-4c91-bbf7-f39a8df29ddf
 content-length: 360
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -5697,7 +5695,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value at &apos;versionId&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: v[1-9][0-9]*(\.[A-Za-z0-9-]*)?</Message>
   </Error>
-  <RequestId>184647bc-b982-43bc-961f-9164e92ab08a</RequestId>
+  <RequestId>7683087c-4a68-4c91-bbf7-f39a8df29ddf</RequestId>
 </ErrorResponse>
 ```
 
@@ -5711,21 +5709,21 @@ Sets the specified version of the global endpoint token as the token version use
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
-Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261203T155713Z
+Content-Length: 85
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetSecurityTokenServicePreferences
 &Version=2010-05-08
-&Groups=v1Token
+&InstanceProfiles=v1Token
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 56e16aca-9b26-4a12-8e6a-8f71405ffaf5
+x-amzn-requestid: c536c9dd-4762-4bbe-b756-48ac423c03c8
 content-length: 322
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -5734,7 +5732,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value at &apos;globalEndpointTokenVersion&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>56e16aca-9b26-4a12-8e6a-8f71405ffaf5</RequestId>
+  <RequestId>c536c9dd-4762-4bbe-b756-48ac423c03c8</RequestId>
 </ErrorResponse>
 ```
 
@@ -5748,9 +5746,9 @@ Simulate how a set of IAM policies and optionally a resource-based policy works 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 108
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SimulateCustomPolicy
 &Version=2010-05-08
@@ -5761,9 +5759,9 @@ Action=SimulateCustomPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 9541dc22-fea6-4dc6-b616-deb59cbe017b
+x-amzn-requestid: d6a22ff5-ba2b-497d-ba40-6aeed0e4d9b8
 content-length: 262
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5771,7 +5769,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>Policy input list item 1 has invalid content</Message>
   </Error>
-  <RequestId>9541dc22-fea6-4dc6-b616-deb59cbe017b</RequestId>
+  <RequestId>d6a22ff5-ba2b-497d-ba40-6aeed0e4d9b8</RequestId>
 </ErrorResponse>
 ```
 
@@ -5785,9 +5783,9 @@ Simulate how a set of IAM policies attached to an IAM entity works with a list o
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 157
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SimulatePrincipalPolicy
 &Version=2010-05-08
@@ -5798,9 +5796,9 @@ Action=SimulatePrincipalPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 343cad94-6ed6-4389-8969-f6388b3549bf
+x-amzn-requestid: cc4c1392-8dfe-4384-9253-47b4e1c49991
 content-length: 265
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5808,7 +5806,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>The action is invalid since it is missing names</Message>
   </Error>
-  <RequestId>343cad94-6ed6-4389-8969-f6388b3549bf</RequestId>
+  <RequestId>cc4c1392-8dfe-4384-9253-47b4e1c49991</RequestId>
 </ErrorResponse>
 ```
 
@@ -5822,9 +5820,9 @@ Adds one or more tags to an IAM instance profile.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 126
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TagInstanceProfile
 &Version=2010-05-08
@@ -5836,9 +5834,9 @@ Action=TagInstanceProfile
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 4a2c640a-93e8-42b8-a023-672145024680
+x-amzn-requestid: ea3d137d-2fc1-44b7-9dde-0a995220bf26
 content-length: 259
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5846,7 +5844,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Instance Profile example cannot be found.</Message>
   </Error>
-  <RequestId>4a2c640a-93e8-42b8-a023-672145024680</RequestId>
+  <RequestId>ea3d137d-2fc1-44b7-9dde-0a995220bf26</RequestId>
 </ErrorResponse>
 ```
 
@@ -5862,9 +5860,9 @@ Adds one or more tags to an IAM virtual multi-factor authentication (MFA) device
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TagMFADevice
 &Version=2010-05-08
@@ -5876,9 +5874,9 @@ Action=TagMFADevice
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 4e062b81-ddb3-4e29-9c08-c451ab20c411
+x-amzn-requestid: 14d8e389-b634-45d2-862b-0406640fa60e
 content-length: 273
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5886,7 +5884,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>MFA Device with serial number example00 does not exist.</Message>
   </Error>
-  <RequestId>4e062b81-ddb3-4e29-9c08-c451ab20c411</RequestId>
+  <RequestId>14d8e389-b634-45d2-862b-0406640fa60e</RequestId>
 </ErrorResponse>
 ```
 
@@ -5900,9 +5898,9 @@ Adds one or more tags to an OpenID Connect (OIDC)-compatible identity provider.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 192
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TagOpenIDConnectProvider
 &Version=2010-05-08
@@ -5914,9 +5912,9 @@ Action=TagOpenIDConnectProvider
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 24f12a60-99a3-4e53-b1b1-4009d81ed645
+x-amzn-requestid: 61f49f72-f8aa-44de-ac49-85f944bca5c1
 content-length: 309
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5924,7 +5922,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>OpenId connect Provider arn:aws:iam:us-east-1:000000000000:example/example cannot be found.</Message>
   </Error>
-  <RequestId>24f12a60-99a3-4e53-b1b1-4009d81ed645</RequestId>
+  <RequestId>61f49f72-f8aa-44de-ac49-85f944bca5c1</RequestId>
 </ErrorResponse>
 ```
 
@@ -5938,9 +5936,9 @@ Adds one or more tags to an IAM customer managed policy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 162
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TagPolicy
 &Version=2010-05-08
@@ -5952,9 +5950,9 @@ Action=TagPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b27861ca-6450-4985-ac8d-e89ad02c8d69
+x-amzn-requestid: cd2a2b52-c2a9-4bc5-8fdf-8993e892c188
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -5962,7 +5960,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>b27861ca-6450-4985-ac8d-e89ad02c8d69</RequestId>
+  <RequestId>cd2a2b52-c2a9-4bc5-8fdf-8993e892c188</RequestId>
 </ErrorResponse>
 ```
 
@@ -5976,9 +5974,9 @@ Adds one or more tags to an IAM role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TagRole
 &Version=2010-05-08
@@ -5990,9 +5988,9 @@ Action=TagRole
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 10868b19-b75e-4c20-aea6-6beaeb9bf8bc
+x-amzn-requestid: c4a19f09-390c-4d65-9038-8ee3e33b9c2b
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6000,7 +5998,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>10868b19-b75e-4c20-aea6-6beaeb9bf8bc</RequestId>
+  <RequestId>c4a19f09-390c-4d65-9038-8ee3e33b9c2b</RequestId>
 </ErrorResponse>
 ```
 
@@ -6014,9 +6012,9 @@ Adds one or more tags to a Security Assertion Markup Language (SAML) identity pr
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 174
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TagSAMLProvider
 &Version=2010-05-08
@@ -6028,9 +6026,9 @@ Action=TagSAMLProvider
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d29206eb-1ca8-49f4-bf89-1362a444e484
+x-amzn-requestid: fcbcf7b1-bd4b-44fe-a345-8edd2bcee0c7
 content-length: 249
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6038,7 +6036,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>Invalid resource type in ARN</Message>
   </Error>
-  <RequestId>d29206eb-1ca8-49f4-bf89-1362a444e484</RequestId>
+  <RequestId>fcbcf7b1-bd4b-44fe-a345-8edd2bcee0c7</RequestId>
 </ErrorResponse>
 ```
 
@@ -6052,9 +6050,9 @@ Adds one or more tags to an IAM server certificate.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 130
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TagServerCertificate
 &Version=2010-05-08
@@ -6066,9 +6064,9 @@ Action=TagServerCertificate
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 4d4e44cd-9ae7-496c-b3fe-a6f522877dd8
+x-amzn-requestid: e4ea1c76-a986-458c-bbb6-b536b2627313
 content-length: 275
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6076,7 +6074,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Server Certificate with name example cannot be found.</Message>
   </Error>
-  <RequestId>4d4e44cd-9ae7-496c-b3fe-a6f522877dd8</RequestId>
+  <RequestId>e4ea1c76-a986-458c-bbb6-b536b2627313</RequestId>
 </ErrorResponse>
 ```
 
@@ -6090,9 +6088,9 @@ Adds one or more tags to an IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TagUser
 &Version=2010-05-08
@@ -6104,9 +6102,9 @@ Action=TagUser
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: fa9adcc0-5d9a-428e-95f9-ef1e1f11aa3a
+x-amzn-requestid: 1925afbd-550f-4332-8fc6-7c78733b657c
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6114,7 +6112,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>fa9adcc0-5d9a-428e-95f9-ef1e1f11aa3a</RequestId>
+  <RequestId>1925afbd-550f-4332-8fc6-7c78733b657c</RequestId>
 </ErrorResponse>
 ```
 
@@ -6128,9 +6126,9 @@ Removes the specified tags from the IAM instance profile.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UntagInstanceProfile
 &Version=2010-05-08
@@ -6141,9 +6139,9 @@ Action=UntagInstanceProfile
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 7829215c-1706-4ea2-a4c8-0cc270103479
+x-amzn-requestid: 7dbd7f04-97a9-4694-be3b-c4f6f317e18a
 content-length: 259
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6151,7 +6149,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Instance Profile example cannot be found.</Message>
   </Error>
-  <RequestId>7829215c-1706-4ea2-a4c8-0cc270103479</RequestId>
+  <RequestId>7dbd7f04-97a9-4694-be3b-c4f6f317e18a</RequestId>
 </ErrorResponse>
 ```
 
@@ -6167,9 +6165,9 @@ Removes the specified tags from the IAM virtual multi-factor authentication (MFA
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UntagMFADevice
 &Version=2010-05-08
@@ -6180,9 +6178,9 @@ Action=UntagMFADevice
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 876c3b32-34c6-4775-a790-f5a8fffea313
+x-amzn-requestid: 85fc7ae5-148b-4133-a4b3-05192378f9fd
 content-length: 273
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6190,7 +6188,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>MFA Device with serial number example00 does not exist.</Message>
   </Error>
-  <RequestId>876c3b32-34c6-4775-a790-f5a8fffea313</RequestId>
+  <RequestId>85fc7ae5-148b-4133-a4b3-05192378f9fd</RequestId>
 </ErrorResponse>
 ```
 
@@ -6204,9 +6202,9 @@ Removes the specified tags from the specified OpenID Connect (OIDC)-compatible i
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 165
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UntagOpenIDConnectProvider
 &Version=2010-05-08
@@ -6217,9 +6215,9 @@ Action=UntagOpenIDConnectProvider
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: ec06b50e-acc5-4efa-9f28-ea044535ff78
+x-amzn-requestid: 77a91f1f-e49a-4e99-ac36-562271af6051
 content-length: 309
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6227,7 +6225,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>OpenId connect Provider arn:aws:iam:us-east-1:000000000000:example/example cannot be found.</Message>
   </Error>
-  <RequestId>ec06b50e-acc5-4efa-9f28-ea044535ff78</RequestId>
+  <RequestId>77a91f1f-e49a-4e99-ac36-562271af6051</RequestId>
 </ErrorResponse>
 ```
 
@@ -6241,9 +6239,9 @@ Removes the specified tags from the customer managed policy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 135
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UntagPolicy
 &Version=2010-05-08
@@ -6254,9 +6252,9 @@ Action=UntagPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 60bdc59f-2f42-4aae-8406-bd633717dc4c
+x-amzn-requestid: 82776624-c1b7-4214-996b-a2a6da859c26
 content-length: 286
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6264,7 +6262,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>InvalidInput</Code>
     <Message>ARN arn:aws:iam:us-east-1:000000000000:example/example is not valid.</Message>
   </Error>
-  <RequestId>60bdc59f-2f42-4aae-8406-bd633717dc4c</RequestId>
+  <RequestId>82776624-c1b7-4214-996b-a2a6da859c26</RequestId>
 </ErrorResponse>
 ```
 
@@ -6278,9 +6276,9 @@ Removes the specified tags from the role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UntagRole
 &Version=2010-05-08
@@ -6291,9 +6289,9 @@ Action=UntagRole
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 91fc185a-a8f9-41f2-8d9f-0bd3e1e454fc
+x-amzn-requestid: 852f5805-78cc-48e4-8eee-56d0a0688081
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6301,7 +6299,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>91fc185a-a8f9-41f2-8d9f-0bd3e1e454fc</RequestId>
+  <RequestId>852f5805-78cc-48e4-8eee-56d0a0688081</RequestId>
 </ErrorResponse>
 ```
 
@@ -6315,9 +6313,9 @@ Removes the specified tags from the specified Security Assertion Markup Language
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 147
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UntagSAMLProvider
 &Version=2010-05-08
@@ -6328,9 +6326,9 @@ Action=UntagSAMLProvider
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: cd45a43f-afc9-4272-954a-ffb09a627fef
+x-amzn-requestid: 25735e47-992d-4e96-b2a1-329e51867c2b
 content-length: 249
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6338,7 +6336,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>Invalid resource type in ARN</Message>
   </Error>
-  <RequestId>cd45a43f-afc9-4272-954a-ffb09a627fef</RequestId>
+  <RequestId>25735e47-992d-4e96-b2a1-329e51867c2b</RequestId>
 </ErrorResponse>
 ```
 
@@ -6352,9 +6350,9 @@ Removes the specified tags from the IAM server certificate.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 103
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UntagServerCertificate
 &Version=2010-05-08
@@ -6365,9 +6363,9 @@ Action=UntagServerCertificate
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: eee1076e-086d-4290-b9f0-4bf204595918
+x-amzn-requestid: ad6ce0fd-0dab-4c45-b50b-92499bcb83b8
 content-length: 275
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6375,7 +6373,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Server Certificate with name example cannot be found.</Message>
   </Error>
-  <RequestId>eee1076e-086d-4290-b9f0-4bf204595918</RequestId>
+  <RequestId>ad6ce0fd-0dab-4c45-b50b-92499bcb83b8</RequestId>
 </ErrorResponse>
 ```
 
@@ -6389,9 +6387,9 @@ Removes the specified tags from the user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UntagUser
 &Version=2010-05-08
@@ -6402,9 +6400,9 @@ Action=UntagUser
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: d676243c-d252-428a-8b6f-50dbad1ca9fa
+x-amzn-requestid: 1f44abee-74ae-4bf5-a7a3-f47310e6d0cc
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6412,7 +6410,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>d676243c-d252-428a-8b6f-50dbad1ca9fa</RequestId>
+  <RequestId>1f44abee-74ae-4bf5-a7a3-f47310e6d0cc</RequestId>
 </ErrorResponse>
 ```
 
@@ -6426,9 +6424,9 @@ Changes the status of the specified access key from Active to Inactive, or vice 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateAccessKey
 &Version=2010-05-08
@@ -6439,9 +6437,9 @@ Action=UpdateAccessKey
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: cf1827df-fe82-4b42-96d8-df0263ec828e
+x-amzn-requestid: 8eda6e0a-41db-4842-ae90-f370e31d37a7
 content-length: 274
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6449,7 +6447,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Access Key with id example000000000 cannot be found.</Message>
   </Error>
-  <RequestId>cf1827df-fe82-4b42-96d8-df0263ec828e</RequestId>
+  <RequestId>8eda6e0a-41db-4842-ae90-f370e31d37a7</RequestId>
 </ErrorResponse>
 ```
 
@@ -6463,9 +6461,9 @@ Updates the password policy settings for the Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateAccountPasswordPolicy
 &Version=2010-05-08
@@ -6475,12 +6473,12 @@ Action=UpdateAccountPasswordPolicy
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 292
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <UpdateAccountPasswordPolicyResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <UpdateAccountPasswordPolicyResult></UpdateAccountPasswordPolicyResult>
   <ResponseMetadata>
-    <RequestId>cdede138-47db-48c3-a19e-4ebae0f3a64d</RequestId>
+    <RequestId>6d0036d1-6851-4871-b65e-2d288377c634</RequestId>
   </ResponseMetadata>
 </UpdateAccountPasswordPolicyResponse>
 ```
@@ -6495,9 +6493,9 @@ Updates the policy that grants an IAM entity permission to assume a role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateAssumeRolePolicy
 &Version=2010-05-08
@@ -6508,9 +6506,9 @@ Action=UpdateAssumeRolePolicy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 52b79d9e-4166-4cb3-809d-aaca4ce95b9a
+x-amzn-requestid: cceb92eb-1e00-4ee3-976a-cae3c6a247b7
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6518,7 +6516,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>52b79d9e-4166-4cb3-809d-aaca4ce95b9a</RequestId>
+  <RequestId>cceb92eb-1e00-4ee3-976a-cae3c6a247b7</RequestId>
 </ErrorResponse>
 ```
 
@@ -6532,9 +6530,9 @@ Updates an existing delegation request with additional information.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateDelegationRequest
 &Version=2010-05-08
@@ -6544,9 +6542,9 @@ Action=UpdateDelegationRequest
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 787ad1ee-e8a2-4d51-bade-4cd0fc706775
+x-amzn-requestid: cdc03011-6d30-406b-8efb-8d7a2fa1feab
 content-length: 264
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6554,7 +6552,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>Delegation request not found: example000000000</Message>
   </Error>
-  <RequestId>787ad1ee-e8a2-4d51-bade-4cd0fc706775</RequestId>
+  <RequestId>cdc03011-6d30-406b-8efb-8d7a2fa1feab</RequestId>
 </ErrorResponse>
 ```
 
@@ -6568,9 +6566,9 @@ Updates the name and/or the path of the specified IAM group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateGroup
 &Version=2010-05-08
@@ -6580,9 +6578,9 @@ Action=UpdateGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: e514cc27-e2e8-4674-9ae6-cdfc6248749c
+x-amzn-requestid: 659e33a4-2b85-4785-bb92-577a9f23aab8
 content-length: 262
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6590,7 +6588,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The group with name example cannot be found.</Message>
   </Error>
-  <RequestId>e514cc27-e2e8-4674-9ae6-cdfc6248749c</RequestId>
+  <RequestId>659e33a4-2b85-4785-bb92-577a9f23aab8</RequestId>
 </ErrorResponse>
 ```
 
@@ -6604,9 +6602,9 @@ Changes the password for the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateLoginProfile
 &Version=2010-05-08
@@ -6616,9 +6614,9 @@ Action=UpdateLoginProfile
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 34b9c8c0-9125-42a5-b3c7-769afc4c16cc
+x-amzn-requestid: f8ff4712-e926-4940-ada8-2f926f259fe5
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6626,7 +6624,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>34b9c8c0-9125-42a5-b3c7-769afc4c16cc</RequestId>
+  <RequestId>f8ff4712-e926-4940-ada8-2f926f259fe5</RequestId>
 </ErrorResponse>
 ```
 
@@ -6640,9 +6638,9 @@ Replaces the existing list of server certificate thumbprints associated with an 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 216
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateOpenIDConnectProviderThumbprint
 &Version=2010-05-08
@@ -6653,9 +6651,9 @@ Action=UpdateOpenIDConnectProviderThumbprint
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: fbdfdd91-7de4-47c5-9daa-6e1f33d9ed40
+x-amzn-requestid: 498cf871-070d-4337-8100-8262a8202427
 content-length: 309
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6663,7 +6661,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>OpenIDConnect Provider not found for arn arn:aws:iam:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>fbdfdd91-7de4-47c5-9daa-6e1f33d9ed40</RequestId>
+  <RequestId>498cf871-070d-4337-8100-8262a8202427</RequestId>
 </ErrorResponse>
 ```
 
@@ -6677,9 +6675,9 @@ Updates the description or maximum session duration setting of a role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateRole
 &Version=2010-05-08
@@ -6689,9 +6687,9 @@ Action=UpdateRole
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: ff1d0849-68a5-405d-8815-75459f5730b2
+x-amzn-requestid: 13f298d4-5daa-47d2-8dca-2c42aee7656c
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6699,7 +6697,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>ff1d0849-68a5-405d-8815-75459f5730b2</RequestId>
+  <RequestId>13f298d4-5daa-47d2-8dca-2c42aee7656c</RequestId>
 </ErrorResponse>
 ```
 
@@ -6713,9 +6711,9 @@ Use UpdateRole instead.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateRoleDescription
 &Version=2010-05-08
@@ -6726,9 +6724,9 @@ Action=UpdateRoleDescription
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 1e2743d2-c878-4395-9ce0-3f7840464b3c
+x-amzn-requestid: cdb4e9b6-14d4-40c5-b0a7-c4e1b6834b5b
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6736,7 +6734,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The role with name example cannot be found.</Message>
   </Error>
-  <RequestId>1e2743d2-c878-4395-9ce0-3f7840464b3c</RequestId>
+  <RequestId>cdb4e9b6-14d4-40c5-b0a7-c4e1b6834b5b</RequestId>
 </ErrorResponse>
 ```
 
@@ -6750,9 +6748,9 @@ Updates the metadata document, SAML encryption settings, and private keys for an
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 123
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateSAMLProvider
 &Version=2010-05-08
@@ -6762,9 +6760,9 @@ Action=UpdateSAMLProvider
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c37a5b0f-9231-489b-b443-e68a018301ed
+x-amzn-requestid: 45ecb3e2-8413-46ee-9fb7-6ff09689b99e
 content-length: 249
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6772,7 +6770,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>ValidationError</Code>
     <Message>Invalid resource type in ARN</Message>
   </Error>
-  <RequestId>c37a5b0f-9231-489b-b443-e68a018301ed</RequestId>
+  <RequestId>45ecb3e2-8413-46ee-9fb7-6ff09689b99e</RequestId>
 </ErrorResponse>
 ```
 
@@ -6788,9 +6786,9 @@ Sets the status of an IAM user's SSH public key to active or inactive.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 111
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateSSHPublicKey
 &Version=2010-05-08
@@ -6802,9 +6800,9 @@ Action=UpdateSSHPublicKey
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: b6689e68-4ec3-45e5-bf22-cca08de56ad5
+x-amzn-requestid: 6e395833-41e6-4bc8-b807-4f0a1f7870a4
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6812,7 +6810,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>b6689e68-4ec3-45e5-bf22-cca08de56ad5</RequestId>
+  <RequestId>6e395833-41e6-4bc8-b807-4f0a1f7870a4</RequestId>
 </ErrorResponse>
 ```
 
@@ -6826,9 +6824,9 @@ Updates the name and/or the path of the specified server certificate stored in I
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateServerCertificate
 &Version=2010-05-08
@@ -6838,9 +6836,9 @@ Action=UpdateServerCertificate
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 9f3fbe67-6f22-40cf-b327-3b6dad314d08
+x-amzn-requestid: 79dac3bf-5bc2-4358-b2ab-dce391c03d32
 content-length: 275
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6848,7 +6846,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Server Certificate with name example cannot be found.</Message>
   </Error>
-  <RequestId>9f3fbe67-6f22-40cf-b327-3b6dad314d08</RequestId>
+  <RequestId>79dac3bf-5bc2-4358-b2ab-dce391c03d32</RequestId>
 </ErrorResponse>
 ```
 
@@ -6862,9 +6860,9 @@ Sets the status of a service-specific credential to Active or Inactive .
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 120
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateServiceSpecificCredential
 &Version=2010-05-08
@@ -6875,9 +6873,9 @@ Action=UpdateServiceSpecificCredential
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 9f93f3d8-6040-45d0-82ca-e3dc98a05e8d
+x-amzn-requestid: 8024352e-487d-4ef4-a1a3-53e71017b28d
 content-length: 264
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6885,7 +6883,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>No such credential example0000000000000 exists</Message>
   </Error>
-  <RequestId>9f93f3d8-6040-45d0-82ca-e3dc98a05e8d</RequestId>
+  <RequestId>8024352e-487d-4ef4-a1a3-53e71017b28d</RequestId>
 </ErrorResponse>
 ```
 
@@ -6899,9 +6897,9 @@ Changes the status of the specified user signing certificate from active to disa
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 103
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateSigningCertificate
 &Version=2010-05-08
@@ -6912,9 +6910,9 @@ Action=UpdateSigningCertificate
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 9b391f7b-0d6f-476c-bb57-581d3adf1698
+x-amzn-requestid: 22a5c64e-7798-414c-b11d-5d7b64b8dc7e
 content-length: 283
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6922,7 +6920,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The Certificate with id example00000000000000000 cannot be found.</Message>
   </Error>
-  <RequestId>9b391f7b-0d6f-476c-bb57-581d3adf1698</RequestId>
+  <RequestId>22a5c64e-7798-414c-b11d-5d7b64b8dc7e</RequestId>
 </ErrorResponse>
 ```
 
@@ -6936,9 +6934,9 @@ Updates the name and/or the path of the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateUser
 &Version=2010-05-08
@@ -6948,9 +6946,9 @@ Action=UpdateUser
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 6e12a7d4-d090-4498-b1ca-a0c43206c72f
+x-amzn-requestid: 760f2eed-4cfe-409d-beda-163f1b881623
 content-length: 261
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6958,7 +6956,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>NoSuchEntity</Code>
     <Message>The user with name example cannot be found.</Message>
   </Error>
-  <RequestId>6e12a7d4-d090-4498-b1ca-a0c43206c72f</RequestId>
+  <RequestId>760f2eed-4cfe-409d-beda-163f1b881623</RequestId>
 </ErrorResponse>
 ```
 
@@ -6972,9 +6970,9 @@ Uploads an SSH public key and associates it with the specified IAM user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UploadSSHPublicKey
 &Version=2010-05-08
@@ -6985,9 +6983,9 @@ Action=UploadSSHPublicKey
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 16a9b77f-1c75-4e6c-9bf0-7c8f7013631f
+x-amzn-requestid: 28f29ade-4cc3-4821-b768-4ab55ba198a0
 content-length: 263
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -6995,7 +6993,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>UnrecognizedPublicKeyEncoding</Code>
     <Message>Invalid public key uploaded.</Message>
   </Error>
-  <RequestId>16a9b77f-1c75-4e6c-9bf0-7c8f7013631f</RequestId>
+  <RequestId>28f29ade-4cc3-4821-b768-4ab55ba198a0</RequestId>
 </ErrorResponse>
 ```
 
@@ -7009,9 +7007,9 @@ Uploads a server certificate entity for the Amazon Web Services account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 122
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UploadServerCertificate
 &Version=2010-05-08
@@ -7023,9 +7021,9 @@ Action=UploadServerCertificate
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a0746638-3f59-4c04-a53a-7553e0b1bd11
+x-amzn-requestid: c0bdc8e2-a0c5-4ab6-b894-65dd75add241
 content-length: 302
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -7033,7 +7031,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>MalformedCertificate</Code>
     <Message>Unable to parse certificate. Please ensure the certificate is in PEM format.</Message>
   </Error>
-  <RequestId>a0746638-3f59-4c04-a53a-7553e0b1bd11</RequestId>
+  <RequestId>c0bdc8e2-a0c5-4ab6-b894-65dd75add241</RequestId>
 </ErrorResponse>
 ```
 
@@ -7047,9 +7045,9 @@ Uploads an X.509 signing certificate and associates it with the specified IAM us
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T183005Z
+X-Amz-Date: 20261203T155713Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UploadSigningCertificate
 &Version=2010-05-08
@@ -7059,9 +7057,9 @@ Action=UploadSigningCertificate
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a1e5e598-8729-4e6c-aabb-5fbd027bdb31
+x-amzn-requestid: d057e214-a2c9-41f7-b4be-4261066957a4
 content-length: 259
-date: Thu, 26 Nov 2026 18:30:05 GMT
+date: Thu, 03 Dec 2026 15:57:13 GMT
 
 <ErrorResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <Error>
@@ -7069,7 +7067,7 @@ date: Thu, 26 Nov 2026 18:30:05 GMT
     <Code>MalformedCertificate</Code>
     <Message>Certificate example is malformed.</Message>
   </Error>
-  <RequestId>a1e5e598-8729-4e6c-aabb-5fbd027bdb31</RequestId>
+  <RequestId>d057e214-a2c9-41f7-b4be-4261066957a4</RequestId>
 </ErrorResponse>
 ```
 

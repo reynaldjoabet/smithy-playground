@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-11-26 (emulator 1.0.629). Requests are signed with SigV4 for Region `us-east-1` and signing name `cloudhsm`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `cloudhsm`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeClusters`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.CreateCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "HsmType": "hsm2m.medium",
@@ -61,7 +61,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 450
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "Cluster": {
@@ -70,15 +70,15 @@ date: Thu, 26 Nov 2026 18:27:33 GMT
       "Type": "DAYS",
       "Value": "90"
     },
-    "ClusterId": "cluster-rRKjWBOSRUa",
-    "CreateTimestamp": 1795717653.2281904,
+    "ClusterId": "cluster-vhX6NIcTki5",
+    "CreateTimestamp": 1796313396.135517,
     "Hsms": [],
     "HsmType": "hsm2m.medium",
-    "SecurityGroup": "sg-9c213ae6b039d5882",
+    "SecurityGroup": "sg-7beb8151f42c0a625",
     "State": "CREATE_IN_PROGRESS",
     "SubnetMapping": {
-      "us-east-1b": "subnet-00000000000000009",
-      "us-east-1a": "subnet-00000000000000007"
+      "us-east-1a": "subnet-00000000000000007",
+      "us-east-1b": "subnet-00000000000000009"
     },
     "VpcId": "vpc-00000000000000001",
     "NetworkType": "IPV4",
@@ -101,14 +101,14 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DescribeClusters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Filters": {
     "clusterIds": [
-      "cluster-rRKjWBOSRUa"
+      "cluster-vhX6NIcTki5"
     ]
   }
 }
@@ -120,7 +120,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 453
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "Clusters": [
@@ -130,15 +130,15 @@ date: Thu, 26 Nov 2026 18:27:33 GMT
         "Type": "DAYS",
         "Value": "90"
       },
-      "ClusterId": "cluster-rRKjWBOSRUa",
-      "CreateTimestamp": 1795717653.2281904,
+      "ClusterId": "cluster-vhX6NIcTki5",
+      "CreateTimestamp": 1796313396.135517,
       "Hsms": [],
       "HsmType": "hsm2m.medium",
-      "SecurityGroup": "sg-9c213ae6b039d5882",
+      "SecurityGroup": "sg-7beb8151f42c0a625",
       "State": "CREATE_IN_PROGRESS",
       "SubnetMapping": {
-        "us-east-1b": "subnet-00000000000000009",
-        "us-east-1a": "subnet-00000000000000007"
+        "us-east-1a": "subnet-00000000000000007",
+        "us-east-1b": "subnet-00000000000000009"
       },
       "VpcId": "vpc-00000000000000001",
       "NetworkType": "IPV4",
@@ -160,12 +160,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.CreateHsm
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "ClusterId": "cluster-rRKjWBOSRUa",
+  "ClusterId": "cluster-vhX6NIcTki5",
   "AvailabilityZone": "us-east-1a"
 }
 ```
@@ -176,16 +176,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 244
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "Hsm": {
     "AvailabilityZone": "us-east-1a",
-    "ClusterId": "cluster-rRKjWBOSRUa",
+    "ClusterId": "cluster-vhX6NIcTki5",
     "SubnetId": "subnet-00000000000000007",
-    "EniId": "eni-1ed8f9ea03d838f57",
+    "EniId": "eni-136fab275831e84a2",
     "EniIp": "10.0.0.4",
-    "HsmId": "hsm-lRoHJDUBhYy",
+    "HsmId": "hsm-S5rWDI6Xfrc",
     "HsmType": "hsm2m.medium",
     "State": "CREATE_IN_PROGRESS"
   }
@@ -203,14 +203,14 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DescribeClusters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Filters": {
     "clusterIds": [
-      "cluster-rRKjWBOSRUa"
+      "cluster-vhX6NIcTki5"
     ]
   }
 }
@@ -222,7 +222,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 689
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "Clusters": [
@@ -232,26 +232,26 @@ date: Thu, 26 Nov 2026 18:27:33 GMT
         "Type": "DAYS",
         "Value": "90"
       },
-      "ClusterId": "cluster-rRKjWBOSRUa",
-      "CreateTimestamp": 1795717653.2281904,
+      "ClusterId": "cluster-vhX6NIcTki5",
+      "CreateTimestamp": 1796313396.135517,
       "Hsms": [
         {
           "AvailabilityZone": "us-east-1a",
-          "ClusterId": "cluster-rRKjWBOSRUa",
+          "ClusterId": "cluster-vhX6NIcTki5",
           "SubnetId": "subnet-00000000000000007",
-          "EniId": "eni-1ed8f9ea03d838f57",
+          "EniId": "eni-136fab275831e84a2",
           "EniIp": "10.0.0.4",
-          "HsmId": "hsm-lRoHJDUBhYy",
+          "HsmId": "hsm-S5rWDI6Xfrc",
           "HsmType": "hsm2m.medium",
           "State": "CREATE_IN_PROGRESS"
         }
       ],
       "HsmType": "hsm2m.medium",
-      "SecurityGroup": "sg-9c213ae6b039d5882",
+      "SecurityGroup": "sg-7beb8151f42c0a625",
       "State": "CREATE_IN_PROGRESS",
       "SubnetMapping": {
-        "us-east-1b": "subnet-00000000000000009",
-        "us-east-1a": "subnet-00000000000000007"
+        "us-east-1a": "subnet-00000000000000007",
+        "us-east-1b": "subnet-00000000000000009"
       },
       "VpcId": "vpc-00000000000000001",
       "NetworkType": "IPV4",
@@ -273,12 +273,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DeleteCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "ClusterId": "cluster-rRKjWBOSRUa"
+  "ClusterId": "cluster-vhX6NIcTki5"
 }
 ```
 
@@ -288,11 +288,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 165
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
-  "Message": "cluster cluster-rRKjWBOSRUa still contains the HSMs hsm-lRoHJDUBhYy; delete them before deleting the cluster"
+  "Message": "cluster cluster-vhX6NIcTki5 still contains the HSMs hsm-S5rWDI6Xfrc; delete them before deleting the cluster"
 }
 ```
 
@@ -307,13 +307,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DeleteHsm
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "ClusterId": "cluster-rRKjWBOSRUa",
-  "HsmId": "hsm-lRoHJDUBhYy"
+  "ClusterId": "cluster-vhX6NIcTki5",
+  "HsmId": "hsm-S5rWDI6Xfrc"
 }
 ```
 
@@ -323,10 +323,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 27
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
-  "HsmId": "hsm-lRoHJDUBhYy"
+  "HsmId": "hsm-S5rWDI6Xfrc"
 }
 ```
 
@@ -343,14 +343,14 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DescribeClusters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Filters": {
     "clusterIds": [
-      "cluster-rRKjWBOSRUa"
+      "cluster-vhX6NIcTki5"
     ]
   }
 }
@@ -362,7 +362,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 689
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "Clusters": [
@@ -372,26 +372,26 @@ date: Thu, 26 Nov 2026 18:27:33 GMT
         "Type": "DAYS",
         "Value": "90"
       },
-      "ClusterId": "cluster-rRKjWBOSRUa",
-      "CreateTimestamp": 1795717653.2281904,
+      "ClusterId": "cluster-vhX6NIcTki5",
+      "CreateTimestamp": 1796313396.135517,
       "Hsms": [
         {
           "AvailabilityZone": "us-east-1a",
-          "ClusterId": "cluster-rRKjWBOSRUa",
+          "ClusterId": "cluster-vhX6NIcTki5",
           "SubnetId": "subnet-00000000000000007",
-          "EniId": "eni-1ed8f9ea03d838f57",
+          "EniId": "eni-136fab275831e84a2",
           "EniIp": "10.0.0.4",
-          "HsmId": "hsm-lRoHJDUBhYy",
+          "HsmId": "hsm-S5rWDI6Xfrc",
           "HsmType": "hsm2m.medium",
           "State": "DELETE_IN_PROGRESS"
         }
       ],
       "HsmType": "hsm2m.medium",
-      "SecurityGroup": "sg-9c213ae6b039d5882",
+      "SecurityGroup": "sg-7beb8151f42c0a625",
       "State": "CREATE_IN_PROGRESS",
       "SubnetMapping": {
-        "us-east-1b": "subnet-00000000000000009",
-        "us-east-1a": "subnet-00000000000000007"
+        "us-east-1a": "subnet-00000000000000007",
+        "us-east-1b": "subnet-00000000000000009"
       },
       "VpcId": "vpc-00000000000000001",
       "NetworkType": "IPV4",
@@ -413,12 +413,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DeleteCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "ClusterId": "cluster-rRKjWBOSRUa"
+  "ClusterId": "cluster-vhX6NIcTki5"
 }
 ```
 
@@ -428,7 +428,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 450
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "Cluster": {
@@ -437,15 +437,15 @@ date: Thu, 26 Nov 2026 18:27:33 GMT
       "Type": "DAYS",
       "Value": "90"
     },
-    "ClusterId": "cluster-rRKjWBOSRUa",
-    "CreateTimestamp": 1795717653.2281904,
+    "ClusterId": "cluster-vhX6NIcTki5",
+    "CreateTimestamp": 1796313396.135517,
     "Hsms": [],
     "HsmType": "hsm2m.medium",
-    "SecurityGroup": "sg-9c213ae6b039d5882",
+    "SecurityGroup": "sg-7beb8151f42c0a625",
     "State": "DELETE_IN_PROGRESS",
     "SubnetMapping": {
-      "us-east-1b": "subnet-00000000000000009",
-      "us-east-1a": "subnet-00000000000000007"
+      "us-east-1a": "subnet-00000000000000007",
+      "us-east-1b": "subnet-00000000000000009"
     },
     "VpcId": "vpc-00000000000000001",
     "NetworkType": "IPV4",
@@ -470,9 +470,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.CopyBackupToRegion
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DestinationRegion": "example",
@@ -484,7 +484,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 397
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -503,9 +503,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.CreateCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "HsmType": "example",
@@ -519,7 +519,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 398
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -538,9 +538,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.CreateHsm
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterId": "example",
@@ -552,7 +552,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 407
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -571,9 +571,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DeleteBackup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "BackupId": "example"
@@ -584,7 +584,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 221
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -603,9 +603,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DeleteCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterId": "example"
@@ -616,7 +616,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 223
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -635,9 +635,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DeleteHsm
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterId": "example"
@@ -648,7 +648,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 223
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -667,9 +667,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DeleteResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -678,7 +678,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 121
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "NotImplemented",
@@ -697,9 +697,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DescribeBackups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -708,7 +708,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 116
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "NotImplemented",
@@ -727,9 +727,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.DescribeClusters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -738,7 +738,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 453
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "Clusters": [
@@ -748,15 +748,15 @@ date: Thu, 26 Nov 2026 18:27:33 GMT
         "Type": "DAYS",
         "Value": "90"
       },
-      "ClusterId": "cluster-rRKjWBOSRUa",
-      "CreateTimestamp": 1795717653.2281904,
+      "ClusterId": "cluster-vhX6NIcTki5",
+      "CreateTimestamp": 1796313396.135517,
       "Hsms": [],
       "HsmType": "hsm2m.medium",
-      "SecurityGroup": "sg-9c213ae6b039d5882",
+      "SecurityGroup": "sg-7beb8151f42c0a625",
       "State": "DELETE_IN_PROGRESS",
       "SubnetMapping": {
-        "us-east-1b": "subnet-00000000000000009",
-        "us-east-1a": "subnet-00000000000000007"
+        "us-east-1a": "subnet-00000000000000007",
+        "us-east-1b": "subnet-00000000000000009"
       },
       "VpcId": "vpc-00000000000000001",
       "NetworkType": "IPV4",
@@ -774,9 +774,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.GetResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -785,7 +785,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 118
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "NotImplemented",
@@ -804,9 +804,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.InitializeCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterId": "example",
@@ -819,7 +819,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 223
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -838,9 +838,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.ListTags
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceId": "example"
@@ -851,7 +851,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 235
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -870,9 +870,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.ModifyBackupAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "BackupId": "example",
@@ -884,7 +884,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 221
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -903,9 +903,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.ModifyCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterId": "example"
@@ -916,7 +916,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 223
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -935,9 +935,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.PutResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -946,7 +946,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 118
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "NotImplemented",
@@ -965,9 +965,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.RestoreBackup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "BackupId": "example"
@@ -978,7 +978,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 221
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -997,9 +997,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceId": "example",
@@ -1016,7 +1016,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 233
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
@@ -1035,9 +1035,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: BaldrApiService.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261126T182733Z
+X-Amz-Date: 20261203T155636Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudhsm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceId": "example",
@@ -1051,7 +1051,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261126/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 233
-date: Thu, 26 Nov 2026 18:27:33 GMT
+date: Thu, 03 Dec 2026 15:56:36 GMT
 
 {
   "__type": "CloudHsmInvalidRequestException",
