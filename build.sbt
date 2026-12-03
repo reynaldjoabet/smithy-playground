@@ -63,7 +63,10 @@ val commonDependencies: Seq[ModuleID] = Seq(
 val foryVersion = "1.7.8"
 
 val fory =
-  Seq("org.apache.fory" %% "fory-json-scala" % foryVersion, "org.apache.fory" %% "fory-scala" % foryVersion)
+  Seq(
+    "org.apache.fory" %% "fory-json-scala" % foryVersion,
+    "org.apache.fory" %% "fory-scala"      % foryVersion
+  )
 
 val jackson = Seq(
   "tools.jackson.core"    % "jackson-databind"     % "3.3.0",
