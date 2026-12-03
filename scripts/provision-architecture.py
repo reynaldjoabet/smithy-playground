@@ -9,9 +9,18 @@ Start the emulator first (see docs/aws-emulator/README.md), ideally fresh, with 
 
     scripts/provision-architecture.py
 
+    scripts/provision-architecture.py --env nonprod   # the cheaper non-production profile
+
+`--env nonprod` changes only what costs money while idle: one NAT gateway for all three AZs, a single Aurora
+Serverless v2 instance that scales to zero, one API task, and Fargate Spot as the cluster's default capacity.
+
 It needs only Python 3, the AWS CLI v2 and openssl. Nothing is sent anywhere but https://127.0.0.1:9297.
 """
-import json, os, subprocess, sys, tempfile, time, urllib.error, urllib.request, ssl
+import argparse, json, os, subprocess, sys, tempfile, time, urllib.error, urllib.request, ssl
+
+ARGS = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ARGS.add_argument("--env", choices=["prod", "nonprod"], default="prod")
+PROD = ARGS.parse_args().env == "prod"
 
 HOME = os.path.expanduser("~")
 ENV = dict(os.environ)
@@ -80,13 +89,17 @@ aws("public route 0.0.0.0/0 -> IGW", "ec2", "create-route", "--route-table-id", 
 for s in subnets["public"]:
     aws("associate public subnet", "ec2", "associate-route-table", "--route-table-id", rt_pub, "--subnet-id", s)
 app_rts = []
-for i, az in enumerate(AZS):
+nats = []
+# Production: a NAT gateway per AZ, so losing an AZ doesn't cut the others off. Non-production: one, shared.
+for i, az in enumerate(AZS if PROD else AZS[:1]):
     eip = g(aws(f"elastic IP for NAT {az}", "ec2", "allocate-address", "--domain", "vpc"), "AllocationId")
-    nat = g(aws(f"NAT gateway {az}", "ec2", "create-nat-gateway", "--subnet-id", subnets["public"][i],
-                "--allocation-id", eip), "NatGateway", "NatGatewayId")
+    nats.append(g(aws(f"NAT gateway {az}", "ec2", "create-nat-gateway", "--subnet-id", subnets["public"][i],
+                      "--allocation-id", eip), "NatGateway", "NatGatewayId"))
+for i, az in enumerate(AZS):
+    nat = nats[i] if PROD else nats[0]
     rt = g(aws(f"app route table {az}", "ec2", "create-route-table", "--vpc-id", vpc), "RouteTable", "RouteTableId")
     app_rts.append(rt)
-    aws(f"app route 0.0.0.0/0 -> NAT {az}", "ec2", "create-route", "--route-table-id", rt,
+    aws(f"app route 0.0.0.0/0 -> {nat}", "ec2", "create-route", "--route-table-id", rt,
         "--destination-cidr-block", "0.0.0.0/0", "--nat-gateway-id", nat)
     aws(f"associate app subnet {az}", "ec2", "associate-route-table", "--route-table-id", rt, "--subnet-id", subnets["app"][i])
 rt_data = g(aws("data route table (no internet route)", "ec2", "create-route-table", "--vpc-id", vpc), "RouteTable", "RouteTableId")
@@ -138,12 +151,14 @@ cluster = aws("Aurora PostgreSQL cluster (managed master password, IAM auth, enc
               "--master-username", "app_admin", "--manage-master-user-password",
               "--db-subnet-group-name", "app-data", "--vpc-security-group-ids", sg_db,
               "--enable-iam-database-authentication", "--storage-encrypted", "--backup-retention-period", "7",
-              "--deletion-protection")
+              *(["--deletion-protection"] if PROD else
+                ["--serverless-v2-scaling-configuration", "MinCapacity=0,MaxCapacity=4,SecondsUntilAutoPause=900"]))
 master_secret = g(cluster, "DBCluster", "MasterUserSecret", "SecretArn")
-for name, az in [("app-db-1", "us-east-1a"), ("app-db-2", "us-east-1b")]:
+# Production: a writer and a reader, each pinned to its own AZ. Non-production: one Serverless v2 instance.
+for name, az in ([("app-db-1", "us-east-1a"), ("app-db-2", "us-east-1b")] if PROD else [("app-db-1", "us-east-1a")]):
     aws(f"Aurora instance {name} in {az}", "rds", "create-db-instance", "--db-instance-identifier", name,
-        "--db-cluster-identifier", "app-db", "--engine", "aurora-postgresql", "--db-instance-class", "db.r7g.large",
-        "--availability-zone", az)
+        "--db-cluster-identifier", "app-db", "--engine", "aurora-postgresql",
+        "--db-instance-class", "db.r7g.large" if PROD else "db.serverless", "--availability-zone", az)
 proxy_role = g(aws("IAM role for RDS Proxy", "iam", "create-role", "--role-name", "app-rds-proxy",
                    "--assume-role-policy-document", j({"Version": "2012-10-17", "Statement": [{"Effect": "Allow",
                    "Principal": {"Service": "rds.amazonaws.com"}, "Action": "sts:AssumeRole"}]})), "Role", "Arn")
@@ -154,6 +169,9 @@ if master_secret:
         "--auth", j([{"AuthScheme": "SECRETS", "SecretArn": master_secret, "IAMAuth": "REQUIRED"}]))
     aws("RDS Proxy target: the cluster", "rds", "register-db-proxy-targets", "--db-proxy-name", "app-db-proxy",
         "--db-cluster-identifiers", "app-db")
+    aws("RDS Proxy pool: 90% of max_connections, wait 120 s for a connection", "rds", "modify-db-proxy-target-group",
+        "--db-proxy-name", "app-db-proxy", "--target-group-name", "default",
+        "--connection-pool-config", "MaxConnectionsPercent=90,MaxIdleConnectionsPercent=50,ConnectionBorrowTimeout=120")
 aws("ElastiCache subnet group", "elasticache", "create-cache-subnet-group", "--cache-subnet-group-name", "app-cache",
     "--cache-subnet-group-description", "data tier", "--subnet-ids", *subnets["data"])
 aws("Valkey replication group (Multi-AZ, failover, TLS)", "elasticache", "create-replication-group",
@@ -187,6 +205,7 @@ aws("app-web: public bucket policy is refused", "s3api", "put-bucket-policy", "-
 section("Async: SNS fan-out (EventBridge isn't emulated) to SQS with DLQs")
 topic = g(aws("SNS topic app-events", "sns", "create-topic", "--name", "app-events"), "TopicArn")
 queues = {}
+queue_arns = {}
 for consumer in ["billing", "notifications"]:
     dlq_url = g(aws(f"{consumer} DLQ", "sqs", "create-queue", "--queue-name", f"{consumer}-dlq",
                     "--attributes", j({"MessageRetentionPeriod": "1209600"})), "QueueUrl")
@@ -204,6 +223,7 @@ for consumer in ["billing", "notifications"]:
     aws(f"subscribe {consumer} (raw delivery)", "sns", "subscribe", "--topic-arn", topic, "--protocol", "sqs",
         "--notification-endpoint", q_arn, "--attributes", "RawMessageDelivery=true")
     queues[consumer] = (q_url, dlq_url)
+    queue_arns[consumer] = (q_arn, dlq_arn)
 
 # ---------------------------------------------------------------- identity, registry, compute
 section("Identity: Cognito user pool, WAF")
@@ -254,6 +274,9 @@ section("Registry and compute: ECR, IAM task roles, ECS on Fargate")
 repo = g(aws("ECR repository (scan on push, immutable tags)", "ecr", "create-repository", "--repository-name", "app",
              "--image-scanning-configuration", "scanOnPush=true", "--image-tag-mutability", "IMMUTABLE"),
          "repository", "repositoryUri")
+aws("registry: enhanced scanning (Inspector), continuous, every repository", "ecr", "put-registry-scanning-configuration",
+    "--scan-type", "ENHANCED", "--rules",
+    j([{"scanFrequency": "CONTINUOUS_SCAN", "repositoryFilters": [{"filter": "*", "filterType": "WILDCARD"}]}]))
 exec_role = g(aws("task execution role", "iam", "create-role", "--role-name", "app-task-execution",
                   "--assume-role-policy-document", j(ECS_TRUST)), "Role", "Arn")
 aws("execution role: AWS managed policy", "iam", "attach-role-policy", "--role-name", "app-task-execution",
@@ -274,7 +297,9 @@ for svc, stmt in [
     aws(f"task role {svc}: least-privilege inline policy", "iam", "put-role-policy", "--role-name", f"app-{svc}",
         "--policy-name", "app", "--policy-document", j({"Version": "2012-10-17", "Statement": stmt}))
 aws("ECS cluster (Container Insights)", "ecs", "create-cluster", "--cluster-name", "app",
-    "--settings", "name=containerInsights,value=enhanced", "--capacity-providers", "FARGATE", "FARGATE_SPOT")
+    "--settings", "name=containerInsights,value=enhanced", "--capacity-providers", "FARGATE", "FARGATE_SPOT",
+    "--default-capacity-provider-strategy",
+    "capacityProvider=FARGATE,weight=1,base=1" if PROD else "capacityProvider=FARGATE_SPOT,weight=1")
 db_secret_ref = master_secret or "arn:aws:secretsmanager:us-east-1:000000000000:secret:missing"
 taskdef = aws("task definition api: arm64, 1 vCPU / 2 GB, JVM flags, secret from Secrets Manager", "ecs",
               "register-task-definition", "--family", "app-api", "--network-mode", "awsvpc",
@@ -293,17 +318,35 @@ taskdef = aws("task definition api: arm64, 1 vCPU / 2 GB, JVM flags, secret from
                   "logConfiguration": {"logDriver": "awslogs", "options": {"awslogs-group": "/app/api",
                                        "awslogs-region": "us-east-1", "awslogs-stream-prefix": "api"}}}]))
 td_arn = g(taskdef, "taskDefinition", "taskDefinitionArn")
-aws("ECS service api: 3 tasks, private subnets, behind the ALB, circuit breaker", "ecs", "create-service",
-    "--cluster", "app", "--service-name", "api", "--task-definition", td_arn or "app-api", "--desired-count", "3",
-    "--launch-type", "FARGATE", "--network-configuration",
+# Migrations run as a one-off task before each deploy (`aws ecs run-task`), straight to the cluster endpoint,
+# not through RDS Proxy: DDL pins a proxied session, and a migration wants one plain connection.
+db_endpoint = g(cluster, "DBCluster", "Endpoint") or "app-db.cluster.local"
+aws("task definition migrate: Flyway, one-off, credentials from the managed master secret", "ecs",
+    "register-task-definition", "--family", "app-migrate", "--network-mode", "awsvpc",
+    "--requires-compatibilities", "FARGATE", "--cpu", "512", "--memory", "1024",
+    "--runtime-platform", "cpuArchitecture=ARM64,operatingSystemFamily=LINUX", "--execution-role-arn", exec_role,
+    "--container-definitions", j([{
+        "name": "flyway", "image": "flyway/flyway:11", "essential": True,
+        "command": ["migrate"],
+        "environment": [{"name": "FLYWAY_URL", "value": f"jdbc:postgresql://{db_endpoint}:5432/app?sslmode=require"},
+                        {"name": "FLYWAY_LOCATIONS", "value": "filesystem:/flyway/sql"},
+                        {"name": "FLYWAY_CONNECT_RETRIES", "value": "5"}],
+        "secrets": [{"name": "FLYWAY_USER", "valueFrom": f"{db_secret_ref}:username::"},
+                    {"name": "FLYWAY_PASSWORD", "valueFrom": f"{db_secret_ref}:password::"}],
+        "logConfiguration": {"logDriver": "awslogs", "options": {"awslogs-group": "/app/migrate",
+                             "awslogs-region": "us-east-1", "awslogs-stream-prefix": "migrate"}}}]))
+aws(f"ECS service api: {3 if PROD else 1} task(s), private subnets, behind the ALB, circuit breaker", "ecs", "create-service",
+    "--cluster", "app", "--service-name", "api", "--task-definition", td_arn or "app-api",
+    "--desired-count", "3" if PROD else "1", "--network-configuration",
     j({"awsvpcConfiguration": {"subnets": subnets["app"], "securityGroups": [sg_app], "assignPublicIp": "DISABLED"}}),
     "--load-balancers", j([{"targetGroupArn": tg, "containerName": "api", "containerPort": 8080}]),
     "--health-check-grace-period-seconds", "60",
     "--deployment-configuration", j({"deploymentCircuitBreaker": {"enable": True, "rollback": True},
                                      "maximumPercent": 200, "minimumHealthyPercent": 100}))
-aws("auto scaling target: api 3..30 tasks", "application-autoscaling", "register-scalable-target",
+API_MIN, API_MAX = (3, 30) if PROD else (1, 3)
+aws(f"auto scaling target: api {API_MIN}..{API_MAX} tasks", "application-autoscaling", "register-scalable-target",
     "--service-namespace", "ecs", "--resource-id", "service/app/api", "--scalable-dimension", "ecs:service:DesiredCount",
-    "--min-capacity", "3", "--max-capacity", "30")
+    "--min-capacity", str(API_MIN), "--max-capacity", str(API_MAX))
 if alb and tg:
     label = alb.split("loadbalancer/")[1] + "/" + tg.split(":")[-1]
     aws("scale on ALB requests per target (1000)", "application-autoscaling", "put-scaling-policy",
@@ -314,13 +357,20 @@ if alb and tg:
 
 # ---------------------------------------------------------------- behaviour
 section("Behaviour: what the design relies on")
-msg = j({"type": "OrderPlaced", "orderId": "o-1001", "amount": "42.50"})
+msg = j({"eventId": "evt-7d1c", "type": "OrderPlaced", "orderId": "o-1001", "amount": "42.50"})
 aws("outbox publishes OrderPlaced to app-events", "sns", "publish", "--topic-arn", topic, "--message", msg)
 for consumer, (q_url, _) in queues.items():
     r = aws(f"{consumer} receives it", "sqs", "receive-message", "--queue-url", q_url, "--wait-time-seconds", "2")
     body = g(r, "Messages", 0, "Body")
     RESULTS.append((SECTION[0], f"{consumer} body is the raw event", "OK" if body == msg else "FAIL", f"got {body!r}"[:120]))
     print(f"  [{'OK' if body == msg else 'FAIL'}] {consumer} body is the raw event: {body}")
+    # At-least-once delivery: a consumer records each event id it has handled, and drops a second delivery.
+    seen = j({"key": {"S": f"consumer#{consumer}#evt-7d1c"}, "expiresAt": {"N": str(int(time.time()) + 7 * 86400)}})
+    aws(f"{consumer} records evt-7d1c as handled", "dynamodb", "put-item", "--table-name", "idempotency", "--item", seen,
+        "--condition-expression", "attribute_not_exists(#k)", "--expression-attribute-names", '{"#k":"key"}')
+    aws(f"{consumer}: a redelivery of evt-7d1c is recognised and dropped", "dynamodb", "put-item", "--table-name",
+        "idempotency", "--item", seen, "--condition-expression", "attribute_not_exists(#k)",
+        "--expression-attribute-names", '{"#k":"key"}', expect_fail=True)
     if r:
         aws(f"{consumer} deletes it after processing", "sqs", "delete-message", "--queue-url", q_url,
             "--receipt-handle", g(r, "Messages", 0, "ReceiptHandle"))
@@ -335,16 +385,55 @@ time.sleep(1)
 r = aws("billing: 4th receive finds nothing (moved to DLQ)", "sqs", "receive-message", "--queue-url", q_url,
         "--wait-time-seconds", "1")
 print(f"        main queue now returns: {g(r, 'Messages')}")
-r = aws("billing-dlq: holds the poison message", "sqs", "receive-message", "--queue-url", dlq_url, "--wait-time-seconds", "2")
+r = aws("billing-dlq: holds the poison message", "sqs", "receive-message", "--queue-url", dlq_url,
+        "--wait-time-seconds", "2", "--visibility-timeout", "0")
 print(f"        DLQ returns: {g(r, 'Messages', 0, 'Body')!r}")
+# After the bug is fixed, the DLQ's messages go back to the queue they came from.
+aws("redrive: move billing-dlq back to billing", "sqs", "start-message-move-task", "--source-arn", queue_arns["billing"][1])
+status = None
+for _ in range(20):
+    t = aws("redrive: task status", "sqs", "list-message-move-tasks", "--source-arn", queue_arns["billing"][1])
+    status = g(t, "Results", 0, "Status")
+    if status in ("COMPLETED", "FAILED", "CANCELLED"): break
+    RESULTS.pop()  # keep only the last status poll in the log
+    time.sleep(1)
+print(f"        move task: {status}, moved {g(t, 'Results', 0, 'ApproximateNumberOfMessagesMoved')}")
+r = aws("billing: the redriven message is back", "sqs", "receive-message", "--queue-url", q_url, "--wait-time-seconds", "2")
+back = g(r, "Messages", 0, "Body")
+RESULTS.append((SECTION[0], "redrive: billing receives the poison message again", "OK" if back == "not json" else "FAIL", repr(back)))
+print(f"  [{'OK' if back == 'not json' else 'FAIL'}] redrive: billing receives the poison message again: {back!r}")
+if r:
+    aws("billing: delete it (handled after the fix)", "sqs", "delete-message", "--queue-url", q_url,
+        "--receipt-handle", g(r, "Messages", 0, "ReceiptHandle"))
 
+# Idempotency in two phases: claim the key as IN_PROGRESS, then store the response as COMPLETED, so a retry gets
+# the original answer back. The key is the client's Idempotency-Key header, scoped to the operation.
 exp = str(int(time.time()) + 86400)
-item = j({"key": {"S": "POST /orders:client-key-7f3a"}, "status": {"S": "COMPLETED"}, "expiresAt": {"N": exp}})
-aws("idempotency: first request claims the key", "dynamodb", "put-item", "--table-name", "idempotency", "--item", item,
-    "--condition-expression", "attribute_not_exists(#k)", "--expression-attribute-names", '{"#k":"key"}')
-aws("idempotency: a retry with the same key is refused", "dynamodb", "put-item", "--table-name", "idempotency",
-    "--item", item, "--condition-expression", "attribute_not_exists(#k)",
-    "--expression-attribute-names", '{"#k":"key"}', expect_fail=True)
+ikey = j({"key": {"S": "POST /orders#client-key-7f3a"}})
+claim = j({"key": {"S": "POST /orders#client-key-7f3a"}, "status": {"S": "IN_PROGRESS"},
+           "requestHash": {"S": "sha256:5e0f"}, "expiresAt": {"N": exp}})
+cond = ["--condition-expression", "attribute_not_exists(#k)", "--expression-attribute-names", '{"#k":"key"}']
+aws("idempotency: the first request claims the key as IN_PROGRESS", "dynamodb", "put-item", "--table-name", "idempotency",
+    "--item", claim, *cond)
+aws("idempotency: a retry while it runs is refused", "dynamodb", "put-item", "--table-name", "idempotency",
+    "--item", claim, *cond, expect_fail=True)
+st = g(aws("idempotency: the retry reads the key's state", "dynamodb", "get-item", "--table-name", "idempotency",
+           "--key", ikey, "--consistent-read"), "Item", "status", "S")
+RESULTS.append((SECTION[0], "idempotency: state is IN_PROGRESS, so the retry gets 409", "OK" if st == "IN_PROGRESS" else "FAIL", st or ""))
+print(f"  [{'OK' if st == 'IN_PROGRESS' else 'FAIL'}] idempotency: state is IN_PROGRESS, so the retry gets 409")
+response = j({"status": 201, "body": {"orderId": "o-1001"}})
+aws("idempotency: the first request stores its response as COMPLETED", "dynamodb", "update-item", "--table-name",
+    "idempotency", "--key", ikey, "--update-expression", "SET #s = :done, #r = :resp",
+    "--condition-expression", "#s = :running",
+    "--expression-attribute-names", '{"#s":"status","#r":"response"}',
+    "--expression-attribute-values", j({":done": {"S": "COMPLETED"}, ":running": {"S": "IN_PROGRESS"}, ":resp": {"S": response}}))
+aws("idempotency: a later retry is refused a new claim", "dynamodb", "put-item", "--table-name", "idempotency",
+    "--item", claim, *cond, expect_fail=True)
+done = aws("idempotency: and reads the stored response", "dynamodb", "get-item", "--table-name", "idempotency",
+           "--key", ikey, "--consistent-read")
+same = g(done, "Item", "status", "S") == "COMPLETED" and g(done, "Item", "response", "S") == response
+RESULTS.append((SECTION[0], "idempotency: the retry gets the original 201 response", "OK" if same else "FAIL", ""))
+print(f"  [{'OK' if same else 'FAIL'}] idempotency: the retry gets the original 201 response: {g(done, 'Item', 'response', 'S')}")
 
 url = subprocess.run(["aws", "s3", "presign", "s3://app-uploads/u/42/avatar.png", "--expires-in", "300"],
                      env=ENV, capture_output=True, text=True).stdout.strip()
@@ -372,11 +461,32 @@ print(f"  [{'OK' if ok_anon else 'FAIL'}] S3 same object without signature is 40
 
 section("Read back")
 aws("ECS service state", "ecs", "describe-services", "--cluster", "app", "--services", "api")
-aws("wait for both Aurora instances", "rds", "wait", "db-instance-available", "--db-instance-identifier", "app-db-2")
+aws("wait for the Aurora instances", "rds", "wait", "db-instance-available", "--db-instance-identifier",
+    "app-db-2" if PROD else "app-db-1")
 c = aws("Aurora cluster state", "rds", "describe-db-clusters", "--db-cluster-identifier", "app-db")
-ok = g(c, "DBClusters", 0, "MultiAZ") is True
-RESULTS.append((SECTION[0], "Aurora is Multi-AZ (writer and reader in different AZs)", "OK" if ok else "FAIL", ""))
-print(f"  [{'OK' if ok else 'FAIL'}] Aurora is Multi-AZ (writer and reader in different AZs)")
+if PROD:
+    ok, what = g(c, "DBClusters", 0, "MultiAZ") is True, "Aurora is Multi-AZ (writer and reader in different AZs)"
+else:
+    sv2 = g(c, "DBClusters", 0, "ServerlessV2ScalingConfiguration") or {}
+    ok, what = sv2.get("MinCapacity") == 0 and sv2.get("MaxCapacity") == 4, "Aurora Serverless v2 scales between 0 and 4 ACUs"
+RESULTS.append((SECTION[0], what, "OK" if ok else "FAIL", ""))
+print(f"  [{'OK' if ok else 'FAIL'}] {what}")
+nat_count = len(g(aws("NAT gateways", "ec2", "describe-nat-gateways"), "NatGateways") or [])
+ok = nat_count == (3 if PROD else 1)
+RESULTS.append((SECTION[0], f"{nat_count} NAT gateway(s), as the profile wants", "OK" if ok else "FAIL", ""))
+print(f"  [{'OK' if ok else 'FAIL'}] {nat_count} NAT gateway(s), as the profile wants")
+pool = g(aws("RDS Proxy pool settings", "rds", "describe-db-proxy-target-groups", "--db-proxy-name", "app-db-proxy"),
+         "TargetGroups", 0, "ConnectionPoolConfig", "MaxConnectionsPercent")
+# The connection budget: every pool at its largest must fit in what the proxy may open. max_connections for
+# Aurora PostgreSQL is LEAST(DBInstanceClassMemory/9531392, 5000): about 1,800 on a db.r7g.large (16 GiB).
+if PROD and pool:
+    limit  = int(1800 * pool / 100)
+    budget = {"api": (API_MAX, 10), "workers": (10, 5), "outbox": (2, 2)}
+    used   = sum(tasks * per for tasks, per in budget.values())
+    ok = used <= limit
+    RESULTS.append((SECTION[0], f"connection budget: {used} at full scale-out <= {limit} the proxy may open", "OK" if ok else "FAIL", ""))
+    print(f"  [{'OK' if ok else 'FAIL'}] connection budget: {used} at full scale-out <= {limit} the proxy may open")
+    for svc, (tasks, per) in budget.items(): print(f"        {svc:8} {tasks:3} tasks x {per:2} connections = {tasks * per}")
 
 fails = [r for r in RESULTS if r[2] not in ("OK", "OK (refused as expected)")]
 print(f"\n{len(RESULTS)} steps, {len(fails)} not OK")

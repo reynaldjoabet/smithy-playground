@@ -113,6 +113,132 @@ It builds on [the AWS security baseline](../aws-security/README.md) and [AWS VPC
   - **Workers:** Fargate Spot for workers that can be interrupted (check that it supports the architecture you run);
   - **Alerts:** Budgets and Cost Anomaly Detection on day one.
 
+## Production hardening
+
+The design above runs. These eight additions make it safe to change, cheap to keep around, and proven rather than assumed. [scripts/provision-architecture.py](../../scripts/provision-architecture.py) builds and tests the parts the local AWS Emulator can run; they're marked *(provisioned)* below.
+
+### 1. Schema changes without downtime
+
+Database migrations are the one deploy step that can't be rolled back by switching traffic, so they get their own rules:
+- **A one-off task, before the deploy** *(provisioned)*. The pipeline runs the `app-migrate` task definition (Flyway, credentials from the cluster's managed secret) with `aws ecs run-task`, waits for it to exit, and deploys only if it exited 0.
+- **Straight to the cluster endpoint, not through RDS Proxy.** DDL pins a proxied session to one database connection anyway, and a migration wants a single, plain connection.
+- **Expand, then contract.** During a blue/green deploy the old and the new version run at the same time against one database, so every schema change must work with both. Renaming `name` to `full_name` takes three releases:
+
+| Release | Database change | Application |
+|---|---|---|
+| 1. Expand | add `full_name`, nullable; backfill it in batches | writes both columns, reads `name` |
+| 2. Switch | none | writes both, reads `full_name` |
+| 3. Contract | drop `name` | writes and reads `full_name` only |
+
+- **No long locks.** Set `lock_timeout` (say `5s`) so a migration that can't get its lock fails instead of queuing every query behind it. Build indexes with `CREATE INDEX CONCURRENTLY`, which can't run in a transaction: give that script a `.sql.conf` file with `executeInTransaction=false`. Add a `NOT NULL` rule as a `CHECK (...) NOT VALID` constraint, then `VALIDATE CONSTRAINT` in a later step, which doesn't block writes.
+
+### 2. Database failover, and IAM tokens
+
+The application connects through RDS Proxy, and the proxy already handles a failover for it: it keeps client connections open and reconnects to the new writer, which is faster than waiting for the cluster's DNS name to move.
+
+The [AWS Advanced JDBC Wrapper](https://github.com/aws/aws-advanced-jdbc-wrapper) still helps in two places:
+- **Through the proxy, its `iam` plugin.** With IAM authentication, every new connection needs a token that is valid for 15 minutes. The plugin generates and caches tokens, so the pool never has to. A token is only checked when a connection opens; open connections outlive it.
+- **On direct connections, its `failover2` and `efm2` plugins.** Migrations and anything else that skips the proxy should use the cluster endpoint with these, so a failover is detected and handled in seconds rather than after a TCP timeout. Don't enable the failover plugins behind RDS Proxy; the proxy already does that job.
+
+```text
+# through the proxy (the application)
+jdbc:aws-wrapper:postgresql://app-db-proxy.proxy-xxxx.us-east-1.rds.amazonaws.com:5432/app
+  ?wrapperPlugins=iam&sslmode=require
+
+# direct to the cluster (migrations)
+jdbc:aws-wrapper:postgresql://app-db.cluster-xxxx.us-east-1.rds.amazonaws.com:5432/app
+  ?wrapperPlugins=failover2,efm2&sslmode=require
+```
+
+The query string belongs on the same line as the host; it's split here only to fit the page.
+
+### 3. A connection budget
+
+Auto scaling adds tasks, and every task opens its own pool, so the database's connection limit is reached by scaling out, at the worst moment. Write the budget down and check it whenever a maximum changes:
+
+| Service | Tasks at most | Pool size | Connections |
+|---|---|---|---|
+| `api` | 30 | 10 | 300 |
+| `workers` | 10 | 5 | 50 |
+| `outbox` | 2 | 2 | 4 |
+| **Total** | | | **354** |
+
+The limit it must stay under: Aurora PostgreSQL's `max_connections` is `LEAST(DBInstanceClassMemory/9531392, 5000)`, about 1,800 on a `db.r7g.large`, and the proxy may use 90% of it *(provisioned: `MaxConnectionsPercent=90`)*, about 1,620. The script checks the total against that.
+
+- **Size pools by what the database can do, not by threads.** With virtual threads, thousands of requests can wait for a connection; the pool is what limits load on the database, so keep it small.
+- **Alarm on the proxy's metrics:** `DatabaseConnections` above 80% of `MaxDatabaseConnectionsAllowed`, and `DatabaseConnectionsBorrowLatency` rising, which means requests are queuing for connections.
+
+### 4. Idempotency, fully
+
+Refusing a retry isn't enough: the client retried because it never saw the answer, so it should get that answer. The API stores each request's outcome by its `Idempotency-Key` header *(provisioned and tested)*:
+
+| The key is | A request with that key gets |
+|---|---|
+| absent | the key is claimed as `IN_PROGRESS` (conditional put), and the request runs |
+| `IN_PROGRESS` | `409 Conflict` with `Retry-After`: the first attempt is still running |
+| `COMPLETED` | the stored status and body of the first attempt, without running it again |
+| present, but for a different body | `422`: the key was reused for another request (compare a hash of the body) |
+
+- **A claim can be orphaned** if the task dies mid-request. Give the claim a lease (`lockedUntil`), and let a retry take over a claim whose lease has expired.
+- **Keys expire** with DynamoDB TTL, after 24 hours.
+- **If the request's effect is one Postgres transaction**, keeping the idempotency row in the same transaction is stronger still: the claim and the effect commit or roll back together.
+- **Consumers use the same table** *(provisioned and tested)*: before handling an event, a consumer writes `consumer#<name>#<eventId>` with a condition, and drops the event if the key is already there. SQS delivers at least once, so this is what makes a redelivery harmless.
+
+### 5. The outbox in detail
+
+```sql
+CREATE TABLE outbox (
+  id           uuid        PRIMARY KEY,         -- the event id consumers deduplicate on
+  aggregate_id text        NOT NULL,            -- e.g. the order id
+  type         text        NOT NULL,            -- OrderPlaced
+  payload      jsonb       NOT NULL,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  published_at timestamptz
+);
+CREATE INDEX outbox_unpublished ON outbox (created_at) WHERE published_at IS NULL;
+
+-- The outbox service, in a loop:
+SELECT id, aggregate_id, type, payload FROM outbox
+ WHERE published_at IS NULL ORDER BY created_at LIMIT 100
+   FOR UPDATE SKIP LOCKED;
+-- publish each row, then, in the same transaction:
+UPDATE outbox SET published_at = now() WHERE id = ANY(:published);
+```
+
+- **Every event has an id,** and it's the one consumers deduplicate on. A crash between publishing and marking a row publishes it again, which is why consumers must be idempotent.
+- **Order per aggregate** needs a FIFO path: SNS FIFO to SQS FIFO queues, with the aggregate id as the message group and the event id as the deduplication id. Standard SNS, SQS and EventBridge don't keep order. With several outbox pollers, `SKIP LOCKED` can publish one aggregate's events out of order too, so run one poller, or partition the rows between pollers by aggregate.
+- **Polling or change data capture.** Polling is simple and adds about a second of latency. Reading Aurora's logical replication stream (Debezium on MSK Connect) removes the polling load but adds a system to run. Start with polling.
+- **Clean up:** delete published rows after a few days, or partition the table by day and drop old partitions.
+- **Replaying a DLQ** *(provisioned and tested)*: fix the bug, deploy, then `aws sqs start-message-move-task --source-arn <dlq-arn>` moves the messages back to the queue they came from. `list-message-move-tasks` shows the progress.
+
+### 6. Supply chain
+
+- **An SBOM for every image:** CycloneDX for the JVM dependencies, and Syft for the image's operating system packages, stored with the build.
+- **Sign images and verify before deploying:** AWS Signer with Notation, or Sigstore's cosign. ECS has no admission check of its own, so the pipeline verifies the signature before it registers the task definition.
+- **Continuous scanning that gates deploys** *(provisioned: ECR enhanced scanning)*: Amazon Inspector rescans every image when new CVEs are published, not just on push. The pipeline refuses to deploy an image with a critical finding that has a fix.
+- **Pin base images by digest,** and keep dependencies current with Scala Steward, Renovate or Dependabot.
+
+### 7. Proving it in real AWS
+
+The emulator checks the configuration and the API behaviour. It doesn't run containers, move traffic or fail over a database, so those need real AWS:
+- **A short-lived environment per release,** built from the same infrastructure code, with smoke tests that cover what the emulator can't: health checks, graceful shutdown under load, a blue/green switch and its rollback. Delete it afterwards.
+- **CloudWatch Synthetics canaries** run the key user journeys (sign in, place an order) every few minutes from outside, and alarm when one fails.
+- **AWS Fault Injection Service game days:** fail over the database (`aws:rds:failover-db-cluster`), stop tasks (`aws:ecs:stop-task`), cut a subnet off (`aws:network:disrupt-connectivity`), or run the AZ power interruption scenario, and measure the result against the SLOs.
+
+### 8. Cheaper non-production
+
+Most of the production cost is redundancy that a test environment doesn't need. `scripts/provision-architecture.py --env nonprod` builds the same design with these differences *(provisioned and tested)*:
+
+| | Production | Non-production |
+|---|---|---|
+| NAT gateways | one per AZ (3) | one, shared by all AZs |
+| Aurora | writer and reader, `db.r7g.large`, in different AZs | one Serverless v2 instance, 0 to 4 ACUs, pauses when idle |
+| API tasks | 3 to 30 | 1 to 3 |
+| Fargate capacity | on-demand by default | Spot by default |
+| Deletion protection | on | off |
+
+Scheduled scaling to zero tasks outside working hours, and shorter log retention, cut it further. A Serverless v2 instance that has paused takes about 15 seconds to resume, which a test environment can live with.
+
 ## What to leave out at first
 
 Leave these out until a measured need appears:
