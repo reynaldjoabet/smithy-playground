@@ -143,6 +143,12 @@ lazy val codecFory = module("codecFory", "modules/codecs/fory", "codec-fory")
   .dependsOn(codecJson)
   .settings(libraryDependencies += "org.apache.fory" % "fory-json" % foryVersion)
 
+// ProtobufCodec (not written yet): Protocol Buffers for the gRPC design in docs/smithy/protobuf.md. Field numbers come
+// from each member's smithy.protocols#idx trait; protobuf-java supplies CodedOutputStream / CodedInputStream.
+lazy val codecProtobuf = module("codecProtobuf", "modules/codecs/protobuf", "codec-protobuf")
+  .dependsOn(runtimeCore)
+  .settings(libraryDependencies += "com.google.protobuf" % "protobuf-java" % "4.36.2")
+
 // --------------------------------------------------------------------------------------- auth, protocols, client
 
 // AWS Signature Version 4 and the default credential chain. STS answers in XML, hence codecXml.

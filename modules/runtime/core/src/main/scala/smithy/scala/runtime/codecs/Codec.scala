@@ -8,14 +8,14 @@ package codecs
   *
   * The formats Smithy protocols use, and their state here:
   *
-  * | Codec             | Format                              | Used by                                     | State           |
-  * |:------------------|:------------------------------------|:--------------------------------------------|:----------------|
-  * | [[JsonCodec]]     | JSON                                | awsJson1_0/1_1, rpcv2Json, restJson1        | implemented     |
-  * | [[XmlCodec]]      | XML                                 | restXml; awsQuery and ec2Query responses    | reading only    |
-  * | [[FormUrlCodec]]  | `application/x-www-form-urlencoded` | awsQuery and ec2Query requests              | awsQuery names  |
-  * | [[CborCodec]]     | CBOR (RFC 8949)                     | rpcv2Cbor                                   | implemented     |
-  * | [[ProtobufCodec]] | Protocol Buffers                    | the gRPC design in docs/smithy/protobuf.md  | not implemented |
-  * | `ForyJsonCodec`   | JSON, with Fory's engine            | same as JsonCodec, through a [[JsonEngine]] | `codecs/fory`   |
+  * | Codec            | Format                              | Used by                                     | State           |
+  * |:-----------------|:------------------------------------|:--------------------------------------------|:----------------|
+  * | [[JsonCodec]]    | JSON                                | awsJson1_0/1_1, rpcv2Json, restJson1        | implemented     |
+  * | [[XmlCodec]]     | XML                                 | restXml; awsQuery and ec2Query responses    | reading only    |
+  * | [[FormUrlCodec]] | `application/x-www-form-urlencoded` | awsQuery and ec2Query requests              | awsQuery names  |
+  * | [[CborCodec]]    | CBOR (RFC 8949)                     | rpcv2Cbor                                   | implemented     |
+  * | (none)           | Protocol Buffers                    | the gRPC design in docs/smithy/protobuf.md  | not implemented |
+  * | `ForyJsonCodec`  | JSON, with Fory's engine            | same as JsonCodec, through a [[JsonEngine]] | `codecs/fory`   |
   *
   * Formats no Smithy protocol uses come from ZIO Blocks, through a `DynamicValue` (see
   * [[DynamicValueCodec]]):
@@ -32,8 +32,7 @@ package codecs
   * Avro's encoder, in the layout [[AvroSchemas.of]] derives from our schema, so other Avro tools
   * can read it.
   *
-  * The unimplemented ones describe what they would read from the schema and fail with
-  * [[CodecNotImplemented]] if used.
+  * Unimplemented parts of a codec (XML writing, ec2Query names) fail with [[CodecNotImplemented]].
   */
 trait Codec {
 
@@ -43,32 +42,19 @@ trait Codec {
   def mediaType: String
 
   /**
-    * Runs `write` against a writer for this format and returns the bytes.
+    * Runs `writeShape` against a writer for this format and returns the bytes.
     */
   def serialize(writeShape: ShapeWriter => Unit): Array[Byte]
 
   /**
-    * Reads `bytes` with `read`, given a reader positioned on the whole document.
+    * Reads `bytes` with `readShape`, given a reader positioned on the whole document.
     */
   def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A
 
 }
 
 /**
-  * A codec that exists as a placeholder: its format isn't implemented yet.
+  * A part of a codec that isn't implemented yet.
   */
 final class CodecNotImplemented(codec: String, mediaType: String)
     extends UnsupportedOperationException(s"$codec ($mediaType) is not implemented yet")
-
-/**
-  * Base for the placeholders: every operation fails with [[CodecNotImplemented]].
-  */
-abstract class PlannedCodec(name: String) extends Codec {
-
-  final def serialize(writeShape: ShapeWriter => Unit): Array[Byte] =
-    throw new CodecNotImplemented(name, mediaType)
-
-  final def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A =
-    throw new CodecNotImplemented(name, mediaType)
-
-}
