@@ -12,7 +12,7 @@ import software.amazon.smithy.model.shapes.ShapeId
   * {{{
   * "plugins": {
   *   "scala-client-codegen": { "service": "com.amazonaws.sqs#AmazonSQS", "package": "example.sqs", "derivation": "mirror",
-  *                           "opaqueTypes": true }
+  *                           "opaqueTypes": false }
   * }
   * }}}
   */
@@ -28,7 +28,7 @@ final class ScalaClientCodegenPlugin extends SmithyBuildPlugin {
       .getStringMember("derivation")
       .map(n => Derivation.parse(n.getValue))
       .orElse(Derivation.Hearth)
-    val opaqueTypes            = settings.getBooleanMemberOrDefault("opaqueTypes", false)
+    val opaqueTypes            = settings.getBooleanMemberOrDefault("opaqueTypes", true)
     val manifest: FileManifest = context.getFileManifest
     ScalaClientGenerator.generate(context.getModel, service, pkg, derivation, opaqueTypes).foreach {
       (rel, src) =>

@@ -9,9 +9,9 @@ import scala.jdk.CollectionConverters.*
 import software.amazon.smithy.model.shapes.ShapeId
 
 /**
-  * Command line: `Main [--derivation=hearth|mirror] [--opaque-types] <model file or directory>
-  * <service shape id> <scala package> <output dir>`. The derivation defaults to `hearth`;
-  * `--opaque-types` turns named simple shapes into opaque types.
+  * Command line: `Main [--derivation=hearth|mirror] [--no-opaque-types] <model file or directory>
+  * <service shape id> <scala package> <output dir>`. The derivation defaults to `hearth`; named
+  * simple shapes are opaque types unless `--no-opaque-types` is given.
   *
   * The package directory under the output directory is replaced, so files for shapes that left the
   * model don't linger.
@@ -23,7 +23,7 @@ object Main {
     val derivation            = options
       .collectFirst { case o if o.startsWith("--derivation=") => o.stripPrefix("--derivation=") }
       .fold(Derivation.Hearth)(Derivation.parse)
-    run(positional, derivation, opaqueTypes = options.contains("--opaque-types"))
+    run(positional, derivation, opaqueTypes = !options.contains("--no-opaque-types"))
   }
 
   private def run(args: Array[String], derivation: Derivation, opaqueTypes: Boolean): Unit =
@@ -44,7 +44,7 @@ object Main {
           s"Generated ${files.size} files for $service into ${root.resolve(pkg.replace('.', '/'))}"
         )
       case _ =>
-        System.err.println("usage: Main [--derivation=hearth|mirror] [--opaque-types] <model> <service shape id> <scala package> <output dir>")
+        System.err.println("usage: Main [--derivation=hearth|mirror] [--no-opaque-types] <model> <service shape id> <scala package> <output dir>")
         sys.exit(2)
     }
 

@@ -27,9 +27,9 @@ import Naming.*
   * Generates a Scala 3 client for one service: a case class, enum or type alias per shape (each
   * with a schema and schema-driven write/read methods), error classes, and the client.
   *
-  * With `opaqueTypes`, a named simple shape (`string TableName`) becomes `opaque type TableName =
-  * String` instead of plain `String`, so a `TableName` and an `IndexName` can't be swapped. Names
-  * that only restate a type (`String`, `BoxedInteger`, `LongObject`…) stay plain.
+  * A named simple shape (`string TableName`) becomes `opaque type TableName <: String = String`, so
+  * a `TableName` and an `IndexName` can't be swapped; with `opaqueTypes = false` it is plain
+  * `String`. Names that only restate a type (`String`, `BoxedInteger`, `LongObject`…) stay plain.
   *
   * Generated code only describes shapes. The wire format lives in the runtime's codecs and
   * protocols, so supporting another protocol is a runtime change, not a generator change.
@@ -44,7 +44,7 @@ object ScalaClientGenerator {
       serviceId: ShapeId,
       packageName: String,
       derivation: Derivation = Derivation.Hearth,
-      opaqueTypes: Boolean = false
+      opaqueTypes: Boolean = true
   ): Map[String, String] =
     new Generator(
       model,
@@ -191,18 +191,20 @@ private final class Generator(
 
   /**
     * Names AWS models give shapes that are only the type again: `String`, `BoxedInteger`,
-    * `NullableLong`, `PrimitiveBoolean`, `LongObject`, `Binary`. An opaque type adds nothing there.
+    * `NullableLong`, `PrimitiveBoolean`, `LongObject`, `BooleanType`, `Binary`. An opaque type adds
+    * nothing there.
     */
   private def restatesType(s: Shape, base: Kind.Simple): Boolean = {
     val name = s.getId.getName
     val bare = Seq("Boxed", "Nullable", "Primitive")
       .foldLeft(name)((n, p) => n.stripPrefix(p))
       .stripSuffix("Object")
+      .stripSuffix("Type")
     bare.equalsIgnoreCase(base.prelude) || (base.prelude == "Blob" && bare == "Binary")
   }
 
   /**
-    * A named simple shape that gets its own opaque type (only with `opaqueTypes`).
+    * A named simple shape that gets its own opaque type (unless `opaqueTypes` is off).
     */
   private def isOpaque(s: Shape): Boolean =
     opaqueTypes && !Prelude.isPreludeShape(s.getId) &&
@@ -558,17 +560,18 @@ private final class Generator(
   // ----------------------------------------------------------------------------------------------- opaque types
 
   /**
-    * A named simple shape as an opaque type over its Scala type. Inside the companion the two are
-    * the same type, so the base type's codec serves it as is. Constraint traits (`@length`,
-    * `@pattern`, `@range`) aren't checked here: like the AWS SDKs, the client leaves that to the
-    * service, whose limits can change without a new client.
+    * A named simple shape as an opaque type over its Scala type, bounded by it: a `CityName` is a
+    * `String` wherever one is expected (comparisons, string methods), but a `String` isn't a
+    * `CityName`. Inside the companion the two are the same type, so the base type's codec serves it
+    * as is. Constraint traits (`@length`, `@pattern`, `@range`) aren't checked here: like the AWS
+    * SDKs, the client leaves that to the service, whose limits can change without a new client.
     */
   private def opaqueType(s: Shape): String = {
     val name  = typeName(s.getId)
     val base  = simpleKind(s).get
     val codec = base.prelude.head.toLower.toString + base.prelude.tail
     doc(s, "") +
-      s"opaque type $name = ${base.scalaType}\n\nobject $name {\n\n" +
+      s"opaque type $name <: ${base.scalaType} = ${base.scalaType}\n\nobject $name {\n\n" +
       s"  def apply(value: ${base.scalaType}): $name = value\n\n" +
       s"  extension (self: $name) def value: ${base.scalaType} = self\n\n" +
       s"  given codec: rt.ShapeCodec[$name] = rt.ShapeCodec.$codec\n\n" +
@@ -671,7 +674,17 @@ private final class Generator(
           i <- inField if i.mode == Mode.Optional
           o <- outField
         } yield {
-          val next = if (o.mode == Mode.Optional) s"out.${o.name}" else s"scala.Some(out.${o.name})"
+          // The two tokens can be different shapes (IAM: `responseMarkerType` out, `markerType` in): as
+          // opaque types, the output token goes back in through their shared base type.
+          val token = (kind(o.member.getTarget), kind(i.member.getTarget)) match {
+            case (a, b) if a == b                       => None
+            case (Kind.Opaque(_, _), Kind.Opaque(n, _)) => Some(s"t => $n(t.value)")
+            case (Kind.Opaque(_, _), _)                 => Some("t => t.value")
+            case (_, Kind.Opaque(n, _))                 => Some(s"t => $n(t)")
+            case _                                      => None
+          }
+          val out_ = if (o.mode == Mode.Optional) s"out.${o.name}" else s"scala.Some(out.${o.name})"
+          val next = token.fold(out_)(f => s"$out_.map($f)")
           doc(op, "  ") +
             s"  def ${lowerCamel(op.getId.getName)}Paginator(input: $in): scala.collection.Iterator[$out] =\n" +
             s"    rt.Paginator.pages[$in, $out, ${i.elemType}](input, in => $method(in), out => $next, (in, t) => in.copy(${i.name} = scala.Some(t)))\n"
