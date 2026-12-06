@@ -111,6 +111,7 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
     val String: Type[String]                           = Type.of[String]
     val Codec: Type.Ctor1[ShapeCodec]                  = Type.Ctor1.of[ShapeCodec]
     val SchemaCodec: Type.Ctor1[SchemaCodec]           = Type.Ctor1.of[SchemaCodec]
+    val SimpleCodec: Type.Ctor1[SimpleCodec]           = Type.Ctor1.of[SimpleCodec]
     val Option: Type.Ctor1[Option]                     = Type.Ctor1.of[Option]
     val List: Type.Ctor1[List]                         = Type.Ctor1.of[List]
     val LogDerivation: Type[HearthCodec.LogDerivation] = Type.of[HearthCodec.LogDerivation]
@@ -427,6 +428,34 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
     else None
   }
 
+  /**
+    * An opaque type over a Smithy simple type whose codec is the runtime's own: the generator's
+    * `given codec: rt.SimpleCodec[CityName] = rt.ShapeCodec.string`. It's written and read inline
+    * as its base type, like a plain `String` member, instead of through the companion's codec (a
+    * lazy val, then the runtime codec's function values). The casts cost nothing: an opaque type is
+    * its base type at runtime. A codec of the user's own for an opaque type isn't a `SimpleCodec`,
+    * so this doesn't apply and the provided-codec rule calls it.
+    */
+  private def opaqueSimple[B: Type]: Option[Simple[B]] =
+    if (!Type[B].isOpaqueType) None
+    else
+      Type[B].opaqueUnderlyingType.flatMap { underlying =>
+        import underlying.Underlying as U
+        implicit val SimpleCodecB: Type[SimpleCodec[B]] = Types.SimpleCodec[B]
+        val runtimeCodec                                = Expr
+          .summonImplicitIgnoring[SimpleCodec[B]](ignoredImplicits*)
+          .fold(_ => true, _ => false, _ => false, _ => false)
+        if (!runtimeCodec) None
+        else
+          simple[U].map { base =>
+            Simple[B](
+              (w, s, v) => base.write(w, s, Expr.quote(Expr.splice(v).asInstanceOf[U])),
+              (r, s) => Expr.quote(Expr.splice(base.read(r, s)).asInstanceOf[B]),
+              Expr.quote(Expr.splice(base.zero).asInstanceOf[B])
+            )
+          }
+      }
+
   // ------------------------------------------------------------------------------------------------ helper defs
 
   /**
@@ -508,6 +537,13 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
       firstRule[Expr[Unit]](
         Type.plainPrint[B],
         List(
+          "an opaque type over a Smithy simple type" -> (() =>
+            MIO.pure(
+              opaqueSimple[B]
+                .toRight("not one, or its codec isn't the runtime's")
+                .map(_.write(w, s, v))
+            )
+          ),
           "a provided ShapeCodec" -> (() =>
             provided[B](shared).map(_.toRight("none in implicit scope").map { codec =>
               Expr.quote(Expr.splice(codec).write(Expr.splice(w), Expr.splice(s), Expr.splice(v)))
@@ -535,6 +571,11 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
       firstRule[Expr[B]](
         Type.plainPrint[B],
         List(
+          "an opaque type over a Smithy simple type" -> (() =>
+            MIO.pure(
+              opaqueSimple[B].toRight("not one, or its codec isn't the runtime's").map(_.read(r, s))
+            )
+          ),
           "a provided ShapeCodec" -> (() =>
             provided[B](shared).map(_.toRight("none in implicit scope").map { codec =>
               Expr.quote(Expr.splice(codec).read(Expr.splice(r), Expr.splice(s)))

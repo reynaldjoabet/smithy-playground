@@ -103,6 +103,16 @@ class HearthDerivationSpec extends munit.FunSuite {
     )
   }
 
+  test("an opaque type with the runtime's codec is inlined; one with a codec of its own keeps it") {
+    import Labels.*
+    val value = Labelled(Tag("red"), Shout("hey"), Some(Tag("blue")))
+    // Tag is written as the String it is; Shout's own codec upper-cases it.
+    assertEquals(write(value), """{"tag":"red","shout":"HEY","extra":"blue"}""")
+    assertEquals(read[Labelled](write(value)), value)
+    // A missing required Tag reads as the String zero value, like a String member.
+    assertEquals(read[Labelled]("""{"shout":"A"}"""), Labelled(Tag(""), Shout("a"), None))
+  }
+
 }
 
 object HearthDerivationSpec {
@@ -244,6 +254,58 @@ object HearthDerivationSpec {
     )
 
     given codec: SchemaCodec[Booking] = HearthCodec.derived[Booking](schema)
+
+  }
+
+  object Labels {
+
+    /**
+      * Like a generated opaque type: its codec is the runtime's own `SimpleCodec`, so derivation
+      * writes and reads it inline as a String.
+      */
+    opaque type Tag <: String = String
+
+    object Tag {
+
+      def apply(value: String): Tag = value
+      given codec: SimpleCodec[Tag] = ShapeCodec.string
+
+    }
+
+    /**
+      * An opaque type with a codec of its own (upper case on the wire), which derivation must call.
+      */
+    opaque type Shout <: String = String
+
+    object Shout {
+
+      def apply(value: String): Shout = value
+
+      given codec: ShapeCodec[Shout] with {
+
+        def write(writer: ShapeWriter, s: Schema, value: Shout): Unit =
+          writer.writeString(s, value.toUpperCase)
+
+        def read(reader: ShapeReader, s: Schema): Shout = reader.readString(s).toLowerCase
+        override def absent: Option[Shout]              = None
+
+      }
+
+    }
+
+  }
+
+  final case class Labelled(tag: Labels.Tag, shout: Labels.Shout, extra: Option[Labels.Tag])
+
+  object Labelled {
+
+    lazy val schema: Schema = Schema.aggregate(ShapeId("test", "Labelled"), ShapeType.Structure)(
+      MemberDef("tag", () => Prelude.String),
+      MemberDef("shout", () => Prelude.String),
+      MemberDef("extra", () => Prelude.String)
+    )
+
+    given codec: SchemaCodec[Labelled] = HearthCodec.derived[Labelled](schema)
 
   }
 

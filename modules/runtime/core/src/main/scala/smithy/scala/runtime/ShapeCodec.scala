@@ -42,43 +42,53 @@ trait SchemaCodec[A] extends ShapeCodec[A] {
   def schema: Schema
 }
 
+/**
+  * The runtime's codec for a Smithy simple type: `ShapeCodec.string`, `ShapeCodec.integer` and the
+  * rest, and nothing else (it's sealed). A generated opaque type declares its codec with this type
+  * (`given codec: rt.SimpleCodec[CityName] = rt.ShapeCodec.string`), which tells the Hearth
+  * derivation it may write and read the value inline as its base type. A codec of your own for an
+  * opaque type is a plain `ShapeCodec`, so the derivation still calls it.
+  */
+sealed trait SimpleCodec[A] extends ShapeCodec[A]
+
 object ShapeCodec {
 
   // ------------------------------------------------------------------------------------------ simple types
 
-  // Named after the Smithy type, so generated opaque types can reuse them (`rt.ShapeCodec.string`).
+  // Named after the Smithy type, so generated opaque types can reuse them (`rt.ShapeCodec.string`),
+  // and typed `SimpleCodec`, so the Hearth derivation can inline those opaque types (see SimpleCodec).
 
   private def simple[A](
       zero: A
-  )(writeFn: (ShapeWriter, Schema, A) => Unit, readFn: (ShapeReader, Schema) => A): ShapeCodec[A] =
-    new ShapeCodec[A] {
+  )(writeFn: (ShapeWriter, Schema, A) => Unit, readFn: (ShapeReader, Schema) => A): SimpleCodec[A] =
+    new SimpleCodec[A] {
       def write(writer: ShapeWriter, schema: Schema, value: A): Unit =
         writeFn(writer, schema, value)
       def read(reader: ShapeReader, schema: Schema): A = readFn(reader, schema)
       override val absent: Option[A]                   = Some(zero)
     }
 
-  given boolean: ShapeCodec[Boolean] = simple(false)(_.writeBoolean(_, _), _.readBoolean(_))
-  given byte: ShapeCodec[Byte]       = simple(0.toByte)(_.writeByte(_, _), _.readByte(_))
-  given short: ShapeCodec[Short]     = simple(0.toShort)(_.writeShort(_, _), _.readShort(_))
-  given integer: ShapeCodec[Int]     = simple(0)(_.writeInteger(_, _), _.readInteger(_))
-  given long: ShapeCodec[Long]       = simple(0L)(_.writeLong(_, _), _.readLong(_))
-  given float: ShapeCodec[Float]     = simple(0f)(_.writeFloat(_, _), _.readFloat(_))
-  given double: ShapeCodec[Double]   = simple(0.0)(_.writeDouble(_, _), _.readDouble(_))
+  given boolean: SimpleCodec[Boolean] = simple(false)(_.writeBoolean(_, _), _.readBoolean(_))
+  given byte: SimpleCodec[Byte]       = simple(0.toByte)(_.writeByte(_, _), _.readByte(_))
+  given short: SimpleCodec[Short]     = simple(0.toShort)(_.writeShort(_, _), _.readShort(_))
+  given integer: SimpleCodec[Int]     = simple(0)(_.writeInteger(_, _), _.readInteger(_))
+  given long: SimpleCodec[Long]       = simple(0L)(_.writeLong(_, _), _.readLong(_))
+  given float: SimpleCodec[Float]     = simple(0f)(_.writeFloat(_, _), _.readFloat(_))
+  given double: SimpleCodec[Double]   = simple(0.0)(_.writeDouble(_, _), _.readDouble(_))
 
-  given bigInteger: ShapeCodec[BigInt] =
+  given bigInteger: SimpleCodec[BigInt] =
     simple(BigInt(0))(_.writeBigInteger(_, _), _.readBigInteger(_))
 
-  given bigDecimal: ShapeCodec[BigDecimal] =
+  given bigDecimal: SimpleCodec[BigDecimal] =
     simple(BigDecimal(0))(_.writeBigDecimal(_, _), _.readBigDecimal(_))
 
-  given string: ShapeCodec[String] = simple("")(_.writeString(_, _), _.readString(_))
-  given blob: ShapeCodec[Blob]     = simple(Blob.empty)(_.writeBlob(_, _), _.readBlob(_))
+  given string: SimpleCodec[String] = simple("")(_.writeString(_, _), _.readString(_))
+  given blob: SimpleCodec[Blob]     = simple(Blob.empty)(_.writeBlob(_, _), _.readBlob(_))
 
-  given timestamp: ShapeCodec[Instant] =
+  given timestamp: SimpleCodec[Instant] =
     simple(Instant.EPOCH)(_.writeTimestamp(_, _), _.readTimestamp(_))
 
-  given document: ShapeCodec[Document] =
+  given document: SimpleCodec[Document] =
     simple(Document.DNull)(_.writeDocument(_, _), _.readDocument(_))
 
   /**
