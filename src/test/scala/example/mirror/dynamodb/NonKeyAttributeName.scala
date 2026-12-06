@@ -11,7 +11,7 @@ object NonKeyAttributeName {
 
   extension (self: NonKeyAttributeName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[NonKeyAttributeName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[NonKeyAttributeName] = rt.ShapeCodec.string
 
   given scala.CanEqual[NonKeyAttributeName, NonKeyAttributeName] = scala.CanEqual.derived
 

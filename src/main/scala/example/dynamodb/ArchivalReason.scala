@@ -11,7 +11,7 @@ object ArchivalReason {
 
   extension (self: ArchivalReason) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ArchivalReason] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ArchivalReason] = rt.ShapeCodec.string
 
   given scala.CanEqual[ArchivalReason, ArchivalReason] = scala.CanEqual.derived
 

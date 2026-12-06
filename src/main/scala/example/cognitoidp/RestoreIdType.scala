@@ -11,7 +11,7 @@ object RestoreIdType {
 
   extension (self: RestoreIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[RestoreIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[RestoreIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[RestoreIdType, RestoreIdType] = scala.CanEqual.derived
 

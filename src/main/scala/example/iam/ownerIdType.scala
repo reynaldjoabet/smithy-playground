@@ -11,7 +11,7 @@ object ownerIdType {
 
   extension (self: ownerIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ownerIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ownerIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ownerIdType, ownerIdType] = scala.CanEqual.derived
 

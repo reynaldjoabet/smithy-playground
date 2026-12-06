@@ -11,7 +11,7 @@ object AuthenticateCognitoActionScope {
 
   extension (self: AuthenticateCognitoActionScope) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AuthenticateCognitoActionScope] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AuthenticateCognitoActionScope] = rt.ShapeCodec.string
 
   given scala.CanEqual[AuthenticateCognitoActionScope, AuthenticateCognitoActionScope] =
     scala.CanEqual.derived

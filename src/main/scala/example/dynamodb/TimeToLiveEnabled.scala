@@ -11,7 +11,7 @@ object TimeToLiveEnabled {
 
   extension (self: TimeToLiveEnabled) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[TimeToLiveEnabled] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[TimeToLiveEnabled] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[TimeToLiveEnabled, TimeToLiveEnabled] = scala.CanEqual.derived
 

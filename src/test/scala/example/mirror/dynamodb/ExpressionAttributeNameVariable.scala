@@ -11,7 +11,7 @@ object ExpressionAttributeNameVariable {
 
   extension (self: ExpressionAttributeNameVariable) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ExpressionAttributeNameVariable] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ExpressionAttributeNameVariable] = rt.ShapeCodec.string
 
   given scala.CanEqual[ExpressionAttributeNameVariable, ExpressionAttributeNameVariable] =
     scala.CanEqual.derived

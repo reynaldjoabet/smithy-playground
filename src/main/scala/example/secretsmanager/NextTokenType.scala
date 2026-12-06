@@ -11,7 +11,7 @@ object NextTokenType {
 
   extension (self: NextTokenType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[NextTokenType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[NextTokenType] = rt.ShapeCodec.string
 
   given scala.CanEqual[NextTokenType, NextTokenType] = scala.CanEqual.derived
 

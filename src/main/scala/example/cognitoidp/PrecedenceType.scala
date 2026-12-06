@@ -11,7 +11,7 @@ object PrecedenceType {
 
   extension (self: PrecedenceType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[PrecedenceType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[PrecedenceType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[PrecedenceType, PrecedenceType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object SecretVersionStageType {
 
   extension (self: SecretVersionStageType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SecretVersionStageType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SecretVersionStageType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SecretVersionStageType, SecretVersionStageType] = scala.CanEqual.derived
 

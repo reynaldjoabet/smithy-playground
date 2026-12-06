@@ -11,7 +11,7 @@ object consoleDeepLinkType {
 
   extension (self: consoleDeepLinkType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[consoleDeepLinkType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[consoleDeepLinkType] = rt.ShapeCodec.string
 
   given scala.CanEqual[consoleDeepLinkType, consoleDeepLinkType] = scala.CanEqual.derived
 

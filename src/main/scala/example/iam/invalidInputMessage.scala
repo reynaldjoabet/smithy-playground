@@ -11,7 +11,7 @@ object invalidInputMessage {
 
   extension (self: invalidInputMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[invalidInputMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[invalidInputMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[invalidInputMessage, invalidInputMessage] = scala.CanEqual.derived
 

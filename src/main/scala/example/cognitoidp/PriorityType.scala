@@ -11,7 +11,7 @@ object PriorityType {
 
   extension (self: PriorityType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[PriorityType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[PriorityType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[PriorityType, PriorityType] = scala.CanEqual.derived
 

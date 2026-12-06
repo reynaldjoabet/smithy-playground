@@ -11,7 +11,7 @@ object HealthCheckIdType {
 
   extension (self: HealthCheckIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[HealthCheckIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[HealthCheckIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[HealthCheckIdType, HealthCheckIdType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object roleMaxSessionDurationType {
 
   extension (self: roleMaxSessionDurationType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[roleMaxSessionDurationType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[roleMaxSessionDurationType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[roleMaxSessionDurationType, roleMaxSessionDurationType] =
     scala.CanEqual.derived

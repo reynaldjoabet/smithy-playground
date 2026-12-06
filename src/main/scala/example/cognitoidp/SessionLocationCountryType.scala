@@ -11,7 +11,7 @@ object SessionLocationCountryType {
 
   extension (self: SessionLocationCountryType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SessionLocationCountryType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SessionLocationCountryType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SessionLocationCountryType, SessionLocationCountryType] =
     scala.CanEqual.derived

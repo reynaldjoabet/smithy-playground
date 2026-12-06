@@ -11,7 +11,7 @@ object ResourceServerScopeNameType {
 
   extension (self: ResourceServerScopeNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ResourceServerScopeNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ResourceServerScopeNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ResourceServerScopeNameType, ResourceServerScopeNameType] =
     scala.CanEqual.derived

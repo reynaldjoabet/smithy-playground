@@ -11,7 +11,7 @@ object ContributorInsightsRule {
 
   extension (self: ContributorInsightsRule) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ContributorInsightsRule] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ContributorInsightsRule] = rt.ShapeCodec.string
 
   given scala.CanEqual[ContributorInsightsRule, ContributorInsightsRule] = scala.CanEqual.derived
 

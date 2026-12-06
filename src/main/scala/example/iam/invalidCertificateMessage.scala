@@ -11,7 +11,7 @@ object invalidCertificateMessage {
 
   extension (self: invalidCertificateMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[invalidCertificateMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[invalidCertificateMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[invalidCertificateMessage, invalidCertificateMessage] =
     scala.CanEqual.derived

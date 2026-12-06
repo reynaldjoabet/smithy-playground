@@ -11,7 +11,7 @@ object NonNegativeLongObject {
 
   extension (self: NonNegativeLongObject) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[NonNegativeLongObject] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[NonNegativeLongObject] = rt.ShapeCodec.long
 
   given scala.CanEqual[NonNegativeLongObject, NonNegativeLongObject] = scala.CanEqual.derived
 

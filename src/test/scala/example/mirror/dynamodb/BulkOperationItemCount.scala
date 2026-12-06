@@ -11,7 +11,7 @@ object BulkOperationItemCount {
 
   extension (self: BulkOperationItemCount) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[BulkOperationItemCount] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[BulkOperationItemCount] = rt.ShapeCodec.long
 
   given scala.CanEqual[BulkOperationItemCount, BulkOperationItemCount] = scala.CanEqual.derived
 

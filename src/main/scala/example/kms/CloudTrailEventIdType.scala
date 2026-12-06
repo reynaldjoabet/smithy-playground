@@ -11,7 +11,7 @@ object CloudTrailEventIdType {
 
   extension (self: CloudTrailEventIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CloudTrailEventIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CloudTrailEventIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[CloudTrailEventIdType, CloudTrailEventIdType] = scala.CanEqual.derived
 

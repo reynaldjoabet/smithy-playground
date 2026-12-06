@@ -11,7 +11,7 @@ object accountPropertyKeyType {
 
   extension (self: accountPropertyKeyType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[accountPropertyKeyType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[accountPropertyKeyType] = rt.ShapeCodec.string
 
   given scala.CanEqual[accountPropertyKeyType, accountPropertyKeyType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object accessKeySecretType {
 
   extension (self: accessKeySecretType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[accessKeySecretType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[accessKeySecretType] = rt.ShapeCodec.string
 
   given scala.CanEqual[accessKeySecretType, accessKeySecretType] = scala.CanEqual.derived
 

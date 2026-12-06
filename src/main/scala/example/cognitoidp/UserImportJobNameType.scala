@@ -11,7 +11,7 @@ object UserImportJobNameType {
 
   extension (self: UserImportJobNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[UserImportJobNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[UserImportJobNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[UserImportJobNameType, UserImportJobNameType] = scala.CanEqual.derived
 

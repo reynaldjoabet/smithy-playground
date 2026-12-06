@@ -11,7 +11,7 @@ object WrappedBooleanType {
 
   extension (self: WrappedBooleanType) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[WrappedBooleanType] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[WrappedBooleanType] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[WrappedBooleanType, WrappedBooleanType] = scala.CanEqual.derived
 

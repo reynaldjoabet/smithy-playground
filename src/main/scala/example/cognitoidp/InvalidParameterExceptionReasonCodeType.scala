@@ -11,7 +11,7 @@ object InvalidParameterExceptionReasonCodeType {
 
   extension (self: InvalidParameterExceptionReasonCodeType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[InvalidParameterExceptionReasonCodeType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[InvalidParameterExceptionReasonCodeType] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     InvalidParameterExceptionReasonCodeType,

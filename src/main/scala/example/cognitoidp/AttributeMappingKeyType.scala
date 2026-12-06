@@ -11,7 +11,7 @@ object AttributeMappingKeyType {
 
   extension (self: AttributeMappingKeyType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AttributeMappingKeyType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AttributeMappingKeyType] = rt.ShapeCodec.string
 
   given scala.CanEqual[AttributeMappingKeyType, AttributeMappingKeyType] = scala.CanEqual.derived
 

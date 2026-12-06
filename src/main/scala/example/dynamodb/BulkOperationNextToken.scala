@@ -11,7 +11,7 @@ object BulkOperationNextToken {
 
   extension (self: BulkOperationNextToken) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[BulkOperationNextToken] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[BulkOperationNextToken] = rt.ShapeCodec.string
 
   given scala.CanEqual[BulkOperationNextToken, BulkOperationNextToken] = scala.CanEqual.derived
 

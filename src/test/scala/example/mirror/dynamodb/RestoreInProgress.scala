@@ -11,7 +11,7 @@ object RestoreInProgress {
 
   extension (self: RestoreInProgress) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[RestoreInProgress] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[RestoreInProgress] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[RestoreInProgress, RestoreInProgress] = scala.CanEqual.derived
 

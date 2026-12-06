@@ -11,7 +11,7 @@ object SubnetId {
 
   extension (self: SubnetId) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SubnetId] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SubnetId] = rt.ShapeCodec.string
 
   given scala.CanEqual[SubnetId, SubnetId] = scala.CanEqual.derived
 

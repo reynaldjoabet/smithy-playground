@@ -11,7 +11,7 @@ object TableName {
 
   extension (self: TableName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[TableName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[TableName] = rt.ShapeCodec.string
 
   given scala.CanEqual[TableName, TableName] = scala.CanEqual.derived
 

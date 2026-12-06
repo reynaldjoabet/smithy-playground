@@ -11,7 +11,7 @@ object SessionIpAddressType {
 
   extension (self: SessionIpAddressType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SessionIpAddressType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SessionIpAddressType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SessionIpAddressType, SessionIpAddressType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object ScopeType {
 
   extension (self: ScopeType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ScopeType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ScopeType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ScopeType, ScopeType] = scala.CanEqual.derived
 

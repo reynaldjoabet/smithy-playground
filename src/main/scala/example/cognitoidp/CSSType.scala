@@ -11,7 +11,7 @@ object CSSType {
 
   extension (self: CSSType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CSSType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CSSType] = rt.ShapeCodec.string
 
   given scala.CanEqual[CSSType, CSSType] = scala.CanEqual.derived
 

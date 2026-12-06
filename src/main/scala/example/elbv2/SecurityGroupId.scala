@@ -11,7 +11,7 @@ object SecurityGroupId {
 
   extension (self: SecurityGroupId) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SecurityGroupId] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SecurityGroupId] = rt.ShapeCodec.string
 
   given scala.CanEqual[SecurityGroupId, SecurityGroupId] = scala.CanEqual.derived
 

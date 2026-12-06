@@ -11,7 +11,7 @@ object notesType {
 
   extension (self: notesType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[notesType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[notesType] = rt.ShapeCodec.string
 
   given scala.CanEqual[notesType, notesType] = scala.CanEqual.derived
 

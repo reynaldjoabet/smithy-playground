@@ -11,7 +11,7 @@ object PlaintextType {
 
   extension (self: PlaintextType) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[PlaintextType] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[PlaintextType] = rt.ShapeCodec.blob
 
   given scala.CanEqual[PlaintextType, PlaintextType] = scala.CanEqual.derived
 

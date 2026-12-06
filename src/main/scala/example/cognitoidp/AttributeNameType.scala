@@ -11,7 +11,7 @@ object AttributeNameType {
 
   extension (self: AttributeNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AttributeNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AttributeNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[AttributeNameType, AttributeNameType] = scala.CanEqual.derived
 

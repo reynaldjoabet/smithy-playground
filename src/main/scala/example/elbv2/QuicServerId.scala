@@ -11,7 +11,7 @@ object QuicServerId {
 
   extension (self: QuicServerId) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[QuicServerId] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[QuicServerId] = rt.ShapeCodec.string
 
   given scala.CanEqual[QuicServerId, QuicServerId] = scala.CanEqual.derived
 

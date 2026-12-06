@@ -11,7 +11,7 @@ object AttachmentName {
 
   extension (self: AttachmentName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AttachmentName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AttachmentName] = rt.ShapeCodec.string
 
   given scala.CanEqual[AttachmentName, AttachmentName] = scala.CanEqual.derived
 

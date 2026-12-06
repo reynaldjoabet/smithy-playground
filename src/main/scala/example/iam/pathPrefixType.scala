@@ -11,7 +11,7 @@ object pathPrefixType {
 
   extension (self: pathPrefixType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[pathPrefixType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[pathPrefixType] = rt.ShapeCodec.string
 
   given scala.CanEqual[pathPrefixType, pathPrefixType] = scala.CanEqual.derived
 

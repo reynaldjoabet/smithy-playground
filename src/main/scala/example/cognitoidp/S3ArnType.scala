@@ -11,7 +11,7 @@ object S3ArnType {
 
   extension (self: S3ArnType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[S3ArnType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[S3ArnType] = rt.ShapeCodec.string
 
   given scala.CanEqual[S3ArnType, S3ArnType] = scala.CanEqual.derived
 

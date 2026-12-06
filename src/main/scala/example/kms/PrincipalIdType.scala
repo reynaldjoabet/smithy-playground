@@ -11,7 +11,7 @@ object PrincipalIdType {
 
   extension (self: PrincipalIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[PrincipalIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[PrincipalIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[PrincipalIdType, PrincipalIdType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object AllocationId {
 
   extension (self: AllocationId) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AllocationId] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AllocationId] = rt.ShapeCodec.string
 
   given scala.CanEqual[AllocationId, AllocationId] = scala.CanEqual.derived
 

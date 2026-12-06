@@ -11,7 +11,7 @@ object existingUserNameType {
 
   extension (self: existingUserNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[existingUserNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[existingUserNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[existingUserNameType, existingUserNameType] = scala.CanEqual.derived
 

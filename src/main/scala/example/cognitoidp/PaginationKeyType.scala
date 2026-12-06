@@ -11,7 +11,7 @@ object PaginationKeyType {
 
   extension (self: PaginationKeyType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[PaginationKeyType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[PaginationKeyType] = rt.ShapeCodec.string
 
   given scala.CanEqual[PaginationKeyType, PaginationKeyType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object DurationType {
 
   extension (self: DurationType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[DurationType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[DurationType] = rt.ShapeCodec.string
 
   given scala.CanEqual[DurationType, DurationType] = scala.CanEqual.derived
 

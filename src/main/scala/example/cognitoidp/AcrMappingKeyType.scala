@@ -11,7 +11,7 @@ object AcrMappingKeyType {
 
   extension (self: AcrMappingKeyType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AcrMappingKeyType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AcrMappingKeyType] = rt.ShapeCodec.string
 
   given scala.CanEqual[AcrMappingKeyType, AcrMappingKeyType] = scala.CanEqual.derived
 

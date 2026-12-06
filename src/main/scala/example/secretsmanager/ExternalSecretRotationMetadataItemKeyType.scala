@@ -11,7 +11,7 @@ object ExternalSecretRotationMetadataItemKeyType {
 
   extension (self: ExternalSecretRotationMetadataItemKeyType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ExternalSecretRotationMetadataItemKeyType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ExternalSecretRotationMetadataItemKeyType] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     ExternalSecretRotationMetadataItemKeyType,

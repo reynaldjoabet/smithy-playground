@@ -11,7 +11,7 @@ object AuthenticateCognitoActionSessionTimeout {
 
   extension (self: AuthenticateCognitoActionSessionTimeout) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[AuthenticateCognitoActionSessionTimeout] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[AuthenticateCognitoActionSessionTimeout] = rt.ShapeCodec.long
 
   given scala.CanEqual[
     AuthenticateCognitoActionSessionTimeout,

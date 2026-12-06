@@ -11,7 +11,7 @@ object IpamPoolId {
 
   extension (self: IpamPoolId) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[IpamPoolId] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[IpamPoolId] = rt.ShapeCodec.string
 
   given scala.CanEqual[IpamPoolId, IpamPoolId] = scala.CanEqual.derived
 

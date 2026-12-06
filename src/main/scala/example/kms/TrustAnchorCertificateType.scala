@@ -11,7 +11,7 @@ object TrustAnchorCertificateType {
 
   extension (self: TrustAnchorCertificateType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[TrustAnchorCertificateType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[TrustAnchorCertificateType] = rt.ShapeCodec.string
 
   given scala.CanEqual[TrustAnchorCertificateType, TrustAnchorCertificateType] =
     scala.CanEqual.derived

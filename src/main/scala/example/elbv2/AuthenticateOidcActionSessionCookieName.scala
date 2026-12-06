@@ -11,7 +11,7 @@ object AuthenticateOidcActionSessionCookieName {
 
   extension (self: AuthenticateOidcActionSessionCookieName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AuthenticateOidcActionSessionCookieName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AuthenticateOidcActionSessionCookieName] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     AuthenticateOidcActionSessionCookieName,

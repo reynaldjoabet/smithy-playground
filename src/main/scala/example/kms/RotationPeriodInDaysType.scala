@@ -11,7 +11,7 @@ object RotationPeriodInDaysType {
 
   extension (self: RotationPeriodInDaysType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[RotationPeriodInDaysType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[RotationPeriodInDaysType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[RotationPeriodInDaysType, RotationPeriodInDaysType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object TagKey {
 
   extension (self: TagKey) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[TagKey] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[TagKey] = rt.ShapeCodec.string
 
   given scala.CanEqual[TagKey, TagKey] = scala.CanEqual.derived
 

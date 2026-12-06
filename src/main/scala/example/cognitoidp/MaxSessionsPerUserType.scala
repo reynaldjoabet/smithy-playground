@@ -11,7 +11,7 @@ object MaxSessionsPerUserType {
 
   extension (self: MaxSessionsPerUserType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[MaxSessionsPerUserType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[MaxSessionsPerUserType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[MaxSessionsPerUserType, MaxSessionsPerUserType] = scala.CanEqual.derived
 

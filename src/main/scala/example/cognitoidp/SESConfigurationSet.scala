@@ -11,7 +11,7 @@ object SESConfigurationSet {
 
   extension (self: SESConfigurationSet) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SESConfigurationSet] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SESConfigurationSet] = rt.ShapeCodec.string
 
   given scala.CanEqual[SESConfigurationSet, SESConfigurationSet] = scala.CanEqual.derived
 

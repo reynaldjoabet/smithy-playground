@@ -11,7 +11,7 @@ object AlpnPolicyValue {
 
   extension (self: AlpnPolicyValue) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AlpnPolicyValue] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AlpnPolicyValue] = rt.ShapeCodec.string
 
   given scala.CanEqual[AlpnPolicyValue, AlpnPolicyValue] = scala.CanEqual.derived
 

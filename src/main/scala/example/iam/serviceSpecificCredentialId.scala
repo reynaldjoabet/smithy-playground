@@ -11,7 +11,7 @@ object serviceSpecificCredentialId {
 
   extension (self: serviceSpecificCredentialId) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[serviceSpecificCredentialId] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[serviceSpecificCredentialId] = rt.ShapeCodec.string
 
   given scala.CanEqual[serviceSpecificCredentialId, serviceSpecificCredentialId] =
     scala.CanEqual.derived

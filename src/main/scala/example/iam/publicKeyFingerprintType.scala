@@ -11,7 +11,7 @@ object publicKeyFingerprintType {
 
   extension (self: publicKeyFingerprintType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[publicKeyFingerprintType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[publicKeyFingerprintType] = rt.ShapeCodec.string
 
   given scala.CanEqual[publicKeyFingerprintType, publicKeyFingerprintType] = scala.CanEqual.derived
 

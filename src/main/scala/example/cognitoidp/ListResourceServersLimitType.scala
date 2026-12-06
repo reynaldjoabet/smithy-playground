@@ -11,7 +11,7 @@ object ListResourceServersLimitType {
 
   extension (self: ListResourceServersLimitType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[ListResourceServersLimitType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[ListResourceServersLimitType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[ListResourceServersLimitType, ListResourceServersLimitType] =
     scala.CanEqual.derived

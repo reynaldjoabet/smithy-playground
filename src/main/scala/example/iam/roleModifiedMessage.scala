@@ -11,7 +11,7 @@ object roleModifiedMessage {
 
   extension (self: roleModifiedMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[roleModifiedMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[roleModifiedMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[roleModifiedMessage, roleModifiedMessage] = scala.CanEqual.derived
 

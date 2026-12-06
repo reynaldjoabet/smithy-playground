@@ -13,7 +13,7 @@ object AuthenticateOidcActionAuthenticationRequestParamValue {
   extension (self: AuthenticateOidcActionAuthenticationRequestParamValue) def value
       : java.lang.String = self
 
-  given codec: rt.ShapeCodec[AuthenticateOidcActionAuthenticationRequestParamValue] =
+  given codec: rt.SimpleCodec[AuthenticateOidcActionAuthenticationRequestParamValue] =
     rt.ShapeCodec.string
 
   given scala.CanEqual[

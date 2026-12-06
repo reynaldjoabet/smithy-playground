@@ -11,7 +11,7 @@ object DeletionProtectionEnabled {
 
   extension (self: DeletionProtectionEnabled) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[DeletionProtectionEnabled] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[DeletionProtectionEnabled] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[DeletionProtectionEnabled, DeletionProtectionEnabled] =
     scala.CanEqual.derived

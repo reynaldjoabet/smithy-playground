@@ -11,7 +11,7 @@ object ImportedItemCount {
 
   extension (self: ImportedItemCount) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[ImportedItemCount] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[ImportedItemCount] = rt.ShapeCodec.long
 
   given scala.CanEqual[ImportedItemCount, ImportedItemCount] = scala.CanEqual.derived
 

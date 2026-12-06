@@ -11,7 +11,7 @@ object CloudHsmClusterIdType {
 
   extension (self: CloudHsmClusterIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CloudHsmClusterIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CloudHsmClusterIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[CloudHsmClusterIdType, CloudHsmClusterIdType] = scala.CanEqual.derived
 

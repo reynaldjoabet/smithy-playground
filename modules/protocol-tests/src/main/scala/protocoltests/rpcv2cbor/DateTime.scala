@@ -11,7 +11,7 @@ object DateTime {
 
   extension (self: DateTime) def value: java.time.Instant = self
 
-  given codec: rt.ShapeCodec[DateTime] = rt.ShapeCodec.timestamp
+  given codec: rt.SimpleCodec[DateTime] = rt.ShapeCodec.timestamp
 
   given scala.CanEqual[DateTime, DateTime] = scala.CanEqual.derived
 

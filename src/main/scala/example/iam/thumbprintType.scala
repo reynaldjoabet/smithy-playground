@@ -14,7 +14,7 @@ object thumbprintType {
 
   extension (self: thumbprintType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[thumbprintType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[thumbprintType] = rt.ShapeCodec.string
 
   given scala.CanEqual[thumbprintType, thumbprintType] = scala.CanEqual.derived
 

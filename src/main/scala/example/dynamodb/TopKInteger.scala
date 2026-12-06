@@ -11,7 +11,7 @@ object TopKInteger {
 
   extension (self: TopKInteger) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[TopKInteger] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[TopKInteger] = rt.ShapeCodec.integer
 
   given scala.CanEqual[TopKInteger, TopKInteger] = scala.CanEqual.derived
 

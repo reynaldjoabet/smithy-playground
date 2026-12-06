@@ -11,7 +11,7 @@ object VpcId {
 
   extension (self: VpcId) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[VpcId] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[VpcId] = rt.ShapeCodec.string
 
   given scala.CanEqual[VpcId, VpcId] = scala.CanEqual.derived
 

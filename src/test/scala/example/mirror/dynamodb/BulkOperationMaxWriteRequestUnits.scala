@@ -11,7 +11,7 @@ object BulkOperationMaxWriteRequestUnits {
 
   extension (self: BulkOperationMaxWriteRequestUnits) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[BulkOperationMaxWriteRequestUnits] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[BulkOperationMaxWriteRequestUnits] = rt.ShapeCodec.long
 
   given scala.CanEqual[BulkOperationMaxWriteRequestUnits, BulkOperationMaxWriteRequestUnits] =
     scala.CanEqual.derived

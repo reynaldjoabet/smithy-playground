@@ -11,7 +11,7 @@ object AcrValueType {
 
   extension (self: AcrValueType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AcrValueType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AcrValueType] = rt.ShapeCodec.string
 
   given scala.CanEqual[AcrValueType, AcrValueType] = scala.CanEqual.derived
 

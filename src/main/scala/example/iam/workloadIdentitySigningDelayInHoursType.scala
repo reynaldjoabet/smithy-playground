@@ -11,7 +11,7 @@ object workloadIdentitySigningDelayInHoursType {
 
   extension (self: workloadIdentitySigningDelayInHoursType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[workloadIdentitySigningDelayInHoursType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[workloadIdentitySigningDelayInHoursType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[
     workloadIdentitySigningDelayInHoursType,

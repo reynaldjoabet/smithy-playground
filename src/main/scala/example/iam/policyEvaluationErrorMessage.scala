@@ -11,7 +11,7 @@ object policyEvaluationErrorMessage {
 
   extension (self: policyEvaluationErrorMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[policyEvaluationErrorMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[policyEvaluationErrorMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[policyEvaluationErrorMessage, policyEvaluationErrorMessage] =
     scala.CanEqual.derived

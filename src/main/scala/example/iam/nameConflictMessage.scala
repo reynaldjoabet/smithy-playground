@@ -11,7 +11,7 @@ object nameConflictMessage {
 
   extension (self: nameConflictMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[nameConflictMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[nameConflictMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[nameConflictMessage, nameConflictMessage] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object StreamEnabled {
 
   extension (self: StreamEnabled) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[StreamEnabled] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[StreamEnabled] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[StreamEnabled, StreamEnabled] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object GenerateSecret {
 
   extension (self: GenerateSecret) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[GenerateSecret] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[GenerateSecret] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[GenerateSecret, GenerateSecret] = scala.CanEqual.derived
 

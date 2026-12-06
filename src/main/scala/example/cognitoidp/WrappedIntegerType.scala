@@ -11,7 +11,7 @@ object WrappedIntegerType {
 
   extension (self: WrappedIntegerType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[WrappedIntegerType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[WrappedIntegerType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[WrappedIntegerType, WrappedIntegerType] = scala.CanEqual.derived
 

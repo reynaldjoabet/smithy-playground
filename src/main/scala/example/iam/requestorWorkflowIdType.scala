@@ -11,7 +11,7 @@ object requestorWorkflowIdType {
 
   extension (self: requestorWorkflowIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[requestorWorkflowIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[requestorWorkflowIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[requestorWorkflowIdType, requestorWorkflowIdType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object LanguageIdType {
 
   extension (self: LanguageIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[LanguageIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[LanguageIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[LanguageIdType, LanguageIdType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object minorVersionType {
 
   extension (self: minorVersionType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[minorVersionType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[minorVersionType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[minorVersionType, minorVersionType] = scala.CanEqual.derived
 

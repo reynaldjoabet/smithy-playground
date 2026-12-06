@@ -11,7 +11,7 @@ object SoftwareTokenMFAUserCodeType {
 
   extension (self: SoftwareTokenMFAUserCodeType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SoftwareTokenMFAUserCodeType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SoftwareTokenMFAUserCodeType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SoftwareTokenMFAUserCodeType, SoftwareTokenMFAUserCodeType] =
     scala.CanEqual.derived

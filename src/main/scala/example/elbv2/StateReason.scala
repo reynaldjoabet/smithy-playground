@@ -11,7 +11,7 @@ object StateReason {
 
   extension (self: StateReason) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[StateReason] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[StateReason] = rt.ShapeCodec.string
 
   given scala.CanEqual[StateReason, StateReason] = scala.CanEqual.derived
 

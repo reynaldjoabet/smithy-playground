@@ -11,7 +11,7 @@ object DescriptionType {
 
   extension (self: DescriptionType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[DescriptionType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[DescriptionType] = rt.ShapeCodec.string
 
   given scala.CanEqual[DescriptionType, DescriptionType] = scala.CanEqual.derived
 

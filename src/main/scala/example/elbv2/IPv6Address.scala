@@ -11,7 +11,7 @@ object IPv6Address {
 
   extension (self: IPv6Address) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[IPv6Address] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[IPv6Address] = rt.ShapeCodec.string
 
   given scala.CanEqual[IPv6Address, IPv6Address] = scala.CanEqual.derived
 

@@ -1722,7 +1722,7 @@ object CityName {
 
   extension (self: CityName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CityName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CityName] = rt.ShapeCodec.string
 
   given scala.CanEqual[CityName, CityName] = scala.CanEqual.derived
 
@@ -1733,7 +1733,8 @@ Members take the opaque type: `GetForecastInput(city = CityName("Oslo"), token =
 
 - **It is still a `String` when you read it.** The `<: java.lang.String` bound makes a `CityName` usable wherever a `String` is; only the other direction needs `CityName(…)` ([why the bound](#why-the-opaque-types-are-bounded-by-their-base-type)).
 - **Nothing changes on the wire, or at runtime.** An opaque type is its base type once compiled, and its member uses the same schema (`rt.Prelude.String` with the shape's traits), so the JSON is byte for byte the plain client's. Default values are wrapped (`ErrorCount(0L)`), and an error's `message` is unwrapped for `getMessage`.
-- **No change to either derivation.** Inside its companion, `CityName` is a `String`, so the companion hands over the runtime's `String` codec (`ShapeCodec.string`). Hearth and Mirror both look a member's codec up by implicit search, which looks in the companion of an opaque type. The price is a small one with Hearth: it inlines `writeString` for a `String` member, but calls the companion's codec for a `CityName`. An empty `@idempotencyToken` member is filled in for any type bounded by `String`.
+- **The codec is the base type's.** Inside its companion, `CityName` is a `String`, so the companion hands over the runtime's `String` codec (`ShapeCodec.string`). Mirror finds it by implicit search, which looks in the companion of an opaque type. An empty `@idempotencyToken` member is filled in for any type bounded by `String`.
+- **Hearth writes it inline, as fast as a `String`.** The companion's given is typed `rt.SimpleCodec`, a sealed subtype of `ShapeCodec` that only the runtime's simple-type codecs have. When the Hearth macro meets an opaque type over a simple type whose codec is a `SimpleCodec`, it writes `writer.writeString(…)` and reads `reader.readString(…)` inline, exactly as for a `String` member. Calling the companion's codec instead cost 0.6–1 µs per write of the 50-attribute DynamoDB item, about 100 extra calls through a lazy val and a function value; [the benchmarks](#what-opaque-types-cost) have the numbers. A codec of your own for an opaque type is a plain `ShapeCodec`, so Hearth still calls it.
 - **Paginators convert between token types.** IAM's operations take a `markerType` and return a `responseMarkerType`. The paginator passes the returned token back as `markerType(t.value)`.
 - **Constraints aren't checked.** `apply` accepts any value, even where the model has `@length`, `@pattern` or `@range`. Like the AWS SDKs, the client leaves those to the service, whose limits can change without a new client.
 - **Names that are only the type stay plain.** AWS models name some shapes after their type: `String`, `Long`, `BoxedInteger`, `NullableLong`, `PrimitiveBoolean`, `IntegerObject`, `BooleanType`, `Binary` for a blob. An opaque type adds nothing there, so these stay `String`, `Long` and so on.
@@ -1779,6 +1780,21 @@ The bound doesn't change any of the following:
 What remains:
 - **`.value` is still there** for the few places where the static type has to be exactly `String`. An example is a generic method whose type parameter would otherwise be inferred as `CityName`.
 - **Comparing an `Option` needs the expected side wrapped.** An `Option[CityName]` and a `Some[String]` aren't subtypes of each other, so `assertEquals(e.message, Some("slow down"))` doesn't compile. Write `Some(ErrorMessage("slow down"))`, or compare `e.message.map(_.value)`.
+
+#### What opaque types cost
+
+Nothing at runtime, once Hearth inlines them. The JMH benchmarks measured three versions of the same clients: plain types, opaque types going through the companion's codec, and opaque types inlined (the current one). Times are in µs per operation, one fork, medians of 5 iterations:
+
+| Benchmark | Plain types | Opaque, through the codec | Opaque, inlined |
+|---|---|---|---|
+| `Put` write, Jackson | 5.52 | 6.16 | 5.51 |
+| `Put` write, fory-json | 4.80 | 5.49 | 4.71 |
+| `Put` write, Avro (`AvroSchemaCodec`) | 4.88 | 5.82 | 4.44 |
+| `Put` read, fory-json | 10.2 | 11.3 | 9.2 |
+| `Put` to `DynamicValue` (the ZIO Blocks bridge) | 5.56 | 6.65 | 5.50 |
+| `GetForecastOutput` write, Jackson | 0.50 | 0.49 | 0.50 |
+
+The small Weather payload has one opaque field, so it never showed a difference. The large DynamoDB item has about 100 opaque values (`StringAttributeValue`, `NumberAttributeValue`, `BooleanAttributeValue`…). Going through each one's codec cost every format 0.6–1 µs per write, and inlining took all of it back.
 
 Opaque types per example client:
 

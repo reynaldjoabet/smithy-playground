@@ -14,7 +14,7 @@ object workloadIdentityTemplateFilterType {
 
   extension (self: workloadIdentityTemplateFilterType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[workloadIdentityTemplateFilterType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[workloadIdentityTemplateFilterType] = rt.ShapeCodec.string
 
   given scala.CanEqual[workloadIdentityTemplateFilterType, workloadIdentityTemplateFilterType] =
     scala.CanEqual.derived

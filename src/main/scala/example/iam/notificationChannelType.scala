@@ -11,7 +11,7 @@ object notificationChannelType {
 
   extension (self: notificationChannelType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[notificationChannelType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[notificationChannelType] = rt.ShapeCodec.string
 
   given scala.CanEqual[notificationChannelType, notificationChannelType] = scala.CanEqual.derived
 

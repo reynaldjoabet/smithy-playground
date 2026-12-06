@@ -11,7 +11,7 @@ object AutoScalingPolicyName {
 
   extension (self: AutoScalingPolicyName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AutoScalingPolicyName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AutoScalingPolicyName] = rt.ShapeCodec.string
 
   given scala.CanEqual[AutoScalingPolicyName, AutoScalingPolicyName] = scala.CanEqual.derived
 

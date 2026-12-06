@@ -11,7 +11,7 @@ object CloudWatchLogGroupArn {
 
   extension (self: CloudWatchLogGroupArn) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CloudWatchLogGroupArn] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CloudWatchLogGroupArn] = rt.ShapeCodec.string
 
   given scala.CanEqual[CloudWatchLogGroupArn, CloudWatchLogGroupArn] = scala.CanEqual.derived
 

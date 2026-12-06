@@ -11,7 +11,7 @@ object organizationsEntityPathType {
 
   extension (self: organizationsEntityPathType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[organizationsEntityPathType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[organizationsEntityPathType] = rt.ShapeCodec.string
 
   given scala.CanEqual[organizationsEntityPathType, organizationsEntityPathType] =
     scala.CanEqual.derived

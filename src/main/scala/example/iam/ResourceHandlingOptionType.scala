@@ -11,7 +11,7 @@ object ResourceHandlingOptionType {
 
   extension (self: ResourceHandlingOptionType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ResourceHandlingOptionType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ResourceHandlingOptionType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ResourceHandlingOptionType, ResourceHandlingOptionType] =
     scala.CanEqual.derived

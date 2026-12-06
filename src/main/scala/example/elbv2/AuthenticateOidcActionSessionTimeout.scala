@@ -11,7 +11,7 @@ object AuthenticateOidcActionSessionTimeout {
 
   extension (self: AuthenticateOidcActionSessionTimeout) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[AuthenticateOidcActionSessionTimeout] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[AuthenticateOidcActionSessionTimeout] = rt.ShapeCodec.long
 
   given scala.CanEqual[AuthenticateOidcActionSessionTimeout, AuthenticateOidcActionSessionTimeout] =
     scala.CanEqual.derived

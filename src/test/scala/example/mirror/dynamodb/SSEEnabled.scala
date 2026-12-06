@@ -11,7 +11,7 @@ object SSEEnabled {
 
   extension (self: SSEEnabled) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[SSEEnabled] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[SSEEnabled] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[SSEEnabled, SSEEnabled] = scala.CanEqual.derived
 

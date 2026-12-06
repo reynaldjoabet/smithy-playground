@@ -11,7 +11,7 @@ object maxItemsType {
 
   extension (self: maxItemsType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[maxItemsType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[maxItemsType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[maxItemsType, maxItemsType] = scala.CanEqual.derived
 

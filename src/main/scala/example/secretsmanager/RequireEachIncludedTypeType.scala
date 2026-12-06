@@ -11,7 +11,7 @@ object RequireEachIncludedTypeType {
 
   extension (self: RequireEachIncludedTypeType) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[RequireEachIncludedTypeType] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[RequireEachIncludedTypeType] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[RequireEachIncludedTypeType, RequireEachIncludedTypeType] =
     scala.CanEqual.derived

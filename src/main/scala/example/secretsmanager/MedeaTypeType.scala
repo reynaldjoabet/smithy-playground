@@ -11,7 +11,7 @@ object MedeaTypeType {
 
   extension (self: MedeaTypeType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[MedeaTypeType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[MedeaTypeType] = rt.ShapeCodec.string
 
   given scala.CanEqual[MedeaTypeType, MedeaTypeType] = scala.CanEqual.derived
 

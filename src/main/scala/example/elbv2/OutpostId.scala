@@ -11,7 +11,7 @@ object OutpostId {
 
   extension (self: OutpostId) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[OutpostId] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[OutpostId] = rt.ShapeCodec.string
 
   given scala.CanEqual[OutpostId, OutpostId] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object NumberOfCaCertificates {
 
   extension (self: NumberOfCaCertificates) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[NumberOfCaCertificates] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[NumberOfCaCertificates] = rt.ShapeCodec.integer
 
   given scala.CanEqual[NumberOfCaCertificates, NumberOfCaCertificates] = scala.CanEqual.derived
 

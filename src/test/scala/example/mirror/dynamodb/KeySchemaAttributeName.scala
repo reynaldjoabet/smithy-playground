@@ -11,7 +11,7 @@ object KeySchemaAttributeName {
 
   extension (self: KeySchemaAttributeName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[KeySchemaAttributeName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[KeySchemaAttributeName] = rt.ShapeCodec.string
 
   given scala.CanEqual[KeySchemaAttributeName, KeySchemaAttributeName] = scala.CanEqual.derived
 

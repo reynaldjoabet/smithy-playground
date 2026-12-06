@@ -11,7 +11,7 @@ object ListTablesInputLimit {
 
   extension (self: ListTablesInputLimit) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[ListTablesInputLimit] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[ListTablesInputLimit] = rt.ShapeCodec.integer
 
   given scala.CanEqual[ListTablesInputLimit, ListTablesInputLimit] = scala.CanEqual.derived
 

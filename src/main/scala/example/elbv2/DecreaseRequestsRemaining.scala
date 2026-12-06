@@ -11,7 +11,7 @@ object DecreaseRequestsRemaining {
 
   extension (self: DecreaseRequestsRemaining) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[DecreaseRequestsRemaining] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[DecreaseRequestsRemaining] = rt.ShapeCodec.integer
 
   given scala.CanEqual[DecreaseRequestsRemaining, DecreaseRequestsRemaining] =
     scala.CanEqual.derived

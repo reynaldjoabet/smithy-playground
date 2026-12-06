@@ -11,7 +11,7 @@ object ResetCapacityReservation {
 
   extension (self: ResetCapacityReservation) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[ResetCapacityReservation] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[ResetCapacityReservation] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[ResetCapacityReservation, ResetCapacityReservation] = scala.CanEqual.derived
 

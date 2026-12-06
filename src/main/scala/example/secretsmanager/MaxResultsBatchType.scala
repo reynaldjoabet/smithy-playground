@@ -11,7 +11,7 @@ object MaxResultsBatchType {
 
   extension (self: MaxResultsBatchType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[MaxResultsBatchType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[MaxResultsBatchType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[MaxResultsBatchType, MaxResultsBatchType] = scala.CanEqual.derived
 

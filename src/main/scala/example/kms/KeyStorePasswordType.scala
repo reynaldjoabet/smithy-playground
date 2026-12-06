@@ -11,7 +11,7 @@ object KeyStorePasswordType {
 
   extension (self: KeyStorePasswordType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[KeyStorePasswordType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[KeyStorePasswordType] = rt.ShapeCodec.string
 
   given scala.CanEqual[KeyStorePasswordType, KeyStorePasswordType] = scala.CanEqual.derived
 

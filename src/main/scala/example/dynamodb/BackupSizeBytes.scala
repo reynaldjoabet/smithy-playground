@@ -11,7 +11,7 @@ object BackupSizeBytes {
 
   extension (self: BackupSizeBytes) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[BackupSizeBytes] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[BackupSizeBytes] = rt.ShapeCodec.long
 
   given scala.CanEqual[BackupSizeBytes, BackupSizeBytes] = scala.CanEqual.derived
 

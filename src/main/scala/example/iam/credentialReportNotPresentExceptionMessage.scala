@@ -11,7 +11,7 @@ object credentialReportNotPresentExceptionMessage {
 
   extension (self: credentialReportNotPresentExceptionMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[credentialReportNotPresentExceptionMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[credentialReportNotPresentExceptionMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     credentialReportNotPresentExceptionMessage,

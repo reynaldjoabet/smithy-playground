@@ -11,7 +11,7 @@ object DomainType {
 
   extension (self: DomainType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[DomainType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[DomainType] = rt.ShapeCodec.string
 
   given scala.CanEqual[DomainType, DomainType] = scala.CanEqual.derived
 

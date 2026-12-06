@@ -11,7 +11,7 @@ object ForceAliasCreation {
 
   extension (self: ForceAliasCreation) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[ForceAliasCreation] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[ForceAliasCreation] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[ForceAliasCreation, ForceAliasCreation] = scala.CanEqual.derived
 

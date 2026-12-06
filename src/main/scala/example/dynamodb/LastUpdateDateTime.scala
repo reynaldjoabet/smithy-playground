@@ -11,7 +11,7 @@ object LastUpdateDateTime {
 
   extension (self: LastUpdateDateTime) def value: java.time.Instant = self
 
-  given codec: rt.ShapeCodec[LastUpdateDateTime] = rt.ShapeCodec.timestamp
+  given codec: rt.SimpleCodec[LastUpdateDateTime] = rt.ShapeCodec.timestamp
 
   given scala.CanEqual[LastUpdateDateTime, LastUpdateDateTime] = scala.CanEqual.derived
 

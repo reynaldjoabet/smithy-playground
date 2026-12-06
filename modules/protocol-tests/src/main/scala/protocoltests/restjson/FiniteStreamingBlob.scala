@@ -11,7 +11,7 @@ object FiniteStreamingBlob {
 
   extension (self: FiniteStreamingBlob) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[FiniteStreamingBlob] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[FiniteStreamingBlob] = rt.ShapeCodec.blob
 
   given scala.CanEqual[FiniteStreamingBlob, FiniteStreamingBlob] = scala.CanEqual.derived
 

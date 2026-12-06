@@ -11,7 +11,7 @@ object ErrorCode {
 
   extension (self: ErrorCode) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ErrorCode] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ErrorCode] = rt.ShapeCodec.string
 
   given scala.CanEqual[ErrorCode, ErrorCode] = scala.CanEqual.derived
 

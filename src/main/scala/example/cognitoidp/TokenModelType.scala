@@ -11,7 +11,7 @@ object TokenModelType {
 
   extension (self: TokenModelType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[TokenModelType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[TokenModelType] = rt.ShapeCodec.string
 
   given scala.CanEqual[TokenModelType, TokenModelType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object PartiQLNextToken {
 
   extension (self: PartiQLNextToken) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[PartiQLNextToken] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[PartiQLNextToken] = rt.ShapeCodec.string
 
   given scala.CanEqual[PartiQLNextToken, PartiQLNextToken] = scala.CanEqual.derived
 

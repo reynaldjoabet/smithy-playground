@@ -11,7 +11,7 @@ object roleTemplateDisabledMessage {
 
   extension (self: roleTemplateDisabledMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[roleTemplateDisabledMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[roleTemplateDisabledMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[roleTemplateDisabledMessage, roleTemplateDisabledMessage] =
     scala.CanEqual.derived

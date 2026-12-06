@@ -14,7 +14,7 @@ object contextProviderTargetKeyType {
 
   extension (self: contextProviderTargetKeyType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[contextProviderTargetKeyType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[contextProviderTargetKeyType] = rt.ShapeCodec.string
 
   given scala.CanEqual[contextProviderTargetKeyType, contextProviderTargetKeyType] =
     scala.CanEqual.derived

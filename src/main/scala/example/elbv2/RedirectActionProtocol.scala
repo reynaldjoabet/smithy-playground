@@ -11,7 +11,7 @@ object RedirectActionProtocol {
 
   extension (self: RedirectActionProtocol) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[RedirectActionProtocol] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[RedirectActionProtocol] = rt.ShapeCodec.string
 
   given scala.CanEqual[RedirectActionProtocol, RedirectActionProtocol] = scala.CanEqual.derived
 

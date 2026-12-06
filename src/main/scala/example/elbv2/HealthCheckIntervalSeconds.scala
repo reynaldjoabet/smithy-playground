@@ -11,7 +11,7 @@ object HealthCheckIntervalSeconds {
 
   extension (self: HealthCheckIntervalSeconds) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[HealthCheckIntervalSeconds] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[HealthCheckIntervalSeconds] = rt.ShapeCodec.integer
 
   given scala.CanEqual[HealthCheckIntervalSeconds, HealthCheckIntervalSeconds] =
     scala.CanEqual.derived

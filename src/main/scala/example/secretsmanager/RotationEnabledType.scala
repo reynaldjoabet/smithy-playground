@@ -11,7 +11,7 @@ object RotationEnabledType {
 
   extension (self: RotationEnabledType) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[RotationEnabledType] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[RotationEnabledType] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[RotationEnabledType, RotationEnabledType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object RotationLambdaARNType {
 
   extension (self: RotationLambdaARNType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[RotationLambdaARNType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[RotationLambdaARNType] = rt.ShapeCodec.string
 
   given scala.CanEqual[RotationLambdaARNType, RotationLambdaARNType] = scala.CanEqual.derived
 

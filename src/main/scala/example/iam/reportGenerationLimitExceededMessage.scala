@@ -11,7 +11,7 @@ object reportGenerationLimitExceededMessage {
 
   extension (self: reportGenerationLimitExceededMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[reportGenerationLimitExceededMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[reportGenerationLimitExceededMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[reportGenerationLimitExceededMessage, reportGenerationLimitExceededMessage] =
     scala.CanEqual.derived

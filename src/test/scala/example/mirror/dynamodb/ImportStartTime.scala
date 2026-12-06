@@ -11,7 +11,7 @@ object ImportStartTime {
 
   extension (self: ImportStartTime) def value: java.time.Instant = self
 
-  given codec: rt.ShapeCodec[ImportStartTime] = rt.ShapeCodec.timestamp
+  given codec: rt.SimpleCodec[ImportStartTime] = rt.ShapeCodec.timestamp
 
   given scala.CanEqual[ImportStartTime, ImportStartTime] = scala.CanEqual.derived
 

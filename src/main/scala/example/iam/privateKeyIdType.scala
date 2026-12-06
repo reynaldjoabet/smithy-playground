@@ -11,7 +11,7 @@ object privateKeyIdType {
 
   extension (self: privateKeyIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[privateKeyIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[privateKeyIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[privateKeyIdType, privateKeyIdType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object SSOSessionMaxValidityMinutesType {
 
   extension (self: SSOSessionMaxValidityMinutesType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[SSOSessionMaxValidityMinutesType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[SSOSessionMaxValidityMinutesType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[SSOSessionMaxValidityMinutesType, SSOSessionMaxValidityMinutesType] =
     scala.CanEqual.derived

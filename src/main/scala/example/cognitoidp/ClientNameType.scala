@@ -11,7 +11,7 @@ object ClientNameType {
 
   extension (self: ClientNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ClientNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ClientNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ClientNameType, ClientNameType] = scala.CanEqual.derived
 

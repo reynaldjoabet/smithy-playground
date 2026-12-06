@@ -11,7 +11,7 @@ object SslProtocol {
 
   extension (self: SslProtocol) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SslProtocol] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SslProtocol] = rt.ShapeCodec.string
 
   given scala.CanEqual[SslProtocol, SslProtocol] = scala.CanEqual.derived
 

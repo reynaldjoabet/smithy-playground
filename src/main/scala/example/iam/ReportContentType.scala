@@ -11,7 +11,7 @@ object ReportContentType {
 
   extension (self: ReportContentType) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[ReportContentType] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[ReportContentType] = rt.ShapeCodec.blob
 
   given scala.CanEqual[ReportContentType, ReportContentType] = scala.CanEqual.derived
 

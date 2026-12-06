@@ -11,7 +11,7 @@ object KmsRequestIdType {
 
   extension (self: KmsRequestIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[KmsRequestIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[KmsRequestIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[KmsRequestIdType, KmsRequestIdType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object EventIdType {
 
   extension (self: EventIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[EventIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[EventIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[EventIdType, EventIdType] = scala.CanEqual.derived
 

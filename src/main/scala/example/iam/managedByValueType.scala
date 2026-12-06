@@ -11,7 +11,7 @@ object managedByValueType {
 
   extension (self: managedByValueType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[managedByValueType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[managedByValueType] = rt.ShapeCodec.string
 
   given scala.CanEqual[managedByValueType, managedByValueType] = scala.CanEqual.derived
 

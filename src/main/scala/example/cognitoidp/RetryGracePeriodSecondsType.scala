@@ -11,7 +11,7 @@ object RetryGracePeriodSecondsType {
 
   extension (self: RetryGracePeriodSecondsType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[RetryGracePeriodSecondsType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[RetryGracePeriodSecondsType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[RetryGracePeriodSecondsType, RetryGracePeriodSecondsType] =
     scala.CanEqual.derived

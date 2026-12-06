@@ -11,7 +11,7 @@ object entityNameType {
 
   extension (self: entityNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[entityNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[entityNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[entityNameType, entityNameType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object HealthCheckPort {
 
   extension (self: HealthCheckPort) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[HealthCheckPort] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[HealthCheckPort] = rt.ShapeCodec.string
 
   given scala.CanEqual[HealthCheckPort, HealthCheckPort] = scala.CanEqual.derived
 

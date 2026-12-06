@@ -11,7 +11,7 @@ object FixedResponseActionContentType {
 
   extension (self: FixedResponseActionContentType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[FixedResponseActionContentType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[FixedResponseActionContentType] = rt.ShapeCodec.string
 
   given scala.CanEqual[FixedResponseActionContentType, FixedResponseActionContentType] =
     scala.CanEqual.derived

@@ -11,7 +11,7 @@ object AdminCreateUserUnusedAccountValidityDaysType {
 
   extension (self: AdminCreateUserUnusedAccountValidityDaysType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[AdminCreateUserUnusedAccountValidityDaysType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[AdminCreateUserUnusedAccountValidityDaysType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[
     AdminCreateUserUnusedAccountValidityDaysType,

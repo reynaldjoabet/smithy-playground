@@ -11,7 +11,7 @@ object SAMLMetadataDocumentType {
 
   extension (self: SAMLMetadataDocumentType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SAMLMetadataDocumentType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SAMLMetadataDocumentType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SAMLMetadataDocumentType, SAMLMetadataDocumentType] = scala.CanEqual.derived
 

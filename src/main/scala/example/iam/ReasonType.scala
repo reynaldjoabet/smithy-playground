@@ -11,7 +11,7 @@ object ReasonType {
 
   extension (self: ReasonType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ReasonType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ReasonType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ReasonType, ReasonType] = scala.CanEqual.derived
 

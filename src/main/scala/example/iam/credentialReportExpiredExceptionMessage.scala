@@ -11,7 +11,7 @@ object credentialReportExpiredExceptionMessage {
 
   extension (self: credentialReportExpiredExceptionMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[credentialReportExpiredExceptionMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[credentialReportExpiredExceptionMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     credentialReportExpiredExceptionMessage,

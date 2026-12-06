@@ -11,7 +11,7 @@ object EmailVerificationSubjectByLinkType {
 
   extension (self: EmailVerificationSubjectByLinkType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[EmailVerificationSubjectByLinkType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[EmailVerificationSubjectByLinkType] = rt.ShapeCodec.string
 
   given scala.CanEqual[EmailVerificationSubjectByLinkType, EmailVerificationSubjectByLinkType] =
     scala.CanEqual.derived

@@ -11,7 +11,7 @@ object CustomKeyStoreIdType {
 
   extension (self: CustomKeyStoreIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CustomKeyStoreIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CustomKeyStoreIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[CustomKeyStoreIdType, CustomKeyStoreIdType] = scala.CanEqual.derived
 

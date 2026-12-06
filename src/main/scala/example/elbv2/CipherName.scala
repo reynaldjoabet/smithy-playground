@@ -11,7 +11,7 @@ object CipherName {
 
   extension (self: CipherName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CipherName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CipherName] = rt.ShapeCodec.string
 
   given scala.CanEqual[CipherName, CipherName] = scala.CanEqual.derived
 

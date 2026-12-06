@@ -11,7 +11,7 @@ object ColumnNumber {
 
   extension (self: ColumnNumber) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[ColumnNumber] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[ColumnNumber] = rt.ShapeCodec.integer
 
   given scala.CanEqual[ColumnNumber, ColumnNumber] = scala.CanEqual.derived
 

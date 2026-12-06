@@ -11,7 +11,7 @@ object AuthenticateOidcActionAuthorizationEndpoint {
 
   extension (self: AuthenticateOidcActionAuthorizationEndpoint) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AuthenticateOidcActionAuthorizationEndpoint] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AuthenticateOidcActionAuthorizationEndpoint] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     AuthenticateOidcActionAuthorizationEndpoint,

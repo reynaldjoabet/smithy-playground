@@ -11,7 +11,7 @@ object policyParameterValueType {
 
   extension (self: policyParameterValueType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[policyParameterValueType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[policyParameterValueType] = rt.ShapeCodec.string
 
   given scala.CanEqual[policyParameterValueType, policyParameterValueType] = scala.CanEqual.derived
 

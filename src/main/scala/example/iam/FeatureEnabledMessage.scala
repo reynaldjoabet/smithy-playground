@@ -11,7 +11,7 @@ object FeatureEnabledMessage {
 
   extension (self: FeatureEnabledMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[FeatureEnabledMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[FeatureEnabledMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[FeatureEnabledMessage, FeatureEnabledMessage] = scala.CanEqual.derived
 

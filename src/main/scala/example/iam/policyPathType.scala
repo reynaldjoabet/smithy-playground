@@ -11,7 +11,7 @@ object policyPathType {
 
   extension (self: policyPathType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[policyPathType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[policyPathType] = rt.ShapeCodec.string
 
   given scala.CanEqual[policyPathType, policyPathType] = scala.CanEqual.derived
 

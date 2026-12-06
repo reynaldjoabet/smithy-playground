@@ -11,7 +11,7 @@ object GlobalTableArnString {
 
   extension (self: GlobalTableArnString) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[GlobalTableArnString] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[GlobalTableArnString] = rt.ShapeCodec.string
 
   given scala.CanEqual[GlobalTableArnString, GlobalTableArnString] = scala.CanEqual.derived
 

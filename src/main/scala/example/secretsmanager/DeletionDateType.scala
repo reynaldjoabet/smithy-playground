@@ -11,7 +11,7 @@ object DeletionDateType {
 
   extension (self: DeletionDateType) def value: java.time.Instant = self
 
-  given codec: rt.ShapeCodec[DeletionDateType] = rt.ShapeCodec.timestamp
+  given codec: rt.SimpleCodec[DeletionDateType] = rt.ShapeCodec.timestamp
 
   given scala.CanEqual[DeletionDateType, DeletionDateType] = scala.CanEqual.derived
 

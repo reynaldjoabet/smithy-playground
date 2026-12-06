@@ -11,7 +11,7 @@ object LimitType {
 
   extension (self: LimitType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[LimitType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[LimitType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[LimitType, LimitType] = scala.CanEqual.derived
 

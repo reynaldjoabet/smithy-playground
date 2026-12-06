@@ -11,7 +11,7 @@ object IgnoreClientCertificateExpiry {
 
   extension (self: IgnoreClientCertificateExpiry) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[IgnoreClientCertificateExpiry] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[IgnoreClientCertificateExpiry] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[IgnoreClientCertificateExpiry, IgnoreClientCertificateExpiry] =
     scala.CanEqual.derived

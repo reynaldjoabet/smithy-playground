@@ -11,7 +11,7 @@ object invalidUserTypeMessage {
 
   extension (self: invalidUserTypeMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[invalidUserTypeMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[invalidUserTypeMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[invalidUserTypeMessage, invalidUserTypeMessage] = scala.CanEqual.derived
 

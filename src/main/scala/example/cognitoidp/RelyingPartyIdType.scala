@@ -11,7 +11,7 @@ object RelyingPartyIdType {
 
   extension (self: RelyingPartyIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[RelyingPartyIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[RelyingPartyIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[RelyingPartyIdType, RelyingPartyIdType] = scala.CanEqual.derived
 

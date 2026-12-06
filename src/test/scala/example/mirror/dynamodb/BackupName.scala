@@ -11,7 +11,7 @@ object BackupName {
 
   extension (self: BackupName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[BackupName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[BackupName] = rt.ShapeCodec.string
 
   given scala.CanEqual[BackupName, BackupName] = scala.CanEqual.derived
 

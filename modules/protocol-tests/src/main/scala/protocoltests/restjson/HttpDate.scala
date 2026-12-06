@@ -11,7 +11,7 @@ object HttpDate {
 
   extension (self: HttpDate) def value: java.time.Instant = self
 
-  given codec: rt.ShapeCodec[HttpDate] = rt.ShapeCodec.timestamp
+  given codec: rt.SimpleCodec[HttpDate] = rt.ShapeCodec.timestamp
 
   given scala.CanEqual[HttpDate, HttpDate] = scala.CanEqual.derived
 

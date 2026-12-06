@@ -11,7 +11,7 @@ object NonEmptyResourcePolicyType {
 
   extension (self: NonEmptyResourcePolicyType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[NonEmptyResourcePolicyType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[NonEmptyResourcePolicyType] = rt.ShapeCodec.string
 
   given scala.CanEqual[NonEmptyResourcePolicyType, NonEmptyResourcePolicyType] =
     scala.CanEqual.derived

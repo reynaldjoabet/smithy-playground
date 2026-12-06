@@ -11,7 +11,7 @@ object ListExportsMaxLimit {
 
   extension (self: ListExportsMaxLimit) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[ListExportsMaxLimit] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[ListExportsMaxLimit] = rt.ShapeCodec.integer
 
   given scala.CanEqual[ListExportsMaxLimit, ListExportsMaxLimit] = scala.CanEqual.derived
 

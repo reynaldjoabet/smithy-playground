@@ -11,7 +11,7 @@ object PoolQueryLimitType {
 
   extension (self: PoolQueryLimitType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[PoolQueryLimitType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[PoolQueryLimitType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[PoolQueryLimitType, PoolQueryLimitType] = scala.CanEqual.derived
 

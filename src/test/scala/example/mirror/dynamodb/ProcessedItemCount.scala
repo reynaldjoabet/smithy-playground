@@ -11,7 +11,7 @@ object ProcessedItemCount {
 
   extension (self: ProcessedItemCount) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[ProcessedItemCount] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[ProcessedItemCount] = rt.ShapeCodec.long
 
   given scala.CanEqual[ProcessedItemCount, ProcessedItemCount] = scala.CanEqual.derived
 

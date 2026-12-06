@@ -11,7 +11,7 @@ object XksProxyUriEndpointType {
 
   extension (self: XksProxyUriEndpointType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[XksProxyUriEndpointType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[XksProxyUriEndpointType] = rt.ShapeCodec.string
 
   given scala.CanEqual[XksProxyUriEndpointType, XksProxyUriEndpointType] = scala.CanEqual.derived
 

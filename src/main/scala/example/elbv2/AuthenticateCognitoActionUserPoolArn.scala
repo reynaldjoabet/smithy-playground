@@ -11,7 +11,7 @@ object AuthenticateCognitoActionUserPoolArn {
 
   extension (self: AuthenticateCognitoActionUserPoolArn) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AuthenticateCognitoActionUserPoolArn] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AuthenticateCognitoActionUserPoolArn] = rt.ShapeCodec.string
 
   given scala.CanEqual[AuthenticateCognitoActionUserPoolArn, AuthenticateCognitoActionUserPoolArn] =
     scala.CanEqual.derived

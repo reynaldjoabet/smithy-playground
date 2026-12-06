@@ -11,7 +11,7 @@ object entityTemporarilyUnmodifiableMessage {
 
   extension (self: entityTemporarilyUnmodifiableMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[entityTemporarilyUnmodifiableMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[entityTemporarilyUnmodifiableMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[entityTemporarilyUnmodifiableMessage, entityTemporarilyUnmodifiableMessage] =
     scala.CanEqual.derived

@@ -11,7 +11,7 @@ object roleDescriptionType {
 
   extension (self: roleDescriptionType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[roleDescriptionType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[roleDescriptionType] = rt.ShapeCodec.string
 
   given scala.CanEqual[roleDescriptionType, roleDescriptionType] = scala.CanEqual.derived
 

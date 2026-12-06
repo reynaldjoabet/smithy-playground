@@ -11,7 +11,7 @@ object limitExceededMessage {
 
   extension (self: limitExceededMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[limitExceededMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[limitExceededMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[limitExceededMessage, limitExceededMessage] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object TermsIdType {
 
   extension (self: TermsIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[TermsIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[TermsIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[TermsIdType, TermsIdType] = scala.CanEqual.derived
 

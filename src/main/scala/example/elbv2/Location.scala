@@ -11,7 +11,7 @@ object Location {
 
   extension (self: Location) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[Location] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[Location] = rt.ShapeCodec.string
 
   given scala.CanEqual[Location, Location] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object LineNumber {
 
   extension (self: LineNumber) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[LineNumber] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[LineNumber] = rt.ShapeCodec.integer
 
   given scala.CanEqual[LineNumber, LineNumber] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object GrpcCode {
 
   extension (self: GrpcCode) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[GrpcCode] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[GrpcCode] = rt.ShapeCodec.string
 
   given scala.CanEqual[GrpcCode, GrpcCode] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object PasswordLengthType {
 
   extension (self: PasswordLengthType) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[PasswordLengthType] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[PasswordLengthType] = rt.ShapeCodec.long
 
   given scala.CanEqual[PasswordLengthType, PasswordLengthType] = scala.CanEqual.derived
 

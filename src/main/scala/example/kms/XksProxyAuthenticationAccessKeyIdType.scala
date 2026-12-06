@@ -11,7 +11,7 @@ object XksProxyAuthenticationAccessKeyIdType {
 
   extension (self: XksProxyAuthenticationAccessKeyIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[XksProxyAuthenticationAccessKeyIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[XksProxyAuthenticationAccessKeyIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     XksProxyAuthenticationAccessKeyIdType,

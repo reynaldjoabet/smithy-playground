@@ -11,7 +11,7 @@ object WebAuthnAuthenticatorTransportType {
 
   extension (self: WebAuthnAuthenticatorTransportType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[WebAuthnAuthenticatorTransportType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[WebAuthnAuthenticatorTransportType] = rt.ShapeCodec.string
 
   given scala.CanEqual[WebAuthnAuthenticatorTransportType, WebAuthnAuthenticatorTransportType] =
     scala.CanEqual.derived

@@ -11,7 +11,7 @@ object AutomaticallyRotateAfterDaysType {
 
   extension (self: AutomaticallyRotateAfterDaysType) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[AutomaticallyRotateAfterDaysType] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[AutomaticallyRotateAfterDaysType] = rt.ShapeCodec.long
 
   given scala.CanEqual[AutomaticallyRotateAfterDaysType, AutomaticallyRotateAfterDaysType] =
     scala.CanEqual.derived

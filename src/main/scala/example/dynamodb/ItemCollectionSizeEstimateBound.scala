@@ -11,7 +11,7 @@ object ItemCollectionSizeEstimateBound {
 
   extension (self: ItemCollectionSizeEstimateBound) def value: scala.Double = self
 
-  given codec: rt.ShapeCodec[ItemCollectionSizeEstimateBound] = rt.ShapeCodec.double
+  given codec: rt.SimpleCodec[ItemCollectionSizeEstimateBound] = rt.ShapeCodec.double
 
   given scala.CanEqual[ItemCollectionSizeEstimateBound, ItemCollectionSizeEstimateBound] =
     scala.CanEqual.derived

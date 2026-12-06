@@ -11,7 +11,7 @@ object MetadataURLType {
 
   extension (self: MetadataURLType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[MetadataURLType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[MetadataURLType] = rt.ShapeCodec.string
 
   given scala.CanEqual[MetadataURLType, MetadataURLType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object PublicKeyType {
 
   extension (self: PublicKeyType) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[PublicKeyType] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[PublicKeyType] = rt.ShapeCodec.blob
 
   given scala.CanEqual[PublicKeyType, PublicKeyType] = scala.CanEqual.derived
 

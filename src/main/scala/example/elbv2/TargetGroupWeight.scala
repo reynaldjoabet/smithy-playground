@@ -11,7 +11,7 @@ object TargetGroupWeight {
 
   extension (self: TargetGroupWeight) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[TargetGroupWeight] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[TargetGroupWeight] = rt.ShapeCodec.integer
 
   given scala.CanEqual[TargetGroupWeight, TargetGroupWeight] = scala.CanEqual.derived
 

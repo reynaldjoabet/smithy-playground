@@ -11,7 +11,7 @@ object TemporaryPasswordValidityDaysType {
 
   extension (self: TemporaryPasswordValidityDaysType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[TemporaryPasswordValidityDaysType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[TemporaryPasswordValidityDaysType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[TemporaryPasswordValidityDaysType, TemporaryPasswordValidityDaysType] =
     scala.CanEqual.derived

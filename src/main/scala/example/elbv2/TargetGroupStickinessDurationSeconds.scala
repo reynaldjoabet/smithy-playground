@@ -11,7 +11,7 @@ object TargetGroupStickinessDurationSeconds {
 
   extension (self: TargetGroupStickinessDurationSeconds) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[TargetGroupStickinessDurationSeconds] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[TargetGroupStickinessDurationSeconds] = rt.ShapeCodec.integer
 
   given scala.CanEqual[TargetGroupStickinessDurationSeconds, TargetGroupStickinessDurationSeconds] =
     scala.CanEqual.derived

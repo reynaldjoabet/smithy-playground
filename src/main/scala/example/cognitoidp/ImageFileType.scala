@@ -11,7 +11,7 @@ object ImageFileType {
 
   extension (self: ImageFileType) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[ImageFileType] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[ImageFileType] = rt.ShapeCodec.blob
 
   given scala.CanEqual[ImageFileType, ImageFileType] = scala.CanEqual.derived
 

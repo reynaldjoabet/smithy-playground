@@ -11,7 +11,7 @@ object FilterValueStringType {
 
   extension (self: FilterValueStringType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[FilterValueStringType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[FilterValueStringType] = rt.ShapeCodec.string
 
   given scala.CanEqual[FilterValueStringType, FilterValueStringType] = scala.CanEqual.derived
 

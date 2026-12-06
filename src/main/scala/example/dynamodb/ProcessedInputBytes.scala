@@ -11,7 +11,7 @@ object ProcessedInputBytes {
 
   extension (self: ProcessedInputBytes) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[ProcessedInputBytes] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[ProcessedInputBytes] = rt.ShapeCodec.long
 
   given scala.CanEqual[ProcessedInputBytes, ProcessedInputBytes] = scala.CanEqual.derived
 

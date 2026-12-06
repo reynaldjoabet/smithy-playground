@@ -11,7 +11,7 @@ object LoadBalancerName {
 
   extension (self: LoadBalancerName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[LoadBalancerName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[LoadBalancerName] = rt.ShapeCodec.string
 
   given scala.CanEqual[LoadBalancerName, LoadBalancerName] = scala.CanEqual.derived
 

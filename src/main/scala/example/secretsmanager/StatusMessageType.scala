@@ -11,7 +11,7 @@ object StatusMessageType {
 
   extension (self: StatusMessageType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[StatusMessageType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[StatusMessageType] = rt.ShapeCodec.string
 
   given scala.CanEqual[StatusMessageType, StatusMessageType] = scala.CanEqual.derived
 

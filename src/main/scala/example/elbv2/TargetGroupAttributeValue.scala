@@ -11,7 +11,7 @@ object TargetGroupAttributeValue {
 
   extension (self: TargetGroupAttributeValue) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[TargetGroupAttributeValue] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[TargetGroupAttributeValue] = rt.ShapeCodec.string
 
   given scala.CanEqual[TargetGroupAttributeValue, TargetGroupAttributeValue] =
     scala.CanEqual.derived

@@ -11,7 +11,7 @@ object AvailabilityErrorMessage {
 
   extension (self: AvailabilityErrorMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AvailabilityErrorMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AvailabilityErrorMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[AvailabilityErrorMessage, AvailabilityErrorMessage] = scala.CanEqual.derived
 

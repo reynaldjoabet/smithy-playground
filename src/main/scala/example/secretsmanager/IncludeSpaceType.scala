@@ -11,7 +11,7 @@ object IncludeSpaceType {
 
   extension (self: IncludeSpaceType) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[IncludeSpaceType] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[IncludeSpaceType] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[IncludeSpaceType, IncludeSpaceType] = scala.CanEqual.derived
 

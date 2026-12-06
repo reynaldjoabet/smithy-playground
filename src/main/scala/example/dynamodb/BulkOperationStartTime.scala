@@ -11,7 +11,7 @@ object BulkOperationStartTime {
 
   extension (self: BulkOperationStartTime) def value: java.time.Instant = self
 
-  given codec: rt.ShapeCodec[BulkOperationStartTime] = rt.ShapeCodec.timestamp
+  given codec: rt.SimpleCodec[BulkOperationStartTime] = rt.ShapeCodec.timestamp
 
   given scala.CanEqual[BulkOperationStartTime, BulkOperationStartTime] = scala.CanEqual.derived
 

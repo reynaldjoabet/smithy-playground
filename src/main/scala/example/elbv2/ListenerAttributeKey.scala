@@ -11,7 +11,7 @@ object ListenerAttributeKey {
 
   extension (self: ListenerAttributeKey) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ListenerAttributeKey] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ListenerAttributeKey] = rt.ShapeCodec.string
 
   given scala.CanEqual[ListenerAttributeKey, ListenerAttributeKey] = scala.CanEqual.derived
 

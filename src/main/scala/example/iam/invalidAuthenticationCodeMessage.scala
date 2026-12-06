@@ -11,7 +11,7 @@ object invalidAuthenticationCodeMessage {
 
   extension (self: invalidAuthenticationCodeMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[invalidAuthenticationCodeMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[invalidAuthenticationCodeMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[invalidAuthenticationCodeMessage, invalidAuthenticationCodeMessage] =
     scala.CanEqual.derived

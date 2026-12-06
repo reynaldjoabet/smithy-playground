@@ -11,7 +11,7 @@ object ServicePrincipalType {
 
   extension (self: ServicePrincipalType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ServicePrincipalType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ServicePrincipalType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ServicePrincipalType, ServicePrincipalType] = scala.CanEqual.derived
 

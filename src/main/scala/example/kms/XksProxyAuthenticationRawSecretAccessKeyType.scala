@@ -11,7 +11,7 @@ object XksProxyAuthenticationRawSecretAccessKeyType {
 
   extension (self: XksProxyAuthenticationRawSecretAccessKeyType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[XksProxyAuthenticationRawSecretAccessKeyType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[XksProxyAuthenticationRawSecretAccessKeyType] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     XksProxyAuthenticationRawSecretAccessKeyType,

@@ -11,7 +11,7 @@ object JsonValue {
 
   extension (self: JsonValue) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[JsonValue] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[JsonValue] = rt.ShapeCodec.string
 
   given scala.CanEqual[JsonValue, JsonValue] = scala.CanEqual.derived
 

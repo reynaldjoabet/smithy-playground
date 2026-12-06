@@ -11,7 +11,7 @@ object policyNotAttachableMessage {
 
   extension (self: policyNotAttachableMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[policyNotAttachableMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[policyNotAttachableMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[policyNotAttachableMessage, policyNotAttachableMessage] =
     scala.CanEqual.derived

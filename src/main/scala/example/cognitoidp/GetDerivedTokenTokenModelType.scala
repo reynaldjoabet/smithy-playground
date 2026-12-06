@@ -11,7 +11,7 @@ object GetDerivedTokenTokenModelType {
 
   extension (self: GetDerivedTokenTokenModelType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[GetDerivedTokenTokenModelType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[GetDerivedTokenTokenModelType] = rt.ShapeCodec.string
 
   given scala.CanEqual[GetDerivedTokenTokenModelType, GetDerivedTokenTokenModelType] =
     scala.CanEqual.derived

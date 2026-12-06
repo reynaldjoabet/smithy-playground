@@ -11,7 +11,7 @@ object minimumPasswordLengthType {
 
   extension (self: minimumPasswordLengthType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[minimumPasswordLengthType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[minimumPasswordLengthType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[minimumPasswordLengthType, minimumPasswordLengthType] =
     scala.CanEqual.derived

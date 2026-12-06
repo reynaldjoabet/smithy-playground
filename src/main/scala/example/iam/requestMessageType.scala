@@ -11,7 +11,7 @@ object requestMessageType {
 
   extension (self: requestMessageType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[requestMessageType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[requestMessageType] = rt.ShapeCodec.string
 
   given scala.CanEqual[requestMessageType, requestMessageType] = scala.CanEqual.derived
 

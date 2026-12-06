@@ -11,7 +11,7 @@ object S3Prefix {
 
   extension (self: S3Prefix) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[S3Prefix] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[S3Prefix] = rt.ShapeCodec.string
 
   given scala.CanEqual[S3Prefix, S3Prefix] = scala.CanEqual.derived
 

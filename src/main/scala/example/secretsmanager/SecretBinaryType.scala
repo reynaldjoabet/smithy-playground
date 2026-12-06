@@ -11,7 +11,7 @@ object SecretBinaryType {
 
   extension (self: SecretBinaryType) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[SecretBinaryType] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[SecretBinaryType] = rt.ShapeCodec.blob
 
   given scala.CanEqual[SecretBinaryType, SecretBinaryType] = scala.CanEqual.derived
 

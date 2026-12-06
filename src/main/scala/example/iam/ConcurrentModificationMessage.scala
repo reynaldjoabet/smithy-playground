@@ -11,7 +11,7 @@ object ConcurrentModificationMessage {
 
   extension (self: ConcurrentModificationMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ConcurrentModificationMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ConcurrentModificationMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[ConcurrentModificationMessage, ConcurrentModificationMessage] =
     scala.CanEqual.derived

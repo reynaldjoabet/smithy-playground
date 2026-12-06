@@ -11,7 +11,7 @@ object TrustStoreArn {
 
   extension (self: TrustStoreArn) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[TrustStoreArn] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[TrustStoreArn] = rt.ShapeCodec.string
 
   given scala.CanEqual[TrustStoreArn, TrustStoreArn] = scala.CanEqual.derived
 

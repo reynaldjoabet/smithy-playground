@@ -11,7 +11,7 @@ object JwtValidationActionAdditionalClaimValue {
 
   extension (self: JwtValidationActionAdditionalClaimValue) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[JwtValidationActionAdditionalClaimValue] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[JwtValidationActionAdditionalClaimValue] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     JwtValidationActionAdditionalClaimValue,

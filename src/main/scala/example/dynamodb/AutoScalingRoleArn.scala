@@ -11,7 +11,7 @@ object AutoScalingRoleArn {
 
   extension (self: AutoScalingRoleArn) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AutoScalingRoleArn] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AutoScalingRoleArn] = rt.ShapeCodec.string
 
   given scala.CanEqual[AutoScalingRoleArn, AutoScalingRoleArn] = scala.CanEqual.derived
 

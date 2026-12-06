@@ -11,7 +11,7 @@ object maxPasswordAgeType {
 
   extension (self: maxPasswordAgeType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[maxPasswordAgeType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[maxPasswordAgeType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[maxPasswordAgeType, maxPasswordAgeType] = scala.CanEqual.derived
 

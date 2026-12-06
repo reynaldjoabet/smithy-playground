@@ -11,7 +11,7 @@ object BackingKeyIdType {
 
   extension (self: BackingKeyIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[BackingKeyIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[BackingKeyIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[BackingKeyIdType, BackingKeyIdType] = scala.CanEqual.derived
 

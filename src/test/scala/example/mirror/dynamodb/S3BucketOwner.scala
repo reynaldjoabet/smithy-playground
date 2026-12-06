@@ -11,7 +11,7 @@ object S3BucketOwner {
 
   extension (self: S3BucketOwner) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[S3BucketOwner] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[S3BucketOwner] = rt.ShapeCodec.string
 
   given scala.CanEqual[S3BucketOwner, S3BucketOwner] = scala.CanEqual.derived
 

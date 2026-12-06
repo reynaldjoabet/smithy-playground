@@ -11,7 +11,7 @@ object serviceNotSupportedMessage {
 
   extension (self: serviceNotSupportedMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[serviceNotSupportedMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[serviceNotSupportedMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[serviceNotSupportedMessage, serviceNotSupportedMessage] =
     scala.CanEqual.derived

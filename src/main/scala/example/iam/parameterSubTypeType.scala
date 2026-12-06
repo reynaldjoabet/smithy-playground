@@ -11,7 +11,7 @@ object parameterSubTypeType {
 
   extension (self: parameterSubTypeType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[parameterSubTypeType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[parameterSubTypeType] = rt.ShapeCodec.string
 
   given scala.CanEqual[parameterSubTypeType, parameterSubTypeType] = scala.CanEqual.derived
 

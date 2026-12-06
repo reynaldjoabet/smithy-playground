@@ -11,7 +11,7 @@ object EmailMfaMessageType {
 
   extension (self: EmailMfaMessageType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[EmailMfaMessageType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[EmailMfaMessageType] = rt.ShapeCodec.string
 
   given scala.CanEqual[EmailMfaMessageType, EmailMfaMessageType] = scala.CanEqual.derived
 

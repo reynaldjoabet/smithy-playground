@@ -11,7 +11,7 @@ object KeyExpression {
 
   extension (self: KeyExpression) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[KeyExpression] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[KeyExpression] = rt.ShapeCodec.string
 
   given scala.CanEqual[KeyExpression, KeyExpression] = scala.CanEqual.derived
 

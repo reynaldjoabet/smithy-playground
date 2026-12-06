@@ -11,7 +11,7 @@ object WebAuthnAuthenticatorAttachmentType {
 
   extension (self: WebAuthnAuthenticatorAttachmentType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[WebAuthnAuthenticatorAttachmentType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[WebAuthnAuthenticatorAttachmentType] = rt.ShapeCodec.string
 
   given scala.CanEqual[WebAuthnAuthenticatorAttachmentType, WebAuthnAuthenticatorAttachmentType] =
     scala.CanEqual.derived

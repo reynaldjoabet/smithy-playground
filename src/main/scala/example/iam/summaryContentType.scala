@@ -11,7 +11,7 @@ object summaryContentType {
 
   extension (self: summaryContentType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[summaryContentType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[summaryContentType] = rt.ShapeCodec.string
 
   given scala.CanEqual[summaryContentType, summaryContentType] = scala.CanEqual.derived
 

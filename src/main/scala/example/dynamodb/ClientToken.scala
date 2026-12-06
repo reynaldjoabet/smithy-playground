@@ -11,7 +11,7 @@ object ClientToken {
 
   extension (self: ClientToken) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ClientToken] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ClientToken] = rt.ShapeCodec.string
 
   given scala.CanEqual[ClientToken, ClientToken] = scala.CanEqual.derived
 

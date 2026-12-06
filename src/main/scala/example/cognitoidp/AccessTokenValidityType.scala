@@ -11,7 +11,7 @@ object AccessTokenValidityType {
 
   extension (self: AccessTokenValidityType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[AccessTokenValidityType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[AccessTokenValidityType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[AccessTokenValidityType, AccessTokenValidityType] = scala.CanEqual.derived
 

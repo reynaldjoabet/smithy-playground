@@ -11,7 +11,7 @@ object RevocationId {
 
   extension (self: RevocationId) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[RevocationId] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[RevocationId] = rt.ShapeCodec.long
 
   given scala.CanEqual[RevocationId, RevocationId] = scala.CanEqual.derived
 

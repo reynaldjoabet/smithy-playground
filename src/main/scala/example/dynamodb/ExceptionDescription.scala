@@ -11,7 +11,7 @@ object ExceptionDescription {
 
   extension (self: ExceptionDescription) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ExceptionDescription] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ExceptionDescription] = rt.ShapeCodec.string
 
   given scala.CanEqual[ExceptionDescription, ExceptionDescription] = scala.CanEqual.derived
 

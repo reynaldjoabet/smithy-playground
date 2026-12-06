@@ -11,7 +11,7 @@ object BinaryAttributeValue {
 
   extension (self: BinaryAttributeValue) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[BinaryAttributeValue] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[BinaryAttributeValue] = rt.ShapeCodec.blob
 
   given scala.CanEqual[BinaryAttributeValue, BinaryAttributeValue] = scala.CanEqual.derived
 

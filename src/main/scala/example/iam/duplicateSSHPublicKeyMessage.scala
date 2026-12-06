@@ -11,7 +11,7 @@ object duplicateSSHPublicKeyMessage {
 
   extension (self: duplicateSSHPublicKeyMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[duplicateSSHPublicKeyMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[duplicateSSHPublicKeyMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[duplicateSSHPublicKeyMessage, duplicateSSHPublicKeyMessage] =
     scala.CanEqual.derived

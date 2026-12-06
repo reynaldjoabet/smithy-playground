@@ -11,7 +11,7 @@ object rolePathPatternType {
 
   extension (self: rolePathPatternType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[rolePathPatternType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[rolePathPatternType] = rt.ShapeCodec.string
 
   given scala.CanEqual[rolePathPatternType, rolePathPatternType] = scala.CanEqual.derived
 

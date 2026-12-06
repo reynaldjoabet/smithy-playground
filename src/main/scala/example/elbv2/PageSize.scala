@@ -11,7 +11,7 @@ object PageSize {
 
   extension (self: PageSize) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[PageSize] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[PageSize] = rt.ShapeCodec.integer
 
   given scala.CanEqual[PageSize, PageSize] = scala.CanEqual.derived
 

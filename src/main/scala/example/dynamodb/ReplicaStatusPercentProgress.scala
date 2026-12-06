@@ -11,7 +11,7 @@ object ReplicaStatusPercentProgress {
 
   extension (self: ReplicaStatusPercentProgress) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ReplicaStatusPercentProgress] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ReplicaStatusPercentProgress] = rt.ShapeCodec.string
 
   given scala.CanEqual[ReplicaStatusPercentProgress, ReplicaStatusPercentProgress] =
     scala.CanEqual.derived

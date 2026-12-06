@@ -13,7 +13,7 @@ object EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic {
   extension (self: EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic) def value
       : java.lang.String = self
 
-  given codec: rt.ShapeCodec[EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic] =
+  given codec: rt.SimpleCodec[EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic] =
     rt.ShapeCodec.string
 
   given scala.CanEqual[

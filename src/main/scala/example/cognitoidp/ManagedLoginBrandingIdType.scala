@@ -11,7 +11,7 @@ object ManagedLoginBrandingIdType {
 
   extension (self: ManagedLoginBrandingIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ManagedLoginBrandingIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ManagedLoginBrandingIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ManagedLoginBrandingIdType, ManagedLoginBrandingIdType] =
     scala.CanEqual.derived

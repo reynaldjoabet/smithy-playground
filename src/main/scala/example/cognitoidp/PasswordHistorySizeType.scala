@@ -11,7 +11,7 @@ object PasswordHistorySizeType {
 
   extension (self: PasswordHistorySizeType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[PasswordHistorySizeType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[PasswordHistorySizeType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[PasswordHistorySizeType, PasswordHistorySizeType] = scala.CanEqual.derived
 

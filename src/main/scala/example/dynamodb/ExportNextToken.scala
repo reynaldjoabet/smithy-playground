@@ -11,7 +11,7 @@ object ExportNextToken {
 
   extension (self: ExportNextToken) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ExportNextToken] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ExportNextToken] = rt.ShapeCodec.string
 
   given scala.CanEqual[ExportNextToken, ExportNextToken] = scala.CanEqual.derived
 

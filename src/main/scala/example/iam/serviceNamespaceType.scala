@@ -11,7 +11,7 @@ object serviceNamespaceType {
 
   extension (self: serviceNamespaceType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[serviceNamespaceType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[serviceNamespaceType] = rt.ShapeCodec.string
 
   given scala.CanEqual[serviceNamespaceType, serviceNamespaceType] = scala.CanEqual.derived
 

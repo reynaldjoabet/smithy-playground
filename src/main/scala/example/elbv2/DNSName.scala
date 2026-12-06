@@ -11,7 +11,7 @@ object DNSName {
 
   extension (self: DNSName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[DNSName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[DNSName] = rt.ShapeCodec.string
 
   given scala.CanEqual[DNSName, DNSName] = scala.CanEqual.derived
 

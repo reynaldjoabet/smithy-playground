@@ -11,7 +11,7 @@ object IndexName {
 
   extension (self: IndexName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[IndexName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[IndexName] = rt.ShapeCodec.string
 
   given scala.CanEqual[IndexName, IndexName] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object ResourceIdType {
 
   extension (self: ResourceIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ResourceIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ResourceIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ResourceIdType, ResourceIdType] = scala.CanEqual.derived
 

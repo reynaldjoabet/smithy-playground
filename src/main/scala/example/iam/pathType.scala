@@ -11,7 +11,7 @@ object pathType {
 
   extension (self: pathType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[pathType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[pathType] = rt.ShapeCodec.string
 
   given scala.CanEqual[pathType, pathType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object redirectUrlType {
 
   extension (self: redirectUrlType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[redirectUrlType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[redirectUrlType] = rt.ShapeCodec.string
 
   given scala.CanEqual[redirectUrlType, redirectUrlType] = scala.CanEqual.derived
 

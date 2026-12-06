@@ -11,7 +11,7 @@ object passwordReusePreventionType {
 
   extension (self: passwordReusePreventionType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[passwordReusePreventionType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[passwordReusePreventionType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[passwordReusePreventionType, passwordReusePreventionType] =
     scala.CanEqual.derived

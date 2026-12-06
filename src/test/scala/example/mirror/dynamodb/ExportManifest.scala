@@ -11,7 +11,7 @@ object ExportManifest {
 
   extension (self: ExportManifest) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ExportManifest] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ExportManifest] = rt.ShapeCodec.string
 
   given scala.CanEqual[ExportManifest, ExportManifest] = scala.CanEqual.derived
 

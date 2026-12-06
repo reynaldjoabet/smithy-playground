@@ -14,7 +14,7 @@ object arnType {
 
   extension (self: arnType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[arnType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[arnType] = rt.ShapeCodec.string
 
   given scala.CanEqual[arnType, arnType] = scala.CanEqual.derived
 

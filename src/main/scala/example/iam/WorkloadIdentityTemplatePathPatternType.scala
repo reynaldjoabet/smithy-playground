@@ -14,7 +14,7 @@ object WorkloadIdentityTemplatePathPatternType {
 
   extension (self: WorkloadIdentityTemplatePathPatternType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[WorkloadIdentityTemplatePathPatternType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[WorkloadIdentityTemplatePathPatternType] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     WorkloadIdentityTemplatePathPatternType,

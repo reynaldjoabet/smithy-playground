@@ -11,7 +11,7 @@ object RotationTokenType {
 
   extension (self: RotationTokenType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[RotationTokenType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[RotationTokenType] = rt.ShapeCodec.string
 
   given scala.CanEqual[RotationTokenType, RotationTokenType] = scala.CanEqual.derived
 

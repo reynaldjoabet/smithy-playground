@@ -11,7 +11,7 @@ object HexStringType {
 
   extension (self: HexStringType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[HexStringType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[HexStringType] = rt.ShapeCodec.string
 
   given scala.CanEqual[HexStringType, HexStringType] = scala.CanEqual.derived
 

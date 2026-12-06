@@ -11,7 +11,7 @@ object EncryptionKeyArnType {
 
   extension (self: EncryptionKeyArnType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[EncryptionKeyArnType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[EncryptionKeyArnType] = rt.ShapeCodec.string
 
   given scala.CanEqual[EncryptionKeyArnType, EncryptionKeyArnType] = scala.CanEqual.derived
 

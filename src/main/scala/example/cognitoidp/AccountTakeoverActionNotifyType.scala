@@ -11,7 +11,7 @@ object AccountTakeoverActionNotifyType {
 
   extension (self: AccountTakeoverActionNotifyType) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[AccountTakeoverActionNotifyType] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[AccountTakeoverActionNotifyType] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[AccountTakeoverActionNotifyType, AccountTakeoverActionNotifyType] =
     scala.CanEqual.derived

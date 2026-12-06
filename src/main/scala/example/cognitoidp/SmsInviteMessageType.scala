@@ -11,7 +11,7 @@ object SmsInviteMessageType {
 
   extension (self: SmsInviteMessageType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SmsInviteMessageType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SmsInviteMessageType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SmsInviteMessageType, SmsInviteMessageType] = scala.CanEqual.derived
 

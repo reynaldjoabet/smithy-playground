@@ -11,7 +11,7 @@ object AuthenticateOidcActionIssuer {
 
   extension (self: AuthenticateOidcActionIssuer) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AuthenticateOidcActionIssuer] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AuthenticateOidcActionIssuer] = rt.ShapeCodec.string
 
   given scala.CanEqual[AuthenticateOidcActionIssuer, AuthenticateOidcActionIssuer] =
     scala.CanEqual.derived

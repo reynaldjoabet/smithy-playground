@@ -11,7 +11,7 @@ object PrivateIPv4Address {
 
   extension (self: PrivateIPv4Address) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[PrivateIPv4Address] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[PrivateIPv4Address] = rt.ShapeCodec.string
 
   given scala.CanEqual[PrivateIPv4Address, PrivateIPv4Address] = scala.CanEqual.derived
 

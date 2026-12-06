@@ -14,7 +14,7 @@ object identityCenterInstanceArnType {
 
   extension (self: identityCenterInstanceArnType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[identityCenterInstanceArnType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[identityCenterInstanceArnType] = rt.ShapeCodec.string
 
   given scala.CanEqual[identityCenterInstanceArnType, identityCenterInstanceArnType] =
     scala.CanEqual.derived

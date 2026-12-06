@@ -11,7 +11,7 @@ object EpochSeconds {
 
   extension (self: EpochSeconds) def value: java.time.Instant = self
 
-  given codec: rt.ShapeCodec[EpochSeconds] = rt.ShapeCodec.timestamp
+  given codec: rt.SimpleCodec[EpochSeconds] = rt.ShapeCodec.timestamp
 
   given scala.CanEqual[EpochSeconds, EpochSeconds] = scala.CanEqual.derived
 

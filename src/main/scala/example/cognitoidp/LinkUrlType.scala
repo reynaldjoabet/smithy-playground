@@ -11,7 +11,7 @@ object LinkUrlType {
 
   extension (self: LinkUrlType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[LinkUrlType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[LinkUrlType] = rt.ShapeCodec.string
 
   given scala.CanEqual[LinkUrlType, LinkUrlType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object NullAttributeValue {
 
   extension (self: NullAttributeValue) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[NullAttributeValue] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[NullAttributeValue] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[NullAttributeValue, NullAttributeValue] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object URLPatternType {
 
   extension (self: URLPatternType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[URLPatternType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[URLPatternType] = rt.ShapeCodec.string
 
   given scala.CanEqual[URLPatternType, URLPatternType] = scala.CanEqual.derived
 

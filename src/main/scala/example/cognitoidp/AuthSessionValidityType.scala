@@ -11,7 +11,7 @@ object AuthSessionValidityType {
 
   extension (self: AuthSessionValidityType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[AuthSessionValidityType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[AuthSessionValidityType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[AuthSessionValidityType, AuthSessionValidityType] = scala.CanEqual.derived
 

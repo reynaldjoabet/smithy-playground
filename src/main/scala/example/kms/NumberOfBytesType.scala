@@ -11,7 +11,7 @@ object NumberOfBytesType {
 
   extension (self: NumberOfBytesType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[NumberOfBytesType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[NumberOfBytesType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[NumberOfBytesType, NumberOfBytesType] = scala.CanEqual.derived
 

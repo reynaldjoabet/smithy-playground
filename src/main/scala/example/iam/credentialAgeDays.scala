@@ -11,7 +11,7 @@ object credentialAgeDays {
 
   extension (self: credentialAgeDays) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[credentialAgeDays] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[credentialAgeDays] = rt.ShapeCodec.integer
 
   given scala.CanEqual[credentialAgeDays, credentialAgeDays] = scala.CanEqual.derived
 

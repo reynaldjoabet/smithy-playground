@@ -11,7 +11,7 @@ object RedirectActionPort {
 
   extension (self: RedirectActionPort) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[RedirectActionPort] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[RedirectActionPort] = rt.ShapeCodec.string
 
   given scala.CanEqual[RedirectActionPort, RedirectActionPort] = scala.CanEqual.derived
 

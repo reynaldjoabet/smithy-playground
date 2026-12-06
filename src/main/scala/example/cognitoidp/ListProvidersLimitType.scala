@@ -11,7 +11,7 @@ object ListProvidersLimitType {
 
   extension (self: ListProvidersLimitType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[ListProvidersLimitType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[ListProvidersLimitType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[ListProvidersLimitType, ListProvidersLimitType] = scala.CanEqual.derived
 

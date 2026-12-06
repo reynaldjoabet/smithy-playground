@@ -11,7 +11,7 @@ object PositiveIntegerObject {
 
   extension (self: PositiveIntegerObject) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[PositiveIntegerObject] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[PositiveIntegerObject] = rt.ShapeCodec.integer
 
   given scala.CanEqual[PositiveIntegerObject, PositiveIntegerObject] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object BooleanAttributeValue {
 
   extension (self: BooleanAttributeValue) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[BooleanAttributeValue] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[BooleanAttributeValue] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[BooleanAttributeValue, BooleanAttributeValue] = scala.CanEqual.derived
 

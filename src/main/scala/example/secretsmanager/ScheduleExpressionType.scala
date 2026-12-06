@@ -11,7 +11,7 @@ object ScheduleExpressionType {
 
   extension (self: ScheduleExpressionType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ScheduleExpressionType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ScheduleExpressionType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ScheduleExpressionType, ScheduleExpressionType] = scala.CanEqual.derived
 

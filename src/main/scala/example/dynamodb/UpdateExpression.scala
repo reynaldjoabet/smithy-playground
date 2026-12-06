@@ -11,7 +11,7 @@ object UpdateExpression {
 
   extension (self: UpdateExpression) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[UpdateExpression] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[UpdateExpression] = rt.ShapeCodec.string
 
   given scala.CanEqual[UpdateExpression, UpdateExpression] = scala.CanEqual.derived
 

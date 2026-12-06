@@ -11,7 +11,7 @@ object CsvDelimiter {
 
   extension (self: CsvDelimiter) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CsvDelimiter] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CsvDelimiter] = rt.ShapeCodec.string
 
   given scala.CanEqual[CsvDelimiter, CsvDelimiter] = scala.CanEqual.derived
 

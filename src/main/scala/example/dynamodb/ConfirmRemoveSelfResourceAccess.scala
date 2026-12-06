@@ -11,7 +11,7 @@ object ConfirmRemoveSelfResourceAccess {
 
   extension (self: ConfirmRemoveSelfResourceAccess) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[ConfirmRemoveSelfResourceAccess] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[ConfirmRemoveSelfResourceAccess] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[ConfirmRemoveSelfResourceAccess, ConfirmRemoveSelfResourceAccess] =
     scala.CanEqual.derived

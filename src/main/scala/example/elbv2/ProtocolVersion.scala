@@ -11,7 +11,7 @@ object ProtocolVersion {
 
   extension (self: ProtocolVersion) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ProtocolVersion] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ProtocolVersion] = rt.ShapeCodec.string
 
   given scala.CanEqual[ProtocolVersion, ProtocolVersion] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object AssetBytesType {
 
   extension (self: AssetBytesType) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[AssetBytesType] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[AssetBytesType] = rt.ShapeCodec.blob
 
   given scala.CanEqual[AssetBytesType, AssetBytesType] = scala.CanEqual.derived
 

@@ -15,7 +15,7 @@ object subjectTypeValueType {
 
   extension (self: subjectTypeValueType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[subjectTypeValueType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[subjectTypeValueType] = rt.ShapeCodec.string
 
   given scala.CanEqual[subjectTypeValueType, subjectTypeValueType] = scala.CanEqual.derived
 

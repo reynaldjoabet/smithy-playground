@@ -11,7 +11,7 @@ object CapacityUnitsDouble {
 
   extension (self: CapacityUnitsDouble) def value: scala.Double = self
 
-  given codec: rt.ShapeCodec[CapacityUnitsDouble] = rt.ShapeCodec.double
+  given codec: rt.SimpleCodec[CapacityUnitsDouble] = rt.ShapeCodec.double
 
   given scala.CanEqual[CapacityUnitsDouble, CapacityUnitsDouble] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object RedirectActionQuery {
 
   extension (self: RedirectActionQuery) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[RedirectActionQuery] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[RedirectActionQuery] = rt.ShapeCodec.string
 
   given scala.CanEqual[RedirectActionQuery, RedirectActionQuery] = scala.CanEqual.derived
 

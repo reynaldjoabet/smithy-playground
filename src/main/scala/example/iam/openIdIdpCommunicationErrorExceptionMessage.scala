@@ -11,7 +11,7 @@ object openIdIdpCommunicationErrorExceptionMessage {
 
   extension (self: openIdIdpCommunicationErrorExceptionMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[openIdIdpCommunicationErrorExceptionMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[openIdIdpCommunicationErrorExceptionMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     openIdIdpCommunicationErrorExceptionMessage,

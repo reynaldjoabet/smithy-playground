@@ -11,7 +11,7 @@ object ReplicaStatusDescription {
 
   extension (self: ReplicaStatusDescription) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ReplicaStatusDescription] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ReplicaStatusDescription] = rt.ShapeCodec.string
 
   given scala.CanEqual[ReplicaStatusDescription, ReplicaStatusDescription] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object allUsers {
 
   extension (self: allUsers) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[allUsers] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[allUsers] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[allUsers, allUsers] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object StreamingTextPlainBlob {
 
   extension (self: StreamingTextPlainBlob) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[StreamingTextPlainBlob] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[StreamingTextPlainBlob] = rt.ShapeCodec.blob
 
   given scala.CanEqual[StreamingTextPlainBlob, StreamingTextPlainBlob] = scala.CanEqual.derived
 

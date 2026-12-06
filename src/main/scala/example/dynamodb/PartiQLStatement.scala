@@ -11,7 +11,7 @@ object PartiQLStatement {
 
   extension (self: PartiQLStatement) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[PartiQLStatement] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[PartiQLStatement] = rt.ShapeCodec.string
 
   given scala.CanEqual[PartiQLStatement, PartiQLStatement] = scala.CanEqual.derived
 

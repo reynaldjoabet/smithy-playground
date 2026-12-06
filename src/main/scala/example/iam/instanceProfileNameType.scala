@@ -11,7 +11,7 @@ object instanceProfileNameType {
 
   extension (self: instanceProfileNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[instanceProfileNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[instanceProfileNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[instanceProfileNameType, instanceProfileNameType] = scala.CanEqual.derived
 

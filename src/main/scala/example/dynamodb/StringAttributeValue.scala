@@ -11,7 +11,7 @@ object StringAttributeValue {
 
   extension (self: StringAttributeValue) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[StringAttributeValue] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[StringAttributeValue] = rt.ShapeCodec.string
 
   given scala.CanEqual[StringAttributeValue, StringAttributeValue] = scala.CanEqual.derived
 

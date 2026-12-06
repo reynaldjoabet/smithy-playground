@@ -11,7 +11,7 @@ object virtualMFADeviceName {
 
   extension (self: virtualMFADeviceName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[virtualMFADeviceName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[virtualMFADeviceName] = rt.ShapeCodec.string
 
   given scala.CanEqual[virtualMFADeviceName, virtualMFADeviceName] = scala.CanEqual.derived
 

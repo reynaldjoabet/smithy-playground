@@ -11,7 +11,7 @@ object localeType {
 
   extension (self: localeType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[localeType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[localeType] = rt.ShapeCodec.string
 
   given scala.CanEqual[localeType, localeType] = scala.CanEqual.derived
 

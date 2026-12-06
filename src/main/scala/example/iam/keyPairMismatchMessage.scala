@@ -11,7 +11,7 @@ object keyPairMismatchMessage {
 
   extension (self: keyPairMismatchMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[keyPairMismatchMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[keyPairMismatchMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[keyPairMismatchMessage, keyPairMismatchMessage] = scala.CanEqual.derived
 

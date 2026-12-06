@@ -11,7 +11,7 @@ object SourceNatIpv6Prefix {
 
   extension (self: SourceNatIpv6Prefix) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SourceNatIpv6Prefix] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SourceNatIpv6Prefix] = rt.ShapeCodec.string
 
   given scala.CanEqual[SourceNatIpv6Prefix, SourceNatIpv6Prefix] = scala.CanEqual.derived
 

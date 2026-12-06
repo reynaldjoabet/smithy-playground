@@ -11,7 +11,7 @@ object authenticationCodeType {
 
   extension (self: authenticationCodeType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[authenticationCodeType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[authenticationCodeType] = rt.ShapeCodec.string
 
   given scala.CanEqual[authenticationCodeType, authenticationCodeType] = scala.CanEqual.derived
 

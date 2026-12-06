@@ -11,7 +11,7 @@ object TargetGroupStickinessEnabled {
 
   extension (self: TargetGroupStickinessEnabled) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[TargetGroupStickinessEnabled] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[TargetGroupStickinessEnabled] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[TargetGroupStickinessEnabled, TargetGroupStickinessEnabled] =
     scala.CanEqual.derived

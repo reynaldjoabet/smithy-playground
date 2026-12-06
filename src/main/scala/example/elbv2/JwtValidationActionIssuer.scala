@@ -11,7 +11,7 @@ object JwtValidationActionIssuer {
 
   extension (self: JwtValidationActionIssuer) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[JwtValidationActionIssuer] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[JwtValidationActionIssuer] = rt.ShapeCodec.string
 
   given scala.CanEqual[JwtValidationActionIssuer, JwtValidationActionIssuer] =
     scala.CanEqual.derived

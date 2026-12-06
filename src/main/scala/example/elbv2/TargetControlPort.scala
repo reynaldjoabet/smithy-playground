@@ -11,7 +11,7 @@ object TargetControlPort {
 
   extension (self: TargetControlPort) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[TargetControlPort] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[TargetControlPort] = rt.ShapeCodec.integer
 
   given scala.CanEqual[TargetControlPort, TargetControlPort] = scala.CanEqual.derived
 

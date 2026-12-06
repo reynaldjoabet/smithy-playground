@@ -11,7 +11,7 @@ object RuleArn {
 
   extension (self: RuleArn) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[RuleArn] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[RuleArn] = rt.ShapeCodec.string
 
   given scala.CanEqual[RuleArn, RuleArn] = scala.CanEqual.derived
 

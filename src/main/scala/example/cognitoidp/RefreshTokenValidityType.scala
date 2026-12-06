@@ -11,7 +11,7 @@ object RefreshTokenValidityType {
 
   extension (self: RefreshTokenValidityType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[RefreshTokenValidityType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[RefreshTokenValidityType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[RefreshTokenValidityType, RefreshTokenValidityType] = scala.CanEqual.derived
 

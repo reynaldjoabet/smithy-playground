@@ -11,7 +11,7 @@ object ScanTotalSegments {
 
   extension (self: ScanTotalSegments) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[ScanTotalSegments] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[ScanTotalSegments] = rt.ShapeCodec.integer
 
   given scala.CanEqual[ScanTotalSegments, ScanTotalSegments] = scala.CanEqual.derived
 

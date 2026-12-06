@@ -14,7 +14,7 @@ object DisassociationProtectionEnabled {
 
   extension (self: DisassociationProtectionEnabled) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[DisassociationProtectionEnabled] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[DisassociationProtectionEnabled] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[DisassociationProtectionEnabled, DisassociationProtectionEnabled] =
     scala.CanEqual.derived

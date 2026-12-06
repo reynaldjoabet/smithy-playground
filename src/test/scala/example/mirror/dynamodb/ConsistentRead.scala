@@ -11,7 +11,7 @@ object ConsistentRead {
 
   extension (self: ConsistentRead) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[ConsistentRead] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[ConsistentRead] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[ConsistentRead, ConsistentRead] = scala.CanEqual.derived
 

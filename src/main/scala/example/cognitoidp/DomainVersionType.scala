@@ -11,7 +11,7 @@ object DomainVersionType {
 
   extension (self: DomainVersionType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[DomainVersionType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[DomainVersionType] = rt.ShapeCodec.string
 
   given scala.CanEqual[DomainVersionType, DomainVersionType] = scala.CanEqual.derived
 

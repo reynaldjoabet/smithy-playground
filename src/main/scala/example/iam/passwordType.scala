@@ -11,7 +11,7 @@ object passwordType {
 
   extension (self: passwordType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[passwordType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[passwordType] = rt.ShapeCodec.string
 
   given scala.CanEqual[passwordType, passwordType] = scala.CanEqual.derived
 

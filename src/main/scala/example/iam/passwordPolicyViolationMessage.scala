@@ -11,7 +11,7 @@ object passwordPolicyViolationMessage {
 
   extension (self: passwordPolicyViolationMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[passwordPolicyViolationMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[passwordPolicyViolationMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[passwordPolicyViolationMessage, passwordPolicyViolationMessage] =
     scala.CanEqual.derived

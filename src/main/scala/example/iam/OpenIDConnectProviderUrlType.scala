@@ -14,7 +14,7 @@ object OpenIDConnectProviderUrlType {
 
   extension (self: OpenIDConnectProviderUrlType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[OpenIDConnectProviderUrlType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[OpenIDConnectProviderUrlType] = rt.ShapeCodec.string
 
   given scala.CanEqual[OpenIDConnectProviderUrlType, OpenIDConnectProviderUrlType] =
     scala.CanEqual.derived

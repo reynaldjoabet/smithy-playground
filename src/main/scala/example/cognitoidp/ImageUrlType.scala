@@ -11,7 +11,7 @@ object ImageUrlType {
 
   extension (self: ImageUrlType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ImageUrlType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ImageUrlType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ImageUrlType, ImageUrlType] = scala.CanEqual.derived
 

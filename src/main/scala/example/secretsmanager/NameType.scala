@@ -11,7 +11,7 @@ object NameType {
 
   extension (self: NameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[NameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[NameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[NameType, NameType] = scala.CanEqual.derived
 

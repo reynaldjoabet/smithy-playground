@@ -11,7 +11,7 @@ object EmailAddressType {
 
   extension (self: EmailAddressType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[EmailAddressType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[EmailAddressType] = rt.ShapeCodec.string
 
   given scala.CanEqual[EmailAddressType, EmailAddressType] = scala.CanEqual.derived
 

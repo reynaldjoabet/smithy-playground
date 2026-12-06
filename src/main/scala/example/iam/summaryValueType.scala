@@ -11,7 +11,7 @@ object summaryValueType {
 
   extension (self: summaryValueType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[summaryValueType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[summaryValueType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[summaryValueType, summaryValueType] = scala.CanEqual.derived
 

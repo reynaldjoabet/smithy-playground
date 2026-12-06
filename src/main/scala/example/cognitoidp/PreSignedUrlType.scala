@@ -11,7 +11,7 @@ object PreSignedUrlType {
 
   extension (self: PreSignedUrlType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[PreSignedUrlType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[PreSignedUrlType] = rt.ShapeCodec.string
 
   given scala.CanEqual[PreSignedUrlType, PreSignedUrlType] = scala.CanEqual.derived
 

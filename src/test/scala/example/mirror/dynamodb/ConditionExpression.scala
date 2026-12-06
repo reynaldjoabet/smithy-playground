@@ -11,7 +11,7 @@ object ConditionExpression {
 
   extension (self: ConditionExpression) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ConditionExpression] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ConditionExpression] = rt.ShapeCodec.string
 
   given scala.CanEqual[ConditionExpression, ConditionExpression] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object QueryLimitType {
 
   extension (self: QueryLimitType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[QueryLimitType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[QueryLimitType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[QueryLimitType, QueryLimitType] = scala.CanEqual.derived
 

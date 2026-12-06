@@ -11,7 +11,7 @@ object parameterDefaultValueType {
 
   extension (self: parameterDefaultValueType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[parameterDefaultValueType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[parameterDefaultValueType] = rt.ShapeCodec.string
 
   given scala.CanEqual[parameterDefaultValueType, parameterDefaultValueType] =
     scala.CanEqual.derived

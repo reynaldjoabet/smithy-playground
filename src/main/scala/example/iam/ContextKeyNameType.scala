@@ -11,7 +11,7 @@ object ContextKeyNameType {
 
   extension (self: ContextKeyNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ContextKeyNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ContextKeyNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ContextKeyNameType, ContextKeyNameType] = scala.CanEqual.derived
 

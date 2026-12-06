@@ -11,7 +11,7 @@ object ResourcePolicy {
 
   extension (self: ResourcePolicy) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ResourcePolicy] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ResourcePolicy] = rt.ShapeCodec.string
 
   given scala.CanEqual[ResourcePolicy, ResourcePolicy] = scala.CanEqual.derived
 

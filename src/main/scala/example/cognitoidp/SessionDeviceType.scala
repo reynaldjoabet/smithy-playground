@@ -11,7 +11,7 @@ object SessionDeviceType {
 
   extension (self: SessionDeviceType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SessionDeviceType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SessionDeviceType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SessionDeviceType, SessionDeviceType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object attachmentCountType {
 
   extension (self: attachmentCountType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[attachmentCountType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[attachmentCountType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[attachmentCountType, attachmentCountType] = scala.CanEqual.derived
 

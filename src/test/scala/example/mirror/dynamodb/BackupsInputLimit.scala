@@ -11,7 +11,7 @@ object BackupsInputLimit {
 
   extension (self: BackupsInputLimit) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[BackupsInputLimit] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[BackupsInputLimit] = rt.ShapeCodec.integer
 
   given scala.CanEqual[BackupsInputLimit, BackupsInputLimit] = scala.CanEqual.derived
 

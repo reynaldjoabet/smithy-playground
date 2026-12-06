@@ -11,7 +11,7 @@ object EmailVerificationSubjectType {
 
   extension (self: EmailVerificationSubjectType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[EmailVerificationSubjectType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[EmailVerificationSubjectType] = rt.ShapeCodec.string
 
   given scala.CanEqual[EmailVerificationSubjectType, EmailVerificationSubjectType] =
     scala.CanEqual.derived

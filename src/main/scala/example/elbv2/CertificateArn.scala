@@ -11,7 +11,7 @@ object CertificateArn {
 
   extension (self: CertificateArn) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CertificateArn] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CertificateArn] = rt.ShapeCodec.string
 
   given scala.CanEqual[CertificateArn, CertificateArn] = scala.CanEqual.derived
 

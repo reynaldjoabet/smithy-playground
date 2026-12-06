@@ -11,7 +11,7 @@ object Backfilling {
 
   extension (self: Backfilling) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[Backfilling] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[Backfilling] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[Backfilling, Backfilling] = scala.CanEqual.derived
 

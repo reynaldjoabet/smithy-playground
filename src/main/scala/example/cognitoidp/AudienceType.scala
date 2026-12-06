@@ -11,7 +11,7 @@ object AudienceType {
 
   extension (self: AudienceType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AudienceType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AudienceType] = rt.ShapeCodec.string
 
   given scala.CanEqual[AudienceType, AudienceType] = scala.CanEqual.derived
 

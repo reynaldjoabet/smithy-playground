@@ -11,7 +11,7 @@ object ConfirmationCodeType {
 
   extension (self: ConfirmationCodeType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ConfirmationCodeType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ConfirmationCodeType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ConfirmationCodeType, ConfirmationCodeType] = scala.CanEqual.derived
 

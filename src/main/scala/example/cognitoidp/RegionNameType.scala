@@ -11,7 +11,7 @@ object RegionNameType {
 
   extension (self: RegionNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[RegionNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[RegionNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[RegionNameType, RegionNameType] = scala.CanEqual.derived
 

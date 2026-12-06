@@ -11,7 +11,7 @@ object workloadIdentityCertificateAuthorityIdType {
 
   extension (self: workloadIdentityCertificateAuthorityIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[workloadIdentityCertificateAuthorityIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[workloadIdentityCertificateAuthorityIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[
     workloadIdentityCertificateAuthorityIdType,

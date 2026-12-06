@@ -574,7 +574,7 @@ private final class Generator(
       s"opaque type $name <: ${base.scalaType} = ${base.scalaType}\n\nobject $name {\n\n" +
       s"  def apply(value: ${base.scalaType}): $name = value\n\n" +
       s"  extension (self: $name) def value: ${base.scalaType} = self\n\n" +
-      s"  given codec: rt.ShapeCodec[$name] = rt.ShapeCodec.$codec\n\n" +
+      s"  given codec: rt.SimpleCodec[$name] = rt.ShapeCodec.$codec\n\n" +
       s"  given scala.CanEqual[$name, $name] = scala.CanEqual.derived\n}\n"
   }
 

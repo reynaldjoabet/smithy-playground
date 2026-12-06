@@ -11,7 +11,7 @@ object ConditionFieldName {
 
   extension (self: ConditionFieldName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ConditionFieldName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ConditionFieldName] = rt.ShapeCodec.string
 
   given scala.CanEqual[ConditionFieldName, ConditionFieldName] = scala.CanEqual.derived
 

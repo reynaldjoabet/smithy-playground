@@ -11,7 +11,7 @@ object TimeToLiveAttributeName {
 
   extension (self: TimeToLiveAttributeName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[TimeToLiveAttributeName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[TimeToLiveAttributeName] = rt.ShapeCodec.string
 
   given scala.CanEqual[TimeToLiveAttributeName, TimeToLiveAttributeName] = scala.CanEqual.derived
 

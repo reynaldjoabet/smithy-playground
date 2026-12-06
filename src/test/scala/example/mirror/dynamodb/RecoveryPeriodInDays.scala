@@ -11,7 +11,7 @@ object RecoveryPeriodInDays {
 
   extension (self: RecoveryPeriodInDays) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[RecoveryPeriodInDays] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[RecoveryPeriodInDays] = rt.ShapeCodec.integer
 
   given scala.CanEqual[RecoveryPeriodInDays, RecoveryPeriodInDays] = scala.CanEqual.derived
 

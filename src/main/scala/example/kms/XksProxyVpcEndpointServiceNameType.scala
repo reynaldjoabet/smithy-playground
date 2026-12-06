@@ -11,7 +11,7 @@ object XksProxyVpcEndpointServiceNameType {
 
   extension (self: XksProxyVpcEndpointServiceNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[XksProxyVpcEndpointServiceNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[XksProxyVpcEndpointServiceNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[XksProxyVpcEndpointServiceNameType, XksProxyVpcEndpointServiceNameType] =
     scala.CanEqual.derived

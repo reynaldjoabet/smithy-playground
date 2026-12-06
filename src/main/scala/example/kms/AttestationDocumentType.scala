@@ -11,7 +11,7 @@ object AttestationDocumentType {
 
   extension (self: AttestationDocumentType) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[AttestationDocumentType] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[AttestationDocumentType] = rt.ShapeCodec.blob
 
   given scala.CanEqual[AttestationDocumentType, AttestationDocumentType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object IsDefault {
 
   extension (self: IsDefault) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[IsDefault] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[IsDefault] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[IsDefault, IsDefault] = scala.CanEqual.derived
 

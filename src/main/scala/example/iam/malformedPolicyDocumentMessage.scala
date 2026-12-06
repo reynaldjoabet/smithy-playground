@@ -11,7 +11,7 @@ object malformedPolicyDocumentMessage {
 
   extension (self: malformedPolicyDocumentMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[malformedPolicyDocumentMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[malformedPolicyDocumentMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[malformedPolicyDocumentMessage, malformedPolicyDocumentMessage] =
     scala.CanEqual.derived

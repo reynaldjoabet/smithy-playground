@@ -14,7 +14,7 @@ object maxSigninSessionDurationType {
 
   extension (self: maxSigninSessionDurationType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[maxSigninSessionDurationType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[maxSigninSessionDurationType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[maxSigninSessionDurationType, maxSigninSessionDurationType] =
     scala.CanEqual.derived

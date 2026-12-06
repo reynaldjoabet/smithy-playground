@@ -11,7 +11,7 @@ object StreamArn {
 
   extension (self: StreamArn) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[StreamArn] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[StreamArn] = rt.ShapeCodec.string
 
   given scala.CanEqual[StreamArn, StreamArn] = scala.CanEqual.derived
 

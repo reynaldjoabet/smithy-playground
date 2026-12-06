@@ -11,7 +11,7 @@ object S3ObjectVersion {
 
   extension (self: S3ObjectVersion) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[S3ObjectVersion] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[S3ObjectVersion] = rt.ShapeCodec.string
 
   given scala.CanEqual[S3ObjectVersion, S3ObjectVersion] = scala.CanEqual.derived
 

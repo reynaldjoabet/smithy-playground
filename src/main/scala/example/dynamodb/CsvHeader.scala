@@ -11,7 +11,7 @@ object CsvHeader {
 
   extension (self: CsvHeader) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CsvHeader] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CsvHeader] = rt.ShapeCodec.string
 
   given scala.CanEqual[CsvHeader, CsvHeader] = scala.CanEqual.derived
 

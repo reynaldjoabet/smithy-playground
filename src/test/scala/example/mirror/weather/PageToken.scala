@@ -14,7 +14,7 @@ object PageToken {
 
   extension (self: PageToken) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[PageToken] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[PageToken] = rt.ShapeCodec.string
 
   given scala.CanEqual[PageToken, PageToken] = scala.CanEqual.derived
 

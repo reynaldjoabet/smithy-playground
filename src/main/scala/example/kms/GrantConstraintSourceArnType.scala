@@ -11,7 +11,7 @@ object GrantConstraintSourceArnType {
 
   extension (self: GrantConstraintSourceArnType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[GrantConstraintSourceArnType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[GrantConstraintSourceArnType] = rt.ShapeCodec.string
 
   given scala.CanEqual[GrantConstraintSourceArnType, GrantConstraintSourceArnType] =
     scala.CanEqual.derived

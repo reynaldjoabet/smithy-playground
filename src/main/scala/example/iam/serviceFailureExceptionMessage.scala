@@ -11,7 +11,7 @@ object serviceFailureExceptionMessage {
 
   extension (self: serviceFailureExceptionMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[serviceFailureExceptionMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[serviceFailureExceptionMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[serviceFailureExceptionMessage, serviceFailureExceptionMessage] =
     scala.CanEqual.derived

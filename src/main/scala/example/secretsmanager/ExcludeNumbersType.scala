@@ -11,7 +11,7 @@ object ExcludeNumbersType {
 
   extension (self: ExcludeNumbersType) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[ExcludeNumbersType] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[ExcludeNumbersType] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[ExcludeNumbersType, ExcludeNumbersType] = scala.CanEqual.derived
 

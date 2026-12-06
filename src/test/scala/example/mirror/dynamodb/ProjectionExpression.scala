@@ -11,7 +11,7 @@ object ProjectionExpression {
 
   extension (self: ProjectionExpression) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ProjectionExpression] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ProjectionExpression] = rt.ShapeCodec.string
 
   given scala.CanEqual[ProjectionExpression, ProjectionExpression] = scala.CanEqual.derived
 

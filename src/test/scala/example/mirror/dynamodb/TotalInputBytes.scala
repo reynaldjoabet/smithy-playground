@@ -11,7 +11,7 @@ object TotalInputBytes {
 
   extension (self: TotalInputBytes) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[TotalInputBytes] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[TotalInputBytes] = rt.ShapeCodec.long
 
   given scala.CanEqual[TotalInputBytes, TotalInputBytes] = scala.CanEqual.derived
 

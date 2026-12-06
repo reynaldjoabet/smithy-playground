@@ -11,7 +11,7 @@ object delegationRequestIdType {
 
   extension (self: delegationRequestIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[delegationRequestIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[delegationRequestIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[delegationRequestIdType, delegationRequestIdType] = scala.CanEqual.derived
 

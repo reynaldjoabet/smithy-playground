@@ -11,7 +11,7 @@ object invalidPublicKeyMessage {
 
   extension (self: invalidPublicKeyMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[invalidPublicKeyMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[invalidPublicKeyMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[invalidPublicKeyMessage, invalidPublicKeyMessage] = scala.CanEqual.derived
 

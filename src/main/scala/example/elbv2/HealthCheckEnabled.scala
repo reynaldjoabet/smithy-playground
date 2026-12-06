@@ -11,7 +11,7 @@ object HealthCheckEnabled {
 
   extension (self: HealthCheckEnabled) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[HealthCheckEnabled] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[HealthCheckEnabled] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[HealthCheckEnabled, HealthCheckEnabled] = scala.CanEqual.derived
 

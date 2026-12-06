@@ -11,7 +11,7 @@ object Mode {
 
   extension (self: Mode) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[Mode] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[Mode] = rt.ShapeCodec.string
 
   given scala.CanEqual[Mode, Mode] = scala.CanEqual.derived
 

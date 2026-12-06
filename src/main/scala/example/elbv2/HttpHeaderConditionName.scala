@@ -11,7 +11,7 @@ object HttpHeaderConditionName {
 
   extension (self: HttpHeaderConditionName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[HttpHeaderConditionName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[HttpHeaderConditionName] = rt.ShapeCodec.string
 
   given scala.CanEqual[HttpHeaderConditionName, HttpHeaderConditionName] = scala.CanEqual.derived
 

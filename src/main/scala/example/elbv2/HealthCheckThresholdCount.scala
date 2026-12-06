@@ -11,7 +11,7 @@ object HealthCheckThresholdCount {
 
   extension (self: HealthCheckThresholdCount) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[HealthCheckThresholdCount] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[HealthCheckThresholdCount] = rt.ShapeCodec.integer
 
   given scala.CanEqual[HealthCheckThresholdCount, HealthCheckThresholdCount] =
     scala.CanEqual.derived

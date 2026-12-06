@@ -11,7 +11,7 @@ object EncryptionContextValue {
 
   extension (self: EncryptionContextValue) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[EncryptionContextValue] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[EncryptionContextValue] = rt.ShapeCodec.string
 
   given scala.CanEqual[EncryptionContextValue, EncryptionContextValue] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object TimeRangeUpperBound {
 
   extension (self: TimeRangeUpperBound) def value: java.time.Instant = self
 
-  given codec: rt.ShapeCodec[TimeRangeUpperBound] = rt.ShapeCodec.timestamp
+  given codec: rt.SimpleCodec[TimeRangeUpperBound] = rt.ShapeCodec.timestamp
 
   given scala.CanEqual[TimeRangeUpperBound, TimeRangeUpperBound] = scala.CanEqual.derived
 

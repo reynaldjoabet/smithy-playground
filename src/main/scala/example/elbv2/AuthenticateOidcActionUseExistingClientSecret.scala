@@ -11,7 +11,7 @@ object AuthenticateOidcActionUseExistingClientSecret {
 
   extension (self: AuthenticateOidcActionUseExistingClientSecret) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[AuthenticateOidcActionUseExistingClientSecret] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[AuthenticateOidcActionUseExistingClientSecret] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[
     AuthenticateOidcActionUseExistingClientSecret,

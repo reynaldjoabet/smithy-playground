@@ -11,7 +11,7 @@ object SmsVerificationMessageType {
 
   extension (self: SmsVerificationMessageType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SmsVerificationMessageType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SmsVerificationMessageType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SmsVerificationMessageType, SmsVerificationMessageType] =
     scala.CanEqual.derived

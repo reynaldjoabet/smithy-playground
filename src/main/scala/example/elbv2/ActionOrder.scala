@@ -11,7 +11,7 @@ object ActionOrder {
 
   extension (self: ActionOrder) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[ActionOrder] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[ActionOrder] = rt.ShapeCodec.integer
 
   given scala.CanEqual[ActionOrder, ActionOrder] = scala.CanEqual.derived
 

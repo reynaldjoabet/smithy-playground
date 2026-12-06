@@ -11,7 +11,7 @@ object AWSAccountIdType {
 
   extension (self: AWSAccountIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AWSAccountIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AWSAccountIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[AWSAccountIdType, AWSAccountIdType] = scala.CanEqual.derived
 

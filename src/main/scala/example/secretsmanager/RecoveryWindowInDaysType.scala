@@ -11,7 +11,7 @@ object RecoveryWindowInDaysType {
 
   extension (self: RecoveryWindowInDaysType) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[RecoveryWindowInDaysType] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[RecoveryWindowInDaysType] = rt.ShapeCodec.long
 
   given scala.CanEqual[RecoveryWindowInDaysType, RecoveryWindowInDaysType] = scala.CanEqual.derived
 

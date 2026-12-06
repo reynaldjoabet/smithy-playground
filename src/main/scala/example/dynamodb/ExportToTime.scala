@@ -11,7 +11,7 @@ object ExportToTime {
 
   extension (self: ExportToTime) def value: java.time.Instant = self
 
-  given codec: rt.ShapeCodec[ExportToTime] = rt.ShapeCodec.timestamp
+  given codec: rt.SimpleCodec[ExportToTime] = rt.ShapeCodec.timestamp
 
   given scala.CanEqual[ExportToTime, ExportToTime] = scala.CanEqual.derived
 

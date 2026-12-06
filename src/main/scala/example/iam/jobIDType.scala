@@ -11,7 +11,7 @@ object jobIDType {
 
   extension (self: jobIDType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[jobIDType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[jobIDType] = rt.ShapeCodec.string
 
   given scala.CanEqual[jobIDType, jobIDType] = scala.CanEqual.derived
 

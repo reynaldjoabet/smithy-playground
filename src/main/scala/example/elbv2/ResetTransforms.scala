@@ -11,7 +11,7 @@ object ResetTransforms {
 
   extension (self: ResetTransforms) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[ResetTransforms] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[ResetTransforms] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[ResetTransforms, ResetTransforms] = scala.CanEqual.derived
 

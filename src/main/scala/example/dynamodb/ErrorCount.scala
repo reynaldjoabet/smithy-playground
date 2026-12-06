@@ -11,7 +11,7 @@ object ErrorCount {
 
   extension (self: ErrorCount) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[ErrorCount] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[ErrorCount] = rt.ShapeCodec.long
 
   given scala.CanEqual[ErrorCount, ErrorCount] = scala.CanEqual.derived
 

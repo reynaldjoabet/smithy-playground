@@ -11,7 +11,7 @@ object duplicateCertificateMessage {
 
   extension (self: duplicateCertificateMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[duplicateCertificateMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[duplicateCertificateMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[duplicateCertificateMessage, duplicateCertificateMessage] =
     scala.CanEqual.derived

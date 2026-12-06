@@ -11,7 +11,7 @@ object AcrLevelKeyType {
 
   extension (self: AcrLevelKeyType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[AcrLevelKeyType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[AcrLevelKeyType] = rt.ShapeCodec.string
 
   given scala.CanEqual[AcrLevelKeyType, AcrLevelKeyType] = scala.CanEqual.derived
 

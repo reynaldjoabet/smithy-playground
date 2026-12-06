@@ -11,7 +11,7 @@ object ClientPermissionType {
 
   extension (self: ClientPermissionType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ClientPermissionType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ClientPermissionType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ClientPermissionType, ClientPermissionType] = scala.CanEqual.derived
 

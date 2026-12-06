@@ -11,7 +11,7 @@ object CacheDurationType {
 
   extension (self: CacheDurationType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[CacheDurationType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[CacheDurationType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[CacheDurationType, CacheDurationType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object GroupNameType {
 
   extension (self: GroupNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[GroupNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[GroupNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[GroupNameType, GroupNameType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object CompletionMessageType {
 
   extension (self: CompletionMessageType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CompletionMessageType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CompletionMessageType] = rt.ShapeCodec.string
 
   given scala.CanEqual[CompletionMessageType, CompletionMessageType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object ScoreNumber {
 
   extension (self: ScoreNumber) def value: scala.Double = self
 
-  given codec: rt.ShapeCodec[ScoreNumber] = rt.ShapeCodec.double
+  given codec: rt.SimpleCodec[ScoreNumber] = rt.ShapeCodec.double
 
   given scala.CanEqual[ScoreNumber, ScoreNumber] = scala.CanEqual.derived
 

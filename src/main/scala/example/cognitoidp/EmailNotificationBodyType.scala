@@ -11,7 +11,7 @@ object EmailNotificationBodyType {
 
   extension (self: EmailNotificationBodyType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[EmailNotificationBodyType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[EmailNotificationBodyType] = rt.ShapeCodec.string
 
   given scala.CanEqual[EmailNotificationBodyType, EmailNotificationBodyType] =
     scala.CanEqual.derived

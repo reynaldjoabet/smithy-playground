@@ -11,7 +11,7 @@ object RulePriority {
 
   extension (self: RulePriority) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[RulePriority] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[RulePriority] = rt.ShapeCodec.integer
 
   given scala.CanEqual[RulePriority, RulePriority] = scala.CanEqual.derived
 

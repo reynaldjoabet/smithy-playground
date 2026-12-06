@@ -11,7 +11,7 @@ object SecretCodeType {
 
   extension (self: SecretCodeType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SecretCodeType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SecretCodeType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SecretCodeType, SecretCodeType] = scala.CanEqual.derived
 

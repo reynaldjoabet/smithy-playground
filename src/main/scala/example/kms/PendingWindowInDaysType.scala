@@ -11,7 +11,7 @@ object PendingWindowInDaysType {
 
   extension (self: PendingWindowInDaysType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[PendingWindowInDaysType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[PendingWindowInDaysType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[PendingWindowInDaysType, PendingWindowInDaysType] = scala.CanEqual.derived
 

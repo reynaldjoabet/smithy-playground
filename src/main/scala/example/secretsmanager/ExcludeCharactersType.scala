@@ -11,7 +11,7 @@ object ExcludeCharactersType {
 
   extension (self: ExcludeCharactersType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ExcludeCharactersType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ExcludeCharactersType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ExcludeCharactersType, ExcludeCharactersType] = scala.CanEqual.derived
 

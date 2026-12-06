@@ -11,7 +11,7 @@ object EmailInviteMessageType {
 
   extension (self: EmailInviteMessageType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[EmailInviteMessageType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[EmailInviteMessageType] = rt.ShapeCodec.string
 
   given scala.CanEqual[EmailInviteMessageType, EmailInviteMessageType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object IdpIdentifierType {
 
   extension (self: IdpIdentifierType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[IdpIdentifierType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[IdpIdentifierType] = rt.ShapeCodec.string
 
   given scala.CanEqual[IdpIdentifierType, IdpIdentifierType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object DeletionTaskIdType {
 
   extension (self: DeletionTaskIdType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[DeletionTaskIdType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[DeletionTaskIdType] = rt.ShapeCodec.string
 
   given scala.CanEqual[DeletionTaskIdType, DeletionTaskIdType] = scala.CanEqual.derived
 

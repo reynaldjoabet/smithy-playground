@@ -11,7 +11,7 @@ object Port {
 
   extension (self: Port) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[Port] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[Port] = rt.ShapeCodec.integer
 
   given scala.CanEqual[Port, Port] = scala.CanEqual.derived
 

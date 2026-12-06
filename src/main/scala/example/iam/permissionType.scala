@@ -11,7 +11,7 @@ object permissionType {
 
   extension (self: permissionType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[permissionType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[permissionType] = rt.ShapeCodec.string
 
   given scala.CanEqual[permissionType, permissionType] = scala.CanEqual.derived
 

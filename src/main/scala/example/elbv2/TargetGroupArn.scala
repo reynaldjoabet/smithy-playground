@@ -11,7 +11,7 @@ object TargetGroupArn {
 
   extension (self: TargetGroupArn) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[TargetGroupArn] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[TargetGroupArn] = rt.ShapeCodec.string
 
   given scala.CanEqual[TargetGroupArn, TargetGroupArn] = scala.CanEqual.derived
 

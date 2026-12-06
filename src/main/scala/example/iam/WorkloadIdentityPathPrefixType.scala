@@ -15,7 +15,7 @@ object WorkloadIdentityPathPrefixType {
 
   extension (self: WorkloadIdentityPathPrefixType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[WorkloadIdentityPathPrefixType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[WorkloadIdentityPathPrefixType] = rt.ShapeCodec.string
 
   given scala.CanEqual[WorkloadIdentityPathPrefixType, WorkloadIdentityPathPrefixType] =
     scala.CanEqual.derived

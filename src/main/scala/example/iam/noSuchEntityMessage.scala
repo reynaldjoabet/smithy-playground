@@ -11,7 +11,7 @@ object noSuchEntityMessage {
 
   extension (self: noSuchEntityMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[noSuchEntityMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[noSuchEntityMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[noSuchEntityMessage, noSuchEntityMessage] = scala.CanEqual.derived
 

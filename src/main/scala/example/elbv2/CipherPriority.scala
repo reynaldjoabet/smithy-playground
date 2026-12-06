@@ -11,7 +11,7 @@ object CipherPriority {
 
   extension (self: CipherPriority) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[CipherPriority] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[CipherPriority] = rt.ShapeCodec.integer
 
   given scala.CanEqual[CipherPriority, CipherPriority] = scala.CanEqual.derived
 

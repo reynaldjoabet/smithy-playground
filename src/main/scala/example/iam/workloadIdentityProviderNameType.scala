@@ -14,7 +14,7 @@ object workloadIdentityProviderNameType {
 
   extension (self: workloadIdentityProviderNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[workloadIdentityProviderNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[workloadIdentityProviderNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[workloadIdentityProviderNameType, workloadIdentityProviderNameType] =
     scala.CanEqual.derived

@@ -11,7 +11,7 @@ object IdTokenValidityType {
 
   extension (self: IdTokenValidityType) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[IdTokenValidityType] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[IdTokenValidityType] = rt.ShapeCodec.integer
 
   given scala.CanEqual[IdTokenValidityType, IdTokenValidityType] = scala.CanEqual.derived
 

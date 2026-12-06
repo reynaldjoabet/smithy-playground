@@ -14,7 +14,7 @@ object SAMLIssuerURLType {
 
   extension (self: SAMLIssuerURLType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SAMLIssuerURLType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SAMLIssuerURLType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SAMLIssuerURLType, SAMLIssuerURLType] = scala.CanEqual.derived
 

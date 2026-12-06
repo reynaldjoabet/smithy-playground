@@ -11,7 +11,7 @@ object CanonicalHostedZoneId {
 
   extension (self: CanonicalHostedZoneId) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CanonicalHostedZoneId] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CanonicalHostedZoneId] = rt.ShapeCodec.string
 
   given scala.CanEqual[CanonicalHostedZoneId, CanonicalHostedZoneId] = scala.CanEqual.derived
 

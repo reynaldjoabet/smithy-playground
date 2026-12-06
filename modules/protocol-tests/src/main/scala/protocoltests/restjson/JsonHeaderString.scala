@@ -11,7 +11,7 @@ object JsonHeaderString {
 
   extension (self: JsonHeaderString) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[JsonHeaderString] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[JsonHeaderString] = rt.ShapeCodec.string
 
   given scala.CanEqual[JsonHeaderString, JsonHeaderString] = scala.CanEqual.derived
 

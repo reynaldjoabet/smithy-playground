@@ -11,7 +11,7 @@ object Policy {
 
   extension (self: Policy) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[Policy] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[Policy] = rt.ShapeCodec.string
 
   given scala.CanEqual[Policy, Policy] = scala.CanEqual.derived
 

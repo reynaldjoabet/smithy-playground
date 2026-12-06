@@ -11,7 +11,7 @@ object Max {
 
   extension (self: Max) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[Max] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[Max] = rt.ShapeCodec.string
 
   given scala.CanEqual[Max, Max] = scala.CanEqual.derived
 

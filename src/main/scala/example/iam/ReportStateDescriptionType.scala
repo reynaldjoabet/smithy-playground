@@ -11,7 +11,7 @@ object ReportStateDescriptionType {
 
   extension (self: ReportStateDescriptionType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ReportStateDescriptionType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ReportStateDescriptionType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ReportStateDescriptionType, ReportStateDescriptionType] =
     scala.CanEqual.derived

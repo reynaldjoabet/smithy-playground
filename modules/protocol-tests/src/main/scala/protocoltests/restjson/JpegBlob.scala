@@ -11,7 +11,7 @@ object JpegBlob {
 
   extension (self: JpegBlob) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[JpegBlob] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[JpegBlob] = rt.ShapeCodec.blob
 
   given scala.CanEqual[JpegBlob, JpegBlob] = scala.CanEqual.derived
 

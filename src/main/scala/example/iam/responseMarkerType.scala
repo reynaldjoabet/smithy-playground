@@ -11,7 +11,7 @@ object responseMarkerType {
 
   extension (self: responseMarkerType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[responseMarkerType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[responseMarkerType] = rt.ShapeCodec.string
 
   given scala.CanEqual[responseMarkerType, responseMarkerType] = scala.CanEqual.derived
 

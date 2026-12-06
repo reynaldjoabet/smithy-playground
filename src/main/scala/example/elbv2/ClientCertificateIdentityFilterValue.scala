@@ -11,7 +11,7 @@ object ClientCertificateIdentityFilterValue {
 
   extension (self: ClientCertificateIdentityFilterValue) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ClientCertificateIdentityFilterValue] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ClientCertificateIdentityFilterValue] = rt.ShapeCodec.string
 
   given scala.CanEqual[ClientCertificateIdentityFilterValue, ClientCertificateIdentityFilterValue] =
     scala.CanEqual.derived

@@ -11,7 +11,7 @@ object SessionLocationCityType {
 
   extension (self: SessionLocationCityType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SessionLocationCityType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SessionLocationCityType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SessionLocationCityType, SessionLocationCityType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object CiphertextType {
 
   extension (self: CiphertextType) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[CiphertextType] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[CiphertextType] = rt.ShapeCodec.blob
 
   given scala.CanEqual[CiphertextType, CiphertextType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object serialNumberType {
 
   extension (self: serialNumberType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[serialNumberType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[serialNumberType] = rt.ShapeCodec.string
 
   given scala.CanEqual[serialNumberType, serialNumberType] = scala.CanEqual.derived
 

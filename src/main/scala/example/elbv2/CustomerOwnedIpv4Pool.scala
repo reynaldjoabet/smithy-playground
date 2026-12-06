@@ -11,7 +11,7 @@ object CustomerOwnedIpv4Pool {
 
   extension (self: CustomerOwnedIpv4Pool) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CustomerOwnedIpv4Pool] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CustomerOwnedIpv4Pool] = rt.ShapeCodec.string
 
   given scala.CanEqual[CustomerOwnedIpv4Pool, CustomerOwnedIpv4Pool] = scala.CanEqual.derived
 

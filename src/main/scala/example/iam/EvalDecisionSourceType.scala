@@ -11,7 +11,7 @@ object EvalDecisionSourceType {
 
   extension (self: EvalDecisionSourceType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[EvalDecisionSourceType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[EvalDecisionSourceType] = rt.ShapeCodec.string
 
   given scala.CanEqual[EvalDecisionSourceType, EvalDecisionSourceType] = scala.CanEqual.derived
 

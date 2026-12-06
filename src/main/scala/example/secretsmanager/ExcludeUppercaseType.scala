@@ -11,7 +11,7 @@ object ExcludeUppercaseType {
 
   extension (self: ExcludeUppercaseType) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[ExcludeUppercaseType] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[ExcludeUppercaseType] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[ExcludeUppercaseType, ExcludeUppercaseType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object ListContributorInsightsLimit {
 
   extension (self: ListContributorInsightsLimit) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[ListContributorInsightsLimit] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[ListContributorInsightsLimit] = rt.ShapeCodec.integer
 
   given scala.CanEqual[ListContributorInsightsLimit, ListContributorInsightsLimit] =
     scala.CanEqual.derived

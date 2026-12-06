@@ -11,7 +11,7 @@ object ListBulkOperationsMaxLimit {
 
   extension (self: ListBulkOperationsMaxLimit) def value: scala.Int = self
 
-  given codec: rt.ShapeCodec[ListBulkOperationsMaxLimit] = rt.ShapeCodec.integer
+  given codec: rt.SimpleCodec[ListBulkOperationsMaxLimit] = rt.ShapeCodec.integer
 
   given scala.CanEqual[ListBulkOperationsMaxLimit, ListBulkOperationsMaxLimit] =
     scala.CanEqual.derived

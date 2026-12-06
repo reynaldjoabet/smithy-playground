@@ -11,7 +11,7 @@ object RedirectActionPath {
 
   extension (self: RedirectActionPath) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[RedirectActionPath] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[RedirectActionPath] = rt.ShapeCodec.string
 
   given scala.CanEqual[RedirectActionPath, RedirectActionPath] = scala.CanEqual.derived
 

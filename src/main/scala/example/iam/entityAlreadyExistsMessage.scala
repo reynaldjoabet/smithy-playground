@@ -11,7 +11,7 @@ object entityAlreadyExistsMessage {
 
   extension (self: entityAlreadyExistsMessage) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[entityAlreadyExistsMessage] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[entityAlreadyExistsMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[entityAlreadyExistsMessage, entityAlreadyExistsMessage] =
     scala.CanEqual.derived

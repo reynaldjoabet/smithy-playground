@@ -11,7 +11,7 @@ object VectorAttributeName {
 
   extension (self: VectorAttributeName) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[VectorAttributeName] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[VectorAttributeName] = rt.ShapeCodec.string
 
   given scala.CanEqual[VectorAttributeName, VectorAttributeName] = scala.CanEqual.derived
 

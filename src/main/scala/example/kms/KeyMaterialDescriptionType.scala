@@ -11,7 +11,7 @@ object KeyMaterialDescriptionType {
 
   extension (self: KeyMaterialDescriptionType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[KeyMaterialDescriptionType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[KeyMaterialDescriptionType] = rt.ShapeCodec.string
 
   given scala.CanEqual[KeyMaterialDescriptionType, KeyMaterialDescriptionType] =
     scala.CanEqual.derived

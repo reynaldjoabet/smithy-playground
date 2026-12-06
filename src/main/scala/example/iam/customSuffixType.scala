@@ -11,7 +11,7 @@ object customSuffixType {
 
   extension (self: customSuffixType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[customSuffixType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[customSuffixType] = rt.ShapeCodec.string
 
   given scala.CanEqual[customSuffixType, customSuffixType] = scala.CanEqual.derived
 

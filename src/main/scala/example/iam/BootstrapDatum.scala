@@ -11,7 +11,7 @@ object BootstrapDatum {
 
   extension (self: BootstrapDatum) def value: rt.Blob = self
 
-  given codec: rt.ShapeCodec[BootstrapDatum] = rt.ShapeCodec.blob
+  given codec: rt.SimpleCodec[BootstrapDatum] = rt.ShapeCodec.blob
 
   given scala.CanEqual[BootstrapDatum, BootstrapDatum] = scala.CanEqual.derived
 

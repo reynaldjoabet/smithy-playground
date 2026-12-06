@@ -11,7 +11,7 @@ object CIMDPolicyNameType {
 
   extension (self: CIMDPolicyNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[CIMDPolicyNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[CIMDPolicyNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[CIMDPolicyNameType, CIMDPolicyNameType] = scala.CanEqual.derived
 

@@ -11,7 +11,7 @@ object workloadIdentitySignerAlgorithmType {
 
   extension (self: workloadIdentitySignerAlgorithmType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[workloadIdentitySignerAlgorithmType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[workloadIdentitySignerAlgorithmType] = rt.ShapeCodec.string
 
   given scala.CanEqual[workloadIdentitySignerAlgorithmType, workloadIdentitySignerAlgorithmType] =
     scala.CanEqual.derived

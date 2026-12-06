@@ -11,7 +11,7 @@ object HttpCode {
 
   extension (self: HttpCode) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[HttpCode] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[HttpCode] = rt.ShapeCodec.string
 
   given scala.CanEqual[HttpCode, HttpCode] = scala.CanEqual.derived
 

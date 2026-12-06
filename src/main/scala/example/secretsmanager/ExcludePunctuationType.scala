@@ -11,7 +11,7 @@ object ExcludePunctuationType {
 
   extension (self: ExcludePunctuationType) def value: scala.Boolean = self
 
-  given codec: rt.ShapeCodec[ExcludePunctuationType] = rt.ShapeCodec.boolean
+  given codec: rt.SimpleCodec[ExcludePunctuationType] = rt.ShapeCodec.boolean
 
   given scala.CanEqual[ExcludePunctuationType, ExcludePunctuationType] = scala.CanEqual.derived
 

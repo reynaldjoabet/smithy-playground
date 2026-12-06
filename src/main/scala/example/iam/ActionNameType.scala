@@ -11,7 +11,7 @@ object ActionNameType {
 
   extension (self: ActionNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[ActionNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[ActionNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[ActionNameType, ActionNameType] = scala.CanEqual.derived
 

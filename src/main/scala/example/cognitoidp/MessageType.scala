@@ -11,7 +11,7 @@ object MessageType {
 
   extension (self: MessageType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[MessageType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[MessageType] = rt.ShapeCodec.string
 
   given scala.CanEqual[MessageType, MessageType] = scala.CanEqual.derived
 

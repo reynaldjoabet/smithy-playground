@@ -11,7 +11,7 @@ object DeviceNameType {
 
   extension (self: DeviceNameType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[DeviceNameType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[DeviceNameType] = rt.ShapeCodec.string
 
   given scala.CanEqual[DeviceNameType, DeviceNameType] = scala.CanEqual.derived
 

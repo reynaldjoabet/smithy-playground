@@ -11,7 +11,7 @@ object SearchPaginationTokenType {
 
   extension (self: SearchPaginationTokenType) def value: java.lang.String = self
 
-  given codec: rt.ShapeCodec[SearchPaginationTokenType] = rt.ShapeCodec.string
+  given codec: rt.SimpleCodec[SearchPaginationTokenType] = rt.ShapeCodec.string
 
   given scala.CanEqual[SearchPaginationTokenType, SearchPaginationTokenType] =
     scala.CanEqual.derived

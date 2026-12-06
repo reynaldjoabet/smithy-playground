@@ -14,7 +14,7 @@ object AuthenticateCognitoActionAuthenticationRequestParamName {
   extension (self: AuthenticateCognitoActionAuthenticationRequestParamName) def value
       : java.lang.String = self
 
-  given codec: rt.ShapeCodec[AuthenticateCognitoActionAuthenticationRequestParamName] =
+  given codec: rt.SimpleCodec[AuthenticateCognitoActionAuthenticationRequestParamName] =
     rt.ShapeCodec.string
 
   given scala.CanEqual[

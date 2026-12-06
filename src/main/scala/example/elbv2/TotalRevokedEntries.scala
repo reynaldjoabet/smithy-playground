@@ -11,7 +11,7 @@ object TotalRevokedEntries {
 
   extension (self: TotalRevokedEntries) def value: scala.Long = self
 
-  given codec: rt.ShapeCodec[TotalRevokedEntries] = rt.ShapeCodec.long
+  given codec: rt.SimpleCodec[TotalRevokedEntries] = rt.ShapeCodec.long
 
   given scala.CanEqual[TotalRevokedEntries, TotalRevokedEntries] = scala.CanEqual.derived
 
