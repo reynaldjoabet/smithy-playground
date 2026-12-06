@@ -191,6 +191,58 @@ How to read it:
 - **The `ShapeCodec` is the walk:** it visits each member of a `Day` and makes one typed call per member (`writeTimestamp`, `writeString`), passing that member's schema. It doesn't know the format.
 - **The `ShapeWriter` / `ShapeReader` is the format:** JSON, Avro or ZIO Blocks each implement the same interface. That's why one generated codec works with every format: change the writer and you get different bytes from the same walk.
 
+### Where each shape's schema comes from
+
+Every generated type gets a `schema` value from [ScalaClientGenerator.scala](../../modules/codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala). Derivation (Mirror or Hearth) only receives that schema, `…derived[CreateUserInput](schema)`, and builds the walk around it. So the order is: the generator writes the schema, then derivation builds the codec from it.
+
+Every shape ends up with a `Schema`, but in different ways:
+
+| Shape | Its schema |
+|---|---|
+| structure, union | `lazy val schema = rt.Schema.aggregate(id, Structure, traits)(MemberDef…)` in the companion |
+| enum, intEnum | `lazy val schema = rt.Schema.simple(id, Enum)` in the companion |
+| named list, map | `type X = List[…]` plus `object X { lazy val schema = rt.Schema.aggregate(id, List)(member) }` |
+| inline list, map | an `rt.Schema.aggregate(…)` expression written straight into the member |
+| members | `rt.MemberDef(name, () => targetSchema, memberTraits)` inside the parent's `aggregate`; at run time it becomes a `MemberSchema` |
+| prelude simple types: string, integer, timestamp, blob, document… | nothing generated; `rt.Prelude.String` etc. live in core |
+| `Unit` | `rt.Prelude.Unit`, an empty structure |
+
+**A generated structure, and who writes what.** From [DeleteResourcePolicyResponse.scala](../../src/main/scala/example/secretsmanager/DeleteResourcePolicyResponse.scala), shortened:
+
+```scala
+final case class DeleteResourcePolicyResponse(              // written by the generator
+    arn: Option[String] = None, name: Option[String] = None, policyName: Option[String] = None)
+
+object DeleteResourcePolicyResponse {
+  lazy val schema: rt.Schema = rt.Schema.aggregate(         // written by the generator, as text,
+    rt.ShapeId("com.amazonaws.secretsmanager", "DeleteResourcePolicyResponse"),   // copied from
+    rt.ShapeType.Structure, rt.Traits.empty)(                                     // the model
+    rt.MemberDef("ARN", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("Name", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("PolicyName", () => rt.Prelude.String, rt.Traits.empty))
+
+  given codec: rt.SchemaCodec[DeleteResourcePolicyResponse] =
+    smithy.scala.hearth.HearthCodec.derived[DeleteResourcePolicyResponse](schema)
+    //                              ▲ Hearth expands this        takes it ▲
+}
+```
+
+The generator writes the whole file as text, from the model. Hearth runs later, inside the Scala compiler, and only expands the `derived` call into the walk. It takes the schema as an argument and never writes one: wire names (`ARN` vs the field `arn`), the shape ID and the traits come from the model, which a macro can't see.
+
+**So a structure gets both a `Schema` and a `SchemaCodec`.** The companion has two values, and the codec holds the same schema object:
+
+```scala
+object DeleteResourcePolicyResponse {
+  lazy val schema: rt.Schema = …                               // 1. the data
+  given codec: rt.SchemaCodec[DeleteResourcePolicyResponse] =  // 2. the walk, holding 1
+    HearthCodec.derived[DeleteResourcePolicyResponse](schema)
+}
+
+DeleteResourcePolicyResponse.codec.schema eq DeleteResourcePolicyResponse.schema   // true: one object
+```
+
+They aren't two copies. `schema` exists once, and the codec keeps a reference to it; that reference is what makes it a `SchemaCodec` rather than a plain `ShapeCodec`.
+
 ### `ShapeCodec` and `Codec`: which knows what
 
 The two kinds of codec split the work along different axes. Each one knows one thing and nothing about the other:
@@ -200,16 +252,225 @@ The two kinds of codec split the work along different axes. Each one knows one t
 | `ShapeCodec[A]` | One Scala type: its fields, their schemas, `Option`, defaults | The format | `w.writeString(memberSchema, value)` |
 | `Codec` | One format: JSON, CBOR, XML, form-url, Avro… | The Scala types | Turns `writeString(...)` into `"name":"value"` |
 
-They meet at `ShapeWriter` and `ShapeReader` ([Serde.scala](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/Serde.scala)). A shape codec calls the writer, and a format codec supplies the writer. The protocol joins the two in one line ([Protocols.scala:140](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala#L140)):
+They meet at `ShapeWriter` and `ShapeReader` ([Serde.scala](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/Serde.scala)). A shape codec calls the writer, and a format codec supplies the writer. The protocol joins the two in one line ([Protocols.scala:201](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala#L201)):
 
 ```scala
 codec.serialize(w => operation.writeInput(w, input))
 //  JsonCodec gives a JsonShapeWriter w; the input's ShapeCodec walks the value into it
 ```
 
+Step by step, for an awsJson1_0 call whose input is `CreateUserInput("alice", 30)`. The two names to keep apart: `input` is the value being sent, and `inputCodec` is the codec for its type, which the `Operation` holds.
+
+```
+protocol   1    codec.serialize(w => operation.writeInput(w, input))   // input: I, the value
+                │
+JsonCodec  2    ├─ creates the generator, and the writer: w = JsonShapeWriter
+                ├─ calls writeShape (the function it was given) with w
+                │    │
+Operation  3    │    └─ writeInput(writer = w, value = input)
+                │         │  = inputCodec.write(writer, inputCodec.schema, value)
+                │         │    └── inputCodec: SchemaCodec[I], the input type's ShapeCodec plus
+                │         │        its schema, given to the Operation when it's generated
+                │         │
+ShapeCodec 4    │         └─ write(outer = writer, schema, v = value)    ← the snippet below
+                │              outer.writeStruct(schema) { inner =>
+                │                inner.writeString(nameMember, "alice")  → gen writes "name":"alice"
+                │                inner.writeInteger(ageMember, 30)       → gen writes "age":30
+                │              }
+JsonCodec  5    └─ closes the generator, returns {"name":"alice","age":30} as bytes
+```
+
+How each step connects to the next:
+
+1. **The protocol owns the codec.** `AwsJsonProtocol` built a `JsonCodec` in its constructor, because the service's `@awsJson1_0` trait made `ClientProtocol.forService` pick that protocol (see [Which codec a call uses](#which-codec-a-call-uses)) ([ClientProtocol.scala:27](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L27)). Its `body` method makes the call above ([Protocols.scala:201](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala#L201)). The lambda `w => …` is the `writeShape` parameter: the protocol says what to write, but not how.
+2. **The format codec supplies the writer.** `JsonCodec.serialize` opens a Jackson generator over a byte buffer, wraps it in `JsonShapeWriter.root`, and passes that writer to `writeShape` ([JsonCodec.scala:58](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L58)). This is the only step that knows the format.
+3. **The operation supplies the type's codec.** `writeInput` forwards to `inputCodec` ([Operation.scala:128](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L128)). The generated client builds each operation with `rt.Operation.of[CreateUserInput, CreateUserOutput](…)`, and `Operation.of` takes both codecs as context bounds ([Operation.scala:150](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L150)). So `inputCodec` is the `given SchemaCodec[CreateUserInput]` from `CreateUserInput`'s companion. Being a `SchemaCodec`, it also carries the structure's `schema` (see [Is a type's codec always a `SchemaCodec`?](#is-a-types-codec-always-a-schemacodec)).
+4. **The shape codec walks the value.** `write` ([ShapeCodec.scala:22](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L22)) only calls `ShapeWriter` methods. `outer` is the `w` from step 2. `inner` is the member writer that `JsonShapeWriter.writeStruct` creates after writing `{` ([JsonCodec.scala:143](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L143)), as explained in [Why two writers](#why-two-writers-outer-and-inner).
+5. **Back in the format codec.** When `writeShape` returns, `serialize` closes the generator and returns the buffer's bytes ([JsonCodec.scala:62](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L62)). The protocol puts them in the request body.
+
+Reading a response runs the same path in reverse: `codec.deserialize(response.body)(operation.readOutput)` gives a `JsonShapeReader` to `readOutput`, which calls `outputCodec.read`.
+
 `JsonCodec` is just one `Codec`. Its `JsonShapeWriter` turns each `writeX` call into Jackson generator calls, and its `JsonSettings` decide whether `@jsonName` and `@timestampFormat` apply. `CborCodec`, `XmlCodec`, `FormUrlCodec`, `AvroSchemaCodec` and `ForyJsonCodec` are the others.
 
 So with N types and M formats, you write N + M pieces instead of N × M. smithy-java, smithy-go and smithy-kotlin use the same split: a `ShapeSerializer` plus a codec.
+
+#### What drives writing and reading
+
+Each generated type's `given codec` is built one of two ways, depending on the generator's `Derivation` setting ([ScalaClientGenerator.scala:60](../../modules/codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L60)):
+
+```scala
+// Derivation.Mirror: needs only runtimeCore
+given codec: rt.SchemaCodec[CreateUserInput] = rt.ShapeCodec.struct[CreateUserInput](schema)
+
+// Derivation.Hearth (the default): needs the hearth module, plus Hearth and its compiler plugin
+given codec: rt.SchemaCodec[CreateUserInput] = smithy.scala.hearth.HearthCodec.derived[CreateUserInput](schema)
+```
+
+That codec and the format's writer or reader do the actual work, and each decides something different. A third input, the `Schema`, is data they both consult:
+
+| Piece | Decides | For `CreateUserInput("alice", 30)` |
+|---|---|---|
+| `given codec` (the walk, Mirror or Hearth) | *what* to write, in which order, from which field | "struct; member `name` = `"alice"`; member `age` = `30`" |
+| `ShapeWriter` / `ShapeReader` (from the format codec) | *how* it looks as bytes | `{"name":"alice","age":30}`, or CBOR, or `name=alice&age=30` |
+| `Schema` (plain data) | names and traits both of them read | `name` has `@httpHeader("X-Name")`; `@jsonName`, `@timestampFormat`… |
+
+Two outer layers only wire them together:
+- **`Codec.serialize` / `deserialize`** (e.g. `JsonCodec`) creates the writer or reader around a Jackson generator or parser and returns the bytes.
+- **The protocol** chooses which `Codec` to use and which part of the input goes in the body.
+
+Mirror and Hearth differ only in how the walk's code is produced: generic code that loops over the fields at run time, or field-by-field calls a macro writes out at compile time. The writer receives the same calls either way, so the bytes are identical. See [Mirror derivation for structures](#mirror-derivation-for-structures) and [The Hearth derivation](#the-hearth-derivation-the-default).
+
+**Which modules depend on `hearth`.** The format codecs (`JsonCodec`, `CborCodec`, `XmlCodec`…) never depend on `hearth`, whichever derivation you pick. Only the generated code does: the case classes with their `given codec` lines. With Hearth, the dependencies are:
+
+```
+generated client (e.g. CreateUserInput.scala)
+  ├── hearth ─────────────────────────────── runtimeCore
+  └── client → protocols → codecJson, ... ── runtimeCore
+```
+
+- `hearth` depends on `runtimeCore`, and so do the codecs, but neither depends on the other. They're siblings.
+- `HearthCodec.derived` returns a `SchemaCodec`, a core type ([HearthCodec.scala:84](../../modules/derivation/hearth/src/main/scala/smithy/scala/hearth/HearthCodec.scala#L84): `DerivedCodec extends SchemaCodec`). The protocol and `JsonCodec` only see a `SchemaCodec`, and its walk calls `ShapeWriter` methods, as with Mirror.
+
+| Derivation | Generated code depends on | Format codecs depend on |
+|---|---|---|
+| `Mirror` | `runtimeCore` | `runtimeCore` (unchanged) |
+| `Hearth` | `runtimeCore` + `hearth` (+ the Hearth library) | `runtimeCore` (unchanged) |
+
+That's why the root project (the examples) and `protocolTests` list `hearth` in their `dependsOn`, and the codec modules don't ([build.sbt](../../build.sbt)).
+
+**Where the generated code calls Hearth:**
+
+| Shape | Hearth call |
+|---|---|
+| structure, union | `HearthCodec.derived`: the codec |
+| enum, intEnum | `HearthCodec.enumValues`: only the `knownValues` list; the codec comes from the runtime |
+| everything else (`Unit`, simple types, lists, maps) | none |
+
+#### Which codec a call uses
+
+The model decides it. The service's protocol trait picks the protocol, and each protocol has its format codec built in. Nothing chooses a codec while a call runs.
+
+The chain, from the model to `codec.serialize`:
+
+1. **Model.** The service carries a protocol trait, such as `@awsJson1_0`, `@restJson1`, `@rpcv2Cbor` or `@awsQuery`.
+2. **Codegen.** [ScalaClientGenerator.scala:550-555](../../modules/codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L550-L555) reads that trait and writes it into the generated `ServiceInfo`, for example `protocol = rt.ProtocolInfo.AwsJson1_0`.
+3. **Client start-up.** `ClientPipeline` calls `ClientProtocol.forService(service)` once ([Pipeline.scala:106](../../modules/runtime/client/src/main/scala/smithy/scala/runtime/Pipeline.scala#L106)).
+4. **`forService`.** It matches on `service.protocol` and creates the protocol class ([ClientProtocol.scala:27-34](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L27-L34)).
+5. **The protocol class.** Each one hard-wires its codec in its constructor:
+
+   | Protocol | Codec it builds | Where |
+   |---|---|---|
+   | `AwsJsonProtocol` (awsJson1_0/1_1) | `JsonCodec`, with `useJsonName = false` | [Protocols.scala:242](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala#L242) |
+   | `RpcV2JsonProtocol` | `JsonCodec`, with both settings off | [Protocols.scala:305](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala#L305) |
+   | `RpcV2CborProtocol` | `new CborCodec` | [Protocols.scala:317](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala#L317) |
+   | `RestJson1Protocol` | `JsonCodec`, with `useJsonName = true` | [HttpBindings.scala:26](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpBindings.scala#L26) |
+   | `AwsQueryProtocol` | `FormUrlCodec` for the request, `XmlCodec` for the response | [AwsQuery.scala:27](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQuery.scala#L27) |
+
+6. **Each call.** `invoke` ([Pipeline.scala:110](../../modules/runtime/client/src/main/scala/smithy/scala/runtime/Pipeline.scala#L110)) calls `protocol.createRequest(operation, input, endpoint)`. That method calls `body(operation, input)`, which runs `codec.serialize(w => operation.writeInput(w, input))` ([Protocols.scala:201](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala#L201)).
+   - **RPC protocols:** the whole input goes into that one call.
+   - **restJson1:** it calls `codec.serialize` only for the members that belong in the body ([HttpBindings.scala:379](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpBindings.scala#L379)). Header, query and label members go through `HttpTextWriter` instead.
+   - **Responses:** the same codec reads them back with `codec.deserialize(response.body)(operation.readOutput)`.
+
+So `codec` inside `RpcProtocolBase` is just a constructor field: it's a `JsonCodec` because `AwsJsonProtocol` passed one to its parent class.
+
+#### Is a type's codec always a `SchemaCodec`?
+
+No. Every type has a `ShapeCodec`. Only some types have a `SchemaCodec`, which is a `ShapeCodec` that also carries a `schema` ([ShapeCodec.scala:20-43](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L20-L43)). The difference is in how each one gets its `Schema`:
+
+```
+trait ShapeCodec[A] {
+  def write(writer: ShapeWriter, schema: Schema, value: A): Unit
+                                 ▲
+                                 └── a parameter: the caller passes a Schema in on every call
+  def read(reader: ShapeReader, schema: Schema): A
+                                ▲
+                                └── the same for reading
+}
+
+trait SchemaCodec[A] extends ShapeCodec[A] {
+  def schema: Schema
+      ▲
+      └── a member: the codec holds its own Schema, always the same one
+}
+```
+
+- **`ShapeCodec[A]`** knows how to walk the value, but it needs a `Schema` to say which member it's writing, for example "this is `name`, which carries `@jsonName`". It gets that schema as an argument to `write` and `read`. The codec doesn't know it until it's called, and each call can bring a different one. That's how one `ShapeCodec[String]` writes `name`, `QueueName` and `TableName`.
+- **`SchemaCodec[A]`** is the same code, plus a field holding its own `Schema`, fixed when the codec is created: `CreateUserInput.codec.schema` is always `CreateUserInput.schema`. It still has `write` and `read` with the schema parameter (it extends `ShapeCodec`). The field just means a caller with no schema of its own can get one from the codec: `inputCodec.write(writer, inputCodec.schema, value)`.
+
+| Type | Its codec | Where it comes from |
+|---|---|---|
+| Structures, e.g. `ParameterizedStatement` | `SchemaCodec` | generated: `ShapeCodec.struct(schema)` |
+| Unions | `SchemaCodec` | generated: `ShapeCodec.union(schema)` |
+| `Unit` | `SchemaCodec` | runtime: `unitCodec` ([L75](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L75)) |
+| Enums, intEnums | `ShapeCodec` | generated: `ShapeCodec.stringEnum` / `intEnum` ([L158](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L158)) |
+| `String`, `Int`, `Instant`, `Blob`… | `ShapeCodec` | runtime givens ([L58-70](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L58-L70)) |
+| `Option[A]`, `List[A]`, `Map[String, V]` | `ShapeCodec` | runtime givens, built from `A`'s codec ([L88-129](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L88-L129)) |
+
+**The rule.** A shape gets a `SchemaCodec` when its codec is built from the shape's own schema: structures, unions, and `Unit`, which is an empty structure. Those codecs need the member list to work, so they hold the schema and expose it as `.schema`. Everything else has a plain `ShapeCodec`.
+
+**Where a `SchemaCodec` is required.** The runtime asks for one in only two places. Both are spots where a value is a whole body, with no parent to pass a schema:
+- `Operation.of[I: SchemaCodec, O: SchemaCodec]` for input and output ([Operation.scala:150](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L150)). These are always structures or `Unit`.
+- `TypeRegistry.of[Errors]` for errors ([Operation.scala:101](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L101)). These are always structures.
+
+**Unions get a `SchemaCodec` for a different reason.** A union's codec is built from its schema: `UnionCodec` reads `schema.members` to learn its cases and their order ([ShapeCodec.scala:280](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L280)). Structures work the same way, since `StructCodec` reads members, `@idempotencyToken` flags and defaults from it ([ShapeCodec.scala:237](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L237)). Because the codec already holds the schema, exposing it costs nothing, and it lets you encode a union value on its own.
+
+In short:
+- **Structures and `Unit`:** have a `SchemaCodec` because they can be a whole body, and it's built from their schema anyway.
+- **Unions:** have one only because it's built from their schema. They're never a whole operation body.
+
+`write(writer, schema, value)` always needs a schema. The difference is who supplies it:
+- **A field,** such as a `String` member: the parent structure passes in the member's `Schema` value, not a codec. That value is `ParameterizedStatement$Statement`, with traits like `@jsonName`. This is `StructCodec.write` ([ShapeCodec.scala:250](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L250)):
+
+  ```scala
+  writer.writeStruct(s) { sw =>
+    for (i <- members.indices)
+      codecs(i).write(sw, members(i), v)
+  //  │                   │
+  //  │                   └─ members(i): the member's Schema, e.g. ParameterizedStatement$Statement
+  //  └─ codecs(i): the field's codec, e.g. the plain ShapeCodec[String]
+  }
+  ```
+
+  One `ShapeCodec[String]` instance writes every string field in every structure, each time with a different member `Schema`. So it couldn't own a single one.
+- **An operation's input or output:** nothing passes a schema in, because the value is the whole body. Its codec has to bring its own. That's why `Operation.of` asks for a `SchemaCodec[I]`, and why `writeInput` can call `inputCodec.write(writer, inputCodec.schema, value)`.
+
+Inputs and outputs are always structures (or `Unit`), so an operation's `inputCodec` is always a `SchemaCodec`.
+
+##### Why a `String` codec can't own a schema, but `CreateUserInput`'s can
+
+One `ShapeCodec[String]` instance writes every string field: `name` here, `QueueUrl` in SQS, `TableName` in DynamoDB. Each one has a different member schema:
+
+| Member schema | Field name it writes | Member traits |
+|---|---|---|
+| `example#CreateUserInput$name` | `name` | `@httpHeader("X-Name")` |
+| `com.amazonaws.sqs#SendMessageRequest$QueueUrl` | `QueueUrl` | `@required` |
+| `com.amazonaws.dynamodb#GetItemInput$TableName` | `TableName` | `@required`, `@contextParam` |
+
+There's no single schema it could hold. If `ShapeCodec[String]` kept `QueueUrl`'s, every string in every request would be written as `"QueueUrl": …`. So the parent structure passes the right one on each call. The same is true for every codec without its own schema:
+- `Int`, `Instant`, `Blob` and the other simple types;
+- `Option[A]`, `List[A]` and `Map[String, V]`;
+- enums: one `ShapeCodec[ReturnValue]` serves every member that targets that enum.
+
+`CreateUserInput`'s codec only ever writes `CreateUserInput` values, and they always have the same members: `name` and `age`. So it can hold that schema. That's what lets an `Operation` write the input with nothing else: `inputCodec.write(writer, inputCodec.schema, value)`.
+
+**A structure codec still takes the schema parameter.** Owning a schema doesn't stop a structure from being a field. Suppose `CreateUserInput` were a member `user` of some other structure: its parent would pass the member schema `…$user`, as for any field. The structure codec then uses two schemas, one for each question it has to answer ([ShapeCodec.scala:250](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L250)):
+
+```scala
+def write(writer: ShapeWriter, s: Schema, value: A): Unit =   // s: where the value sits
+  writer.writeStruct(s) { sw =>                                // field name and member traits
+    for (i <- members.indices)                                 // members = schema.members:
+      codecs(i).write(sw, members(i), …)                       // what it contains, from its own schema
+  }
+```
+
+| Question | Where the answer comes from |
+|---|---|
+| Where does it sit: under which field name, with which member traits? | `s`, the parameter: the parent's member schema, or at the top its own schema |
+| What does it contain: which members, in which order? | `schema`, the field: always its own |
+
+At the top of a request there's no parent, so `writeInput` passes the codec's own schema as `s`, and the one schema answers both questions. As a field, a member schema also carries its target's traits: `MemberSchema.traits` is the target's traits plus the member's own ([Schema.scala:148](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/Schema.scala#L148)).
+
+A `String` codec only has the first question: a string contains nothing. That's why `s` is all it needs.
 
 ### One walk, many writers
 
@@ -252,7 +513,7 @@ They're two different writers:
 - **`outer`** is the writer for wherever the structure itself goes: the top of the body, a list element, or another structure's member.
 - **`inner`** is the writer `writeStruct` hands back for the members inside the structure.
 
-The shape codec doesn't create `inner`. The format codec passes it in, because writing inside a structure works differently from writing outside one. This is `JsonCodec`'s `writeStruct` ([JsonCodec.scala:120](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L120)):
+The shape codec doesn't create `inner`. The format codec passes it in, because writing inside a structure works differently from writing outside one. This is `JsonCodec`'s `writeStruct` ([JsonCodec.scala:143](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L143)):
 
 ```scala
 def writeStruct(schema: Schema)(members: ShapeWriter => Unit): Unit = {
@@ -321,8 +582,8 @@ It hands each `(member, reader)` pair back to the codec. The codec then:
 
 ```scala
 trait ShapeCodec[A] {
-  def write(w: ShapeWriter, schema: Schema, value: A): Unit
-  def read(r: ShapeReader, schema: Schema): A
+  def write(writer: ShapeWriter, schema: Schema, value: A): Unit
+  def read(reader: ShapeReader, schema: Schema): A
 }
 ```
 
@@ -331,7 +592,7 @@ The codec depends on the `ShapeWriter` and `ShapeReader` interfaces, never on JS
 ```scala
 trait Codec {
   def mediaType: String
-  def serialize(write: ShapeWriter => Unit): Array[Byte]   // creates a writer, runs `write`, returns the bytes
+  def serialize(writeShape: ShapeWriter => Unit): Array[Byte]   // creates a writer, runs `writeShape`, returns the bytes
 }
 
 jsonCodec.serialize(w => Day.codec.write(w, Day.schema, day))   // a JsonShapeWriter: JSON bytes
@@ -1424,7 +1685,7 @@ One shared list, and each call site keeps only what its kind of shape can carry.
 
 Where the runtime reads them:
 - **REST protocols:** [HttpBindings.scala:157](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpBindings.scala#L157) needs `@http` (method, URI, status) and throws `"… has no @http trait"` if it's missing. So for `restJson1`, `traits` is never empty.
-- **Any protocol:** [Protocols.scala:83](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala#L83) reads `@endpoint` for a host prefix: an operation with `@endpoint(hostPrefix: "data-")` is sent to `data-<endpoint host>`. RPC protocols list `endpoint` in their protocol definition, so an `awsJson1_0` or `rpcv2` operation with that trait gets a non-empty `traits` too. None of the example clients' operations have one, which is why all 541 are empty.
+- **Any protocol:** [Protocols.scala:106](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala#L106) reads `@endpoint` for a host prefix: an operation with `@endpoint(hostPrefix: "data-")` is sent to `data-<endpoint host>`. RPC protocols list `endpoint` in their protocol definition, so an `awsJson1_0` or `rpcv2` operation with that trait gets a non-empty `traits` too. None of the example clients' operations have one, which is why all 541 are empty.
 
 ## What the generator writes
 
