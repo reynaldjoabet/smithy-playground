@@ -65,7 +65,114 @@ There are three kinds of repository:
 | Conversions | `smithy-openapi`, `smithy-jsonschema`, `smithy-aws-apigateway-openapi`, `smithy-aws-cloudformation`, `smithy-docgen` | Smithy to OpenAPI, JSON Schema, API Gateway, CloudFormation resource schemas, and documentation sites. |
 | Analysis | `smithy-diff`, `smithy-linters`, `smithy-jmespath`, `smithy-model-jmespath` | Backward-compatibility checks between model versions, extra validators, and JMESPath (used by waiters and paginators). |
 
-Every Java-hosted generator below is a `SmithyBuildPlugin` compiled against these libraries. Generators written in other languages still depend on `smithy-build` to produce their input.
+Each module is a separate library on Maven Central, under the group `software.amazon.smithy`. They all come from the one repository and are released together at the same version, so a project depends only on the modules it needs ([build.sbt](../../build.sbt) lists them one by one). Each module depends only on the modules below it. Dependencies for the core modules, from each module's published `.pom` at 1.75.1:
+
+| Library | What it does | Depends on |
+|---|---|---|
+| `smithy-utils` | shared helpers | — |
+| `smithy-jmespath` | JMESPath parser | utils |
+| `smithy-model` | parses IDL and JSON into a `Model`, validates it, holds the shape and trait types | utils, jmespath |
+| `smithy-build` | reads `smithy-build.json` and runs projections (filter or transform the model) and plugins | model, utils |
+| `smithy-codegen-core` | base for code generators: `SymbolProvider`, `CodegenDirector`, writers | model, build, utils |
+| `smithy-cli` | the `smithy` command (`build`, `validate`, `diff`, `format`) | model, build, diff, syntax |
+
+So `smithy-model` works on its own: load a model, validate it and walk its shapes. `smithy-build` adds projections and plugins on top of it. Each trait package adds trait definitions and their validators to `smithy-model`. Putting one on the classpath is enough for its traits to be recognised when a model is loaded.
+
+### The trait packages
+
+Every trait package reaches `smithy-model`, most of them directly. These are the dependencies each one's published `.pom` lists at 1.75.1:
+
+| Trait package | Depends on |
+|---|---|
+| `smithy-protocol-traits` | model, utils |
+| `smithy-mqtt-traits` | model, utils |
+| `smithy-protocol-test-traits` | model |
+| `smithy-aws-cloudformation-traits` | model |
+| `smithy-smoke-test-traits` | model |
+| `smithy-aws-traits` | model, diff, protocol-traits |
+| `smithy-waiters` | model, jmespath, model-jmespath |
+| `smithy-rules-engine` | model, build, utils, jmespath, model-jmespath |
+| `smithy-aws-endpoints` | model, utils, aws-traits, diff, rules-engine |
+| `smithy-aws-iam-traits` | aws-traits only, so it gets model through it |
+| `smithy-contract-traits` | model-jmespath only, which depends on model |
+| `smithy-validation-model` | smithy-cli, which depends on model |
+
+They need `smithy-model` because each plugs into it, and `smithy-model` never refers to them. Taking the `smithy-waiters` jar as an example, it contains three things:
+
+- `META-INF/smithy/waiters.smithy` and `META-INF/smithy/manifest`: the trait definitions, written in Smithy. The model assembler finds them through the manifest and loads them with your model.
+- `META-INF/services/software.amazon.smithy.model.traits.TraitService`: registers the Java classes for the traits, such as `WaitableTrait`. `smithy-model` finds them with `ServiceLoader`.
+- `META-INF/services/software.amazon.smithy.model.validation.Validator`: registers the extra validators that check the traits are used correctly.
+
+All three hook into interfaces defined in `smithy-model`.
+
+Each package has two kinds of name: the Smithy namespace its traits live in, and the Java packages of its classes. A model refers to a trait through its namespace (`use smithy.waiters#waitable`), and Java code through its class (`software.amazon.smithy.waiters.WaitableTrait`). These names are from the 1.75.1 jars: the class files, and the `namespace` line of each `.smithy` file under `META-INF/smithy/`.
+
+| Library | Smithy namespace | Java packages (`software.amazon.smithy.` omitted) |
+|---|---|---|
+| `smithy-protocol-traits` | `smithy.protocols` | `protocol.traits` |
+| `smithy-mqtt-traits` | `smithy.mqtt` | `mqtt.traits`, `mqtt.traits.validators` |
+| `smithy-protocol-test-traits` | `smithy.test` | `protocoltests.traits`, `protocoltests.traits.eventstream` |
+| `smithy-smoke-test-traits` | `smithy.test` | `smoketests.traits` |
+| `smithy-aws-cloudformation-traits` | `aws.cloudformation` | `aws.cloudformation.traits` |
+| `smithy-aws-traits` | `aws.api`, `aws.auth`, `aws.customizations`, `aws.protocols` | `aws.traits`, plus `.auth`, `.auth.diff`, `.clientendpointdiscovery`, `.customizations`, `.protocols`, `.tagging` |
+| `smithy-aws-iam-traits` | `aws.iam` | `aws.iam.traits` |
+| `smithy-waiters` | `smithy.waiters` | `waiters` |
+| `smithy-rules-engine` | `smithy.rules` | `rulesengine`, plus `.traits`, `.validators`, `.transforms`, `.analysis`, `.logic` (`.bdd`, `.cfg`), and `.language` (with `.syntax`, `.evaluation` and `.error` beneath it): 19 packages in all |
+| `smithy-aws-endpoints` | `aws.endpoints` | `rulesengine.aws`, plus `.traits`, `.validators`, `.transforms`, `.diff`, `.s3`, `.language.functions`, `.language.functions.partition` |
+| `smithy-contract-traits` | `smithy.contracts` | `contracts` |
+| `smithy-validation-model` | `smithy.framework` | none |
+
+- **Two jars share `smithy.test`.** The protocol test traits (`@httpRequestTests` and the like) and the smoke-test trait (`@smokeTests`) are in different jars but the same Smithy namespace.
+- **`smithy-validation-model` contains no Java code.** It only holds Smithy shapes: the `smithy.framework#ValidationException` error used by server generators.
+- **`smithy-aws-endpoints` reuses the rules-engine package name.** Its classes live under `rulesengine.aws`, extending `smithy-rules-engine` with AWS functions (`aws.partition`, `aws.parseArn`) and S3-specific rules.
+- **The AWS protocol traits are in `smithy-aws-traits`.** `awsJson1_0`, `restJson1` and the other AWS protocols are under `aws.protocols`. The protocol-neutral `rpcv2Cbor` and `rpcv2Json` are in `smithy-protocol-traits` instead.
+
+### Every library on Maven Central
+
+All 38 libraries the repository publishes, as `software.amazon.smithy:<artifact>:1.75.1`. The descriptions are shortened from each `.pom`'s `<description>`, and the dependencies are the `.pom`'s compile-scope ones. To keep the versions in step, import `smithy-bom` instead of repeating the version.
+
+| Group | Artifact | What it does | Depends on (`smithy-` omitted) |
+|---|---|---|---|
+| The model | `smithy-utils` | Utility classes and interfaces shared by the other modules | — |
+| The model | `smithy-jmespath` | A standalone JMESPath parser | utils |
+| The model | `smithy-model` | Loads, validates, traverses, changes and serializes a Smithy model | utils, jmespath |
+| The model | `smithy-model-jmespath` | Applies JMESPath to the core Smithy model | model, jmespath |
+| The model | `smithy-syntax` | Parse tree and formatter for Smithy models | model, utils |
+| Building | `smithy-build` | Validates models, creates filtered projections and generates build artifacts | utils, model |
+| Building | `smithy-cli` | The `smithy` command line interface | model, build, diff, syntax |
+| Building | `smithy-bom` | Bill of materials (packaging `pom`): pins every module below to one version | all the modules in this table |
+| Writing generators | `smithy-codegen-core` | Framework for generating clients, servers, documentation and other artifacts | utils, model, build |
+| Writing generators | `smithy-trait-codegen` | Plugin that generates Java trait classes from Smithy models | codegen-core |
+| Traits | `smithy-protocol-traits` | Smithy protocol traits (`rpcv2Cbor`, `rpcv2Json`) | utils, model |
+| Traits | `smithy-aws-traits` | Traits and validators used by most AWS services, including the AWS protocols | diff, model, protocol-traits |
+| Traits | `smithy-aws-iam-traits` | Traits and validators for IAM | aws-traits |
+| Traits | `smithy-aws-cloudformation-traits` | Traits and validators for CloudFormation | model |
+| Traits | `smithy-aws-apigateway-traits` | Traits and validators for API Gateway | aws-traits |
+| Traits | `smithy-aws-endpoints` | AWS-specific endpoint rules functions and traits | aws-traits, diff, rules-engine, model, utils |
+| Traits | `smithy-rules-engine` | The endpoint rules language and its traits | model, build, utils, jmespath, model-jmespath |
+| Traits | `smithy-waiters` | Waiter traits | model, jmespath, model-jmespath |
+| Traits | `smithy-mqtt-traits` | MQTT binding traits | utils, model |
+| Traits | `smithy-contract-traits` | Traits for declaring contracts on models | model-jmespath |
+| Traits | `smithy-openapi-traits` | Traits used when converting a model to OpenAPI | model |
+| Traits | `smithy-validation-model` | Validation shapes for Smithy server SDKs (`smithy.framework#ValidationException`) | cli |
+| Testing | `smithy-protocol-test-traits` | Protocol test traits (`@httpRequestTests`, `@httpResponseTests`) | model |
+| Testing | `smithy-smoke-test-traits` | Smoke test traits | model |
+| Testing | `smithy-aws-smoke-test-model` | Shapes AWS uses to model smoke tests | smoke-test-traits |
+| Testing | `smithy-protocol-tests` | Protocol tests for the Smithy HTTP protocols | protocol-test-traits, protocol-traits, validation-model, cli |
+| Testing | `smithy-aws-protocol-tests` | Protocol tests for the AWS HTTP protocols | aws-traits, protocol-test-traits, protocol-traits, validation-model, cli |
+| Testing | `smithy-rules-engine-tests` | Tests for the rules engine language and traits | rules-engine, model, utils, cli |
+| Testing | `smithy-jmespath-tests` | JMESPath compliance tests | jmespath, utils, and JUnit Jupiter (compile scope) |
+| Testing | `smithy-benchmark-models` | Models used for benchmarks | aws-traits, protocol-test-traits, protocol-traits, rules-engine, aws-endpoints, cli |
+| Conversions | `smithy-jsonschema` | Converts a Smithy model to JSON Schema | utils, model |
+| Conversions | `smithy-openapi` | Converts a Smithy model to OpenAPI | model, build, jsonschema, aws-traits, openapi-traits, protocol-traits |
+| Conversions | `smithy-aws-apigateway-openapi` | Converts the API Gateway traits when converting to OpenAPI 3 | aws-apigateway-traits, openapi |
+| Conversions | `smithy-aws-cloudformation` | Converts Smithy resources to CloudFormation resource schemas | build, jsonschema, aws-cloudformation-traits, aws-iam-traits, aws-traits |
+| Conversions | `smithy-docgen` | Generates API documentation from Smithy models | codegen-core, linters |
+| Analysis | `smithy-diff` | Finds differences between two models and flags backward-incompatible ones | utils, model |
+| Analysis | `smithy-linters` | Customizable linters declared in a model's metadata | model, utils |
+| Other | `smithy-agent-skills` | Agent Skill files packaged as a versioned artifact; no code | — |
+
+In sbt, a library is `"software.amazon.smithy" % "smithy-model" % "1.75.1"` ([build.sbt](../../build.sbt)). In Gradle it is `implementation("software.amazon.smithy:smithy-model:1.75.1")`, or `implementation(platform("software.amazon.smithy:smithy-bom:1.75.1"))` followed by unversioned artifacts.
 
 ## smithy-gradle-plugin
 
@@ -98,86 +205,6 @@ steps:
 It caches the CLI binary, and caches the Maven artifacts listed under `maven.dependencies` in `smithy-build.json`. That matters because the CLI downloads generator jars, such as `smithy-typescript-codegen` or `smithy-aws-traits`, from Maven on every build otherwise. The installed version is available as the `cli-version` output.
 
 It's the CI counterpart of smithy-gradle-plugin: projects that build with the plain CLI (smithy-ruby, smithy-php, or a model-only repository like this playground) use the action; Gradle projects use the plugin.
-
-## The language generators
-
-Each repository below holds a generator and the runtime its output depends on. None of them contains generated AWS clients; the AWS SDKs are built from them in separate repositories.
-
-### smithy-rs (Rust)
-
-[smithy-lang/smithy-rs](https://github.com/smithy-lang/smithy-rs) generates Rust clients, Rust servers, and the entire AWS SDK for Rust (`./gradlew :aws:sdk:assemble`).
-
-| | |
-|---|---|
-| Generator | Kotlin, run by Gradle (JDK 17). Plugins: `rust-client-codegen`, `rust-server-codegen`, `rust-server-codegen-python`, `rust-server-codegen-typescript` and `fuzz-harness`. |
-| Code layout | `codegen-core` is shared by `codegen-client` and `codegen-server`, and protocol generators live under `codegen-core/.../protocols`. `codegen-serde` generates `serde::Serialize` and `serde::Deserialize` implementations for generated types. `aws/codegen-aws-sdk` holds the AWS customizations. |
-| Runtime | Crates under `rust-runtime/`: `aws-smithy-runtime` and `aws-smithy-runtime-api` (the orchestrator), `aws-smithy-types`, `aws-smithy-schema`, the codecs `aws-smithy-json`, `aws-smithy-xml`, `aws-smithy-cbor` and `aws-smithy-query`, `aws-smithy-http`, `aws-smithy-http-client`, and `aws-smithy-http-server` for servers. AWS-only crates are under `aws/rust-runtime/`: `aws-sigv4`, `aws-config`, `aws-credential-types`, `aws-runtime`. |
-| Request lifecycle | An **orchestrator** ([design/src/client/orchestrator.md](https://github.com/smithy-lang/smithy-rs/blob/main/design/src/client/orchestrator.md)). Runtime plugins fill a `ConfigBag`, and interceptors run at each lifecycle stage. |
-
-Two things set it apart:
-
-- **It also generates servers for other languages.** The Python and TypeScript server plugins generate a Rust server with bindings (`aws-smithy-http-server-python`, `aws-smithy-http-server-typescript`), so a service can be written in Python or TypeScript while the HTTP handling, routing and validation run in Rust.
-- **Serialization has been generated code.** Each protocol generator writes Rust serializers. The new `aws-smithy-schema` crate (1.2.0) adds runtime schemas as `static` values built at compile time, "enabling protocol-agnostic serialization and deserialization": the same move other runtimes have made.
-
-### smithy-kotlin (Kotlin)
-
-[smithy-lang/smithy-kotlin](https://github.com/smithy-lang/smithy-kotlin) is the generator and runtime behind aws-sdk-kotlin.
-
-| | |
-|---|---|
-| Generator | Kotlin, plugin `kotlin-codegen`. `codegen/aws-codegen` holds the AWS-specific generation; `codegen/protocol-tests` generates the protocol tests. |
-| Runtime | Kotlin Multiplatform, with JVM, Linux, Windows (`mingw`) and POSIX targets under `runtime/runtime-core`. `runtime/serde` has `serde-json`, `serde-xml`, `serde-cbor` and `serde-form-url`. `runtime/protocol` has `aws-json-protocols`, `aws-xml-protocols`, `smithy-rpcv2-protocols` and `aws-protocol-core`, plus `http-client-engines` (default, OkHttp, OkHttp 4 and CRT). `runtime/auth` has `aws-signing-default` and `aws-signing-crt`. `runtime/observability` has OpenTelemetry, Micrometer and CloudWatch EMF providers. |
-
-### smithy-swift (Swift)
-
-[smithy-lang/smithy-swift](https://github.com/smithy-lang/smithy-swift) is the generator and runtime behind the AWS SDK for Swift. It has **two generators**:
-
-- `smithy-swift-codegen`: Kotlin, plugin `swift-codegen`, run by Gradle. It generates clients, operations and types.
-- `SmithyCodegenCLI` with the SwiftPM build plugin `SmithyCodeGeneratorPlugin`. This is a Swift-native generator that reads the model's JSON AST (named in a `swift-settings.json`) during `swift build`. It generates schemas, serializers, deserializers and a type registry.
-
-The runtime is split into API modules, which hold only protocols (Swift's interfaces), and implementation modules:
-
-| API modules | Implementations |
-|---|---|
-| `SmithyHTTPAPI`, `SmithyHTTPAuthAPI`, `SmithyIdentityAPI`, `SmithyRetriesAPI`, `SmithyWaitersAPI`, `SmithyChecksumsAPI`, `SmithyEventStreamsAPI`, `SmithyTelemetryAPI` | `ClientRuntime`, `Smithy`, `SmithyHTTPClient`, `SmithySwiftNIO`, `SmithyHTTPAuth`, `SmithyIdentity`, `SmithyRetries`, `SmithyChecksums`, `SmithyEventStreams` |
-
-Serialization sits in `SmithySerialization` and `SmithyReadWrite`. The codecs are `SmithyJSON`, `SmithyXML`, `SmithyCBOR` and `SmithyFormURL`, and the protocols are `SmithyAWSJSON`, `SmithyRestJSON1` and `SmithyRPCv2CBOR`.
-
-### smithy-typescript (TypeScript)
-
-[smithy-lang/smithy-typescript](https://github.com/smithy-lang/smithy-typescript) is the generator and runtime behind the AWS SDK for JavaScript v3 (aws-sdk-js-v3). It targets Node.js (version 20 or later), browsers and React Native.
-
-| | |
-|---|---|
-| Generator | Java. Plugins: `typescript-client-codegen`, `typescript-server-codegen`, `typescript-schema-ssdk-codegen`, and the unified `typescript-codegen`, which takes a `modes` setting. `typescript-ssdk-codegen` is deprecated. |
-| Runtime | About 60 npm packages under `packages/`, published as `@smithy/*`: `smithy-client`, `middleware-stack`, `middleware-serde`, `middleware-retry`, `middleware-endpoint`, `signature-v4`, `signature-v4a`, `node-http-handler`, `fetch-http-handler`, `util-endpoints`, `util-waiter`, and others. `@smithy/core` contains the schema system (`submodules/schema`, including `TypeRegistry` and `getSchemaSerdePlugin`), shape serializers (`submodules/serde`), the protocol base classes (`HttpProtocol`, `HttpBindingProtocol`, `RpcProtocol`, `AbstractRpcV2Protocol`), and the `rpcv2Cbor` and `rpcv2Json` protocols with their codecs. |
-
-The AWS protocol classes (awsJson, restJson1, restXml, awsQuery) aren't in this repository. They belong to the AWS SDK, which builds them on these base classes.
-
-### smithy-python (Python)
-
-[smithy-lang/smithy-python](https://github.com/smithy-lang/smithy-python) (default branch `develop`) is an early-stage generator and runtime for synchronous and asynchronous Python clients. The README says all interfaces may change.
-
-| | |
-|---|---|
-| Generators | The authoritative one is Java, under `codegen/`, with plugins `python-client-codegen` and `python-type-codegen`. The core generator supports `restJson1`, `rpcv2Cbor` and `rpcv2Json`; `codegen/aws/core` adds `awsJson1_0`, `awsJson1_1`, `awsQuery`, `ec2Query` and `restXml`. `packages/smithy-python` is an experimental Python-native CLI (`smithy-python generate client` or `generate types`) that reads the JSON AST from `--model` or stdin. |
-| Runtime | `packages/smithy-core` holds schemas, codecs and serializer interfaces, the client pipeline, interceptors, retries, identity, auth, and the endpoint rules engine; `aio/` holds the async variants. `smithy-json`, `smithy-cbor` and `smithy-xml` are the codecs. The other packages are `smithy-http`, `smithy-aws-core`, `smithy-aws-event-stream`, `smithy-aws-checksums` and `aws-sdk-signers`. |
-
-### smithy-ruby (Ruby)
-
-[smithy-lang/smithy-ruby](https://github.com/smithy-lang/smithy-ruby) is being rewritten as a **Ruby-native generator**. The previous Java-based generator is on the `caffeinated` branch. The `smithy` gem provides a `smithy-ruby` executable, and `smithy-build` calls it through the built-in `run::` plugin:
-
-```json
-"plugins": {
-  "run::smithy-ruby": {
-    "command": ["smithy-ruby", "smith", "client", "--gem-name=weather", "--gem-version=1.0.0", "--destination-root=..."]
-  }
-}
-```
-
-The [`run` plugin](https://github.com/smithy-lang/smithy/blob/main/smithy-build/src/main/java/software/amazon/smithy/build/plugins/RunPlugin.java) starts the command, writes the projected model to its standard input, and sets `SMITHY_ROOT_DIR`, `SMITHY_PLUGIN_DIR`, `SMITHY_PROJECTION_NAME` and related variables. So a generator in any language can join a `smithy-build` run without being a Java plugin.
-
-Within the gem, `welds` play the role of integrations. The runtime gems are `smithy-client`, `smithy-schema`, `smithy-json`, `smithy-xml`, `smithy-cbor` and `smithy-server`. Ruby 3.1 or later and JRuby are supported.
 
 ### smithy-php and its nine packages
 
@@ -245,21 +272,3 @@ As a graph, where each arrow points at a package's main dependency and each box 
 The [protocol stack](protocol-stack.md) page explains each layer.
 
 The [pet-store example](https://github.com/smithy-lang/smithy-php/tree/main/examples/pet-store) generates a client with `composer generate`, runs a local `rpcv2Cbor` server with `composer serve`, and calls it with `composer demo`.
-
-## The generators side by side
-
-| Repository | Generator language | How smithy-build reaches it | Main plugin or command | Runtime packaging | AWS SDK built on it |
-|---|---|---|---|---|---|
-| smithy-go | Java | JVM plugin | `go-codegen` | Go modules | aws-sdk-go-v2 |
-| smithy-java | Java | JVM plugin | `java-codegen` | Maven artifacts | (separate aws-sdk-java-v2) |
-| smithy-rs | Kotlin | JVM plugin | `rust-client-codegen`, `rust-server-codegen` | Crates | AWS SDK for Rust |
-| smithy-kotlin | Kotlin | JVM plugin | `kotlin-codegen` | Kotlin Multiplatform artifacts | aws-sdk-kotlin |
-| smithy-swift | Kotlin + Swift | JVM plugin, plus a SwiftPM build plugin | `swift-codegen`, `SmithyCodegenCLI` | Swift packages | AWS SDK for Swift |
-| smithy-typescript | Java | JVM plugin | `typescript-client-codegen` | `@smithy/*` npm packages | aws-sdk-js-v3 |
-| smithy-python | Java (+ experimental Python) | JVM plugin, or the JSON AST | `python-client-codegen`, `smithy-python` | Python packages | AWS SDK for Python v4 (aws-sdk-python, Developer Preview) |
-| smithy-ruby | Ruby | `run::` plugin (model on stdin) | `smithy-ruby smith client` | Gems | none yet |
-| smithy-php | PHP | JSON AST from the `model` plugin | `smithy-php-codegen` | Nine Composer packages | none yet |
-
-The last column names an AWS SDK only where the generator repository, or the SDK's own build, shows the link. "None yet" means neither does. aws-sdk-ruby and aws-sdk-php aren't built with smithy-ruby or smithy-php: they read C2J models (see [where SDKs keep their models](models.md#generator-repositories-and-sdk-repositories)).
-
-Next: [the protocol stack](protocol-stack.md).
