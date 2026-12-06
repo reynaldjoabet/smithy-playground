@@ -48,16 +48,17 @@ final class ForyJsonCodec(
     */
   private[fory] val rules: JsonCodec = new JsonCodec(settings)
 
-  def serialize(write: ShapeWriter => Unit): Array[Byte] =
-    foryJson.writeUtf8(w => write(ForyShapeWriter.root(w, this)))
+  def serialize(writeShape: ShapeWriter => Unit): Array[Byte] =
+    foryJson.writeUtf8(w => writeShape(ForyShapeWriter.root(w, this)))
 
   /**
     * Reads a body as it streams; an empty body reads as `{}`. Trailing content after the value is
     * an error.
     */
-  def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A = {
+  def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A = {
     val body = if (bytes.isEmpty) ForyJsonCodec.EmptyObject else bytes
-    try foryJson.readUtf8(body, 0, body.length, r => new ForyShapeReader(r, this).readRoot(read))
+    try
+      foryJson.readUtf8(body, 0, body.length, r => new ForyShapeReader(r, this).readRoot(readShape))
     catch {
       case e: ForyJsonException =>
         throw new SerializationException(s"Invalid JSON body: ${e.getMessage}", e)
@@ -270,8 +271,8 @@ private final class ForyShapeReader(r: Utf8JsonReader, codec: ForyJsonCodec) ext
     * Runs `read` on the whole document, then skips the root if `read` didn't read it, as fory-json
     * then checks that nothing follows.
     */
-  def readRoot[A](read: ShapeReader => A): A = {
-    val value = read(this)
+  def readRoot[A](readShape: ShapeReader => A): A = {
+    val value = readShape(this)
     if (!consumed) r.skipValue()
     value
   }

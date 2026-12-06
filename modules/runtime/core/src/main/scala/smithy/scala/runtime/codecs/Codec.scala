@@ -45,12 +45,12 @@ trait Codec {
   /**
     * Runs `write` against a writer for this format and returns the bytes.
     */
-  def serialize(write: ShapeWriter => Unit): Array[Byte]
+  def serialize(writeShape: ShapeWriter => Unit): Array[Byte]
 
   /**
     * Reads `bytes` with `read`, given a reader positioned on the whole document.
     */
-  def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A
+  def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A
 
 }
 
@@ -65,10 +65,10 @@ final class CodecNotImplemented(codec: String, mediaType: String)
   */
 abstract class PlannedCodec(name: String) extends Codec {
 
-  final def serialize(write: ShapeWriter => Unit): Array[Byte] =
+  final def serialize(writeShape: ShapeWriter => Unit): Array[Byte] =
     throw new CodecNotImplemented(name, mediaType)
 
-  final def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A =
+  final def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A =
     throw new CodecNotImplemented(name, mediaType)
 
 }

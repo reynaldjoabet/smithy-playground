@@ -35,17 +35,17 @@ final class AvroSchemaCodec extends Codec {
 
   val mediaType: String = "application/avro"
 
-  def serialize(write: ShapeWriter => Unit): Array[Byte] = {
+  def serialize(writeShape: ShapeWriter => Unit): Array[Byte] = {
     val out = new ByteArrayOutputStream()
     val enc = EncoderFactory.get().binaryEncoder(out, null)
-    write(new AvroShapeWriter(enc, new AvroValueSlot(nullable = false, inCollection = false)))
+    writeShape(new AvroShapeWriter(enc, new AvroValueSlot(nullable = false, inCollection = false)))
     enc.flush()
     out.toByteArray
   }
 
-  def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A = {
+  def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A = {
     val dec = DecoderFactory.get().binaryDecoder(bytes, null)
-    try read(new AvroShapeReader(dec, nullable = false))
+    try readShape(new AvroShapeReader(dec, nullable = false))
     catch {
       case e: IOException          => throw new SerializationException(s"Invalid Avro body: $e", e)
       case e: AvroRuntimeException => throw new SerializationException(s"Invalid Avro body: $e", e)

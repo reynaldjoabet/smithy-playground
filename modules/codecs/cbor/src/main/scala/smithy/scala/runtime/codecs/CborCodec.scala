@@ -39,10 +39,10 @@ final class CborCodec extends TreeCodec {
     .enable(CBORReadFeature.DECODE_USING_STANDARD_NEGATIVE_BIGINT_ENCODING)
     .build()
 
-  def serialize(write: ShapeWriter => Unit): Array[Byte] = {
+  def serialize(writeShape: ShapeWriter => Unit): Array[Byte] = {
     val out = new ByteArrayBuilder()
     val gen = mapper.createGenerator(out).asInstanceOf[CBORGenerator]
-    try write(CborShapeWriter.root(gen))
+    try writeShape(CborShapeWriter.root(gen))
     finally gen.close()
     out.toByteArray
   }
@@ -50,11 +50,11 @@ final class CborCodec extends TreeCodec {
   /**
     * Reads a body as it streams; an empty body reads as an empty map.
     */
-  def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A = {
+  def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A = {
     val parser = mapper.createParser(if (bytes.isEmpty) CborCodec.EmptyMap else bytes)
     try {
       parser.nextToken(): Unit
-      read(new CborShapeReader(parser))
+      readShape(new CborShapeReader(parser))
     } catch {
       case e: JacksonException =>
         throw new SerializationException(s"Invalid CBOR body: ${e.getOriginalMessage}", e)

@@ -41,13 +41,13 @@ final class XmlCodec(val settings: XmlSettings = XmlSettings()) extends Codec {
 
   val mediaType: String = "application/xml"
 
-  def serialize(write: ShapeWriter => Unit): Array[Byte] =
+  def serialize(writeShape: ShapeWriter => Unit): Array[Byte] =
     throw new CodecNotImplemented("XmlCodec writing (restXml needs it)", mediaType)
 
   /**
     * Reads the root element as the shape.
     */
-  def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A = read(
+  def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A = readShape(
     XmlCodec.reader(XmlCodec.parse(bytes))
   )
 

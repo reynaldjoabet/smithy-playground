@@ -71,16 +71,16 @@ class ForyVsJacksonSpec extends munit.FunSuite {
 
   private def m(name: String): Schema = all.members.find(_.memberName == name).get
 
-  private def writePoint(w: ShapeWriter, schema: Schema, x: Int, label: String): Unit =
-    w.writeStruct(schema) { s =>
+  private def writePoint(writer: ShapeWriter, schema: Schema, x: Int, label: String): Unit =
+    writer.writeStruct(schema) { s =>
       s.writeInteger(point.members(0), x); s.writeString(point.members(1), label)
     }
 
   /**
     * Every value of `All`, with the awkward ones: escapes, non-ASCII, extremes, sub-second time.
     */
-  private def writeAll(w: ShapeWriter): Unit =
-    w.writeStruct(all) { s =>
+  private def writeAll(writer: ShapeWriter): Unit =
+    writer.writeStruct(all) { s =>
       s.writeBoolean(m("bool"), true)
       s.writeByte(m("byte"), -128)
       s.writeShort(m("short"), 32767)
@@ -116,7 +116,7 @@ class ForyVsJacksonSpec extends munit.FunSuite {
   /**
     * Reads `All` back into plain values, so two readings compare with `==`.
     */
-  private def readAll(r: ShapeReader): Map[String, Any] = {
+  private def readAll(reader: ShapeReader): Map[String, Any] = {
     def readPoint(pr: ShapeReader): (Int, String) = {
       var x = 0; var label = ""
       pr.readStruct(point)((pm, v) =>
@@ -129,7 +129,7 @@ class ForyVsJacksonSpec extends munit.FunSuite {
       b.result()
     }
     val out = Map.newBuilder[String, Any]
-    r.readStruct(all) { (mem, v) =>
+    reader.readStruct(all) { (mem, v) =>
       out += mem.memberName -> (mem.memberName match {
         case "bool"                   => v.readBoolean(mem)
         case "byte"                   => v.readByte(mem)

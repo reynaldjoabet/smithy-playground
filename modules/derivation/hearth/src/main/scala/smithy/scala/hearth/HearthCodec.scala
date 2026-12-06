@@ -83,8 +83,8 @@ private final class DerivedCodec[A](
     absentFn: () => Option[A]
 ) extends SchemaCodec[A] {
 
-  def write(w: ShapeWriter, s: Schema, value: A): Unit = writeFn(w, s, value)
-  def read(r: ShapeReader, s: Schema): A               = readFn(r, s)
-  override lazy val absent: Option[A]                  = absentFn()
+  def write(writer: ShapeWriter, s: Schema, value: A): Unit = writeFn(writer, s, value)
+  def read(reader: ShapeReader, s: Schema): A               = readFn(reader, s)
+  override lazy val absent: Option[A]                       = absentFn()
 
 }

@@ -29,22 +29,24 @@ abstract class DynamicValueCodec(name: String) extends Codec {
   /**
     * Runs `write` and returns what it wrote as a `DynamicValue`, before any format is involved.
     */
-  final def toDynamicValue(write: ShapeWriter => Unit): DynamicValue = {
+  final def toDynamicValue(writeShape: ShapeWriter => Unit): DynamicValue = {
     var result: DynamicValue = DynamicValue.Null
-    write(new DynamicValueWriter((_, value) => result = value))
+    writeShape(new DynamicValueWriter((_, value) => result = value))
     result
   }
 
   /**
     * Reads a `DynamicValue` with `read`, as [[deserialize]] does after decoding.
     */
-  final def fromDynamicValue[A](value: DynamicValue)(read: ShapeReader => A): A = read(
+  final def fromDynamicValue[A](value: DynamicValue)(readShape: ShapeReader => A): A = readShape(
     new DynamicValueReader(value)
   )
 
-  final def serialize(write: ShapeWriter => Unit): Array[Byte] = encode(toDynamicValue(write))
+  final def serialize(writeShape: ShapeWriter => Unit): Array[Byte] = encode(
+    toDynamicValue(writeShape)
+  )
 
-  final def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A = {
+  final def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A = {
     val value =
       try decode(bytes)
       catch {
@@ -52,7 +54,7 @@ abstract class DynamicValueCodec(name: String) extends Codec {
           throw new SerializationException(s"Invalid $name body: ${e.getMessage}", e)
       }
     value match {
-      case Right(v) => fromDynamicValue(v)(read)
+      case Right(v) => fromDynamicValue(v)(readShape)
       case Left(e)  => throw new SerializationException(s"Invalid $name body: ${e.message}", e)
     }
   }

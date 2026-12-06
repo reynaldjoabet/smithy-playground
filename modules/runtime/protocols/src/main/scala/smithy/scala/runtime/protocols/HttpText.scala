@@ -81,9 +81,9 @@ private[runtime] object HttpText {
   /**
     * A header's texts; `None` when nothing was written (a null), `Some(empty)` for an empty list.
     */
-  def collectHeader(write: ShapeWriter => Unit): Option[Vector[Text]] = {
+  def collectHeader(writeShape: ShapeWriter => Unit): Option[Vector[Text]] = {
     val c = new HttpTextWriter(Location.Header)
-    write(c)
+    writeShape(c)
     if (c.texts.isEmpty && !c.sawList) None else Some(c.texts.toVector)
   }
 

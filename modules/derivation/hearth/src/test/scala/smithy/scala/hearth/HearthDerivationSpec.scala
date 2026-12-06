@@ -114,11 +114,11 @@ object HearthDerivationSpec {
     */
   given ShapeCodec[Celsius] with {
 
-    def write(w: ShapeWriter, s: Schema, value: Celsius): Unit =
-      w.writeString(s, s"${value.degrees}C")
+    def write(writer: ShapeWriter, s: Schema, value: Celsius): Unit =
+      writer.writeString(s, s"${value.degrees}C")
 
-    def read(r: ShapeReader, s: Schema): Celsius = Celsius(
-      r.readString(s).stripSuffix("C").toDouble
+    def read(reader: ShapeReader, s: Schema): Celsius = Celsius(
+      reader.readString(s).stripSuffix("C").toDouble
     )
 
   }
@@ -175,19 +175,21 @@ object HearthDerivationSpec {
 
     given asText: ShapeCodec[Kelvin] with {
 
-      def write(w: ShapeWriter, s: Schema, value: Kelvin): Unit =
-        w.writeString(s, s"${value.degrees}K")
+      def write(writer: ShapeWriter, s: Schema, value: Kelvin): Unit =
+        writer.writeString(s, s"${value.degrees}K")
 
-      def read(r: ShapeReader, s: Schema): Kelvin = Kelvin(
-        r.readString(s).stripSuffix("K").toDouble
+      def read(reader: ShapeReader, s: Schema): Kelvin = Kelvin(
+        reader.readString(s).stripSuffix("K").toDouble
       )
 
     }
 
     given asNumber: ShapeCodec[Kelvin] with {
 
-      def write(w: ShapeWriter, s: Schema, value: Kelvin): Unit = w.writeDouble(s, value.degrees)
-      def read(r: ShapeReader, s: Schema): Kelvin               = Kelvin(r.readDouble(s))
+      def write(writer: ShapeWriter, s: Schema, value: Kelvin): Unit =
+        writer.writeDouble(s, value.degrees)
+
+      def read(reader: ShapeReader, s: Schema): Kelvin = Kelvin(reader.readDouble(s))
 
     }
 

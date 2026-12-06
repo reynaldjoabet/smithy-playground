@@ -44,16 +44,16 @@ final class FormUrlCodec(val settings: FormUrlSettings = FormUrlSettings()) exte
   /**
     * The parameters, in the order they're written.
     */
-  def params(write: ShapeWriter => Unit): Vector[(String, String)] = {
+  def params(writeShape: ShapeWriter => Unit): Vector[(String, String)] = {
     val out = ArrayBuffer.empty[(String, String)]
-    write(new FormWriter(out, "", inStruct = false))
+    writeShape(new FormWriter(out, "", inStruct = false))
     out.toVector
   }
 
-  def serialize(write: ShapeWriter => Unit): Array[Byte] =
-    FormUrlCodec.encode(params(write)).getBytes(UTF_8)
+  def serialize(writeShape: ShapeWriter => Unit): Array[Byte] =
+    FormUrlCodec.encode(params(writeShape)).getBytes(UTF_8)
 
-  def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A =
+  def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A =
     throw new UnsupportedOperationException(
       "FormUrlCodec only writes: query protocols answer in XML"
     )

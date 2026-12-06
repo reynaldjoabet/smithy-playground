@@ -55,10 +55,10 @@ final class JsonCodec(val settings: JsonSettings) extends TreeCodec {
 
   private val mapper = JsonMapper.builder().build()
 
-  def serialize(write: ShapeWriter => Unit): Array[Byte] = {
+  def serialize(writeShape: ShapeWriter => Unit): Array[Byte] = {
     val out = new ByteArrayBuilder()
     val gen = mapper.createGenerator(out)
-    try write(JsonShapeWriter.root(gen, this))
+    try writeShape(JsonShapeWriter.root(gen, this))
     finally gen.close()
     out.toByteArray
   }
@@ -66,12 +66,12 @@ final class JsonCodec(val settings: JsonSettings) extends TreeCodec {
   /**
     * Reads a body as it streams; an empty body reads as `{}`. Content after the value is an error.
     */
-  def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A = {
+  def deserialize[A](bytes: Array[Byte])(readShape: ShapeReader => A): A = {
     val parser = mapper.createParser(if (bytes.isEmpty) JsonCodec.EmptyObject else bytes)
     try {
       parser.nextToken(): Unit
-      val value = read(new JsonShapeReader(parser, this))
-      parser.skipChildren(): Unit // the root, if `read` didn't read it
+      val value = readShape(new JsonShapeReader(parser, this))
+      parser.skipChildren(): Unit // the root, if `readShape` didn't read it
       if (parser.nextToken() ne null)
         throw new SerializationException("Invalid JSON body: trailing content after the value")
       value
