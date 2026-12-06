@@ -1,5 +1,5 @@
 package smithy.scala.runtime
-package fory
+package codecs
 
 import java.math.BigDecimal as JBigDecimal
 import java.nio.charset.StandardCharsets
@@ -11,7 +11,6 @@ import org.apache.fory.json.reader.Utf8JsonReader
 import org.apache.fory.json.writer.Utf8JsonWriter
 import org.apache.fory.json.ForyJson
 import org.apache.fory.json.ForyJsonException
-import smithy.scala.runtime.codecs.*
 import tools.jackson.databind.JsonNode
 
 /**
@@ -46,7 +45,7 @@ final class ForyJsonCodec(
     * The Jackson codec with the same settings: field names, timestamp formats and [[readTree]] come
     * from it.
     */
-  private[fory] val rules: JsonCodec = new JsonCodec(settings)
+  private[codecs] val rules: JsonCodec = new JsonCodec(settings)
 
   def serialize(writeShape: ShapeWriter => Unit): Array[Byte] =
     foryJson.writeUtf8(w => writeShape(ForyShapeWriter.root(w, this)))

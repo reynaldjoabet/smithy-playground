@@ -58,7 +58,7 @@ object Payloads {
   def codec(name: String): Codec = name match {
     case "jackson"   => new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = false))
     case "fory-json" =>
-      new smithy.scala.runtime.fory.ForyJsonCodec(
+      new smithy.scala.runtime.codecs.ForyJsonCodec(
         JsonSettings(useJsonName = false, useTimestampFormat = false)
       )
     case "zio-json"    => new ZioBlocksJsonCodec

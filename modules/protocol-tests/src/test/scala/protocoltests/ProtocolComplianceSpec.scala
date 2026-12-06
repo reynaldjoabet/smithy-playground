@@ -64,7 +64,7 @@ class ProtocolComplianceSpec extends munit.FunSuite {
       restjson.RestJsonProtocolClient.service,
       restjson.RestJsonProtocolClient.Operations,
       "protocoltests.restjson",
-      json = smithy.scala.runtime.fory.ForyJsonCodec.engine,
+      json = smithy.scala.runtime.codecs.ForyJsonCodec.engine,
       engine = " (fory-json)"
     ),
     Suite(

@@ -19,7 +19,6 @@ modules/
   codecs/<format>       codec<Format>  runtime.codecs      one module per format: json, cbor, xml,
                                                            form-url, avro, zio-blocks, fory,
                                                            protobuf (no sources yet)
-                                                           (fory's package is runtime.fory)
   derivation/hearth     hearth         hearth              Hearth derivation (depends on core only)
   traits                traits         traits              JSON-RPC and FAPI traits and validators
   codegen               codegen        codegen             the generator
@@ -48,7 +47,7 @@ src/, model/            root           (package example)   the examples: generat
 | `codecFormUrl` | [modules/codecs/form-url](../../modules/codecs/form-url) | `FormUrlCodec`, for awsQuery requests | core |
 | `codecAvro` | [modules/codecs/avro](../../modules/codecs/avro) | `AvroSchemaCodec` and `AvroSchemas`, on Apache Avro | codecJson (documents are JSON text) |
 | `codecZioBlocks` | [modules/codecs/zio-blocks](../../modules/codecs/zio-blocks) | The [extra formats](#other-formats-through-zio-blocks) through a ZIO Blocks `DynamicValue` | core |
-| `codecFory` | [modules/codecs/fory](../../modules/codecs/fory) | `ForyJsonCodec`: Smithy JSON on Apache Fory's engine (package `smithy.scala.runtime.fory`) | codecJson |
+| `codecFory` | [modules/codecs/fory](../../modules/codecs/fory) | `ForyJsonCodec`: Smithy JSON on Apache Fory's engine | codecJson |
 | `codecProtobuf` | `modules/codecs/protobuf` (no sources yet) | Reserved for `ProtobufCodec`, the gRPC design in [protobuf.md](protobuf.md); brings in `protobuf-java` | core |
 
 **Derivation, traits and the generator**
@@ -1311,7 +1310,7 @@ ZIO Blocks JSON is 36 bytes larger than Jackson on the small payload. Its three 
 
 ### A second JSON engine: Fory
 
-[`ForyJsonCodec`](../../modules/codecs/fory/src/main/scala/smithy/scala/runtime/fory/ForyJsonCodec.scala) writes and reads Smithy JSON with Apache Fory's JSON library (`org.apache.fory:fory-json`) instead of Jackson: the same format and rules as `JsonCodec`, with a different engine. It's in its own module, `modules/codecs/fory`, so the runtime doesn't depend on Fory. [Smithy and Apache Fory](fory.md) sets this beside the other ways Fory could be used here, including a protocol with Fory's binary on the wire.
+[`ForyJsonCodec`](../../modules/codecs/fory/src/main/scala/smithy/scala/runtime/codecs/ForyJsonCodec.scala) writes and reads Smithy JSON with Apache Fory's JSON library (`org.apache.fory:fory-json`) instead of Jackson: the same format and rules as `JsonCodec`, with a different engine. It's in its own module, `modules/codecs/fory`, so the runtime doesn't depend on Fory. [Smithy and Apache Fory](fory.md) sets this beside the other ways Fory could be used here, including a protocol with Fory's binary on the wire.
 
 fory-json converts between JVM objects and JSON, and the JSON is itself the bytes. It works at three levels:
 
@@ -1338,7 +1337,7 @@ writeStruct, writeString("city", "Oslo"), writeInteger("high", 4)      ← Shape
 The JSON protocols take their engine as a parameter, a `JsonEngine` (protocol settings to codec), with Jackson as the default:
 
 ```scala
-import smithy.scala.runtime.fory.ForyJsonCodec
+import smithy.scala.runtime.codecs.ForyJsonCodec
 
 val protocol = ClientProtocol.forService(WeatherClient.service, ForyJsonCodec.engine)
 ```
@@ -1349,7 +1348,7 @@ Two things differ from `JsonCodec` inside:
 
 `readTree`, which protocols use to find an error's code before they know its shape, stays on Jackson: it returns Jackson's `JsonNode`.
 
-The tests, in [modules/codecs/fory](../../modules/codecs/fory/src/test/scala/smithy/scala/runtime/fory):
+The tests, in [modules/codecs/fory](../../modules/codecs/fory/src/test/scala/smithy/scala/runtime/codecs):
 - **One suite, both engines:** `JsonEngineSuite` runs the same 16 cases against Jackson and fory-json (skipping, whitespace, empty containers, wrong types, overflow, invalid JSON, documents, timestamps, blobs, non-finite numbers), so any difference fails.
 - **Byte for byte:** `ForyVsJacksonSpec` writes a shape with every Smithy type (escapes, non-ASCII, extremes, all three timestamp formats, sparse lists, nested maps) with both engines, under both protocol settings. The bytes are identical, and each engine reads the other's output, and a pretty-printed copy, into the same values.
 - **Smithy's compliance suite:** `ProtocolComplianceSpec` runs the restJson1 cases a second time with `ForyJsonCodec.engine`. All 240 pass; the 4 skipped are the same features skipped for Jackson (`@httpChecksumRequired`, `@requestCompression`).

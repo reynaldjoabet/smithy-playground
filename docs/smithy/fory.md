@@ -4,7 +4,7 @@ Three ways Smithy and [Apache Fory](https://fory.apache.org/) could be used toge
 
 ## 1. Codec: Fory as the JSON engine (implemented)
 
-This is [`ForyJsonCodec`](../../modules/codecs/fory/src/main/scala/smithy/scala/runtime/fory/ForyJsonCodec.scala): the existing protocols (`awsJson1_0`, `restJson1`, `rpcv2Json`) and the same JSON on the wire, with `fory-json` doing the byte-level work instead of Jackson.
+This is [`ForyJsonCodec`](../../modules/codecs/fory/src/main/scala/smithy/scala/runtime/codecs/ForyJsonCodec.scala): the existing protocols (`awsJson1_0`, `restJson1`, `rpcv2Json`) and the same JSON on the wire, with `fory-json` doing the byte-level work instead of Jackson.
 
 How it works, how it's tested, and why it uses `fory-json` and not `fory-json-scala`, is in [A second JSON engine: Fory](scala-client.md#a-second-json-engine-fory).
 

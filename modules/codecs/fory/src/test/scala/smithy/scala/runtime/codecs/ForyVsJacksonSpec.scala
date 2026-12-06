@@ -1,10 +1,8 @@
 package smithy.scala.runtime
-package fory
+package codecs
 
 import java.nio.charset.StandardCharsets.UTF_8
 import java.time.Instant
-
-import smithy.scala.runtime.codecs.*
 
 /**
   * The two engines on one shape that uses every Smithy type: both must write the same bytes, and
