@@ -6,10 +6,6 @@ import java.nio.file.Paths
 
 import scala.jdk.CollectionConverters.*
 
-import software.amazon.smithy.build.FileManifest
-import software.amazon.smithy.build.PluginContext
-import software.amazon.smithy.build.SmithyBuildException
-import software.amazon.smithy.build.SmithyBuildPlugin
 import software.amazon.smithy.model.shapes.ShapeId
 
 /**
@@ -55,50 +51,5 @@ object Main {
       try paths.iterator().asScala.toList.reverse.foreach(Files.delete)
       finally paths.close()
     }
-
-}
-
-/**
-  * The same generator as a smithy-build plugin, found through `ServiceLoader`:
-  *
-  * {{{
-  * "plugins": {
-  *   "scala-client-codegen": { "service": "com.amazonaws.sqs#AmazonSQS", "package": "example.sqs", "derivation": "mirror" }
-  * }
-  * }}}
-  */
-final class ScalaClientCodegenPlugin extends SmithyBuildPlugin {
-
-  override def getName: String = "scala-client-codegen"
-
-  override def execute(context: PluginContext): Unit = {
-    val settings   = context.getSettings
-    val service    = ShapeId.from(settings.expectStringMember("service").getValue)
-    val pkg        = settings.expectStringMember("package").getValue
-    val derivation = settings
-      .getStringMember("derivation")
-      .map(n => Derivation.parse(n.getValue))
-      .orElse(Derivation.Hearth)
-    val manifest: FileManifest = context.getFileManifest
-    ScalaClientGenerator.generate(context.getModel, service, pkg, derivation).foreach { (rel, src) =>
-      manifest.writeFile(rel, src): Unit
-    }
-  }
-
-}
-
-/**
-  * Placeholder for a Scala server generator, registered as `scala-server-codegen` so smithy-build
-  * finds it next to the client plugin. There is no server generator yet: running it fails with a
-  * clear error instead of smithy-build reporting an unknown plugin.
-  */
-final class ScalaServerCodegenPlugin extends SmithyBuildPlugin {
-
-  override def getName: String = "scala-server-codegen"
-
-  override def execute(context: PluginContext): Unit =
-    throw new SmithyBuildException(
-      "scala-server-codegen: server generation is not implemented yet; use scala-client-codegen for clients"
-    )
 
 }
