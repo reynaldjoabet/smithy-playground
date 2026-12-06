@@ -448,8 +448,9 @@ object CredentialsProvider {
             clock
           )
         case _ if p.contains("sso_session") || p.contains("sso_start_url") => sso(name, p)
-        case _ if p.contains("credential_process")                         => process(p("credential_process"), name)
-        case _                                                             => static(p, name)
+        case _ if p.contains("credential_process")                         =>
+          credentialProcess(p("credential_process"), name)
+        case _ => static(p, name)
       }
     }
 
@@ -549,7 +550,7 @@ object CredentialsProvider {
     * Runs `command` through the shell and reads the JSON it prints: `Version` 1, `AccessKeyId`,
     * `SecretAccessKey`, and optional `SessionToken` and `Expiration`.
     */
-  def process(
+  def credentialProcess(
       command: String,
       profileName: String = "credential_process",
       timeout: Duration = Duration.ofMinutes(1)

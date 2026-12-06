@@ -308,32 +308,34 @@ private final class RequestBindings(protocol: HttpBindingProtocol, codec: Codec)
     def writeStruct(schema: Schema)(members: ShapeWriter => Unit): Unit = members(router)
   }
 
-  private def route(m: Schema, write: ShapeWriter => Unit): Unit =
-    protocol.requestBinding(m) match {
-      case Binding.Body         => body += write
+  private def route(member: Schema, writeShape: ShapeWriter => Unit): Unit =
+    protocol.requestBinding(member) match {
+      case Binding.Body         => body += writeShape
       case Binding.ResponseCode => ()
       case Binding.Label        =>
         HttpText
-          .collect(HttpText.Location.Label, write)
+          .collect(HttpText.Location.Label, writeShape)
           .headOption
-          .foreach(t => labels(m.memberName) = t.text)
+          .foreach(t => labels(member.memberName) = t.text)
       case Binding.Query(name) =>
-        HttpText.collect(HttpText.Location.Query, write).foreach(t => query += name -> t.text)
+        HttpText.collect(HttpText.Location.Query, writeShape).foreach(t => query += name -> t.text)
       case Binding.Header(name) =>
         // An empty list is still sent, as an empty header; only an absent member isn't.
         HttpText
-          .collectHeader(write)
+          .collectHeader(writeShape)
           .foreach(texts => headers += name -> HttpText.headerList(texts))
       case Binding.QueryParams =>
-        write(HttpText.mapCollector(HttpText.Location.Query, (k, t) => queryParams += k -> t.text))
+        writeShape(
+          HttpText.mapCollector(HttpText.Location.Query, (k, t) => queryParams += k -> t.text)
+        )
       case Binding.PrefixHeaders(prefix) =>
-        write(
+        writeShape(
           HttpText.mapCollector(
             HttpText.Location.Header,
             (k, t) => prefixHeaders += (prefix + k) -> t.text
           )
         )
-      case Binding.Payload => write(payloadWriter)
+      case Binding.Payload => writeShape(payloadWriter)
     }
 
   private val router: ShapeWriter = new ShapeWriter {

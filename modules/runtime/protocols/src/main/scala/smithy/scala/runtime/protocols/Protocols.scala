@@ -32,7 +32,7 @@ private[runtime] object ErrorResponses {
     *   the sanitized error code, if the response carried one
     * @param message
     *   the `message` / `Message` field of the body, for errors the operation doesn't model
-    * @param read
+    * @param readError
     *   reads a modelled error from the response
     * @param lookup
     *   finds the error for a code; protocols with codes of their own (awsQuery's `@awsQueryError`)
@@ -47,13 +47,13 @@ private[runtime] object ErrorResponses {
       message: => String,
       lookup: Option[String => Option[ErrorType]] = None,
       requestId: Option[String] = None
-  )(read: ErrorType => ServiceException): ServiceException = {
+  )(readError: ErrorType => ServiceException): ServiceException = {
     val find  = lookup.getOrElse((c: String) => operation.errors.find(c))
     val found = code
       .flatMap(find)
       .orElse(if (code.isEmpty) operation.errors.findByStatus(response.status) else None)
     val error = found match {
-      case Some(t) => read(t)
+      case Some(t) => readError(t)
       case None    =>
         new UnknownServiceException(
           code.getOrElse(s"Http${response.status}"),
@@ -195,7 +195,7 @@ object HostPrefix {
   * What the RPC protocols share: a body in one format (JSON or CBOR), and an error code to find
   * inside it.
   */
-abstract class RpcProtocolBase(protected val codec: TreeCodec) extends ClientProtocol {
+abstract class RpcProtocol(protected val codec: TreeCodec) extends ClientProtocol {
 
   protected def body[I, O](operation: Operation[I, O], input: I): Array[Byte] =
     codec.serialize(w => operation.writeInput(w, input))
@@ -243,7 +243,7 @@ final class AwsJsonProtocol(
     service: ServiceInfo,
     protocol: ProtocolInfo.AwsJson1_0.type | ProtocolInfo.AwsJson1_1.type,
     json: JsonEngine = JsonEngine.Jackson
-) extends RpcProtocolBase(
+) extends RpcProtocol(
       json.codec(JsonSettings(useJsonName = false, useTimestampFormat = true))
     ) {
 
@@ -277,7 +277,7 @@ final class AwsJsonProtocol(
   * `rpcv2Json` sends JSON, `rpcv2Cbor` CBOR.
   */
 abstract class RpcV2Protocol(service: ServiceInfo, codec: TreeCodec, smithyProtocol: String)
-    extends RpcProtocolBase(codec) {
+    extends RpcProtocol(codec) {
 
   def createRequest[I, O](operation: Operation[I, O], input: I, endpoint: URI): HttpRequest = {
     val unitInput = operation.inputSchema.id == Prelude.Unit.id

@@ -72,19 +72,19 @@ private[runtime] object HttpText {
     * Runs a write against a collector and returns the texts it produced: one for a scalar, one per
     * element for a list.
     */
-  def collect(location: Location, write: ShapeWriter => Unit): Vector[Text] = {
-    val c = new HttpTextWriter(location)
-    write(c)
-    c.texts.toVector
+  def collect(location: Location, writeShape: ShapeWriter => Unit): Vector[Text] = {
+    val writer = new HttpTextWriter(location)
+    writeShape(writer)
+    writer.texts.toVector
   }
 
   /**
     * A header's texts; `None` when nothing was written (a null), `Some(empty)` for an empty list.
     */
   def collectHeader(writeShape: ShapeWriter => Unit): Option[Vector[Text]] = {
-    val c = new HttpTextWriter(Location.Header)
-    writeShape(c)
-    if (c.texts.isEmpty && !c.sawList) None else Some(c.texts.toVector)
+    val writer = new HttpTextWriter(Location.Header)
+    writeShape(writer)
+    if (writer.texts.isEmpty && !writer.sawList) None else Some(writer.texts.toVector)
   }
 
   /**

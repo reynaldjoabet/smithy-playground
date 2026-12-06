@@ -48,11 +48,12 @@ object ShapeCodec {
 
   private def simple[A](
       zero: A
-  )(w: (ShapeWriter, Schema, A) => Unit, r: (ShapeReader, Schema) => A): ShapeCodec[A] =
+  )(writeFn: (ShapeWriter, Schema, A) => Unit, readFn: (ShapeReader, Schema) => A): ShapeCodec[A] =
     new ShapeCodec[A] {
-      def write(writer: ShapeWriter, schema: Schema, value: A): Unit = w(writer, schema, value)
-      def read(reader: ShapeReader, schema: Schema): A               = r(reader, schema)
-      override val absent: Option[A]                                 = Some(zero)
+      def write(writer: ShapeWriter, schema: Schema, value: A): Unit =
+        writeFn(writer, schema, value)
+      def read(reader: ShapeReader, schema: Schema): A = readFn(reader, schema)
+      override val absent: Option[A]                   = Some(zero)
     }
 
   given ShapeCodec[Boolean]    = simple(false)(_.writeBoolean(_, _), _.readBoolean(_))
@@ -247,6 +248,8 @@ private final class StructCodec[A](
   private lazy val tokens: IArray[Boolean] =
     IArray.from(members.map(_.hasTrait(Traits.IdempotencyToken)))
 
+  // `s` is where the value sits: its own schema at the top, or the parent's member schema as a field.
+  // `schema` (the field) is what it contains: the members walked below.
   def write(writer: ShapeWriter, s: Schema, value: A): Unit = {
     val product = value.asInstanceOf[Product]
     writer.writeStruct(s) { sw =>

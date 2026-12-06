@@ -38,10 +38,10 @@ object HearthCodec {
     */
   def instance[A](
       schema: Schema,
-      write: (ShapeWriter, Schema, A) => Unit,
-      read: (ShapeReader, Schema) => A,
+      writeFn: (ShapeWriter, Schema, A) => Unit,
+      readFn: (ShapeReader, Schema) => A,
       absent: => Option[A]
-  ): SchemaCodec[A] = new DerivedCodec[A](schema, write, read, () => absent)
+  ): SchemaCodec[A] = new DerivedCodec[A](schema, writeFn, readFn, () => absent)
 
   /**
     * A required member that is missing and has no zero value (a structure).
