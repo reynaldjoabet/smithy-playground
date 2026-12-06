@@ -4,8 +4,9 @@ package codecs
 import java.nio.charset.StandardCharsets.UTF_8
 import java.nio.file.Files
 
-
-/** The XML parser refuses what a hostile response could use against the client. */
+/**
+  * The XML parser refuses what a hostile response could use against the client.
+  */
 class XmlCodecSpec extends munit.FunSuite {
 
   private def parse(xml: String): XmlNode = XmlCodec.parse(xml.getBytes(UTF_8))
@@ -36,4 +37,5 @@ class XmlCodecSpec extends munit.FunSuite {
     assertEquals(node.child("a").map(_.text), Some("it's <b>"))
     assertEquals(node.child("c").map(_.text), Some("x < y"))
   }
+
 }

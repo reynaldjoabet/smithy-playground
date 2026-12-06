@@ -5,25 +5,37 @@ import java.util.UUID
 import smithy.scala.runtime.*
 
 /**
-  * Codecs derived with [Hearth](https://github.com/kubuszok/hearth): the alternative to the runtime's `Mirror`-based
-  * `ShapeCodec.struct` / `ShapeCodec.union`. Generated code calls it when the generator's `derivation` setting is
-  * `hearth`. See `internal.HearthCodecMacrosImpl` for how it works.
+  * Codecs derived with [Hearth](https://github.com/kubuszok/hearth): the alternative to the
+  * runtime's `Mirror`-based `ShapeCodec.struct` / `ShapeCodec.union`. Generated code calls it when
+  * the generator's `derivation` setting is `hearth`. See `internal.HearthCodecMacrosImpl` for how
+  * it works.
   */
 object HearthCodec {
 
-  /** A structure's or a union's codec, derived at compile time with direct writer/reader calls. */
-  inline def derived[A](schema: Schema): SchemaCodec[A] = ${ internal.HearthCodecMacros.deriveImpl[A]('schema) }
+  /**
+    * A structure's or a union's codec, derived at compile time with direct writer/reader calls.
+    */
+  inline def derived[A](schema: Schema): SchemaCodec[A] = ${
+    internal.HearthCodecMacros.deriveImpl[A]('schema)
+  }
 
-  /** The singleton cases of an enum, in declaration order: everything but `UnknownValue(raw)`. */
+  /**
+    * The singleton cases of an enum, in declaration order: everything but `UnknownValue(raw)`.
+    */
   inline def enumValues[E]: List[E] = ${ internal.HearthCodecMacros.enumValuesImpl[E] }
 
-  /** If a given of this type is in scope, `derived` reports how it derived each codec. */
+  /**
+    * If a given of this type is in scope, `derived` reports how it derived each codec.
+    */
   sealed trait LogDerivation
   object LogDerivation extends LogDerivation
 
   // ------------------------------------------------------------------------------------------ used by derived code
 
-  /** Derived codecs are built through this factory, from lambdas, rather than one anonymous class per type. */
+  /**
+    * Derived codecs are built through this factory, from lambdas, rather than one anonymous class
+    * per type.
+    */
   def instance[A](
       schema: Schema,
       write: (ShapeWriter, Schema, A) => Unit,
@@ -31,15 +43,21 @@ object HearthCodec {
       absent: => Option[A]
   ): SchemaCodec[A] = new DerivedCodec[A](schema, write, read, () => absent)
 
-  /** A required member that is missing and has no zero value (a structure). */
+  /**
+    * A required member that is missing and has no zero value (a structure).
+    */
   def missing(member: Schema): Nothing =
     throw new SerializationException(s"Missing required member ${member.id}")
 
-  /** A value type's smart constructor rejected what was read. */
+  /**
+    * A value type's smart constructor rejected what was read.
+    */
   def invalidValue(member: Schema, message: String): Nothing =
     throw new SerializationException(s"Invalid value for ${member.id}: $message")
 
-  /** A Java enum constant by name, among `constants` (all of the enum's, from the derivation). */
+  /**
+    * A Java enum constant by name, among `constants` (all of the enum's, from the derivation).
+    */
   def javaEnumConstant[E](constants: List[E], name: String, member: Schema): E =
     constants.find(_.asInstanceOf[java.lang.Enum[?]].name == name).getOrElse {
       throw new SerializationException(
@@ -50,8 +68,12 @@ object HearthCodec {
   def unknownUnionMember(union: Schema): Nothing =
     throw new SerializationException(s"Cannot serialize an unknown member of ${union.id}")
 
-  /** The value an empty `@idempotencyToken` member gets. Input is serialized once per call, so retries reuse it. */
+  /**
+    * The value an empty `@idempotencyToken` member gets. Input is serialized once per call, so
+    * retries reuse it.
+    */
   def idempotencyToken(): String = UUID.randomUUID().toString
+
 }
 
 private final class DerivedCodec[A](
@@ -60,7 +82,9 @@ private final class DerivedCodec[A](
     readFn: (ShapeReader, Schema) => A,
     absentFn: () => Option[A]
 ) extends SchemaCodec[A] {
+
   def write(w: ShapeWriter, s: Schema, value: A): Unit = writeFn(w, s, value)
   def read(r: ShapeReader, s: Schema): A               = readFn(r, s)
   override lazy val absent: Option[A]                  = absentFn()
+
 }

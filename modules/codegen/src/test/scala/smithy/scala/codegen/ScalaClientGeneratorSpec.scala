@@ -4,11 +4,11 @@ import java.nio.file.Files
 
 import scala.jdk.CollectionConverters.*
 
-import software.amazon.smithy.build.SmithyBuild
 import software.amazon.smithy.build.model.SmithyBuildConfig
-import software.amazon.smithy.model.Model
+import software.amazon.smithy.build.SmithyBuild
 import software.amazon.smithy.model.node.Node
 import software.amazon.smithy.model.shapes.ShapeId
+import software.amazon.smithy.model.Model
 
 class ScalaClientGeneratorSpec extends munit.FunSuite {
 
@@ -82,12 +82,23 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
   private lazy val files: Map[String, String] =
     ScalaClientGenerator.generate(model, ShapeId.from("example.weather#Weather"), "gen.weather")
 
-  private def src(name: String): String = files.getOrElse(s"gen/weather/$name.scala", fail(s"no $name.scala in ${files.keys}"))
+  private def src(name: String): String =
+    files.getOrElse(s"gen/weather/$name.scala", fail(s"no $name.scala in ${files.keys}"))
 
   test("one file per shape, plus the client") {
     assertEquals(
       files.keySet.map(_.stripPrefix("gen/weather/")),
-      Set("Busy", "Day", "Days", "Detail", "GetForecastInput", "GetForecastOutput", "Kind", "Units", "WeatherClient")
+      Set(
+        "Busy",
+        "Day",
+        "Days",
+        "Detail",
+        "GetForecastInput",
+        "GetForecastOutput",
+        "Kind",
+        "Units",
+        "WeatherClient"
+      )
         .map(_ + ".scala")
     )
   }
@@ -102,7 +113,9 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
   }
 
   test("defaults outside @input structures become Scala default values, for every kind of shape") {
-    val m = Model.assembler().discoverModels()
+    val m = Model
+      .assembler()
+      .discoverModels()
       .addUnparsedModel(
         "d.smithy",
         """$version: "2"
@@ -120,17 +133,23 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
           |}
           |""".stripMargin
       )
-      .assemble().unwrap()
+      .assemble()
+      .unwrap()
     val out = ScalaClientGenerator.generate(m, ShapeId.from("x#S"), "x")("x/Out.scala")
     assert(out.contains("n: scala.Int = 10"), out)
     assert(out.contains("t: java.time.Instant = java.time.Instant.ofEpochSecond(1L, 0L)"), out)
     assert(out.contains("b: rt.Blob = rt.Blob(java.util.Base64.getDecoder.decode(\"YWJj\"))"), out)
     assert(out.contains("d: rt.Document = rt.Document.DString(\"hi\")"), out)
-    assert(out.contains("e: rt.Document = rt.Document.DObject(scala.collection.immutable.Map())"), out)
+    assert(
+      out.contains("e: rt.Document = rt.Document.DObject(scala.collection.immutable.Map())"),
+      out
+    )
   }
 
   test("@required with @default: the default wins, so a response that leaves the member out gets the model's value") {
-    val m = Model.assembler().discoverModels()
+    val m = Model
+      .assembler()
+      .discoverModels()
       .addUnparsedModel(
         "r.smithy",
         """$version: "2"
@@ -157,7 +176,8 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
           |}
           |""".stripMargin
       )
-      .assemble().unwrap()
+      .assemble()
+      .unwrap()
     val gen = ScalaClientGenerator.generate(m, ShapeId.from("x#S"), "x")
     val out = gen("x/OpOutput.scala")
     assert(out.contains("n: scala.Int = 10"), out)
@@ -192,7 +212,10 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
 
   test("errors extend ServiceException and say whether they're retryable") {
     val b = src("Busy")
-    assert(b.contains("extends rt.ServiceException(rt.ShapeId(\"example.weather\", \"Busy\"), message.orNull, \"server\")"), b)
+    assert(
+      b.contains("extends rt.ServiceException(rt.ShapeId(\"example.weather\", \"Busy\"), message.orNull, \"server\")"),
+      b
+    )
     assert(b.contains("override def smithyThrottling: scala.Boolean = true"), b)
   }
 
@@ -206,7 +229,11 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
 
   test("codecs are derived, not generated") {
     assert(src("GetForecastInput").contains("given codec: rt.SchemaCodec[GetForecastInput] = smithy.scala.hearth.HearthCodec.derived[GetForecastInput](schema)"))
-    assert(src("Kind").contains("given codec: rt.SchemaCodec[Kind] = smithy.scala.hearth.HearthCodec.derived[Kind](schema)"))
+    assert(
+      src("Kind").contains(
+        "given codec: rt.SchemaCodec[Kind] = smithy.scala.hearth.HearthCodec.derived[Kind](schema)"
+      )
+    )
     assert(src("Units").contains("lazy val knownValues: scala.collection.immutable.List[Units] = smithy.scala.hearth.HearthCodec.enumValues[Units]"))
     assert(src("Detail").contains("rt.ShapeCodec.intEnum(fromValue, _.value)"))
     assert(!src("Days").contains("def write"))
@@ -214,7 +241,12 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
   }
 
   test("derivation = mirror: the given codecs and enum values call the runtime's Mirror derivation instead") {
-    val mirror = ScalaClientGenerator.generate(model, ShapeId.from("example.weather#Weather"), "gen.weather", Derivation.Mirror)
+    val mirror = ScalaClientGenerator.generate(
+      model,
+      ShapeId.from("example.weather#Weather"),
+      "gen.weather",
+      Derivation.Mirror
+    )
     def file(n: String) = mirror(s"gen/weather/$n.scala")
     assert(file("GetForecastInput").contains("= rt.ShapeCodec.struct[GetForecastInput](schema)"))
     assert(file("Kind").contains("= rt.ShapeCodec.union[Kind](schema)"))
@@ -223,37 +255,58 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
   }
 
   test("services without a supported protocol are rejected with the reason") {
-    val restXml = Model.assembler().discoverModels()
-      .addUnparsedModel("r.smithy", "$version: \"2\"\nnamespace x\nuse aws.protocols#restXml\n@restXml\nservice S {}\n")
-      .assemble().unwrap()
-    val e = intercept[UnsupportedOperationException](ScalaClientGenerator.generate(restXml, ShapeId.from("x#S"), "x"))
+    val restXml = Model
+      .assembler()
+      .discoverModels()
+      .addUnparsedModel(
+        "r.smithy",
+        "$version: \"2\"\nnamespace x\nuse aws.protocols#restXml\n@restXml\nservice S {}\n"
+      )
+      .assemble()
+      .unwrap()
+    val e = intercept[UnsupportedOperationException](
+      ScalaClientGenerator.generate(restXml, ShapeId.from("x#S"), "x")
+    )
     assert(e.getMessage.contains("aws.protocols#restXml"), e.getMessage)
   }
 
   test("runs as a smithy-build plugin") {
-    val out = Files.createTempDirectory("scala-client-codegen")
-    val config = SmithyBuildConfig.builder()
+    val out    = Files.createTempDirectory("scala-client-codegen")
+    val config = SmithyBuildConfig
+      .builder()
       .version("1.0")
       .outputDirectory(out.toString)
-      .plugins(Map[String, software.amazon.smithy.model.node.ObjectNode](
-        "scala-client-codegen" -> Node.objectNode()
-          .withMember("service", "example.weather#Weather")
-          .withMember("package", "gen.weather")
-      ).asJava)
+      .plugins(
+        Map[String, software.amazon.smithy.model.node.ObjectNode](
+          "scala-client-codegen" -> Node
+            .objectNode()
+            .withMember("service", "example.weather#Weather")
+            .withMember("package", "gen.weather")
+        ).asJava
+      )
       .build()
-    val result = new SmithyBuild().config(config).model(model).build()
+    val result  = new SmithyBuild().config(config).model(model).build()
     val written = result.allArtifacts().iterator().asScala.map(_.getFileName.toString).toSet
     assert(written.contains("WeatherClient.scala"), written)
   }
 
   test("both plugins are registered with ServiceLoader; the server one is a stub") {
-    val names = java.util.ServiceLoader.load(classOf[software.amazon.smithy.build.SmithyBuildPlugin], getClass.getClassLoader)
-      .iterator().asScala.map(_.getName).toSet
+    val names = java.util.ServiceLoader
+      .load(classOf[software.amazon.smithy.build.SmithyBuildPlugin], getClass.getClassLoader)
+      .iterator()
+      .asScala
+      .map(_.getName)
+      .toSet
     assert(Set("scala-client-codegen", "scala-server-codegen").subsetOf(names), names)
-    val config = SmithyBuildConfig.builder()
+    val config = SmithyBuildConfig
+      .builder()
       .version("1.0")
       .outputDirectory(Files.createTempDirectory("scala-server-codegen").toString)
-      .plugins(Map[String, software.amazon.smithy.model.node.ObjectNode]("scala-server-codegen" -> Node.objectNode()).asJava)
+      .plugins(
+        Map[String, software.amazon.smithy.model.node.ObjectNode](
+          "scala-server-codegen" -> Node.objectNode()
+        ).asJava
+      )
       .build()
     val e = intercept[Throwable](new SmithyBuild().config(config).model(model).build())
     assert(e.getMessage.contains("server generation is not implemented yet"), e.getMessage)
@@ -290,10 +343,14 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
         |    message: String
         |}
         |""".stripMargin
-    val awsModel = Model.assembler().discoverModels().addUnparsedModel("q.smithy", awsIdl).assemble().unwrap()
-    val out      = ScalaClientGenerator.generate(awsModel, ShapeId.from("example.q#Q"), "gen.q")
-    val input    = out("gen/q/SendInput.scala")
-    assert(input.contains("rt.MemberDef(\"QueueUrl\", () => rt.Prelude.String, rt.Traits(\"smithy.api#required\" -> \"\"))"), input)
+    val awsModel =
+      Model.assembler().discoverModels().addUnparsedModel("q.smithy", awsIdl).assemble().unwrap()
+    val out   = ScalaClientGenerator.generate(awsModel, ShapeId.from("example.q#Q"), "gen.q")
+    val input = out("gen/q/SendInput.scala")
+    assert(
+      input.contains("rt.MemberDef(\"QueueUrl\", () => rt.Prelude.String, rt.Traits(\"smithy.api#required\" -> \"\"))"),
+      input
+    )
     assert(input.contains("rt.Traits(\"smithy.api#timestampFormat\" -> \"date-time\")"), input)
     assert(!input.contains("jsonName") && !input.contains("xmlName"), input)
     // httpError isn't in awsJson's list; error is a core trait.
@@ -324,17 +381,41 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
         |    output := { 1. id: String }
         |}
         |""".stripMargin
-    val m   = Model.assembler().discoverModels().addUnparsedModel("notes.smithy", idl21).assemble().unwrap()
+    val m =
+      Model.assembler().discoverModels().addUnparsedModel("notes.smithy", idl21).assemble().unwrap()
     val out = ScalaClientGenerator.generate(m, ShapeId.from("example.notes#Notes"), "gen.notes")
     // The assembler's synthetic shapes get no file of their own.
-    assertEquals(out.keySet.map(_.stripPrefix("gen/notes/")), Set("AddNoteInput.scala", "AddNoteOutput.scala", "NotesClient.scala"))
+    assertEquals(
+      out.keySet.map(_.stripPrefix("gen/notes/")),
+      Set("AddNoteInput.scala", "AddNoteOutput.scala", "NotesClient.scala")
+    )
     val input = out("gen/notes/AddNoteInput.scala")
-    assert(input.contains("tags: scala.Option[scala.collection.immutable.List[java.lang.String]] = scala.None"), input)
-    assert(input.contains("scores: scala.Option[scala.collection.immutable.Map[java.lang.String, scala.Int]] = scala.None"), input)
+    assert(
+      input.contains(
+        "tags: scala.Option[scala.collection.immutable.List[java.lang.String]] = scala.None"
+      ),
+      input
+    )
+    assert(
+      input.contains("scores: scala.Option[scala.collection.immutable.Map[java.lang.String, scala.Int]] = scala.None"),
+      input
+    )
     // Their schema is inline, keeping the synthetic shape id.
-    assert(input.contains("rt.ShapeId(\"example.notes\", \"_SyntheticListOf__String\"), rt.ShapeType.List"), input)
+    assert(
+      input.contains(
+        "rt.ShapeId(\"example.notes\", \"_SyntheticListOf__String\"), rt.ShapeType.List"
+      ),
+      input
+    )
     // `1. title` is @smithy.protocols#idx(1) in the model.
     val title = m.expectShape(ShapeId.from("example.notes#AddNoteInput$title"))
-    assertEquals(title.findTrait(ShapeId.from("smithy.protocols#idx")).map(_.toNode.expectNumberNode.getValue.intValue).orElse(-1), 1)
+    assertEquals(
+      title
+        .findTrait(ShapeId.from("smithy.protocols#idx"))
+        .map(_.toNode.expectNumberNode.getValue.intValue)
+        .orElse(-1),
+      1
+    )
   }
+
 }

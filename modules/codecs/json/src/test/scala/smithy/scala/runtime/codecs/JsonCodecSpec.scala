@@ -1,12 +1,13 @@
 package smithy.scala.runtime
 package codecs
 
-
 import java.nio.charset.StandardCharsets.UTF_8
 import java.time.Instant
 
 class JsonCodecSpec extends munit.FunSuite {
+
   private val id = ShapeId("example", "Item")
+
   private val schema = Schema.aggregate(id, ShapeType.Structure)(
     MemberDef("Name", () => Prelude.String, Traits(Traits.JsonName -> "name")),
     MemberDef("At", () => Prelude.Timestamp, Traits(Traits.TimestampFormat -> "date-time")),
@@ -47,8 +48,8 @@ class JsonCodecSpec extends munit.FunSuite {
     var unknown = List.empty[String]
     codec.deserialize("""{"Name":"x","Extra":1,"__type":"t","At":1.25}""".getBytes(UTF_8)) { r =>
       r.readStruct(schema, n => unknown = n :: unknown) { (m, mr) =>
-        if (m.memberName == "Name") seen += "Name" -> mr.readString(m)
-        else seen += m.memberName -> mr.readTimestamp(m).toString
+        if (m.memberName == "Name") seen += "Name"       -> mr.readString(m)
+        else seen                        += m.memberName -> mr.readTimestamp(m).toString
       }
     }
     assertEquals(seen, Map("Name" -> "x", "At" -> "1970-01-01T00:00:01.250Z"))
@@ -62,12 +63,17 @@ class JsonCodecSpec extends munit.FunSuite {
   private def readName(json: String): Option[String] =
     rpc.deserialize(json.getBytes(UTF_8)) { r =>
       var name = Option.empty[String]
-      r.readStruct(schema) { (m, mr) => if (m.memberName == "Name" && !mr.isNull) name = Some(mr.readString(m)) }
+      r.readStruct(schema) { (m, mr) =>
+        if (m.memberName == "Name" && !mr.isNull) name = Some(mr.readString(m))
+      }
       name
     }
 
   test("reading skips unknown objects and arrays at any depth, before and after known members") {
-    assertEquals(readName("""{"Extra":{"a":[1,{"b":[2,3]}],"c":{}},"Name":"x","More":[[],{"d":null}]}"""), Some("x"))
+    assertEquals(
+      readName("""{"Extra":{"a":[1,{"b":[2,3]}],"c":{}},"Name":"x","More":[[],{"d":null}]}"""),
+      Some("x")
+    )
   }
 
   test("reading skips a member the codec only checks for null, and members it doesn't read") {
@@ -89,16 +95,25 @@ class JsonCodecSpec extends munit.FunSuite {
   }
 
   test("an integer too large for its type is an error, not a truncated value") {
-    val count = Schema.aggregate(ShapeId("example", "Count"), ShapeType.Structure)(MemberDef("N", () => Prelude.Integer))
-    val e = intercept[SerializationException](
-      rpc.deserialize("""{"N":2147483648}""".getBytes(UTF_8))(_.readStruct(count)((m, mr) => mr.readInteger(m): Unit))
+    val count = Schema.aggregate(ShapeId("example", "Count"), ShapeType.Structure)(
+      MemberDef("N", () => Prelude.Integer)
     )
-    assert(e.getMessage.startsWith("Invalid JSON body") && e.getMessage.contains("out of range"), e.getMessage)
+    val e = intercept[SerializationException](
+      rpc.deserialize("""{"N":2147483648}""".getBytes(UTF_8))(
+        _.readStruct(count)((m, mr) => mr.readInteger(m): Unit)
+      )
+    )
+    assert(
+      e.getMessage.startsWith("Invalid JSON body") && e.getMessage.contains("out of range"),
+      e.getMessage
+    )
   }
 
   test("lists and maps read every element, including skipped nulls") {
-    val list = Schema.aggregate(ShapeId("example", "Names"), ShapeType.List)(MemberDef("member", () => Prelude.String))
-    val out  = rpc.deserialize("""[ "a", null, "b" ]""".getBytes(UTF_8)) { r =>
+    val list = Schema.aggregate(ShapeId("example", "Names"), ShapeType.List)(
+      MemberDef("member", () => Prelude.String)
+    )
+    val out = rpc.deserialize("""[ "a", null, "b" ]""".getBytes(UTF_8)) { r =>
       val b = List.newBuilder[String]
       r.readList(list)(er => if (!er.isNull) b += er.readString(list.members(0)))
       b.result()
@@ -107,19 +122,37 @@ class JsonCodecSpec extends munit.FunSuite {
   }
 
   test("documents read whole, nested") {
-    val doc = rpc.deserialize("""{"a":[1,"x",true,null,{"b":2.5}]}""".getBytes(UTF_8))(_.readDocument(Prelude.Document))
+    val doc = rpc.deserialize("""{"a":[1,"x",true,null,{"b":2.5}]}""".getBytes(UTF_8))(
+      _.readDocument(Prelude.Document)
+    )
     assertEquals(
       doc,
-      Document.DObject(Map("a" -> Document.DArray(List(
-        Document.DNumber(1), Document.DString("x"), Document.DBoolean(true), Document.DNull,
-        Document.DObject(Map("b" -> Document.DNumber(2.5)))
-      ))))
+      Document.DObject(
+        Map(
+          "a" -> Document.DArray(
+            List(
+              Document.DNumber(1),
+              Document.DString("x"),
+              Document.DBoolean(true),
+              Document.DNull,
+              Document.DObject(Map("b" -> Document.DNumber(2.5)))
+            )
+          )
+        )
+      )
     )
   }
 
-  test("timestamps: whole seconds are written as integers, and read back from integers or decimals") {
-    val at = schema.members(1)
-    val whole = new String(rpc.serialize(_.writeStruct(schema)(_.writeTimestamp(at, Instant.ofEpochSecond(1795687200L)))), UTF_8)
+  test(
+    "timestamps: whole seconds are written as integers, and read back from integers or decimals"
+  ) {
+    val at    = schema.members(1)
+    val whole = new String(
+      rpc.serialize(
+        _.writeStruct(schema)(_.writeTimestamp(at, Instant.ofEpochSecond(1795687200L)))
+      ),
+      UTF_8
+    )
     assertEquals(whole, """{"At":1795687200}""")
     def read(json: String) = rpc.deserialize(json.getBytes(UTF_8)) { r =>
       var t = Instant.EPOCH; r.readStruct(schema)((m, mr) => t = mr.readTimestamp(m)); t
@@ -130,12 +163,19 @@ class JsonCodecSpec extends munit.FunSuite {
 
   test("blobs round-trip as padded base64, and bad base64 is a SerializationException") {
     val data = schema.members(3)
-    val json = new String(rpc.serialize(_.writeStruct(schema)(_.writeBlob(data, Blob.fromUtf8("hello")))), UTF_8)
+    val json = new String(
+      rpc.serialize(_.writeStruct(schema)(_.writeBlob(data, Blob.fromUtf8("hello")))),
+      UTF_8
+    )
     assertEquals(json, """{"Data":"aGVsbG8="}""")
     def read(json: String) = rpc.deserialize(json.getBytes(UTF_8)) { r =>
       var b = Blob.empty; r.readStruct(schema)((m, mr) => b = mr.readBlob(m)); b
     }
     assertEquals(read(json).asUtf8String, "hello")
-    assertEquals(intercept[SerializationException](read("""{"Data":"%%%"}""")).getMessage, "Invalid base64 for example#Item$Data")
+    assertEquals(
+      intercept[SerializationException](read("""{"Data":"%%%"}""")).getMessage,
+      "Invalid base64 for example#Item$Data"
+    )
   }
+
 }

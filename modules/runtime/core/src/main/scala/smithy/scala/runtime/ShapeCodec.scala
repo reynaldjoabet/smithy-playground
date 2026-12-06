@@ -14,10 +14,11 @@ import scala.deriving.Mirror
   * carries the format-relevant traits; the codec only walks the value.
   *
   * Generated code doesn't implement this. Structures and unions derive it at compile time from
-  * their `Mirror` (see [[ShapeCodec.struct]] and [[ShapeCodec.union]]); everything else is a
-  * given below.
+  * their `Mirror` (see [[ShapeCodec.struct]] and [[ShapeCodec.union]]); everything else is a given
+  * below.
   */
 trait ShapeCodec[A] {
+
   def write(w: ShapeWriter, schema: Schema, value: A): Unit
   def read(r: ShapeReader, schema: Schema): A
 
@@ -27,11 +28,16 @@ trait ShapeCodec[A] {
     */
   def absent: Option[A] = None
 
-  /** True for values that a structure leaves out and a sparse collection writes as `null`. */
+  /**
+    * True for values that a structure leaves out and a sparse collection writes as `null`.
+    */
   def isEmpty(value: A): Boolean = false
+
 }
 
-/** A codec that also knows its own schema: structures, unions and `Unit`, which can stand alone. */
+/**
+  * A codec that also knows its own schema: structures, unions and `Unit`, which can stand alone.
+  */
 trait SchemaCodec[A] extends ShapeCodec[A] {
   def schema: Schema
 }
@@ -40,11 +46,13 @@ object ShapeCodec {
 
   // ------------------------------------------------------------------------------------------ simple types
 
-  private def simple[A](zero: A)(w: (ShapeWriter, Schema, A) => Unit, r: (ShapeReader, Schema) => A): ShapeCodec[A] =
+  private def simple[A](
+      zero: A
+  )(w: (ShapeWriter, Schema, A) => Unit, r: (ShapeReader, Schema) => A): ShapeCodec[A] =
     new ShapeCodec[A] {
       def write(writer: ShapeWriter, schema: Schema, value: A): Unit = w(writer, schema, value)
       def read(reader: ShapeReader, schema: Schema): A               = r(reader, schema)
-      override val absent: Option[A]                                = Some(zero)
+      override val absent: Option[A]                                 = Some(zero)
     }
 
   given ShapeCodec[Boolean]    = simple(false)(_.writeBoolean(_, _), _.readBoolean(_))
@@ -61,11 +69,15 @@ object ShapeCodec {
   given ShapeCodec[Instant]    = simple(Instant.EPOCH)(_.writeTimestamp(_, _), _.readTimestamp(_))
   given ShapeCodec[Document]   = simple(Document.DNull)(_.writeDocument(_, _), _.readDocument(_))
 
-  /** `Unit` input and output, and `Unit` union members: an empty structure. */
+  /**
+    * `Unit` input and output, and `Unit` union members: an empty structure.
+    */
   given unitCodec: SchemaCodec[Unit] with {
-    val schema: Schema                                         = Prelude.Unit
-    def write(w: ShapeWriter, s: Schema, value: Unit): Unit    = w.writeStruct(s)(_ => ())
-    def read(r: ShapeReader, s: Schema): Unit                  = r.readStruct(Prelude.Unit)((_, _) => ())
+
+    val schema: Schema                                      = Prelude.Unit
+    def write(w: ShapeWriter, s: Schema, value: Unit): Unit = w.writeStruct(s)(_ => ())
+    def read(r: ShapeReader, s: Schema): Unit               = r.readStruct(Prelude.Unit)((_, _) => ())
+
   }
 
   // ------------------------------------------------------------------------------------------ containers
@@ -74,20 +86,31 @@ object ShapeCodec {
   // AttributeValue holds maps and lists of AttributeValue) resolve without an infinite loop.
 
   given optionCodec[A](using inner: => ShapeCodec[A]): ShapeCodec[Option[A]] with {
-    private lazy val c                                                = inner
+
+    private lazy val c = inner
+
     def write(w: ShapeWriter, schema: Schema, value: Option[A]): Unit =
       value.fold(w.writeNull(schema))(c.write(w, schema, _))
-    def read(r: ShapeReader, schema: Schema): Option[A] = if (r.isNull) None else Some(c.read(r, schema))
-    override def absent: Option[Option[A]]               = Some(None)
-    override def isEmpty(value: Option[A]): Boolean      = value.isEmpty
+
+    def read(r: ShapeReader, schema: Schema): Option[A] =
+      if (r.isNull) None else Some(c.read(r, schema))
+
+    override def absent: Option[Option[A]]          = Some(None)
+    override def isEmpty(value: Option[A]): Boolean = value.isEmpty
+
   }
 
   given listCodec[A](using inner: => ShapeCodec[A]): ShapeCodec[List[A]] with {
+
     private lazy val c = inner
+
     def write(w: ShapeWriter, schema: Schema, value: List[A]): Unit = {
       val m = schema.members(0)
-      w.writeList(schema, value.size)(lw => value.foreach(x => if (c.isEmpty(x)) lw.writeNull(m) else c.write(lw, m, x)))
+      w.writeList(schema, value.size)(lw =>
+        value.foreach(x => if (c.isEmpty(x)) lw.writeNull(m) else c.write(lw, m, x))
+      )
     }
+
     def read(r: ShapeReader, schema: Schema): List[A] = {
       val m = schema.members(0)
       val b = List.newBuilder[A]
@@ -98,17 +121,24 @@ object ShapeCodec {
       }
       b.result()
     }
+
     override val absent: Option[List[A]] = Some(Nil)
+
   }
 
   given mapCodec[V](using inner: => ShapeCodec[V]): ShapeCodec[Map[String, V]] with {
+
     private lazy val c = inner
+
     def write(w: ShapeWriter, schema: Schema, value: Map[String, V]): Unit = {
       val m = schema.members(1)
       w.writeMap(schema, value.size) { mw =>
-        value.foreach((k, x) => mw.writeEntry(k)(vw => if (c.isEmpty(x)) vw.writeNull(m) else c.write(vw, m, x)))
+        value.foreach((k, x) =>
+          mw.writeEntry(k)(vw => if (c.isEmpty(x)) vw.writeNull(m) else c.write(vw, m, x))
+        )
       }
     }
+
     def read(r: ShapeReader, schema: Schema): Map[String, V] = {
       val m = schema.members(1)
       val b = Map.newBuilder[String, V]
@@ -118,7 +148,9 @@ object ShapeCodec {
       }
       b.result()
     }
+
     override val absent: Option[Map[String, V]] = Some(Map.empty)
+
   }
 
   // ------------------------------------------------------------------------------------------ enums
@@ -161,13 +193,18 @@ object ShapeCodec {
 
   private inline def unionCases[Cs <: Tuple, U]: List[UnionCase[U]] = inline erasedValue[Cs] match {
     case _: EmptyTuple => Nil
-    case _: (c *: cs)  => unionCase[c, U](using summonInline[Mirror.ProductOf[c]]) :: unionCases[cs, U]
+    case _: (c *: cs)  =>
+      unionCase[c, U](using summonInline[Mirror.ProductOf[c]]) :: unionCases[cs, U]
   }
 
   private inline def unionCase[C, U](using m: Mirror.ProductOf[C]): UnionCase[U] =
     inline erasedValue[m.MirroredElemTypes] match {
       case _: EmptyTuple =>
-        UnionCase[U](constValue[m.MirroredLabel], None, _ => m.fromProduct(EmptyTuple).asInstanceOf[U])
+        UnionCase[U](
+          constValue[m.MirroredLabel],
+          None,
+          _ => m.fromProduct(EmptyTuple).asInstanceOf[U]
+        )
       case _: (v *: EmptyTuple) =>
         UnionCase[U](
           constValue[m.MirroredLabel],
@@ -178,7 +215,9 @@ object ShapeCodec {
 
   // ------------------------------------------------------------------------------------------ enum values
 
-  /** The singleton cases of an enum, in order: everything but `UnknownValue(raw)`. */
+  /**
+    * The singleton cases of an enum, in order: everything but `UnknownValue(raw)`.
+    */
   inline def enumValues[E](using m: Mirror.SumOf[E]): List[E] = singletons[m.MirroredElemTypes, E]
 
   private inline def singletons[Cs <: Tuple, E]: List[E] = inline erasedValue[Cs] match {
@@ -190,6 +229,7 @@ object ShapeCodec {
     case v: ValueOf[C] => List(v.value.asInstanceOf[E])
     case _             => Nil
   }
+
 }
 
 private final class StructCodec[A](
@@ -198,9 +238,12 @@ private final class StructCodec[A](
     codecsThunk: () => List[ShapeCodec[Any]],
     defaults: Map[Int, Any]
 ) extends SchemaCodec[A] {
+
   private lazy val codecs: IArray[ShapeCodec[Any]] = IArray.from(codecsThunk())
   private lazy val members: IndexedSeq[Schema]     = schema.members
-  private lazy val tokens: IArray[Boolean]         = IArray.from(members.map(_.hasTrait(Traits.IdempotencyToken)))
+
+  private lazy val tokens: IArray[Boolean] =
+    IArray.from(members.map(_.hasTrait(Traits.IdempotencyToken)))
 
   def write(w: ShapeWriter, s: Schema, value: A): Unit = {
     val product = value.asInstanceOf[Product]
@@ -227,23 +270,31 @@ private final class StructCodec[A](
     }
     mirror.fromProduct(Tuple.fromArray(values.map(_.asInstanceOf[Object])))
   }
+
 }
 
 private final case class UnionCase[U](name: String, codec: Option[ShapeCodec[Any]], make: Any => U)
 
-private final class UnionCodec[U](val schema: Schema, casesThunk: () => List[UnionCase[U]]) extends SchemaCodec[U] {
+private final class UnionCodec[U](val schema: Schema, casesThunk: () => List[UnionCase[U]])
+    extends SchemaCodec[U] {
+
   private lazy val cases: IndexedSeq[UnionCase[U]] = casesThunk().toIndexedSeq
+
   private lazy val unknown: UnionCase[U] =
-    cases.lastOption.filter(_.name == "UnknownMember").getOrElse(sys.error(s"${schema.id}: no UnknownMember case"))
+    cases.lastOption
+      .filter(_.name == "UnknownMember")
+      .getOrElse(sys.error(s"${schema.id}: no UnknownMember case"))
 
   def write(w: ShapeWriter, s: Schema, value: U): Unit = {
     val ordinal = value.asInstanceOf[scala.reflect.Enum].ordinal
     val c       = cases(ordinal)
-    if (c eq unknown) throw new SerializationException(s"Cannot serialize an unknown member of ${schema.id}")
+    if (c eq unknown)
+      throw new SerializationException(s"Cannot serialize an unknown member of ${schema.id}")
     w.writeStruct(s) { sw =>
       c.codec match {
-        case Some(codec) => codec.write(sw, schema.members(ordinal), value.asInstanceOf[Product].productElement(0))
-        case None        => sw.writeStruct(schema.members(ordinal))(_ => ())
+        case Some(codec) =>
+          codec.write(sw, schema.members(ordinal), value.asInstanceOf[Product].productElement(0))
+        case None => sw.writeStruct(schema.members(ordinal))(_ => ())
       }
     }
   }
@@ -261,4 +312,5 @@ private final class UnionCodec[U](val schema: Schema, casesThunk: () => List[Uni
   }
 
   override lazy val absent: Option[U] = Some(unknown.make(""))
+
 }

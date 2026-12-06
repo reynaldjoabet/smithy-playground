@@ -5,15 +5,14 @@ import java.net.URI
 import java.nio.charset.StandardCharsets.UTF_8
 import java.nio.file.Path
 import java.nio.file.Paths
-import java.security.KeyStore
 import java.security.cert.CertificateFactory
+import java.security.KeyStore
+
 import javax.net.ssl.SSLContext
 import javax.net.ssl.TrustManagerFactory
-
 import smithy.scala.runtime.*
 import smithy.scala.runtime.auth.*
 import smithy.scala.runtime.http.*
-
 import example.cognitoidp.*
 import example.dynamodb.*
 import example.secretsmanager.*
@@ -23,19 +22,22 @@ import example.sqs.*
   * Runs the generated clients against a local AWS Emulator and prints every HTTP exchange with all
   * its headers. The access key id and signatures are redacted.
   *
-  * Run with: sbt --client "runMain example.EmulatorDemo [sqs] [dynamodb] [secretsmanager] [cognito]"
-  * With no service named it runs SQS and DynamoDB. (Emulator 1.0.1031 implements KMS, but there is no KMS demo here yet;
-  * docs/aws-emulator/kms.md shows its calls.)
+  * Run with: sbt --client "runMain example.EmulatorDemo [sqs] [dynamodb] [secretsmanager]
+  * [cognito]" With no service named it runs SQS and DynamoDB. (Emulator 1.0.1031 implements KMS,
+  * but there is no KMS demo here yet; docs/aws-emulator/kms.md shows its calls.)
   */
 object EmulatorDemo {
-  private[example] val emulatorDir: Path = Paths.get(sys.props("user.home"), ".aws", "emulator", "9297")
+
+  private[example] val emulatorDir: Path =
+    Paths.get(sys.props("user.home"), ".aws", "emulator", "9297")
 
   def main(args: Array[String]): Unit = {
     // --jdk-log also prints java.net.http's own header log, to compare with the one below.
     // It isn't redacted, so it shows the real access key id and signatures.
-    if (args.contains("--jdk-log")) System.setProperty("jdk.httpclient.HttpClient.log", "headers"): Unit
+    if (args.contains("--jdk-log"))
+      System.setProperty("jdk.httpclient.HttpClient.log", "headers"): Unit
     val endpoint = URI.create(sys.env.getOrElse("AWS_ENDPOINT_URL", "https://127.0.0.1:9297"))
-    val config = ClientConfig(
+    val config   = ClientConfig(
       region = "us-east-1",
       endpoint = Some(endpoint),
       // The [default] profile of the credentials file the emulator writes, read by the runtime's profile provider.
@@ -58,15 +60,23 @@ object EmulatorDemo {
     val name = s"scala-client-demo/db-password-${System.currentTimeMillis}"
 
     section("Secrets Manager: CreateSecret (ClientRequestToken filled in by @idempotencyToken)")
-    val created = client.createSecret(CreateSecretRequest(name, description = Some("demo"), secretString = Some("s3cr3t")))
-    println(s"-> arn = ${created.arn.getOrElse("?")}, versionId = ${created.versionId.getOrElse("?")}")
+    val created = client.createSecret(
+      CreateSecretRequest(name, description = Some("demo"), secretString = Some("s3cr3t"))
+    )
+    println(
+      s"-> arn = ${created.arn.getOrElse("?")}, versionId = ${created.versionId.getOrElse("?")}"
+    )
 
     section("Secrets Manager: GetSecretValue")
     val value = client.getSecretValue(GetSecretValueRequest(name))
     println(s"-> secretString = ${value.secretString.getOrElse("?")}, createdDate = ${value.createdDate.getOrElse("?")}")
 
     section("Secrets Manager: ListSecrets (paginator)")
-    val names = client.listSecretsPaginator(ListSecretsRequest()).flatMap(_.secretList.getOrElse(Nil)).flatMap(_.name).toList
+    val names = client
+      .listSecretsPaginator(ListSecretsRequest())
+      .flatMap(_.secretList.getOrElse(Nil))
+      .flatMap(_.name)
+      .toList
     println(s"-> found = ${names.contains(name)} (${names.size} secrets listed)")
 
     section("Secrets Manager: DeleteSecret")
@@ -77,7 +87,8 @@ object EmulatorDemo {
     // InvalidRequestException ("marked for deletion"). Both are modelled errors of GetSecretValue.
     try client.getSecretValue(GetSecretValueRequest(name)): Unit
     catch {
-      case e: (example.secretsmanager.ResourceNotFoundException | example.secretsmanager.InvalidRequestException) =>
+      case e: (example.secretsmanager.ResourceNotFoundException |
+            example.secretsmanager.InvalidRequestException) =>
         println(s"-> threw ${e.getClass.getSimpleName}: ${e.getMessage}")
     }
   }
@@ -86,7 +97,11 @@ object EmulatorDemo {
 
   private def cognito(client: CognitoIdentityProviderClient): Unit = {
     section("Cognito: CreateUserPool")
-    val poolId = client.createUserPool(CreateUserPoolRequest("scala-client-demo")).userPool.flatMap(_.id).getOrElse(sys.error("no pool id"))
+    val poolId = client
+      .createUserPool(CreateUserPoolRequest("scala-client-demo"))
+      .userPool
+      .flatMap(_.id)
+      .getOrElse(sys.error("no pool id"))
     println(s"-> userPool.id = $poolId")
 
     section("Cognito: AdminCreateUser")
@@ -101,11 +116,21 @@ object EmulatorDemo {
     println(s"-> user = ${user.user.flatMap(_.username).getOrElse("?")}, status = ${user.user.flatMap(_.userStatus).getOrElse("?")}")
 
     section("Cognito: AdminCreateUser again (modelled error)")
-    try client.adminCreateUser(AdminCreateUserRequest(poolId, "ada", messageAction = Some(MessageActionType.SUPPRESS))): Unit
-    catch { case e: UsernameExistsException => println(s"-> threw ${e.getClass.getSimpleName}: ${e.getMessage}") }
+    try
+      client.adminCreateUser(
+        AdminCreateUserRequest(poolId, "ada", messageAction = Some(MessageActionType.SUPPRESS))
+      ): Unit
+    catch {
+      case e: UsernameExistsException =>
+        println(s"-> threw ${e.getClass.getSimpleName}: ${e.getMessage}")
+    }
 
     section("Cognito: ListUserPools (paginator)")
-    val pools = client.listUserPoolsPaginator(ListUserPoolsRequest(maxResults = 10)).flatMap(_.userPools.getOrElse(Nil)).flatMap(_.name).toList
+    val pools = client
+      .listUserPoolsPaginator(ListUserPoolsRequest(maxResults = 10))
+      .flatMap(_.userPools.getOrElse(Nil))
+      .flatMap(_.name)
+      .toList
     println(s"-> pools = $pools")
 
     section("Cognito: DeleteUserPool")
@@ -113,34 +138,46 @@ object EmulatorDemo {
 
     section("Cognito: DescribeUserPool on the deleted pool (modelled error)")
     try client.describeUserPool(DescribeUserPoolRequest(poolId)): Unit
-    catch { case e: example.cognitoidp.ResourceNotFoundException => println(s"-> threw ${e.getClass.getSimpleName}: ${e.getMessage}") }
+    catch {
+      case e: example.cognitoidp.ResourceNotFoundException =>
+        println(s"-> threw ${e.getClass.getSimpleName}: ${e.getMessage}")
+    }
   }
 
   // -------------------------------------------------------------------------------------------- SQS
 
   private def sqs(client: SQSClient): Unit = {
     section("SQS: CreateQueue")
-    val url = client.createQueue(CreateQueueRequest("scala-client-demo")).queueUrl.getOrElse(sys.error("no QueueUrl"))
+    val url = client
+      .createQueue(CreateQueueRequest("scala-client-demo"))
+      .queueUrl
+      .getOrElse(sys.error("no QueueUrl"))
 
     section("SQS: SendMessage")
     client.sendMessage(SendMessageRequest(url, "hello from Scala", delaySeconds = Some(0))): Unit
 
     section("SQS: ReceiveMessage")
-    val received = client.receiveMessage(ReceiveMessageRequest(url, maxNumberOfMessages = Some(1), waitTimeSeconds = Some(1)))
-    val handle   = received.messages.getOrElse(Nil).headOption.flatMap(_.receiptHandle)
+    val received = client.receiveMessage(
+      ReceiveMessageRequest(url, maxNumberOfMessages = Some(1), waitTimeSeconds = Some(1))
+    )
+    val handle = received.messages.getOrElse(Nil).headOption.flatMap(_.receiptHandle)
 
     section("SQS: DeleteMessage")
     handle.foreach(h => client.deleteMessage(DeleteMessageRequest(url, h)))
 
     section("SQS: ListQueues (paginator)")
-    client.listQueuesPaginator(ListQueuesRequest(queueNamePrefix = Some("scala-client"))).foreach(_ => ())
+    client
+      .listQueuesPaginator(ListQueuesRequest(queueNamePrefix = Some("scala-client")))
+      .foreach(_ => ())
 
     section("SQS: DeleteQueue")
     client.deleteQueue(DeleteQueueRequest(url))
 
     section("SQS: SendMessage to a deleted queue (modelled error)")
     try client.sendMessage(SendMessageRequest(url, "too late")): Unit
-    catch { case e: QueueDoesNotExist => println(s"-> threw ${e.getClass.getSimpleName}: ${e.getMessage}") }
+    catch {
+      case e: QueueDoesNotExist => println(s"-> threw ${e.getClass.getSimpleName}: ${e.getMessage}")
+    }
   }
 
   // -------------------------------------------------------------------------------------------- DynamoDB
@@ -168,7 +205,15 @@ object EmulatorDemo {
         billingMode = Some(BillingMode.PAY_PER_REQUEST)
       )
     ): Unit
-    val polls = WireLog.quietly(waitFor(client.describeTable(DescribeTableInput(table)).table.flatMap(_.tableStatus).contains(TableStatus.ACTIVE)))
+    val polls = WireLog.quietly(
+      waitFor(
+        client
+          .describeTable(DescribeTableInput(table))
+          .table
+          .flatMap(_.tableStatus)
+          .contains(TableStatus.ACTIVE)
+      )
+    )
     println(s"-> (waited for ACTIVE: $polls DescribeTable calls, not shown)")
 
     section("DynamoDB: PutItem (nested map and list)")
@@ -197,14 +242,19 @@ object EmulatorDemo {
 
     section("DynamoDB: GetItem on the deleted table (modelled error)")
     try client.getItem(GetItemInput(table, Map("pk" -> AttributeValue.S("item-1")))): Unit
-    catch { case e: example.dynamodb.ResourceNotFoundException => println(s"-> threw ${e.getClass.getSimpleName}: ${e.getMessage}") }
+    catch {
+      case e: example.dynamodb.ResourceNotFoundException =>
+        println(s"-> threw ${e.getClass.getSimpleName}: ${e.getMessage}")
+    }
   }
 
   // -------------------------------------------------------------------------------------------- logging
 
   private def section(title: String): Unit = println(s"\n=== $title ===")
 
-  /** Polls until `done`, up to 50 times 100 ms apart; returns how many calls it took. */
+  /**
+    * Polls until `done`, up to 50 times 100 ms apart; returns how many calls it took.
+    */
   private def waitFor(done: => Boolean): Int = {
     var n = 1
     while (!done && n < 50) { Thread.sleep(100); n += 1 }
@@ -217,6 +267,7 @@ object EmulatorDemo {
     * then the client's own, including `User-Agent`. The access key id and signature are redacted.
     */
   private object WireLog extends Interceptor {
+
     @volatile private var quiet = false
 
     def quietly[A](body: => A): A = {
@@ -231,9 +282,13 @@ object EmulatorDemo {
     private def print(request: HttpRequest, result: Either[Throwable, HttpResponse]): Unit = {
       val path     = Option(request.uri.getRawPath).filter(_.nonEmpty).getOrElse("/")
       val protocol = result.map(_.protocol).getOrElse("HTTP/1.1")
-      val onWire   = if (protocol == "HTTP/1.1") JavaHttpTransport.addedHeaders(request).entries else Vector.empty
+      val onWire   =
+        if (protocol == "HTTP/1.1") JavaHttpTransport.addedHeaders(request).entries
+        else Vector.empty
       println(s"${request.method} $path $protocol")
-      (onWire ++ request.headers.entries).foreach(h => println(s"${h.name}: ${redact(h.name, h.value)}"))
+      (onWire ++ request.headers.entries).foreach(h =>
+        println(s"${h.name}: ${redact(h.name, h.value)}")
+      )
       println()
       println(new String(request.body, UTF_8))
       println()
@@ -249,14 +304,19 @@ object EmulatorDemo {
 
     private def redact(name: String, value: String): String =
       if (name.equalsIgnoreCase("Authorization"))
-        value.replaceAll("Credential=[^/]+/", "Credential=<access-key-id>/").replaceAll("Signature=[0-9a-f]+", "Signature=<signature>")
+        value
+          .replaceAll("Credential=[^/]+/", "Credential=<access-key-id>/")
+          .replaceAll("Signature=[0-9a-f]+", "Signature=<signature>")
       else if (name.equalsIgnoreCase("X-Amz-Security-Token")) "<redacted>"
       else value
+
   }
 
   // -------------------------------------------------------------------------------------------- setup
 
-  /** The process environment, pointed at the emulator's credentials and config files. */
+  /**
+    * The process environment, pointed at the emulator's credentials and config files.
+    */
   private[example] def emulatorEnv: Map[String, String] =
     sys.env ++ Map(
       "AWS_SHARED_CREDENTIALS_FILE" -> emulatorDir.resolve("emulator_credentials").toString,
@@ -264,9 +324,12 @@ object EmulatorDemo {
       "AWS_ENDPOINT_URL"            -> sys.env.getOrElse("AWS_ENDPOINT_URL", "https://127.0.0.1:9297")
     ) - "AWS_PROFILE"
 
-  /** An SSLContext that trusts the emulator's self-signed certificate authority. */
+  /**
+    * An SSLContext that trusts the emulator's self-signed certificate authority.
+    */
   private[example] def trusting(caPem: Path): SSLContext = {
-    val cert  = CertificateFactory.getInstance("X.509").generateCertificate(new FileInputStream(caPem.toFile))
+    val cert =
+      CertificateFactory.getInstance("X.509").generateCertificate(new FileInputStream(caPem.toFile))
     val store = KeyStore.getInstance(KeyStore.getDefaultType)
     store.load(null, null)
     store.setCertificateEntry("aws-emulator", cert)
@@ -276,4 +339,5 @@ object EmulatorDemo {
     ctx.init(null, tmf.getTrustManagers, null)
     ctx
   }
+
 }

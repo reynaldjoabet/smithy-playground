@@ -1,78 +1,106 @@
 package smithy.scala.runtime
 package fory
 
-import java.math.{BigDecimal as JBigDecimal}
+import java.math.BigDecimal as JBigDecimal
 import java.nio.charset.StandardCharsets
-import java.time.Instant
 import java.time.format.DateTimeFormatter
+import java.time.Instant
 import java.util.Base64
 
-import org.apache.fory.json.ForyJson
-import org.apache.fory.json.ForyJsonException
 import org.apache.fory.json.reader.Utf8JsonReader
 import org.apache.fory.json.writer.Utf8JsonWriter
+import org.apache.fory.json.ForyJson
+import org.apache.fory.json.ForyJsonException
 import smithy.scala.runtime.codecs.*
 import tools.jackson.databind.JsonNode
 
 /**
-  * Smithy JSON written and read with Apache Fory's JSON engine (`org.apache.fory:fory-json`) instead of Jackson. The
-  * format and the rules are [[JsonCodec]]'s: `@jsonName` and `@timestampFormat` as the settings say, `"NaN"` and
-  * `"Infinity"` as strings, base64 blobs, documents, `__type` ignored in structures. Only the engine differs, so the
-  * same protocols can use it: `ClientProtocol.forService(service, ForyJsonCodec.engine)`.
+  * Smithy JSON written and read with Apache Fory's JSON engine (`org.apache.fory:fory-json`)
+  * instead of Jackson. The format and the rules are [[JsonCodec]]'s: `@jsonName` and
+  * `@timestampFormat` as the settings say, `"NaN"` and `"Infinity"` as strings, base64 blobs,
+  * documents, `__type` ignored in structures. Only the engine differs, so the same protocols can
+  * use it: `ClientProtocol.forService(service, ForyJsonCodec.engine)`.
   *
-  * Both directions stream, as [[JsonCodec]]'s do. Writing drives fory-json's `Utf8JsonWriter` (`writeObjectStart`,
-  * `writeComma`, `writeFieldName`, the value writers); reading pulls from its `Utf8JsonReader` as the shape codec
-  * asks. fory-json's reader has no current token, so this one peeks at the next character instead, and skips any
-  * value a callback left unread (an unknown member, or a null the shape codec only checked with `isNull`).
+  * Both directions stream, as [[JsonCodec]]'s do. Writing drives fory-json's `Utf8JsonWriter`
+  * (`writeObjectStart`, `writeComma`, `writeFieldName`, the value writers); reading pulls from its
+  * `Utf8JsonReader` as the shape codec asks. fory-json's reader has no current token, so this one
+  * peeks at the next character instead, and skips any value a callback left unread (an unknown
+  * member, or a null the shape codec only checked with `isNull`).
   *
-  * [[readTree]], which protocols use to find an error's code before they know its shape, stays on Jackson: it
-  * returns Jackson's `JsonNode`, and error bodies are small.
+  * [[readTree]], which protocols use to find an error's code before they know its shape, stays on
+  * Jackson: it returns Jackson's `JsonNode`, and error bodies are small.
   *
   * @param settings
   *   the protocol's JSON settings
   * @param foryJson
   *   the fory-json instance; thread-safe, so one is shared by default
   */
-final class ForyJsonCodec(val settings: JsonSettings, foryJson: ForyJson = ForyJsonCodec.DefaultForyJson) extends TreeCodec {
+final class ForyJsonCodec(
+    val settings: JsonSettings,
+    foryJson: ForyJson = ForyJsonCodec.DefaultForyJson
+) extends TreeCodec {
+
   val mediaType: String = "application/json"
 
-  /** The Jackson codec with the same settings: field names, timestamp formats and [[readTree]] come from it. */
+  /**
+    * The Jackson codec with the same settings: field names, timestamp formats and [[readTree]] come
+    * from it.
+    */
   private[fory] val rules: JsonCodec = new JsonCodec(settings)
 
   def serialize(write: ShapeWriter => Unit): Array[Byte] =
     foryJson.writeUtf8(w => write(ForyShapeWriter.root(w, this)))
 
-  /** Reads a body as it streams; an empty body reads as `{}`. Trailing content after the value is an error. */
+  /**
+    * Reads a body as it streams; an empty body reads as `{}`. Trailing content after the value is
+    * an error.
+    */
   def deserialize[A](bytes: Array[Byte])(read: ShapeReader => A): A = {
     val body = if (bytes.isEmpty) ForyJsonCodec.EmptyObject else bytes
     try foryJson.readUtf8(body, 0, body.length, r => new ForyShapeReader(r, this).readRoot(read))
-    catch { case e: ForyJsonException => throw new SerializationException(s"Invalid JSON body: ${e.getMessage}", e) }
+    catch {
+      case e: ForyJsonException =>
+        throw new SerializationException(s"Invalid JSON body: ${e.getMessage}", e)
+    }
   }
 
   def readTree(bytes: Array[Byte]): JsonNode = rules.readTree(bytes)
+
 }
 
 object ForyJsonCodec {
+
   private val EmptyObject: Array[Byte] = "{}".getBytes(StandardCharsets.UTF_8)
 
-  /** One fory-json instance for every codec that isn't given its own. */
+  /**
+    * One fory-json instance for every codec that isn't given its own.
+    */
   val DefaultForyJson: ForyJson = ForyJson.builder().build()
 
-  /** The JSON protocols on fory-json: `ClientProtocol.forService(service, ForyJsonCodec.engine)`. */
+  /**
+    * The JSON protocols on fory-json: `ClientProtocol.forService(service, ForyJsonCodec.engine)`.
+    */
   val engine: JsonEngine = settings => new ForyJsonCodec(settings)
+
 }
 
 /**
-  * Writes to a fory-json writer. fory-json writes a comma only when told, with `writeComma(index)` before every value
-  * but the first in an object or array, so the writers share a stack of counts, one per open object or array.
+  * Writes to a fory-json writer. fory-json writes a comma only when told, with `writeComma(index)`
+  * before every value but the first in an object or array, so the writers share a stack of counts,
+  * one per open object or array.
   *
-  * A serialization uses three writers, made by [[ForyShapeWriter.root]], that hand each other on as the shape codec
-  * enters and leaves values: one for structure members (a comma, then the field name), one for list elements and the
-  * top-level value (a comma when inside an array), and one for a map entry's value, whose comma and key the map
-  * writer has already written.
+  * A serialization uses three writers, made by [[ForyShapeWriter.root]], that hand each other on as
+  * the shape codec enters and leaves values: one for structure members (a comma, then the field
+  * name), one for list elements and the top-level value (a comma when inside an array), and one for
+  * a map entry's value, whose comma and key the map writer has already written.
   */
-private final class ForyShapeWriter private (w: Utf8JsonWriter, codec: ForyJsonCodec, state: ForyShapeWriter.State, kind: Int)
-    extends ShapeWriter {
+private final class ForyShapeWriter private (
+    w: Utf8JsonWriter,
+    codec: ForyJsonCodec,
+    state: ForyShapeWriter.State,
+    kind: Int
+) extends ShapeWriter {
+
   import ForyShapeWriter.*
 
   private var structWriter: ForyShapeWriter = scala.compiletime.uninitialized
@@ -87,21 +115,26 @@ private final class ForyShapeWriter private (w: Utf8JsonWriter, codec: ForyJsonC
     }
   }
 
-  /** What comes before every value: its comma, and in a structure its field name. */
+  /**
+    * What comes before every value: its comma, and in a structure its field name.
+    */
   private def start(schema: Schema): Unit =
     if (kind == Member) { state.comma(w); w.writeFieldName(codec.rules.fieldName(schema)) }
     else if (kind == Element) state.comma(w)
 
   def writeStruct(schema: Schema)(members: ShapeWriter => Unit): Unit = {
-    start(schema); w.writeObjectStart(); state.open(); members(structWriter); state.close(); w.writeObjectEnd()
+    start(schema); w.writeObjectStart(); state.open(); members(structWriter); state.close();
+    w.writeObjectEnd()
   }
 
   def writeList(schema: Schema, size: Int)(elements: ShapeWriter => Unit): Unit = {
-    start(schema); w.writeArrayStart(); state.open(); elements(valueWriter); state.close(); w.writeArrayEnd()
+    start(schema); w.writeArrayStart(); state.open(); elements(valueWriter); state.close();
+    w.writeArrayEnd()
   }
 
   def writeMap(schema: Schema, size: Int)(entries: MapWriter => Unit): Unit = {
-    start(schema); w.writeObjectStart(); state.open(); entries(mapWriter); state.close(); w.writeObjectEnd()
+    start(schema); w.writeObjectStart(); state.open(); entries(mapWriter); state.close();
+    w.writeObjectEnd()
   }
 
   def writeBoolean(schema: Schema, value: Boolean): Unit = { start(schema); w.writeBoolean(value) }
@@ -110,23 +143,37 @@ private final class ForyShapeWriter private (w: Utf8JsonWriter, codec: ForyJsonC
   def writeInteger(schema: Schema, value: Int): Unit     = { start(schema); w.writeInt(value) }
   def writeLong(schema: Schema, value: Long): Unit       = { start(schema); w.writeLong(value) }
 
-  /** As [[JsonCodec]] does: a float is written as the double it widens to. */
+  /**
+    * As [[JsonCodec]] does: a float is written as the double it widens to.
+    */
   def writeFloat(schema: Schema, value: Float): Unit = writeDouble(schema, value.toDouble)
 
-  /** fory-json already writes non-finite numbers as Smithy wants them: `"NaN"`, `"Infinity"`, `"-Infinity"`. */
+  /**
+    * fory-json already writes non-finite numbers as Smithy wants them: `"NaN"`, `"Infinity"`,
+    * `"-Infinity"`.
+    */
   def writeDouble(schema: Schema, value: Double): Unit = { start(schema); w.writeDouble(value) }
 
-  def writeBigInteger(schema: Schema, value: BigInt): Unit = { start(schema); w.writeBigInteger(value.bigInteger) }
+  def writeBigInteger(schema: Schema, value: BigInt): Unit = {
+    start(schema); w.writeBigInteger(value.bigInteger)
+  }
 
-  /** Plain digits, as [[JsonCodec]] writes them: fory-json's `writeBigDecimal` would write `1E+3` for 1000. */
+  /**
+    * Plain digits, as [[JsonCodec]] writes them: fory-json's `writeBigDecimal` would write `1E+3`
+    * for 1000.
+    */
   def writeBigDecimal(schema: Schema, value: BigDecimal): Unit = {
     start(schema); w.writeNumber(value.bigDecimal.toPlainString)
   }
 
   def writeString(schema: Schema, value: String): Unit = { start(schema); w.writeString(value) }
 
-  /** Base64 with padding, encoded by fory-json straight into its buffer. */
-  def writeBlob(schema: Schema, value: Blob): Unit = { start(schema); w.writeBase64(value.unsafeBytes) }
+  /**
+    * Base64 with padding, encoded by fory-json straight into its buffer.
+    */
+  def writeBlob(schema: Schema, value: Blob): Unit = {
+    start(schema); w.writeBase64(value.unsafeBytes)
+  }
 
   def writeTimestamp(schema: Schema, value: Instant): Unit = {
     start(schema)
@@ -145,7 +192,7 @@ private final class ForyShapeWriter private (w: Utf8JsonWriter, codec: ForyJsonC
     case Document.DBoolean(b) => w.writeBoolean(b)
     case Document.DNumber(n)  => w.writeNumber(n.bigDecimal.toString)
     case Document.DString(s)  => w.writeString(s)
-    case Document.DArray(vs) =>
+    case Document.DArray(vs)  =>
       w.writeArrayStart()
       var i = 0
       for (v <- vs) { w.writeComma(i); writeDoc(v); i += 1 }
@@ -158,15 +205,20 @@ private final class ForyShapeWriter private (w: Utf8JsonWriter, codec: ForyJsonC
   }
 
   def writeNull(schema: Schema): Unit = { start(schema); w.writeNull() }
+
 }
 
 private object ForyShapeWriter {
+
   private val Member  = 0
   private val Element = 1
   private val Entry   = 2
 
-  /** How many values each open object or array holds so far, innermost last. */
+  /**
+    * How many values each open object or array holds so far, innermost last.
+    */
   final class State {
+
     private var counts = new Array[Int](16)
     private var depth  = 0
 
@@ -178,42 +230,55 @@ private object ForyShapeWriter {
 
     def close(): Unit = depth -= 1
 
-    /** The comma before a value inside an object or array; nothing at the top level. */
+    /**
+      * The comma before a value inside an object or array; nothing at the top level.
+      */
     def comma(w: Utf8JsonWriter): Unit =
       if (depth > 0) { w.writeComma(counts(depth - 1)); counts(depth - 1) += 1 }
+
   }
 
-  /** The three writers of one serialization, linked; returns the one for the top-level value. */
+  /**
+    * The three writers of one serialization, linked; returns the one for the top-level value.
+    */
   def root(w: Utf8JsonWriter, codec: ForyJsonCodec): ForyShapeWriter = {
     val state  = new State
     val member = new ForyShapeWriter(w, codec, state, Member)
     val elem   = new ForyShapeWriter(w, codec, state, Element)
     val entry  = new ForyShapeWriter(w, codec, state, Entry)
-    for (x <- List(member, elem, entry)) { x.structWriter = member; x.valueWriter = elem; x.entryWriter = entry }
+    for (x <- List(member, elem, entry)) {
+      x.structWriter = member; x.valueWriter = elem; x.entryWriter = entry
+    }
     elem
   }
+
 }
 
 /**
-  * Reads from a fory-json reader. The reader always sits just before the value this reader is about to read, and
-  * `peekToken` shows that value's first character, which is all [[isNull]] and the type checks need. Every read sets
-  * `consumed`; after each member, element or entry callback, a value the callback didn't read is skipped, so one
-  * reader serves the whole document.
+  * Reads from a fory-json reader. The reader always sits just before the value this reader is about
+  * to read, and `peekToken` shows that value's first character, which is all [[isNull]] and the
+  * type checks need. Every read sets `consumed`; after each member, element or entry callback, a
+  * value the callback didn't read is skipped, so one reader serves the whole document.
   */
 private final class ForyShapeReader(r: Utf8JsonReader, codec: ForyJsonCodec) extends ShapeReader {
+
   private var consumed = false
 
   private def done[A](value: A): A = { consumed = true; value }
 
-  /** Runs `read` on the whole document, then skips the root if `read` didn't read it, as fory-json then checks
-    * that nothing follows. */
+  /**
+    * Runs `read` on the whole document, then skips the root if `read` didn't read it, as fory-json
+    * then checks that nothing follows.
+    */
   def readRoot[A](read: ShapeReader => A): A = {
     val value = read(this)
     if (!consumed) r.skipValue()
     value
   }
 
-  /** Runs one callback on the next value, then skips that value if the callback didn't read it. */
+  /**
+    * Runs one callback on the next value, then skips that value if the callback didn't read it.
+    */
   private def visit(callback: => Unit): Unit = {
     consumed = false
     callback
@@ -222,15 +287,17 @@ private final class ForyShapeReader(r: Utf8JsonReader, codec: ForyJsonCodec) ext
 
   def isNull: Boolean = r.peekToken() == 'n'
 
-  /** The same names [[JsonCodec]]'s messages use. */
+  /**
+    * The same names [[JsonCodec]]'s messages use.
+    */
   private def kind: String = r.peekToken() match {
-    case '{'                               => "OBJECT"
-    case '['                               => "ARRAY"
-    case '"'                               => "STRING"
-    case 't' | 'f'                         => "BOOLEAN"
-    case 'n'                               => "NULL"
-    case c if c == '-' || c.isDigit         => "NUMBER"
-    case c                                 => s"'$c'"
+    case '{'                        => "OBJECT"
+    case '['                        => "ARRAY"
+    case '"'                        => "STRING"
+    case 't' | 'f'                  => "BOOLEAN"
+    case 'n'                        => "NULL"
+    case c if c == '-' || c.isDigit => "NUMBER"
+    case c                          => s"'$c'"
   }
 
   private def fail(schema: Schema, expected: String): Nothing =
@@ -239,7 +306,9 @@ private final class ForyShapeReader(r: Utf8JsonReader, codec: ForyJsonCodec) ext
   private def isNumber: Boolean = { val c = r.peekToken(); c == '-' || c.isDigit }
   private def isString: Boolean = r.peekToken() == '"'
 
-  def readStruct(schema: Schema, onUnknown: String => Unit)(onMember: (Schema, ShapeReader) => Unit): Unit = {
+  def readStruct(schema: Schema, onUnknown: String => Unit)(
+      onMember: (Schema, ShapeReader) => Unit
+  ): Unit = {
     if (r.peekToken() != '{') fail(schema, "an object")
     r.expect('{')
     val byName = codec.rules.membersByFieldName(schema)
@@ -292,11 +361,20 @@ private final class ForyShapeReader(r: Utf8JsonReader, codec: ForyJsonCodec) ext
     case _         => fail(schema, "a boolean")
   }
 
-  /** An integer token: fory-json refuses a fraction or an overflow, and the message names the shape. */
+  /**
+    * An integer token: fory-json refuses a fraction or an overflow, and the message names the
+    * shape.
+    */
   private def integral[A](schema: Schema)(read: => A): A = {
     if (!isNumber) fail(schema, "an integer")
     try done(read)
-    catch { case e: ForyJsonException => throw new SerializationException(s"Expected an integer for ${schema.id}: ${e.getMessage}", e) }
+    catch {
+      case e: ForyJsonException =>
+        throw new SerializationException(
+          s"Expected an integer for ${schema.id}: ${e.getMessage}",
+          e
+        )
+    }
   }
 
   def readByte(schema: Schema): Byte   = integral(schema)(r.readInt()).toByte
@@ -323,22 +401,29 @@ private final class ForyShapeReader(r: Utf8JsonReader, codec: ForyJsonCodec) ext
   def readString(schema: Schema): String =
     if (isString) done(r.readString()) else fail(schema, "a string")
 
-  /** Decoded as [[JsonCodec]] decodes it, so both accept and refuse the same base64. */
+  /**
+    * Decoded as [[JsonCodec]] decodes it, so both accept and refuse the same base64.
+    */
   def readBlob(schema: Schema): Blob =
     try Blob.wrap(Base64.getDecoder.decode(readString(schema)))
-    catch { case e: IllegalArgumentException => throw new SerializationException(s"Invalid base64 for ${schema.id}", e) }
+    catch {
+      case e: IllegalArgumentException =>
+        throw new SerializationException(s"Invalid base64 for ${schema.id}", e)
+    }
 
   def readTimestamp(schema: Schema): Instant =
     if (isNumber) {
       val text = done(r.readNumberAsString())
-      if (text.exists(c => c == '.' || c == 'e' || c == 'E')) TextFormat.fromEpochSeconds(new JBigDecimal(text))
+      if (text.exists(c => c == '.' || c == 'e' || c == 'E'))
+        TextFormat.fromEpochSeconds(new JBigDecimal(text))
       else Instant.ofEpochSecond(text.toLong)
     } else if (isString) {
       val text = done(r.readString())
-      try {
-        if (codec.rules.timestampFormat(schema) == "http-date") Instant.from(DateTimeFormatter.RFC_1123_DATE_TIME.parse(text))
+      try
+        if (codec.rules.timestampFormat(schema) == "http-date")
+          Instant.from(DateTimeFormatter.RFC_1123_DATE_TIME.parse(text))
         else java.time.OffsetDateTime.parse(text).toInstant
-      } catch {
+      catch {
         case e: java.time.format.DateTimeParseException =>
           throw new SerializationException(s"Invalid timestamp '$text' for ${schema.id}", e)
       }
@@ -347,10 +432,10 @@ private final class ForyShapeReader(r: Utf8JsonReader, codec: ForyJsonCodec) ext
   def readDocument(schema: Schema): Document = done(document())
 
   private def document(): Document = r.peekToken() match {
-    case 'n' => r.readNull(); Document.DNull
+    case 'n'       => r.readNull(); Document.DNull
     case 't' | 'f' => Document.DBoolean(r.readBoolean())
-    case '"' => Document.DString(r.readString())
-    case '[' =>
+    case '"'       => Document.DString(r.readString())
+    case '['       =>
       r.expect('[')
       val values = List.newBuilder[Document]
       if (!r.consume(']')) {
@@ -373,4 +458,5 @@ private final class ForyShapeReader(r: Utf8JsonReader, codec: ForyJsonCodec) ext
       Document.DObject(fields.result())
     case _ => Document.DNumber(BigDecimal(r.readBigDecimal()))
   }
+
 }

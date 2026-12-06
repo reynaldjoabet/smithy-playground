@@ -4,11 +4,14 @@ import java.util.List as JList
 
 import scala.jdk.CollectionConverters.*
 
-import software.amazon.smithy.model.Model
 import software.amazon.smithy.model.shapes.{ServiceShape, Shape}
 import software.amazon.smithy.model.validation.{AbstractValidator, ValidationEvent}
+import software.amazon.smithy.model.Model
 
-/** Validates that every operation of a `@jsonRpc` service has `@jsonRpcRequest` or `@jsonRpcNotification`. */
+/**
+  * Validates that every operation of a `@jsonRpc` service has `@jsonRpcRequest` or
+  * `@jsonRpcNotification`.
+  */
 final class JsonRpcOperationValidator extends AbstractValidator {
 
   override def validate(model: Model): JList[ValidationEvent] =
@@ -24,4 +27,5 @@ final class JsonRpcOperationValidator extends AbstractValidator {
 
   private def hasJsonRpcMethod(op: Shape): Boolean =
     op.hasTrait(JsonRpcTraits.JsonRpcRequest) || op.hasTrait(JsonRpcTraits.JsonRpcNotification)
+
 }

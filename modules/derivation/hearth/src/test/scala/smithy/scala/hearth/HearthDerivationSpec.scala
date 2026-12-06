@@ -1,13 +1,16 @@
 package smithy.scala.hearth
 
-import smithy.scala.runtime.codecs.*
-
 import java.nio.charset.StandardCharsets.UTF_8
 
 import smithy.scala.runtime.*
+import smithy.scala.runtime.codecs.*
 
-/** What the Hearth derivation promises beyond the generated clients: overrides, recursion, error reports. */
+/**
+  * What the Hearth derivation promises beyond the generated clients: overrides, recursion, error
+  * reports.
+  */
 class HearthDerivationSpec extends munit.FunSuite {
+
   import HearthDerivationSpec.*
 
   private val json = new JsonCodec(JsonSettings(useJsonName = false, useTimestampFormat = false))
@@ -19,8 +22,14 @@ class HearthDerivationSpec extends munit.FunSuite {
     json.deserialize(text.getBytes(UTF_8))(r => c.read(r, c.schema))
 
   test("a codec the user provides for a field type is used instead of deriving one") {
-    assertEquals(write(Reading("kitchen", Celsius(21.5))), """{"room":"kitchen","temperature":"21.5C"}""")
-    assertEquals(read[Reading]("""{"room":"hall","temperature":"18.0C"}"""), Reading("hall", Celsius(18.0)))
+    assertEquals(
+      write(Reading("kitchen", Celsius(21.5))),
+      """{"room":"kitchen","temperature":"21.5C"}"""
+    )
+    assertEquals(
+      read[Reading]("""{"room":"hall","temperature":"18.0C"}"""),
+      Reading("hall", Celsius(18.0))
+    )
   }
 
   test("a recursive case class derives with no tricks (a cached helper def calls itself)") {
@@ -30,14 +39,20 @@ class HearthDerivationSpec extends munit.FunSuite {
   }
 
   test("value types are written as the value they wrap: an AnyVal class and an opaque type") {
-    val booking = Booking(RoomName("hall"), Ids.Seats(12), Ids.Iban.from("GB33BUKB20201555555555").toOption.get)
+    val booking =
+      Booking(RoomName("hall"), Ids.Seats(12), Ids.Iban.from("GB33BUKB20201555555555").toOption.get)
     assertEquals(write(booking), """{"room":"hall","seats":12,"iban":"GB33BUKB20201555555555"}""")
     assertEquals(read[Booking](write(booking)), booking)
   }
 
   test("a value type's smart constructor validates while reading") {
-    val e = intercept[SerializationException](read[Booking]("""{"room":"hall","seats":1,"iban":"12345678"}"""))
-    assertEquals(e.getMessage, "Invalid value for test#Booking$iban: an IBAN starts with two letters")
+    val e = intercept[SerializationException](
+      read[Booking]("""{"room":"hall","seats":1,"iban":"12345678"}""")
+    )
+    assertEquals(
+      e.getMessage,
+      "Invalid value for test#Booking$iban: an IBAN starts with two letters"
+    )
   }
 
   test("a Java boxed primitive is a value type that keeps its null") {
@@ -50,8 +65,12 @@ class HearthDerivationSpec extends munit.FunSuite {
   test("a Java enum from a class file is written and read as its constant's name") {
     val shift = Shift(java.time.DayOfWeek.MONDAY, java.lang.Thread.State.RUNNABLE)
     assertEquals(write(shift), """{"day":"MONDAY","state":"RUNNABLE"}""")
-    assertEquals(read[Shift]("""{"day":"SUNDAY","state":"TERMINATED"}"""), Shift(java.time.DayOfWeek.SUNDAY, java.lang.Thread.State.TERMINATED))
-    val unknown = intercept[SerializationException](read[Shift]("""{"day":"FUNDAY","state":"NEW"}"""))
+    assertEquals(
+      read[Shift]("""{"day":"SUNDAY","state":"TERMINATED"}"""),
+      Shift(java.time.DayOfWeek.SUNDAY, java.lang.Thread.State.TERMINATED)
+    )
+    val unknown =
+      intercept[SerializationException](read[Shift]("""{"day":"FUNDAY","state":"NEW"}"""))
     assert(unknown.getMessage.contains("FUNDAY is not one of MONDAY, TUESDAY"), unknown.getMessage)
   }
 
@@ -67,80 +86,133 @@ class HearthDerivationSpec extends munit.FunSuite {
     val errors = compileErrors(
       """smithy.scala.hearth.HearthCodec.derived[smithy.scala.hearth.HearthDerivationSpec.Unsupported](smithy.scala.runtime.Prelude.Unit)"""
     )
-    assert(errors.contains("HearthCodec.derived failed for smithy.scala.hearth.HearthDerivationSpec.Unsupported"), errors)
+    assert(
+      errors.contains(
+        "HearthCodec.derived failed for smithy.scala.hearth.HearthDerivationSpec.Unsupported"
+      ),
+      errors
+    )
     assert(errors.contains("Smithy maps have String keys, but this one has scala.Int"), errors)
     assert(errors.contains("No rule could derive a codec for java.util.UUID"), errors)
     assert(errors.contains("import smithy.scala.hearth.debug.logDerivation"), errors)
     // Writing and reading are derived side by side and both fail on UUID; the report says it once.
-    assertEquals("No rule could derive a codec for java.util.UUID".r.findAllIn(errors).size, 1, errors)
+    assertEquals(
+      "No rule could derive a codec for java.util.UUID".r.findAllIn(errors).size,
+      1,
+      errors
+    )
   }
+
 }
 
 object HearthDerivationSpec {
+
   final case class Celsius(degrees: Double)
 
-  /** Written as a string such as "21.5C", which derivation would never produce for a case class. */
+  /**
+    * Written as a string such as "21.5C", which derivation would never produce for a case class.
+    */
   given ShapeCodec[Celsius] with {
-    def write(w: ShapeWriter, s: Schema, value: Celsius): Unit = w.writeString(s, s"${value.degrees}C")
-    def read(r: ShapeReader, s: Schema): Celsius               = Celsius(r.readString(s).stripSuffix("C").toDouble)
+
+    def write(w: ShapeWriter, s: Schema, value: Celsius): Unit =
+      w.writeString(s, s"${value.degrees}C")
+
+    def read(r: ShapeReader, s: Schema): Celsius = Celsius(
+      r.readString(s).stripSuffix("C").toDouble
+    )
+
   }
 
   final case class Reading(room: String, temperature: Celsius)
   object Reading {
+
     lazy val schema: Schema = Schema.aggregate(ShapeId("test", "Reading"), ShapeType.Structure)(
       MemberDef("room", () => Prelude.String),
       MemberDef("temperature", () => Prelude.String)
     )
+
     given codec: SchemaCodec[Reading] = HearthCodec.derived[Reading](schema)
+
   }
 
   final case class Tree(name: String, children: List[Tree])
   object Tree {
+
     lazy val schema: Schema = Schema.aggregate(ShapeId("test", "Tree"), ShapeType.Structure)(
       MemberDef("name", () => Prelude.String),
       MemberDef("children", () => Trees)
     )
-    lazy val Trees: Schema = Schema.aggregate(ShapeId("test", "Trees"), ShapeType.List)(MemberDef("member", () => schema))
+
+    lazy val Trees: Schema =
+      Schema.aggregate(ShapeId("test", "Trees"), ShapeType.List)(MemberDef("member", () => schema))
+
     given codec: SchemaCodec[Tree] = HearthCodec.derived[Tree](schema)
+
   }
 
   final case class Unsupported(byNumber: Map[Int, String], id: java.util.UUID)
 
-  /** Two JDK enums, which the derivation only sees as class files. */
+  /**
+    * Two JDK enums, which the derivation only sees as class files.
+    */
   final case class Shift(day: java.time.DayOfWeek, state: java.lang.Thread.State)
   object Shift {
+
     lazy val schema: Schema = Schema.aggregate(ShapeId("test", "Shift"), ShapeType.Structure)(
       MemberDef("day", () => Prelude.String),
       MemberDef("state", () => Prelude.String)
     )
+
     given codec: SchemaCodec[Shift] = HearthCodec.derived[Shift](schema)
+
   }
 
-  /** Two codecs provided for one type: the derivation must not pick neither and derive its own. */
+  /**
+    * Two codecs provided for one type: the derivation must not pick neither and derive its own.
+    */
   final case class Kelvin(degrees: Double)
   object Kelvin {
+
     given asText: ShapeCodec[Kelvin] with {
-      def write(w: ShapeWriter, s: Schema, value: Kelvin): Unit = w.writeString(s, s"${value.degrees}K")
-      def read(r: ShapeReader, s: Schema): Kelvin               = Kelvin(r.readString(s).stripSuffix("K").toDouble)
+
+      def write(w: ShapeWriter, s: Schema, value: Kelvin): Unit =
+        w.writeString(s, s"${value.degrees}K")
+
+      def read(r: ShapeReader, s: Schema): Kelvin = Kelvin(
+        r.readString(s).stripSuffix("K").toDouble
+      )
+
     }
+
     given asNumber: ShapeCodec[Kelvin] with {
+
       def write(w: ShapeWriter, s: Schema, value: Kelvin): Unit = w.writeDouble(s, value.degrees)
       def read(r: ShapeReader, s: Schema): Kelvin               = Kelvin(r.readDouble(s))
+
     }
+
   }
   final case class Thermostat(target: Kelvin)
 
   final case class Meter(reading: java.lang.Integer)
   object Meter {
+
     lazy val schema: Schema =
-      Schema.aggregate(ShapeId("test", "Meter"), ShapeType.Structure)(MemberDef("reading", () => Prelude.Integer))
+      Schema.aggregate(ShapeId("test", "Meter"), ShapeType.Structure)(
+        MemberDef("reading", () => Prelude.Integer)
+      )
+
     given codec: SchemaCodec[Meter] = HearthCodec.derived[Meter](schema)
+
   }
 
   final case class RoomName(value: String) extends AnyVal
 
-  /** Opaque types are only opaque outside the object that defines them. */
+  /**
+    * Opaque types are only opaque outside the object that defines them.
+    */
   object Ids {
+
     opaque type Seats = Int
     object Seats {
       def apply(n: Int): Seats = n
@@ -148,19 +220,29 @@ object HearthDerivationSpec {
 
     opaque type Iban = String
     object Iban {
-      /** A smart constructor: the only way to make an Iban. */
+
+      /**
+        * A smart constructor: the only way to make an Iban.
+        */
       def from(text: String): Either[String, Iban] =
-        if (text.length >= 2 && text.take(2).forall(_.isLetter)) Right(text) else Left("an IBAN starts with two letters")
+        if (text.length >= 2 && text.take(2).forall(_.isLetter)) Right(text)
+        else Left("an IBAN starts with two letters")
+
     }
+
   }
 
   final case class Booking(room: RoomName, seats: Ids.Seats, iban: Ids.Iban)
   object Booking {
+
     lazy val schema: Schema = Schema.aggregate(ShapeId("test", "Booking"), ShapeType.Structure)(
       MemberDef("room", () => Prelude.String),
       MemberDef("seats", () => Prelude.Integer),
       MemberDef("iban", () => Prelude.String)
     )
+
     given codec: SchemaCodec[Booking] = HearthCodec.derived[Booking](schema)
+
   }
+
 }

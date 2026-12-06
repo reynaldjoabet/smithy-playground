@@ -3,11 +3,12 @@ package smithy.scala.runtime
 import java.time.Instant
 
 /**
-  * Format-neutral serialization. Generated code walks its members and calls these methods with
-  * each member's schema; a codec decides what the value looks like in its format. This is the
-  * same split as smithy-java's `ShapeSerializer` and smithy-go's `ShapeSerializer`.
+  * Format-neutral serialization. Generated code walks its members and calls these methods with each
+  * member's schema; a codec decides what the value looks like in its format. This is the same split
+  * as smithy-java's `ShapeSerializer` and smithy-go's `ShapeSerializer`.
   */
 trait ShapeWriter {
+
   def writeStruct(schema: Schema)(members: ShapeWriter => Unit): Unit
   def writeList(schema: Schema, size: Int)(elements: ShapeWriter => Unit): Unit
   def writeMap(schema: Schema, size: Int)(entries: MapWriter => Unit): Unit
@@ -26,16 +27,21 @@ trait ShapeWriter {
   def writeTimestamp(schema: Schema, value: Instant): Unit
   def writeDocument(schema: Schema, value: Document): Unit
   def writeNull(schema: Schema): Unit
+
 }
 
 trait MapWriter {
   def writeEntry(key: String)(value: ShapeWriter => Unit): Unit
 }
 
-/** The reading side: a codec positions a reader on one value at a time. */
+/**
+  * The reading side: a codec positions a reader on one value at a time.
+  */
 trait ShapeReader {
 
-  /** True when the current value is absent or null. */
+  /**
+    * True when the current value is absent or null.
+    */
   def isNull: Boolean
 
   /**
@@ -45,6 +51,7 @@ trait ShapeReader {
   def readStruct(schema: Schema, onUnknown: String => Unit = _ => ())(
       onMember: (Schema, ShapeReader) => Unit
   ): Unit
+
   def readList(schema: Schema)(onElement: ShapeReader => Unit): Unit
   def readMap(schema: Schema)(onEntry: (String, ShapeReader) => Unit): Unit
 
@@ -61,6 +68,7 @@ trait ShapeReader {
   def readBlob(schema: Schema): Blob
   def readTimestamp(schema: Schema): Instant
   def readDocument(schema: Schema): Document
+
 }
 
 final class SerializationException(message: String, cause: Throwable = null)

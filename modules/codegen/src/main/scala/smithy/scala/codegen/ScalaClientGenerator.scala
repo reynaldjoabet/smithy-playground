@@ -3,13 +3,12 @@ package smithy.scala.codegen
 import scala.jdk.CollectionConverters.*
 import scala.jdk.OptionConverters.*
 
-import software.amazon.smithy.aws.traits.ServiceTrait
 import software.amazon.smithy.aws.traits.auth.SigV4Trait
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait
 import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait
 import software.amazon.smithy.aws.traits.protocols.RestJson1Trait
-import software.amazon.smithy.model.Model
+import software.amazon.smithy.aws.traits.ServiceTrait
 import software.amazon.smithy.model.knowledge.OperationIndex
 import software.amazon.smithy.model.knowledge.PaginatedIndex
 import software.amazon.smithy.model.knowledge.ServiceIndex
@@ -19,9 +18,9 @@ import software.amazon.smithy.model.neighbor.Walker
 import software.amazon.smithy.model.node.Node
 import software.amazon.smithy.model.shapes.*
 import software.amazon.smithy.model.traits.*
+import software.amazon.smithy.model.Model
 import software.amazon.smithy.protocol.traits.Rpcv2CborTrait
 import software.amazon.smithy.protocol.traits.Rpcv2JsonTrait
-
 import Naming.*
 
 /**
@@ -33,42 +32,62 @@ import Naming.*
   */
 object ScalaClientGenerator {
 
-  /** Returns generated files as relative path -> source. */
+  /**
+    * Returns generated files as relative path -> source.
+    */
   def generate(
       model: Model,
       serviceId: ShapeId,
       packageName: String,
       derivation: Derivation = Derivation.Hearth
   ): Map[String, String] =
-    new Generator(model, model.expectShape(serviceId, classOf[ServiceShape]), packageName, derivation).files()
+    new Generator(
+      model,
+      model.expectShape(serviceId, classOf[ServiceShape]),
+      packageName,
+      derivation
+    ).files()
+
 }
 
 /**
   * Which compile-time derivation the generated `given codec`s call:
-  *   - `Hearth` (the default): `smithy.scala.hearth.HearthCodec` from the `hearth` module (a Hearth macro), so
-  *     generated code needs that module, Hearth and its Cross Quotes plugin;
-  *   - `Mirror`: the runtime's own `ShapeCodec.struct` / `union` / `enumValues` (Scala 3 `Mirror`s and inline code),
-  *     which needs nothing beyond the runtime.
+  *   - `Hearth` (the default): `smithy.scala.hearth.HearthCodec` from the `hearth` module (a Hearth
+  *     macro), so generated code needs that module, Hearth and its Cross Quotes plugin;
+  *   - `Mirror`: the runtime's own `ShapeCodec.struct` / `union` / `enumValues` (Scala 3 `Mirror`s
+  *     and inline code), which needs nothing beyond the runtime.
   */
 enum Derivation(val struct: String, val union: String, val enumValues: String) derives CanEqual {
-  case Mirror extends Derivation("rt.ShapeCodec.struct", "rt.ShapeCodec.union", "rt.ShapeCodec.enumValues")
+
+  case Mirror
+      extends Derivation("rt.ShapeCodec.struct", "rt.ShapeCodec.union", "rt.ShapeCodec.enumValues")
+
   case Hearth
       extends Derivation(
         "smithy.scala.hearth.HearthCodec.derived",
         "smithy.scala.hearth.HearthCodec.derived",
         "smithy.scala.hearth.HearthCodec.enumValues"
       )
+
 }
 
 object Derivation {
+
   def parse(name: String): Derivation = name.toLowerCase match {
     case "mirror" => Mirror
     case "hearth" => Hearth
-    case other    => throw new IllegalArgumentException(s"derivation must be mirror or hearth, not $other")
+    case other    =>
+      throw new IllegalArgumentException(s"derivation must be mirror or hearth, not $other")
   }
+
 }
 
-private final class Generator(model: Model, service: ServiceShape, pkg: String, derivation: Derivation) {
+private final class Generator(
+    model: Model,
+    service: ServiceShape,
+    pkg: String,
+    derivation: Derivation
+) {
 
   private val opIndex      = OperationIndex.of(model)
   private val serviceIndex = ServiceIndex.of(model)
@@ -83,7 +102,12 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
   // ----------------------------------------------------------------------------------------------- shapes
 
   private val operations: List[OperationShape] =
-    TopDownIndex.of(model).getContainedOperations(service).asScala.toList.sortBy(_.getId.getName)
+    TopDownIndex
+      .of(model)
+      .getContainedOperations(service)
+      .asScala
+      .toList
+      .sortBy(_.getId.getName)
       .filterNot(isEventStream)
 
   private val shapes: List[Shape] = new Walker(model)
@@ -93,15 +117,19 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
     .filter(s => !Prelude.isPreludeShape(s.getId))
     .filterNot(isInlineCollection)
     .filter {
-      case _: StructureShape | _: UnionShape | _: EnumShape | _: IntEnumShape | _: ListShape | _: MapShape => true
-      case _                                                                                              => false
+      case _: StructureShape | _: UnionShape | _: EnumShape | _: IntEnumShape | _: ListShape |
+          _: MapShape =>
+        true
+      case _ => false
     }
     .sortBy(_.getId.toString)
 
   private def isEventStream(op: OperationShape): Boolean =
     Seq(op.getInputShape, op.getOutputShape).exists { id =>
       model.expectShape(id).members().asScala.exists { m =>
-        model.expectShape(m.getTarget).hasTrait(classOf[StreamingTrait]) && model.expectShape(m.getTarget).isUnionShape
+        model.expectShape(m.getTarget).hasTrait(classOf[StreamingTrait]) && model
+          .expectShape(m.getTarget)
+          .isUnionShape
       }
     }
 
@@ -115,57 +143,63 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
   private def isInlineCollection(s: Shape): Boolean =
     (s.isListShape || s.isMapShape) && s.hasTrait(SyntheticTraitId)
 
-  private def shapeIdExpr(id: ShapeId): String = s"rt.ShapeId(${lit(id.getNamespace)}, ${lit(id.getName)})"
+  private def shapeIdExpr(id: ShapeId): String =
+    s"rt.ShapeId(${lit(id.getNamespace)}, ${lit(id.getName)})"
 
   // ----------------------------------------------------------------------------------------------- types
 
   private enum Kind derives CanEqual {
+
     case Simple(method: String, scalaType: String, prelude: String)
     case EnumK(name: String)
     case IntEnumK(name: String)
     case Aggregate(name: String)
     case InlineCollection(scalaType: String, schema: String)
     case UnitK
+
   }
 
   private def kind(id: ShapeId): Kind =
     if (id.equals(UnitId)) Kind.UnitK
     else
       model.expectShape(id) match {
-        case _: BooleanShape    => Kind.Simple("Boolean", "scala.Boolean", "Boolean")
-        case _: ByteShape       => Kind.Simple("Byte", "scala.Byte", "Byte")
-        case _: ShortShape      => Kind.Simple("Short", "scala.Short", "Short")
-        case _: IntEnumShape    => Kind.IntEnumK(typeName(id))
-        case _: IntegerShape    => Kind.Simple("Integer", "scala.Int", "Integer")
-        case _: LongShape       => Kind.Simple("Long", "scala.Long", "Long")
-        case _: FloatShape      => Kind.Simple("Float", "scala.Float", "Float")
-        case _: DoubleShape     => Kind.Simple("Double", "scala.Double", "Double")
-        case _: BigIntegerShape => Kind.Simple("BigInteger", "scala.math.BigInt", "BigInteger")
-        case _: BigDecimalShape => Kind.Simple("BigDecimal", "scala.math.BigDecimal", "BigDecimal")
-        case _: EnumShape       => Kind.EnumK(typeName(id))
-        case _: StringShape     => Kind.Simple("String", "java.lang.String", "String")
-        case _: BlobShape       => Kind.Simple("Blob", "rt.Blob", "Blob")
-        case _: TimestampShape  => Kind.Simple("Timestamp", "java.time.Instant", "Timestamp")
-        case _: DocumentShape   => Kind.Simple("Document", "rt.Document", "Document")
+        case _: BooleanShape            => Kind.Simple("Boolean", "scala.Boolean", "Boolean")
+        case _: ByteShape               => Kind.Simple("Byte", "scala.Byte", "Byte")
+        case _: ShortShape              => Kind.Simple("Short", "scala.Short", "Short")
+        case _: IntEnumShape            => Kind.IntEnumK(typeName(id))
+        case _: IntegerShape            => Kind.Simple("Integer", "scala.Int", "Integer")
+        case _: LongShape               => Kind.Simple("Long", "scala.Long", "Long")
+        case _: FloatShape              => Kind.Simple("Float", "scala.Float", "Float")
+        case _: DoubleShape             => Kind.Simple("Double", "scala.Double", "Double")
+        case _: BigIntegerShape         => Kind.Simple("BigInteger", "scala.math.BigInt", "BigInteger")
+        case _: BigDecimalShape         => Kind.Simple("BigDecimal", "scala.math.BigDecimal", "BigDecimal")
+        case _: EnumShape               => Kind.EnumK(typeName(id))
+        case _: StringShape             => Kind.Simple("String", "java.lang.String", "String")
+        case _: BlobShape               => Kind.Simple("Blob", "rt.Blob", "Blob")
+        case _: TimestampShape          => Kind.Simple("Timestamp", "java.time.Instant", "Timestamp")
+        case _: DocumentShape           => Kind.Simple("Document", "rt.Document", "Document")
         case s if isInlineCollection(s) => Kind.InlineCollection(collectionType(s), inlineSchema(s))
-        case s                  => Kind.Aggregate(typeName(s.getId))
+        case s                          => Kind.Aggregate(typeName(s.getId))
       }
 
   private def scalaType(id: ShapeId): String = kind(id) match {
-    case Kind.Simple(_, t, _) => t
-    case Kind.EnumK(n)        => n
-    case Kind.IntEnumK(n)     => n
-    case Kind.Aggregate(n)    => n
+    case Kind.Simple(_, t, _)        => t
+    case Kind.EnumK(n)               => n
+    case Kind.IntEnumK(n)            => n
+    case Kind.Aggregate(n)           => n
     case Kind.InlineCollection(t, _) => t
-    case Kind.UnitK           => "scala.Unit"
+    case Kind.UnitK                  => "scala.Unit"
   }
 
-  /** A Scala literal for a `@default` value, if this generator supports it. */
+  /**
+    * A Scala literal for a `@default` value, if this generator supports it.
+    */
   private def defaultExpr(node: Node, id: ShapeId): Option[String] =
     if (node.isNullNode) None
     else
       (kind(id), model.expectShape(id)) match {
-        case (Kind.Simple("Boolean", _, _), _) if node.isBooleanNode => Some(node.expectBooleanNode.getValue.toString)
+        case (Kind.Simple("Boolean", _, _), _) if node.isBooleanNode =>
+          Some(node.expectBooleanNode.getValue.toString)
         case (Kind.Simple(m, _, _), _) if node.isNumberNode =>
           val n = node.expectNumberNode.getValue
           m match {
@@ -183,32 +217,46 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
               val whole   = seconds.setScale(0, java.math.RoundingMode.FLOOR)
               val nanos   = seconds.subtract(whole).movePointRight(9).longValue
               Some(s"java.time.Instant.ofEpochSecond(${whole.longValueExact}L, ${nanos}L)")
-            case _            => None
+            case _ => None
           }
-        case (Kind.Simple("String", _, _), _) if node.isStringNode => Some(lit(node.expectStringNode.getValue))
-        case (Kind.Simple("Blob", _, _), _) if node.isStringNode && node.expectStringNode.getValue.isEmpty =>
+        case (Kind.Simple("String", _, _), _) if node.isStringNode =>
+          Some(lit(node.expectStringNode.getValue))
+        case (Kind.Simple("Blob", _, _), _)
+            if node.isStringNode && node.expectStringNode.getValue.isEmpty =>
           Some("rt.Blob.empty")
         // A blob default is base64 in the model.
         case (Kind.Simple("Blob", _, _), _) if node.isStringNode =>
-          Some(s"rt.Blob(java.util.Base64.getDecoder.decode(${lit(node.expectStringNode.getValue)}))")
+          Some(
+            s"rt.Blob(java.util.Base64.getDecoder.decode(${lit(node.expectStringNode.getValue)}))"
+          )
         // A timestamp default can also be an RFC 3339 date-time string.
         case (Kind.Simple("Timestamp", _, _), _) if node.isStringNode =>
           Some(s"java.time.Instant.parse(${lit(java.time.OffsetDateTime.parse(node.expectStringNode.getValue).toInstant.toString)})")
-        case (Kind.Simple("Document", _, _), _) => Some(documentExpr(node))
-        case (Kind.EnumK(n), _) if node.isStringNode => Some(s"$n.fromValue(${lit(node.expectStringNode.getValue)})")
-        case (Kind.IntEnumK(n), _) if node.isNumberNode => Some(s"$n.fromValue(${node.expectNumberNode.getValue.intValue})")
-        case (_, _: ListShape) if node.isArrayNode && node.expectArrayNode.isEmpty => Some("scala.Nil")
-        case (_, _: MapShape) if node.isObjectNode && node.expectObjectNode.isEmpty => Some(s"$Map_.empty")
+        case (Kind.Simple("Document", _, _), _)      => Some(documentExpr(node))
+        case (Kind.EnumK(n), _) if node.isStringNode =>
+          Some(s"$n.fromValue(${lit(node.expectStringNode.getValue)})")
+        case (Kind.IntEnumK(n), _) if node.isNumberNode =>
+          Some(s"$n.fromValue(${node.expectNumberNode.getValue.intValue})")
+        case (_, _: ListShape) if node.isArrayNode && node.expectArrayNode.isEmpty =>
+          Some("scala.Nil")
+        case (_, _: MapShape) if node.isObjectNode && node.expectObjectNode.isEmpty =>
+          Some(s"$Map_.empty")
         case _ => None
       }
 
-  /** A `@default` document value as a Scala expression. */
+  /**
+    * A `@default` document value as a Scala expression.
+    */
   private def documentExpr(node: Node): String =
     if (node.isNullNode) "rt.Document.DNull"
     else if (node.isBooleanNode) s"rt.Document.DBoolean(${node.expectBooleanNode.getValue})"
-    else if (node.isNumberNode) s"rt.Document.DNumber(scala.math.BigDecimal(${lit(node.expectNumberNode.getValue.toString)}))"
+    else if (node.isNumberNode)
+      s"rt.Document.DNumber(scala.math.BigDecimal(${lit(node.expectNumberNode.getValue.toString)}))"
     else if (node.isStringNode) s"rt.Document.DString(${lit(node.expectStringNode.getValue)})"
-    else if (node.isArrayNode) node.expectArrayNode.getElements.asScala.map(documentExpr).mkString(s"rt.Document.DArray($List_(", ", ", "))")
+    else if (node.isArrayNode)
+      node.expectArrayNode.getElements.asScala
+        .map(documentExpr)
+        .mkString(s"rt.Document.DArray($List_(", ", ", "))")
     else
       node.expectObjectNode.getMembers.asScala.toList
         .map((k, v) => s"${lit(k.getValue)} -> ${documentExpr(v)}")
@@ -217,33 +265,49 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
   // ----------------------------------------------------------------------------------------------- traits
 
   /**
-    * The traits a client needs whatever the protocol: they're part of the model's meaning, not of one
-    * wire format. `@default` and `@paginated` aren't here because the generator uses them itself
-    * (Scala default values, paginators) rather than passing them to the runtime.
+    * The traits a client needs whatever the protocol: they're part of the model's meaning, not of
+    * one wire format. `@default` and `@paginated` aren't here because the generator uses them
+    * itself (Scala default values, paginators) rather than passing them to the runtime.
     */
   private val coreTraits: List[ShapeId] =
-    List(RequiredTrait.ID, SparseTrait.ID, ErrorTrait.ID, RetryableTrait.ID, IdempotencyTokenTrait.ID, MediaTypeTrait.ID)
+    List(
+      RequiredTrait.ID,
+      SparseTrait.ID,
+      ErrorTrait.ID,
+      RetryableTrait.ID,
+      IdempotencyTokenTrait.ID,
+      MediaTypeTrait.ID
+    )
 
   /**
-    * The traits the service's protocol honours, as its `@protocolDefinition(traits: [...])` lists them:
-    * `timestampFormat` for awsJson, `jsonName` for restJson1, the `xml*` traits for restXml, and so on.
+    * The traits the service's protocol honours, as its `@protocolDefinition(traits: [...])` lists
+    * them: `timestampFormat` for awsJson, `jsonName` for restJson1, the `xml*` traits for restXml,
+    * and so on.
     */
   private val protocolTraits: List[ShapeId] =
     serviceIndex.getProtocols(service).keySet.asScala.toList.sortBy(_.toString).flatMap { protocol =>
-      model.getShape(protocol).toScala.flatMap(_.getTrait(classOf[ProtocolDefinitionTrait]).toScala)
+      model
+        .getShape(protocol)
+        .toScala
+        .flatMap(_.getTrait(classOf[ProtocolDefinitionTrait]).toScala)
         .fold(List.empty[ShapeId])(_.getTraits.asScala.toList)
     }
 
-  /** Traits copied into generated schemas, in the order they're written. Everything else stays in the model. */
+  /**
+    * Traits copied into generated schemas, in the order they're written. Everything else stays in
+    * the model.
+    */
   private val keptTraits: List[ShapeId] = (coreTraits ++ protocolTraits).distinct
 
   private def runtimeTraits(s: Shape): List[(String, String)] =
     keptTraits.flatMap(id => s.findTrait(id).toScala.map(t => id.toString -> traitValue(t)))
 
-  /** A trait's value as the runtime's `Traits` stores it: a string, `""` for annotation traits. */
+  /**
+    * A trait's value as the runtime's `Traits` stores it: a string, `""` for annotation traits.
+    */
   private def traitValue(t: Trait): String = t match {
     case r: RetryableTrait => if (r.getThrottling) "throttling" else ""
-    case _ =>
+    case _                 =>
       val node = t.toNode
       if (node.isStringNode) node.expectStringNode.getValue
       else if (node.isNumberNode) node.expectNumberNode.getValue.toString
@@ -256,14 +320,16 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
     if (traits.isEmpty) "rt.Traits.empty"
     else traits.map((k, v) => s"${lit(k)} -> ${lit(v)}").mkString("rt.Traits(", ", ", ")")
 
-  /** A member definition. Simple targets use the prelude schema with the target's traits folded in. */
+  /**
+    * A member definition. Simple targets use the prelude schema with the target's traits folded in.
+    */
   private def memberDef(m: MemberShape): String = {
-    val target = model.expectShape(m.getTarget)
+    val target              = model.expectShape(m.getTarget)
     val (schemaExpr, extra) = kind(m.getTarget) match {
-      case Kind.Simple(_, _, prelude) => (s"rt.Prelude.$prelude", runtimeTraits(target))
-      case Kind.UnitK                 => ("rt.Prelude.Unit", Nil)
+      case Kind.Simple(_, _, prelude)       => (s"rt.Prelude.$prelude", runtimeTraits(target))
+      case Kind.UnitK                       => ("rt.Prelude.Unit", Nil)
       case Kind.InlineCollection(_, schema) => (schema, Nil)
-      case _                          => (s"${typeName(m.getTarget)}.schema", Nil)
+      case _                                => (s"${typeName(m.getTarget)}.schema", Nil)
     }
     val traits = extra ++ runtimeTraits(m)
     s"rt.MemberDef(${lit(m.getMemberName)}, () => $schemaExpr, ${traitsExpr(traits)})"
@@ -280,21 +346,34 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
   }
 
   private def doc(s: Shape, indent: String): String =
-    s.getTrait(classOf[DocumentationTrait]).toScala.map(t => scaladoc(t.getValue, indent)).getOrElse("")
+    s.getTrait(classOf[DocumentationTrait])
+      .toScala
+      .map(t => scaladoc(t.getValue, indent))
+      .getOrElse("")
 
   // ----------------------------------------------------------------------------------------------- structures
 
   private enum Mode derives CanEqual {
+
     case Required
     case Optional
     case Default(expr: String)
+
   }
 
-  private final case class Field(member: MemberShape, index: Int, name: String, elemType: String, mode: Mode) {
+  private final case class Field(
+      member: MemberShape,
+      index: Int,
+      name: String,
+      elemType: String,
+      mode: Mode
+  ) {
+
     def fieldType: String = mode match {
       case Mode.Optional => s"scala.Option[$elemType]"
       case _             => elemType
     }
+
   }
 
   private def fields(s: Shape): List[Field] = {
@@ -306,22 +385,27 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
       var name = field(m.getMemberName)
       while (used.contains(name)) name = name.stripSuffix("`") + "_"
       used += name
-      val clientOptional = m.hasTrait(classOf[ClientOptionalTrait]) || (input && !m.hasTrait(classOf[RequiredTrait]))
+      val clientOptional =
+        m.hasTrait(classOf[ClientOptionalTrait]) || (input && !m.hasTrait(classOf[RequiredTrait]))
       // The default comes first: a member that is both @required and @default is never null, and when a response
       // leaves it out, the client fills in the model's default rather than the type's zero value.
-      val default = m.getTrait(classOf[DefaultTrait]).toScala.filter(_ => !clientOptional).flatMap(t => defaultExpr(t.toNode, m.getTarget))
+      val default = m
+        .getTrait(classOf[DefaultTrait])
+        .toScala
+        .filter(_ => !clientOptional)
+        .flatMap(t => defaultExpr(t.toNode, m.getTarget))
       val mode = default match {
-        case Some(expr)                                                  => Mode.Default(expr)
+        case Some(expr)                                                    => Mode.Default(expr)
         case None if m.hasTrait(classOf[RequiredTrait]) && !clientOptional => Mode.Required
-        case None                                                        => Mode.Optional
+        case None                                                          => Mode.Optional
       }
       Field(m, i, name, scalaType(m.getTarget), mode)
     }
   }
 
   private def structure(s: StructureShape): String = {
-    val name = typeName(s.getId)
-    val fs   = fields(s)
+    val name   = typeName(s.getId)
+    val fs     = fields(s)
     val params = fs.map { f =>
       val default = f.mode match {
         case Mode.Optional      => " = scala.None"
@@ -332,16 +416,20 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
       val colon = if (f.name.endsWith("_")) " :" else ":"
       s"    ${f.name}$colon ${f.fieldType}$default"
     }
-    val error = s.getTrait(classOf[ErrorTrait]).toScala
+    val error         = s.getTrait(classOf[ErrorTrait]).toScala
     val extendsClause = error.fold("") { e =>
-      val message = fs.find(f => f.member.getMemberName.equalsIgnoreCase("message") && f.elemType == "java.lang.String")
+      val message = fs
+        .find(f =>
+          f.member.getMemberName.equalsIgnoreCase("message") && f.elemType == "java.lang.String"
+        )
         .map(f => if (f.mode == Mode.Optional) s"${f.name}.orNull" else f.name)
         .getOrElse("null")
       s" extends rt.ServiceException(${shapeIdExpr(s.getId)}, $message, ${lit(e.getValue)})"
     }
     val retry = s.getTrait(classOf[RetryableTrait]).toScala.fold("") { t =>
       " {\n  override def smithyRetryable: scala.Boolean = true\n" +
-        (if (t.getThrottling) "  override def smithyThrottling: scala.Boolean = true\n" else "") + "}"
+        (if (t.getThrottling) "  override def smithyThrottling: scala.Boolean = true\n"
+         else "") + "}"
     }
     val header =
       if (params.isEmpty) s"final case class $name()$extendsClause$retry\n"
@@ -354,9 +442,9 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
   // ----------------------------------------------------------------------------------------------- unions
 
   private def union(u: UnionShape): String = {
-    val name    = typeName(u.getId)
-    val members = u.members().asScala.toList.zipWithIndex
-    val used    = scala.collection.mutable.Set("UnknownMember")
+    val name      = typeName(u.getId)
+    val members   = u.members().asScala.toList.zipWithIndex
+    val used      = scala.collection.mutable.Set("UnknownMember")
     val caseNames = members.map { (m, _) =>
       var n = escape(upperCamel(m.getMemberName))
       while (used.contains(n)) n = n.stripSuffix("`") + "_"
@@ -364,25 +452,41 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
       n
     }
     val cases = members.zip(caseNames).map { case ((m, _), c) =>
-      if (m.getTarget.equals(UnitId)) s"  case $c" else s"  case $c(value: ${scalaType(m.getTarget)})"
+      if (m.getTarget.equals(UnitId)) s"  case $c"
+      else s"  case $c(value: ${scalaType(m.getTarget)})"
     }
     doc(u, "") +
       s"enum $name derives CanEqual {\n${cases.mkString("\n")}\n\n  /** A member this client doesn't know (added to the model later). */\n" +
-      s"  case UnknownMember(name: java.lang.String)\n}\n\nobject $name {\n" + schemaVal(u, "Union") + "\n" +
+      s"  case UnknownMember(name: java.lang.String)\n}\n\nobject $name {\n" + schemaVal(
+        u,
+        "Union"
+      ) + "\n" +
       s"  given codec: rt.SchemaCodec[$name] = ${derivation.union}[$name](schema)\n}\n"
   }
 
   // ----------------------------------------------------------------------------------------------- enums
 
-  private def enumeration(s: Shape, values: List[(String, String)], valueType: String, shapeType: String): String = {
+  private def enumeration(
+      s: Shape,
+      values: List[(String, String)],
+      valueType: String,
+      shapeType: String
+  ): String = {
     val name         = typeName(s.getId)
     val codecFactory = if (shapeType == "IntEnum") "intEnum" else "stringEnum"
-    val used = scala.collection.mutable.Set("UnknownValue", "knownValues", "fromValue", "schema", "value", "ordinal")
+    val used         = scala.collection.mutable.Set(
+      "UnknownValue",
+      "knownValues",
+      "fromValue",
+      "schema",
+      "value",
+      "ordinal"
+    )
     val cases = values.map { (memberName, literal) =>
       var n = escape(memberName)
       while (used.contains(n)) n = n.stripSuffix("`") + "_"
       used += n
-      n -> literal
+      n    -> literal
     }
     doc(s, "") +
       s"enum $name(val value: $valueType) derives CanEqual {\n" +
@@ -401,15 +505,28 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
   // the element schema from the member schema they're given.
 
   private def list(l: ListShape): String =
-    doc(l, "") + s"type ${typeName(l.getId)} = ${collectionType(l)}\n\nobject ${typeName(l.getId)} {\n" + schemaVal(l, "List") + "}\n"
+    doc(
+      l,
+      ""
+    ) + s"type ${typeName(l.getId)} = ${collectionType(l)}\n\nobject ${typeName(l.getId)} {\n" + schemaVal(
+      l,
+      "List"
+    ) + "}\n"
 
   private def map(mp: MapShape): String =
-    doc(mp, "") + s"type ${typeName(mp.getId)} = ${collectionType(mp)}\n\nobject ${typeName(mp.getId)} {\n" +
+    doc(
+      mp,
+      ""
+    ) + s"type ${typeName(mp.getId)} = ${collectionType(mp)}\n\nobject ${typeName(mp.getId)} {\n" +
       schemaVal(mp, "Map") + "}\n"
 
-  /** `List[A]` or `Map[String, A]`, with `Option` elements when `@sparse`. */
+  /**
+    * `List[A]` or `Map[String, A]`, with `Option` elements when `@sparse`.
+    */
   private def collectionType(s: Shape): String = {
-    def elem(target: ShapeId) = if (s.hasTrait(classOf[SparseTrait])) s"scala.Option[${scalaType(target)}]" else scalaType(target)
+    def elem(target: ShapeId) = if (s.hasTrait(classOf[SparseTrait]))
+      s"scala.Option[${scalaType(target)}]"
+    else scalaType(target)
     s match {
       case l: ListShape => s"$List_[${elem(l.getMember.getTarget)}]"
       case m: MapShape  => s"$Map_[java.lang.String, ${elem(m.getValue.getTarget)}]"
@@ -417,7 +534,10 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
     }
   }
 
-  /** The schema of an inline collection, as one expression: the same shape the named form's `schema` would hold. */
+  /**
+    * The schema of an inline collection, as one expression: the same shape the named form's
+    * `schema` would hold.
+    */
   private def inlineSchema(s: Shape): String = {
     val shapeType = if (s.isListShape) "List" else "Map"
     s"rt.Schema.aggregate(${shapeIdExpr(s.getId)}, rt.ShapeType.$shapeType, ${traitsExpr(runtimeTraits(s))})(" +
@@ -450,11 +570,12 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
 
   private def client(): String = {
     val ops = operations.map { op =>
-      val in      = ioType(op.getInputShape)
-      val out     = ioType(op.getOutputShape)
-      val method  = escape(lowerCamel(op.getId.getName))
+      val in        = ioType(op.getInputShape)
+      val out       = ioType(op.getOutputShape)
+      val method    = escape(lowerCamel(op.getId.getName))
       val signature =
-        if (op.getInputShape.equals(UnitId)) s"def $method(): $out" else s"def $method(input: $in): $out"
+        if (op.getInputShape.equals(UnitId)) s"def $method(): $out"
+        else s"def $method(input: $in): $out"
       (op = op, in = in, out = out, method = method, signature = signature)
     }
 
@@ -462,10 +583,13 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
       val (op, in, out, method) = (o.op, o.in, o.out, o.method)
       pagIndex.getPaginationInfo(service, op).toScala.flatMap { info =>
         val outPath = info.getOutputTokenMemberPath.asScala.toList
-        val inField = fields(model.expectShape(op.getInputShape)).find(_.member.getMemberName == info.getInputTokenMember.getMemberName)
+        val inField = fields(model.expectShape(op.getInputShape))
+          .find(_.member.getMemberName == info.getInputTokenMember.getMemberName)
         val outField = outPath match {
-          case single :: Nil => fields(model.expectShape(op.getOutputShape)).find(_.member.getMemberName == single.getMemberName)
-          case _             => None
+          case single :: Nil =>
+            fields(model.expectShape(op.getOutputShape))
+              .find(_.member.getMemberName == single.getMemberName)
+          case _ => None
         }
         for {
           i <- inField if i.mode == Mode.Optional
@@ -480,8 +604,18 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
     }
 
     val operationVals = ops.map { o =>
-      val errors = opIndex.getErrors(service, o.op).asScala.toList.map(e => typeName(e.getId) + " *: ").mkString
-      val auth   = serviceIndex.getEffectiveAuthSchemes(service, o.op).keySet.asScala.toList.map(id => lit(id.toString))
+      val errors = opIndex
+        .getErrors(service, o.op)
+        .asScala
+        .toList
+        .map(e => typeName(e.getId) + " *: ")
+        .mkString
+      val auth = serviceIndex
+        .getEffectiveAuthSchemes(service, o.op)
+        .keySet
+        .asScala
+        .toList
+        .map(id => lit(id.toString))
       // The operation's own runtime traits, such as restJson1's @http; most operations have none.
       val traits = runtimeTraits(o.op) match {
         case Nil => ""
@@ -497,11 +631,21 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
     }
 
     val endpointPrefix =
-      service.getTrait(classOf[ServiceTrait]).toScala.map(t => s"scala.Some(${lit(t.getEndpointPrefix)})").getOrElse("scala.None")
+      service
+        .getTrait(classOf[ServiceTrait])
+        .toScala
+        .map(t => s"scala.Some(${lit(t.getEndpointPrefix)})")
+        .getOrElse("scala.None")
     // awsQuery sends the service version with every call; other protocols don't need it.
-    val versionArg = if (protocolExpr == "rt.ProtocolInfo.AwsQuery") s",\n    version = ${lit(service.getVersion)}" else ""
+    val versionArg =
+      if (protocolExpr == "rt.ProtocolInfo.AwsQuery") s",\n    version = ${lit(service.getVersion)}"
+      else ""
     val signingName =
-      service.getTrait(classOf[SigV4Trait]).toScala.map(t => s"scala.Some(${lit(t.getName)})").getOrElse("scala.None")
+      service
+        .getTrait(classOf[SigV4Trait])
+        .toScala
+        .map(t => s"scala.Some(${lit(t.getName)})")
+        .getOrElse("scala.None")
 
     doc(service, "") +
       s"trait $clientName {\n" +
@@ -521,15 +665,25 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
     s"// Generated by smithy.scala.codegen from ${service.getId}. Do not edit.\npackage $pkg\n\nimport smithy.scala.{runtime as rt}\n\n$body"
 
   def files(): Map[String, String] = {
-    val dir = pkg.replace('.', '/')
+    val dir     = pkg.replace('.', '/')
     val sources = shapes.map { s =>
       val body = s match {
         case st: StructureShape => structure(st)
         case u: UnionShape      => union(u)
-        case e: EnumShape =>
-          enumeration(e, e.getEnumValues.asScala.toList.map((k, v) => k -> lit(v)), "java.lang.String", "Enum")
+        case e: EnumShape       =>
+          enumeration(
+            e,
+            e.getEnumValues.asScala.toList.map((k, v) => k -> lit(v)),
+            "java.lang.String",
+            "Enum"
+          )
         case e: IntEnumShape =>
-          enumeration(e, e.getEnumValues.asScala.toList.map((k, v) => k -> v.toString), "scala.Int", "IntEnum")
+          enumeration(
+            e,
+            e.getEnumValues.asScala.toList.map((k, v) => k -> v.toString),
+            "scala.Int",
+            "IntEnum"
+          )
         case l: ListShape => list(l)
         case m: MapShape  => map(m)
         case other        => throw new IllegalStateException(s"unexpected shape ${other.getId}")
@@ -546,4 +700,5 @@ private final class Generator(model: Model, service: ServiceShape, pkg: String, 
       s"$dir/$fileName.scala" -> src
     }.toMap
   }
+
 }
