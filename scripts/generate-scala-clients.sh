@@ -30,6 +30,10 @@ mirror="$root/src/test/scala"
 generate "$models/dynamodb/dynamodb.json"                'com.amazonaws.dynamodb#DynamoDB_20120810' example.mirror.dynamodb "$mirror" --derivation=mirror
 generate "$root/model/weather.smithy" 'example.weather#Weather'              example.mirror.weather  "$mirror" --derivation=mirror
 
+# Copies with --opaque-types (named simple shapes as opaque types), for client-example's OpaqueTypesSpec.
+generate "$root/model/weather.smithy" 'example.weather#Weather'              example.opaque.weather  "$mirror" --opaque-types
+generate "$root/model/weather.smithy" 'example.weather#Weather'              example.opaque.mirror.weather "$mirror" '--derivation=mirror --opaque-types'
+
 # Clients for Smithy's protocol compliance test services, which ProtocolComplianceSpec runs the test cases against.
 # Their models come from the smithy-protocol-tests and smithy-aws-protocol-tests jars, on protocolTestsGen's
 # classpath; discover.smithy is only the starting file the generator needs.

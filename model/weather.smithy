@@ -1,5 +1,7 @@
 // A small rpcv2Json service that exercises what SQS and DynamoDB don't: int enums,
-// defaults, sparse lists, Unit union members, renamed fields and a retryable error.
+// defaults, sparse lists, Unit union members, renamed fields and a retryable error. Its named
+// simple shapes (CityName, PageSize, PageToken, ErrorMessage) are plain Scala types by default,
+// and opaque types when generated with --opaque-types.
 $version: "2.1"
 namespace example.weather
 
@@ -15,15 +17,15 @@ service Weather {
 operation GetForecast {
     input := {
         @required
-        city: String
-        size: Integer
-        token: String
+        city: CityName
+        size: PageSize
+        token: PageToken
         units: Units = "METRIC"
         detail: Detail = 1
     }
     output := {
         days: Days
-        next: String
+        next: PageToken
         @required
         type: Kind
     }
@@ -59,5 +61,18 @@ union Kind {
 @error("server")
 @retryable(throttling: true)
 structure Busy {
-    message: String
+    message: ErrorMessage
 }
+
+/// A city, by name.
+@length(min: 1)
+string CityName
+
+/// How many days a page holds.
+@range(min: 1, max: 14)
+integer PageSize
+
+/// Where the next page starts; returned in `next`, sent back in `token`.
+string PageToken
+
+string ErrorMessage

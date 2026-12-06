@@ -27,6 +27,10 @@ import Naming.*
   * Generates a Scala 3 client for one service: a case class, enum or type alias per shape (each
   * with a schema and schema-driven write/read methods), error classes, and the client.
   *
+  * With `opaqueTypes`, a named simple shape (`string TableName`) becomes `opaque type TableName =
+  * String` instead of plain `String`, so a `TableName` and an `IndexName` can't be swapped. Names
+  * that only restate a type (`String`, `BoxedInteger`, `LongObject`…) stay plain.
+  *
   * Generated code only describes shapes. The wire format lives in the runtime's codecs and
   * protocols, so supporting another protocol is a runtime change, not a generator change.
   */
@@ -39,13 +43,15 @@ object ScalaClientGenerator {
       model: Model,
       serviceId: ShapeId,
       packageName: String,
-      derivation: Derivation = Derivation.Hearth
+      derivation: Derivation = Derivation.Hearth,
+      opaqueTypes: Boolean = false
   ): Map[String, String] =
     new Generator(
       model,
       model.expectShape(serviceId, classOf[ServiceShape]),
       packageName,
-      derivation
+      derivation,
+      opaqueTypes
     ).files()
 
 }
@@ -86,7 +92,8 @@ private final class Generator(
     model: Model,
     service: ServiceShape,
     pkg: String,
-    derivation: Derivation
+    derivation: Derivation,
+    opaqueTypes: Boolean
 ) {
 
   private val opIndex      = OperationIndex.of(model)
@@ -120,7 +127,7 @@ private final class Generator(
       case _: StructureShape | _: UnionShape | _: EnumShape | _: IntEnumShape | _: ListShape |
           _: MapShape =>
         true
-      case _ => false
+      case s => isOpaque(s)
     }
     .sortBy(_.getId.toString)
 
@@ -151,6 +158,7 @@ private final class Generator(
   private enum Kind derives CanEqual {
 
     case Simple(method: String, scalaType: String, prelude: String)
+    case Opaque(name: String, base: Kind.Simple)
     case EnumK(name: String)
     case IntEnumK(name: String)
     case Aggregate(name: String)
@@ -159,31 +167,64 @@ private final class Generator(
 
   }
 
+  /**
+    * The Scala type of a simple shape (enums aside), whatever its name.
+    */
+  private def simpleKind(s: Shape): Option[Kind.Simple] = s match {
+    case _: EnumShape | _: IntEnumShape => None
+    case _: BooleanShape                => Some(Kind.Simple("Boolean", "scala.Boolean", "Boolean"))
+    case _: ByteShape                   => Some(Kind.Simple("Byte", "scala.Byte", "Byte"))
+    case _: ShortShape                  => Some(Kind.Simple("Short", "scala.Short", "Short"))
+    case _: IntegerShape                => Some(Kind.Simple("Integer", "scala.Int", "Integer"))
+    case _: LongShape                   => Some(Kind.Simple("Long", "scala.Long", "Long"))
+    case _: FloatShape                  => Some(Kind.Simple("Float", "scala.Float", "Float"))
+    case _: DoubleShape                 => Some(Kind.Simple("Double", "scala.Double", "Double"))
+    case _: BigIntegerShape             => Some(Kind.Simple("BigInteger", "scala.math.BigInt", "BigInteger"))
+    case _: BigDecimalShape             =>
+      Some(Kind.Simple("BigDecimal", "scala.math.BigDecimal", "BigDecimal"))
+    case _: StringShape    => Some(Kind.Simple("String", "java.lang.String", "String"))
+    case _: BlobShape      => Some(Kind.Simple("Blob", "rt.Blob", "Blob"))
+    case _: TimestampShape => Some(Kind.Simple("Timestamp", "java.time.Instant", "Timestamp"))
+    case _: DocumentShape  => Some(Kind.Simple("Document", "rt.Document", "Document"))
+    case _                 => None
+  }
+
+  /**
+    * Names AWS models give shapes that are only the type again: `String`, `BoxedInteger`,
+    * `NullableLong`, `PrimitiveBoolean`, `LongObject`, `Binary`. An opaque type adds nothing there.
+    */
+  private def restatesType(s: Shape, base: Kind.Simple): Boolean = {
+    val name = s.getId.getName
+    val bare = Seq("Boxed", "Nullable", "Primitive")
+      .foldLeft(name)((n, p) => n.stripPrefix(p))
+      .stripSuffix("Object")
+    bare.equalsIgnoreCase(base.prelude) || (base.prelude == "Blob" && bare == "Binary")
+  }
+
+  /**
+    * A named simple shape that gets its own opaque type (only with `opaqueTypes`).
+    */
+  private def isOpaque(s: Shape): Boolean =
+    opaqueTypes && !Prelude.isPreludeShape(s.getId) &&
+      simpleKind(s).exists(base => !restatesType(s, base))
+
   private def kind(id: ShapeId): Kind =
     if (id.equals(UnitId)) Kind.UnitK
-    else
-      model.expectShape(id) match {
-        case _: BooleanShape            => Kind.Simple("Boolean", "scala.Boolean", "Boolean")
-        case _: ByteShape               => Kind.Simple("Byte", "scala.Byte", "Byte")
-        case _: ShortShape              => Kind.Simple("Short", "scala.Short", "Short")
-        case _: IntEnumShape            => Kind.IntEnumK(typeName(id))
-        case _: IntegerShape            => Kind.Simple("Integer", "scala.Int", "Integer")
-        case _: LongShape               => Kind.Simple("Long", "scala.Long", "Long")
-        case _: FloatShape              => Kind.Simple("Float", "scala.Float", "Float")
-        case _: DoubleShape             => Kind.Simple("Double", "scala.Double", "Double")
-        case _: BigIntegerShape         => Kind.Simple("BigInteger", "scala.math.BigInt", "BigInteger")
-        case _: BigDecimalShape         => Kind.Simple("BigDecimal", "scala.math.BigDecimal", "BigDecimal")
-        case _: EnumShape               => Kind.EnumK(typeName(id))
-        case _: StringShape             => Kind.Simple("String", "java.lang.String", "String")
-        case _: BlobShape               => Kind.Simple("Blob", "rt.Blob", "Blob")
-        case _: TimestampShape          => Kind.Simple("Timestamp", "java.time.Instant", "Timestamp")
-        case _: DocumentShape           => Kind.Simple("Document", "rt.Document", "Document")
-        case s if isInlineCollection(s) => Kind.InlineCollection(collectionType(s), inlineSchema(s))
-        case s                          => Kind.Aggregate(typeName(s.getId))
+    else {
+      val s = model.expectShape(id)
+      s match {
+        case _ if isOpaque(s)             => Kind.Opaque(typeName(id), simpleKind(s).get)
+        case _: IntEnumShape              => Kind.IntEnumK(typeName(id))
+        case _: EnumShape                 => Kind.EnumK(typeName(id))
+        case _ if simpleKind(s).isDefined => simpleKind(s).get
+        case s if isInlineCollection(s)   => Kind.InlineCollection(collectionType(s), inlineSchema(s))
+        case s                            => Kind.Aggregate(typeName(s.getId))
       }
+    }
 
   private def scalaType(id: ShapeId): String = kind(id) match {
     case Kind.Simple(_, t, _)        => t
+    case Kind.Opaque(n, _)           => n
     case Kind.EnumK(n)               => n
     case Kind.IntEnumK(n)            => n
     case Kind.Aggregate(n)           => n
@@ -195,9 +236,13 @@ private final class Generator(
     * A Scala literal for a `@default` value, if this generator supports it.
     */
   private def defaultExpr(node: Node, id: ShapeId): Option[String] =
+    defaultExpr(node, id, kind(id))
+
+  private def defaultExpr(node: Node, id: ShapeId, k: Kind): Option[String] =
     if (node.isNullNode) None
     else
-      (kind(id), model.expectShape(id)) match {
+      (k, model.expectShape(id)) match {
+        case (Kind.Opaque(n, base), _)                               => defaultExpr(node, id, base).map(e => s"$n($e)")
         case (Kind.Simple("Boolean", _, _), _) if node.isBooleanNode =>
           Some(node.expectBooleanNode.getValue.toString)
         case (Kind.Simple(m, _, _), _) if node.isNumberNode =>
@@ -327,6 +372,7 @@ private final class Generator(
     val target              = model.expectShape(m.getTarget)
     val (schemaExpr, extra) = kind(m.getTarget) match {
       case Kind.Simple(_, _, prelude)       => (s"rt.Prelude.$prelude", runtimeTraits(target))
+      case Kind.Opaque(_, base)             => (s"rt.Prelude.${base.prelude}", runtimeTraits(target))
       case Kind.UnitK                       => ("rt.Prelude.Unit", Nil)
       case Kind.InlineCollection(_, schema) => (schema, Nil)
       case _                                => (s"${typeName(m.getTarget)}.schema", Nil)
@@ -419,10 +465,20 @@ private final class Generator(
     val error         = s.getTrait(classOf[ErrorTrait]).toScala
     val extendsClause = error.fold("") { e =>
       val message = fs
-        .find(f =>
-          f.member.getMemberName.equalsIgnoreCase("message") && f.elemType == "java.lang.String"
-        )
-        .map(f => if (f.mode == Mode.Optional) s"${f.name}.orNull" else f.name)
+        .filter(_.member.getMemberName.equalsIgnoreCase("message"))
+        .flatMap { f =>
+          kind(f.member.getTarget) match {
+            case Kind.Simple("String", _, _) =>
+              Some(if (f.mode == Mode.Optional) s"${f.name}.orNull" else f.name)
+            case Kind.Opaque(_, Kind.Simple("String", _, _)) =>
+              Some(
+                if (f.mode == Mode.Optional) s"${f.name}.map(_.value).orNull"
+                else s"${f.name}.value"
+              )
+            case _ => None
+          }
+        }
+        .headOption
         .getOrElse("null")
       s" extends rt.ServiceException(${shapeIdExpr(s.getId)}, $message, ${lit(e.getValue)})"
     }
@@ -497,6 +553,26 @@ private final class Generator(
       s"  lazy val knownValues: $List_[$name] = ${derivation.enumValues}[$name]\n\n" +
       s"  def fromValue(value: $valueType): $name = knownValues.find(_.value == value).getOrElse(UnknownValue(value))\n\n" +
       s"  given codec: rt.ShapeCodec[$name] = rt.ShapeCodec.$codecFactory(fromValue, _.value)\n}\n"
+  }
+
+  // ----------------------------------------------------------------------------------------------- opaque types
+
+  /**
+    * A named simple shape as an opaque type over its Scala type. Inside the companion the two are
+    * the same type, so the base type's codec serves it as is. Constraint traits (`@length`,
+    * `@pattern`, `@range`) aren't checked here: like the AWS SDKs, the client leaves that to the
+    * service, whose limits can change without a new client.
+    */
+  private def opaqueType(s: Shape): String = {
+    val name  = typeName(s.getId)
+    val base  = simpleKind(s).get
+    val codec = base.prelude.head.toLower.toString + base.prelude.tail
+    doc(s, "") +
+      s"opaque type $name = ${base.scalaType}\n\nobject $name {\n\n" +
+      s"  def apply(value: ${base.scalaType}): $name = value\n\n" +
+      s"  extension (self: $name) def value: ${base.scalaType} = self\n\n" +
+      s"  given codec: rt.ShapeCodec[$name] = rt.ShapeCodec.$codec\n\n" +
+      s"  given scala.CanEqual[$name, $name] = scala.CanEqual.derived\n}\n"
   }
 
   // ----------------------------------------------------------------------------------------------- collections
@@ -684,9 +760,10 @@ private final class Generator(
             "scala.Int",
             "IntEnum"
           )
-        case l: ListShape => list(l)
-        case m: MapShape  => map(m)
-        case other        => throw new IllegalStateException(s"unexpected shape ${other.getId}")
+        case l: ListShape             => list(l)
+        case m: MapShape              => map(m)
+        case other if isOpaque(other) => opaqueType(other)
+        case other                    => throw new IllegalStateException(s"unexpected shape ${other.getId}")
       }
       typeName(s.getId) -> file(body)
     } :+ (clientName -> file(client()))

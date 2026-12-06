@@ -46,6 +46,8 @@ object ShapeCodec {
 
   // ------------------------------------------------------------------------------------------ simple types
 
+  // Named after the Smithy type, so generated opaque types can reuse them (`rt.ShapeCodec.string`).
+
   private def simple[A](
       zero: A
   )(writeFn: (ShapeWriter, Schema, A) => Unit, readFn: (ShapeReader, Schema) => A): ShapeCodec[A] =
@@ -56,19 +58,28 @@ object ShapeCodec {
       override val absent: Option[A]                   = Some(zero)
     }
 
-  given ShapeCodec[Boolean]    = simple(false)(_.writeBoolean(_, _), _.readBoolean(_))
-  given ShapeCodec[Byte]       = simple(0.toByte)(_.writeByte(_, _), _.readByte(_))
-  given ShapeCodec[Short]      = simple(0.toShort)(_.writeShort(_, _), _.readShort(_))
-  given ShapeCodec[Int]        = simple(0)(_.writeInteger(_, _), _.readInteger(_))
-  given ShapeCodec[Long]       = simple(0L)(_.writeLong(_, _), _.readLong(_))
-  given ShapeCodec[Float]      = simple(0f)(_.writeFloat(_, _), _.readFloat(_))
-  given ShapeCodec[Double]     = simple(0.0)(_.writeDouble(_, _), _.readDouble(_))
-  given ShapeCodec[BigInt]     = simple(BigInt(0))(_.writeBigInteger(_, _), _.readBigInteger(_))
-  given ShapeCodec[BigDecimal] = simple(BigDecimal(0))(_.writeBigDecimal(_, _), _.readBigDecimal(_))
-  given ShapeCodec[String]     = simple("")(_.writeString(_, _), _.readString(_))
-  given ShapeCodec[Blob]       = simple(Blob.empty)(_.writeBlob(_, _), _.readBlob(_))
-  given ShapeCodec[Instant]    = simple(Instant.EPOCH)(_.writeTimestamp(_, _), _.readTimestamp(_))
-  given ShapeCodec[Document]   = simple(Document.DNull)(_.writeDocument(_, _), _.readDocument(_))
+  given boolean: ShapeCodec[Boolean] = simple(false)(_.writeBoolean(_, _), _.readBoolean(_))
+  given byte: ShapeCodec[Byte]       = simple(0.toByte)(_.writeByte(_, _), _.readByte(_))
+  given short: ShapeCodec[Short]     = simple(0.toShort)(_.writeShort(_, _), _.readShort(_))
+  given integer: ShapeCodec[Int]     = simple(0)(_.writeInteger(_, _), _.readInteger(_))
+  given long: ShapeCodec[Long]       = simple(0L)(_.writeLong(_, _), _.readLong(_))
+  given float: ShapeCodec[Float]     = simple(0f)(_.writeFloat(_, _), _.readFloat(_))
+  given double: ShapeCodec[Double]   = simple(0.0)(_.writeDouble(_, _), _.readDouble(_))
+
+  given bigInteger: ShapeCodec[BigInt] =
+    simple(BigInt(0))(_.writeBigInteger(_, _), _.readBigInteger(_))
+
+  given bigDecimal: ShapeCodec[BigDecimal] =
+    simple(BigDecimal(0))(_.writeBigDecimal(_, _), _.readBigDecimal(_))
+
+  given string: ShapeCodec[String] = simple("")(_.writeString(_, _), _.readString(_))
+  given blob: ShapeCodec[Blob]     = simple(Blob.empty)(_.writeBlob(_, _), _.readBlob(_))
+
+  given timestamp: ShapeCodec[Instant] =
+    simple(Instant.EPOCH)(_.writeTimestamp(_, _), _.readTimestamp(_))
+
+  given document: ShapeCodec[Document] =
+    simple(Document.DNull)(_.writeDocument(_, _), _.readDocument(_))
 
   /**
     * `Unit` input and output, and `Unit` union members: an empty structure.
