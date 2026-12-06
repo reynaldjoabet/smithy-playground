@@ -83,7 +83,7 @@ The script runs `sbt --client "codegen/runMain smithy.scala.codegen.Main <model>
 | Serde interfaces | [Serde.scala](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/Serde.scala) | `ShapeWriter` and `ShapeReader`: format-neutral calls such as `writeString(memberSchema, value)`. Nothing above the codec sees a format. |
 | Shape codecs | [ShapeCodec.scala](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala), [Defaults.scala](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/Defaults.scala) | `ShapeCodec[A]` walks one Scala type with those calls. Primitives, `Option`, `List` and `Map` are givens; structures, unions and enum values are derived at compile time (see [below](#scala-3-features-in-use)). |
 | Codec | [codecs/](../../modules/codecs) | [JsonCodec.scala](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala) and [CborCodec.scala](../../modules/codecs/cbor/src/main/scala/smithy/scala/runtime/codecs/CborCodec.scala) are the implemented ones, both streaming on Jackson 3. `JsonSettings` says whether to honour `@jsonName` and `@timestampFormat`, because protocols differ on that. [FormUrlCodec.scala](../../modules/codecs/form-url/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala) writes awsQuery's forms and [XmlCodec.scala](../../modules/codecs/xml/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala) reads its XML (writing XML, which restXml needs, isn't done). `ProtobufCodec` is a placeholder behind the same `Codec` trait. Each documents the traits and rules it would follow, and fails with `CodecNotImplemented` if used. ZIO Blocks' own JSON, MessagePack, Avro, YAML and Thrift go through ZIO Blocks ([below](#other-formats-through-zio-blocks)). |
-| Protocols | [ClientProtocol.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala), [Protocols.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala), [HttpBindings.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpBindings.scala) | `AwsJsonProtocol` (`X-Amz-Target`, `application/x-amz-json-1.0`); `RpcV2JsonProtocol` and `RpcV2CborProtocol` (`/service/<S>/operation/<O>`, `Smithy-Protocol: rpc-v2-json` or `rpc-v2-cbor`); `RestJson1Protocol`, which puts each member where its HTTP binding trait says ([below](#restjson1-http-bindings)); and `AwsQueryProtocol` ([AwsQuery.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQuery.scala)): forms out, XML back, errors by `@awsQueryError` code. All share the error handling: find the code, look it up in the `TypeRegistry` (or by `@httpError` status), let the codec fill the error. `@endpoint` host prefixes apply in all of them. Checked against Smithy's protocol compliance tests ([below](#protocol-compliance-tests)). |
+| Protocols | [ClientProtocol.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala), [Protocols.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala), [HttpBindings.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpBindings.scala), [HttpText.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpText.scala) | `AwsJsonProtocol` (`X-Amz-Target`, `application/x-amz-json-1.0`); `RpcV2JsonProtocol` and `RpcV2CborProtocol` (`/service/<S>/operation/<O>`, `Smithy-Protocol: rpc-v2-json` or `rpc-v2-cbor`); `RestJson1Protocol`, which puts each member where its HTTP binding trait says ([below](#restjson1-http-bindings)); and `AwsQueryProtocol` ([AwsQuery.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQuery.scala)): forms out, XML back, errors by `@awsQueryError` code. All share the error handling: find the code, look it up in the `TypeRegistry` (or by `@httpError` status), let the codec fill the error. `@endpoint` host prefixes apply in all of them. Checked against Smithy's protocol compliance tests ([below](#protocol-compliance-tests)). |
 | Errors | [Operation.scala](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala) | `ServiceException` (generated errors extend it), `UnknownServiceException`, `TypeRegistry.of[E1 *: E2 *: EmptyTuple]`, and `Operation.of[I, O]`, which bundles one operation's codecs, errors and auth schemes. |
 | Auth | [Credentials.scala](../../modules/runtime/auth/src/main/scala/smithy/scala/runtime/auth/Credentials.scala), [SigV4.scala](../../modules/runtime/auth/src/main/scala/smithy/scala/runtime/auth/SigV4.scala) | `CredentialsProvider` (the identity resolver) with the AWS default chain ([below](#credentials)), and `SigV4`, checked against cases from the AWS SigV4 test suite. |
 | Transport | [Http.scala](../../modules/runtime/http/src/main/scala/smithy/scala/runtime/http/Http.scala) | `HttpTransport`, with `JavaHttpTransport` on `java.net.http`. It can take an `SSLContext`, for example one that trusts the AWS Emulator's certificate. |
@@ -190,6 +190,95 @@ How to read it:
 - **The schema is data about the shape:** member names, types and traits. Everyone consults it, and it decides details such as "this timestamp is epoch seconds" or "this member is required".
 - **The `ShapeCodec` is the walk:** it visits each member of a `Day` and makes one typed call per member (`writeTimestamp`, `writeString`), passing that member's schema. It doesn't know the format.
 - **The `ShapeWriter` / `ShapeReader` is the format:** JSON, Avro or ZIO Blocks each implement the same interface. That's why one generated codec works with every format: change the writer and you get different bytes from the same walk.
+
+### `ShapeCodec` and `Codec`: which knows what
+
+The two kinds of codec split the work along different axes. Each one knows one thing and nothing about the other:
+
+| | Knows | Doesn't know | Example call |
+|---|---|---|---|
+| `ShapeCodec[A]` | One Scala type: its fields, their schemas, `Option`, defaults | The format | `w.writeString(memberSchema, value)` |
+| `Codec` | One format: JSON, CBOR, XML, form-url, Avro… | The Scala types | Turns `writeString(...)` into `"name":"value"` |
+
+They meet at `ShapeWriter` and `ShapeReader` ([Serde.scala](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/Serde.scala)). A shape codec calls the writer, and a format codec supplies the writer. The protocol joins the two in one line ([Protocols.scala:140](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala#L140)):
+
+```scala
+codec.serialize(w => operation.writeInput(w, input))
+//  JsonCodec gives a JsonShapeWriter w; the input's ShapeCodec walks the value into it
+```
+
+`JsonCodec` is just one `Codec`. Its `JsonShapeWriter` turns each `writeX` call into Jackson generator calls, and its `JsonSettings` decide whether `@jsonName` and `@timestampFormat` apply. `CborCodec`, `XmlCodec`, `FormUrlCodec`, `AvroSchemaCodec` and `ForyJsonCodec` are the others.
+
+So with N types and M formats, you write N + M pieces instead of N × M. smithy-java, smithy-go and smithy-kotlin use the same split: a `ShapeSerializer` plus a codec.
+
+### One walk, many writers
+
+Take this structure from a restJson1 model:
+
+```smithy
+structure CreateUserInput {
+    @httpHeader("X-Name")
+    name: String
+
+    age: Integer
+}
+```
+
+The generator writes one walk for it: the shape codec. The walk doesn't say what the bytes look like, only "here is a string for member `name`, here is an int for member `age`":
+
+```scala
+// ShapeCodec[CreateUserInput], roughly
+def write(outer: ShapeWriter, schema: Schema, v: CreateUserInput) =
+  outer.writeStruct(schema) { inner =>
+    inner.writeString(nameMember, v.name)   // "member name is the string alice"
+    inner.writeInteger(ageMember, v.age)    // "member age is the int 30"
+  }
+```
+
+What those calls produce depends on which writer is passed in:
+
+| Writer passed in | `writeString(nameMember, "alice")` produces |
+|---|---|
+| `JsonShapeWriter` | `"name":"alice"` |
+| `CborShapeWriter` | CBOR bytes for the key and the text `alice` |
+| `FormWriter` (awsQuery) | `name=alice` |
+| `HttpTextWriter` (an HTTP header) | `alice`, with no quotes |
+
+The same walk is reused for every format, and also for things that aren't body formats at all. In the model above, `name` doesn't go in the body: `@httpHeader("X-Name")` sends it as a header. To get its text, restJson1 runs the same shape codec into `HttpTextWriter` ([HttpText.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpText.scala)), which turns each value into plain text. So the header comes out as `X-Name: alice`. A codec that could only write JSON would send `X-Name: "alice"`, with the quotes. Query parameters, URI labels and the `@endpoint` host prefix reuse the walk the same way ([restJson1: HTTP bindings](#restjson1-http-bindings)).
+
+#### Why two writers: `outer` and `inner`
+
+They're two different writers:
+- **`outer`** is the writer for wherever the structure itself goes: the top of the body, a list element, or another structure's member.
+- **`inner`** is the writer `writeStruct` hands back for the members inside the structure.
+
+The shape codec doesn't create `inner`. The format codec passes it in, because writing inside a structure works differently from writing outside one. This is `JsonCodec`'s `writeStruct` ([JsonCodec.scala:120](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L120)):
+
+```scala
+def writeStruct(schema: Schema)(members: ShapeWriter => Unit): Unit = {
+  name(schema)               // field name, if this struct is itself a member
+  gen.writeStartObject()     // {
+  members(structWriter)      // run the shape codec's block with the "inside a struct" writer
+  gen.writeEndObject()       // }
+}
+```
+
+And the only difference between the two JSON writers ([JsonCodec.scala:117](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L117)):
+
+```scala
+private def name(schema: Schema): Unit =
+  if (inStruct) gen.writeName(codec.fieldName(schema))   // write "name": first
+```
+
+So `inner.writeString(nameMember, "alice")` writes `"name":"alice"`. The same call on a writer outside a structure, such as a list element, writes just `"alice"`. The member schema provides the field name; `@jsonName` applies when the settings allow it.
+
+#### Why a block instead of begin and end calls
+
+`writeStruct` takes the members as a block (`members: ShapeWriter => Unit`) rather than offering separate begin and end calls. That has two benefits:
+- **The format writes the opening and closing around the members:** `{` and `}` for JSON, a map header for CBOR, nothing at all for form-url. And the end can't be forgotten.
+- **Each format picks the writer the members get:** `FormWriter` hands back one that prefixes `Parent.Member=`, and `HttpTextWriter` (for HTTP headers) hands back none, because it refuses structures.
+
+`writeList` and `writeMap` work the same way. Lists hand back the plain value writer (no field names), and maps hand back a `MapWriter` whose `writeEntry(key)` writes the key first.
 
 ### Who calls whom
 
