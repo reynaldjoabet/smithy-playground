@@ -687,7 +687,7 @@ The further a protocol moves from plain HTTP request/response, the more of the t
 
 ### One protocol, many formats
 
-Swapping the format doesn't have to mean a new protocol. In this repo's runtime, `rpcv2Json` and `rpcv2Cbor` are one class with a different codec plugged in ([Protocols.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Protocols.scala)):
+Swapping the format doesn't have to mean a new protocol. In this repo's runtime, `rpcv2Json` and `rpcv2Cbor` are one class with a different codec plugged in ([Protocols.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala)):
 
 ```scala
 abstract class RpcV2Protocol(service: ServiceInfo, codec: TreeCodec, smithyProtocol: String) ...

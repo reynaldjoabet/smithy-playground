@@ -99,7 +99,7 @@ Smithy models the whole thing:
 idempotencyKey: String
 ```
 
-- **`@idempotencyToken`** tells every generated client to fill the member with a fresh UUID when the caller leaves it empty, and to keep it across the client's automatic retries. Callers get safe retries without thinking about it. This repo's runtime does this ([ShapeCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/ShapeCodec.scala)).
+- **`@idempotencyToken`** tells every generated client to fill the member with a fresh UUID when the caller leaves it empty, and to keep it across the client's automatic retries. Callers get safe retries without thinking about it. This repo's runtime does this ([ShapeCodec.scala](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala)).
 - **`@httpHeader("Idempotency-Key")`** puts it where payment APIs conventionally expect it.
 - **`@readonly`** (GET-like) and **`@idempotent`** (PUT- or DELETE-like) operations are safe to retry by definition, so they don't need a token.
 - **`IdempotencyConflict`** (409) is the error for a reused key with a different request body. Model it, so clients can handle it.

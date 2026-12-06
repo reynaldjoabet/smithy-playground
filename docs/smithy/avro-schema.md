@@ -2,7 +2,7 @@
 
 [Apache Avro](https://avro.apache.org/) is a binary data format in which the schema isn't optional. The bytes hold values only: no field names, no type tags, no lengths for fixed-size values. A reader can't make sense of them without the schema they were written with. In return, Avro is compact and fast, and it has precise rules for reading data written with an older or newer version of the schema. Its schemas are JSON documents, usually saved as `.avsc` files.
 
-This repo writes Avro with [AvroSchemaCodec](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/AvroSchemaCodec.scala) ([Avro for the shape](scala-client.md#avro-for-the-shape-avroschemacodec)), and exports the matching `.avsc` for any Smithy shape with [EventSchemas.scala](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/EventSchemas.scala). The companion page, [JSON Schema from Smithy](json-schema.md), does the same for JSON.
+This repo writes Avro with [AvroSchemaCodec](../../modules/codecs/avro/src/main/scala/smithy/scala/runtime/codecs/AvroSchemaCodec.scala) ([Avro for the shape](scala-client.md#avro-for-the-shape-avroschemacodec)), and exports the matching `.avsc` for any Smithy shape with [EventSchemas.scala](../../modules/codegen/src/main/scala/smithy/scala/codegen/EventSchemas.scala). The companion page, [JSON Schema from Smithy](json-schema.md), does the same for JSON.
 
 ## Why you'd need one when you have Smithy
 
@@ -18,7 +18,7 @@ Because Avro readers *need* a schema, an Avro schema isn't documentation: nobody
 
 ## How Smithy shapes become Avro
 
-There is no standard mapping from Smithy to Avro, so this repo defines one, in `AvroSchemas.of` ([AvroSchemaCodec.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/AvroSchemaCodec.scala)):
+There is no standard mapping from Smithy to Avro, so this repo defines one, in `AvroSchemas.of` ([AvroSchemaCodec.scala](../../modules/codecs/avro/src/main/scala/smithy/scala/runtime/codecs/AvroSchemaCodec.scala)):
 
 | Smithy | Avro | Why |
 |---|---|---|
@@ -40,7 +40,7 @@ The same `.avsc` can come from two places:
 - **At run time, from generated code:** `AvroSchemas.of(PaymentSettled.schema)`. This is the schema `AvroSchemaCodec` writes with.
 - **At build time, from the model:** `EventSchemas.avroSchema(model, id)`, which needs no generated code, so CI can register a schema before any service is built.
 
-The build-time path doesn't reimplement the mapping. [ModelSchemas.scala](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ModelSchemas.scala) builds the runtime's `Schema` straight from the Smithy model (the same schema the generator writes into each companion), and passes it to the same `AvroSchemas.of`. So the exported schema can't drift from what the codec writes, and the tests check that the two paths give equal schemas.
+The build-time path doesn't reimplement the mapping. [ModelSchemas.scala](../../modules/codegen/src/main/scala/smithy/scala/codegen/ModelSchemas.scala) builds the runtime's `Schema` straight from the Smithy model (the same schema the generator writes into each companion), and passes it to the same `AvroSchemas.of`. So the exported schema can't drift from what the codec writes, and the tests check that the two paths give equal schemas.
 
 ## Example: a `PaymentSettled` event
 
@@ -82,7 +82,7 @@ structure PaymentSettled {
 Exported with:
 
 ```sh
-sbt --client "clientCodegen/runMain smithy.scala.codegen.EventSchemas model/ schemas/ com.example.events#PaymentSettled"
+sbt --client "codegen/runMain smithy.scala.codegen.EventSchemas model/ schemas/ com.example.events#PaymentSettled"
 ```
 
 `schemas/PaymentSettled.avsc`:
@@ -233,7 +233,7 @@ Points to know:
 
 ## How it's tested
 
-[EventSchemasSpec](../../modules/client-example/src/test/scala/example/EventSchemasSpec.scala), on Weather's `GetForecastOutput` and DynamoDB's `TableDescription` and `Put`:
+[EventSchemasSpec](../../modules/examples/src/test/scala/example/EventSchemasSpec.scala), on Weather's `GetForecastOutput` and DynamoDB's `TableDescription` and `Put`:
 - **The two entry points agree:** the schema exported from the model equals `AvroSchemas.of` on the generated companion's schema.
 - **Apache Avro reads our bytes:** values written by `AvroSchemaCodec` are decoded by Avro's own `GenericDatumReader`, with only the exported `.avsc` and no code from this repo. That includes the recursive `AttributeValue` union, a sparse list holding a `null`, and a timestamp read back as microseconds.
 

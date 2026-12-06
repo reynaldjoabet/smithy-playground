@@ -100,7 +100,7 @@ class BridgeBench {
   @Benchmark def fromDynamicValue(): Put        = bridge.fromDynamicValue(value)(r => c.read(r, c.schema))
 }
 
-/** Prints the encoded size of each payload per format: `clientBench/runMain smithy.scala.bench.Sizes`. */
+/** Prints the encoded size of each payload per format: `bench/runMain smithy.scala.bench.Sizes`. */
 object Sizes {
   def main(args: Array[String]): Unit = {
     val f = summon[SchemaCodec[GetForecastOutput]]

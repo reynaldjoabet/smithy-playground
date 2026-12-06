@@ -1,0 +1,7 @@
+smithy.scala.traits.jsonrpc.JsonNotificationOutputValidator
+smithy.scala.traits.jsonrpc.UniqueJsonRpcMethodNamesValidator
+smithy.scala.traits.jsonrpc.JsonRpcOperationValidator
+smithy.scala.traits.fapi.OAuthScopesValidator
+smithy.scala.traits.fapi.OAuthTokenPlacementValidator
+smithy.scala.traits.fapi.OAuthFormJsonValidator
+smithy.scala.traits.fapi.Fapi2Validator

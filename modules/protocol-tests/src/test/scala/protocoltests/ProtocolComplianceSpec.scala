@@ -8,6 +8,8 @@ import scala.jdk.CollectionConverters.*
 import scala.jdk.OptionConverters.*
 
 import smithy.scala.runtime.*
+import smithy.scala.runtime.http.*
+import smithy.scala.runtime.protocols.*
 import smithy.scala.runtime.codecs.*
 
 import software.amazon.smithy.model.Model

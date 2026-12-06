@@ -4,13 +4,13 @@ This page follows one real operation through this repo's generator and runtime, 
 
 | Step | Piece | Where it lives |
 |---|---|---|
-| 1-4 | Load the model, walk the service closure, keep the runtime traits, write one file per shape | [client-codegen](../../modules/client-codegen) (`ModelLoader.load`, `ScalaClientGenerator`) |
+| 1-4 | Load the model, walk the service closure, keep the runtime traits, write one file per shape | [client-codegen](../../modules/codegen) (`ModelLoader.load`, `ScalaClientGenerator`) |
 | 5 | Write the client file, which names the protocol | `ScalaClientGenerator.protocolExpr` |
-| 6 | The call pipeline: endpoint, retries, order of steps | [Pipeline.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Pipeline.scala) |
-| 7 | The protocol: method, path, headers, where each member goes | [Protocols.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Protocols.scala) |
-| 8, 13 | The shape codec: walks the Scala value, or builds it | Generated code, derived by [Hearth](../../modules/hearth) |
-| 9, 12 | The format codec: bytes in one format | [codecs/](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs) |
-| 10-11 | Auth (SigV4) and transport (JDK `HttpClient`) | [Auth.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Auth.scala), [Http.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Http.scala) |
+| 6 | The call pipeline: endpoint, retries, order of steps | [Pipeline.scala](../../modules/runtime/client/src/main/scala/smithy/scala/runtime/Pipeline.scala) |
+| 7 | The protocol: method, path, headers, where each member goes | [Protocols.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala) |
+| 8, 13 | The shape codec: walks the Scala value, or builds it | Generated code, derived by [Hearth](../../modules/derivation/hearth) |
+| 9, 12 | The format codec: bytes in one format | [codecs/](../../modules/codecs) |
+| 10-11 | Auth (SigV4) and transport (JDK `HttpClient`) | [SigV4.scala](../../modules/runtime/auth/src/main/scala/smithy/scala/runtime/auth/SigV4.scala), [Http.scala](../../modules/runtime/http/src/main/scala/smithy/scala/runtime/http/Http.scala) |
 | 14 | Errors: from the response to a typed exception | The protocol, plus the operation's `TypeRegistry` |
 
 `✓` means the step works for that protocol today, and `✗` means it's missing.
@@ -34,7 +34,7 @@ The implemented protocols are checked against Smithy's own protocol compliance t
 
 ## `awsJson1_0` and `awsJson1_1`: SQS `SendMessage`
 
-Every step exists. This is the path the [generated SQS and DynamoDB clients](scala-client.md) take, and what [GeneratedClientSpec](../../modules/client-example/src/test/scala/example/GeneratedClientSpec.scala) and the emulator demo exercise. `awsJson1_1` differs only in its `Content-Type` (`application/x-amz-json-1.1`); the generated KMS, Secrets Manager and Cognito Identity Provider clients use it, and `EmulatorDemo` runs the last two against the emulator.
+Every step exists. This is the path the [generated SQS and DynamoDB clients](scala-client.md) take, and what [GeneratedClientSpec](../../modules/examples/src/test/scala/example/GeneratedClientSpec.scala) and the emulator demo exercise. `awsJson1_1` differs only in its `Content-Type` (`application/x-amz-json-1.1`); the generated KMS, Secrets Manager and Cognito Identity Provider clients use it, and `EmulatorDemo` runs the last two against the emulator.
 
 ```text
 BUILD TIME
@@ -102,7 +102,7 @@ RUN TIME: sqs.sendMessage(SendMessageRequest(queueUrl, "hello"))
 
 ## `rpcv2Json`: Weather `GetForecast`
 
-Every step exists. The operation's name is in the URL path rather than a header, and timestamps are always epoch seconds, because `rpcv2Json`'s `@protocolDefinition` doesn't list `timestampFormat`. [RpcV2JsonClientSpec](../../modules/client-example/src/test/scala/example/RpcV2JsonClientSpec.scala) runs it.
+Every step exists. The operation's name is in the URL path rather than a header, and timestamps are always epoch seconds, because `rpcv2Json`'s `@protocolDefinition` doesn't list `timestampFormat`. [RpcV2JsonClientSpec](../../modules/examples/src/test/scala/example/RpcV2JsonClientSpec.scala) runs it.
 
 ```text
 BUILD TIME
@@ -238,7 +238,7 @@ RUN TIME: client.simpleScalarProperties(SimpleScalarStructure(longValue = Some(9
 
 ## `restJson1`: `HttpPayloadTraits`
 
-Every step exists. The JSON codec needed nothing new; the work was the HTTP binding protocol ([HttpBindings.scala](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/HttpBindings.scala)): each member goes wherever its binding trait says, to the path, the query, a header, the payload or the JSON body. See [HTTP and REST](http-and-formats.md#http-and-rest) for the bindings. The shape codecs don't know any of it: they write the structure as always, to a writer that routes each member, and read it from a reader that offers each member from where it was bound. The example is from Smithy's restJson1 compliance test service, whose 244 client test cases (every one but the event-stream tests) [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) runs.
+Every step exists. The JSON codec needed nothing new; the work was the HTTP binding protocol ([HttpBindings.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpBindings.scala)): each member goes wherever its binding trait says, to the path, the query, a header, the payload or the JSON body. See [HTTP and REST](http-and-formats.md#http-and-rest) for the bindings. The shape codecs don't know any of it: they write the structure as always, to a writer that routes each member, and read it from a reader that offers each member from where it was bound. The example is from Smithy's restJson1 compliance test service, whose 244 client test cases (every one but the event-stream tests) [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) runs.
 
 ```text
 BUILD TIME
@@ -388,7 +388,7 @@ RUN TIME: what s3.getObject(GetObjectRequest("my-bucket", "photos/cat.jpg")) nee
 
 ## `awsQuery`: IAM `CreateUser`
 
-Every step exists. Requests are forms ([FormUrlCodec](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala)), responses XML ([XmlCodec](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala)), and [AwsQueryProtocol](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/AwsQuery.scala) adds `Action` and `Version`, unwraps `<…Result>`, and maps `<ErrorResponse>` codes through `@awsQueryError`. The wire format is taken apart, with real captures, in [`awsQuery`: STS, IAM and Elastic Load Balancing v2](http-and-formats.md#a-third-style-awsquery-sts-iam-and-elastic-load-balancing-v2). The generated IAM and Elastic Load Balancing v2 clients are tested in [AwsQueryClientSpec](../../modules/client-example/src/test/scala/example/AwsQueryClientSpec.scala), including the exchanges recorded from the AWS Emulator in [iam.md](../aws-emulator/iam.md) and [elastic-load-balancing-v2.md](../aws-emulator/elastic-load-balancing-v2.md), and the protocol passes 74 of AWS's 77 awsQuery client compliance tests (the other 3: request compression, and a fixed idempotency token).
+Every step exists. Requests are forms ([FormUrlCodec](../../modules/codecs/form-url/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala)), responses XML ([XmlCodec](../../modules/codecs/xml/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala)), and [AwsQueryProtocol](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQuery.scala) adds `Action` and `Version`, unwraps `<…Result>`, and maps `<ErrorResponse>` codes through `@awsQueryError`. The wire format is taken apart, with real captures, in [`awsQuery`: STS, IAM and Elastic Load Balancing v2](http-and-formats.md#a-third-style-awsquery-sts-iam-and-elastic-load-balancing-v2). The generated IAM and Elastic Load Balancing v2 clients are tested in [AwsQueryClientSpec](../../modules/examples/src/test/scala/example/AwsQueryClientSpec.scala), including the exchanges recorded from the AWS Emulator in [iam.md](../aws-emulator/iam.md) and [elastic-load-balancing-v2.md](../aws-emulator/elastic-load-balancing-v2.md), and the protocol passes 74 of AWS's 77 awsQuery client compliance tests (the other 3: request compression, and a fixed idempotency token).
 
 ```text
 BUILD TIME

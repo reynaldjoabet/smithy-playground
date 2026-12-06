@@ -4,17 +4,17 @@ Smithy has no OAuth trait. `@httpBearerAuth` says "send a bearer token", and not
 - **OAuth 2.1** ([draft-ietf-oauth-v2-1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/), revision 17, October 2026; still an Internet-Draft): OAuth 2.0 with its security best practice folded in. No implicit or password grant, PKCE for every authorization code, exact redirect URIs, no tokens in the query string.
 - **FAPI 2.0** (OpenID Foundation): a stricter profile of OAuth for banking, payments and health data. The [Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html) has been Final since February 2025, and [Message Signing](https://openid.net/specs/fapi-message-signing-2_0-final.html) since September 2025.
 
-Everything here is tested in [FapiSpec](../../modules/client-codegen/src/test/scala/smithy/scala/codegen/FapiSpec.scala) (19 tests).
+Everything here is tested in [FapiSpec](../../modules/traits/src/test/scala/smithy/scala/traits/FapiSpec.scala) (19 tests).
 
 ## The files
 
 | File | What it holds |
 |---|---|
-| [fapi/oauth.smithy](../../modules/client-codegen/src/main/resources/META-INF/smithy/fapi/oauth.smithy) | namespace `oauth`: the `@oauth2` auth scheme, `@scopes` for operations, and the `@oauthFormJson` protocol |
-| [fapi/fapi.smithy](../../modules/client-codegen/src/main/resources/META-INF/smithy/fapi/fapi.smithy) | namespace `fapi`: the `@fapi2` profile trait, client authentication methods, and Message Signing options |
-| [codegen/fapi/](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/fapi) | `FapiTraits` and four validators, registered in `META-INF/services` like the [JSON-RPC ones](json-rpc.md) |
-| [payments.smithy](../../modules/client-codegen/src/test/resources/fapi/payments.smithy) | an example resource server: a payments API under FAPI 2.0, with DPoP-bound tokens |
-| [authorization-server.smithy](../../modules/client-codegen/src/test/resources/fapi/authorization-server.smithy) | the example authorization server behind it: metadata, PAR and token endpoints, in `@oauthFormJson` |
+| [fapi/oauth.smithy](../../modules/traits/src/main/resources/META-INF/smithy/fapi/oauth.smithy) | namespace `oauth`: the `@oauth2` auth scheme, `@scopes` for operations, and the `@oauthFormJson` protocol |
+| [fapi/fapi.smithy](../../modules/traits/src/main/resources/META-INF/smithy/fapi/fapi.smithy) | namespace `fapi`: the `@fapi2` profile trait, client authentication methods, and Message Signing options |
+| [traits/fapi/](../../modules/traits/src/main/scala/smithy/scala/traits/fapi) | `FapiTraits` and four validators, registered in `META-INF/services` like the [JSON-RPC ones](json-rpc.md) |
+| [payments.smithy](../../modules/traits/src/test/resources/fapi/payments.smithy) | an example resource server: a payments API under FAPI 2.0, with DPoP-bound tokens |
+| [authorization-server.smithy](../../modules/traits/src/test/resources/fapi/authorization-server.smithy) | the example authorization server behind it: metadata, PAR and token endpoints, in `@oauthFormJson` |
 
 Both definition files are listed in `META-INF/smithy/manifest`, so `ModelLoader` finds them on the classpath, and a model uses them with `use oauth#oauth2` and `use fapi#fapi2` without importing a file. Like the JSON-RPC definition, the VS Code language server doesn't see them, because it only loads the jars in `smithy-build.json`.
 
@@ -25,8 +25,8 @@ OAuth has three parties. Two of them serve HTTP APIs, and each gets its own Smit
 | Party | What it does | Its model |
 |---|---|---|
 | **Client** | gets a token, then calls the API with it | none: it's what a generator would produce from the other two |
-| **Authorization server** | authenticates the client and the user, and issues tokens | [authorization-server.smithy](../../modules/client-codegen/src/test/resources/fapi/authorization-server.smithy), protocol `@oauthFormJson` |
-| **Resource server** (the API) | accepts tokens and serves the data | [payments.smithy](../../modules/client-codegen/src/test/resources/fapi/payments.smithy), protocol `@restJson1`, auth `@oauth2`, profile `@fapi2` |
+| **Authorization server** | authenticates the client and the user, and issues tokens | [authorization-server.smithy](../../modules/traits/src/test/resources/fapi/authorization-server.smithy), protocol `@oauthFormJson` |
+| **Resource server** (the API) | accepts tokens and serves the data | [payments.smithy](../../modules/traits/src/test/resources/fapi/payments.smithy), protocol `@restJson1`, auth `@oauth2`, profile `@fapi2` |
 
 One FAPI 2.0 payment, from discovery to the API call:
 
@@ -128,7 +128,7 @@ Message Signing doesn't sign the API's own requests and responses; RFC 9421 HTTP
 
 ## The validators
 
-The traits can't express rules that span shapes, such as "this operation's scopes are declared on its service". Four validators check those, in [codegen/fapi/](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/fapi):
+The traits can't express rules that span shapes, such as "this operation's scopes are declared on its service". Four validators check those, in [traits/fapi/](../../modules/traits/src/main/scala/smithy/scala/traits/fapi):
 
 | Event id | Severity | Rule | Spec |
 |---|---|---|---|

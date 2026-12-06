@@ -77,7 +77,7 @@ Every RPC system, from Sun RPC and CORBA to gRPC and Smithy, needs the same piec
 | Piece | Its job | In gRPC | In Smithy (this repo) |
 |---|---|---|---|
 | Interface definition | Both sides agree on the operations and their types | a `service` in a `.proto` file | `service` and `operation` shapes in a model |
-| Stubs | Generated code that makes the call look local | `protoc` plugins | [`ScalaClientGenerator`](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala) (client side only) |
+| Stubs | Generated code that makes the call look local | `protoc` plugins | [`ScalaClientGenerator`](../../modules/codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala) (client side only) |
 | Naming the operation | Which procedure to run | the path, `/package.Service/Method` | the protocol: the `X-Amz-Target` header (`awsJson1_0`) or the path `/service/Weather/operation/GetForecast` (`rpcv2Json`) |
 | Serialization | Arguments and results as bytes | Protobuf | a codec: JSON, CBOR |
 | Transport | Moving the bytes | HTTP/2 | HTTP/1.1 or HTTP/2 |
@@ -189,7 +189,7 @@ A service can even carry several protocol traits at once, and a client picks one
 | Interface definition | none required (OpenRPC is optional) | `.proto`, required | a Smithy model, required |
 | Exact wire spec and shared tests | the specification only | yes | yes, for each protocol (`@httpRequestTests`, `@httpResponseTests`) |
 
-The price of Smithy's flexibility is that each protocol has to be implemented in each language's runtime. The client generator for a language only supports the protocols its runtime implements: this repo's Scala runtime, for example, implements `awsJson1_0`, `awsJson1_1`, `rpcv2Json`, `rpcv2Cbor`, `restJson1` and `awsQuery`. It recognizes the JSON-RPC trait but refuses it, and has no gRPC at all ([`ClientProtocol.forService`](../../modules/client-runtime/src/main/scala/smithy/scala/runtime/Protocols.scala)).
+The price of Smithy's flexibility is that each protocol has to be implemented in each language's runtime. The client generator for a language only supports the protocols its runtime implements: this repo's Scala runtime, for example, implements `awsJson1_0`, `awsJson1_1`, `rpcv2Json`, `rpcv2Cbor`, `restJson1` and `awsQuery`. It recognizes the JSON-RPC trait but refuses it, and has no gRPC at all ([`ClientProtocol.forService`](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala)).
 
 ## What a local call never has to deal with
 
@@ -219,7 +219,7 @@ weather.getForecast(GetForecastInput(city = "Oslo"))    // rpcv2Json: POST /serv
 sqs.sendMessage(SendMessageRequest(queueUrl, "hello"))  // awsJson1_0: POST / with X-Amz-Target: AmazonSQS.SendMessage
 ```
 
-Each method is a client stub: [`SQSClient.sendMessage`](../../modules/client-example/src/main/scala/example/sqs/SQSClient.scala) is a single `pipeline.invoke(Operations.SendMessage, input)`, and the runtime's pipeline does the encoding, signing, sending, retrying and decoding.
+Each method is a client stub: [`SQSClient.sendMessage`](../../modules/examples/src/main/scala/example/sqs/SQSClient.scala) is a single `pipeline.invoke(Operations.SendMessage, input)`, and the runtime's pipeline does the encoding, signing, sending, retrying and decoding.
 
 ## Further reading
 

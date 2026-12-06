@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Regenerates the Scala clients in modules/client-example (codecs derived by Hearth, the default),
+# Regenerates the Scala clients in modules/examples (codecs derived by Hearth, the default),
 # Mirror-derived copies in its tests, and the clients for Smithy's protocol test services in
-# modules/protocol-tests, with the generator in modules/client-codegen.
+# modules/protocol-tests, with the generator in modules/codegen.
 # Each run replaces the package directory it writes.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-out="$root/modules/client-example/src/main/scala"
+out="$root/modules/examples/src/main/scala"
 models="$root/src/main/resources/models"
 
 generate() { # <model file> <service shape id> <scala package> [output dir] [--derivation=...]
-  sbt --client "clientCodegen/runMain smithy.scala.codegen.Main ${5:-} $1 $2 $3 ${4:-$out}"
+  sbt --client "codegen/runMain smithy.scala.codegen.Main ${5:-} $1 $2 $3 ${4:-$out}"
 }
 
 generate "$models/sqs/sqs.json"                          'com.amazonaws.sqs#AmazonSQS'              example.sqs
@@ -22,20 +22,20 @@ generate "$models/cognito-identity-provider/cognito-identity-provider.json" \
 generate "$models/iam/iam.json"                          'com.amazonaws.iam#AWSIdentityManagementV20100508' example.iam
 generate "$models/elastic-load-balancing-v2/elastic-load-balancing-v2.json" \
   'com.amazonaws.elasticloadbalancingv2#ElasticLoadBalancing_v10' example.elbv2
-generate "$root/modules/client-example/model/weather.smithy" 'example.weather#Weather'              example.weather
-generate "$root/modules/client-example/model/notes.smithy"   'example.notes#Notes'                  example.notes
+generate "$root/modules/examples/model/weather.smithy" 'example.weather#Weather'              example.weather
+generate "$root/modules/examples/model/notes.smithy"   'example.notes#Notes'                  example.notes
 
 # Copies with the runtime's Mirror derivation, for client-example's ParitySpec.
-mirror="$root/modules/client-example/src/test/scala"
+mirror="$root/modules/examples/src/test/scala"
 generate "$models/dynamodb/dynamodb.json"                'com.amazonaws.dynamodb#DynamoDB_20120810' example.mirror.dynamodb "$mirror" --derivation=mirror
-generate "$root/modules/client-example/model/weather.smithy" 'example.weather#Weather'              example.mirror.weather  "$mirror" --derivation=mirror
+generate "$root/modules/examples/model/weather.smithy" 'example.weather#Weather'              example.mirror.weather  "$mirror" --derivation=mirror
 
 # Clients for Smithy's protocol compliance test services, which ProtocolComplianceSpec runs the test cases against.
-# Their models come from the smithy-protocol-tests and smithy-aws-protocol-tests jars, on clientProtocolTestsGen's
+# Their models come from the smithy-protocol-tests and smithy-aws-protocol-tests jars, on protocolTestsGen's
 # classpath; discover.smithy is only the starting file the generator needs.
 tests="$root/modules/protocol-tests"
 generate_test() { # <service shape id> <scala package>
-  sbt --client "clientProtocolTestsGen/runMain smithy.scala.codegen.Main $tests/model/discover.smithy $1 $2 $tests/src/main/scala"
+  sbt --client "protocolTestsGen/runMain smithy.scala.codegen.Main $tests/model/discover.smithy $1 $2 $tests/src/main/scala"
 }
 generate_test 'aws.protocoltests.restjson#RestJson'           protocoltests.restjson
 generate_test 'smithy.protocoltests.rpcv2Cbor#RpcV2Protocol'  protocoltests.rpcv2cbor

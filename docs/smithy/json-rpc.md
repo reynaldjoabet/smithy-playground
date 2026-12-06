@@ -179,7 +179,7 @@ Both models on these pages validate with Smithy 1.75.1.
 
 ### A real definition, from neandertech
 
-[neandertech](https://github.com/neandertech) publishes a Scala JSON-RPC library with a Smithy protocol of its own, used with smithy4s through the library's smithy4s module. Its definition is in this repo at [jsonrpc.smithy](../../modules/client-codegen/src/main/resources/META-INF/smithy/jsonrpc.smithy). It's listed in the directory's `manifest`, so every model the generator loads can use `jsonrpc#jsonRpc` without importing a file. Three things differ from the original: the namespace is `jsonrpc` rather than the library's own; `$version` is 2.1 like the repo's other models; and the four `alloy#` traits are dropped from the protocol's list. Models written for the library's smithy4s module use its namespace, so they need their `use` lines changed to load here, and models written here need the reverse to work with that module.
+[neandertech](https://github.com/neandertech) publishes a Scala JSON-RPC library with a Smithy protocol of its own, used with smithy4s through the library's smithy4s module. Its definition is in this repo at [jsonrpc.smithy](../../modules/traits/src/main/resources/META-INF/smithy/jsonrpc.smithy). It's listed in the directory's `manifest`, so every model the generator loads can use `jsonrpc#jsonRpc` without importing a file. Three things differ from the original: the namespace is `jsonrpc` rather than the library's own; `$version` is 2.1 like the repo's other models; and the four `alloy#` traits are dropped from the protocol's list. Models written for the library's smithy4s module use its namespace, so they need their `use` lines changed to load here, and models written here need the reverse to work with that module.
 
 The alloy traits describe JSON shapes that Smithy's core traits can't, and that APIs designed outside Smithy use a lot:
 
@@ -237,7 +237,7 @@ structure HoverParams {
 }
 ```
 
-The library also ships three validators, written in Java. This repo ports them to Scala, with the same event ids and messages, in [smithy.scala.codegen.jsonrpc](../../modules/client-codegen/src/main/scala/smithy/scala/codegen/jsonrpc), one file per validator as in the original, registered in `META-INF/services/software.amazon.smithy.model.validation.Validator`. So the repo doesn't depend on the library:
+The library also ships three validators, written in Java. This repo ports them to Scala, with the same event ids and messages, in [smithy.scala.traits.jsonrpc](../../modules/traits/src/main/scala/smithy/scala/traits/jsonrpc), one file per validator as in the original, registered in `META-INF/services/software.amazon.smithy.model.validation.Validator`. So the repo doesn't depend on the library:
 
 | Event id | Rule |
 |---|---|
@@ -245,9 +245,9 @@ The library also ships three validators, written in Java. This repo ports them t
 | `JsonRpcOperation` | Every operation of a `@jsonRpc` service has `@jsonRpcRequest` or `@jsonRpcNotification`, so it has a method name |
 | `UniqueJsonRpcMethodNames` | No two operations of one service share a method name |
 
-They run wherever `clientCodegen` is on the classpath: sbt, the tests, and smithy-build with the plugin. The VS Code Smithy language server doesn't run them, because it only loads the jars listed in `smithy-build.json`; the rules that are written in the model itself (the request/notification conflict, `@jsonRpcPayload`'s trait validator) work there too.
+They run wherever the `traits` module is on the classpath (the generator depends on it): sbt, the tests, and smithy-build with the plugin. The VS Code Smithy language server doesn't run them, because it only loads the jars listed in `smithy-build.json`; the rules that are written in the model itself (the request/notification conflict, `@jsonRpcPayload`'s trait validator) work there too.
 
-[JsonRpcSpec](../../modules/client-codegen/src/test/scala/smithy/scala/codegen/JsonRpcSpec.scala) checks that a model like this loads strictly with none of the validators' events, that each validator rejects what it should (a notification with output, an operation with no method name, two operations with one name), that an operation marked both a request and a notification is rejected, that `@jsonRpcPayload` on a nested member is rejected, and that this repo's client generator, which doesn't implement JSON-RPC yet, says so by naming `jsonrpc#jsonRpc` in its error.
+[JsonRpcSpec](../../modules/codegen/src/test/scala/smithy/scala/codegen/JsonRpcSpec.scala) checks that a model like this loads strictly with none of the validators' events, that each validator rejects what it should (a notification with output, an operation with no method name, two operations with one name), that an operation marked both a request and a notification is rejected, that `@jsonRpcPayload` on a nested member is rejected, and that this repo's client generator, which doesn't implement JSON-RPC yet, says so by naming `jsonrpc#jsonRpc` in its error.
 
 ## Step 2: the codec
 

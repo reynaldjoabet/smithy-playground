@@ -11,6 +11,7 @@ import scala.jdk.CollectionConverters.*
 import com.sun.net.httpserver.HttpServer
 
 import smithy.scala.runtime.*
+import smithy.scala.runtime.auth.*
 
 import tools.jackson.dataformat.cbor.CBORMapper
 
