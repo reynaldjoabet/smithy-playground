@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetCredentialReport request.
   */
 final case class GetCredentialReportResponse(
-    content: scala.Option[rt.Blob] = scala.None,
+    content: scala.Option[ReportContentType] = scala.None,
     reportFormat: scala.Option[ReportFormatType] = scala.None,
-    generatedTime: scala.Option[java.time.Instant] = scala.None
+    generatedTime: scala.Option[dateType] = scala.None
 )
 
 object GetCredentialReportResponse {

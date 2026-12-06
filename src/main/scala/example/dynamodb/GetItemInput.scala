@@ -7,12 +7,12 @@ import smithy.scala.runtime as rt
   * Represents the input of a GetItem operation.
   */
 final case class GetItemInput(
-    tableName: java.lang.String,
+    tableName: TableArn,
     key: Key,
     attributesToGet: scala.Option[AttributeNameList] = scala.None,
-    consistentRead: scala.Option[scala.Boolean] = scala.None,
+    consistentRead: scala.Option[ConsistentRead] = scala.None,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
-    projectionExpression: scala.Option[java.lang.String] = scala.None,
+    projectionExpression: scala.Option[ProjectionExpression] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None
 )
 

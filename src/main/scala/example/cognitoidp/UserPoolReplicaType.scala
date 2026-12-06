@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Contains information about a replica user pool, including Region, status, role, and ARN.
   */
 final case class UserPoolReplicaType(
-    regionName: scala.Option[java.lang.String] = scala.None,
+    regionName: scala.Option[RegionNameType] = scala.None,
     status: scala.Option[ReplicaStatusType] = scala.None,
     role: scala.Option[ReplicaRoleType] = scala.None,
-    userPoolArn: scala.Option[java.lang.String] = scala.None
+    userPoolArn: scala.Option[ArnType] = scala.None
 )
 
 object UserPoolReplicaType {

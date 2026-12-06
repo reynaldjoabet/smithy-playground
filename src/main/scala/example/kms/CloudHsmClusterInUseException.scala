@@ -9,10 +9,10 @@ import smithy.scala.runtime as rt
   * the account.
   */
 final case class CloudHsmClusterInUseException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "CloudHsmClusterInUseException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

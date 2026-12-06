@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown when the user pool configuration is not valid.
   */
 final case class InvalidUserPoolConfigurationException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InvalidUserPoolConfigurationException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

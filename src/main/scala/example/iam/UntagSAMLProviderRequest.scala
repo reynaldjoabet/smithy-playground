@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UntagSAMLProviderRequest(
-    samlProviderArn: java.lang.String,
+    samlProviderArn: arnType,
     tagKeys: tagKeyListType
 )
 

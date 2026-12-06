@@ -7,12 +7,12 @@ import smithy.scala.runtime as rt
   * Represents the properties of a global secondary index.
   */
 final case class ReplicaGlobalSecondaryIndexSettingsDescription(
-    indexName: java.lang.String,
+    indexName: IndexName,
     indexStatus: scala.Option[IndexStatus] = scala.None,
-    provisionedReadCapacityUnits: scala.Option[scala.Long] = scala.None,
+    provisionedReadCapacityUnits: scala.Option[PositiveLongObject] = scala.None,
     provisionedReadCapacityAutoScalingSettings: scala.Option[AutoScalingSettingsDescription] =
       scala.None,
-    provisionedWriteCapacityUnits: scala.Option[scala.Long] = scala.None,
+    provisionedWriteCapacityUnits: scala.Option[PositiveLongObject] = scala.None,
     provisionedWriteCapacityAutoScalingSettings: scala.Option[AutoScalingSettingsDescription] =
       scala.None
 )

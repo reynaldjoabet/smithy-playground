@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * name or ID.
   */
 final case class CustomKeyStoreNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "CustomKeyStoreNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -4,7 +4,7 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class CreateGlobalTableInput(
-    globalTableName: java.lang.String,
+    globalTableName: TableName,
     replicationGroup: ReplicaList
 )
 

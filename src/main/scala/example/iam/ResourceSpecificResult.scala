@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the result of the simulation of a single API operation call on a single resource.
   */
 final case class ResourceSpecificResult(
-    evalResourceName: java.lang.String,
+    evalResourceName: ResourceNameType,
     evalResourceDecision: PolicyEvaluationDecisionType,
     matchedStatements: scala.Option[StatementListType] = scala.None,
     missingContextValues: scala.Option[ContextKeyNamesResultListType] = scala.None,

@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class GetGroupRequest(
-    groupName: java.lang.String,
-    userPoolId: java.lang.String
+    groupName: GroupNameType,
+    userPoolId: UserPoolIdType
 )
 
 object GetGroupRequest {

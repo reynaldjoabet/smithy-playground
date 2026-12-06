@@ -7,20 +7,20 @@ import smithy.scala.runtime as rt
   * A collection of user pool Lambda triggers.
   */
 final case class LambdaConfigType(
-    preSignUp: scala.Option[java.lang.String] = scala.None,
-    customMessage: scala.Option[java.lang.String] = scala.None,
-    postConfirmation: scala.Option[java.lang.String] = scala.None,
-    preAuthentication: scala.Option[java.lang.String] = scala.None,
-    postAuthentication: scala.Option[java.lang.String] = scala.None,
-    defineAuthChallenge: scala.Option[java.lang.String] = scala.None,
-    createAuthChallenge: scala.Option[java.lang.String] = scala.None,
-    verifyAuthChallengeResponse: scala.Option[java.lang.String] = scala.None,
-    preTokenGeneration: scala.Option[java.lang.String] = scala.None,
-    userMigration: scala.Option[java.lang.String] = scala.None,
+    preSignUp: scala.Option[ArnType] = scala.None,
+    customMessage: scala.Option[ArnType] = scala.None,
+    postConfirmation: scala.Option[ArnType] = scala.None,
+    preAuthentication: scala.Option[ArnType] = scala.None,
+    postAuthentication: scala.Option[ArnType] = scala.None,
+    defineAuthChallenge: scala.Option[ArnType] = scala.None,
+    createAuthChallenge: scala.Option[ArnType] = scala.None,
+    verifyAuthChallengeResponse: scala.Option[ArnType] = scala.None,
+    preTokenGeneration: scala.Option[ArnType] = scala.None,
+    userMigration: scala.Option[ArnType] = scala.None,
     preTokenGenerationConfig: scala.Option[PreTokenGenerationVersionConfigType] = scala.None,
     customSMSSender: scala.Option[CustomSMSLambdaVersionConfigType] = scala.None,
     customEmailSender: scala.Option[CustomEmailLambdaVersionConfigType] = scala.None,
-    kmsKeyID: scala.Option[java.lang.String] = scala.None,
+    kmsKeyID: scala.Option[ArnType] = scala.None,
     inboundFederation: scala.Option[InboundFederationLambdaType] = scala.None
 )
 

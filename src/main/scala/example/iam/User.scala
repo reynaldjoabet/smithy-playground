@@ -7,12 +7,12 @@ import smithy.scala.runtime as rt
   * Contains information about an IAM user entity.
   */
 final case class User(
-    path: java.lang.String,
-    userName: java.lang.String,
-    userId: java.lang.String,
-    arn: java.lang.String,
-    createDate: java.time.Instant,
-    passwordLastUsed: scala.Option[java.time.Instant] = scala.None,
+    path: pathType,
+    userName: userNameType,
+    userId: idType,
+    arn: arnType,
+    createDate: dateType,
+    passwordLastUsed: scala.Option[dateType] = scala.None,
     permissionsBoundary: scala.Option[AttachedPermissionsBoundary] = scala.None,
     tags: scala.Option[tagListType] = scala.None
 )

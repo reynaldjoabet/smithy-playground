@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * A new vector index to be added to a table.
   */
 final case class CreateVectorIndexAction(
-    indexName: java.lang.String,
+    indexName: IndexName,
     vectorAttribute: VectorAttributeDefinition,
     searchSchema: scala.Option[SearchSchema] = scala.None,
     projection: Projection,
-    dimensions: scala.Long,
+    dimensions: PositiveLongObject,
     distanceFunction: VectorDistanceFunction
 )
 

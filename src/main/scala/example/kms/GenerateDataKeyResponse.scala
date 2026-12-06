@@ -4,11 +4,11 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GenerateDataKeyResponse(
-    ciphertextBlob: scala.Option[rt.Blob] = scala.None,
-    plaintext: scala.Option[rt.Blob] = scala.None,
-    keyId: scala.Option[java.lang.String] = scala.None,
-    ciphertextForRecipient: scala.Option[rt.Blob] = scala.None,
-    keyMaterialId: scala.Option[java.lang.String] = scala.None
+    ciphertextBlob: scala.Option[CiphertextType] = scala.None,
+    plaintext: scala.Option[PlaintextType] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
+    ciphertextForRecipient: scala.Option[CiphertextType] = scala.None,
+    keyMaterialId: scala.Option[BackingKeyIdType] = scala.None
 )
 
 object GenerateDataKeyResponse {

@@ -7,13 +7,17 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetSAMLProvider request.
   */
 final case class GetSAMLProviderResponse(
-    samlProviderUUID: scala.Option[java.lang.String] = scala.None,
-    samlMetadataDocument: scala.Option[java.lang.String] = scala.None,
-    createDate: scala.Option[java.time.Instant] = scala.None,
-    validUntil: scala.Option[java.time.Instant] = scala.None,
+    samlProviderUUID: scala.Option[privateKeyIdType] = scala.None,
+    samlMetadataDocument: scala.Option[SAMLMetadataDocumentType] = scala.None,
+    contextProvider: scala.Option[ContextProvider] = scala.None,
+    samlKeyHashes: scala.Option[SAMLKeyHashListType] = scala.None,
+    createDate: scala.Option[dateType] = scala.None,
+    validUntil: scala.Option[dateType] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
     assertionEncryptionMode: scala.Option[assertionEncryptionModeType] = scala.None,
-    privateKeyList: scala.Option[privateKeyList] = scala.None
+    privateKeyList: scala.Option[privateKeyList] = scala.None,
+    identityCenterInstanceArn: scala.Option[identityCenterInstanceArnType] = scala.None,
+    identityStoreArn: scala.Option[arnType] = scala.None
 )
 
 object GetSAMLProviderResponse {
@@ -25,6 +29,8 @@ object GetSAMLProviderResponse {
   )(
     rt.MemberDef("SAMLProviderUUID", () => rt.Prelude.String, rt.Traits.empty),
     rt.MemberDef("SAMLMetadataDocument", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("ContextProvider", () => ContextProvider.schema, rt.Traits.empty),
+    rt.MemberDef("SAMLKeyHashes", () => SAMLKeyHashListType.schema, rt.Traits.empty),
     rt.MemberDef("CreateDate", () => rt.Prelude.Timestamp, rt.Traits.empty),
     rt.MemberDef("ValidUntil", () => rt.Prelude.Timestamp, rt.Traits.empty),
     rt.MemberDef("Tags", () => tagListType.schema, rt.Traits.empty),
@@ -33,7 +39,9 @@ object GetSAMLProviderResponse {
       () => assertionEncryptionModeType.schema,
       rt.Traits.empty
     ),
-    rt.MemberDef("PrivateKeyList", () => privateKeyList.schema, rt.Traits.empty)
+    rt.MemberDef("PrivateKeyList", () => privateKeyList.schema, rt.Traits.empty),
+    rt.MemberDef("IdentityCenterInstanceArn", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("IdentityStoreArn", () => rt.Prelude.String, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[GetSAMLProviderResponse] =

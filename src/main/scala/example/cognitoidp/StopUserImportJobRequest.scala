@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to stop the user import job.
   */
 final case class StopUserImportJobRequest(
-    userPoolId: java.lang.String,
-    jobId: java.lang.String
+    userPoolId: UserPoolIdType,
+    jobId: UserImportJobIdType
 )
 
 object StopUserImportJobRequest {

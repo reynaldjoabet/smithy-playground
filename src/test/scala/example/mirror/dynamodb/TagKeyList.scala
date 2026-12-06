@@ -3,7 +3,7 @@ package example.mirror.dynamodb
 
 import smithy.scala.runtime as rt
 
-type TagKeyList = scala.collection.immutable.List[java.lang.String]
+type TagKeyList = scala.collection.immutable.List[TagKeyString]
 
 object TagKeyList {
 

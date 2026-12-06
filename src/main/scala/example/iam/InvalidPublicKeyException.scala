@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the public key is malformed or otherwise invalid.
   */
 final case class InvalidPublicKeyException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[invalidPublicKeyMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "InvalidPublicKeyException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

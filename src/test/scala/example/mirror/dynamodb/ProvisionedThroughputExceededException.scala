@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * The request was denied due to request throttling.
   */
 final case class ProvisionedThroughputExceededException(
-    message: scala.Option[java.lang.String] = scala.None,
+    message: scala.Option[ErrorMessage] = scala.None,
     throttlingReasons: scala.Option[ThrottlingReasonList] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "ProvisionedThroughputExceededException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

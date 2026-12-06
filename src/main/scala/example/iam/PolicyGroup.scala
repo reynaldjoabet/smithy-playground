@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains information about a group that a managed policy is attached to.
   */
 final case class PolicyGroup(
-    groupName: scala.Option[java.lang.String] = scala.None,
-    groupId: scala.Option[java.lang.String] = scala.None
+    groupName: scala.Option[groupNameType] = scala.None,
+    groupId: scala.Option[idType] = scala.None
 )
 
 object PolicyGroup {

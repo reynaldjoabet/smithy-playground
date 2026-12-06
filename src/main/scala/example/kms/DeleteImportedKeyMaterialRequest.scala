@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class DeleteImportedKeyMaterialRequest(
-    keyId: java.lang.String,
-    keyMaterialId: scala.Option[java.lang.String] = scala.None
+    keyId: KeyIdType,
+    keyMaterialId: scala.Option[BackingKeyIdType] = scala.None
 )
 
 object DeleteImportedKeyMaterialRequest {

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Information about the external key that is associated with a KMS key in an external key store.
   */
 final case class XksKeyConfigurationType(
-    id: scala.Option[java.lang.String] = scala.None
+    id: scala.Option[XksKeyIdType] = scala.None
 )
 
 object XksKeyConfigurationType {

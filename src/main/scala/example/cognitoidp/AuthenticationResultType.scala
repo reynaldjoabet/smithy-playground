@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * The object that your application receives after authentication.
   */
 final case class AuthenticationResultType(
-    accessToken: scala.Option[java.lang.String] = scala.None,
+    accessToken: scala.Option[TokenModelType] = scala.None,
     expiresIn: scala.Int = 0,
     tokenType: scala.Option[java.lang.String] = scala.None,
-    refreshToken: scala.Option[java.lang.String] = scala.None,
-    idToken: scala.Option[java.lang.String] = scala.None,
+    refreshToken: scala.Option[TokenModelType] = scala.None,
+    idToken: scala.Option[TokenModelType] = scala.None,
     newDeviceMetadata: scala.Option[NewDeviceMetadataType] = scala.None
 )
 

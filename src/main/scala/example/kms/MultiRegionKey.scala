@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Describes the primary or replica key in a multi-Region key.
   */
 final case class MultiRegionKey(
-    arn: scala.Option[java.lang.String] = scala.None,
-    region: scala.Option[java.lang.String] = scala.None
+    arn: scala.Option[ArnType] = scala.None,
+    region: scala.Option[RegionType] = scala.None
 )
 
 object MultiRegionKey {

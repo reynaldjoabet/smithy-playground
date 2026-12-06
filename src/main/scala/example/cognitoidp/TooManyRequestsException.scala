@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown when the user has made too many requests for a given operation.
   */
 final case class TooManyRequestsException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "TooManyRequestsException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -4,7 +4,7 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class StartWebAuthnRegistrationRequest(
-    accessToken: java.lang.String
+    accessToken: TokenModelType
 )
 
 object StartWebAuthnRegistrationRequest {

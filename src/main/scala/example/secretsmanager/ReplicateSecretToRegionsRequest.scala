@@ -4,7 +4,7 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class ReplicateSecretToRegionsRequest(
-    secretId: java.lang.String,
+    secretId: SecretIdType,
     addReplicaRegions: AddReplicaRegionListType,
     forceOverwriteReplicaSecret: scala.Option[scala.Boolean] = scala.None
 )

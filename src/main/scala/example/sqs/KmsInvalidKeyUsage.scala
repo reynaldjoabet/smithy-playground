@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * incompatible with the API operation.
   */
 final case class KmsInvalidKeyUsage(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "KmsInvalidKeyUsage"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

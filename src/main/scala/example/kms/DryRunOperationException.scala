@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the DryRun parameter was specified.
   */
 final case class DryRunOperationException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "DryRunOperationException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

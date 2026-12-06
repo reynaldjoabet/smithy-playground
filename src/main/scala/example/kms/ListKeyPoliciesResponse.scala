@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListKeyPoliciesResponse(
     policyNames: scala.Option[PolicyNameList] = scala.None,
-    nextMarker: scala.Option[java.lang.String] = scala.None,
+    nextMarker: scala.Option[MarkerType] = scala.None,
     truncated: scala.Boolean = false
 )
 

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request failed because IAM cannot connect to the OpenID Connect identity provider URL.
   */
 final case class OpenIdIdpCommunicationErrorException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[openIdIdpCommunicationErrorExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "OpenIdIdpCommunicationErrorException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

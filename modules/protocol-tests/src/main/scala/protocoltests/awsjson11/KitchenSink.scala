@@ -12,7 +12,7 @@ final case class KitchenSink(
     httpdateTimestamp: scala.Option[java.time.Instant] = scala.None,
     integer: scala.Option[scala.Int] = scala.None,
     iso8601Timestamp: scala.Option[java.time.Instant] = scala.None,
-    jsonValue: scala.Option[java.lang.String] = scala.None,
+    jsonValue: scala.Option[JsonValue] = scala.None,
     listOfLists: scala.Option[ListOfListOfStrings] = scala.None,
     listOfMapsOfStrings: scala.Option[ListOfMapsOfStrings] = scala.None,
     listOfStrings: scala.Option[ListOfStrings] = scala.None,

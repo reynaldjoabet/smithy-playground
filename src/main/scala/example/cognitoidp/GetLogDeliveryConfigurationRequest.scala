@@ -4,7 +4,7 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class GetLogDeliveryConfigurationRequest(
-    userPoolId: java.lang.String
+    userPoolId: UserPoolIdType
 )
 
 object GetLogDeliveryConfigurationRequest {

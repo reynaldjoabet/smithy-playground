@@ -8,12 +8,12 @@ import smithy.scala.runtime as rt
   * and private key.
   */
 final case class ServerCertificateMetadata(
-    path: java.lang.String,
-    serverCertificateName: java.lang.String,
-    serverCertificateId: java.lang.String,
-    arn: java.lang.String,
-    uploadDate: scala.Option[java.time.Instant] = scala.None,
-    expiration: scala.Option[java.time.Instant] = scala.None
+    path: pathType,
+    serverCertificateName: serverCertificateNameType,
+    serverCertificateId: idType,
+    arn: arnType,
+    uploadDate: scala.Option[dateType] = scala.None,
+    expiration: scala.Option[dateType] = scala.None
 )
 
 object ServerCertificateMetadata {

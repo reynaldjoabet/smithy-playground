@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   */
 final case class ServerCertificate(
     serverCertificateMetadata: ServerCertificateMetadata,
-    certificateBody: java.lang.String,
-    certificateChain: scala.Option[java.lang.String] = scala.None,
+    certificateBody: certificateBodyType,
+    certificateChain: scala.Option[certificateChainType] = scala.None,
     tags: scala.Option[tagListType] = scala.None
 )
 

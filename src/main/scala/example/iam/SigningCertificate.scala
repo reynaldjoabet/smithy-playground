@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Contains information about an X.509 signing certificate.
   */
 final case class SigningCertificate(
-    userName: java.lang.String,
-    certificateId: java.lang.String,
-    certificateBody: java.lang.String,
+    userName: userNameType,
+    certificateId: certificateIdType,
+    certificateBody: certificateBodyType,
     status: statusType,
-    uploadDate: scala.Option[java.time.Instant] = scala.None
+    uploadDate: scala.Option[dateType] = scala.None
 )
 
 object SigningCertificate {

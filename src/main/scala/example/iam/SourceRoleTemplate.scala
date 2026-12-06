@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains information about the role template that a role was created from.
   */
 final case class SourceRoleTemplate(
-    templateArn: java.lang.String,
+    templateArn: arnType,
     templateMinorVersion: scala.Int
 )
 

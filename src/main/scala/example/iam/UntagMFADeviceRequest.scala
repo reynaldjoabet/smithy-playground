@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UntagMFADeviceRequest(
-    serialNumber: java.lang.String,
+    serialNumber: serialNumberType,
     tagKeys: tagKeyListType
 )
 

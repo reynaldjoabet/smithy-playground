@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified association does not exist.
   */
 final case class TrustStoreAssociationNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TrustStoreAssociationNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

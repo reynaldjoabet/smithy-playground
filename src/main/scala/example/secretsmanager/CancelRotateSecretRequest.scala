@@ -4,7 +4,7 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class CancelRotateSecretRequest(
-    secretId: java.lang.String
+    secretId: SecretIdType
 )
 
 object CancelRotateSecretRequest {

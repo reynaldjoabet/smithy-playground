@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   */
 final case class Get(
     key: Key,
-    tableName: java.lang.String,
-    projectionExpression: scala.Option[java.lang.String] = scala.None,
+    tableName: TableArn,
+    projectionExpression: scala.Option[ProjectionExpression] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None
 )
 

@@ -8,11 +8,11 @@ import smithy.scala.runtime as rt
   * address or phone number attribute.
   */
 final case class VerificationMessageTemplateType(
-    smsMessage: scala.Option[java.lang.String] = scala.None,
-    emailMessage: scala.Option[java.lang.String] = scala.None,
-    emailSubject: scala.Option[java.lang.String] = scala.None,
-    emailMessageByLink: scala.Option[java.lang.String] = scala.None,
-    emailSubjectByLink: scala.Option[java.lang.String] = scala.None,
+    smsMessage: scala.Option[SmsVerificationMessageType] = scala.None,
+    emailMessage: scala.Option[EmailVerificationMessageType] = scala.None,
+    emailSubject: scala.Option[EmailVerificationSubjectType] = scala.None,
+    emailMessageByLink: scala.Option[EmailVerificationMessageByLinkType] = scala.None,
+    emailSubjectByLink: scala.Option[EmailVerificationSubjectByLinkType] = scala.None,
     defaultEmailOption: scala.Option[DefaultEmailOptionType] = scala.None
 )
 

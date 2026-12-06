@@ -4,12 +4,12 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class ExecuteStatementInput(
-    statement: java.lang.String,
+    statement: PartiQLStatement,
     parameters: scala.Option[PreparedStatementParameters] = scala.None,
-    consistentRead: scala.Option[scala.Boolean] = scala.None,
-    nextToken: scala.Option[java.lang.String] = scala.None,
+    consistentRead: scala.Option[ConsistentRead] = scala.None,
+    nextToken: scala.Option[PartiQLNextToken] = scala.None,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
-    limit: scala.Option[scala.Int] = scala.None,
+    limit: scala.Option[PositiveIntegerObject] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =
       scala.None
 )

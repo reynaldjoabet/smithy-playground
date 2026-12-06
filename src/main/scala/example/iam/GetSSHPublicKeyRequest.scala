@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetSSHPublicKeyRequest(
-    userName: java.lang.String,
-    sshPublicKeyId: java.lang.String,
+    userName: userNameType,
+    sshPublicKeyId: publicKeyIdType,
     encoding: encodingType
 )
 

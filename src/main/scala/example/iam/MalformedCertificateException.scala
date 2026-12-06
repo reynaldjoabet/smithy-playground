@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the certificate was malformed or expired.
   */
 final case class MalformedCertificateException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[malformedCertificateMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "MalformedCertificateException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

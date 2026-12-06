@@ -4,9 +4,11 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateRoleRequest(
-    roleName: java.lang.String,
-    description: scala.Option[java.lang.String] = scala.None,
-    maxSessionDuration: scala.Option[scala.Int] = scala.None
+    roleName: roleNameType,
+    description: scala.Option[roleDescriptionType] = scala.None,
+    maxSessionDuration: scala.Option[roleMaxSessionDurationType] = scala.None,
+    maxSigninSessionDuration: scala.Option[maxSigninSessionDurationType] = scala.None,
+    resetMaxSigninSessionDuration: scala.Option[booleanObjectType] = scala.None
 )
 
 object UpdateRoleRequest {
@@ -18,7 +20,9 @@ object UpdateRoleRequest {
   )(
     rt.MemberDef("RoleName", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
     rt.MemberDef("Description", () => rt.Prelude.String, rt.Traits.empty),
-    rt.MemberDef("MaxSessionDuration", () => rt.Prelude.Integer, rt.Traits.empty)
+    rt.MemberDef("MaxSessionDuration", () => rt.Prelude.Integer, rt.Traits.empty),
+    rt.MemberDef("MaxSigninSessionDuration", () => rt.Prelude.Integer, rt.Traits.empty),
+    rt.MemberDef("ResetMaxSigninSessionDuration", () => rt.Prelude.Boolean, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[UpdateRoleRequest] =

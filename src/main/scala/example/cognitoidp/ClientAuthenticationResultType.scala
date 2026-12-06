@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The access token and its metadata from a machine-to-machine (M2M) client credentials grant.
   */
 final case class ClientAuthenticationResultType(
-    accessToken: scala.Option[java.lang.String] = scala.None,
+    accessToken: scala.Option[TokenModelType] = scala.None,
     expiresIn: scala.Int = 0,
     tokenType: scala.Option[java.lang.String] = scala.None
 )

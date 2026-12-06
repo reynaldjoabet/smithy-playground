@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class StreamingTraitsWithMediaTypeInputOutput(
     foo: scala.Option[java.lang.String] = scala.None,
-    blob: rt.Blob = rt.Blob.empty
+    blob: StreamingTextPlainBlob = StreamingTextPlainBlob(rt.Blob.empty)
 )
 
 object StreamingTraitsWithMediaTypeInputOutput {

@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class ListPoliciesGrantingServiceAccessRequest(
-    marker: scala.Option[java.lang.String] = scala.None,
-    arn: java.lang.String,
+    marker: scala.Option[markerType] = scala.None,
+    arn: arnType,
     serviceNamespaces: serviceNamespaceListType
 )
 

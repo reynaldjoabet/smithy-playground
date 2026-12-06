@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class EventFeedbackType(
     feedbackValue: FeedbackValueType,
     provider: java.lang.String,
-    feedbackDate: scala.Option[java.time.Instant] = scala.None
+    feedbackDate: scala.Option[DateType] = scala.None
 )
 
 object EventFeedbackType {

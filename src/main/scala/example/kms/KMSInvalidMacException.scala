@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the HMAC verification failed.
   */
 final case class KMSInvalidMacException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "KMSInvalidMacException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

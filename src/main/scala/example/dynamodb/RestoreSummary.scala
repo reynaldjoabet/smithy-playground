@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Contains details for the restore.
   */
 final case class RestoreSummary(
-    sourceBackupArn: scala.Option[java.lang.String] = scala.None,
-    sourceTableArn: scala.Option[java.lang.String] = scala.None,
-    restoreDateTime: java.time.Instant,
-    restoreInProgress: scala.Boolean
+    sourceBackupArn: scala.Option[BackupArn] = scala.None,
+    sourceTableArn: scala.Option[TableArn] = scala.None,
+    restoreDateTime: Date,
+    restoreInProgress: RestoreInProgress
 )
 
 object RestoreSummary {

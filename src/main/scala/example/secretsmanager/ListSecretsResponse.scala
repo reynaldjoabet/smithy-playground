@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListSecretsResponse(
     secretList: scala.Option[SecretListType] = scala.None,
-    nextToken: scala.Option[java.lang.String] = scala.None
+    nextToken: scala.Option[NextTokenType] = scala.None
 )
 
 object ListSecretsResponse {

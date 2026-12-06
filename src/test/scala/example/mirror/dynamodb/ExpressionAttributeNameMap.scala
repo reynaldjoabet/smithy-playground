@@ -3,7 +3,7 @@ package example.mirror.dynamodb
 
 import smithy.scala.runtime as rt
 
-type ExpressionAttributeNameMap = scala.collection.immutable.Map[java.lang.String, java.lang.String]
+type ExpressionAttributeNameMap = scala.collection.immutable.Map[java.lang.String, AttributeName]
 
 object ExpressionAttributeNameMap {
 

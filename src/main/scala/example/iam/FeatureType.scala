@@ -7,6 +7,7 @@ enum FeatureType(val value: java.lang.String) derives CanEqual {
 
   case ROOT_CREDENTIALS_MANAGEMENT extends FeatureType("RootCredentialsManagement")
   case ROOT_SESSIONS               extends FeatureType("RootSessions")
+  case ORGANIZATION_IAM_RESOURCES  extends FeatureType("OrganizationIamResources")
 
   /**
     * A value this client doesn't know (added to the model later).

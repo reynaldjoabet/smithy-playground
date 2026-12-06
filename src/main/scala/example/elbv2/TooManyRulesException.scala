@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * You've reached the limit on the number of rules per load balancer.
   */
 final case class TooManyRulesException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyRulesException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

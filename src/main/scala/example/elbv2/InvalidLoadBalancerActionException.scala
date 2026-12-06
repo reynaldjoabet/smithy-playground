@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The requested action is not valid.
   */
 final case class InvalidLoadBalancerActionException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidLoadBalancerActionException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

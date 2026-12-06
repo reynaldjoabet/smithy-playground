@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * operation.
   */
 final case class AccessDeniedException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "AccessDeniedException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

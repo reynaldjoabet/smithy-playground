@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GetPublicKeyResponse(
-    keyId: scala.Option[java.lang.String] = scala.None,
-    publicKey: scala.Option[rt.Blob] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
+    publicKey: scala.Option[PublicKeyType] = scala.None,
     customerMasterKeySpec: scala.Option[CustomerMasterKeySpec] = scala.None,
     keySpec: scala.Option[KeySpec] = scala.None,
     keyUsage: scala.Option[KeyUsageType] = scala.None,

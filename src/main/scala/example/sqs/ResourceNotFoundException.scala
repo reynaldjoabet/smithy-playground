@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * One or more specified resources don't exist.
   */
 final case class ResourceNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "ResourceNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

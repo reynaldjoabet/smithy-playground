@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateGroupRequest(
-    path: scala.Option[java.lang.String] = scala.None,
-    groupName: java.lang.String
+    path: scala.Option[pathType] = scala.None,
+    groupName: groupNameType
 )
 
 object CreateGroupRequest {

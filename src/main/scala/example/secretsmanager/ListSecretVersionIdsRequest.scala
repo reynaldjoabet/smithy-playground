@@ -4,9 +4,9 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class ListSecretVersionIdsRequest(
-    secretId: java.lang.String,
-    maxResults: scala.Option[scala.Int] = scala.None,
-    nextToken: scala.Option[java.lang.String] = scala.None,
+    secretId: SecretIdType,
+    maxResults: scala.Option[MaxResultsType] = scala.None,
+    nextToken: scala.Option[NextTokenType] = scala.None,
     includeDeprecated: scala.Option[scala.Boolean] = scala.None
 )
 

@@ -7,13 +7,13 @@ import smithy.scala.runtime as rt
   * The specified trust store has too many revocation entries.
   */
 final case class TooManyTrustStoreRevocationEntriesException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId(
         "com.amazonaws.elasticloadbalancingv2",
         "TooManyTrustStoreRevocationEntriesException"
       ),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

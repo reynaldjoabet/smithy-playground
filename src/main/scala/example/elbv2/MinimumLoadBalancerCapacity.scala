@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The minimum capacity for a load balancer.
   */
 final case class MinimumLoadBalancerCapacity(
-    capacityUnits: scala.Option[scala.Int] = scala.None
+    capacityUnits: scala.Option[CapacityUnits] = scala.None
 )
 
 object MinimumLoadBalancerCapacity {

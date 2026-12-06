@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Summary information about an export task.
   */
 final case class ExportSummary(
-    exportArn: scala.Option[java.lang.String] = scala.None,
+    exportArn: scala.Option[ExportArn] = scala.None,
     exportStatus: scala.Option[ExportStatus] = scala.None,
     exportType: scala.Option[ExportType] = scala.None
 )

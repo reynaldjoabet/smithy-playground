@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * or of user activity log export with threat protection.
   */
 final case class CloudWatchLogsConfigurationType(
-    logGroupArn: scala.Option[java.lang.String] = scala.None
+    logGroupArn: scala.Option[ArnType] = scala.None
 )
 
 object CloudWatchLogsConfigurationType {

@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type ListOfString = scala.collection.immutable.List[java.lang.String]
+type ListOfString = scala.collection.immutable.List[StringValue]
 
 object ListOfString {
 

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Specifies the action to remove a witness Region from a MRSC global table.
   */
 final case class DeleteGlobalTableWitnessGroupMemberAction(
-    regionName: java.lang.String
+    regionName: RegionName
 )
 
 object DeleteGlobalTableWitnessGroupMemberAction {

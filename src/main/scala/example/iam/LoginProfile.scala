@@ -7,9 +7,10 @@ import smithy.scala.runtime as rt
   * Contains the user name and password create date for a user.
   */
 final case class LoginProfile(
-    userName: java.lang.String,
-    createDate: java.time.Instant,
-    passwordResetRequired: scala.Boolean = false
+    userName: userNameType,
+    createDate: dateType,
+    passwordResetRequired: scala.Boolean = false,
+    maxSigninSessionDuration: scala.Option[maxSigninSessionDurationType] = scala.None
 )
 
 object LoginProfile {
@@ -21,7 +22,8 @@ object LoginProfile {
   )(
     rt.MemberDef("UserName", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
     rt.MemberDef("CreateDate", () => rt.Prelude.Timestamp, rt.Traits("smithy.api#required" -> "")),
-    rt.MemberDef("PasswordResetRequired", () => rt.Prelude.Boolean, rt.Traits.empty)
+    rt.MemberDef("PasswordResetRequired", () => rt.Prelude.Boolean, rt.Traits.empty),
+    rt.MemberDef("MaxSigninSessionDuration", () => rt.Prelude.Integer, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[LoginProfile] =

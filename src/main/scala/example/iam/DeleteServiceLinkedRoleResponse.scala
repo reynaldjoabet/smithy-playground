@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class DeleteServiceLinkedRoleResponse(
-    deletionTaskId: java.lang.String
+    deletionTaskId: DeletionTaskIdType
 )
 
 object DeleteServiceLinkedRoleResponse {

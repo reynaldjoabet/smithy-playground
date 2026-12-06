@@ -4,16 +4,16 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class CreateGrantRequest(
-    keyId: java.lang.String,
-    granteePrincipal: scala.Option[java.lang.String] = scala.None,
-    retiringPrincipal: scala.Option[java.lang.String] = scala.None,
+    keyId: KeyIdType,
+    granteePrincipal: scala.Option[PrincipalIdType] = scala.None,
+    retiringPrincipal: scala.Option[PrincipalIdType] = scala.None,
     operations: GrantOperationList,
     constraints: scala.Option[GrantConstraints] = scala.None,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
-    name: scala.Option[java.lang.String] = scala.None,
+    name: scala.Option[GrantNameType] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None,
-    granteeServicePrincipal: scala.Option[java.lang.String] = scala.None,
-    retiringServicePrincipal: scala.Option[java.lang.String] = scala.None
+    granteeServicePrincipal: scala.Option[ServicePrincipalType] = scala.None,
+    retiringServicePrincipal: scala.Option[ServicePrincipalType] = scala.None
 )
 
 object CreateGrantRequest {

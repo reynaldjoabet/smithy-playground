@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListQueuesRequest(
     queueNamePrefix: scala.Option[java.lang.String] = scala.None,
-    nextToken: scala.Option[java.lang.String] = scala.None,
+    nextToken: scala.Option[Token] = scala.None,
     maxResults: scala.Option[scala.Int] = scala.None
 )
 

@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * A PartiQL batch statement request.
   */
 final case class BatchStatementRequest(
-    statement: java.lang.String,
+    statement: PartiQLStatement,
     parameters: scala.Option[PreparedStatementParameters] = scala.None,
-    consistentRead: scala.Option[scala.Boolean] = scala.None,
+    consistentRead: scala.Option[ConsistentRead] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =
       scala.None
 )

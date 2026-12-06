@@ -4,9 +4,9 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class EncapsulateResponse(
-    keyId: scala.Option[java.lang.String] = scala.None,
-    sharedSecret: scala.Option[rt.Blob] = scala.None,
-    sharedSecretCiphertextBlob: scala.Option[rt.Blob] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
+    sharedSecret: scala.Option[PlaintextType] = scala.None,
+    sharedSecretCiphertextBlob: scala.Option[CiphertextType] = scala.None,
     encapsulationAlgorithm: scala.Option[EncapsulationAlgorithmSpec] = scala.None
 )
 

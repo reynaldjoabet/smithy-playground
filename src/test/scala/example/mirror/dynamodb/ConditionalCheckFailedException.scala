@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * A condition specified in the operation failed to be evaluated.
   */
 final case class ConditionalCheckFailedException(
-    message: scala.Option[java.lang.String] = scala.None,
+    message: scala.Option[ErrorMessage] = scala.None,
     item: scala.Option[AttributeMap] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "ConditionalCheckFailedException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

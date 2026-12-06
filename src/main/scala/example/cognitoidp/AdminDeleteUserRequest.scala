@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to delete a user as an administrator.
   */
 final case class AdminDeleteUserRequest(
-    userPoolId: java.lang.String,
-    username: java.lang.String
+    userPoolId: UserPoolIdType,
+    username: UsernameType
 )
 
 object AdminDeleteUserRequest {

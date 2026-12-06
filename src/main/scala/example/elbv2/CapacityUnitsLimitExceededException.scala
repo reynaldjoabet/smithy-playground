@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * You've exceeded the capacity units limit.
   */
 final case class CapacityUnitsLimitExceededException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "CapacityUnitsLimitExceededException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

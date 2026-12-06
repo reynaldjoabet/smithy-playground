@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class DescribeCustomKeyStoresRequest(
-    customKeyStoreId: scala.Option[java.lang.String] = scala.None,
-    customKeyStoreName: scala.Option[java.lang.String] = scala.None,
-    limit: scala.Option[scala.Int] = scala.None,
-    marker: scala.Option[java.lang.String] = scala.None
+    customKeyStoreId: scala.Option[CustomKeyStoreIdType] = scala.None,
+    customKeyStoreName: scala.Option[CustomKeyStoreNameType] = scala.None,
+    limit: scala.Option[LimitType] = scala.None,
+    marker: scala.Option[MarkerType] = scala.None
 )
 
 object DescribeCustomKeyStoresRequest {

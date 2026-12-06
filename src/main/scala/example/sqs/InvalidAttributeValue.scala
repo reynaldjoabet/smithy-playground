@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * A queue attribute value is invalid.
   */
 final case class InvalidAttributeValue(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "InvalidAttributeValue"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to delete user attributes as an administrator.
   */
 final case class AdminDeleteUserAttributesRequest(
-    userPoolId: java.lang.String,
-    username: java.lang.String,
+    userPoolId: UserPoolIdType,
+    username: UsernameType,
     userAttributeNames: AttributeNameListType
 )
 

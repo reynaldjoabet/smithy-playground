@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class ListUserSessionsRequest(
-    accessToken: java.lang.String,
-    nextToken: scala.Option[java.lang.String] = scala.None
+    accessToken: TokenModelType,
+    nextToken: scala.Option[PaginationKey] = scala.None
 )
 
 object ListUserSessionsRequest {

@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class UpdateUserPoolReplicaRequest(
-    userPoolId: java.lang.String,
-    regionName: java.lang.String,
+    userPoolId: UserPoolIdType,
+    regionName: RegionNameType,
     status: UpdateReplicaStatusType
 )
 

@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * certificate than the original cluster.
   */
 final case class CloudHsmClusterNotRelatedException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "CloudHsmClusterNotRelatedException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

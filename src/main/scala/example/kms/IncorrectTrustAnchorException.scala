@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * CloudHSM key store is not the trust anchor certificate for the specified CloudHSM cluster.
   */
 final case class IncorrectTrustAnchorException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "IncorrectTrustAnchorException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

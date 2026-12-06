@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * An element in the search schema of a vector index.
   */
 final case class SearchSchemaElement(
-    attributeName: java.lang.String,
+    attributeName: AttributeName,
     searchSchemaElementType: SearchSchemaElementType
 )
 

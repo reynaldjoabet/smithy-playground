@@ -3,7 +3,7 @@ package example.mirror.dynamodb
 
 import smithy.scala.runtime as rt
 
-type ContributorInsightsRuleList = scala.collection.immutable.List[java.lang.String]
+type ContributorInsightsRuleList = scala.collection.immutable.List[ContributorInsightsRule]
 
 object ContributorInsightsRuleList {
 

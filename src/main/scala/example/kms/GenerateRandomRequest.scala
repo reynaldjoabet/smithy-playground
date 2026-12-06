@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GenerateRandomRequest(
-    numberOfBytes: scala.Option[scala.Int] = scala.None,
-    customKeyStoreId: scala.Option[java.lang.String] = scala.None,
+    numberOfBytes: scala.Option[NumberOfBytesType] = scala.None,
+    customKeyStoreId: scala.Option[CustomKeyStoreIdType] = scala.None,
     recipient: scala.Option[RecipientInfo] = scala.None
 )
 

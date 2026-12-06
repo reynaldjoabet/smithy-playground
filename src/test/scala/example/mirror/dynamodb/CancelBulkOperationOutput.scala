@@ -4,7 +4,7 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class CancelBulkOperationOutput(
-    bulkOperationArn: java.lang.String,
+    bulkOperationArn: BulkOperationArn,
     bulkOperationStatus: BulkOperationStatus
 )
 

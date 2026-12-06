@@ -4,12 +4,12 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ListGrantsRequest(
-    limit: scala.Option[scala.Int] = scala.None,
-    marker: scala.Option[java.lang.String] = scala.None,
-    keyId: java.lang.String,
-    grantId: scala.Option[java.lang.String] = scala.None,
-    granteePrincipal: scala.Option[java.lang.String] = scala.None,
-    granteeServicePrincipal: scala.Option[java.lang.String] = scala.None
+    limit: scala.Option[LimitType] = scala.None,
+    marker: scala.Option[MarkerType] = scala.None,
+    keyId: KeyIdType,
+    grantId: scala.Option[GrantIdType] = scala.None,
+    granteePrincipal: scala.Option[PrincipalIdType] = scala.None,
+    granteeServicePrincipal: scala.Option[ServicePrincipalType] = scala.None
 )
 
 object ListGrantsRequest {

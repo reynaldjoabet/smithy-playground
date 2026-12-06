@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * A structure that contains details about a resource policy attached to a secret.
   */
 final case class ResourcePolicySummary(
-    policyName: scala.Option[java.lang.String] = scala.None
+    policyName: scala.Option[ResourcePolicyNameType] = scala.None
 )
 
 object ResourcePolicySummary {

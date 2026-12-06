@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Contains details of a table archival operation.
   */
 final case class ArchivalSummary(
-    archivalDateTime: scala.Option[java.time.Instant] = scala.None,
-    archivalReason: scala.Option[java.lang.String] = scala.None,
-    archivalBackupArn: scala.Option[java.lang.String] = scala.None
+    archivalDateTime: scala.Option[Date] = scala.None,
+    archivalReason: scala.Option[ArchivalReason] = scala.None,
+    archivalBackupArn: scala.Option[BackupArn] = scala.None
 )
 
 object ArchivalSummary {

@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class VerifySoftwareTokenRequest(
-    accessToken: scala.Option[java.lang.String] = scala.None,
-    session: scala.Option[java.lang.String] = scala.None,
-    userCode: java.lang.String,
+    accessToken: scala.Option[TokenModelType] = scala.None,
+    session: scala.Option[SessionType] = scala.None,
+    userCode: SoftwareTokenMFAUserCodeType,
     friendlyDeviceName: scala.Option[java.lang.String] = scala.None
 )
 

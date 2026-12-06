@@ -9,8 +9,8 @@ import smithy.scala.runtime as rt
   */
 final case class ConditionCheck(
     key: Key,
-    tableName: java.lang.String,
-    conditionExpression: java.lang.String,
+    tableName: TableArn,
+    conditionExpression: ConditionExpression,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =

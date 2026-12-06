@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Represents the properties of a global secondary index.
   */
 final case class GlobalSecondaryIndexDescription(
-    indexName: scala.Option[java.lang.String] = scala.None,
+    indexName: scala.Option[IndexName] = scala.None,
     keySchema: scala.Option[KeySchema] = scala.None,
     projection: scala.Option[Projection] = scala.None,
     indexStatus: scala.Option[IndexStatus] = scala.None,
-    backfilling: scala.Option[scala.Boolean] = scala.None,
+    backfilling: scala.Option[Backfilling] = scala.None,
     provisionedThroughput: scala.Option[ProvisionedThroughputDescription] = scala.None,
     indexSizeBytes: scala.Option[scala.Long] = scala.None,
     itemCount: scala.Option[scala.Long] = scala.None,

@@ -8,13 +8,13 @@ import smithy.scala.runtime as rt
   * with the password-history policy.
   */
 final case class PasswordHistoryPolicyViolationException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId(
         "com.amazonaws.cognitoidentityprovider",
         "PasswordHistoryPolicyViolationException"
       ),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

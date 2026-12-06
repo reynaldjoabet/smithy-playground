@@ -3,7 +3,7 @@ package example.sqs
 
 import smithy.scala.runtime as rt
 
-type MessageAttributeNameList = scala.collection.immutable.List[java.lang.String]
+type MessageAttributeNameList = scala.collection.immutable.List[MessageAttributeName]
 
 object MessageAttributeNameList {
 

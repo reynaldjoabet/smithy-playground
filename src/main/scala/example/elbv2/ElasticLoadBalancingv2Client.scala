@@ -313,7 +313,7 @@ trait ElasticLoadBalancingv2Client {
   def describeAccountLimitsPaginator(
       input: DescribeAccountLimitsInput
   ): scala.collection.Iterator[DescribeAccountLimitsOutput] =
-    rt.Paginator.pages[DescribeAccountLimitsInput, DescribeAccountLimitsOutput, java.lang.String](
+    rt.Paginator.pages[DescribeAccountLimitsInput, DescribeAccountLimitsOutput, Marker](
       input,
       in => describeAccountLimits(in),
       out => out.nextMarker,
@@ -327,16 +327,13 @@ trait ElasticLoadBalancingv2Client {
   def describeListenerCertificatesPaginator(
       input: DescribeListenerCertificatesInput
   ): scala.collection.Iterator[DescribeListenerCertificatesOutput] =
-    rt.Paginator.pages[
-      DescribeListenerCertificatesInput,
-      DescribeListenerCertificatesOutput,
-      java.lang.String
-    ](
-      input,
-      in => describeListenerCertificates(in),
-      out => out.nextMarker,
-      (in, t) => in.copy(marker = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[DescribeListenerCertificatesInput, DescribeListenerCertificatesOutput, Marker](
+        input,
+        in => describeListenerCertificates(in),
+        out => out.nextMarker,
+        (in, t) => in.copy(marker = scala.Some(t))
+      )
 
   /**
     * Describes the specified listeners or the listeners for the specified Application Load
@@ -345,7 +342,7 @@ trait ElasticLoadBalancingv2Client {
   def describeListenersPaginator(
       input: DescribeListenersInput
   ): scala.collection.Iterator[DescribeListenersOutput] =
-    rt.Paginator.pages[DescribeListenersInput, DescribeListenersOutput, java.lang.String](
+    rt.Paginator.pages[DescribeListenersInput, DescribeListenersOutput, Marker](
       input,
       in => describeListeners(in),
       out => out.nextMarker,
@@ -358,7 +355,7 @@ trait ElasticLoadBalancingv2Client {
   def describeLoadBalancersPaginator(
       input: DescribeLoadBalancersInput
   ): scala.collection.Iterator[DescribeLoadBalancersOutput] =
-    rt.Paginator.pages[DescribeLoadBalancersInput, DescribeLoadBalancersOutput, java.lang.String](
+    rt.Paginator.pages[DescribeLoadBalancersInput, DescribeLoadBalancersOutput, Marker](
       input,
       in => describeLoadBalancers(in),
       out => out.nextMarker,
@@ -371,7 +368,7 @@ trait ElasticLoadBalancingv2Client {
   def describeRulesPaginator(
       input: DescribeRulesInput
   ): scala.collection.Iterator[DescribeRulesOutput] =
-    rt.Paginator.pages[DescribeRulesInput, DescribeRulesOutput, java.lang.String](
+    rt.Paginator.pages[DescribeRulesInput, DescribeRulesOutput, Marker](
       input,
       in => describeRules(in),
       out => out.nextMarker,
@@ -384,7 +381,7 @@ trait ElasticLoadBalancingv2Client {
   def describeTargetGroupsPaginator(
       input: DescribeTargetGroupsInput
   ): scala.collection.Iterator[DescribeTargetGroupsOutput] =
-    rt.Paginator.pages[DescribeTargetGroupsInput, DescribeTargetGroupsOutput, java.lang.String](
+    rt.Paginator.pages[DescribeTargetGroupsInput, DescribeTargetGroupsOutput, Marker](
       input,
       in => describeTargetGroups(in),
       out => out.nextMarker,
@@ -397,16 +394,13 @@ trait ElasticLoadBalancingv2Client {
   def describeTrustStoreAssociationsPaginator(
       input: DescribeTrustStoreAssociationsInput
   ): scala.collection.Iterator[DescribeTrustStoreAssociationsOutput] =
-    rt.Paginator.pages[
-      DescribeTrustStoreAssociationsInput,
-      DescribeTrustStoreAssociationsOutput,
-      java.lang.String
-    ](
-      input,
-      in => describeTrustStoreAssociations(in),
-      out => out.nextMarker,
-      (in, t) => in.copy(marker = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[DescribeTrustStoreAssociationsInput, DescribeTrustStoreAssociationsOutput, Marker](
+        input,
+        in => describeTrustStoreAssociations(in),
+        out => out.nextMarker,
+        (in, t) => in.copy(marker = scala.Some(t))
+      )
 
   /**
     * Describes the revocation files in use by the specified trust store or revocation files.
@@ -414,16 +408,13 @@ trait ElasticLoadBalancingv2Client {
   def describeTrustStoreRevocationsPaginator(
       input: DescribeTrustStoreRevocationsInput
   ): scala.collection.Iterator[DescribeTrustStoreRevocationsOutput] =
-    rt.Paginator.pages[
-      DescribeTrustStoreRevocationsInput,
-      DescribeTrustStoreRevocationsOutput,
-      java.lang.String
-    ](
-      input,
-      in => describeTrustStoreRevocations(in),
-      out => out.nextMarker,
-      (in, t) => in.copy(marker = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[DescribeTrustStoreRevocationsInput, DescribeTrustStoreRevocationsOutput, Marker](
+        input,
+        in => describeTrustStoreRevocations(in),
+        out => out.nextMarker,
+        (in, t) => in.copy(marker = scala.Some(t))
+      )
 
   /**
     * Describes all trust stores for the specified account.
@@ -431,7 +422,7 @@ trait ElasticLoadBalancingv2Client {
   def describeTrustStoresPaginator(
       input: DescribeTrustStoresInput
   ): scala.collection.Iterator[DescribeTrustStoresOutput] =
-    rt.Paginator.pages[DescribeTrustStoresInput, DescribeTrustStoresOutput, java.lang.String](
+    rt.Paginator.pages[DescribeTrustStoresInput, DescribeTrustStoresOutput, Marker](
       input,
       in => describeTrustStores(in),
       out => out.nextMarker,

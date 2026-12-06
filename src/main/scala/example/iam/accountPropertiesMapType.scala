@@ -3,7 +3,8 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type accountPropertiesMapType = scala.collection.immutable.Map[java.lang.String, java.lang.String]
+type accountPropertiesMapType =
+  scala.collection.immutable.Map[java.lang.String, accountPropertyValueType]
 
 object accountPropertiesMapType {
 

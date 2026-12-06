@@ -7,14 +7,14 @@ import smithy.scala.runtime as rt
   * Each entry contains information about one of the key materials associated with a KMS key.
   */
 final case class RotationsListEntry(
-    keyId: scala.Option[java.lang.String] = scala.None,
-    keyMaterialId: scala.Option[java.lang.String] = scala.None,
-    keyMaterialDescription: scala.Option[java.lang.String] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
+    keyMaterialId: scala.Option[BackingKeyIdType] = scala.None,
+    keyMaterialDescription: scala.Option[KeyMaterialDescriptionType] = scala.None,
     importState: scala.Option[ImportState] = scala.None,
     keyMaterialState: scala.Option[KeyMaterialState] = scala.None,
     expirationModel: scala.Option[ExpirationModelType] = scala.None,
-    validTo: scala.Option[java.time.Instant] = scala.None,
-    rotationDate: scala.Option[java.time.Instant] = scala.None,
+    validTo: scala.Option[DateType] = scala.None,
+    rotationDate: scala.Option[DateType] = scala.None,
     rotationType: scala.Option[RotationType] = scala.None
 )
 

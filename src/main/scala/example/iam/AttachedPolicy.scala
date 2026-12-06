@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains information about an attached policy.
   */
 final case class AttachedPolicy(
-    policyName: scala.Option[java.lang.String] = scala.None,
-    policyArn: scala.Option[java.lang.String] = scala.None
+    policyName: scala.Option[policyNameType] = scala.None,
+    policyArn: scala.Option[arnType] = scala.None
 )
 
 object AttachedPolicy {

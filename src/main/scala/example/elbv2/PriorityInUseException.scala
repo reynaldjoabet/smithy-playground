@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified priority is in use.
   */
 final case class PriorityInUseException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "PriorityInUseException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

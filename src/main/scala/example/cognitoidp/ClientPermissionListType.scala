@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type ClientPermissionListType = scala.collection.immutable.List[java.lang.String]
+type ClientPermissionListType = scala.collection.immutable.List[ClientPermissionType]
 
 object ClientPermissionListType {
 

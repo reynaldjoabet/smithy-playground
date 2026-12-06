@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type Subnets = scala.collection.immutable.List[java.lang.String]
+type Subnets = scala.collection.immutable.List[SubnetId]
 
 object Subnets {
 

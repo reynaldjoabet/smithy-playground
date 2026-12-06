@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the response from the server for the registration confirmation.
   */
 final case class ConfirmSignUpResponse(
-    session: scala.Option[java.lang.String] = scala.None
+    session: scala.Option[SessionType] = scala.None
 )
 
 object ConfirmSignUpResponse {

@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class CreateLoadBalancerInput(
-    name: scala.Option[java.lang.String] = scala.None,
+    name: scala.Option[LoadBalancerName] = scala.None,
     subnets: scala.Option[Subnets] = scala.None,
     subnetMappings: scala.Option[SubnetMappings] = scala.None,
     securityGroups: scala.Option[SecurityGroups] = scala.None,
@@ -12,7 +12,7 @@ final case class CreateLoadBalancerInput(
     tags: scala.Option[TagList] = scala.None,
     `type`: scala.Option[LoadBalancerTypeEnum] = scala.None,
     ipAddressType: scala.Option[IpAddressType] = scala.None,
-    customerOwnedIpv4Pool: scala.Option[java.lang.String] = scala.None,
+    customerOwnedIpv4Pool: scala.Option[CustomerOwnedIpv4Pool] = scala.None,
     enablePrefixForIpv6SourceNat: scala.Option[EnablePrefixForIpv6SourceNatEnum] = scala.None,
     ipamPools: scala.Option[IpamPools] = scala.None
 )

@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * The description of the warm throughput value on a global secondary index.
   */
 final case class GlobalSecondaryIndexWarmThroughputDescription(
-    readUnitsPerSecond: scala.Option[scala.Long] = scala.None,
-    writeUnitsPerSecond: scala.Option[scala.Long] = scala.None,
+    readUnitsPerSecond: scala.Option[PositiveLongObject] = scala.None,
+    writeUnitsPerSecond: scala.Option[PositiveLongObject] = scala.None,
     status: scala.Option[IndexStatus] = scala.None
 )
 

@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Contains information about an MFA device.
   */
 final case class MFADevice(
-    userName: java.lang.String,
-    serialNumber: java.lang.String,
-    enableDate: java.time.Instant
+    userName: userNameType,
+    serialNumber: serialNumberType,
+    enableDate: dateType
 )
 
 object MFADevice {

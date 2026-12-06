@@ -8,11 +8,11 @@ import smithy.scala.runtime as rt
   * attribute, dimensions, distance function, search schema, and projection.
   */
 final case class VectorIndex(
-    indexName: java.lang.String,
+    indexName: IndexName,
     vectorAttribute: VectorAttributeDefinition,
     searchSchema: scala.Option[SearchSchema] = scala.None,
     projection: Projection,
-    dimensions: scala.Long,
+    dimensions: PositiveLongObject,
     distanceFunction: VectorDistanceFunction
 )
 

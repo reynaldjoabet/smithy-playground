@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * The details of a resource server configuration and associated custom scopes in a user pool.
   */
 final case class ResourceServerType(
-    userPoolId: scala.Option[java.lang.String] = scala.None,
-    identifier: scala.Option[java.lang.String] = scala.None,
-    name: scala.Option[java.lang.String] = scala.None,
+    userPoolId: scala.Option[UserPoolIdType] = scala.None,
+    identifier: scala.Option[ResourceServerIdentifierType] = scala.None,
+    name: scala.Option[ResourceServerNameType] = scala.None,
     scopes: scala.Option[ResourceServerScopeListType] = scala.None,
     managedBy: scala.Option[ResourceServerManagedByType] = scala.None
 )

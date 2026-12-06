@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown when user pool add-ons aren't enabled.
   */
 final case class UserPoolAddOnNotEnabledException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UserPoolAddOnNotEnabledException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

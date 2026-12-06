@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class DeleteUserPoolDomainRequest(
-    domain: java.lang.String,
-    userPoolId: java.lang.String
+    domain: DomainType,
+    userPoolId: UserPoolIdType
 )
 
 object DeleteUserPoolDomainRequest {

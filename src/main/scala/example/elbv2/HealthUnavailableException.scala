@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The health of the specified targets could not be retrieved due to an internal error.
   */
 final case class HealthUnavailableException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "HealthUnavailableException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "server"
     )
 

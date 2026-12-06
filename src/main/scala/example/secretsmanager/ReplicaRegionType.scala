@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * A custom type that specifies a Region and the KmsKeyId for a replica secret.
   */
 final case class ReplicaRegionType(
-    region: scala.Option[java.lang.String] = scala.None,
-    kmsKeyId: scala.Option[java.lang.String] = scala.None
+    region: scala.Option[RegionType] = scala.None,
+    kmsKeyId: scala.Option[KmsKeyIdType] = scala.None
 )
 
 object ReplicaRegionType {

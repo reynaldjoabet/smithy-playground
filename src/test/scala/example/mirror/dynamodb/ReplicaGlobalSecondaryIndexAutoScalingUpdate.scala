@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * modified.
   */
 final case class ReplicaGlobalSecondaryIndexAutoScalingUpdate(
-    indexName: scala.Option[java.lang.String] = scala.None,
+    indexName: scala.Option[IndexName] = scala.None,
     provisionedReadCapacityAutoScalingUpdate: scala.Option[AutoScalingSettingsUpdate] = scala.None
 )
 

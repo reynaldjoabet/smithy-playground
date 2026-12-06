@@ -4,7 +4,7 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class DescribeBulkOperationInput(
-    bulkOperationArn: java.lang.String
+    bulkOperationArn: BulkOperationArn
 )
 
 object DescribeBulkOperationInput {

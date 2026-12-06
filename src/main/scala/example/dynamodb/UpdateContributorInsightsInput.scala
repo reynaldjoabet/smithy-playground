@@ -4,8 +4,8 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class UpdateContributorInsightsInput(
-    tableName: java.lang.String,
-    indexName: scala.Option[java.lang.String] = scala.None,
+    tableName: TableArn,
+    indexName: scala.Option[IndexName] = scala.None,
     contributorInsightsAction: ContributorInsightsAction,
     contributorInsightsMode: scala.Option[ContributorInsightsMode] = scala.None
 )

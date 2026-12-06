@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The details of a user pool identity provider (IdP), including name and type.
   */
 final case class ProviderDescription(
-    providerName: scala.Option[java.lang.String] = scala.None,
+    providerName: scala.Option[ProviderNameType] = scala.None,
     providerType: scala.Option[IdentityProviderTypeType] = scala.None,
-    lastModifiedDate: scala.Option[java.time.Instant] = scala.None,
-    creationDate: scala.Option[java.time.Instant] = scala.None
+    lastModifiedDate: scala.Option[DateType] = scala.None,
+    creationDate: scala.Option[DateType] = scala.None
 )
 
 object ProviderDescription {

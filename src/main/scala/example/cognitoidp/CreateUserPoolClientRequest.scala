@@ -7,13 +7,13 @@ import smithy.scala.runtime as rt
   * Represents the request to create a user pool client.
   */
 final case class CreateUserPoolClientRequest(
-    userPoolId: java.lang.String,
-    clientName: java.lang.String,
-    generateSecret: scala.Option[scala.Boolean] = scala.None,
-    clientSecret: scala.Option[java.lang.String] = scala.None,
-    refreshTokenValidity: scala.Option[scala.Int] = scala.None,
-    accessTokenValidity: scala.Option[scala.Int] = scala.None,
-    idTokenValidity: scala.Option[scala.Int] = scala.None,
+    userPoolId: UserPoolIdType,
+    clientName: ClientNameType,
+    generateSecret: scala.Option[GenerateSecret] = scala.None,
+    clientSecret: scala.Option[ClientSecretType] = scala.None,
+    refreshTokenValidity: scala.Option[RefreshTokenValidityType] = scala.None,
+    accessTokenValidity: scala.Option[AccessTokenValidityType] = scala.None,
+    idTokenValidity: scala.Option[IdTokenValidityType] = scala.None,
     tokenValidityUnits: scala.Option[TokenValidityUnitsType] = scala.None,
     readAttributes: scala.Option[ClientPermissionListType] = scala.None,
     writeAttributes: scala.Option[ClientPermissionListType] = scala.None,
@@ -21,16 +21,17 @@ final case class CreateUserPoolClientRequest(
     supportedIdentityProviders: scala.Option[SupportedIdentityProvidersListType] = scala.None,
     callbackURLs: scala.Option[CallbackURLsListType] = scala.None,
     logoutURLs: scala.Option[LogoutURLsListType] = scala.None,
-    defaultRedirectURI: scala.Option[java.lang.String] = scala.None,
+    defaultRedirectURI: scala.Option[RedirectUrlType] = scala.None,
     allowedOAuthFlows: scala.Option[OAuthFlowsType] = scala.None,
     allowedOAuthScopes: scala.Option[ScopeListType] = scala.None,
     allowedOAuthFlowsUserPoolClient: scala.Option[scala.Boolean] = scala.None,
     analyticsConfiguration: scala.Option[AnalyticsConfigurationType] = scala.None,
     preventUserExistenceErrors: scala.Option[PreventUserExistenceErrorTypes] = scala.None,
-    enableTokenRevocation: scala.Option[scala.Boolean] = scala.None,
-    enablePropagateAdditionalUserContextData: scala.Option[scala.Boolean] = scala.None,
-    authSessionValidity: scala.Option[scala.Int] = scala.None,
-    refreshTokenRotation: scala.Option[RefreshTokenRotationType] = scala.None
+    enableTokenRevocation: scala.Option[WrappedBooleanType] = scala.None,
+    enablePropagateAdditionalUserContextData: scala.Option[WrappedBooleanType] = scala.None,
+    authSessionValidity: scala.Option[AuthSessionValidityType] = scala.None,
+    refreshTokenRotation: scala.Option[RefreshTokenRotationType] = scala.None,
+    publishSecretsInAWSSecretsManager: scala.Option[WrappedBooleanType] = scala.None
 )
 
 object CreateUserPoolClientRequest {
@@ -79,7 +80,8 @@ object CreateUserPoolClientRequest {
       rt.Traits.empty
     ),
     rt.MemberDef("AuthSessionValidity", () => rt.Prelude.Integer, rt.Traits.empty),
-    rt.MemberDef("RefreshTokenRotation", () => RefreshTokenRotationType.schema, rt.Traits.empty)
+    rt.MemberDef("RefreshTokenRotation", () => RefreshTokenRotationType.schema, rt.Traits.empty),
+    rt.MemberDef("PublishSecretsInAWSSecretsManager", () => rt.Prelude.Boolean, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[CreateUserPoolClientRequest] =

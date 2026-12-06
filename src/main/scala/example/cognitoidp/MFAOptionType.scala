@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class MFAOptionType(
     deliveryMedium: scala.Option[DeliveryMediumType] = scala.None,
-    attributeName: scala.Option[java.lang.String] = scala.None
+    attributeName: scala.Option[AttributeNameType] = scala.None
 )
 
 object MFAOptionType {

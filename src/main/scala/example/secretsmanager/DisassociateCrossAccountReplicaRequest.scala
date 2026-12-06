@@ -4,8 +4,8 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class DisassociateCrossAccountReplicaRequest(
-    secretId: java.lang.String,
-    crossAccountReplicaARN: java.lang.String
+    secretId: SecretIdType,
+    crossAccountReplicaARN: SecretARNType
 )
 
 object DisassociateCrossAccountReplicaRequest {

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified Availability Zone is not supported.
   */
 final case class AvailabilityZoneNotSupportedException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "AvailabilityZoneNotSupportedException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

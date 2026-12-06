@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified replica is already part of the global table.
   */
 final case class ReplicaAlreadyExistsException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "ReplicaAlreadyExistsException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

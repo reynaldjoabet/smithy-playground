@@ -8,9 +8,9 @@ final case class TimestampFormatHeadersIO(
     memberHttpDate: scala.Option[java.time.Instant] = scala.None,
     memberDateTime: scala.Option[java.time.Instant] = scala.None,
     defaultFormat: scala.Option[java.time.Instant] = scala.None,
-    targetEpochSeconds: scala.Option[java.time.Instant] = scala.None,
-    targetHttpDate: scala.Option[java.time.Instant] = scala.None,
-    targetDateTime: scala.Option[java.time.Instant] = scala.None
+    targetEpochSeconds: scala.Option[EpochSeconds] = scala.None,
+    targetHttpDate: scala.Option[HttpDate] = scala.None,
+    targetDateTime: scala.Option[DateTime] = scala.None
 )
 
 object TimestampFormatHeadersIO {

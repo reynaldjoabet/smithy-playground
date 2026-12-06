@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Specifies the action to add a new witness Region to a MRSC global table.
   */
 final case class CreateGlobalTableWitnessGroupMemberAction(
-    regionName: java.lang.String
+    regionName: RegionName
 )
 
 object CreateGlobalTableWitnessGroupMemberAction {

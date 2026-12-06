@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents a replica to be added.
   */
 final case class CreateReplicaAction(
-    regionName: java.lang.String
+    regionName: RegionName
 )
 
 object CreateReplicaAction {

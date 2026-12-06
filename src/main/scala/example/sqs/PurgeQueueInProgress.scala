@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * seconds (the time it can take to delete the messages in the queue).
   */
 final case class PurgeQueueInProgress(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "PurgeQueueInProgress"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

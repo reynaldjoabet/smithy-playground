@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class DecapsulateRequest(
-    keyId: java.lang.String,
-    sharedSecretCiphertextBlob: rt.Blob,
+    keyId: KeyIdType,
+    sharedSecretCiphertextBlob: CiphertextType,
     encapsulationAlgorithm: EncapsulationAlgorithmSpec,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The operation conflicts with the resource's availability.
   */
 final case class ResourceInUseException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "ResourceInUseException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class ListUserPoolReplicasRequest(
-    userPoolId: java.lang.String,
-    nextToken: scala.Option[java.lang.String] = scala.None
+    userPoolId: UserPoolIdType,
+    nextToken: scala.Option[PaginationKeyType] = scala.None
 )
 
 object ListUserPoolReplicasRequest {

@@ -4,14 +4,14 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class GetRandomPasswordRequest(
-    passwordLength: scala.Option[scala.Long] = scala.None,
-    excludeCharacters: scala.Option[java.lang.String] = scala.None,
-    excludeNumbers: scala.Option[scala.Boolean] = scala.None,
-    excludePunctuation: scala.Option[scala.Boolean] = scala.None,
-    excludeUppercase: scala.Option[scala.Boolean] = scala.None,
-    excludeLowercase: scala.Option[scala.Boolean] = scala.None,
-    includeSpace: scala.Option[scala.Boolean] = scala.None,
-    requireEachIncludedType: scala.Option[scala.Boolean] = scala.None
+    passwordLength: scala.Option[PasswordLengthType] = scala.None,
+    excludeCharacters: scala.Option[ExcludeCharactersType] = scala.None,
+    excludeNumbers: scala.Option[ExcludeNumbersType] = scala.None,
+    excludePunctuation: scala.Option[ExcludePunctuationType] = scala.None,
+    excludeUppercase: scala.Option[ExcludeUppercaseType] = scala.None,
+    excludeLowercase: scala.Option[ExcludeLowercaseType] = scala.None,
+    includeSpace: scala.Option[IncludeSpaceType] = scala.None,
+    requireEachIncludedType: scala.Option[RequireEachIncludedTypeType] = scala.None
 )
 
 object GetRandomPasswordRequest {

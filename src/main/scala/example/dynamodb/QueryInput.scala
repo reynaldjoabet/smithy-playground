@@ -7,21 +7,21 @@ import smithy.scala.runtime as rt
   * Represents the input of a Query operation.
   */
 final case class QueryInput(
-    tableName: java.lang.String,
-    indexName: scala.Option[java.lang.String] = scala.None,
+    tableName: TableArn,
+    indexName: scala.Option[IndexName] = scala.None,
     select: scala.Option[Select] = scala.None,
     attributesToGet: scala.Option[AttributeNameList] = scala.None,
-    limit: scala.Option[scala.Int] = scala.None,
-    consistentRead: scala.Option[scala.Boolean] = scala.None,
+    limit: scala.Option[PositiveIntegerObject] = scala.None,
+    consistentRead: scala.Option[ConsistentRead] = scala.None,
     keyConditions: scala.Option[KeyConditions] = scala.None,
     queryFilter: scala.Option[FilterConditionMap] = scala.None,
     conditionalOperator: scala.Option[ConditionalOperator] = scala.None,
     scanIndexForward: scala.Option[scala.Boolean] = scala.None,
     exclusiveStartKey: scala.Option[Key] = scala.None,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
-    projectionExpression: scala.Option[java.lang.String] = scala.None,
-    filterExpression: scala.Option[java.lang.String] = scala.None,
-    keyConditionExpression: scala.Option[java.lang.String] = scala.None,
+    projectionExpression: scala.Option[ProjectionExpression] = scala.None,
+    filterExpression: scala.Option[ConditionExpression] = scala.None,
+    keyConditionExpression: scala.Option[KeyExpression] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None
 )

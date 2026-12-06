@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * current user pool configuration.
   */
 final case class OperationNotEnabledException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "OperationNotEnabledException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

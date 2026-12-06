@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * Services account.
   */
 final case class FeatureEnabledException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[FeatureEnabledMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "FeatureEnabledException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

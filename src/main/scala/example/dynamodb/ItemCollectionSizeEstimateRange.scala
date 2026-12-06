@@ -3,7 +3,8 @@ package example.dynamodb
 
 import smithy.scala.runtime as rt
 
-type ItemCollectionSizeEstimateRange = scala.collection.immutable.List[scala.Double]
+type ItemCollectionSizeEstimateRange =
+  scala.collection.immutable.List[ItemCollectionSizeEstimateBound]
 
 object ItemCollectionSizeEstimateRange {
 

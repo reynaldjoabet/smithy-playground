@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Exception that is thrown when an unsupported token is passed to an operation.
   */
 final case class UnsupportedTokenTypeException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UnsupportedTokenTypeException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

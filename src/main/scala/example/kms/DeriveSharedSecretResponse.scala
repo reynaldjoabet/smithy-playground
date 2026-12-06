@@ -4,9 +4,9 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class DeriveSharedSecretResponse(
-    keyId: scala.Option[java.lang.String] = scala.None,
-    sharedSecret: scala.Option[rt.Blob] = scala.None,
-    ciphertextForRecipient: scala.Option[rt.Blob] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
+    sharedSecret: scala.Option[PlaintextType] = scala.None,
+    ciphertextForRecipient: scala.Option[CiphertextType] = scala.None,
     keyAgreementAlgorithm: scala.Option[KeyAgreementAlgorithmSpec] = scala.None,
     keyOrigin: scala.Option[OriginType] = scala.None
 )

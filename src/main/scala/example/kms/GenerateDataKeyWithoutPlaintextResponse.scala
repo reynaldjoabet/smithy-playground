@@ -4,9 +4,9 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GenerateDataKeyWithoutPlaintextResponse(
-    ciphertextBlob: scala.Option[rt.Blob] = scala.None,
-    keyId: scala.Option[java.lang.String] = scala.None,
-    keyMaterialId: scala.Option[java.lang.String] = scala.None
+    ciphertextBlob: scala.Option[CiphertextType] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
+    keyMaterialId: scala.Option[BackingKeyIdType] = scala.None
 )
 
 object GenerateDataKeyWithoutPlaintextResponse {

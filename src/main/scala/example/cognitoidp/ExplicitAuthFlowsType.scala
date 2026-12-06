@@ -18,6 +18,12 @@ enum ExplicitAuthFlowsType(val value: java.lang.String) derives CanEqual {
   case ALLOW_REFRESH_TOKEN_AUTH extends ExplicitAuthFlowsType("ALLOW_REFRESH_TOKEN_AUTH")
   case ALLOW_USER_AUTH          extends ExplicitAuthFlowsType("ALLOW_USER_AUTH")
 
+  case ALLOW_TOKEN_EXCHANGE_DELEGATION
+      extends ExplicitAuthFlowsType("ALLOW_TOKEN_EXCHANGE_DELEGATION")
+
+  case ALLOW_TOKEN_EXCHANGE_IMPERSONATION
+      extends ExplicitAuthFlowsType("ALLOW_TOKEN_EXCHANGE_IMPERSONATION")
+
   /**
     * A value this client doesn't know (added to the model later).
     */

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Contains details about the most recent attempt to access the service.
   */
 final case class ServiceLastAccessed(
-    serviceName: java.lang.String,
-    lastAuthenticated: scala.Option[java.time.Instant] = scala.None,
-    serviceNamespace: java.lang.String,
-    lastAuthenticatedEntity: scala.Option[java.lang.String] = scala.None,
+    serviceName: serviceNameType,
+    lastAuthenticated: scala.Option[dateType] = scala.None,
+    serviceNamespace: serviceNamespaceType,
+    lastAuthenticatedEntity: scala.Option[arnType] = scala.None,
     lastAuthenticatedRegion: scala.Option[java.lang.String] = scala.None,
     totalAuthenticatedEntities: scala.Option[scala.Int] = scala.None,
     trackedActionsLastAccessed: scala.Option[TrackedActionsLastAccessed] = scala.None

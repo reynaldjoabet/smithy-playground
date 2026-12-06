@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Contains information about an instance profile.
   */
 final case class InstanceProfile(
-    path: java.lang.String,
-    instanceProfileName: java.lang.String,
-    instanceProfileId: java.lang.String,
-    arn: java.lang.String,
-    createDate: java.time.Instant,
+    path: pathType,
+    instanceProfileName: instanceProfileNameType,
+    instanceProfileId: idType,
+    arn: arnType,
+    createDate: dateType,
     roles: roleListType,
     tags: scala.Option[tagListType] = scala.None
 )

@@ -7,12 +7,12 @@ import smithy.scala.runtime as rt
   * Request parameters to use when integrating with Amazon Cognito to authenticate users.
   */
 final case class AuthenticateCognitoActionConfig(
-    userPoolArn: scala.Option[java.lang.String] = scala.None,
-    userPoolClientId: scala.Option[java.lang.String] = scala.None,
-    userPoolDomain: scala.Option[java.lang.String] = scala.None,
-    sessionCookieName: scala.Option[java.lang.String] = scala.None,
-    scope: scala.Option[java.lang.String] = scala.None,
-    sessionTimeout: scala.Option[scala.Long] = scala.None,
+    userPoolArn: scala.Option[AuthenticateCognitoActionUserPoolArn] = scala.None,
+    userPoolClientId: scala.Option[AuthenticateCognitoActionUserPoolClientId] = scala.None,
+    userPoolDomain: scala.Option[AuthenticateCognitoActionUserPoolDomain] = scala.None,
+    sessionCookieName: scala.Option[AuthenticateCognitoActionSessionCookieName] = scala.None,
+    scope: scala.Option[AuthenticateCognitoActionScope] = scala.None,
+    sessionTimeout: scala.Option[AuthenticateCognitoActionSessionTimeout] = scala.None,
     authenticationRequestExtraParams: scala.Option[
       AuthenticateCognitoActionAuthenticationRequestExtraParams
     ] = scala.None,

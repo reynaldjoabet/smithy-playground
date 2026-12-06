@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * A structure that represents user-provided metadata that can be associated with an IAM resource.
   */
 final case class Tag(
-    key: java.lang.String,
-    value: java.lang.String
+    key: tagKeyType,
+    value: tagValueType
 )
 
 object Tag {

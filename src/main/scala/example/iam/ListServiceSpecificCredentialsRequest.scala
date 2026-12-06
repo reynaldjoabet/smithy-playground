@@ -4,11 +4,11 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class ListServiceSpecificCredentialsRequest(
-    userName: scala.Option[java.lang.String] = scala.None,
-    serviceName: scala.Option[java.lang.String] = scala.None,
-    allUsers: scala.Option[scala.Boolean] = scala.None,
-    marker: scala.Option[java.lang.String] = scala.None,
-    maxItems: scala.Option[scala.Int] = scala.None
+    userName: scala.Option[userNameType] = scala.None,
+    serviceName: scala.Option[serviceName] = scala.None,
+    allUsers: scala.Option[allUsers] = scala.None,
+    marker: scala.Option[markerType] = scala.None,
+    maxItems: scala.Option[maxItemsType] = scala.None
 )
 
 object ListServiceSpecificCredentialsRequest {

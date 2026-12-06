@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ListServerCertificatesResponse(
     serverCertificateMetadataList: serverCertificateMetadataListType,
     isTruncated: scala.Boolean = false,
-    marker: scala.Option[java.lang.String] = scala.None
+    marker: scala.Option[responseMarkerType] = scala.None
 )
 
 object ListServerCertificatesResponse {

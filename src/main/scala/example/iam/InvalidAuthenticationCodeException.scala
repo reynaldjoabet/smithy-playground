@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the authentication code was not recognized.
   */
 final case class InvalidAuthenticationCodeException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[invalidAuthenticationCodeMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "InvalidAuthenticationCodeException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

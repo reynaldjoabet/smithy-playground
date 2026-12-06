@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Information about a redirect action.
   */
 final case class RedirectActionConfig(
-    protocol: scala.Option[java.lang.String] = scala.None,
-    port: scala.Option[java.lang.String] = scala.None,
-    host: scala.Option[java.lang.String] = scala.None,
-    path: scala.Option[java.lang.String] = scala.None,
-    query: scala.Option[java.lang.String] = scala.None,
+    protocol: scala.Option[RedirectActionProtocol] = scala.None,
+    port: scala.Option[RedirectActionPort] = scala.None,
+    host: scala.Option[RedirectActionHost] = scala.None,
+    path: scala.Option[RedirectActionPath] = scala.None,
+    query: scala.Option[RedirectActionQuery] = scala.None,
     statusCode: scala.Option[RedirectActionStatusCodeEnum] = scala.None
 )
 

@@ -5,10 +5,10 @@ import smithy.scala.runtime as rt
 
 final case class GetKeyRotationStatusResponse(
     keyRotationEnabled: scala.Boolean = false,
-    keyId: scala.Option[java.lang.String] = scala.None,
-    rotationPeriodInDays: scala.Option[scala.Int] = scala.None,
-    nextRotationDate: scala.Option[java.time.Instant] = scala.None,
-    onDemandRotationStartDate: scala.Option[java.time.Instant] = scala.None
+    keyId: scala.Option[KeyIdType] = scala.None,
+    rotationPeriodInDays: scala.Option[RotationPeriodInDaysType] = scala.None,
+    nextRotationDate: scala.Option[DateType] = scala.None,
+    onDemandRotationStartDate: scala.Option[DateType] = scala.None
 )
 
 object GetKeyRotationStatusResponse {

@@ -8,9 +8,9 @@ import smithy.scala.runtime as rt
   * name of the policy together with the type and name of the entity that it is attached to.
   */
 final case class InlinePolicyIdentifierType(
-    policyName: java.lang.String,
+    policyName: policyNameType,
     attachmentType: AttachmentType,
-    attachmentName: java.lang.String
+    attachmentName: AttachmentName
 )
 
 object InlinePolicyIdentifierType {

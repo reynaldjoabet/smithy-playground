@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * scheduled to begin within the next 20 minutes.
   */
 final case class ConflictException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "ConflictException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

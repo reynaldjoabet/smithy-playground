@@ -4,10 +4,10 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class DescribeRulesInput(
-    listenerArn: scala.Option[java.lang.String] = scala.None,
+    listenerArn: scala.Option[ListenerArn] = scala.None,
     ruleArns: scala.Option[RuleArns] = scala.None,
-    marker: scala.Option[java.lang.String] = scala.None,
-    pageSize: scala.Option[scala.Int] = scala.None
+    marker: scala.Option[Marker] = scala.None,
+    pageSize: scala.Option[PageSize] = scala.None
 )
 
 object DescribeRulesInput {

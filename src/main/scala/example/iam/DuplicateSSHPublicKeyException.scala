@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * user.
   */
 final case class DuplicateSSHPublicKeyException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[duplicateSSHPublicKeyMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "DuplicateSSHPublicKeyException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

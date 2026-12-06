@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * The email configuration of your user pool.
   */
 final case class EmailConfigurationType(
-    sourceArn: scala.Option[java.lang.String] = scala.None,
-    replyToEmailAddress: scala.Option[java.lang.String] = scala.None,
+    sourceArn: scala.Option[ArnType] = scala.None,
+    replyToEmailAddress: scala.Option[EmailAddressType] = scala.None,
     emailSendingAccount: scala.Option[EmailSendingAccountType] = scala.None,
     from: scala.Option[java.lang.String] = scala.None,
-    configurationSet: scala.Option[java.lang.String] = scala.None
+    configurationSet: scala.Option[SESConfigurationSet] = scala.None
 )
 
 object EmailConfigurationType {

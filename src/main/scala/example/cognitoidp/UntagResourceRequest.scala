@@ -4,7 +4,7 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class UntagResourceRequest(
-    resourceArn: java.lang.String,
+    resourceArn: ArnType,
     tagKeys: UserPoolTagsListType
 )
 

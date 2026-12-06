@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetServerCertificateRequest(
-    serverCertificateName: java.lang.String
+    serverCertificateName: serverCertificateNameType
 )
 
 object GetServerCertificateRequest {

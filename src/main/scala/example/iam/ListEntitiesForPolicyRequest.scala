@@ -4,12 +4,12 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class ListEntitiesForPolicyRequest(
-    policyArn: java.lang.String,
+    policyArn: arnType,
     entityFilter: scala.Option[EntityType] = scala.None,
-    pathPrefix: scala.Option[java.lang.String] = scala.None,
+    pathPrefix: scala.Option[pathType] = scala.None,
     policyUsageFilter: scala.Option[PolicyUsageType] = scala.None,
-    marker: scala.Option[java.lang.String] = scala.None,
-    maxItems: scala.Option[scala.Int] = scala.None
+    marker: scala.Option[markerType] = scala.None,
+    maxItems: scala.Option[maxItemsType] = scala.None
 )
 
 object ListEntitiesForPolicyRequest {

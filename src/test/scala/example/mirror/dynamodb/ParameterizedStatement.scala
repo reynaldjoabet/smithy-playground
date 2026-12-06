@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents a PartiQL statement that uses parameters.
   */
 final case class ParameterizedStatement(
-    statement: java.lang.String,
+    statement: PartiQLStatement,
     parameters: scala.Option[PreparedStatementParameters] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =
       scala.None

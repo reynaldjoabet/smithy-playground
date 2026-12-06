@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The transaction with the given request token is already in progress.
   */
 final case class TransactionInProgressException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "TransactionInProgressException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * The settings for Amazon Pinpoint analytics configuration.
   */
 final case class AnalyticsConfigurationType(
-    applicationId: scala.Option[java.lang.String] = scala.None,
-    applicationArn: scala.Option[java.lang.String] = scala.None,
-    roleArn: scala.Option[java.lang.String] = scala.None,
+    applicationId: scala.Option[HexStringType] = scala.None,
+    applicationArn: scala.Option[ArnType] = scala.None,
+    roleArn: scala.Option[ArnType] = scala.None,
     externalId: scala.Option[java.lang.String] = scala.None,
     userDataShared: scala.Boolean = false
 )

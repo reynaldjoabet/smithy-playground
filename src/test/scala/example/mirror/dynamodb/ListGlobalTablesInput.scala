@@ -4,9 +4,9 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class ListGlobalTablesInput(
-    exclusiveStartGlobalTableName: scala.Option[java.lang.String] = scala.None,
-    limit: scala.Option[scala.Int] = scala.None,
-    regionName: scala.Option[java.lang.String] = scala.None
+    exclusiveStartGlobalTableName: scala.Option[TableName] = scala.None,
+    limit: scala.Option[PositiveIntegerObject] = scala.None,
+    regionName: scala.Option[RegionName] = scala.None
 )
 
 object ListGlobalTablesInput {

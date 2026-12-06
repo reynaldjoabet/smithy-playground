@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class ListTermsRequest(
-    userPoolId: java.lang.String,
-    maxResults: scala.Option[scala.Int] = scala.None,
+    userPoolId: UserPoolIdType,
+    maxResults: scala.Option[ListTermsRequestMaxResultsInteger] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None
 )
 

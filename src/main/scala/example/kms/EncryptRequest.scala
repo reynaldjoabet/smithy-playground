@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class EncryptRequest(
-    keyId: java.lang.String,
-    plaintext: rt.Blob,
+    keyId: KeyIdType,
+    plaintext: PlaintextType,
     encryptionContext: scala.Option[EncryptionContextType] = scala.None,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     encryptionAlgorithm: scala.Option[EncryptionAlgorithmSpec] = scala.None,

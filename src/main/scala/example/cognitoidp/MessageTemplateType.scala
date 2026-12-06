@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * The message template structure.
   */
 final case class MessageTemplateType(
-    smsMessage: scala.Option[java.lang.String] = scala.None,
-    emailMessage: scala.Option[java.lang.String] = scala.None,
-    emailSubject: scala.Option[java.lang.String] = scala.None
+    smsMessage: scala.Option[SmsInviteMessageType] = scala.None,
+    emailMessage: scala.Option[EmailInviteMessageType] = scala.None,
+    emailSubject: scala.Option[EmailVerificationSubjectType] = scala.None
 )
 
 object MessageTemplateType {

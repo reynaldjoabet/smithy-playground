@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Replica-specific provisioned throughput settings.
   */
 final case class ProvisionedThroughputOverride(
-    readCapacityUnits: scala.Option[scala.Long] = scala.None
+    readCapacityUnits: scala.Option[PositiveLongObject] = scala.None
 )
 
 object ProvisionedThroughputOverride {

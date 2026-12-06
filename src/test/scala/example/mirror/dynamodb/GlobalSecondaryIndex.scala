@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the properties of a global secondary index.
   */
 final case class GlobalSecondaryIndex(
-    indexName: java.lang.String,
+    indexName: IndexName,
     keySchema: KeySchema,
     projection: Projection,
     provisionedThroughput: scala.Option[ProvisionedThroughput] = scala.None,

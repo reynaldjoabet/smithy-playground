@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class DeleteAccountAliasRequest(
-    accountAlias: java.lang.String
+    accountAlias: accountAliasType
 )
 
 object DeleteAccountAliasRequest {

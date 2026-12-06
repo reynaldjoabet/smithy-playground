@@ -7,14 +7,14 @@ import smithy.scala.runtime as rt
   * Summary information about the source file for the import.
   */
 final case class ImportSummary(
-    importArn: scala.Option[java.lang.String] = scala.None,
+    importArn: scala.Option[ImportArn] = scala.None,
     importStatus: scala.Option[ImportStatus] = scala.None,
-    tableArn: scala.Option[java.lang.String] = scala.None,
+    tableArn: scala.Option[TableArn] = scala.None,
     s3BucketSource: scala.Option[S3BucketSource] = scala.None,
-    cloudWatchLogGroupArn: scala.Option[java.lang.String] = scala.None,
+    cloudWatchLogGroupArn: scala.Option[CloudWatchLogGroupArn] = scala.None,
     inputFormat: scala.Option[InputFormat] = scala.None,
-    startTime: scala.Option[java.time.Instant] = scala.None,
-    endTime: scala.Option[java.time.Instant] = scala.None
+    startTime: scala.Option[ImportStartTime] = scala.None,
+    endTime: scala.Option[ImportEndTime] = scala.None
 )
 
 object ImportSummary {

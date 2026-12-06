@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GenerateDataKeyWithoutPlaintextRequest(
-    keyId: java.lang.String,
+    keyId: KeyIdType,
     encryptionContext: scala.Option[EncryptionContextType] = scala.None,
     keySpec: scala.Option[DataKeySpec] = scala.None,
-    numberOfBytes: scala.Option[scala.Int] = scala.None,
+    numberOfBytes: scala.Option[NumberOfBytesType] = scala.None,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None
 )

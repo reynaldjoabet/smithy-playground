@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type TrustStoreArns = scala.collection.immutable.List[java.lang.String]
+type TrustStoreArns = scala.collection.immutable.List[TrustStoreArn]
 
 object TrustStoreArns {
 

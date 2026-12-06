@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the properties of a replica global secondary index.
   */
 final case class ReplicaGlobalSecondaryIndexDescription(
-    indexName: scala.Option[java.lang.String] = scala.None,
+    indexName: scala.Option[IndexName] = scala.None,
     provisionedThroughputOverride: scala.Option[ProvisionedThroughputOverride] = scala.None,
     onDemandThroughputOverride: scala.Option[OnDemandThroughputOverride] = scala.None,
     warmThroughput: scala.Option[GlobalSecondaryIndexWarmThroughputDescription] = scala.None

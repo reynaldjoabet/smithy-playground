@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * exists.
   */
 final case class DeviceKeyExistsException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "DeviceKeyExistsException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

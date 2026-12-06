@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * local user profile.
   */
 final case class ProviderUserIdentifierType(
-    providerName: scala.Option[java.lang.String] = scala.None,
+    providerName: scala.Option[ProviderNameType] = scala.None,
     providerAttributeName: scala.Option[java.lang.String] = scala.None,
     providerAttributeValue: scala.Option[java.lang.String] = scala.None
 )

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * There is no limit to the number of daily on-demand backups that can be taken.
   */
 final case class LimitExceededException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "LimitExceededException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

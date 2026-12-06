@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The provided revocation file is an invalid format, or uses an incorrect algorithm.
   */
 final case class InvalidRevocationContentException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidRevocationContentException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

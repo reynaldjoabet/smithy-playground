@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown when a password reset is required.
   */
 final case class PasswordResetRequiredException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "PasswordResetRequiredException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

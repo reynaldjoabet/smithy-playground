@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class AssociateSoftwareTokenRequest(
-    accessToken: scala.Option[java.lang.String] = scala.None,
-    session: scala.Option[java.lang.String] = scala.None
+    accessToken: scala.Option[TokenModelType] = scala.None,
+    session: scala.Option[SessionType] = scala.None
 )
 
 object AssociateSoftwareTokenRequest {

@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * access to the secret.
   */
 final case class PublicPolicyException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.secretsmanager", "PublicPolicyException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

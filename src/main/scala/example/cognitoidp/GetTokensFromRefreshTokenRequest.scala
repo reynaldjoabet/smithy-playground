@@ -4,10 +4,10 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class GetTokensFromRefreshTokenRequest(
-    refreshToken: java.lang.String,
-    clientId: java.lang.String,
-    clientSecret: scala.Option[java.lang.String] = scala.None,
-    deviceKey: scala.Option[java.lang.String] = scala.None,
+    refreshToken: TokenModelType,
+    clientId: ClientIdType,
+    clientSecret: scala.Option[ClientSecretType] = scala.None,
+    deviceKey: scala.Option[DeviceKeyType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
 )
 

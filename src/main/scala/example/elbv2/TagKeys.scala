@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type TagKeys = scala.collection.immutable.List[java.lang.String]
+type TagKeys = scala.collection.immutable.List[TagKey]
 
 object TagKeys {
 

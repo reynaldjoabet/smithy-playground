@@ -4,10 +4,10 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class CreateListenerInput(
-    loadBalancerArn: scala.Option[java.lang.String] = scala.None,
+    loadBalancerArn: scala.Option[LoadBalancerArn] = scala.None,
     protocol: scala.Option[ProtocolEnum] = scala.None,
-    port: scala.Option[scala.Int] = scala.None,
-    sslPolicy: scala.Option[java.lang.String] = scala.None,
+    port: scala.Option[Port] = scala.None,
+    sslPolicy: scala.Option[SslPolicyName] = scala.None,
     certificates: scala.Option[CertificateList] = scala.None,
     defaultActions: scala.Option[Actions] = scala.None,
     alpnPolicy: scala.Option[AlpnPolicyName] = scala.None,

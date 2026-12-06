@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The length of all the messages put together is more than the limit.
   */
 final case class BatchRequestTooLong(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "BatchRequestTooLong"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

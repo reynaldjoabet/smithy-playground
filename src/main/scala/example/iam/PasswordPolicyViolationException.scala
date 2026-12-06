@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * the account password policy.
   */
 final case class PasswordPolicyViolationException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[passwordPolicyViolationMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "PasswordPolicyViolationException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

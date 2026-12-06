@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains identifying information for a table associated with a bulk operation.
   */
 final case class BulkOperationTableDetail(
-    tableName: scala.Option[java.lang.String] = scala.None,
-    tableId: scala.Option[java.lang.String] = scala.None
+    tableName: scala.Option[TableArn] = scala.None,
+    tableId: scala.Option[TableId] = scala.None
 )
 
 object BulkOperationTableDetail {

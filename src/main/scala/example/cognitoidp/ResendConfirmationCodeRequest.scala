@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Represents the request to resend the confirmation code.
   */
 final case class ResendConfirmationCodeRequest(
-    clientId: java.lang.String,
-    secretHash: scala.Option[java.lang.String] = scala.None,
+    clientId: ClientIdType,
+    secretHash: scala.Option[SecretHashType] = scala.None,
     userContextData: scala.Option[UserContextDataType] = scala.None,
-    username: java.lang.String,
+    username: UsernameType,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
 )

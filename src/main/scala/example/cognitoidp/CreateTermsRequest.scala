@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class CreateTermsRequest(
-    userPoolId: java.lang.String,
-    clientId: java.lang.String,
-    termsName: java.lang.String,
+    userPoolId: UserPoolIdType,
+    clientId: ClientIdType,
+    termsName: TermsNameType,
     termsSource: TermsSourceType,
     enforcement: TermsEnforcementType,
     links: scala.Option[LinksType] = scala.None

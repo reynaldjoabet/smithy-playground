@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful CreateSAMLProvider request.
   */
 final case class CreateSAMLProviderResponse(
-    samlProviderArn: scala.Option[java.lang.String] = scala.None,
+    samlProviderArn: scala.Option[arnType] = scala.None,
     tags: scala.Option[tagListType] = scala.None
 )
 

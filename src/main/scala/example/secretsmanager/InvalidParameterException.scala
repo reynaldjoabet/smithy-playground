@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The parameter name or value is invalid.
   */
 final case class InvalidParameterException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.secretsmanager", "InvalidParameterException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

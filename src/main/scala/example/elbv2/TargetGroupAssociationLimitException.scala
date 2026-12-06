@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * You've reached the limit on the number of load balancers per target group.
   */
 final case class TargetGroupAssociationLimitException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TargetGroupAssociationLimitException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

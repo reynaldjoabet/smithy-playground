@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * A user profile in a Amazon Cognito user pool.
   */
 final case class UserType(
-    username: scala.Option[java.lang.String] = scala.None,
+    username: scala.Option[UsernameType] = scala.None,
     attributes: scala.Option[AttributeListType] = scala.None,
-    userCreateDate: scala.Option[java.time.Instant] = scala.None,
-    userLastModifiedDate: scala.Option[java.time.Instant] = scala.None,
+    userCreateDate: scala.Option[DateType] = scala.None,
+    userLastModifiedDate: scala.Option[DateType] = scala.None,
     enabled: scala.Boolean = false,
     userStatus: scala.Option[UserStatusType] = scala.None,
     mfaOptions: scala.Option[MFAOptionListType] = scala.None

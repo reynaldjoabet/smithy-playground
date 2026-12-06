@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * User pool configuration for delivery of SMS messages with Amazon Simple Notification Service.
   */
 final case class SmsConfigurationType(
-    snsCallerArn: java.lang.String = "",
+    snsCallerArn: OptionalArnType = OptionalArnType(""),
     externalId: scala.Option[java.lang.String] = scala.None,
-    snsRegion: scala.Option[java.lang.String] = scala.None,
+    snsRegion: scala.Option[RegionCodeType] = scala.None,
     eumsSms: scala.Option[EumsSmsConfigurationType] = scala.None
 )
 

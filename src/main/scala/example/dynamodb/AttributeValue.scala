@@ -8,16 +8,16 @@ import smithy.scala.runtime as rt
   */
 enum AttributeValue derives CanEqual {
 
-  case S(value: java.lang.String)
-  case N(value: java.lang.String)
-  case B(value: rt.Blob)
+  case S(value: StringAttributeValue)
+  case N(value: NumberAttributeValue)
+  case B(value: BinaryAttributeValue)
   case SS(value: StringSetAttributeValue)
   case NS(value: NumberSetAttributeValue)
   case BS(value: BinarySetAttributeValue)
   case M(value: MapAttributeValue)
   case L(value: ListAttributeValue)
-  case NULL(value: scala.Boolean)
-  case BOOL(value: scala.Boolean)
+  case NULL(value: NullAttributeValue)
+  case BOOL(value: BooleanAttributeValue)
 
   /**
     * A member this client doesn't know (added to the model later).

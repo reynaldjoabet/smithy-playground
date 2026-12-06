@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about a load balancer attribute.
   */
 final case class LoadBalancerAttribute(
-    key: scala.Option[java.lang.String] = scala.None,
-    value: scala.Option[java.lang.String] = scala.None
+    key: scala.Option[LoadBalancerAttributeKey] = scala.None,
+    value: scala.Option[LoadBalancerAttributeValue] = scala.None
 )
 
 object LoadBalancerAttribute {

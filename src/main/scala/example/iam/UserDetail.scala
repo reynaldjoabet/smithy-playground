@@ -8,11 +8,11 @@ import smithy.scala.runtime as rt
   * the user is in.
   */
 final case class UserDetail(
-    path: scala.Option[java.lang.String] = scala.None,
-    userName: scala.Option[java.lang.String] = scala.None,
-    userId: scala.Option[java.lang.String] = scala.None,
-    arn: scala.Option[java.lang.String] = scala.None,
-    createDate: scala.Option[java.time.Instant] = scala.None,
+    path: scala.Option[pathType] = scala.None,
+    userName: scala.Option[userNameType] = scala.None,
+    userId: scala.Option[idType] = scala.None,
+    arn: scala.Option[arnType] = scala.None,
+    createDate: scala.Option[dateType] = scala.None,
     userPolicyList: scala.Option[policyDetailListType] = scala.None,
     groupList: scala.Option[groupNameListType] = scala.None,
     attachedManagedPolicies: scala.Option[attachedPoliciesListType] = scala.None,

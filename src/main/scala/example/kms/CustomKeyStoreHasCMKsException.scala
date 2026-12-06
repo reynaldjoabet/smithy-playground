@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the custom key store contains KMS keys.
   */
 final case class CustomKeyStoreHasCMKsException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "CustomKeyStoreHasCMKsException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

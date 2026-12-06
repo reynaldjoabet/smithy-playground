@@ -8,13 +8,13 @@ import smithy.scala.runtime as rt
   * User Messaging SMS.
   */
 final case class EumsSmsConfigurationType(
-    callerArn: java.lang.String,
+    callerArn: ArnType,
     externalId: scala.Option[java.lang.String] = scala.None,
     originationIdentity: scala.Option[java.lang.String] = scala.None,
     configurationSetName: scala.Option[java.lang.String] = scala.None,
     inEntityId: scala.Option[java.lang.String] = scala.None,
     inTemplateId: scala.Option[java.lang.String] = scala.None,
-    region: scala.Option[java.lang.String] = scala.None
+    region: scala.Option[RegionCodeType] = scala.None
 )
 
 object EumsSmsConfigurationType {

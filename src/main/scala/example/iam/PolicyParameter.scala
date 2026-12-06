@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains information about a policy parameter used to customize delegated permissions.
   */
 final case class PolicyParameter(
-    name: scala.Option[java.lang.String] = scala.None,
+    name: scala.Option[policyParameterNameType] = scala.None,
     values: scala.Option[policyParameterValuesListType] = scala.None,
     `type`: scala.Option[PolicyParameterTypeEnum] = scala.None
 )

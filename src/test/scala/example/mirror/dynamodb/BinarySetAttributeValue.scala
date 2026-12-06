@@ -3,7 +3,7 @@ package example.mirror.dynamodb
 
 import smithy.scala.runtime as rt
 
-type BinarySetAttributeValue = scala.collection.immutable.List[rt.Blob]
+type BinarySetAttributeValue = scala.collection.immutable.List[BinaryAttributeValue]
 
 object BinarySetAttributeValue {
 

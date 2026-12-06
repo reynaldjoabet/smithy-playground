@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to disable the user as an administrator.
   */
 final case class AdminDisableUserRequest(
-    userPoolId: java.lang.String,
-    username: java.lang.String
+    userPoolId: UserPoolIdType,
+    username: UsernameType
 )
 
 object AdminDisableUserRequest {

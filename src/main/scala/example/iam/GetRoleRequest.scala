@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetRoleRequest(
-    roleName: java.lang.String
+    roleName: roleNameType
 )
 
 object GetRoleRequest {

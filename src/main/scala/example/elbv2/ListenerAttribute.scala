@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about a listener attribute.
   */
 final case class ListenerAttribute(
-    key: scala.Option[java.lang.String] = scala.None,
-    value: scala.Option[java.lang.String] = scala.None
+    key: scala.Option[ListenerAttributeKey] = scala.None,
+    value: scala.Option[ListenerAttributeValue] = scala.None
 )
 
 object ListenerAttribute {

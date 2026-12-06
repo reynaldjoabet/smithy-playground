@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Represents the amount of provisioned throughput capacity consumed on a table or an index.
   */
 final case class Capacity(
-    readCapacityUnits: scala.Option[scala.Double] = scala.None,
-    writeCapacityUnits: scala.Option[scala.Double] = scala.None,
-    capacityUnits: scala.Option[scala.Double] = scala.None
+    readCapacityUnits: scala.Option[ConsumedCapacityUnits] = scala.None,
+    writeCapacityUnits: scala.Option[ConsumedCapacityUnits] = scala.None,
+    capacityUnits: scala.Option[ConsumedCapacityUnits] = scala.None
 )
 
 object Capacity {

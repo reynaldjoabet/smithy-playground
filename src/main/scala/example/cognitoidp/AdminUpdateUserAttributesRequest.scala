@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to update the user's attributes as an administrator.
   */
 final case class AdminUpdateUserAttributesRequest(
-    userPoolId: java.lang.String,
-    username: java.lang.String,
+    userPoolId: UserPoolIdType,
+    username: UsernameType,
     userAttributes: AttributeListType,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
 )

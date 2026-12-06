@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class DeleteListenerInput(
-    listenerArn: scala.Option[java.lang.String] = scala.None
+    listenerArn: scala.Option[ListenerArn] = scala.None
 )
 
 object DeleteListenerInput {

@@ -9,8 +9,8 @@ import smithy.scala.runtime as rt
 final case class KeysAndAttributes(
     keys: KeyList,
     attributesToGet: scala.Option[AttributeNameList] = scala.None,
-    consistentRead: scala.Option[scala.Boolean] = scala.None,
-    projectionExpression: scala.Option[java.lang.String] = scala.None,
+    consistentRead: scala.Option[ConsistentRead] = scala.None,
+    projectionExpression: scala.Option[ProjectionExpression] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None
 )
 

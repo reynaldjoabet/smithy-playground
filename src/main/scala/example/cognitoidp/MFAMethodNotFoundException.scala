@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * method.
   */
 final case class MFAMethodNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "MFAMethodNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

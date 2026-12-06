@@ -8,9 +8,9 @@ import smithy.scala.runtime as rt
   * BatchGetSecretValue.
   */
 final case class APIErrorType(
-    secretId: scala.Option[java.lang.String] = scala.None,
-    errorCode: scala.Option[java.lang.String] = scala.None,
-    message: scala.Option[java.lang.String] = scala.None
+    secretId: scala.Option[SecretIdType] = scala.None,
+    errorCode: scala.Option[ErrorCode] = scala.None,
+    message: scala.Option[ErrorMessage] = scala.None
 )
 
 object APIErrorType {

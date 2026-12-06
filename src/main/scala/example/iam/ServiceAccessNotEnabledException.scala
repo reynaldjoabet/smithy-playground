@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because trusted access is not enabled for IAM in Organizations.
   */
 final case class ServiceAccessNotEnabledException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "ServiceAccessNotEnabledException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

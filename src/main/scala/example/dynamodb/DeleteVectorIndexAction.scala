@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * A vector index to be removed from a table.
   */
 final case class DeleteVectorIndexAction(
-    indexName: java.lang.String
+    indexName: IndexName
 )
 
 object DeleteVectorIndexAction {

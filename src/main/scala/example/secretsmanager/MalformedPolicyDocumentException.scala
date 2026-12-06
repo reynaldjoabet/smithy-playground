@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The resource policy has syntax errors.
   */
 final case class MalformedPolicyDocumentException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.secretsmanager", "MalformedPolicyDocumentException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

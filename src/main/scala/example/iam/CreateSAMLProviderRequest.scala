@@ -4,11 +4,13 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateSAMLProviderRequest(
-    samlMetadataDocument: java.lang.String,
-    name: java.lang.String,
+    samlMetadataDocument: SAMLMetadataDocumentType,
+    name: SAMLProviderNameType,
     tags: scala.Option[tagListType] = scala.None,
     assertionEncryptionMode: scala.Option[assertionEncryptionModeType] = scala.None,
-    addPrivateKey: scala.Option[java.lang.String] = scala.None
+    addPrivateKey: scala.Option[privateKeyType] = scala.None,
+    contextProvider: scala.Option[ContextProvider] = scala.None,
+    identityCenterInstanceArn: scala.Option[identityCenterInstanceArnType] = scala.None
 )
 
 object CreateSAMLProviderRequest {
@@ -30,7 +32,9 @@ object CreateSAMLProviderRequest {
       () => assertionEncryptionModeType.schema,
       rt.Traits.empty
     ),
-    rt.MemberDef("AddPrivateKey", () => rt.Prelude.String, rt.Traits.empty)
+    rt.MemberDef("AddPrivateKey", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("ContextProvider", () => ContextProvider.schema, rt.Traits.empty),
+    rt.MemberDef("IdentityCenterInstanceArn", () => rt.Prelude.String, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[CreateSAMLProviderRequest] =

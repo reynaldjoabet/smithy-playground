@@ -4,11 +4,11 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class DescribeContributorInsightsOutput(
-    tableName: scala.Option[java.lang.String] = scala.None,
-    indexName: scala.Option[java.lang.String] = scala.None,
+    tableName: scala.Option[TableName] = scala.None,
+    indexName: scala.Option[IndexName] = scala.None,
     contributorInsightsRuleList: scala.Option[ContributorInsightsRuleList] = scala.None,
     contributorInsightsStatus: scala.Option[ContributorInsightsStatus] = scala.None,
-    lastUpdateDateTime: scala.Option[java.time.Instant] = scala.None,
+    lastUpdateDateTime: scala.Option[LastUpdateDateTime] = scala.None,
     failureException: scala.Option[FailureException] = scala.None,
     contributorInsightsMode: scala.Option[ContributorInsightsMode] = scala.None
 )

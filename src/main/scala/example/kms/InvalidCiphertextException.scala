@@ -9,10 +9,10 @@ import smithy.scala.runtime as rt
   * encryption context, is corrupted, missing, or otherwise invalid.
   */
 final case class InvalidCiphertextException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "InvalidCiphertextException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

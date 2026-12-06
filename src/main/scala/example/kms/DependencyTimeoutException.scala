@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The system timed out while trying to fulfill the request.
   */
 final case class DependencyTimeoutException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "DependencyTimeoutException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "server"
     )
 

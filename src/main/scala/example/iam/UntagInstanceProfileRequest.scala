@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UntagInstanceProfileRequest(
-    instanceProfileName: java.lang.String,
+    instanceProfileName: instanceProfileNameType,
     tagKeys: tagKeyListType
 )
 

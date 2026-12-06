@@ -4,9 +4,10 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateLoginProfileRequest(
-    userName: scala.Option[java.lang.String] = scala.None,
-    password: scala.Option[java.lang.String] = scala.None,
-    passwordResetRequired: scala.Option[scala.Boolean] = scala.None
+    userName: scala.Option[userNameType] = scala.None,
+    password: scala.Option[passwordType] = scala.None,
+    passwordResetRequired: scala.Option[scala.Boolean] = scala.None,
+    maxSigninSessionDuration: scala.Option[maxSigninSessionDurationType] = scala.None
 )
 
 object CreateLoginProfileRequest {
@@ -18,7 +19,8 @@ object CreateLoginProfileRequest {
   )(
     rt.MemberDef("UserName", () => rt.Prelude.String, rt.Traits.empty),
     rt.MemberDef("Password", () => rt.Prelude.String, rt.Traits.empty),
-    rt.MemberDef("PasswordResetRequired", () => rt.Prelude.Boolean, rt.Traits.empty)
+    rt.MemberDef("PasswordResetRequired", () => rt.Prelude.Boolean, rt.Traits.empty),
+    rt.MemberDef("MaxSigninSessionDuration", () => rt.Prelude.Integer, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[CreateLoginProfileRequest] =

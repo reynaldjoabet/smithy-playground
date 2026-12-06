@@ -5,13 +5,13 @@ import smithy.scala.runtime as rt
 
 final case class GetOrganizationsAccessReportResponse(
     jobStatus: jobStatusType,
-    jobCreationDate: java.time.Instant,
-    jobCompletionDate: scala.Option[java.time.Instant] = scala.None,
+    jobCreationDate: dateType,
+    jobCompletionDate: scala.Option[dateType] = scala.None,
     numberOfServicesAccessible: scala.Option[scala.Int] = scala.None,
     numberOfServicesNotAccessed: scala.Option[scala.Int] = scala.None,
     accessDetails: scala.Option[AccessDetails] = scala.None,
     isTruncated: scala.Boolean = false,
-    marker: scala.Option[java.lang.String] = scala.None,
+    marker: scala.Option[markerType] = scala.None,
     errorDetails: scala.Option[ErrorDetails] = scala.None
 )
 

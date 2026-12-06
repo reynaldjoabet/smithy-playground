@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the input of a DescribeTable operation.
   */
 final case class DescribeTableInput(
-    tableName: java.lang.String
+    tableName: TableArn
 )
 
 object DescribeTableInput {

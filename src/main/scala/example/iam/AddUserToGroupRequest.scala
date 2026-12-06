@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class AddUserToGroupRequest(
-    groupName: java.lang.String,
-    userName: java.lang.String
+    groupName: groupNameType,
+    userName: existingUserNameType
 )
 
 object AddUserToGroupRequest {

@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class PutUserPolicyRequest(
-    userName: java.lang.String,
-    policyName: java.lang.String,
-    policyDocument: java.lang.String
+    userName: existingUserNameType,
+    policyName: policyNameType,
+    policyDocument: policyDocumentType
 )
 
 object PutUserPolicyRequest {

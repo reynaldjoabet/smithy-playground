@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * correct.
   */
 final case class KmsOptInRequired(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "KmsOptInRequired"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class AddRoleToInstanceProfileRequest(
-    instanceProfileName: java.lang.String,
-    roleName: java.lang.String
+    instanceProfileName: instanceProfileNameType,
+    roleName: roleNameType
 )
 
 object AddRoleToInstanceProfileRequest {

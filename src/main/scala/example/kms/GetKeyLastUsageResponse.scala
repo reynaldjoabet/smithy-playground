@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GetKeyLastUsageResponse(
-    keyId: scala.Option[java.lang.String] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
     keyLastUsage: scala.Option[KeyLastUsageData] = scala.None,
-    trackingStartDate: scala.Option[java.time.Instant] = scala.None,
-    keyCreationDate: scala.Option[java.time.Instant] = scala.None
+    trackingStartDate: scala.Option[DateType] = scala.None,
+    keyCreationDate: scala.Option[DateType] = scala.None
 )
 
 object GetKeyLastUsageResponse {

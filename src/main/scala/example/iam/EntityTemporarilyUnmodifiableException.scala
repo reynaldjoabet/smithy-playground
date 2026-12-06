@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * as a user name that was deleted and then recreated.
   */
 final case class EntityTemporarilyUnmodifiableException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[entityTemporarilyUnmodifiableMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "EntityTemporarilyUnmodifiableException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

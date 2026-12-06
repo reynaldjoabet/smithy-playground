@@ -126,7 +126,7 @@ class GeneratedClientSpec extends munit.FunSuite {
     )
     val e =
       intercept[QueueDoesNotExist](SQSClient(config(s)).sendMessage(SendMessageRequest("q", "hi")))
-    assertEquals(e.message, Some("The queue does not exist"))
+    assertEquals(e.message, Some(example.sqs.ExceptionMessage("The queue does not exist")))
     assertEquals(e.getMessage, "The queue does not exist")
     assertEquals(e.smithyMetadata.map(_.statusCode), Some(400))
     assertEquals(e.smithyMetadata.flatMap(_.requestId), Some("req-123"))
@@ -179,10 +179,12 @@ class GeneratedClientSpec extends munit.FunSuite {
     val client = DynamoDBClient(config(s))
 
     val item = Map(
-      "pk"     -> AttributeValue.S("a"),
-      "nested" -> AttributeValue.M(Map("n" -> AttributeValue.N("1")))
+      "pk"     -> AttributeValue.S(example.dynamodb.StringAttributeValue("a")),
+      "nested" -> AttributeValue.M(
+        Map("n" -> AttributeValue.N(example.dynamodb.NumberAttributeValue("1")))
+      )
     )
-    client.putItem(PutItemInput("t", item)): Unit
+    client.putItem(PutItemInput(example.dynamodb.TableArn("t"), item)): Unit
     assertEquals(s.requests.head.headers.get("x-amz-target"), Some("DynamoDB_20120810.PutItem"))
     assertEquals(
       s.requests.head.json,
@@ -194,17 +196,27 @@ class GeneratedClientSpec extends munit.FunSuite {
       """{"Item":{"pk":{"S":"a"},"nested":{"M":{"n":{"N":"1"},"l":{"L":[{"BOOL":true},{"NULL":true}]}}},"x":{"NEW":1}}}"""
     )
     val got = client
-      .getItem(GetItemInput("t", Map("pk" -> AttributeValue.S("a"))))
+      .getItem(
+        GetItemInput(
+          example.dynamodb.TableArn("t"),
+          Map("pk" -> AttributeValue.S(example.dynamodb.StringAttributeValue("a")))
+        )
+      )
       .item
       .getOrElse(Map.empty)
-    assertEquals(got.get("pk"), Some(AttributeValue.S("a")))
+    assertEquals(got.get("pk"), Some(AttributeValue.S(example.dynamodb.StringAttributeValue("a"))))
     assertEquals(
       got.get("nested"),
       Some(
         AttributeValue.M(
           Map(
-            "n" -> AttributeValue.N("1"),
-            "l" -> AttributeValue.L(List(AttributeValue.BOOL(true), AttributeValue.NULL(true)))
+            "n" -> AttributeValue.N(example.dynamodb.NumberAttributeValue("1")),
+            "l" -> AttributeValue.L(
+              List(
+                AttributeValue.BOOL(example.dynamodb.BooleanAttributeValue(true)),
+                AttributeValue.NULL(example.dynamodb.NullAttributeValue(true))
+              )
+            )
           )
         )
       )
@@ -216,7 +228,16 @@ class GeneratedClientSpec extends munit.FunSuite {
     s.reply(200, "{}")
     DynamoDBClient(config(s)).transactWriteItems(
       TransactWriteItemsInput(
-        List(TransactWriteItem(put = Some(Put(Map("pk" -> AttributeValue.S("a")), "t"))))
+        List(
+          TransactWriteItem(put =
+            Some(
+              Put(
+                Map("pk" -> AttributeValue.S(example.dynamodb.StringAttributeValue("a"))),
+                example.dynamodb.TableArn("t")
+              )
+            )
+          )
+        )
       )
     ): Unit
     val token = s.requests.head.json.path("ClientRequestToken").asString("")
@@ -242,7 +263,7 @@ class RpcV2JsonClientSpec extends munit.FunSuite {
       200,
       """{"days":[{"date":1795687200,"copy":"c"},null],"type":{"sunny":{}},"next":null}"""
     )
-    val out = client(s).getForecast(GetForecastInput("Oslo"))
+    val out = client(s).getForecast(GetForecastInput(CityName("Oslo")))
 
     val req = s.requests.head
     assertEquals(req.path, "/service/Weather/operation/GetForecast")
@@ -270,8 +291,8 @@ class RpcV2JsonClientSpec extends munit.FunSuite {
 
   server.test("a @retryable(throttling) error is retried, then thrown") { s =>
     (1 to 3).foreach(_ => s.reply(500, """{"__type":"example.weather#Busy","message":"later"}"""))
-    val e = intercept[Busy](client(s).getForecast(GetForecastInput("Oslo")))
-    assertEquals(e.message, Some("later"))
+    val e = intercept[Busy](client(s).getForecast(GetForecastInput(CityName("Oslo"))))
+    assertEquals(e.message, Some(ErrorMessage("later")))
     assert(e.smithyThrottling)
     assertEquals(s.requests.size, 3)
   }

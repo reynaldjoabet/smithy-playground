@@ -7,25 +7,25 @@ import smithy.scala.runtime as rt
   * Information about a target group.
   */
 final case class TargetGroup(
-    targetGroupArn: scala.Option[java.lang.String] = scala.None,
-    targetGroupName: scala.Option[java.lang.String] = scala.None,
+    targetGroupArn: scala.Option[TargetGroupArn] = scala.None,
+    targetGroupName: scala.Option[TargetGroupName] = scala.None,
     protocol: scala.Option[ProtocolEnum] = scala.None,
-    port: scala.Option[scala.Int] = scala.None,
-    vpcId: scala.Option[java.lang.String] = scala.None,
+    port: scala.Option[Port] = scala.None,
+    vpcId: scala.Option[VpcId] = scala.None,
     healthCheckProtocol: scala.Option[ProtocolEnum] = scala.None,
-    healthCheckPort: scala.Option[java.lang.String] = scala.None,
-    healthCheckEnabled: scala.Option[scala.Boolean] = scala.None,
-    healthCheckIntervalSeconds: scala.Option[scala.Int] = scala.None,
-    healthCheckTimeoutSeconds: scala.Option[scala.Int] = scala.None,
-    healthyThresholdCount: scala.Option[scala.Int] = scala.None,
-    unhealthyThresholdCount: scala.Option[scala.Int] = scala.None,
-    healthCheckPath: scala.Option[java.lang.String] = scala.None,
+    healthCheckPort: scala.Option[HealthCheckPort] = scala.None,
+    healthCheckEnabled: scala.Option[HealthCheckEnabled] = scala.None,
+    healthCheckIntervalSeconds: scala.Option[HealthCheckIntervalSeconds] = scala.None,
+    healthCheckTimeoutSeconds: scala.Option[HealthCheckTimeoutSeconds] = scala.None,
+    healthyThresholdCount: scala.Option[HealthCheckThresholdCount] = scala.None,
+    unhealthyThresholdCount: scala.Option[HealthCheckThresholdCount] = scala.None,
+    healthCheckPath: scala.Option[Path] = scala.None,
     matcher: scala.Option[Matcher] = scala.None,
     loadBalancerArns: scala.Option[LoadBalancerArns] = scala.None,
     targetType: scala.Option[TargetTypeEnum] = scala.None,
-    protocolVersion: scala.Option[java.lang.String] = scala.None,
+    protocolVersion: scala.Option[ProtocolVersion] = scala.None,
     ipAddressType: scala.Option[TargetGroupIpAddressTypeEnum] = scala.None,
-    targetControlPort: scala.Option[scala.Int] = scala.None
+    targetControlPort: scala.Option[TargetControlPort] = scala.None
 )
 
 object TargetGroup {

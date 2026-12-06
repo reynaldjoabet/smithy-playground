@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type LogoutURLsListType = scala.collection.immutable.List[java.lang.String]
+type LogoutURLsListType = scala.collection.immutable.List[RedirectUrlType]
 
 object LogoutURLsListType {
 

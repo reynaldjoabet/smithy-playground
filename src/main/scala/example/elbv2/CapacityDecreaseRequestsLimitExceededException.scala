@@ -7,13 +7,13 @@ import smithy.scala.runtime as rt
   * You've exceeded the daily capacity decrease limit for this reservation.
   */
 final case class CapacityDecreaseRequestsLimitExceededException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId(
         "com.amazonaws.elasticloadbalancingv2",
         "CapacityDecreaseRequestsLimitExceededException"
       ),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

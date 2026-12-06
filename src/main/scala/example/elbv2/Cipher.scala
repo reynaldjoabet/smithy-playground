@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about a cipher used in a policy.
   */
 final case class Cipher(
-    name: scala.Option[java.lang.String] = scala.None,
-    priority: scala.Option[scala.Int] = scala.None
+    name: scala.Option[CipherName] = scala.None,
+    priority: scala.Option[CipherPriority] = scala.None
 )
 
 object Cipher {

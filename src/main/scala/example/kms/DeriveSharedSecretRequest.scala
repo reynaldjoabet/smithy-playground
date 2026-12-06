@@ -4,9 +4,9 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class DeriveSharedSecretRequest(
-    keyId: java.lang.String,
+    keyId: KeyIdType,
     keyAgreementAlgorithm: KeyAgreementAlgorithmSpec,
-    publicKey: rt.Blob,
+    publicKey: PublicKeyType,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None,
     recipient: scala.Option[RecipientInfo] = scala.None

@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class VerifyMacRequest(
-    message: rt.Blob,
-    keyId: java.lang.String,
+    message: PlaintextType,
+    keyId: KeyIdType,
     macAlgorithm: MacAlgorithmSpec,
-    mac: rt.Blob,
+    mac: CiphertextType,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None
 )

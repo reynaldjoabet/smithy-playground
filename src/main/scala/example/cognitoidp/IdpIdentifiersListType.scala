@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type IdpIdentifiersListType = scala.collection.immutable.List[java.lang.String]
+type IdpIdentifiersListType = scala.collection.immutable.List[IdpIdentifierType]
 
 object IdpIdentifiersListType {
 

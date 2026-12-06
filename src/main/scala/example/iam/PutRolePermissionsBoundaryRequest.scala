@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class PutRolePermissionsBoundaryRequest(
-    roleName: java.lang.String,
-    permissionsBoundary: java.lang.String
+    roleName: roleNameType,
+    permissionsBoundary: arnType
 )
 
 object PutRolePermissionsBoundaryRequest {

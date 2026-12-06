@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class AdminSetUserPasswordRequest(
-    userPoolId: java.lang.String,
-    username: java.lang.String,
-    password: java.lang.String,
+    userPoolId: UserPoolIdType,
+    username: UsernameType,
+    password: PasswordType,
     permanent: scala.Option[scala.Boolean] = scala.None
 )
 

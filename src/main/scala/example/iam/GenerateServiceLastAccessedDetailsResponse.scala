@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GenerateServiceLastAccessedDetailsResponse(
-    jobId: scala.Option[java.lang.String] = scala.None
+    jobId: scala.Option[jobIDType] = scala.None
 )
 
 object GenerateServiceLastAccessedDetailsResponse {

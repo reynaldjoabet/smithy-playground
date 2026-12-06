@@ -4,7 +4,7 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class DeleteWebAuthnCredentialRequest(
-    accessToken: java.lang.String,
+    accessToken: TokenModelType,
     credentialId: java.lang.String
 )
 

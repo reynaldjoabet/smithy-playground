@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateAccessKeyRequest(
-    userName: scala.Option[java.lang.String] = scala.None,
-    accessKeyId: java.lang.String,
+    userName: scala.Option[existingUserNameType] = scala.None,
+    accessKeyId: accessKeyIdType,
     status: statusType
 )
 

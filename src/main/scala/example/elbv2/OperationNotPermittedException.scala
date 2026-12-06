@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This operation is not allowed.
   */
 final case class OperationNotPermittedException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "OperationNotPermittedException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

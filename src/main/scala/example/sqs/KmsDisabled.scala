@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was denied due to request throttling.
   */
 final case class KmsDisabled(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "KmsDisabled"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

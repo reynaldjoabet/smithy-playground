@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type LinksType = scala.collection.immutable.Map[java.lang.String, java.lang.String]
+type LinksType = scala.collection.immutable.Map[java.lang.String, LinkUrlType]
 
 object LinksType {
 

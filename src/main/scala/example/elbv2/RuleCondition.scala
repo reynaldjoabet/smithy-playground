@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Information about a condition for a rule.
   */
 final case class RuleCondition(
-    field: scala.Option[java.lang.String] = scala.None,
+    field: scala.Option[ConditionFieldName] = scala.None,
     values: scala.Option[ListOfString] = scala.None,
     hostHeaderConfig: scala.Option[HostHeaderConditionConfig] = scala.None,
     pathPatternConfig: scala.Option[PathPatternConditionConfig] = scala.None,

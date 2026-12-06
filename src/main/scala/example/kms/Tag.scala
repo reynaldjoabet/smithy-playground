@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * A key-value pair.
   */
 final case class Tag(
-    tagKey: java.lang.String,
-    tagValue: java.lang.String
+    tagKey: TagKeyType,
+    tagValue: TagValueType
 )
 
 object Tag {

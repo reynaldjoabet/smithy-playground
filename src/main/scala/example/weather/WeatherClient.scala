@@ -10,7 +10,7 @@ trait WeatherClient {
   def ping(): scala.Unit
 
   def getForecastPaginator(input: GetForecastInput): scala.collection.Iterator[GetForecastOutput] =
-    rt.Paginator.pages[GetForecastInput, GetForecastOutput, java.lang.String](
+    rt.Paginator.pages[GetForecastInput, GetForecastOutput, PageToken](
       input,
       in => getForecast(in),
       out => out.next,

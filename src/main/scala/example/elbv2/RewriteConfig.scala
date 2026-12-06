@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about a rewrite transform.
   */
 final case class RewriteConfig(
-    regex: scala.Option[java.lang.String] = scala.None,
-    replace: scala.Option[java.lang.String] = scala.None
+    regex: scala.Option[StringValue] = scala.None,
+    replace: scala.Option[StringValue] = scala.None
 )
 
 object RewriteConfig {

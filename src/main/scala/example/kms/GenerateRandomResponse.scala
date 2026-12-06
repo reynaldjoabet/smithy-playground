@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GenerateRandomResponse(
-    plaintext: scala.Option[rt.Blob] = scala.None,
-    ciphertextForRecipient: scala.Option[rt.Blob] = scala.None
+    plaintext: scala.Option[PlaintextType] = scala.None,
+    ciphertextForRecipient: scala.Option[CiphertextType] = scala.None
 )
 
 object GenerateRandomResponse {

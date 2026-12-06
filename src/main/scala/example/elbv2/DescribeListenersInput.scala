@@ -4,10 +4,10 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class DescribeListenersInput(
-    loadBalancerArn: scala.Option[java.lang.String] = scala.None,
+    loadBalancerArn: scala.Option[LoadBalancerArn] = scala.None,
     listenerArns: scala.Option[ListenerArns] = scala.None,
-    marker: scala.Option[java.lang.String] = scala.None,
-    pageSize: scala.Option[scala.Int] = scala.None
+    marker: scala.Option[Marker] = scala.None,
+    pageSize: scala.Option[PageSize] = scala.None
 )
 
 object DescribeListenersInput {

@@ -22,10 +22,10 @@ class DerivationSpec extends munit.FunSuite {
     new String(codec.serialize(w => c.write(w, c.schema, value)), UTF_8)
 
   test("an @input structure's defaulted members are optional: unset, they're absent and not sent") {
-    assertEquals(read[GetForecastInput]("""{"city":"Oslo"}"""), GetForecastInput("Oslo"))
-    assertEquals(write(GetForecastInput("Oslo")), """{"city":"Oslo"}""")
+    assertEquals(read[GetForecastInput]("""{"city":"Oslo"}"""), GetForecastInput(CityName("Oslo")))
+    assertEquals(write(GetForecastInput(CityName("Oslo"))), """{"city":"Oslo"}""")
     assertEquals(
-      write(GetForecastInput("Oslo", units = Some(Units.METRIC))),
+      write(GetForecastInput(CityName("Oslo"), units = Some(Units.METRIC))),
       """{"city":"Oslo","units":"METRIC"}"""
     )
   }
@@ -64,7 +64,14 @@ class DerivationSpec extends munit.FunSuite {
 
   test("recursive unions round-trip") {
     val v = AttributeValue.M(
-      Map("l" -> AttributeValue.L(List(AttributeValue.N("1"), AttributeValue.M(Map.empty))))
+      Map(
+        "l" -> AttributeValue.L(
+          List(
+            AttributeValue.N(example.dynamodb.NumberAttributeValue("1")),
+            AttributeValue.M(Map.empty)
+          )
+        )
+      )
     )
     assertEquals(read[AttributeValue](write[AttributeValue](v)), v)
   }

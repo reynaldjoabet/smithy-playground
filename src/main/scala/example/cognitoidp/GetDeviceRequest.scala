@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to get the device.
   */
 final case class GetDeviceRequest(
-    deviceKey: java.lang.String,
-    accessToken: scala.Option[java.lang.String] = scala.None
+    deviceKey: DeviceKeyType,
+    accessToken: scala.Option[TokenModelType] = scala.None
 )
 
 object GetDeviceRequest {

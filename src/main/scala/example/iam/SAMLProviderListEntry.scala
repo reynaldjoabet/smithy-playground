@@ -7,9 +7,10 @@ import smithy.scala.runtime as rt
   * Contains the list of SAML providers for this account.
   */
 final case class SAMLProviderListEntry(
-    arn: scala.Option[java.lang.String] = scala.None,
-    validUntil: scala.Option[java.time.Instant] = scala.None,
-    createDate: scala.Option[java.time.Instant] = scala.None
+    arn: scala.Option[arnType] = scala.None,
+    validUntil: scala.Option[dateType] = scala.None,
+    createDate: scala.Option[dateType] = scala.None,
+    isTrustedIdentityPropagationEnabled: scala.Boolean = false
 )
 
 object SAMLProviderListEntry {
@@ -21,7 +22,8 @@ object SAMLProviderListEntry {
   )(
     rt.MemberDef("Arn", () => rt.Prelude.String, rt.Traits.empty),
     rt.MemberDef("ValidUntil", () => rt.Prelude.Timestamp, rt.Traits.empty),
-    rt.MemberDef("CreateDate", () => rt.Prelude.Timestamp, rt.Traits.empty)
+    rt.MemberDef("CreateDate", () => rt.Prelude.Timestamp, rt.Traits.empty),
+    rt.MemberDef("IsTrustedIdentityPropagationEnabled", () => rt.Prelude.Boolean, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[SAMLProviderListEntry] =

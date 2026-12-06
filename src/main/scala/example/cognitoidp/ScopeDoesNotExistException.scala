@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown when the specified scope doesn't exist.
   */
 final case class ScopeDoesNotExistException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ScopeDoesNotExistException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the request to add custom attributes.
   */
 final case class AddCustomAttributesRequest(
-    userPoolId: java.lang.String,
+    userPoolId: UserPoolIdType,
     customAttributes: CustomAttributesListType
 )
 

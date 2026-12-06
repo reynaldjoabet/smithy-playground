@@ -7,11 +7,12 @@ import smithy.scala.runtime as rt
   * Information about the mutual authentication attributes of a listener.
   */
 final case class MutualAuthenticationAttributes(
-    mode: scala.Option[java.lang.String] = scala.None,
-    trustStoreArn: scala.Option[java.lang.String] = scala.None,
-    ignoreClientCertificateExpiry: scala.Option[scala.Boolean] = scala.None,
+    mode: scala.Option[Mode] = scala.None,
+    trustStoreArn: scala.Option[TrustStoreArn] = scala.None,
+    ignoreClientCertificateExpiry: scala.Option[IgnoreClientCertificateExpiry] = scala.None,
     trustStoreAssociationStatus: scala.Option[TrustStoreAssociationStatusEnum] = scala.None,
-    advertiseTrustStoreCaNames: scala.Option[AdvertiseTrustStoreCaNamesEnum] = scala.None
+    advertiseTrustStoreCaNames: scala.Option[AdvertiseTrustStoreCaNamesEnum] = scala.None,
+    clientCertificateIdentityFilters: scala.Option[ClientCertificateIdentityFilters] = scala.None
 )
 
 object MutualAuthenticationAttributes {
@@ -32,6 +33,11 @@ object MutualAuthenticationAttributes {
     rt.MemberDef(
       "AdvertiseTrustStoreCaNames",
       () => AdvertiseTrustStoreCaNamesEnum.schema,
+      rt.Traits.empty
+    ),
+    rt.MemberDef(
+      "ClientCertificateIdentityFilters",
+      () => ClientCertificateIdentityFilters.schema,
       rt.Traits.empty
     )
   )

@@ -8,14 +8,14 @@ import smithy.scala.runtime as rt
   * count, and the settings specified when the index was created.
   */
 final case class VectorIndexDescription(
-    indexName: scala.Option[java.lang.String] = scala.None,
+    indexName: scala.Option[IndexName] = scala.None,
     searchSchema: scala.Option[SearchSchema] = scala.None,
     projection: scala.Option[Projection] = scala.None,
     vectorAttribute: scala.Option[VectorAttributeDefinition] = scala.None,
-    dimensions: scala.Option[scala.Long] = scala.None,
+    dimensions: scala.Option[PositiveLongObject] = scala.None,
     distanceFunction: scala.Option[VectorDistanceFunction] = scala.None,
     indexStatus: scala.Option[IndexStatus] = scala.None,
-    backfilling: scala.Option[scala.Boolean] = scala.None,
+    backfilling: scala.Option[Backfilling] = scala.None,
     indexSizeBytes: scala.Option[scala.Long] = scala.None,
     itemCount: scala.Option[scala.Long] = scala.None,
     indexArn: scala.Option[java.lang.String] = scala.None

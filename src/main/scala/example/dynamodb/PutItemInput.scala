@@ -7,14 +7,14 @@ import smithy.scala.runtime as rt
   * Represents the input of a PutItem operation.
   */
 final case class PutItemInput(
-    tableName: java.lang.String,
+    tableName: TableArn,
     item: PutItemInputAttributeMap,
     expected: scala.Option[ExpectedAttributeMap] = scala.None,
     returnValues: scala.Option[ReturnValue] = scala.None,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
     returnItemCollectionMetrics: scala.Option[ReturnItemCollectionMetrics] = scala.None,
     conditionalOperator: scala.Option[ConditionalOperator] = scala.None,
-    conditionExpression: scala.Option[java.lang.String] = scala.None,
+    conditionExpression: scala.Option[ConditionExpression] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =

@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * ID.
   */
 final case class CloudHsmClusterNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "CloudHsmClusterNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -4,7 +4,7 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class DescribeGlobalTableSettingsOutput(
-    globalTableName: scala.Option[java.lang.String] = scala.None,
+    globalTableName: scala.Option[TableName] = scala.None,
     replicaSettings: scala.Option[ReplicaSettingsDescriptionList] = scala.None
 )
 

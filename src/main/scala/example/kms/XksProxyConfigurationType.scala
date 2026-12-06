@@ -8,11 +8,11 @@ import smithy.scala.runtime as rt
   */
 final case class XksProxyConfigurationType(
     connectivity: scala.Option[XksProxyConnectivityType] = scala.None,
-    accessKeyId: scala.Option[java.lang.String] = scala.None,
-    uriEndpoint: scala.Option[java.lang.String] = scala.None,
-    uriPath: scala.Option[java.lang.String] = scala.None,
-    vpcEndpointServiceName: scala.Option[java.lang.String] = scala.None,
-    vpcEndpointServiceOwner: scala.Option[java.lang.String] = scala.None
+    accessKeyId: scala.Option[XksProxyAuthenticationAccessKeyIdType] = scala.None,
+    uriEndpoint: scala.Option[XksProxyUriEndpointType] = scala.None,
+    uriPath: scala.Option[XksProxyUriPathType] = scala.None,
+    vpcEndpointServiceName: scala.Option[XksProxyVpcEndpointServiceNameType] = scala.None,
+    vpcEndpointServiceOwner: scala.Option[AccountIdType] = scala.None
 )
 
 object XksProxyConfigurationType {

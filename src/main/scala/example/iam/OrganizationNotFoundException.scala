@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because no organization is associated with your account.
   */
 final case class OrganizationNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "OrganizationNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

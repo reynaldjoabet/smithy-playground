@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class UpdateAliasRequest(
-    aliasName: java.lang.String,
-    targetKeyId: java.lang.String
+    aliasName: AliasNameType,
+    targetKeyId: KeyIdType
 )
 
 object UpdateAliasRequest {

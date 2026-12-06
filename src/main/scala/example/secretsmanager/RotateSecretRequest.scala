@@ -4,12 +4,12 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class RotateSecretRequest(
-    secretId: java.lang.String,
-    clientRequestToken: scala.Option[java.lang.String] = scala.None,
-    rotationLambdaARN: scala.Option[java.lang.String] = scala.None,
+    secretId: SecretIdType,
+    clientRequestToken: scala.Option[ClientRequestTokenType] = scala.None,
+    rotationLambdaARN: scala.Option[RotationLambdaARNType] = scala.None,
     rotationRules: scala.Option[RotationRulesType] = scala.None,
     externalSecretRotationMetadata: scala.Option[ExternalSecretRotationMetadataType] = scala.None,
-    externalSecretRotationRoleArn: scala.Option[java.lang.String] = scala.None,
+    externalSecretRotationRoleArn: scala.Option[RoleARNType] = scala.None,
     rotateImmediately: scala.Option[scala.Boolean] = scala.None
 )
 

@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   * proxy (XKS proxy) on your behalf.
   */
 final case class XksProxyAuthenticationCredentialType(
-    accessKeyId: java.lang.String,
-    rawSecretAccessKey: java.lang.String
+    accessKeyId: XksProxyAuthenticationAccessKeyIdType,
+    rawSecretAccessKey: XksProxyAuthenticationRawSecretAccessKeyType
 )
 
 object XksProxyAuthenticationCredentialType {

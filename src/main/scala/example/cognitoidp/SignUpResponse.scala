@@ -10,7 +10,7 @@ final case class SignUpResponse(
     userConfirmed: scala.Boolean = false,
     codeDeliveryDetails: scala.Option[CodeDeliveryDetailsType] = scala.None,
     userSub: java.lang.String,
-    session: scala.Option[java.lang.String] = scala.None
+    session: scala.Option[SessionType] = scala.None
 )
 
 object SignUpResponse {

@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * You can use this parameter to set an MFA configuration that uses the SMS delivery medium.
   */
 final case class AdminSetUserSettingsRequest(
-    userPoolId: java.lang.String,
-    username: java.lang.String,
+    userPoolId: UserPoolIdType,
+    username: UsernameType,
     mfaOptions: MFAOptionListType
 )
 

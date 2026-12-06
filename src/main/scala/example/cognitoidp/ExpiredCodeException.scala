@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown if a code has expired.
   */
 final case class ExpiredCodeException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ExpiredCodeException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

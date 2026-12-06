@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class AcquireRoleRequest(
-    templateArn: java.lang.String,
+    templateArn: arnType,
     templateMinorVersion: scala.Option[scala.Int] = scala.None,
     replacementValues: scala.Option[mapStringReplacementValueEntry] = scala.None
 )

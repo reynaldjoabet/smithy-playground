@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about a JSON Web Token (JWT) validation action.
   */
 final case class JwtValidationActionConfig(
-    jwksEndpoint: scala.Option[java.lang.String] = scala.None,
-    issuer: scala.Option[java.lang.String] = scala.None,
+    jwksEndpoint: scala.Option[JwtValidationActionJwksEndpoint] = scala.None,
+    issuer: scala.Option[JwtValidationActionIssuer] = scala.None,
     additionalClaims: scala.Option[JwtValidationActionAdditionalClaims] = scala.None
 )
 

@@ -7,12 +7,12 @@ import smithy.scala.runtime as rt
   * Defines a parameter that a role template accepts.
   */
 final case class ParameterDefinition(
-    name: java.lang.String,
+    name: parameterNameType,
     `type`: parameterTypeType,
-    subType: scala.Option[java.lang.String] = scala.None,
-    description: scala.Option[java.lang.String] = scala.None,
+    subType: scala.Option[parameterSubTypeType] = scala.None,
+    description: scala.Option[parameterDescriptionType] = scala.None,
     isRequired: scala.Boolean = false,
-    defaultValue: scala.Option[java.lang.String] = scala.None,
+    defaultValue: scala.Option[parameterDefaultValueType] = scala.None,
     immutable: scala.Boolean = false
 )
 

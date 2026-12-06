@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to get user attribute verification.
   */
 final case class GetUserAttributeVerificationCodeRequest(
-    accessToken: java.lang.String,
-    attributeName: java.lang.String,
+    accessToken: TokenModelType,
+    attributeName: AttributeNameType,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
 )
 

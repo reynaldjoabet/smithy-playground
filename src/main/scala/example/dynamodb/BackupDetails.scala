@@ -7,13 +7,13 @@ import smithy.scala.runtime as rt
   * Contains the details of the backup created for the table.
   */
 final case class BackupDetails(
-    backupArn: java.lang.String,
-    backupName: java.lang.String,
-    backupSizeBytes: scala.Option[scala.Long] = scala.None,
+    backupArn: BackupArn,
+    backupName: BackupName,
+    backupSizeBytes: scala.Option[BackupSizeBytes] = scala.None,
     backupStatus: BackupStatus,
     backupType: BackupType,
-    backupCreationDateTime: java.time.Instant,
-    backupExpiryDateTime: scala.Option[java.time.Instant] = scala.None
+    backupCreationDateTime: BackupCreationDateTime,
+    backupExpiryDateTime: scala.Option[Date] = scala.None
 )
 
 object BackupDetails {

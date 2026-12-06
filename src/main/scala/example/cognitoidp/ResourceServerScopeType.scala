@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * One custom scope associated with a user pool resource server.
   */
 final case class ResourceServerScopeType(
-    scopeName: java.lang.String,
-    scopeDescription: java.lang.String
+    scopeName: ResourceServerScopeNameType,
+    scopeDescription: ResourceServerScopeDescriptionType
 )
 
 object ResourceServerScopeType {

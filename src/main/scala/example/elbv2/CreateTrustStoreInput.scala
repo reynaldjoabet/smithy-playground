@@ -4,10 +4,10 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class CreateTrustStoreInput(
-    name: scala.Option[java.lang.String] = scala.None,
-    caCertificatesBundleS3Bucket: scala.Option[java.lang.String] = scala.None,
-    caCertificatesBundleS3Key: scala.Option[java.lang.String] = scala.None,
-    caCertificatesBundleS3ObjectVersion: scala.Option[java.lang.String] = scala.None,
+    name: scala.Option[TrustStoreName] = scala.None,
+    caCertificatesBundleS3Bucket: scala.Option[S3Bucket] = scala.None,
+    caCertificatesBundleS3Key: scala.Option[S3Key] = scala.None,
+    caCertificatesBundleS3ObjectVersion: scala.Option[S3ObjectVersion] = scala.None,
     tags: scala.Option[TagList] = scala.None
 )
 

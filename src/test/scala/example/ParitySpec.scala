@@ -24,22 +24,38 @@ class ParitySpec extends munit.FunSuite {
     import example.mirror.dynamodb as m
     import example.dynamodb as h
     val mirror = m.PutItemInput(
-      "t",
+      m.TableArn("t"),
       Map(
-        "pk"   -> m.AttributeValue.S("a"),
-        "tags" -> m.AttributeValue.L(List(m.AttributeValue.N("1"), m.AttributeValue.NULL(true))),
+        "pk"   -> m.AttributeValue.S(m.StringAttributeValue("a")),
+        "tags" -> m.AttributeValue.L(
+          List(
+            m.AttributeValue.N(m.NumberAttributeValue("1")),
+            m.AttributeValue.NULL(m.NullAttributeValue(true))
+          )
+        ),
         "meta" -> m.AttributeValue.M(
-          Map("ok" -> m.AttributeValue.BOOL(true), "b" -> m.AttributeValue.B(Blob.fromUtf8("hi")))
+          Map(
+            "ok" -> m.AttributeValue.BOOL(m.BooleanAttributeValue(true)),
+            "b"  -> m.AttributeValue.B(m.BinaryAttributeValue(Blob.fromUtf8("hi")))
+          )
         )
       )
     )
     val hearth = h.PutItemInput(
-      "t",
+      h.TableArn("t"),
       Map(
-        "pk"   -> h.AttributeValue.S("a"),
-        "tags" -> h.AttributeValue.L(List(h.AttributeValue.N("1"), h.AttributeValue.NULL(true))),
+        "pk"   -> h.AttributeValue.S(h.StringAttributeValue("a")),
+        "tags" -> h.AttributeValue.L(
+          List(
+            h.AttributeValue.N(h.NumberAttributeValue("1")),
+            h.AttributeValue.NULL(h.NullAttributeValue(true))
+          )
+        ),
         "meta" -> h.AttributeValue.M(
-          Map("ok" -> h.AttributeValue.BOOL(true), "b" -> h.AttributeValue.B(Blob.fromUtf8("hi")))
+          Map(
+            "ok" -> h.AttributeValue.BOOL(h.BooleanAttributeValue(true)),
+            "b"  -> h.AttributeValue.B(h.BinaryAttributeValue(Blob.fromUtf8("hi")))
+          )
         )
       )
     )
@@ -69,7 +85,10 @@ class ParitySpec extends munit.FunSuite {
   test("Weather: defaults, sparse lists, Unit union members, timestamps") {
     import example.mirror.weather as m
     import example.weather as h
-    assertEquals(write(h.GetForecastInput("Oslo")), write(m.GetForecastInput("Oslo")))
+    assertEquals(
+      write(h.GetForecastInput(h.CityName("Oslo"))),
+      write(m.GetForecastInput(m.CityName("Oslo")))
+    )
     val output =
       """{"days":[{"date":1795687200,"copy":"c"},null],"type":{"sunny":{}},"next":null}"""
     assertEquals(write(read[h.GetForecastOutput](output)), write(read[m.GetForecastOutput](output)))
@@ -78,10 +97,18 @@ class ParitySpec extends munit.FunSuite {
     assertEquals(read[h.GetForecastInput]("""{"city":"Oslo"}""").units, None)
     assertEquals(
       write(
-        h.GetForecastInput("Oslo", units = Some(h.Units.IMPERIAL), detail = Some(h.Detail.HIGH))
+        h.GetForecastInput(
+          h.CityName("Oslo"),
+          units = Some(h.Units.IMPERIAL),
+          detail = Some(h.Detail.HIGH)
+        )
       ),
       write(
-        m.GetForecastInput("Oslo", units = Some(m.Units.IMPERIAL), detail = Some(m.Detail.HIGH))
+        m.GetForecastInput(
+          m.CityName("Oslo"),
+          units = Some(m.Units.IMPERIAL),
+          detail = Some(m.Detail.HIGH)
+        )
       )
     )
   }

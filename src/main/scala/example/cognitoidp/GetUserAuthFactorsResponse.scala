@@ -4,7 +4,7 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class GetUserAuthFactorsResponse(
-    username: java.lang.String,
+    username: UsernameType,
     preferredMfaSetting: scala.Option[java.lang.String] = scala.None,
     userMFASettingList: scala.Option[UserMFASettingListType] = scala.None,
     configuredUserAuthFactors: scala.Option[ConfiguredUserAuthFactorsListType] = scala.None

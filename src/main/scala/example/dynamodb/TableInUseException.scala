@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * A target table with the specified name is either being created or deleted.
   */
 final case class TableInUseException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "TableInUseException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

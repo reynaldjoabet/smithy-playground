@@ -7,22 +7,22 @@ import smithy.scala.runtime as rt
   * Contains detailed information about a bulk operation.
   */
 final case class BulkOperationDescription(
-    bulkOperationArn: scala.Option[java.lang.String] = scala.None,
+    bulkOperationArn: scala.Option[BulkOperationArn] = scala.None,
     bulkOperationStatus: scala.Option[BulkOperationStatus] = scala.None,
     tableDetails: scala.Option[BulkOperationTableDetails] = scala.None,
-    clientToken: scala.Option[java.lang.String] = scala.None,
+    clientToken: scala.Option[ClientToken] = scala.None,
     inputS3Configuration: scala.Option[InputS3Configuration] = scala.None,
     outputS3Configuration: scala.Option[OutputS3Configuration] = scala.None,
-    startTime: scala.Option[java.time.Instant] = scala.None,
-    endTime: scala.Option[java.time.Instant] = scala.None,
-    processedItemCount: scala.Long = 0L,
-    processedInputBytes: scala.Option[scala.Long] = scala.None,
-    totalInputBytes: scala.Option[scala.Long] = scala.None,
+    startTime: scala.Option[BulkOperationStartTime] = scala.None,
+    endTime: scala.Option[BulkOperationEndTime] = scala.None,
+    processedItemCount: BulkOperationItemCount = BulkOperationItemCount(0L),
+    processedInputBytes: scala.Option[ProcessedInputBytes] = scala.None,
+    totalInputBytes: scala.Option[TotalInputBytes] = scala.None,
     bulkOperationUsage: scala.Option[BulkOperationUsageMultiple] = scala.None,
-    failedItemCount: scala.Long = 0L,
-    failureCode: scala.Option[java.lang.String] = scala.None,
-    failureMessage: scala.Option[java.lang.String] = scala.None,
-    maxWriteRequestUnits: scala.Option[scala.Long] = scala.None,
+    failedItemCount: BulkOperationItemCount = BulkOperationItemCount(0L),
+    failureCode: scala.Option[FailureCode] = scala.None,
+    failureMessage: scala.Option[FailureMessage] = scala.None,
+    maxWriteRequestUnits: scala.Option[BulkOperationMaxWriteRequestUnits] = scala.None,
     performanceTier: scala.Option[BulkOperationPerformanceTier] = scala.None
 )
 

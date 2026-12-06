@@ -4,11 +4,15 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateSAMLProviderRequest(
-    samlMetadataDocument: scala.Option[java.lang.String] = scala.None,
-    samlProviderArn: java.lang.String,
+    samlMetadataDocument: scala.Option[SAMLMetadataDocumentType] = scala.None,
+    samlProviderArn: arnType,
     assertionEncryptionMode: scala.Option[assertionEncryptionModeType] = scala.None,
-    addPrivateKey: scala.Option[java.lang.String] = scala.None,
-    removePrivateKey: scala.Option[java.lang.String] = scala.None
+    addPrivateKey: scala.Option[privateKeyType] = scala.None,
+    removePrivateKey: scala.Option[privateKeyIdType] = scala.None,
+    contextProvider: scala.Option[ContextProvider] = scala.None,
+    identityCenterInstanceArn: scala.Option[identityCenterInstanceArnType] = scala.None,
+    removeContextProvider: scala.Option[scala.Boolean] = scala.None,
+    removeIdentityCenterInstance: scala.Option[scala.Boolean] = scala.None
 )
 
 object UpdateSAMLProviderRequest {
@@ -30,7 +34,11 @@ object UpdateSAMLProviderRequest {
       rt.Traits.empty
     ),
     rt.MemberDef("AddPrivateKey", () => rt.Prelude.String, rt.Traits.empty),
-    rt.MemberDef("RemovePrivateKey", () => rt.Prelude.String, rt.Traits.empty)
+    rt.MemberDef("RemovePrivateKey", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("ContextProvider", () => ContextProvider.schema, rt.Traits.empty),
+    rt.MemberDef("IdentityCenterInstanceArn", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("RemoveContextProvider", () => rt.Prelude.Boolean, rt.Traits.empty),
+    rt.MemberDef("RemoveIdentityCenterInstance", () => rt.Prelude.Boolean, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[UpdateSAMLProviderRequest] =

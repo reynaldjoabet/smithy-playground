@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GetParametersForImportRequest(
-    keyId: java.lang.String,
+    keyId: KeyIdType,
     wrappingAlgorithm: AlgorithmSpec,
     wrappingKeySpec: WrappingKeySpec
 )

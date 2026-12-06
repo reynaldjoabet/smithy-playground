@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type SslPolicyNames = scala.collection.immutable.List[java.lang.String]
+type SslPolicyNames = scala.collection.immutable.List[SslPolicyName]
 
 object SslPolicyNames {
 

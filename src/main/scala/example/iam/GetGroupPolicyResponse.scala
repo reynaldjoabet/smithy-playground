@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetGroupPolicy request.
   */
 final case class GetGroupPolicyResponse(
-    groupName: java.lang.String,
-    policyName: java.lang.String,
-    policyDocument: java.lang.String
+    groupName: groupNameType,
+    policyName: policyNameType,
+    policyDocument: policyDocumentType
 )
 
 object GetGroupPolicyResponse {

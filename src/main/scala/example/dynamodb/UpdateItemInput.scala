@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the input of an UpdateItem operation.
   */
 final case class UpdateItemInput(
-    tableName: java.lang.String,
+    tableName: TableArn,
     key: Key,
     attributeUpdates: scala.Option[AttributeUpdates] = scala.None,
     expected: scala.Option[ExpectedAttributeMap] = scala.None,
@@ -15,8 +15,8 @@ final case class UpdateItemInput(
     returnValues: scala.Option[ReturnValue] = scala.None,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
     returnItemCollectionMetrics: scala.Option[ReturnItemCollectionMetrics] = scala.None,
-    updateExpression: scala.Option[java.lang.String] = scala.None,
-    conditionExpression: scala.Option[java.lang.String] = scala.None,
+    updateExpression: scala.Option[UpdateExpression] = scala.None,
+    conditionExpression: scala.Option[ConditionExpression] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =

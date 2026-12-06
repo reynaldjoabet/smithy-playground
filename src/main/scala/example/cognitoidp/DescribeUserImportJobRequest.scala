@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to describe the user import job.
   */
 final case class DescribeUserImportJobRequest(
-    userPoolId: java.lang.String,
-    jobId: java.lang.String
+    userPoolId: UserPoolIdType,
+    jobId: UserImportJobIdType
 )
 
 object DescribeUserImportJobRequest {

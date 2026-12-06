@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type SourceNatIpv6Prefixes = scala.collection.immutable.List[java.lang.String]
+type SourceNatIpv6Prefixes = scala.collection.immutable.List[SourceNatIpv6Prefix]
 
 object SourceNatIpv6Prefixes {
 

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the signature verification failed.
   */
 final case class KMSInvalidSignatureException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "KMSInvalidSignatureException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

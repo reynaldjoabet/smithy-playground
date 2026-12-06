@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Error code 400.
   */
 final case class UnsupportedOperation(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "UnsupportedOperation"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

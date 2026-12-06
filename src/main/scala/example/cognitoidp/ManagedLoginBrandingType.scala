@@ -7,13 +7,13 @@ import smithy.scala.runtime as rt
   * A managed login branding style that's assigned to a user pool app client.
   */
 final case class ManagedLoginBrandingType(
-    managedLoginBrandingId: scala.Option[java.lang.String] = scala.None,
-    userPoolId: scala.Option[java.lang.String] = scala.None,
+    managedLoginBrandingId: scala.Option[ManagedLoginBrandingIdType] = scala.None,
+    userPoolId: scala.Option[UserPoolIdType] = scala.None,
     useCognitoProvidedValues: scala.Boolean = false,
     settings: scala.Option[rt.Document] = scala.None,
     assets: scala.Option[AssetListType] = scala.None,
-    creationDate: scala.Option[java.time.Instant] = scala.None,
-    lastModifiedDate: scala.Option[java.time.Instant] = scala.None
+    creationDate: scala.Option[DateType] = scala.None,
+    lastModifiedDate: scala.Option[DateType] = scala.None
 )
 
 object ManagedLoginBrandingType {

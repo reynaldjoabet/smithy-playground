@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown when the challenge from StartWebAuthn registration has expired.
   */
 final case class WebAuthnChallengeNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "WebAuthnChallengeNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

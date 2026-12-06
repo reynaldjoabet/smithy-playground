@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class DisableKeyRequest(
-    keyId: java.lang.String
+    keyId: KeyIdType
 )
 
 object DisableKeyRequest {

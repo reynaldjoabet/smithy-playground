@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type CallbackURLsListType = scala.collection.immutable.List[java.lang.String]
+type CallbackURLsListType = scala.collection.immutable.List[RedirectUrlType]
 
 object CallbackURLsListType {
 

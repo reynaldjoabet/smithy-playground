@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Optional object containing the parameters specific to an incremental export.
   */
 final case class IncrementalExportSpecification(
-    exportFromTime: scala.Option[java.time.Instant] = scala.None,
-    exportToTime: scala.Option[java.time.Instant] = scala.None,
+    exportFromTime: scala.Option[ExportFromTime] = scala.None,
+    exportToTime: scala.Option[ExportToTime] = scala.None,
     exportViewType: scala.Option[ExportViewType] = scala.None
 )
 

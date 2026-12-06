@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful UpdateSAMLProvider request.
   */
 final case class UpdateSAMLProviderResponse(
-    samlProviderArn: scala.Option[java.lang.String] = scala.None
+    samlProviderArn: scala.Option[arnType] = scala.None
 )
 
 object UpdateSAMLProviderResponse {

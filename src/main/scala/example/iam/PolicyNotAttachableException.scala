@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * service-linked role for that service.
   */
 final case class PolicyNotAttachableException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[policyNotAttachableMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "PolicyNotAttachableException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -4,9 +4,9 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ListKeyPoliciesRequest(
-    keyId: java.lang.String,
-    limit: scala.Option[scala.Int] = scala.None,
-    marker: scala.Option[java.lang.String] = scala.None
+    keyId: KeyIdType,
+    limit: scala.Option[LimitType] = scala.None,
+    marker: scala.Option[MarkerType] = scala.None
 )
 
 object ListKeyPoliciesRequest {

@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * The codes to use when checking for a successful response from a target.
   */
 final case class Matcher(
-    httpCode: scala.Option[java.lang.String] = scala.None,
-    grpcCode: scala.Option[java.lang.String] = scala.None
+    httpCode: scala.Option[HttpCode] = scala.None,
+    grpcCode: scala.Option[GrpcCode] = scala.None
 )
 
 object Matcher {

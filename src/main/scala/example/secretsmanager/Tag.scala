@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * A structure that contains information about a tag.
   */
 final case class Tag(
-    key: scala.Option[java.lang.String] = scala.None,
-    value: scala.Option[java.lang.String] = scala.None
+    key: scala.Option[TagKeyType] = scala.None,
+    value: scala.Option[TagValueType] = scala.None
 )
 
 object Tag {

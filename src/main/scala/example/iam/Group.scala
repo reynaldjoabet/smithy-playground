@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Contains information about an IAM group entity.
   */
 final case class Group(
-    path: java.lang.String,
-    groupName: java.lang.String,
-    groupId: java.lang.String,
-    arn: java.lang.String,
-    createDate: java.time.Instant
+    path: pathType,
+    groupName: groupNameType,
+    groupId: idType,
+    arn: arnType,
+    createDate: dateType
 )
 
 object Group {

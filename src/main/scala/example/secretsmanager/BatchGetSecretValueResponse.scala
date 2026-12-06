@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class BatchGetSecretValueResponse(
     secretValues: scala.Option[SecretValuesType] = scala.None,
-    nextToken: scala.Option[java.lang.String] = scala.None,
+    nextToken: scala.Option[NextTokenType] = scala.None,
     errors: scala.Option[APIErrorListType] = scala.None
 )
 

@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type groupNameListType = scala.collection.immutable.List[java.lang.String]
+type groupNameListType = scala.collection.immutable.List[groupNameType]
 
 object groupNameListType {
 

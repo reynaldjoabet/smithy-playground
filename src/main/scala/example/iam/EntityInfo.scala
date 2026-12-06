@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Contains details about the specified entity (user or role).
   */
 final case class EntityInfo(
-    arn: java.lang.String,
-    name: java.lang.String,
+    arn: arnType,
+    name: userNameType,
     `type`: policyOwnerEntityType,
-    id: java.lang.String,
-    path: scala.Option[java.lang.String] = scala.None
+    id: idType,
+    path: scala.Option[pathType] = scala.None
 )
 
 object EntityInfo {

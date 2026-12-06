@@ -8,13 +8,14 @@ import smithy.scala.runtime as rt
   * requirements.
   */
 final case class PasswordPolicyType(
-    minimumLength: scala.Option[scala.Int] = scala.None,
+    minimumLength: scala.Option[PasswordPolicyMinLengthType] = scala.None,
     requireUppercase: scala.Boolean = false,
     requireLowercase: scala.Boolean = false,
     requireNumbers: scala.Boolean = false,
     requireSymbols: scala.Boolean = false,
-    passwordHistorySize: scala.Option[scala.Int] = scala.None,
-    temporaryPasswordValidityDays: scala.Int = 0
+    passwordHistorySize: scala.Option[PasswordHistorySizeType] = scala.None,
+    temporaryPasswordValidityDays: TemporaryPasswordValidityDaysType =
+      TemporaryPasswordValidityDaysType(0)
 )
 
 object PasswordPolicyType {

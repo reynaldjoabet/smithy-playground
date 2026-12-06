@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   * indexes.
   */
 final case class BulkOperationUsage(
-    tableName: scala.Option[java.lang.String] = scala.None,
-    bulkPutBytes: scala.Option[scala.Long] = scala.None,
+    tableName: scala.Option[TableArn] = scala.None,
+    bulkPutBytes: scala.Option[NonNegativeLongObject] = scala.None,
     table: scala.Option[BulkOperationBytes] = scala.None,
     localSecondaryIndexes: scala.Option[SecondaryIndexesBulkBytesMap] = scala.None,
     globalSecondaryIndexes: scala.Option[SecondaryIndexesBulkBytesMap] = scala.None,

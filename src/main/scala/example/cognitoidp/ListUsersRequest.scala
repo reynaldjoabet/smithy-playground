@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Represents the request to list users.
   */
 final case class ListUsersRequest(
-    userPoolId: java.lang.String,
+    userPoolId: UserPoolIdType,
     attributesToGet: scala.Option[SearchedAttributeNamesListType] = scala.None,
-    limit: scala.Option[scala.Int] = scala.None,
-    paginationToken: scala.Option[java.lang.String] = scala.None,
-    filter: scala.Option[java.lang.String] = scala.None
+    limit: scala.Option[QueryLimitType] = scala.None,
+    paginationToken: scala.Option[SearchPaginationTokenType] = scala.None,
+    filter: scala.Option[UserFilterType] = scala.None
 )
 
 object ListUsersRequest {

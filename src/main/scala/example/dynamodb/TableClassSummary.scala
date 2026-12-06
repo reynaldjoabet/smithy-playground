@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class TableClassSummary(
     tableClass: scala.Option[TableClass] = scala.None,
-    lastUpdateDateTime: scala.Option[java.time.Instant] = scala.None
+    lastUpdateDateTime: scala.Option[Date] = scala.None
 )
 
 object TableClassSummary {

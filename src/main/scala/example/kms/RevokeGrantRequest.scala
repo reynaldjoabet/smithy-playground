@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class RevokeGrantRequest(
-    keyId: java.lang.String,
-    grantId: java.lang.String,
+    keyId: KeyIdType,
+    grantId: GrantIdType,
     dryRun: scala.Option[scala.Boolean] = scala.None
 )
 

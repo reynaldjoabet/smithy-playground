@@ -4,10 +4,10 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class PutResourcePolicyInput(
-    resourceArn: java.lang.String,
-    policy: java.lang.String,
-    expectedRevisionId: scala.Option[java.lang.String] = scala.None,
-    confirmRemoveSelfResourceAccess: scala.Option[scala.Boolean] = scala.None
+    resourceArn: ResourceArnString,
+    policy: ResourcePolicy,
+    expectedRevisionId: scala.Option[PolicyRevisionId] = scala.None,
+    confirmRemoveSelfResourceAccess: scala.Option[ConfirmRemoveSelfResourceAccess] = scala.None
 )
 
 object PutResourcePolicyInput {

@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * The UpdateUserPoolDomain response output.
   */
 final case class UpdateUserPoolDomainResponse(
-    managedLoginVersion: scala.Option[scala.Int] = scala.None,
-    cloudFrontDomain: scala.Option[java.lang.String] = scala.None,
+    managedLoginVersion: scala.Option[WrappedIntegerType] = scala.None,
+    cloudFrontDomain: scala.Option[DomainType] = scala.None,
     routing: scala.Option[RoutingType] = scala.None
 )
 

@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class DeleteTermsRequest(
-    termsId: java.lang.String,
-    userPoolId: java.lang.String
+    termsId: TermsIdType,
+    userPoolId: UserPoolIdType
 )
 
 object DeleteTermsRequest {

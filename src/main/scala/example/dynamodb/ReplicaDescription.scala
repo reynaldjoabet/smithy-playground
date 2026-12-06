@@ -7,17 +7,17 @@ import smithy.scala.runtime as rt
   * Contains the details of the replica.
   */
 final case class ReplicaDescription(
-    regionName: scala.Option[java.lang.String] = scala.None,
+    regionName: scala.Option[RegionName] = scala.None,
     replicaStatus: scala.Option[ReplicaStatus] = scala.None,
     replicaArn: scala.Option[java.lang.String] = scala.None,
-    replicaStatusDescription: scala.Option[java.lang.String] = scala.None,
-    replicaStatusPercentProgress: scala.Option[java.lang.String] = scala.None,
-    kmsMasterKeyId: scala.Option[java.lang.String] = scala.None,
+    replicaStatusDescription: scala.Option[ReplicaStatusDescription] = scala.None,
+    replicaStatusPercentProgress: scala.Option[ReplicaStatusPercentProgress] = scala.None,
+    kmsMasterKeyId: scala.Option[KMSMasterKeyId] = scala.None,
     provisionedThroughputOverride: scala.Option[ProvisionedThroughputOverride] = scala.None,
     onDemandThroughputOverride: scala.Option[OnDemandThroughputOverride] = scala.None,
     warmThroughput: scala.Option[TableWarmThroughputDescription] = scala.None,
     globalSecondaryIndexes: scala.Option[ReplicaGlobalSecondaryIndexDescriptionList] = scala.None,
-    replicaInaccessibleDateTime: scala.Option[java.time.Instant] = scala.None,
+    replicaInaccessibleDateTime: scala.Option[Date] = scala.None,
     replicaTableClassSummary: scala.Option[TableClassSummary] = scala.None,
     globalTableSettingsReplicationMode: scala.Option[GlobalTableSettingsReplicationMode] =
       scala.None

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the bulk put vector bytes used by a vector index during a bulk operation.
   */
 final case class BulkOperationVectorBytes(
-    bulkPutVectorBytes: scala.Option[scala.Long] = scala.None
+    bulkPutVectorBytes: scala.Option[NonNegativeLongObject] = scala.None
 )
 
 object BulkOperationVectorBytes {

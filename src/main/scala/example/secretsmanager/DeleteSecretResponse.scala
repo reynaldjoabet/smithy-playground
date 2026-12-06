@@ -4,9 +4,9 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class DeleteSecretResponse(
-    arn: scala.Option[java.lang.String] = scala.None,
-    name: scala.Option[java.lang.String] = scala.None,
-    deletionDate: scala.Option[java.time.Instant] = scala.None
+    arn: scala.Option[SecretARNType] = scala.None,
+    name: scala.Option[SecretNameType] = scala.None,
+    deletionDate: scala.Option[DeletionDateType] = scala.None
 )
 
 object DeleteSecretResponse {

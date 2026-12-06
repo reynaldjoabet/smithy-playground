@@ -24,23 +24,31 @@ class FormatBridgeSpec extends munit.FunSuite {
     codec.deserialize(bytes)(r => c.read(r, c.schema))
 
   private val table = TableDescription(
-    tableName = Some("orders"),
+    tableName = Some(TableName("orders")),
     tableStatus = Some(TableStatus.ACTIVE),
-    creationDateTime = Some(Instant.parse("2026-11-27T09:30:00.250Z")),
+    creationDateTime = Some(Date(Instant.parse("2026-11-27T09:30:00.250Z"))),
     itemCount = Some(42L),
     provisionedThroughput = Some(
-      ProvisionedThroughputDescription(readCapacityUnits = Some(5L), writeCapacityUnits = Some(1L))
+      ProvisionedThroughputDescription(
+        readCapacityUnits = Some(NonNegativeLongObject(5L)),
+        writeCapacityUnits = Some(NonNegativeLongObject(1L))
+      )
     )
   )
 
   private val put = Put(
     item = Map(
-      "id"    -> AttributeValue.S("o-1"),
-      "data"  -> AttributeValue.B(Blob.fromUtf8("bytes")),
-      "tags"  -> AttributeValue.L(List(AttributeValue.N("1"), AttributeValue.BOOL(true))),
+      "id"   -> AttributeValue.S(StringAttributeValue("o-1")),
+      "data" -> AttributeValue.B(BinaryAttributeValue(Blob.fromUtf8("bytes"))),
+      "tags" -> AttributeValue.L(
+        List(
+          AttributeValue.N(NumberAttributeValue("1")),
+          AttributeValue.BOOL(BooleanAttributeValue(true))
+        )
+      ),
       "inner" -> AttributeValue.M(Map("deep" -> AttributeValue.M(Map.empty)))
     ),
-    tableName = "orders"
+    tableName = TableArn("orders")
   )
 
   private val forecast = GetForecastOutput(
@@ -72,7 +80,7 @@ class FormatBridgeSpec extends munit.FunSuite {
     val codec = new MessagePackCodec
     val c     = summon[SchemaCodec[GetForecastOutput]]
     val value = codec.toDynamicValue(w =>
-      c.write(w, c.schema, GetForecastOutput(next = Some("t"), `type` = Kind.Rain(3)))
+      c.write(w, c.schema, GetForecastOutput(next = Some(PageToken("t")), `type` = Kind.Rain(3)))
     )
     value match {
       case DynamicValue.Record(fields) =>
@@ -87,7 +95,7 @@ class FormatBridgeSpec extends munit.FunSuite {
 
   test("YAML is readable text") {
     val yaml = new String(
-      write(new YamlCodec, GetForecastOutput(next = Some("t"), `type` = Kind.Rain(3))),
+      write(new YamlCodec, GetForecastOutput(next = Some(PageToken("t")), `type` = Kind.Rain(3))),
       UTF_8
     )
     assert(yaml.contains("next: t"), yaml)
@@ -96,7 +104,10 @@ class FormatBridgeSpec extends munit.FunSuite {
 
   test("ZIO Blocks JSON is plain JSON: member names as written, unions as one-key objects") {
     val json = new String(
-      write(new ZioBlocksJsonCodec, GetForecastOutput(next = Some("t"), `type` = Kind.Rain(3))),
+      write(
+        new ZioBlocksJsonCodec,
+        GetForecastOutput(next = Some(PageToken("t")), `type` = Kind.Rain(3))
+      ),
       UTF_8
     )
     assertEquals(json, """{"next":"t","type":{"rain":3}}""")

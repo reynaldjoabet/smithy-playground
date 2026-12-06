@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class CreateUserPoolReplicaRequest(
-    userPoolId: java.lang.String,
-    regionName: java.lang.String,
+    userPoolId: UserPoolIdType,
+    regionName: RegionNameType,
     userPoolTags: scala.Option[UserPoolTagsType] = scala.None
 )
 

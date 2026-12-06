@@ -4,10 +4,10 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class SetUICustomizationRequest(
-    userPoolId: java.lang.String,
-    clientId: scala.Option[java.lang.String] = scala.None,
-    css: scala.Option[java.lang.String] = scala.None,
-    imageFile: scala.Option[rt.Blob] = scala.None
+    userPoolId: UserPoolIdType,
+    clientId: scala.Option[ClientIdType] = scala.None,
+    css: scala.Option[CSSType] = scala.None,
+    imageFile: scala.Option[ImageFileType] = scala.None
 )
 
 object SetUICustomizationRequest {

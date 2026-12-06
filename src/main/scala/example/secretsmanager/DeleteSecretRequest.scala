@@ -4,8 +4,8 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class DeleteSecretRequest(
-    secretId: java.lang.String,
-    recoveryWindowInDays: scala.Option[scala.Long] = scala.None,
+    secretId: SecretIdType,
+    recoveryWindowInDays: scala.Option[RecoveryWindowInDaysType] = scala.None,
     forceDeleteWithoutRecovery: scala.Option[scala.Boolean] = scala.None
 )
 

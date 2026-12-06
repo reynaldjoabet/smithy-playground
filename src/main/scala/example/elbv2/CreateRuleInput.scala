@@ -4,9 +4,9 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class CreateRuleInput(
-    listenerArn: scala.Option[java.lang.String] = scala.None,
+    listenerArn: scala.Option[ListenerArn] = scala.None,
     conditions: scala.Option[RuleConditionList] = scala.None,
-    priority: scala.Option[scala.Int] = scala.None,
+    priority: scala.Option[RulePriority] = scala.None,
     actions: scala.Option[Actions] = scala.None,
     tags: scala.Option[TagList] = scala.None,
     transforms: scala.Option[RuleTransformList] = scala.None

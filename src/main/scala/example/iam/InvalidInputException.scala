@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * parameter.
   */
 final case class InvalidInputException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[invalidInputMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "InvalidInputException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ListTablesOutput(
     tableNames: scala.Option[TableNameList] = scala.None,
-    lastEvaluatedTableName: scala.Option[java.lang.String] = scala.None
+    lastEvaluatedTableName: scala.Option[TableName] = scala.None
 )
 
 object ListTablesOutput {

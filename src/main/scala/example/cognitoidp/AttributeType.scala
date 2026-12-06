@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * The name and value of a user attribute.
   */
 final case class AttributeType(
-    name: java.lang.String,
-    value: scala.Option[java.lang.String] = scala.None
+    name: AttributeNameType,
+    value: scala.Option[AttributeValueType] = scala.None
 )
 
 object AttributeType {

@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * resource.
   */
 final case class LimitExceededException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "LimitExceededException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

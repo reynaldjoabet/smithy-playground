@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents a replica to be modified.
   */
 final case class UpdateReplicationGroupMemberAction(
-    regionName: java.lang.String,
-    kmsMasterKeyId: scala.Option[java.lang.String] = scala.None,
+    regionName: RegionName,
+    kmsMasterKeyId: scala.Option[KMSMasterKeyId] = scala.None,
     provisionedThroughputOverride: scala.Option[ProvisionedThroughputOverride] = scala.None,
     onDemandThroughputOverride: scala.Option[OnDemandThroughputOverride] = scala.None,
     globalSecondaryIndexes: scala.Option[ReplicaGlobalSecondaryIndexList] = scala.None,

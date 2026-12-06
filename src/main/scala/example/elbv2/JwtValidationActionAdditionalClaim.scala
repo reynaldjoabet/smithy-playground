@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class JwtValidationActionAdditionalClaim(
     format: scala.Option[JwtValidationActionAdditionalClaimFormatEnum] = scala.None,
-    name: scala.Option[java.lang.String] = scala.None,
+    name: scala.Option[JwtValidationActionAdditionalClaimName] = scala.None,
     values: scala.Option[JwtValidationActionAdditionalClaimValues] = scala.None
 )
 

@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ReEncryptRequest(
-    ciphertextBlob: scala.Option[rt.Blob] = scala.None,
+    ciphertextBlob: scala.Option[CiphertextType] = scala.None,
     sourceEncryptionContext: scala.Option[EncryptionContextType] = scala.None,
-    sourceKeyId: scala.Option[java.lang.String] = scala.None,
-    destinationKeyId: java.lang.String,
+    sourceKeyId: scala.Option[KeyIdType] = scala.None,
+    destinationKeyId: KeyIdType,
     destinationEncryptionContext: scala.Option[EncryptionContextType] = scala.None,
     sourceEncryptionAlgorithm: scala.Option[EncryptionAlgorithmSpec] = scala.None,
     destinationEncryptionAlgorithm: scala.Option[EncryptionAlgorithmSpec] = scala.None,

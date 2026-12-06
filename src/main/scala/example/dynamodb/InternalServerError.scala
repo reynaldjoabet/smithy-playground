@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * An error occurred on the server side.
   */
 final case class InternalServerError(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "InternalServerError"),
-      message.orNull,
+      message.map(_.value).orNull,
       "server"
     )
 

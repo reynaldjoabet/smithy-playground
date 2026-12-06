@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The tags associated with a resource.
   */
 final case class TagDescription(
-    resourceArn: scala.Option[java.lang.String] = scala.None,
+    resourceArn: scala.Option[ResourceArn] = scala.None,
     tags: scala.Option[TagList] = scala.None
 )
 

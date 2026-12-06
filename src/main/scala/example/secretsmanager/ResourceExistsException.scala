@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * A resource with the ID you requested already exists.
   */
 final case class ResourceExistsException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.secretsmanager", "ResourceExistsException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

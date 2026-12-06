@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class CreateCustomKeyStoreResponse(
-    customKeyStoreId: scala.Option[java.lang.String] = scala.None
+    customKeyStoreId: scala.Option[CustomKeyStoreIdType] = scala.None
 )
 
 object CreateCustomKeyStoreResponse {

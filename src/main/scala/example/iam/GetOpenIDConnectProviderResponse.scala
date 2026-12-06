@@ -7,11 +7,14 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetOpenIDConnectProvider request.
   */
 final case class GetOpenIDConnectProviderResponse(
-    url: scala.Option[java.lang.String] = scala.None,
+    url: scala.Option[OpenIDConnectProviderUrlType] = scala.None,
     clientIDList: scala.Option[clientIDListType] = scala.None,
     thumbprintList: scala.Option[thumbprintListType] = scala.None,
-    createDate: scala.Option[java.time.Instant] = scala.None,
-    tags: scala.Option[tagListType] = scala.None
+    createDate: scala.Option[dateType] = scala.None,
+    tags: scala.Option[tagListType] = scala.None,
+    contextProvider: scala.Option[ContextProvider] = scala.None,
+    identityCenterInstanceArn: scala.Option[identityCenterInstanceArnType] = scala.None,
+    identityStoreArn: scala.Option[arnType] = scala.None
 )
 
 object GetOpenIDConnectProviderResponse {
@@ -25,7 +28,10 @@ object GetOpenIDConnectProviderResponse {
     rt.MemberDef("ClientIDList", () => clientIDListType.schema, rt.Traits.empty),
     rt.MemberDef("ThumbprintList", () => thumbprintListType.schema, rt.Traits.empty),
     rt.MemberDef("CreateDate", () => rt.Prelude.Timestamp, rt.Traits.empty),
-    rt.MemberDef("Tags", () => tagListType.schema, rt.Traits.empty)
+    rt.MemberDef("Tags", () => tagListType.schema, rt.Traits.empty),
+    rt.MemberDef("ContextProvider", () => ContextProvider.schema, rt.Traits.empty),
+    rt.MemberDef("IdentityCenterInstanceArn", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("IdentityStoreArn", () => rt.Prelude.String, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[GetOpenIDConnectProviderResponse] =

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents a global secondary index to be deleted from an existing table.
   */
 final case class DeleteGlobalSecondaryIndexAction(
-    indexName: java.lang.String
+    indexName: IndexName
 )
 
 object DeleteGlobalSecondaryIndexAction {

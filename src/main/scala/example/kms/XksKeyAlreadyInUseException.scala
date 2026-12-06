@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * this external key store.
   */
 final case class XksKeyAlreadyInUseException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "XksKeyAlreadyInUseException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

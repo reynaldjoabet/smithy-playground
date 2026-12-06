@@ -4,9 +4,9 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class PutKeyPolicyRequest(
-    keyId: java.lang.String,
-    policyName: scala.Option[java.lang.String] = scala.None,
-    policy: java.lang.String,
+    keyId: KeyIdType,
+    policyName: scala.Option[PolicyNameType] = scala.None,
+    policy: PolicyType,
     bypassPolicyLockoutSafetyCheck: scala.Option[scala.Boolean] = scala.None
 )
 

@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   * the table.
   */
 final case class TableWarmThroughputDescription(
-    readUnitsPerSecond: scala.Option[scala.Long] = scala.None,
-    writeUnitsPerSecond: scala.Option[scala.Long] = scala.None,
+    readUnitsPerSecond: scala.Option[PositiveLongObject] = scala.None,
+    writeUnitsPerSecond: scala.Option[PositiveLongObject] = scala.None,
     status: scala.Option[TableStatus] = scala.None
 )
 

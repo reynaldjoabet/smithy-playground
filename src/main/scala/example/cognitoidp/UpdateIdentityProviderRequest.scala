@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class UpdateIdentityProviderRequest(
-    userPoolId: java.lang.String,
-    providerName: java.lang.String,
+    userPoolId: UserPoolIdType,
+    providerName: ProviderNameType,
     providerDetails: scala.Option[ProviderDetailsType] = scala.None,
     attributeMapping: scala.Option[AttributeMappingType] = scala.None,
     idpIdentifiers: scala.Option[IdpIdentifiersListType] = scala.None,

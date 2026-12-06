@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the DynamoDB Streams configuration for a table in DynamoDB.
   */
 final case class StreamSpecification(
-    streamEnabled: scala.Boolean,
+    streamEnabled: StreamEnabled,
     streamViewType: scala.Option[StreamViewType] = scala.None
 )
 

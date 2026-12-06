@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified allocation ID does not exist.
   */
 final case class AllocationIdNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "AllocationIdNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

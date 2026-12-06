@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The definition of a vector attribute for a vector index.
   */
 final case class VectorAttributeDefinition(
-    attributeName: java.lang.String
+    attributeName: VectorAttributeName
 )
 
 object VectorAttributeDefinition {

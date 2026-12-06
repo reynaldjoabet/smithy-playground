@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UntagOpenIDConnectProviderRequest(
-    openIDConnectProviderArn: java.lang.String,
+    openIDConnectProviderArn: arnType,
     tagKeys: tagKeyListType
 )
 

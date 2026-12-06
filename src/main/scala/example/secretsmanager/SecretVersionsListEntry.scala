@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * A structure that contains information about one version of a secret.
   */
 final case class SecretVersionsListEntry(
-    versionId: scala.Option[java.lang.String] = scala.None,
+    versionId: scala.Option[SecretVersionIdType] = scala.None,
     versionStages: scala.Option[SecretVersionStagesType] = scala.None,
-    lastAccessedDate: scala.Option[java.time.Instant] = scala.None,
-    createdDate: scala.Option[java.time.Instant] = scala.None,
+    lastAccessedDate: scala.Option[LastAccessedDateType] = scala.None,
+    createdDate: scala.Option[CreatedDateType] = scala.None,
     kmsKeyIds: scala.Option[KmsKeyIdListType] = scala.None
 )
 

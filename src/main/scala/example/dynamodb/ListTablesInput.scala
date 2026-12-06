@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the input of a ListTables operation.
   */
 final case class ListTablesInput(
-    exclusiveStartTableName: scala.Option[java.lang.String] = scala.None,
-    limit: scala.Option[scala.Int] = scala.None
+    exclusiveStartTableName: scala.Option[TableName] = scala.None,
+    limit: scala.Option[ListTablesInputLimit] = scala.None
 )
 
 object ListTablesInput {

@@ -208,6 +208,13 @@ trait CognitoIdentityProviderClient {
   def associateSoftwareToken(input: AssociateSoftwareTokenRequest): AssociateSoftwareTokenResponse
 
   /**
+    * Cancels a point-in-time recovery of a user pool before Amazon Cognito applies any changes.
+    */
+  def cancelPointInTimeRecovery(
+      input: CancelPointInTimeRecoveryRequest
+  ): CancelPointInTimeRecoveryResponse
+
+  /**
     * Changes the password for the currently signed-in user.
     */
   def changePassword(input: ChangePasswordRequest): ChangePasswordResponse
@@ -234,6 +241,11 @@ trait CognitoIdentityProviderClient {
     * Confirms the account of a new user.
     */
   def confirmSignUp(input: ConfirmSignUpRequest): ConfirmSignUpResponse
+
+  /**
+    * Creates a Client ID Metadata Document (CIMD) policy for an app client.
+    */
+  def createCIMDPolicy(input: CreateCIMDPolicyRequest): CreateCIMDPolicyResponse
 
   /**
     * Creates a new group in the specified user pool.
@@ -289,6 +301,11 @@ trait CognitoIdentityProviderClient {
     * Creates a replica of an existing user pool in a specified Amazon Web Services Region.
     */
   def createUserPoolReplica(input: CreateUserPoolReplicaRequest): CreateUserPoolReplicaResponse
+
+  /**
+    * Deletes a Client ID Metadata Document (CIMD) policy.
+    */
+  def deleteCIMDPolicy(input: DeleteCIMDPolicyRequest): DeleteCIMDPolicyResponse
 
   /**
     * Deletes a group from the specified user pool.
@@ -360,6 +377,11 @@ trait CognitoIdentityProviderClient {
   ): DeleteWebAuthnCredentialResponse
 
   /**
+    * Returns the configuration of a Client ID Metadata Document (CIMD) policy.
+    */
+  def describeCIMDPolicy(input: DescribeCIMDPolicyRequest): DescribeCIMDPolicyResponse
+
+  /**
     * Given a user pool ID and identity provider (IdP) name, returns details about the IdP.
     */
   def describeIdentityProvider(
@@ -380,6 +402,14 @@ trait CognitoIdentityProviderClient {
   def describeManagedLoginBrandingByClient(
       input: DescribeManagedLoginBrandingByClientRequest
   ): DescribeManagedLoginBrandingByClientResponse
+
+  /**
+    * Returns details about a point-in-time recovery of a user pool, including its status and the
+    * point in time that it restores the user pool to.
+    */
+  def describePointInTimeRecovery(
+      input: DescribePointInTimeRecoveryRequest
+  ): DescribePointInTimeRecoveryResponse
 
   /**
     * Describes a resource server.
@@ -446,6 +476,12 @@ trait CognitoIdentityProviderClient {
     * Issues an access token for machine-to-machine (M2M) authorization.
     */
   def getClientToken(input: GetClientTokenRequest): GetClientTokenResponse
+
+  /**
+    * Exchanges an existing token for a new token that is scoped and audience-bound for a specific
+    * downstream service, following the OAuth 2.0 Token Exchange grant type.
+    */
+  def getDerivedToken(input: GetDerivedTokenRequest): GetDerivedTokenResponse
 
   /**
     * Given a device key, returns information about a remembered device for the current user.
@@ -547,6 +583,24 @@ trait CognitoIdentityProviderClient {
   def initiateAuth(input: InitiateAuthRequest): InitiateAuthResponse
 
   /**
+    * Initiates a point-in-time recovery of a user pool to a time in the past that you specify.
+    */
+  def initiatePointInTimeRecovery(
+      input: InitiatePointInTimeRecoveryRequest
+  ): InitiatePointInTimeRecoveryResponse
+
+  /**
+    * Lists the Client ID Metadata Document (CIMD) policies in a user pool.
+    */
+  def listCIMDPolicies(input: ListCIMDPoliciesRequest): ListCIMDPoliciesResponse
+
+  /**
+    * Lists the client ID metadata document URLs that Amazon Cognito has received for a Client ID
+    * Metadata Document (CIMD) policy, with the cache state of each URL.
+    */
+  def listClientMetadataURLs(input: ListClientMetadataURLsRequest): ListClientMetadataURLsResponse
+
+  /**
     * Lists the devices that Amazon Cognito has registered to the currently signed-in user.
     */
   def listDevices(input: ListDevicesRequest): ListDevicesResponse
@@ -560,6 +614,14 @@ trait CognitoIdentityProviderClient {
     * Given a user pool ID, returns information about configured identity providers (IdPs).
     */
   def listIdentityProviders(input: ListIdentityProvidersRequest): ListIdentityProvidersResponse
+
+  /**
+    * Lists the point-in-time recoveries of a user pool, including the active recovery and past
+    * recoveries.
+    */
+  def listPointInTimeRecoveries(
+      input: ListPointInTimeRecoveriesRequest
+  ): ListPointInTimeRecoveriesResponse
 
   /**
     * Given a user pool ID, returns all resource servers and their details.
@@ -703,6 +765,13 @@ trait CognitoIdentityProviderClient {
   def signUp(input: SignUpRequest): SignUpResponse
 
   /**
+    * Applies a point-in-time recovery to a user pool.
+    */
+  def startPointInTimeRecovery(
+      input: StartPointInTimeRecoveryRequest
+  ): StartPointInTimeRecoveryResponse
+
+  /**
     * Instructs your user pool to start importing users from a CSV file that contains their
     * usernames and attributes.
     */
@@ -737,6 +806,19 @@ trait CognitoIdentityProviderClient {
   def updateAuthEventFeedback(
       input: UpdateAuthEventFeedbackRequest
   ): UpdateAuthEventFeedbackResponse
+
+  /**
+    * Updates the configuration of a Client ID Metadata Document (CIMD) policy.
+    */
+  def updateCIMDPolicy(input: UpdateCIMDPolicyRequest): UpdateCIMDPolicyResponse
+
+  /**
+    * Changes the cache state of a client metadata document URL for a client ID metadata document
+    * (CIMD) policy.
+    */
+  def updateClientMetadataURLState(
+      input: UpdateClientMetadataURLStateRequest
+  ): UpdateClientMetadataURLStateResponse
 
   /**
     * Updates the status of a the currently signed-in user's device so that it is marked as
@@ -823,7 +905,7 @@ trait CognitoIdentityProviderClient {
       input: AdminListGroupsForUserRequest
   ): scala.collection.Iterator[AdminListGroupsForUserResponse] =
     rt.Paginator
-      .pages[AdminListGroupsForUserRequest, AdminListGroupsForUserResponse, java.lang.String](
+      .pages[AdminListGroupsForUserRequest, AdminListGroupsForUserResponse, PaginationKey](
         input,
         in => adminListGroupsForUser(in),
         out => out.nextToken,
@@ -838,9 +920,37 @@ trait CognitoIdentityProviderClient {
       input: AdminListUserAuthEventsRequest
   ): scala.collection.Iterator[AdminListUserAuthEventsResponse] =
     rt.Paginator
-      .pages[AdminListUserAuthEventsRequest, AdminListUserAuthEventsResponse, java.lang.String](
+      .pages[AdminListUserAuthEventsRequest, AdminListUserAuthEventsResponse, PaginationKey](
         input,
         in => adminListUserAuthEvents(in),
+        out => out.nextToken,
+        (in, t) => in.copy(nextToken = scala.Some(t))
+      )
+
+  /**
+    * Lists the Client ID Metadata Document (CIMD) policies in a user pool.
+    */
+  def listCIMDPoliciesPaginator(
+      input: ListCIMDPoliciesRequest
+  ): scala.collection.Iterator[ListCIMDPoliciesResponse] =
+    rt.Paginator.pages[ListCIMDPoliciesRequest, ListCIMDPoliciesResponse, PaginationKeyType](
+      input,
+      in => listCIMDPolicies(in),
+      out => out.nextToken,
+      (in, t) => in.copy(nextToken = scala.Some(t))
+    )
+
+  /**
+    * Lists the client ID metadata document URLs that Amazon Cognito has received for a Client ID
+    * Metadata Document (CIMD) policy, with the cache state of each URL.
+    */
+  def listClientMetadataURLsPaginator(
+      input: ListClientMetadataURLsRequest
+  ): scala.collection.Iterator[ListClientMetadataURLsResponse] =
+    rt.Paginator
+      .pages[ListClientMetadataURLsRequest, ListClientMetadataURLsResponse, PaginationKeyType](
+        input,
+        in => listClientMetadataURLs(in),
         out => out.nextToken,
         (in, t) => in.copy(nextToken = scala.Some(t))
       )
@@ -849,7 +959,7 @@ trait CognitoIdentityProviderClient {
     * Given a user pool ID, returns user pool groups and their details.
     */
   def listGroupsPaginator(input: ListGroupsRequest): scala.collection.Iterator[ListGroupsResponse] =
-    rt.Paginator.pages[ListGroupsRequest, ListGroupsResponse, java.lang.String](
+    rt.Paginator.pages[ListGroupsRequest, ListGroupsResponse, PaginationKey](
       input,
       in => listGroups(in),
       out => out.nextToken,
@@ -863,7 +973,7 @@ trait CognitoIdentityProviderClient {
       input: ListIdentityProvidersRequest
   ): scala.collection.Iterator[ListIdentityProvidersResponse] =
     rt.Paginator
-      .pages[ListIdentityProvidersRequest, ListIdentityProvidersResponse, java.lang.String](
+      .pages[ListIdentityProvidersRequest, ListIdentityProvidersResponse, PaginationKeyType](
         input,
         in => listIdentityProviders(in),
         out => out.nextToken,
@@ -876,7 +986,7 @@ trait CognitoIdentityProviderClient {
   def listResourceServersPaginator(
       input: ListResourceServersRequest
   ): scala.collection.Iterator[ListResourceServersResponse] =
-    rt.Paginator.pages[ListResourceServersRequest, ListResourceServersResponse, java.lang.String](
+    rt.Paginator.pages[ListResourceServersRequest, ListResourceServersResponse, PaginationKeyType](
       input,
       in => listResourceServers(in),
       out => out.nextToken,
@@ -889,7 +999,7 @@ trait CognitoIdentityProviderClient {
   def listUserPoolClientsPaginator(
       input: ListUserPoolClientsRequest
   ): scala.collection.Iterator[ListUserPoolClientsResponse] =
-    rt.Paginator.pages[ListUserPoolClientsRequest, ListUserPoolClientsResponse, java.lang.String](
+    rt.Paginator.pages[ListUserPoolClientsRequest, ListUserPoolClientsResponse, PaginationKey](
       input,
       in => listUserPoolClients(in),
       out => out.nextToken,
@@ -902,7 +1012,7 @@ trait CognitoIdentityProviderClient {
   def listUserPoolsPaginator(
       input: ListUserPoolsRequest
   ): scala.collection.Iterator[ListUserPoolsResponse] =
-    rt.Paginator.pages[ListUserPoolsRequest, ListUserPoolsResponse, java.lang.String](
+    rt.Paginator.pages[ListUserPoolsRequest, ListUserPoolsResponse, PaginationKeyType](
       input,
       in => listUserPools(in),
       out => out.nextToken,
@@ -913,7 +1023,7 @@ trait CognitoIdentityProviderClient {
     * Given a user pool ID, returns a list of users and their basic details in a user pool.
     */
   def listUsersPaginator(input: ListUsersRequest): scala.collection.Iterator[ListUsersResponse] =
-    rt.Paginator.pages[ListUsersRequest, ListUsersResponse, java.lang.String](
+    rt.Paginator.pages[ListUsersRequest, ListUsersResponse, SearchPaginationTokenType](
       input,
       in => listUsers(in),
       out => out.paginationToken,
@@ -926,7 +1036,7 @@ trait CognitoIdentityProviderClient {
   def listUsersInGroupPaginator(
       input: ListUsersInGroupRequest
   ): scala.collection.Iterator[ListUsersInGroupResponse] =
-    rt.Paginator.pages[ListUsersInGroupRequest, ListUsersInGroupResponse, java.lang.String](
+    rt.Paginator.pages[ListUsersInGroupRequest, ListUsersInGroupResponse, PaginationKey](
       input,
       in => listUsersInGroup(in),
       out => out.nextToken,
@@ -1270,6 +1380,16 @@ object CognitoIdentityProviderClient {
         scala.collection.immutable.List()
       )
 
+    lazy val CancelPointInTimeRecovery
+        : rt.Operation[CancelPointInTimeRecoveryRequest, CancelPointInTimeRecoveryResponse] =
+      rt.Operation.of[CancelPointInTimeRecoveryRequest, CancelPointInTimeRecoveryResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "CancelPointInTimeRecovery"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: FeatureUnavailableInTierException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val ChangePassword: rt.Operation[ChangePasswordRequest, ChangePasswordResponse] =
       rt.Operation.of[ChangePasswordRequest, ChangePasswordResponse](
         rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ChangePassword"),
@@ -1315,6 +1435,15 @@ object CognitoIdentityProviderClient {
           AliasExistsException *: CodeMismatchException *: ExpiredCodeException *: ForbiddenException *: InternalErrorException *: InvalidLambdaResponseException *: InvalidParameterException *: LimitExceededException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyFailedAttemptsException *: TooManyRequestsException *: UnexpectedLambdaException *: UserLambdaValidationException *: UserNotFoundException *: EmptyTuple
         ],
         scala.collection.immutable.List()
+      )
+
+    lazy val CreateCIMDPolicy: rt.Operation[CreateCIMDPolicyRequest, CreateCIMDPolicyResponse] =
+      rt.Operation.of[CreateCIMDPolicyRequest, CreateCIMDPolicyResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "CreateCIMDPolicy"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: FeatureUnavailableInTierException *: InternalErrorException *: InvalidParameterException *: LimitExceededException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
       )
 
     lazy val CreateGroup: rt.Operation[CreateGroupRequest, CreateGroupResponse] =
@@ -1410,6 +1539,15 @@ object CognitoIdentityProviderClient {
         rt.ShapeId("com.amazonaws.cognitoidentityprovider", "CreateUserPoolReplica"),
         rt.TypeRegistry.of[
           FeatureUnavailableInTierException *: InternalErrorException *: InvalidParameterException *: LimitExceededException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: UserPoolTaggingException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val DeleteCIMDPolicy: rt.Operation[DeleteCIMDPolicyRequest, DeleteCIMDPolicyResponse] =
+      rt.Operation.of[DeleteCIMDPolicyRequest, DeleteCIMDPolicyResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "DeleteCIMDPolicy"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
@@ -1537,6 +1675,16 @@ object CognitoIdentityProviderClient {
         scala.collection.immutable.List()
       )
 
+    lazy val DescribeCIMDPolicy
+        : rt.Operation[DescribeCIMDPolicyRequest, DescribeCIMDPolicyResponse] =
+      rt.Operation.of[DescribeCIMDPolicyRequest, DescribeCIMDPolicyResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "DescribeCIMDPolicy"),
+        rt.TypeRegistry.of[
+          InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val DescribeIdentityProvider
         : rt.Operation[DescribeIdentityProviderRequest, DescribeIdentityProviderResponse] =
       rt.Operation.of[DescribeIdentityProviderRequest, DescribeIdentityProviderResponse](
@@ -1568,6 +1716,16 @@ object CognitoIdentityProviderClient {
         rt.ShapeId("com.amazonaws.cognitoidentityprovider", "DescribeManagedLoginBrandingByClient"),
         rt.TypeRegistry.of[
           InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val DescribePointInTimeRecovery
+        : rt.Operation[DescribePointInTimeRecoveryRequest, DescribePointInTimeRecoveryResponse] =
+      rt.Operation.of[DescribePointInTimeRecoveryRequest, DescribePointInTimeRecoveryResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "DescribePointInTimeRecovery"),
+        rt.TypeRegistry.of[
+          FeatureUnavailableInTierException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
@@ -1682,6 +1840,15 @@ object CognitoIdentityProviderClient {
         rt.ShapeId("com.amazonaws.cognitoidentityprovider", "GetClientToken"),
         rt.TypeRegistry.of[
           ForbiddenException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val GetDerivedToken: rt.Operation[GetDerivedTokenRequest, GetDerivedTokenResponse] =
+      rt.Operation.of[GetDerivedTokenRequest, GetDerivedTokenResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "GetDerivedToken"),
+        rt.TypeRegistry.of[
+          ForbiddenException *: InternalErrorException *: InvalidLambdaResponseException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: UnexpectedLambdaException *: UserLambdaValidationException *: UserNotFoundException *: EmptyTuple
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
@@ -1858,6 +2025,35 @@ object CognitoIdentityProviderClient {
         scala.collection.immutable.List()
       )
 
+    lazy val InitiatePointInTimeRecovery
+        : rt.Operation[InitiatePointInTimeRecoveryRequest, InitiatePointInTimeRecoveryResponse] =
+      rt.Operation.of[InitiatePointInTimeRecoveryRequest, InitiatePointInTimeRecoveryResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InitiatePointInTimeRecovery"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: FeatureUnavailableInTierException *: InternalErrorException *: InvalidParameterException *: LimitExceededException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val ListCIMDPolicies: rt.Operation[ListCIMDPoliciesRequest, ListCIMDPoliciesResponse] =
+      rt.Operation.of[ListCIMDPoliciesRequest, ListCIMDPoliciesResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ListCIMDPolicies"),
+        rt.TypeRegistry.of[
+          InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val ListClientMetadataURLs
+        : rt.Operation[ListClientMetadataURLsRequest, ListClientMetadataURLsResponse] =
+      rt.Operation.of[ListClientMetadataURLsRequest, ListClientMetadataURLsResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ListClientMetadataURLs"),
+        rt.TypeRegistry.of[
+          InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val ListDevices: rt.Operation[ListDevicesRequest, ListDevicesResponse] =
       rt.Operation.of[ListDevicesRequest, ListDevicesResponse](
         rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ListDevices"),
@@ -1882,6 +2078,16 @@ object CognitoIdentityProviderClient {
         rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ListIdentityProviders"),
         rt.TypeRegistry.of[
           InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val ListPointInTimeRecoveries
+        : rt.Operation[ListPointInTimeRecoveriesRequest, ListPointInTimeRecoveriesResponse] =
+      rt.Operation.of[ListPointInTimeRecoveriesRequest, ListPointInTimeRecoveriesResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ListPointInTimeRecoveries"),
+        rt.TypeRegistry.of[
+          FeatureUnavailableInTierException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
@@ -2138,6 +2344,16 @@ object CognitoIdentityProviderClient {
         scala.collection.immutable.List()
       )
 
+    lazy val StartPointInTimeRecovery
+        : rt.Operation[StartPointInTimeRecoveryRequest, StartPointInTimeRecoveryResponse] =
+      rt.Operation.of[StartPointInTimeRecoveryRequest, StartPointInTimeRecoveryResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "StartPointInTimeRecovery"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: FeatureUnavailableInTierException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val StartUserImportJob
         : rt.Operation[StartUserImportJobRequest, StartUserImportJobResponse] =
       rt.Operation.of[StartUserImportJobRequest, StartUserImportJobResponse](
@@ -2193,6 +2409,25 @@ object CognitoIdentityProviderClient {
           InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: UserNotFoundException *: UserPoolAddOnNotEnabledException *: EmptyTuple
         ],
         scala.collection.immutable.List()
+      )
+
+    lazy val UpdateCIMDPolicy: rt.Operation[UpdateCIMDPolicyRequest, UpdateCIMDPolicyResponse] =
+      rt.Operation.of[UpdateCIMDPolicyRequest, UpdateCIMDPolicyResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UpdateCIMDPolicy"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: FeatureUnavailableInTierException *: InternalErrorException *: InvalidParameterException *: LimitExceededException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val UpdateClientMetadataURLState
+        : rt.Operation[UpdateClientMetadataURLStateRequest, UpdateClientMetadataURLStateResponse] =
+      rt.Operation.of[UpdateClientMetadataURLStateRequest, UpdateClientMetadataURLStateResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UpdateClientMetadataURLState"),
+        rt.TypeRegistry.of[
+          CachedCIMDURLDoesNotExistException *: FeatureUnavailableInTierException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
       )
 
     lazy val UpdateDeviceStatus
@@ -2460,6 +2695,11 @@ object CognitoIdentityProviderClient {
         input: AssociateSoftwareTokenRequest
     ): AssociateSoftwareTokenResponse = pipeline.invoke(Operations.AssociateSoftwareToken, input)
 
+    def cancelPointInTimeRecovery(
+        input: CancelPointInTimeRecoveryRequest
+    ): CancelPointInTimeRecoveryResponse =
+      pipeline.invoke(Operations.CancelPointInTimeRecovery, input)
+
     def changePassword(input: ChangePasswordRequest): ChangePasswordResponse =
       pipeline.invoke(Operations.ChangePassword, input)
 
@@ -2476,6 +2716,9 @@ object CognitoIdentityProviderClient {
 
     def confirmSignUp(input: ConfirmSignUpRequest): ConfirmSignUpResponse =
       pipeline.invoke(Operations.ConfirmSignUp, input)
+
+    def createCIMDPolicy(input: CreateCIMDPolicyRequest): CreateCIMDPolicyResponse =
+      pipeline.invoke(Operations.CreateCIMDPolicy, input)
 
     def createGroup(input: CreateGroupRequest): CreateGroupResponse =
       pipeline.invoke(Operations.CreateGroup, input)
@@ -2509,6 +2752,9 @@ object CognitoIdentityProviderClient {
 
     def createUserPoolReplica(input: CreateUserPoolReplicaRequest): CreateUserPoolReplicaResponse =
       pipeline.invoke(Operations.CreateUserPoolReplica, input)
+
+    def deleteCIMDPolicy(input: DeleteCIMDPolicyRequest): DeleteCIMDPolicyResponse =
+      pipeline.invoke(Operations.DeleteCIMDPolicy, input)
 
     def deleteGroup(input: DeleteGroupRequest): scala.Unit =
       pipeline.invoke(Operations.DeleteGroup, input)
@@ -2553,6 +2799,9 @@ object CognitoIdentityProviderClient {
     ): DeleteWebAuthnCredentialResponse =
       pipeline.invoke(Operations.DeleteWebAuthnCredential, input)
 
+    def describeCIMDPolicy(input: DescribeCIMDPolicyRequest): DescribeCIMDPolicyResponse =
+      pipeline.invoke(Operations.DescribeCIMDPolicy, input)
+
     def describeIdentityProvider(
         input: DescribeIdentityProviderRequest
     ): DescribeIdentityProviderResponse =
@@ -2567,6 +2816,11 @@ object CognitoIdentityProviderClient {
         input: DescribeManagedLoginBrandingByClientRequest
     ): DescribeManagedLoginBrandingByClientResponse =
       pipeline.invoke(Operations.DescribeManagedLoginBrandingByClient, input)
+
+    def describePointInTimeRecovery(
+        input: DescribePointInTimeRecoveryRequest
+    ): DescribePointInTimeRecoveryResponse =
+      pipeline.invoke(Operations.DescribePointInTimeRecovery, input)
 
     def describeResourceServer(
         input: DescribeResourceServerRequest
@@ -2608,6 +2862,9 @@ object CognitoIdentityProviderClient {
 
     def getClientToken(input: GetClientTokenRequest): GetClientTokenResponse =
       pipeline.invoke(Operations.GetClientToken, input)
+
+    def getDerivedToken(input: GetDerivedTokenRequest): GetDerivedTokenResponse =
+      pipeline.invoke(Operations.GetDerivedToken, input)
 
     def getDevice(input: GetDeviceRequest): GetDeviceResponse =
       pipeline.invoke(Operations.GetDevice, input)
@@ -2668,6 +2925,18 @@ object CognitoIdentityProviderClient {
     def initiateAuth(input: InitiateAuthRequest): InitiateAuthResponse =
       pipeline.invoke(Operations.InitiateAuth, input)
 
+    def initiatePointInTimeRecovery(
+        input: InitiatePointInTimeRecoveryRequest
+    ): InitiatePointInTimeRecoveryResponse =
+      pipeline.invoke(Operations.InitiatePointInTimeRecovery, input)
+
+    def listCIMDPolicies(input: ListCIMDPoliciesRequest): ListCIMDPoliciesResponse =
+      pipeline.invoke(Operations.ListCIMDPolicies, input)
+
+    def listClientMetadataURLs(
+        input: ListClientMetadataURLsRequest
+    ): ListClientMetadataURLsResponse = pipeline.invoke(Operations.ListClientMetadataURLs, input)
+
     def listDevices(input: ListDevicesRequest): ListDevicesResponse =
       pipeline.invoke(Operations.ListDevices, input)
 
@@ -2676,6 +2945,11 @@ object CognitoIdentityProviderClient {
 
     def listIdentityProviders(input: ListIdentityProvidersRequest): ListIdentityProvidersResponse =
       pipeline.invoke(Operations.ListIdentityProviders, input)
+
+    def listPointInTimeRecoveries(
+        input: ListPointInTimeRecoveriesRequest
+    ): ListPointInTimeRecoveriesResponse =
+      pipeline.invoke(Operations.ListPointInTimeRecoveries, input)
 
     def listResourceServers(input: ListResourceServersRequest): ListResourceServersResponse =
       pipeline.invoke(Operations.ListResourceServers, input)
@@ -2762,6 +3036,11 @@ object CognitoIdentityProviderClient {
 
     def signUp(input: SignUpRequest): SignUpResponse = pipeline.invoke(Operations.SignUp, input)
 
+    def startPointInTimeRecovery(
+        input: StartPointInTimeRecoveryRequest
+    ): StartPointInTimeRecoveryResponse =
+      pipeline.invoke(Operations.StartPointInTimeRecovery, input)
+
     def startUserImportJob(input: StartUserImportJobRequest): StartUserImportJobResponse =
       pipeline.invoke(Operations.StartUserImportJob, input)
 
@@ -2782,6 +3061,14 @@ object CognitoIdentityProviderClient {
     def updateAuthEventFeedback(
         input: UpdateAuthEventFeedbackRequest
     ): UpdateAuthEventFeedbackResponse = pipeline.invoke(Operations.UpdateAuthEventFeedback, input)
+
+    def updateCIMDPolicy(input: UpdateCIMDPolicyRequest): UpdateCIMDPolicyResponse =
+      pipeline.invoke(Operations.UpdateCIMDPolicy, input)
+
+    def updateClientMetadataURLState(
+        input: UpdateClientMetadataURLStateRequest
+    ): UpdateClientMetadataURLStateResponse =
+      pipeline.invoke(Operations.UpdateClientMetadataURLState, input)
 
     def updateDeviceStatus(input: UpdateDeviceStatusRequest): UpdateDeviceStatusResponse =
       pipeline.invoke(Operations.UpdateDeviceStatus, input)

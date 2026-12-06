@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UpdateTableReplicaAutoScalingInput(
     globalSecondaryIndexUpdates: scala.Option[GlobalSecondaryIndexAutoScalingUpdateList] =
       scala.None,
-    tableName: java.lang.String,
+    tableName: TableArn,
     provisionedWriteCapacityAutoScalingUpdate: scala.Option[AutoScalingSettingsUpdate] = scala.None,
     replicaUpdates: scala.Option[ReplicaAutoScalingUpdateList] = scala.None
 )

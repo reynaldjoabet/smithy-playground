@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type rolePermissionRestrictionArnListType = scala.collection.immutable.List[java.lang.String]
+type rolePermissionRestrictionArnListType = scala.collection.immutable.List[arnType]
 
 object rolePermissionRestrictionArnListType {
 

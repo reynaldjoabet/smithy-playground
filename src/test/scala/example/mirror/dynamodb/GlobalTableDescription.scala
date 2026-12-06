@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   */
 final case class GlobalTableDescription(
     replicationGroup: scala.Option[ReplicaDescriptionList] = scala.None,
-    globalTableArn: scala.Option[java.lang.String] = scala.None,
-    creationDateTime: scala.Option[java.time.Instant] = scala.None,
+    globalTableArn: scala.Option[GlobalTableArnString] = scala.None,
+    creationDateTime: scala.Option[Date] = scala.None,
     globalTableStatus: scala.Option[GlobalTableStatus] = scala.None,
-    globalTableName: scala.Option[java.lang.String] = scala.None
+    globalTableName: scala.Option[TableName] = scala.None
 )
 
 object GlobalTableDescription {

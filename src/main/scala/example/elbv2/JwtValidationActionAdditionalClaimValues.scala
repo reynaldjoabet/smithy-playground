@@ -3,7 +3,8 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type JwtValidationActionAdditionalClaimValues = scala.collection.immutable.List[java.lang.String]
+type JwtValidationActionAdditionalClaimValues =
+  scala.collection.immutable.List[JwtValidationActionAdditionalClaimValue]
 
 object JwtValidationActionAdditionalClaimValues {
 

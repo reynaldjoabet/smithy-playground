@@ -4,9 +4,9 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GenerateDataKeyRequest(
-    keyId: java.lang.String,
+    keyId: KeyIdType,
     encryptionContext: scala.Option[EncryptionContextType] = scala.None,
-    numberOfBytes: scala.Option[scala.Int] = scala.None,
+    numberOfBytes: scala.Option[NumberOfBytesType] = scala.None,
     keySpec: scala.Option[DataKeySpec] = scala.None,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     recipient: scala.Option[RecipientInfo] = scala.None,

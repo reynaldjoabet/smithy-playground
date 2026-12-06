@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class PreTokenGenerationVersionConfigType(
     lambdaVersion: PreTokenGenerationLambdaVersionType,
-    lambdaArn: java.lang.String
+    lambdaArn: ArnType
 )
 
 object PreTokenGenerationVersionConfigType {

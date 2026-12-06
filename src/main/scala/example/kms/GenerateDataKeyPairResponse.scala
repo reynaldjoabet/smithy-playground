@@ -4,13 +4,13 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GenerateDataKeyPairResponse(
-    privateKeyCiphertextBlob: scala.Option[rt.Blob] = scala.None,
-    privateKeyPlaintext: scala.Option[rt.Blob] = scala.None,
-    publicKey: scala.Option[rt.Blob] = scala.None,
-    keyId: scala.Option[java.lang.String] = scala.None,
+    privateKeyCiphertextBlob: scala.Option[CiphertextType] = scala.None,
+    privateKeyPlaintext: scala.Option[PlaintextType] = scala.None,
+    publicKey: scala.Option[PublicKeyType] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
     keyPairSpec: scala.Option[DataKeyPairSpec] = scala.None,
-    ciphertextForRecipient: scala.Option[rt.Blob] = scala.None,
-    keyMaterialId: scala.Option[java.lang.String] = scala.None
+    ciphertextForRecipient: scala.Option[CiphertextType] = scala.None,
+    keyMaterialId: scala.Option[BackingKeyIdType] = scala.None
 )
 
 object GenerateDataKeyPairResponse {

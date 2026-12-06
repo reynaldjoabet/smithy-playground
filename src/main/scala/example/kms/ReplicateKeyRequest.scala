@@ -4,11 +4,11 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ReplicateKeyRequest(
-    keyId: java.lang.String,
-    replicaRegion: java.lang.String,
-    policy: scala.Option[java.lang.String] = scala.None,
+    keyId: KeyIdType,
+    replicaRegion: RegionType,
+    policy: scala.Option[PolicyType] = scala.None,
     bypassPolicyLockoutSafetyCheck: scala.Option[scala.Boolean] = scala.None,
-    description: scala.Option[java.lang.String] = scala.None,
+    description: scala.Option[DescriptionType] = scala.None,
     tags: scala.Option[TagList] = scala.None
 )
 

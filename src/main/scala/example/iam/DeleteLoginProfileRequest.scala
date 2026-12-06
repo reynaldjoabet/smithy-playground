@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class DeleteLoginProfileRequest(
-    userName: scala.Option[java.lang.String] = scala.None
+    userName: scala.Option[userNameType] = scala.None
 )
 
 object DeleteLoginProfileRequest {

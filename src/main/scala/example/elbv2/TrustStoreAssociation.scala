@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Information about the resources a trust store is associated with.
   */
 final case class TrustStoreAssociation(
-    resourceArn: scala.Option[java.lang.String] = scala.None
+    resourceArn: scala.Option[TrustStoreAssociationResourceArn] = scala.None
 )
 
 object TrustStoreAssociation {

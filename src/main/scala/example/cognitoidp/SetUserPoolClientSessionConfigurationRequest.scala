@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class SetUserPoolClientSessionConfigurationRequest(
-    userPoolId: java.lang.String,
-    clientId: java.lang.String,
+    userPoolId: UserPoolIdType,
+    clientId: ClientIdType,
     ssoSession: ClientSSOSessionConfigType
 )
 

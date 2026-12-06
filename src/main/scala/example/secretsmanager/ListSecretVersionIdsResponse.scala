@@ -5,9 +5,9 @@ import smithy.scala.runtime as rt
 
 final case class ListSecretVersionIdsResponse(
     versions: scala.Option[SecretVersionsListType] = scala.None,
-    nextToken: scala.Option[java.lang.String] = scala.None,
-    arn: scala.Option[java.lang.String] = scala.None,
-    name: scala.Option[java.lang.String] = scala.None
+    nextToken: scala.Option[NextTokenType] = scala.None,
+    arn: scala.Option[SecretARNType] = scala.None,
+    name: scala.Option[SecretNameType] = scala.None
 )
 
 object ListSecretVersionIdsResponse {

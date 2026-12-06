@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type managedPolicyArnListType = scala.collection.immutable.List[java.lang.String]
+type managedPolicyArnListType = scala.collection.immutable.List[arnType]
 
 object managedPolicyArnListType {
 

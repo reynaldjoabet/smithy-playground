@@ -149,6 +149,29 @@ trait IAMClient {
   def createVirtualMFADevice(input: CreateVirtualMFADeviceRequest): CreateVirtualMFADeviceResponse
 
   /**
+    * Creates a workload identity provider in your account or in your organization, according to
+    * ResourceScope.
+    */
+  def createWorkloadIdentityProvider(
+      input: CreateWorkloadIdentityProviderRequest
+  ): CreateWorkloadIdentityProviderResponse
+
+  /**
+    * Attaches an Amazon Web Services Private CA certificate authority to a workload identity
+    * provider as an X.509 outbound signer, in a slot that is empty.
+    */
+  def createWorkloadIdentityProviderOutboundSigner(
+      input: CreateWorkloadIdentityProviderOutboundSignerRequest
+  ): CreateWorkloadIdentityProviderOutboundSignerResponse
+
+  /**
+    * Creates a workload identity template under a workload identity provider.
+    */
+  def createWorkloadIdentityTemplate(
+      input: CreateWorkloadIdentityTemplateRequest
+  ): CreateWorkloadIdentityTemplateResponse
+
+  /**
     * Deactivates the specified MFA device and removes it from association with the user name for
     * which it was originally enabled.
     */
@@ -274,6 +297,43 @@ trait IAMClient {
   def deleteVirtualMFADevice(input: DeleteVirtualMFADeviceRequest): scala.Unit
 
   /**
+    * Deletes a workload identity provider.
+    */
+  def deleteWorkloadIdentityProvider(
+      input: DeleteWorkloadIdentityProviderRequest
+  ): DeleteWorkloadIdentityProviderResponse
+
+  /**
+    * Permanently removes one X.509 outbound signer entry from a workload identity provider.
+    */
+  def deleteWorkloadIdentityProviderOutboundSigner(
+      input: DeleteWorkloadIdentityProviderOutboundSignerRequest
+  ): DeleteWorkloadIdentityProviderOutboundSignerResponse
+
+  /**
+    * Removes the resource policy from a workload identity provider and leaves the provider in
+    * place.
+    */
+  def deleteWorkloadIdentityProviderResourcePolicy(
+      input: DeleteWorkloadIdentityProviderResourcePolicyRequest
+  ): DeleteWorkloadIdentityProviderResourcePolicyResponse
+
+  /**
+    * Deletes a workload identity template, addressed by its own ARN.
+    */
+  def deleteWorkloadIdentityTemplate(
+      input: DeleteWorkloadIdentityTemplateRequest
+  ): DeleteWorkloadIdentityTemplateResponse
+
+  /**
+    * Removes a workload identity template's attestation policy and leaves the template itself in
+    * place.
+    */
+  def deleteWorkloadIdentityTemplateAttestationPolicy(
+      input: DeleteWorkloadIdentityTemplateAttestationPolicyRequest
+  ): DeleteWorkloadIdentityTemplateAttestationPolicyResponse
+
+  /**
     * Removes the specified managed policy from the specified IAM group.
     */
   def detachGroupPolicy(input: DetachGroupPolicyRequest): scala.Unit
@@ -287,6 +347,13 @@ trait IAMClient {
     * Removes the specified managed policy from the specified user.
     */
   def detachUserPolicy(input: DetachUserPolicyRequest): scala.Unit
+
+  /**
+    * Disables your organization's ability to create organization-level resources.
+    */
+  def disableOrganizationLevelResources(
+      input: DisableOrganizationLevelResourcesRequest
+  ): DisableOrganizationLevelResourcesResponse
 
   /**
     * Disables the management of privileged root user credentials across member accounts in your
@@ -309,9 +376,23 @@ trait IAMClient {
   def disableOutboundWebIdentityFederation(): scala.Unit
 
   /**
+    * Immediately stops a workload identity provider from issuing X.509 credentials.
+    */
+  def disableWorkloadIdentityProviderOutboundSigner(
+      input: DisableWorkloadIdentityProviderOutboundSignerRequest
+  ): DisableWorkloadIdentityProviderOutboundSignerResponse
+
+  /**
     * Enables the specified MFA device and associates it with the specified IAM user.
     */
   def enableMFADevice(input: EnableMFADeviceRequest): scala.Unit
+
+  /**
+    * Enables your organization to create organization-level resources.
+    */
+  def enableOrganizationLevelResources(
+      input: EnableOrganizationLevelResourcesRequest
+  ): EnableOrganizationLevelResourcesResponse
 
   /**
     * Enables the management of privileged root user credentials across member accounts in your
@@ -333,6 +414,13 @@ trait IAMClient {
     * Enables the outbound identity federation feature for your Amazon Web Services account.
     */
   def enableOutboundWebIdentityFederation(): EnableOutboundWebIdentityFederationResponse
+
+  /**
+    * Resumes X.509 signing that was stopped with DisableWorkloadIdentityProviderOutboundSigner.
+    */
+  def enableWorkloadIdentityProviderOutboundSigner(
+      input: EnableWorkloadIdentityProviderOutboundSignerRequest
+  ): EnableWorkloadIdentityProviderOutboundSignerResponse
 
   /**
     * Generates a credential report for the Amazon Web Services account.
@@ -539,6 +627,42 @@ trait IAMClient {
     * Retrieves the specified inline policy document that is embedded in the specified IAM user.
     */
   def getUserPolicy(input: GetUserPolicyRequest): GetUserPolicyResponse
+
+  /**
+    * Retrieves a workload identity provider by ARN, including its tags and its outbound signers.
+    */
+  def getWorkloadIdentityProvider(
+      input: GetWorkloadIdentityProviderRequest
+  ): GetWorkloadIdentityProviderResponse
+
+  /**
+    * Reads the status of the deletion whose identifier DeleteWorkloadIdentityProvider returned.
+    */
+  def getWorkloadIdentityProviderDeletionStatus(
+      input: GetWorkloadIdentityProviderDeletionStatusRequest
+  ): GetWorkloadIdentityProviderDeletionStatusResponse
+
+  /**
+    * Reads the resource policy on a workload identity provider.
+    */
+  def getWorkloadIdentityProviderResourcePolicy(
+      input: GetWorkloadIdentityProviderResourcePolicyRequest
+  ): GetWorkloadIdentityProviderResourcePolicyResponse
+
+  /**
+    * Retrieves a workload identity template, including its tags, addressed by its own ARN rather
+    * than by any name.
+    */
+  def getWorkloadIdentityTemplate(
+      input: GetWorkloadIdentityTemplateRequest
+  ): GetWorkloadIdentityTemplateResponse
+
+  /**
+    * Retrieves a workload identity template's attestation policy.
+    */
+  def getWorkloadIdentityTemplateAttestationPolicy(
+      input: GetWorkloadIdentityTemplateAttestationPolicyRequest
+  ): GetWorkloadIdentityTemplateAttestationPolicyResponse
 
   /**
     * Returns information about the access key IDs associated with the specified IAM user.
@@ -755,6 +879,42 @@ trait IAMClient {
   def listVirtualMFADevices(input: ListVirtualMFADevicesRequest): ListVirtualMFADevicesResponse
 
   /**
+    * Lists every outbound signer of a workload identity provider: X.509 and JWT, in every status,
+    * including retired ( INACTIVE) entries.
+    */
+  def listWorkloadIdentityProviderOutboundSigners(
+      input: ListWorkloadIdentityProviderOutboundSignersRequest
+  ): ListWorkloadIdentityProviderOutboundSignersResponse
+
+  /**
+    * Lists the tags that are attached to the specified workload identity provider.
+    */
+  def listWorkloadIdentityProviderTags(
+      input: ListWorkloadIdentityProviderTagsRequest
+  ): ListWorkloadIdentityProviderTagsResponse
+
+  /**
+    * Lists the workload identity providers in one collection.
+    */
+  def listWorkloadIdentityProviders(
+      input: ListWorkloadIdentityProvidersRequest
+  ): ListWorkloadIdentityProvidersResponse
+
+  /**
+    * Lists the tags that are attached to the specified workload identity template.
+    */
+  def listWorkloadIdentityTemplateTags(
+      input: ListWorkloadIdentityTemplateTagsRequest
+  ): ListWorkloadIdentityTemplateTagsResponse
+
+  /**
+    * Lists the workload identity templates under a workload identity provider.
+    */
+  def listWorkloadIdentityTemplates(
+      input: ListWorkloadIdentityTemplatesRequest
+  ): ListWorkloadIdentityTemplatesResponse
+
+  /**
     * Sets account-level properties for the caller's Amazon Web Services account.
     */
   def putAccountProperties(input: PutAccountPropertiesRequest): PutAccountPropertiesResponse
@@ -783,6 +943,20 @@ trait IAMClient {
     * Adds or updates an inline policy document that is embedded in the specified IAM user.
     */
   def putUserPolicy(input: PutUserPolicyRequest): scala.Unit
+
+  /**
+    * Attaches a resource policy to a workload identity provider, or replaces the one attached.
+    */
+  def putWorkloadIdentityProviderResourcePolicy(
+      input: PutWorkloadIdentityProviderResourcePolicyRequest
+  ): PutWorkloadIdentityProviderResourcePolicyResponse
+
+  /**
+    * Sets a workload identity template's attestation policy.
+    */
+  def putWorkloadIdentityTemplateAttestationPolicy(
+      input: PutWorkloadIdentityTemplateAttestationPolicyRequest
+  ): PutWorkloadIdentityTemplateAttestationPolicyResponse
 
   /**
     * Rejects a delegation request, denying the requested temporary access.
@@ -893,6 +1067,16 @@ trait IAMClient {
   def tagUser(input: TagUserRequest): scala.Unit
 
   /**
+    * Adds tags to the specified workload identity provider.
+    */
+  def tagWorkloadIdentityProvider(input: TagWorkloadIdentityProviderRequest): scala.Unit
+
+  /**
+    * Adds tags to the specified workload identity template.
+    */
+  def tagWorkloadIdentityTemplate(input: TagWorkloadIdentityTemplateRequest): scala.Unit
+
+  /**
     * Removes the specified tags from the IAM instance profile.
     */
   def untagInstanceProfile(input: UntagInstanceProfileRequest): scala.Unit
@@ -935,6 +1119,16 @@ trait IAMClient {
   def untagUser(input: UntagUserRequest): scala.Unit
 
   /**
+    * Removes the specified tag keys from the workload identity provider.
+    */
+  def untagWorkloadIdentityProvider(input: UntagWorkloadIdentityProviderRequest): scala.Unit
+
+  /**
+    * Removes the specified tag keys from the workload identity template.
+    */
+  def untagWorkloadIdentityTemplate(input: UntagWorkloadIdentityTemplateRequest): scala.Unit
+
+  /**
     * Changes the status of the specified access key from Active to Inactive, or vice versa.
     */
   def updateAccessKey(input: UpdateAccessKeyRequest): scala.Unit
@@ -960,9 +1154,15 @@ trait IAMClient {
   def updateGroup(input: UpdateGroupRequest): scala.Unit
 
   /**
-    * Changes the password for the specified IAM user.
+    * Changes the password or the maximum sign-in session duration for the specified IAM user.
     */
   def updateLoginProfile(input: UpdateLoginProfileRequest): scala.Unit
+
+  /**
+    * Updates the configuration of an existing IAM OpenID Connect (OIDC) identity provider resource
+    * object.
+    */
+  def updateOpenIDConnectProvider(input: UpdateOpenIDConnectProviderRequest): scala.Unit
 
   /**
     * Replaces the existing list of server certificate thumbprints associated with an OpenID Connect
@@ -973,7 +1173,8 @@ trait IAMClient {
   ): scala.Unit
 
   /**
-    * Updates the description or maximum session duration setting of a role.
+    * Updates the description, maximum session duration, or maximum sign-in session duration of a
+    * role.
     */
   def updateRole(input: UpdateRoleRequest): UpdateRoleResponse
 
@@ -1015,6 +1216,14 @@ trait IAMClient {
   def updateUser(input: UpdateUserRequest): scala.Unit
 
   /**
+    * Rotates the X.509 outbound signer in a slot to a different Amazon Web Services Private CA
+    * certificate authority with the same key algorithm.
+    */
+  def updateWorkloadIdentityProviderOutboundSigner(
+      input: UpdateWorkloadIdentityProviderOutboundSignerRequest
+  ): UpdateWorkloadIdentityProviderOutboundSignerResponse
+
+  /**
     * Uploads an SSH public key and associates it with the specified IAM user.
     */
   def uploadSSHPublicKey(input: UploadSSHPublicKeyRequest): UploadSSHPublicKeyResponse
@@ -1043,11 +1252,11 @@ trait IAMClient {
     rt.Paginator.pages[
       GetAccountAuthorizationDetailsRequest,
       GetAccountAuthorizationDetailsResponse,
-      java.lang.String
+      markerType
     ](
       input,
       in => getAccountAuthorizationDetails(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1055,10 +1264,10 @@ trait IAMClient {
     * Returns a list of IAM users that are in the specified IAM group.
     */
   def getGroupPaginator(input: GetGroupRequest): scala.collection.Iterator[GetGroupResponse] =
-    rt.Paginator.pages[GetGroupRequest, GetGroupResponse, java.lang.String](
+    rt.Paginator.pages[GetGroupRequest, GetGroupResponse, markerType](
       input,
       in => getGroup(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1068,10 +1277,10 @@ trait IAMClient {
   def listAccessKeysPaginator(
       input: ListAccessKeysRequest
   ): scala.collection.Iterator[ListAccessKeysResponse] =
-    rt.Paginator.pages[ListAccessKeysRequest, ListAccessKeysResponse, java.lang.String](
+    rt.Paginator.pages[ListAccessKeysRequest, ListAccessKeysResponse, markerType](
       input,
       in => listAccessKeys(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1082,10 +1291,10 @@ trait IAMClient {
   def listAccountAliasesPaginator(
       input: ListAccountAliasesRequest
   ): scala.collection.Iterator[ListAccountAliasesResponse] =
-    rt.Paginator.pages[ListAccountAliasesRequest, ListAccountAliasesResponse, java.lang.String](
+    rt.Paginator.pages[ListAccountAliasesRequest, ListAccountAliasesResponse, markerType](
       input,
       in => listAccountAliases(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1096,10 +1305,10 @@ trait IAMClient {
       input: ListAttachedGroupPoliciesRequest
   ): scala.collection.Iterator[ListAttachedGroupPoliciesResponse] =
     rt.Paginator
-      .pages[ListAttachedGroupPoliciesRequest, ListAttachedGroupPoliciesResponse, java.lang.String](
+      .pages[ListAttachedGroupPoliciesRequest, ListAttachedGroupPoliciesResponse, markerType](
         input,
         in => listAttachedGroupPolicies(in),
-        out => out.marker,
+        out => out.marker.map(t => markerType(t.value)),
         (in, t) => in.copy(marker = scala.Some(t))
       )
 
@@ -1110,10 +1319,10 @@ trait IAMClient {
       input: ListAttachedRolePoliciesRequest
   ): scala.collection.Iterator[ListAttachedRolePoliciesResponse] =
     rt.Paginator
-      .pages[ListAttachedRolePoliciesRequest, ListAttachedRolePoliciesResponse, java.lang.String](
+      .pages[ListAttachedRolePoliciesRequest, ListAttachedRolePoliciesResponse, markerType](
         input,
         in => listAttachedRolePolicies(in),
-        out => out.marker,
+        out => out.marker.map(t => markerType(t.value)),
         (in, t) => in.copy(marker = scala.Some(t))
       )
 
@@ -1124,10 +1333,10 @@ trait IAMClient {
       input: ListAttachedUserPoliciesRequest
   ): scala.collection.Iterator[ListAttachedUserPoliciesResponse] =
     rt.Paginator
-      .pages[ListAttachedUserPoliciesRequest, ListAttachedUserPoliciesResponse, java.lang.String](
+      .pages[ListAttachedUserPoliciesRequest, ListAttachedUserPoliciesResponse, markerType](
         input,
         in => listAttachedUserPolicies(in),
-        out => out.marker,
+        out => out.marker.map(t => markerType(t.value)),
         (in, t) => in.copy(marker = scala.Some(t))
       )
 
@@ -1137,13 +1346,12 @@ trait IAMClient {
   def listEntitiesForPolicyPaginator(
       input: ListEntitiesForPolicyRequest
   ): scala.collection.Iterator[ListEntitiesForPolicyResponse] =
-    rt.Paginator
-      .pages[ListEntitiesForPolicyRequest, ListEntitiesForPolicyResponse, java.lang.String](
-        input,
-        in => listEntitiesForPolicy(in),
-        out => out.marker,
-        (in, t) => in.copy(marker = scala.Some(t))
-      )
+    rt.Paginator.pages[ListEntitiesForPolicyRequest, ListEntitiesForPolicyResponse, markerType](
+      input,
+      in => listEntitiesForPolicy(in),
+      out => out.marker.map(t => markerType(t.value)),
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
 
   /**
     * Lists the names of the inline policies that are embedded in the specified IAM group.
@@ -1151,10 +1359,10 @@ trait IAMClient {
   def listGroupPoliciesPaginator(
       input: ListGroupPoliciesRequest
   ): scala.collection.Iterator[ListGroupPoliciesResponse] =
-    rt.Paginator.pages[ListGroupPoliciesRequest, ListGroupPoliciesResponse, java.lang.String](
+    rt.Paginator.pages[ListGroupPoliciesRequest, ListGroupPoliciesResponse, markerType](
       input,
       in => listGroupPolicies(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1162,10 +1370,10 @@ trait IAMClient {
     * Lists the IAM groups that have the specified path prefix.
     */
   def listGroupsPaginator(input: ListGroupsRequest): scala.collection.Iterator[ListGroupsResponse] =
-    rt.Paginator.pages[ListGroupsRequest, ListGroupsResponse, java.lang.String](
+    rt.Paginator.pages[ListGroupsRequest, ListGroupsResponse, markerType](
       input,
       in => listGroups(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1175,10 +1383,10 @@ trait IAMClient {
   def listGroupsForUserPaginator(
       input: ListGroupsForUserRequest
   ): scala.collection.Iterator[ListGroupsForUserResponse] =
-    rt.Paginator.pages[ListGroupsForUserRequest, ListGroupsForUserResponse, java.lang.String](
+    rt.Paginator.pages[ListGroupsForUserRequest, ListGroupsForUserResponse, markerType](
       input,
       in => listGroupsForUser(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1188,13 +1396,12 @@ trait IAMClient {
   def listInstanceProfileTagsPaginator(
       input: ListInstanceProfileTagsRequest
   ): scala.collection.Iterator[ListInstanceProfileTagsResponse] =
-    rt.Paginator
-      .pages[ListInstanceProfileTagsRequest, ListInstanceProfileTagsResponse, java.lang.String](
-        input,
-        in => listInstanceProfileTags(in),
-        out => out.marker,
-        (in, t) => in.copy(marker = scala.Some(t))
-      )
+    rt.Paginator.pages[ListInstanceProfileTagsRequest, ListInstanceProfileTagsResponse, markerType](
+      input,
+      in => listInstanceProfileTags(in),
+      out => out.marker.map(t => markerType(t.value)),
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
 
   /**
     * Lists the instance profiles that have the specified path prefix.
@@ -1202,10 +1409,10 @@ trait IAMClient {
   def listInstanceProfilesPaginator(
       input: ListInstanceProfilesRequest
   ): scala.collection.Iterator[ListInstanceProfilesResponse] =
-    rt.Paginator.pages[ListInstanceProfilesRequest, ListInstanceProfilesResponse, java.lang.String](
+    rt.Paginator.pages[ListInstanceProfilesRequest, ListInstanceProfilesResponse, markerType](
       input,
       in => listInstanceProfiles(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1215,16 +1422,13 @@ trait IAMClient {
   def listInstanceProfilesForRolePaginator(
       input: ListInstanceProfilesForRoleRequest
   ): scala.collection.Iterator[ListInstanceProfilesForRoleResponse] =
-    rt.Paginator.pages[
-      ListInstanceProfilesForRoleRequest,
-      ListInstanceProfilesForRoleResponse,
-      java.lang.String
-    ](
-      input,
-      in => listInstanceProfilesForRole(in),
-      out => out.marker,
-      (in, t) => in.copy(marker = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[ListInstanceProfilesForRoleRequest, ListInstanceProfilesForRoleResponse, markerType](
+        input,
+        in => listInstanceProfilesForRole(in),
+        out => out.marker.map(t => markerType(t.value)),
+        (in, t) => in.copy(marker = scala.Some(t))
+      )
 
   /**
     * Lists the tags that are attached to the specified IAM virtual multi-factor authentication
@@ -1233,10 +1437,10 @@ trait IAMClient {
   def listMFADeviceTagsPaginator(
       input: ListMFADeviceTagsRequest
   ): scala.collection.Iterator[ListMFADeviceTagsResponse] =
-    rt.Paginator.pages[ListMFADeviceTagsRequest, ListMFADeviceTagsResponse, java.lang.String](
+    rt.Paginator.pages[ListMFADeviceTagsRequest, ListMFADeviceTagsResponse, markerType](
       input,
       in => listMFADeviceTags(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1246,10 +1450,10 @@ trait IAMClient {
   def listMFADevicesPaginator(
       input: ListMFADevicesRequest
   ): scala.collection.Iterator[ListMFADevicesResponse] =
-    rt.Paginator.pages[ListMFADevicesRequest, ListMFADevicesResponse, java.lang.String](
+    rt.Paginator.pages[ListMFADevicesRequest, ListMFADevicesResponse, markerType](
       input,
       in => listMFADevices(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1263,11 +1467,11 @@ trait IAMClient {
     rt.Paginator.pages[
       ListOpenIDConnectProviderTagsRequest,
       ListOpenIDConnectProviderTagsResponse,
-      java.lang.String
+      markerType
     ](
       input,
       in => listOpenIDConnectProviderTags(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1279,10 +1483,10 @@ trait IAMClient {
   def listPoliciesPaginator(
       input: ListPoliciesRequest
   ): scala.collection.Iterator[ListPoliciesResponse] =
-    rt.Paginator.pages[ListPoliciesRequest, ListPoliciesResponse, java.lang.String](
+    rt.Paginator.pages[ListPoliciesRequest, ListPoliciesResponse, markerType](
       input,
       in => listPolicies(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1292,10 +1496,10 @@ trait IAMClient {
   def listPolicyTagsPaginator(
       input: ListPolicyTagsRequest
   ): scala.collection.Iterator[ListPolicyTagsResponse] =
-    rt.Paginator.pages[ListPolicyTagsRequest, ListPolicyTagsResponse, java.lang.String](
+    rt.Paginator.pages[ListPolicyTagsRequest, ListPolicyTagsResponse, markerType](
       input,
       in => listPolicyTags(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1306,10 +1510,10 @@ trait IAMClient {
   def listPolicyVersionsPaginator(
       input: ListPolicyVersionsRequest
   ): scala.collection.Iterator[ListPolicyVersionsResponse] =
-    rt.Paginator.pages[ListPolicyVersionsRequest, ListPolicyVersionsResponse, java.lang.String](
+    rt.Paginator.pages[ListPolicyVersionsRequest, ListPolicyVersionsResponse, markerType](
       input,
       in => listPolicyVersions(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1319,10 +1523,10 @@ trait IAMClient {
   def listRolePoliciesPaginator(
       input: ListRolePoliciesRequest
   ): scala.collection.Iterator[ListRolePoliciesResponse] =
-    rt.Paginator.pages[ListRolePoliciesRequest, ListRolePoliciesResponse, java.lang.String](
+    rt.Paginator.pages[ListRolePoliciesRequest, ListRolePoliciesResponse, markerType](
       input,
       in => listRolePolicies(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1332,10 +1536,10 @@ trait IAMClient {
   def listRoleTagsPaginator(
       input: ListRoleTagsRequest
   ): scala.collection.Iterator[ListRoleTagsResponse] =
-    rt.Paginator.pages[ListRoleTagsRequest, ListRoleTagsResponse, java.lang.String](
+    rt.Paginator.pages[ListRoleTagsRequest, ListRoleTagsResponse, markerType](
       input,
       in => listRoleTags(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1343,10 +1547,10 @@ trait IAMClient {
     * Lists the IAM roles that have the specified path prefix.
     */
   def listRolesPaginator(input: ListRolesRequest): scala.collection.Iterator[ListRolesResponse] =
-    rt.Paginator.pages[ListRolesRequest, ListRolesResponse, java.lang.String](
+    rt.Paginator.pages[ListRolesRequest, ListRolesResponse, markerType](
       input,
       in => listRoles(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1357,10 +1561,10 @@ trait IAMClient {
   def listSAMLProviderTagsPaginator(
       input: ListSAMLProviderTagsRequest
   ): scala.collection.Iterator[ListSAMLProviderTagsResponse] =
-    rt.Paginator.pages[ListSAMLProviderTagsRequest, ListSAMLProviderTagsResponse, java.lang.String](
+    rt.Paginator.pages[ListSAMLProviderTagsRequest, ListSAMLProviderTagsResponse, markerType](
       input,
       in => listSAMLProviderTags(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1370,10 +1574,10 @@ trait IAMClient {
   def listSSHPublicKeysPaginator(
       input: ListSSHPublicKeysRequest
   ): scala.collection.Iterator[ListSSHPublicKeysResponse] =
-    rt.Paginator.pages[ListSSHPublicKeysRequest, ListSSHPublicKeysResponse, java.lang.String](
+    rt.Paginator.pages[ListSSHPublicKeysRequest, ListSSHPublicKeysResponse, markerType](
       input,
       in => listSSHPublicKeys(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1384,10 +1588,10 @@ trait IAMClient {
       input: ListServerCertificateTagsRequest
   ): scala.collection.Iterator[ListServerCertificateTagsResponse] =
     rt.Paginator
-      .pages[ListServerCertificateTagsRequest, ListServerCertificateTagsResponse, java.lang.String](
+      .pages[ListServerCertificateTagsRequest, ListServerCertificateTagsResponse, markerType](
         input,
         in => listServerCertificateTags(in),
-        out => out.marker,
+        out => out.marker.map(t => markerType(t.value)),
         (in, t) => in.copy(marker = scala.Some(t))
       )
 
@@ -1397,13 +1601,12 @@ trait IAMClient {
   def listServerCertificatesPaginator(
       input: ListServerCertificatesRequest
   ): scala.collection.Iterator[ListServerCertificatesResponse] =
-    rt.Paginator
-      .pages[ListServerCertificatesRequest, ListServerCertificatesResponse, java.lang.String](
-        input,
-        in => listServerCertificates(in),
-        out => out.marker,
-        (in, t) => in.copy(marker = scala.Some(t))
-      )
+    rt.Paginator.pages[ListServerCertificatesRequest, ListServerCertificatesResponse, markerType](
+      input,
+      in => listServerCertificates(in),
+      out => out.marker.map(t => markerType(t.value)),
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
 
   /**
     * Returns information about the signing certificates associated with the specified IAM user.
@@ -1411,13 +1614,12 @@ trait IAMClient {
   def listSigningCertificatesPaginator(
       input: ListSigningCertificatesRequest
   ): scala.collection.Iterator[ListSigningCertificatesResponse] =
-    rt.Paginator
-      .pages[ListSigningCertificatesRequest, ListSigningCertificatesResponse, java.lang.String](
-        input,
-        in => listSigningCertificates(in),
-        out => out.marker,
-        (in, t) => in.copy(marker = scala.Some(t))
-      )
+    rt.Paginator.pages[ListSigningCertificatesRequest, ListSigningCertificatesResponse, markerType](
+      input,
+      in => listSigningCertificates(in),
+      out => out.marker.map(t => markerType(t.value)),
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
 
   /**
     * Lists the names of the inline policies embedded in the specified IAM user.
@@ -1425,10 +1627,10 @@ trait IAMClient {
   def listUserPoliciesPaginator(
       input: ListUserPoliciesRequest
   ): scala.collection.Iterator[ListUserPoliciesResponse] =
-    rt.Paginator.pages[ListUserPoliciesRequest, ListUserPoliciesResponse, java.lang.String](
+    rt.Paginator.pages[ListUserPoliciesRequest, ListUserPoliciesResponse, markerType](
       input,
       in => listUserPolicies(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1438,10 +1640,10 @@ trait IAMClient {
   def listUserTagsPaginator(
       input: ListUserTagsRequest
   ): scala.collection.Iterator[ListUserTagsResponse] =
-    rt.Paginator.pages[ListUserTagsRequest, ListUserTagsResponse, java.lang.String](
+    rt.Paginator.pages[ListUserTagsRequest, ListUserTagsResponse, markerType](
       input,
       in => listUserTags(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1449,10 +1651,10 @@ trait IAMClient {
     * Lists the IAM users that have the specified path prefix.
     */
   def listUsersPaginator(input: ListUsersRequest): scala.collection.Iterator[ListUsersResponse] =
-    rt.Paginator.pages[ListUsersRequest, ListUsersResponse, java.lang.String](
+    rt.Paginator.pages[ListUsersRequest, ListUsersResponse, markerType](
       input,
       in => listUsers(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1462,13 +1664,98 @@ trait IAMClient {
   def listVirtualMFADevicesPaginator(
       input: ListVirtualMFADevicesRequest
   ): scala.collection.Iterator[ListVirtualMFADevicesResponse] =
-    rt.Paginator
-      .pages[ListVirtualMFADevicesRequest, ListVirtualMFADevicesResponse, java.lang.String](
-        input,
-        in => listVirtualMFADevices(in),
-        out => out.marker,
-        (in, t) => in.copy(marker = scala.Some(t))
-      )
+    rt.Paginator.pages[ListVirtualMFADevicesRequest, ListVirtualMFADevicesResponse, markerType](
+      input,
+      in => listVirtualMFADevices(in),
+      out => out.marker.map(t => markerType(t.value)),
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
+
+  /**
+    * Lists every outbound signer of a workload identity provider: X.509 and JWT, in every status,
+    * including retired ( INACTIVE) entries.
+    */
+  def listWorkloadIdentityProviderOutboundSignersPaginator(
+      input: ListWorkloadIdentityProviderOutboundSignersRequest
+  ): scala.collection.Iterator[ListWorkloadIdentityProviderOutboundSignersResponse] =
+    rt.Paginator.pages[
+      ListWorkloadIdentityProviderOutboundSignersRequest,
+      ListWorkloadIdentityProviderOutboundSignersResponse,
+      markerType
+    ](
+      input,
+      in => listWorkloadIdentityProviderOutboundSigners(in),
+      out => out.marker.map(t => markerType(t.value)),
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
+
+  /**
+    * Lists the tags that are attached to the specified workload identity provider.
+    */
+  def listWorkloadIdentityProviderTagsPaginator(
+      input: ListWorkloadIdentityProviderTagsRequest
+  ): scala.collection.Iterator[ListWorkloadIdentityProviderTagsResponse] =
+    rt.Paginator.pages[
+      ListWorkloadIdentityProviderTagsRequest,
+      ListWorkloadIdentityProviderTagsResponse,
+      markerType
+    ](
+      input,
+      in => listWorkloadIdentityProviderTags(in),
+      out => out.marker.map(t => markerType(t.value)),
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
+
+  /**
+    * Lists the workload identity providers in one collection.
+    */
+  def listWorkloadIdentityProvidersPaginator(
+      input: ListWorkloadIdentityProvidersRequest
+  ): scala.collection.Iterator[ListWorkloadIdentityProvidersResponse] =
+    rt.Paginator.pages[
+      ListWorkloadIdentityProvidersRequest,
+      ListWorkloadIdentityProvidersResponse,
+      markerType
+    ](
+      input,
+      in => listWorkloadIdentityProviders(in),
+      out => out.marker.map(t => markerType(t.value)),
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
+
+  /**
+    * Lists the tags that are attached to the specified workload identity template.
+    */
+  def listWorkloadIdentityTemplateTagsPaginator(
+      input: ListWorkloadIdentityTemplateTagsRequest
+  ): scala.collection.Iterator[ListWorkloadIdentityTemplateTagsResponse] =
+    rt.Paginator.pages[
+      ListWorkloadIdentityTemplateTagsRequest,
+      ListWorkloadIdentityTemplateTagsResponse,
+      markerType
+    ](
+      input,
+      in => listWorkloadIdentityTemplateTags(in),
+      out => out.marker.map(t => markerType(t.value)),
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
+
+  /**
+    * Lists the workload identity templates under a workload identity provider.
+    */
+  def listWorkloadIdentityTemplatesPaginator(
+      input: ListWorkloadIdentityTemplatesRequest
+  ): scala.collection.Iterator[ListWorkloadIdentityTemplatesResponse] =
+    rt.Paginator.pages[
+      ListWorkloadIdentityTemplatesRequest,
+      ListWorkloadIdentityTemplatesResponse,
+      markerType
+    ](
+      input,
+      in => listWorkloadIdentityTemplates(in),
+      out => out.marker.map(t => markerType(t.value)),
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
 
   /**
     * Simulate how a set of IAM policies and optionally a resource-based policy works with a list of
@@ -1478,10 +1765,10 @@ trait IAMClient {
   def simulateCustomPolicyPaginator(
       input: SimulateCustomPolicyRequest
   ): scala.collection.Iterator[SimulatePolicyResponse] =
-    rt.Paginator.pages[SimulateCustomPolicyRequest, SimulatePolicyResponse, java.lang.String](
+    rt.Paginator.pages[SimulateCustomPolicyRequest, SimulatePolicyResponse, markerType](
       input,
       in => simulateCustomPolicy(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1492,10 +1779,10 @@ trait IAMClient {
   def simulatePrincipalPolicyPaginator(
       input: SimulatePrincipalPolicyRequest
   ): scala.collection.Iterator[SimulatePolicyResponse] =
-    rt.Paginator.pages[SimulatePrincipalPolicyRequest, SimulatePolicyResponse, java.lang.String](
+    rt.Paginator.pages[SimulatePrincipalPolicyRequest, SimulatePolicyResponse, markerType](
       input,
       in => simulatePrincipalPolicy(in),
-      out => out.marker,
+      out => out.marker.map(t => markerType(t.value)),
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1757,6 +2044,47 @@ object IAMClient {
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
+    lazy val CreateWorkloadIdentityProvider: rt.Operation[
+      CreateWorkloadIdentityProviderRequest,
+      CreateWorkloadIdentityProviderResponse
+    ] =
+      rt.Operation
+        .of[CreateWorkloadIdentityProviderRequest, CreateWorkloadIdentityProviderResponse](
+          rt.ShapeId("com.amazonaws.iam", "CreateWorkloadIdentityProvider"),
+          rt.TypeRegistry.of[
+            ConcurrentModificationException *: EntityAlreadyExistsException *: InvalidInputException *: LimitExceededException *: ServiceFailureException *: EmptyTuple
+          ],
+          scala.collection.immutable.List("aws.auth#sigv4")
+        )
+
+    lazy val CreateWorkloadIdentityProviderOutboundSigner: rt.Operation[
+      CreateWorkloadIdentityProviderOutboundSignerRequest,
+      CreateWorkloadIdentityProviderOutboundSignerResponse
+    ] =
+      rt.Operation.of[
+        CreateWorkloadIdentityProviderOutboundSignerRequest,
+        CreateWorkloadIdentityProviderOutboundSignerResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "CreateWorkloadIdentityProviderOutboundSigner"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: EntityAlreadyExistsException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val CreateWorkloadIdentityTemplate: rt.Operation[
+      CreateWorkloadIdentityTemplateRequest,
+      CreateWorkloadIdentityTemplateResponse
+    ] =
+      rt.Operation
+        .of[CreateWorkloadIdentityTemplateRequest, CreateWorkloadIdentityTemplateResponse](
+          rt.ShapeId("com.amazonaws.iam", "CreateWorkloadIdentityTemplate"),
+          rt.TypeRegistry.of[
+            ConcurrentModificationException *: EntityAlreadyExistsException *: InvalidInputException *: LimitExceededException *: MalformedPolicyDocumentException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+          ],
+          scala.collection.immutable.List("aws.auth#sigv4")
+        )
+
     lazy val DeactivateMFADevice: rt.Operation[DeactivateMFADeviceRequest, scala.Unit] =
       rt.Operation.of[DeactivateMFADeviceRequest, scala.Unit](
         rt.ShapeId("com.amazonaws.iam", "DeactivateMFADevice"),
@@ -1834,7 +2162,7 @@ object IAMClient {
       rt.Operation.of[DeleteOpenIDConnectProviderRequest, scala.Unit](
         rt.ShapeId("com.amazonaws.iam", "DeleteOpenIDConnectProvider"),
         rt.TypeRegistry.of[
-          InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+          ConcurrentModificationException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
@@ -1889,7 +2217,7 @@ object IAMClient {
       rt.Operation.of[DeleteSAMLProviderRequest, scala.Unit](
         rt.ShapeId("com.amazonaws.iam", "DeleteSAMLProvider"),
         rt.TypeRegistry.of[
-          InvalidInputException *: LimitExceededException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+          ConcurrentModificationException *: InvalidInputException *: LimitExceededException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
@@ -1972,6 +2300,77 @@ object IAMClient {
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
+    lazy val DeleteWorkloadIdentityProvider: rt.Operation[
+      DeleteWorkloadIdentityProviderRequest,
+      DeleteWorkloadIdentityProviderResponse
+    ] =
+      rt.Operation
+        .of[DeleteWorkloadIdentityProviderRequest, DeleteWorkloadIdentityProviderResponse](
+          rt.ShapeId("com.amazonaws.iam", "DeleteWorkloadIdentityProvider"),
+          rt.TypeRegistry.of[
+            ConcurrentModificationException *: DeleteConflictException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+          ],
+          scala.collection.immutable.List("aws.auth#sigv4")
+        )
+
+    lazy val DeleteWorkloadIdentityProviderOutboundSigner: rt.Operation[
+      DeleteWorkloadIdentityProviderOutboundSignerRequest,
+      DeleteWorkloadIdentityProviderOutboundSignerResponse
+    ] =
+      rt.Operation.of[
+        DeleteWorkloadIdentityProviderOutboundSignerRequest,
+        DeleteWorkloadIdentityProviderOutboundSignerResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "DeleteWorkloadIdentityProviderOutboundSigner"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val DeleteWorkloadIdentityProviderResourcePolicy: rt.Operation[
+      DeleteWorkloadIdentityProviderResourcePolicyRequest,
+      DeleteWorkloadIdentityProviderResourcePolicyResponse
+    ] =
+      rt.Operation.of[
+        DeleteWorkloadIdentityProviderResourcePolicyRequest,
+        DeleteWorkloadIdentityProviderResourcePolicyResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "DeleteWorkloadIdentityProviderResourcePolicy"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val DeleteWorkloadIdentityTemplate: rt.Operation[
+      DeleteWorkloadIdentityTemplateRequest,
+      DeleteWorkloadIdentityTemplateResponse
+    ] =
+      rt.Operation
+        .of[DeleteWorkloadIdentityTemplateRequest, DeleteWorkloadIdentityTemplateResponse](
+          rt.ShapeId("com.amazonaws.iam", "DeleteWorkloadIdentityTemplate"),
+          rt.TypeRegistry.of[
+            ConcurrentModificationException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+          ],
+          scala.collection.immutable.List("aws.auth#sigv4")
+        )
+
+    lazy val DeleteWorkloadIdentityTemplateAttestationPolicy: rt.Operation[
+      DeleteWorkloadIdentityTemplateAttestationPolicyRequest,
+      DeleteWorkloadIdentityTemplateAttestationPolicyResponse
+    ] =
+      rt.Operation.of[
+        DeleteWorkloadIdentityTemplateAttestationPolicyRequest,
+        DeleteWorkloadIdentityTemplateAttestationPolicyResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "DeleteWorkloadIdentityTemplateAttestationPolicy"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val DetachGroupPolicy: rt.Operation[DetachGroupPolicyRequest, scala.Unit] =
       rt.Operation.of[DetachGroupPolicyRequest, scala.Unit](
         rt.ShapeId("com.amazonaws.iam", "DetachGroupPolicy"),
@@ -1998,6 +2397,19 @@ object IAMClient {
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
+
+    lazy val DisableOrganizationLevelResources: rt.Operation[
+      DisableOrganizationLevelResourcesRequest,
+      DisableOrganizationLevelResourcesResponse
+    ] =
+      rt.Operation
+        .of[DisableOrganizationLevelResourcesRequest, DisableOrganizationLevelResourcesResponse](
+          rt.ShapeId("com.amazonaws.iam", "DisableOrganizationLevelResources"),
+          rt.TypeRegistry.of[
+            CallerIsNotManagementAccountException *: OrganizationLevelResourcesExistException *: OrganizationNotFoundException *: OrganizationNotInAllFeaturesModeException *: ServiceAccessNotEnabledException *: ServiceFailureException *: EmptyTuple
+          ],
+          scala.collection.immutable.List("aws.auth#sigv4")
+        )
 
     lazy val DisableOrganizationsRootCredentialsManagement: rt.Operation[
       DisableOrganizationsRootCredentialsManagementRequest,
@@ -2034,6 +2446,21 @@ object IAMClient {
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
+    lazy val DisableWorkloadIdentityProviderOutboundSigner: rt.Operation[
+      DisableWorkloadIdentityProviderOutboundSignerRequest,
+      DisableWorkloadIdentityProviderOutboundSignerResponse
+    ] =
+      rt.Operation.of[
+        DisableWorkloadIdentityProviderOutboundSignerRequest,
+        DisableWorkloadIdentityProviderOutboundSignerResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "DisableWorkloadIdentityProviderOutboundSigner"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val EnableMFADevice: rt.Operation[EnableMFADeviceRequest, scala.Unit] =
       rt.Operation.of[EnableMFADeviceRequest, scala.Unit](
         rt.ShapeId("com.amazonaws.iam", "EnableMFADevice"),
@@ -2042,6 +2469,19 @@ object IAMClient {
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
+
+    lazy val EnableOrganizationLevelResources: rt.Operation[
+      EnableOrganizationLevelResourcesRequest,
+      EnableOrganizationLevelResourcesResponse
+    ] =
+      rt.Operation
+        .of[EnableOrganizationLevelResourcesRequest, EnableOrganizationLevelResourcesResponse](
+          rt.ShapeId("com.amazonaws.iam", "EnableOrganizationLevelResources"),
+          rt.TypeRegistry.of[
+            CallerIsNotManagementAccountException *: OrganizationNotFoundException *: OrganizationNotInAllFeaturesModeException *: ServiceAccessNotEnabledException *: ServiceFailureException *: EmptyTuple
+          ],
+          scala.collection.immutable.List("aws.auth#sigv4")
+        )
 
     lazy val EnableOrganizationsRootCredentialsManagement: rt.Operation[
       EnableOrganizationsRootCredentialsManagementRequest,
@@ -2076,6 +2516,21 @@ object IAMClient {
       rt.Operation.of[scala.Unit, EnableOutboundWebIdentityFederationResponse](
         rt.ShapeId("com.amazonaws.iam", "EnableOutboundWebIdentityFederation"),
         rt.TypeRegistry.of[FeatureEnabledException *: EmptyTuple],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val EnableWorkloadIdentityProviderOutboundSigner: rt.Operation[
+      EnableWorkloadIdentityProviderOutboundSignerRequest,
+      EnableWorkloadIdentityProviderOutboundSignerResponse
+    ] =
+      rt.Operation.of[
+        EnableWorkloadIdentityProviderOutboundSignerRequest,
+        EnableWorkloadIdentityProviderOutboundSignerResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "EnableWorkloadIdentityProviderOutboundSigner"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
@@ -2368,6 +2823,71 @@ object IAMClient {
       rt.Operation.of[GetUserPolicyRequest, GetUserPolicyResponse](
         rt.ShapeId("com.amazonaws.iam", "GetUserPolicy"),
         rt.TypeRegistry.of[NoSuchEntityException *: ServiceFailureException *: EmptyTuple],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val GetWorkloadIdentityProvider
+        : rt.Operation[GetWorkloadIdentityProviderRequest, GetWorkloadIdentityProviderResponse] =
+      rt.Operation.of[GetWorkloadIdentityProviderRequest, GetWorkloadIdentityProviderResponse](
+        rt.ShapeId("com.amazonaws.iam", "GetWorkloadIdentityProvider"),
+        rt.TypeRegistry.of[
+          InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val GetWorkloadIdentityProviderDeletionStatus: rt.Operation[
+      GetWorkloadIdentityProviderDeletionStatusRequest,
+      GetWorkloadIdentityProviderDeletionStatusResponse
+    ] =
+      rt.Operation.of[
+        GetWorkloadIdentityProviderDeletionStatusRequest,
+        GetWorkloadIdentityProviderDeletionStatusResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "GetWorkloadIdentityProviderDeletionStatus"),
+        rt.TypeRegistry.of[
+          InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val GetWorkloadIdentityProviderResourcePolicy: rt.Operation[
+      GetWorkloadIdentityProviderResourcePolicyRequest,
+      GetWorkloadIdentityProviderResourcePolicyResponse
+    ] =
+      rt.Operation.of[
+        GetWorkloadIdentityProviderResourcePolicyRequest,
+        GetWorkloadIdentityProviderResourcePolicyResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "GetWorkloadIdentityProviderResourcePolicy"),
+        rt.TypeRegistry.of[
+          InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val GetWorkloadIdentityTemplate
+        : rt.Operation[GetWorkloadIdentityTemplateRequest, GetWorkloadIdentityTemplateResponse] =
+      rt.Operation.of[GetWorkloadIdentityTemplateRequest, GetWorkloadIdentityTemplateResponse](
+        rt.ShapeId("com.amazonaws.iam", "GetWorkloadIdentityTemplate"),
+        rt.TypeRegistry.of[
+          InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val GetWorkloadIdentityTemplateAttestationPolicy: rt.Operation[
+      GetWorkloadIdentityTemplateAttestationPolicyRequest,
+      GetWorkloadIdentityTemplateAttestationPolicyResponse
+    ] =
+      rt.Operation.of[
+        GetWorkloadIdentityTemplateAttestationPolicyRequest,
+        GetWorkloadIdentityTemplateAttestationPolicyResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "GetWorkloadIdentityTemplateAttestationPolicy"),
+        rt.TypeRegistry.of[
+          InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
@@ -2673,6 +3193,69 @@ object IAMClient {
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
+    lazy val ListWorkloadIdentityProviderOutboundSigners: rt.Operation[
+      ListWorkloadIdentityProviderOutboundSignersRequest,
+      ListWorkloadIdentityProviderOutboundSignersResponse
+    ] =
+      rt.Operation.of[
+        ListWorkloadIdentityProviderOutboundSignersRequest,
+        ListWorkloadIdentityProviderOutboundSignersResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "ListWorkloadIdentityProviderOutboundSigners"),
+        rt.TypeRegistry.of[
+          InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val ListWorkloadIdentityProviderTags: rt.Operation[
+      ListWorkloadIdentityProviderTagsRequest,
+      ListWorkloadIdentityProviderTagsResponse
+    ] =
+      rt.Operation
+        .of[ListWorkloadIdentityProviderTagsRequest, ListWorkloadIdentityProviderTagsResponse](
+          rt.ShapeId("com.amazonaws.iam", "ListWorkloadIdentityProviderTags"),
+          rt.TypeRegistry.of[
+            InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+          ],
+          scala.collection.immutable.List("aws.auth#sigv4")
+        )
+
+    lazy val ListWorkloadIdentityProviders: rt.Operation[
+      ListWorkloadIdentityProvidersRequest,
+      ListWorkloadIdentityProvidersResponse
+    ] =
+      rt.Operation.of[ListWorkloadIdentityProvidersRequest, ListWorkloadIdentityProvidersResponse](
+        rt.ShapeId("com.amazonaws.iam", "ListWorkloadIdentityProviders"),
+        rt.TypeRegistry.of[InvalidInputException *: ServiceFailureException *: EmptyTuple],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val ListWorkloadIdentityTemplateTags: rt.Operation[
+      ListWorkloadIdentityTemplateTagsRequest,
+      ListWorkloadIdentityTemplateTagsResponse
+    ] =
+      rt.Operation
+        .of[ListWorkloadIdentityTemplateTagsRequest, ListWorkloadIdentityTemplateTagsResponse](
+          rt.ShapeId("com.amazonaws.iam", "ListWorkloadIdentityTemplateTags"),
+          rt.TypeRegistry.of[
+            InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+          ],
+          scala.collection.immutable.List("aws.auth#sigv4")
+        )
+
+    lazy val ListWorkloadIdentityTemplates: rt.Operation[
+      ListWorkloadIdentityTemplatesRequest,
+      ListWorkloadIdentityTemplatesResponse
+    ] =
+      rt.Operation.of[ListWorkloadIdentityTemplatesRequest, ListWorkloadIdentityTemplatesResponse](
+        rt.ShapeId("com.amazonaws.iam", "ListWorkloadIdentityTemplates"),
+        rt.TypeRegistry.of[
+          InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val PutAccountProperties
         : rt.Operation[PutAccountPropertiesRequest, PutAccountPropertiesResponse] =
       rt.Operation.of[PutAccountPropertiesRequest, PutAccountPropertiesResponse](
@@ -2726,6 +3309,36 @@ object IAMClient {
         rt.ShapeId("com.amazonaws.iam", "PutUserPolicy"),
         rt.TypeRegistry.of[
           LimitExceededException *: MalformedPolicyDocumentException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val PutWorkloadIdentityProviderResourcePolicy: rt.Operation[
+      PutWorkloadIdentityProviderResourcePolicyRequest,
+      PutWorkloadIdentityProviderResourcePolicyResponse
+    ] =
+      rt.Operation.of[
+        PutWorkloadIdentityProviderResourcePolicyRequest,
+        PutWorkloadIdentityProviderResourcePolicyResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "PutWorkloadIdentityProviderResourcePolicy"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: LimitExceededException *: MalformedPolicyDocumentException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val PutWorkloadIdentityTemplateAttestationPolicy: rt.Operation[
+      PutWorkloadIdentityTemplateAttestationPolicyRequest,
+      PutWorkloadIdentityTemplateAttestationPolicyResponse
+    ] =
+      rt.Operation.of[
+        PutWorkloadIdentityTemplateAttestationPolicyRequest,
+        PutWorkloadIdentityTemplateAttestationPolicyResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "PutWorkloadIdentityTemplateAttestationPolicy"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: LimitExceededException *: MalformedPolicyDocumentException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
@@ -2904,6 +3517,26 @@ object IAMClient {
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
+    lazy val TagWorkloadIdentityProvider
+        : rt.Operation[TagWorkloadIdentityProviderRequest, scala.Unit] =
+      rt.Operation.of[TagWorkloadIdentityProviderRequest, scala.Unit](
+        rt.ShapeId("com.amazonaws.iam", "TagWorkloadIdentityProvider"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: LimitExceededException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val TagWorkloadIdentityTemplate
+        : rt.Operation[TagWorkloadIdentityTemplateRequest, scala.Unit] =
+      rt.Operation.of[TagWorkloadIdentityTemplateRequest, scala.Unit](
+        rt.ShapeId("com.amazonaws.iam", "TagWorkloadIdentityTemplate"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: LimitExceededException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val UntagInstanceProfile: rt.Operation[UntagInstanceProfileRequest, scala.Unit] =
       rt.Operation.of[UntagInstanceProfileRequest, scala.Unit](
         rt.ShapeId("com.amazonaws.iam", "UntagInstanceProfile"),
@@ -2977,6 +3610,26 @@ object IAMClient {
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
+    lazy val UntagWorkloadIdentityProvider
+        : rt.Operation[UntagWorkloadIdentityProviderRequest, scala.Unit] =
+      rt.Operation.of[UntagWorkloadIdentityProviderRequest, scala.Unit](
+        rt.ShapeId("com.amazonaws.iam", "UntagWorkloadIdentityProvider"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val UntagWorkloadIdentityTemplate
+        : rt.Operation[UntagWorkloadIdentityTemplateRequest, scala.Unit] =
+      rt.Operation.of[UntagWorkloadIdentityTemplateRequest, scala.Unit](
+        rt.ShapeId("com.amazonaws.iam", "UntagWorkloadIdentityTemplate"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val UpdateAccessKey: rt.Operation[UpdateAccessKeyRequest, scala.Unit] =
       rt.Operation.of[UpdateAccessKeyRequest, scala.Unit](
         rt.ShapeId("com.amazonaws.iam", "UpdateAccessKey"),
@@ -3027,7 +3680,17 @@ object IAMClient {
       rt.Operation.of[UpdateLoginProfileRequest, scala.Unit](
         rt.ShapeId("com.amazonaws.iam", "UpdateLoginProfile"),
         rt.TypeRegistry.of[
-          EntityTemporarilyUnmodifiableException *: LimitExceededException *: NoSuchEntityException *: PasswordPolicyViolationException *: ServiceFailureException *: EmptyTuple
+          EntityTemporarilyUnmodifiableException *: InvalidInputException *: LimitExceededException *: NoSuchEntityException *: PasswordPolicyViolationException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val UpdateOpenIDConnectProvider
+        : rt.Operation[UpdateOpenIDConnectProviderRequest, scala.Unit] =
+      rt.Operation.of[UpdateOpenIDConnectProviderRequest, scala.Unit](
+        rt.ShapeId("com.amazonaws.iam", "UpdateOpenIDConnectProvider"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
@@ -3046,7 +3709,7 @@ object IAMClient {
       rt.Operation.of[UpdateRoleRequest, UpdateRoleResponse](
         rt.ShapeId("com.amazonaws.iam", "UpdateRole"),
         rt.TypeRegistry.of[
-          NoSuchEntityException *: ServiceFailureException *: UnmodifiableEntityException *: EmptyTuple
+          InvalidInputException *: NoSuchEntityException *: ServiceFailureException *: UnmodifiableEntityException *: EmptyTuple
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
@@ -3109,6 +3772,21 @@ object IAMClient {
         rt.ShapeId("com.amazonaws.iam", "UpdateUser"),
         rt.TypeRegistry.of[
           ConcurrentModificationException *: EntityAlreadyExistsException *: EntityTemporarilyUnmodifiableException *: LimitExceededException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val UpdateWorkloadIdentityProviderOutboundSigner: rt.Operation[
+      UpdateWorkloadIdentityProviderOutboundSignerRequest,
+      UpdateWorkloadIdentityProviderOutboundSignerResponse
+    ] =
+      rt.Operation.of[
+        UpdateWorkloadIdentityProviderOutboundSignerRequest,
+        UpdateWorkloadIdentityProviderOutboundSignerResponse
+      ](
+        rt.ShapeId("com.amazonaws.iam", "UpdateWorkloadIdentityProviderOutboundSigner"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InvalidInputException *: LimitExceededException *: NoSuchEntityException *: ServiceFailureException *: EmptyTuple
         ],
         scala.collection.immutable.List("aws.auth#sigv4")
       )
@@ -3230,6 +3908,21 @@ object IAMClient {
         input: CreateVirtualMFADeviceRequest
     ): CreateVirtualMFADeviceResponse = pipeline.invoke(Operations.CreateVirtualMFADevice, input)
 
+    def createWorkloadIdentityProvider(
+        input: CreateWorkloadIdentityProviderRequest
+    ): CreateWorkloadIdentityProviderResponse =
+      pipeline.invoke(Operations.CreateWorkloadIdentityProvider, input)
+
+    def createWorkloadIdentityProviderOutboundSigner(
+        input: CreateWorkloadIdentityProviderOutboundSignerRequest
+    ): CreateWorkloadIdentityProviderOutboundSignerResponse =
+      pipeline.invoke(Operations.CreateWorkloadIdentityProviderOutboundSigner, input)
+
+    def createWorkloadIdentityTemplate(
+        input: CreateWorkloadIdentityTemplateRequest
+    ): CreateWorkloadIdentityTemplateResponse =
+      pipeline.invoke(Operations.CreateWorkloadIdentityTemplate, input)
+
     def deactivateMFADevice(input: DeactivateMFADeviceRequest): scala.Unit =
       pipeline.invoke(Operations.DeactivateMFADevice, input)
 
@@ -3303,6 +3996,31 @@ object IAMClient {
     def deleteVirtualMFADevice(input: DeleteVirtualMFADeviceRequest): scala.Unit =
       pipeline.invoke(Operations.DeleteVirtualMFADevice, input)
 
+    def deleteWorkloadIdentityProvider(
+        input: DeleteWorkloadIdentityProviderRequest
+    ): DeleteWorkloadIdentityProviderResponse =
+      pipeline.invoke(Operations.DeleteWorkloadIdentityProvider, input)
+
+    def deleteWorkloadIdentityProviderOutboundSigner(
+        input: DeleteWorkloadIdentityProviderOutboundSignerRequest
+    ): DeleteWorkloadIdentityProviderOutboundSignerResponse =
+      pipeline.invoke(Operations.DeleteWorkloadIdentityProviderOutboundSigner, input)
+
+    def deleteWorkloadIdentityProviderResourcePolicy(
+        input: DeleteWorkloadIdentityProviderResourcePolicyRequest
+    ): DeleteWorkloadIdentityProviderResourcePolicyResponse =
+      pipeline.invoke(Operations.DeleteWorkloadIdentityProviderResourcePolicy, input)
+
+    def deleteWorkloadIdentityTemplate(
+        input: DeleteWorkloadIdentityTemplateRequest
+    ): DeleteWorkloadIdentityTemplateResponse =
+      pipeline.invoke(Operations.DeleteWorkloadIdentityTemplate, input)
+
+    def deleteWorkloadIdentityTemplateAttestationPolicy(
+        input: DeleteWorkloadIdentityTemplateAttestationPolicyRequest
+    ): DeleteWorkloadIdentityTemplateAttestationPolicyResponse =
+      pipeline.invoke(Operations.DeleteWorkloadIdentityTemplateAttestationPolicy, input)
+
     def detachGroupPolicy(input: DetachGroupPolicyRequest): scala.Unit =
       pipeline.invoke(Operations.DetachGroupPolicy, input)
 
@@ -3311,6 +4029,11 @@ object IAMClient {
 
     def detachUserPolicy(input: DetachUserPolicyRequest): scala.Unit =
       pipeline.invoke(Operations.DetachUserPolicy, input)
+
+    def disableOrganizationLevelResources(
+        input: DisableOrganizationLevelResourcesRequest
+    ): DisableOrganizationLevelResourcesResponse =
+      pipeline.invoke(Operations.DisableOrganizationLevelResources, input)
 
     def disableOrganizationsRootCredentialsManagement(
         input: DisableOrganizationsRootCredentialsManagementRequest
@@ -3325,8 +4048,18 @@ object IAMClient {
     def disableOutboundWebIdentityFederation(): scala.Unit =
       pipeline.invoke(Operations.DisableOutboundWebIdentityFederation, ())
 
+    def disableWorkloadIdentityProviderOutboundSigner(
+        input: DisableWorkloadIdentityProviderOutboundSignerRequest
+    ): DisableWorkloadIdentityProviderOutboundSignerResponse =
+      pipeline.invoke(Operations.DisableWorkloadIdentityProviderOutboundSigner, input)
+
     def enableMFADevice(input: EnableMFADeviceRequest): scala.Unit =
       pipeline.invoke(Operations.EnableMFADevice, input)
+
+    def enableOrganizationLevelResources(
+        input: EnableOrganizationLevelResourcesRequest
+    ): EnableOrganizationLevelResourcesResponse =
+      pipeline.invoke(Operations.EnableOrganizationLevelResources, input)
 
     def enableOrganizationsRootCredentialsManagement(
         input: EnableOrganizationsRootCredentialsManagementRequest
@@ -3340,6 +4073,11 @@ object IAMClient {
 
     def enableOutboundWebIdentityFederation(): EnableOutboundWebIdentityFederationResponse =
       pipeline.invoke(Operations.EnableOutboundWebIdentityFederation, ())
+
+    def enableWorkloadIdentityProviderOutboundSigner(
+        input: EnableWorkloadIdentityProviderOutboundSignerRequest
+    ): EnableWorkloadIdentityProviderOutboundSignerResponse =
+      pipeline.invoke(Operations.EnableWorkloadIdentityProviderOutboundSigner, input)
 
     def generateCredentialReport(): GenerateCredentialReportResponse =
       pipeline.invoke(Operations.GenerateCredentialReport, ())
@@ -3462,6 +4200,31 @@ object IAMClient {
 
     def getUserPolicy(input: GetUserPolicyRequest): GetUserPolicyResponse =
       pipeline.invoke(Operations.GetUserPolicy, input)
+
+    def getWorkloadIdentityProvider(
+        input: GetWorkloadIdentityProviderRequest
+    ): GetWorkloadIdentityProviderResponse =
+      pipeline.invoke(Operations.GetWorkloadIdentityProvider, input)
+
+    def getWorkloadIdentityProviderDeletionStatus(
+        input: GetWorkloadIdentityProviderDeletionStatusRequest
+    ): GetWorkloadIdentityProviderDeletionStatusResponse =
+      pipeline.invoke(Operations.GetWorkloadIdentityProviderDeletionStatus, input)
+
+    def getWorkloadIdentityProviderResourcePolicy(
+        input: GetWorkloadIdentityProviderResourcePolicyRequest
+    ): GetWorkloadIdentityProviderResourcePolicyResponse =
+      pipeline.invoke(Operations.GetWorkloadIdentityProviderResourcePolicy, input)
+
+    def getWorkloadIdentityTemplate(
+        input: GetWorkloadIdentityTemplateRequest
+    ): GetWorkloadIdentityTemplateResponse =
+      pipeline.invoke(Operations.GetWorkloadIdentityTemplate, input)
+
+    def getWorkloadIdentityTemplateAttestationPolicy(
+        input: GetWorkloadIdentityTemplateAttestationPolicyRequest
+    ): GetWorkloadIdentityTemplateAttestationPolicyResponse =
+      pipeline.invoke(Operations.GetWorkloadIdentityTemplateAttestationPolicy, input)
 
     def listAccessKeys(input: ListAccessKeysRequest): ListAccessKeysResponse =
       pipeline.invoke(Operations.ListAccessKeys, input)
@@ -3595,6 +4358,31 @@ object IAMClient {
     def listVirtualMFADevices(input: ListVirtualMFADevicesRequest): ListVirtualMFADevicesResponse =
       pipeline.invoke(Operations.ListVirtualMFADevices, input)
 
+    def listWorkloadIdentityProviderOutboundSigners(
+        input: ListWorkloadIdentityProviderOutboundSignersRequest
+    ): ListWorkloadIdentityProviderOutboundSignersResponse =
+      pipeline.invoke(Operations.ListWorkloadIdentityProviderOutboundSigners, input)
+
+    def listWorkloadIdentityProviderTags(
+        input: ListWorkloadIdentityProviderTagsRequest
+    ): ListWorkloadIdentityProviderTagsResponse =
+      pipeline.invoke(Operations.ListWorkloadIdentityProviderTags, input)
+
+    def listWorkloadIdentityProviders(
+        input: ListWorkloadIdentityProvidersRequest
+    ): ListWorkloadIdentityProvidersResponse =
+      pipeline.invoke(Operations.ListWorkloadIdentityProviders, input)
+
+    def listWorkloadIdentityTemplateTags(
+        input: ListWorkloadIdentityTemplateTagsRequest
+    ): ListWorkloadIdentityTemplateTagsResponse =
+      pipeline.invoke(Operations.ListWorkloadIdentityTemplateTags, input)
+
+    def listWorkloadIdentityTemplates(
+        input: ListWorkloadIdentityTemplatesRequest
+    ): ListWorkloadIdentityTemplatesResponse =
+      pipeline.invoke(Operations.ListWorkloadIdentityTemplates, input)
+
     def putAccountProperties(input: PutAccountPropertiesRequest): PutAccountPropertiesResponse =
       pipeline.invoke(Operations.PutAccountProperties, input)
 
@@ -3612,6 +4400,16 @@ object IAMClient {
 
     def putUserPolicy(input: PutUserPolicyRequest): scala.Unit =
       pipeline.invoke(Operations.PutUserPolicy, input)
+
+    def putWorkloadIdentityProviderResourcePolicy(
+        input: PutWorkloadIdentityProviderResourcePolicyRequest
+    ): PutWorkloadIdentityProviderResourcePolicyResponse =
+      pipeline.invoke(Operations.PutWorkloadIdentityProviderResourcePolicy, input)
+
+    def putWorkloadIdentityTemplateAttestationPolicy(
+        input: PutWorkloadIdentityTemplateAttestationPolicyRequest
+    ): PutWorkloadIdentityTemplateAttestationPolicyResponse =
+      pipeline.invoke(Operations.PutWorkloadIdentityTemplateAttestationPolicy, input)
 
     def rejectDelegationRequest(input: RejectDelegationRequestRequest): scala.Unit =
       pipeline.invoke(Operations.RejectDelegationRequest, input)
@@ -3672,6 +4470,12 @@ object IAMClient {
 
     def tagUser(input: TagUserRequest): scala.Unit = pipeline.invoke(Operations.TagUser, input)
 
+    def tagWorkloadIdentityProvider(input: TagWorkloadIdentityProviderRequest): scala.Unit =
+      pipeline.invoke(Operations.TagWorkloadIdentityProvider, input)
+
+    def tagWorkloadIdentityTemplate(input: TagWorkloadIdentityTemplateRequest): scala.Unit =
+      pipeline.invoke(Operations.TagWorkloadIdentityTemplate, input)
+
     def untagInstanceProfile(input: UntagInstanceProfileRequest): scala.Unit =
       pipeline.invoke(Operations.UntagInstanceProfile, input)
 
@@ -3696,6 +4500,12 @@ object IAMClient {
     def untagUser(input: UntagUserRequest): scala.Unit =
       pipeline.invoke(Operations.UntagUser, input)
 
+    def untagWorkloadIdentityProvider(input: UntagWorkloadIdentityProviderRequest): scala.Unit =
+      pipeline.invoke(Operations.UntagWorkloadIdentityProvider, input)
+
+    def untagWorkloadIdentityTemplate(input: UntagWorkloadIdentityTemplateRequest): scala.Unit =
+      pipeline.invoke(Operations.UntagWorkloadIdentityTemplate, input)
+
     def updateAccessKey(input: UpdateAccessKeyRequest): scala.Unit =
       pipeline.invoke(Operations.UpdateAccessKey, input)
 
@@ -3713,6 +4523,9 @@ object IAMClient {
 
     def updateLoginProfile(input: UpdateLoginProfileRequest): scala.Unit =
       pipeline.invoke(Operations.UpdateLoginProfile, input)
+
+    def updateOpenIDConnectProvider(input: UpdateOpenIDConnectProviderRequest): scala.Unit =
+      pipeline.invoke(Operations.UpdateOpenIDConnectProvider, input)
 
     def updateOpenIDConnectProviderThumbprint(
         input: UpdateOpenIDConnectProviderThumbprintRequest
@@ -3741,6 +4554,11 @@ object IAMClient {
 
     def updateUser(input: UpdateUserRequest): scala.Unit =
       pipeline.invoke(Operations.UpdateUser, input)
+
+    def updateWorkloadIdentityProviderOutboundSigner(
+        input: UpdateWorkloadIdentityProviderOutboundSignerRequest
+    ): UpdateWorkloadIdentityProviderOutboundSignerResponse =
+      pipeline.invoke(Operations.UpdateWorkloadIdentityProviderOutboundSigner, input)
 
     def uploadSSHPublicKey(input: UploadSSHPublicKeyRequest): UploadSSHPublicKeyResponse =
       pipeline.invoke(Operations.UploadSSHPublicKey, input)

@@ -4,10 +4,10 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class UpdateSecretVersionStageRequest(
-    secretId: java.lang.String,
-    versionStage: java.lang.String,
-    removeFromVersionId: scala.Option[java.lang.String] = scala.None,
-    moveToVersionId: scala.Option[java.lang.String] = scala.None
+    secretId: SecretIdType,
+    versionStage: SecretVersionStageType,
+    removeFromVersionId: scala.Option[SecretVersionIdType] = scala.None,
+    moveToVersionId: scala.Option[SecretVersionIdType] = scala.None
 )
 
 object UpdateSecretVersionStageRequest {

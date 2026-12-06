@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The configuration of multi-factor authentication (MFA) with SMS messages in a user pool.
   */
 final case class SmsMfaConfigType(
-    smsAuthenticationMessage: scala.Option[java.lang.String] = scala.None,
+    smsAuthenticationMessage: scala.Option[SmsVerificationMessageType] = scala.None,
     smsConfiguration: scala.Option[SmsConfigurationType] = scala.None
 )
 

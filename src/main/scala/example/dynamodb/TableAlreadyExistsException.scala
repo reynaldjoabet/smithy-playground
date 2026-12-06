@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * A target table with the specified name already exists.
   */
 final case class TableAlreadyExistsException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "TableAlreadyExistsException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

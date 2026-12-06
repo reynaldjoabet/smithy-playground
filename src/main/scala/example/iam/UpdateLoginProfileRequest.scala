@@ -4,9 +4,11 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateLoginProfileRequest(
-    userName: java.lang.String,
-    password: scala.Option[java.lang.String] = scala.None,
-    passwordResetRequired: scala.Option[scala.Boolean] = scala.None
+    userName: userNameType,
+    password: scala.Option[passwordType] = scala.None,
+    passwordResetRequired: scala.Option[booleanObjectType] = scala.None,
+    maxSigninSessionDuration: scala.Option[maxSigninSessionDurationType] = scala.None,
+    resetMaxSigninSessionDuration: scala.Option[booleanObjectType] = scala.None
 )
 
 object UpdateLoginProfileRequest {
@@ -18,7 +20,9 @@ object UpdateLoginProfileRequest {
   )(
     rt.MemberDef("UserName", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
     rt.MemberDef("Password", () => rt.Prelude.String, rt.Traits.empty),
-    rt.MemberDef("PasswordResetRequired", () => rt.Prelude.Boolean, rt.Traits.empty)
+    rt.MemberDef("PasswordResetRequired", () => rt.Prelude.Boolean, rt.Traits.empty),
+    rt.MemberDef("MaxSigninSessionDuration", () => rt.Prelude.Integer, rt.Traits.empty),
+    rt.MemberDef("ResetMaxSigninSessionDuration", () => rt.Prelude.Boolean, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[UpdateLoginProfileRequest] =

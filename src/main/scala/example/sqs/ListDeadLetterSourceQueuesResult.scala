@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ListDeadLetterSourceQueuesResult(
     queueUrls: QueueUrlList,
-    nextToken: scala.Option[java.lang.String] = scala.None
+    nextToken: scala.Option[Token] = scala.None
 )
 
 object ListDeadLetterSourceQueuesResult {

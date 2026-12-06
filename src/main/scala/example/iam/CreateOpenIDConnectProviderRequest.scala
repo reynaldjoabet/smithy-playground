@@ -4,10 +4,12 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateOpenIDConnectProviderRequest(
-    url: java.lang.String,
+    url: OpenIDConnectProviderUrlType,
     clientIDList: scala.Option[clientIDListType] = scala.None,
     thumbprintList: scala.Option[thumbprintListType] = scala.None,
-    tags: scala.Option[tagListType] = scala.None
+    tags: scala.Option[tagListType] = scala.None,
+    contextProvider: scala.Option[ContextProvider] = scala.None,
+    identityCenterInstanceArn: scala.Option[identityCenterInstanceArnType] = scala.None
 )
 
 object CreateOpenIDConnectProviderRequest {
@@ -20,7 +22,9 @@ object CreateOpenIDConnectProviderRequest {
     rt.MemberDef("Url", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
     rt.MemberDef("ClientIDList", () => clientIDListType.schema, rt.Traits.empty),
     rt.MemberDef("ThumbprintList", () => thumbprintListType.schema, rt.Traits.empty),
-    rt.MemberDef("Tags", () => tagListType.schema, rt.Traits.empty)
+    rt.MemberDef("Tags", () => tagListType.schema, rt.Traits.empty),
+    rt.MemberDef("ContextProvider", () => ContextProvider.schema, rt.Traits.empty),
+    rt.MemberDef("IdentityCenterInstanceArn", () => rt.Prelude.String, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[CreateOpenIDConnectProviderRequest] =

@@ -206,13 +206,15 @@ Every shape ends up with a `Schema`, but in different ways:
 | inline list, map | an `rt.Schema.aggregate(…)` expression written straight into the member |
 | members | `rt.MemberDef(name, () => targetSchema, memberTraits)` inside the parent's `aggregate`; at run time it becomes a `MemberSchema` |
 | prelude simple types: string, integer, timestamp, blob, document… | nothing generated; `rt.Prelude.String` etc. live in core |
+| named simple shapes (`string NameType`) | none of their own: members use `rt.Prelude.String` etc. with the shape's traits; the [opaque type](#opaque-types-for-named-simple-shapes)'s companion holds only the codec |
 | `Unit` | `rt.Prelude.Unit`, an empty structure |
 
 **A generated structure, and who writes what.** From [DeleteResourcePolicyResponse.scala](../../src/main/scala/example/secretsmanager/DeleteResourcePolicyResponse.scala), shortened:
 
 ```scala
 final case class DeleteResourcePolicyResponse(              // written by the generator
-    arn: Option[String] = None, name: Option[String] = None, policyName: Option[String] = None)
+    arn: Option[SecretARNType] = None, name: Option[NameType] = None,
+    policyName: Option[ResourcePolicyNameType] = None)
 
 object DeleteResourcePolicyResponse {
   lazy val schema: rt.Schema = rt.Schema.aggregate(         // written by the generator, as text,
@@ -1403,7 +1405,7 @@ Because in our design, Scala types are handled above the format codec. They neve
 **Where `Option` and friends are already handled.** The generated code doesn't hand case classes to a JSON library. Every generated type comes with a shape codec, derived with Hearth or Mirror from the schema, that walks its members:
 
 ```text
-GetForecastInput(city = "Oslo", size = None, token = None, units = Units.METRIC, detail = …)
+GetForecastInput(city = CityName("Oslo"), size = None, units = Units.METRIC, detail = …)
    │  shape codec, from the Smithy schema:
    │    None → leave the member out; Units → its enum value; Instant → the protocol's timestamp format
    ▼
@@ -1532,7 +1534,7 @@ The generator decides `Option[A]`, a Scala default or a plain required field wit
 - otherwise a non-null `@default` gives a default value;
 - otherwise the field is an `Option`.
 
-That rule is `NullableIndex`'s `SERVER` mode plus `@clientOptional`, and it isn't any built-in mode. It differs from `CLIENT` (what `isMemberNullable(member)` uses) in one place: `CLIENT` makes **every** member of an `@input` structure optional. In the Weather model `input := { @required city: String }` applies `@input`, so under `CLIENT` the generated `GetForecastInput` would take `city: Option[String]`.
+That rule is `NullableIndex`'s `SERVER` mode plus `@clientOptional`, and it isn't any built-in mode. It differs from `CLIENT` (what `isMemberNullable(member)` uses) in one place: `CLIENT` makes **every** member of an `@input` structure optional. In the Weather model `input := { @required city: CityName }` applies `@input`, so under `CLIENT` the generated `GetForecastInput` would take `city: Option[CityName]`.
 
 `CLIENT` lets a service drop `@required` from an input member later without breaking generated clients. The cost is that callers lose compile-time checks on inputs; this generator keeps the checks. The `CheckMode`s:
 
@@ -1698,7 +1700,7 @@ For each shape in the service closure ([Walker](https://github.com/smithy-lang/s
 | `@error` structure | the same, extending `rt.ServiceException`; `@retryable` overrides `smithyRetryable` (and `smithyThrottling`). |
 | `union` | an `enum` with one case per member, in member order (no fields for `Unit` members), plus `UnknownMember(name)` last. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.union[X](schema)` with `--derivation=mirror`). |
 | `enum`, `intEnum` | an `enum` with a `value`, plus `UnknownValue(raw)`. `knownValues` is `smithy.scala.hearth.HearthCodec.enumValues[X]` (`rt.ShapeCodec.enumValues[X]` with `--derivation=mirror`), `fromValue` looks a value up, and the codec is built from the two. |
-| A named simple shape (`string TableName`) | No file: members use the Scala type (`String`), and the shape's traits are folded into the member's schema. With `--opaque-types`, an opaque type instead ([below](#opaque-types-for-named-simple-shapes)). |
+| A named simple shape (`string TableName`) | `opaque type TableName <: String = String` with `apply`, `value` and its base type's codec ([below](#opaque-types-for-named-simple-shapes)). Members use the base type's schema, with the shape's traits folded in. With `--no-opaque-types`, no file: members use the plain Scala type. |
 | `list`, `map` | a type alias to `List` or `Map[String, _]` (elements are `Option` when `@sparse`), and a companion with just `schema`. The runtime's generic `List` and `Map` codecs read the element schema from the member. |
 | An inline `[A]` or `{K: V}` (IDL 2.1) | No file. The assembler turns it into a list or map shape named `_SyntheticListOf__…` and marks it `@synthetic`; members that target it get the plain `List[A]` / `Map[String, V]` type, and the schema is written inline in the `MemberDef`. Member indexes (`1. title`) load as `@smithy.protocols#idx` and need nothing from the generator. |
 | `service` | `<SdkId>Client`: a trait with a method per operation and a `<operation>Paginator` per `@paginated` operation, a companion with `ServiceInfo`, one `rt.Operation.of[I, O](id, rt.TypeRegistry.of[...], auth)` per operation (plus its runtime traits, such as restJson1's `@http`, when it has any), and `apply(config)`. |
@@ -1709,10 +1711,10 @@ The generated SQS `SendMessageRequest`, for example, is [SendMessageRequest.scal
 
 ### Opaque types for named simple shapes
 
-By default a named simple shape is only its Scala type: DynamoDB's `TableName`, `IndexName` and `BackupArn` are all `String`, so nothing stops one from being passed where another belongs. With `--opaque-types` (smithy-build: `"opaqueTypes": true`), each one gets its own file with an opaque type, for example [CityName.scala](../../src/test/scala/example/opaque/weather/CityName.scala) from the Weather model:
+A named simple shape gets its own type. DynamoDB's `TableName`, `IndexName` and `BackupArn` are all strings in the model, but in the generated client each one is an opaque type, so one can't be passed where another belongs. For example, [CityName.scala](../../src/main/scala/example/weather/CityName.scala) from the Weather model:
 
 ```scala
-opaque type CityName = java.lang.String
+opaque type CityName <: java.lang.String = java.lang.String
 
 object CityName {
 
@@ -1727,15 +1729,71 @@ object CityName {
 }
 ```
 
-Members then take the opaque type: `GetForecastInput(city = CityName("Oslo"), token = Some(PageToken("t-1")))`, and `GetForecastInput(city = "Oslo")` doesn't compile.
+Members take the opaque type: `GetForecastInput(city = CityName("Oslo"), token = Some(PageToken("t-1")))`. `GetForecastInput(city = "Oslo")` doesn't compile, and neither does a `CityName` passed as a `PageToken`.
 
+- **It is still a `String` when you read it.** The `<: java.lang.String` bound makes a `CityName` usable wherever a `String` is; only the other direction needs `CityName(…)` ([why the bound](#why-the-opaque-types-are-bounded-by-their-base-type)).
 - **Nothing changes on the wire, or at runtime.** An opaque type is its base type once compiled, and its member uses the same schema (`rt.Prelude.String` with the shape's traits), so the JSON is byte for byte the plain client's. Default values are wrapped (`ErrorCount(0L)`), and an error's `message` is unwrapped for `getMessage`.
-- **No change to either derivation.** Inside its companion, `CityName` is a `String`, so the companion hands over the runtime's `String` codec (`ShapeCodec.string`). Hearth and Mirror both look a member's codec up by implicit search, which looks in the companion of an opaque type. The price is a small one with Hearth: it inlines `writeString` for a `String` member, but calls the companion's codec for a `CityName`.
+- **No change to either derivation.** Inside its companion, `CityName` is a `String`, so the companion hands over the runtime's `String` codec (`ShapeCodec.string`). Hearth and Mirror both look a member's codec up by implicit search, which looks in the companion of an opaque type. The price is a small one with Hearth: it inlines `writeString` for a `String` member, but calls the companion's codec for a `CityName`. An empty `@idempotencyToken` member is filled in for any type bounded by `String`.
+- **Paginators convert between token types.** IAM's operations take a `markerType` and return a `responseMarkerType`. The paginator passes the returned token back as `markerType(t.value)`.
 - **Constraints aren't checked.** `apply` accepts any value, even where the model has `@length`, `@pattern` or `@range`. Like the AWS SDKs, the client leaves those to the service, whose limits can change without a new client.
-- **Names that are only the type stay plain.** AWS models name some shapes after their type: `String`, `Long`, `BoxedInteger`, `NullableLong`, `PrimitiveBoolean`, `IntegerObject`, `Binary` for a blob. An opaque type adds nothing there, so these stay `String`, `Long` and so on. In SQS, 5 of its 12 named simple shapes become opaque types (`MessageAttributeName`, `TagKey`, `TagValue`, `Token`, `ExceptionMessage`); in DynamoDB, 116 of 123.
+- **Names that are only the type stay plain.** AWS models name some shapes after their type: `String`, `Long`, `BoxedInteger`, `NullableLong`, `PrimitiveBoolean`, `IntegerObject`, `BooleanType`, `Binary` for a blob. An opaque type adds nothing there, so these stay `String`, `Long` and so on.
 - **Enums aren't affected.** They're already their own types.
 
-The option is off by default, so the example clients use plain types. [OpaqueTypesSpec](../../src/test/scala/example/OpaqueTypesSpec.scala) runs against two copies of Weather generated with it, one per derivation, in [src/test/scala/example/opaque](../../src/test/scala/example/opaque). It checks the compile-time errors, the JSON against the plain client, error messages and missing required members.
+#### Why the opaque types are bounded by their base type
+
+Each opaque type is declared with its base type as an upper bound:
+
+```scala
+opaque type CityName <: java.lang.String = java.lang.String
+```
+
+The bound only lets the value go one way: a `CityName` is a `String`, but a `String` is not a `CityName`.
+
+```scala
+val city: CityName = CityName("Oslo")
+
+city.length                                     // compiles: String methods
+s"weather in $city"                             // compiles: interpolation
+val s: String = city                            // compiles: a CityName is a String
+assertEquals(out.user.userName, "alice")        // compiles: compared as Strings
+
+GetForecastInput(city = "Oslo")                 // doesn't compile: a String isn't a CityName
+GetForecastInput(city = CityName("Oslo"))       // compiles
+GetForecastInput(city = city, token = Some(PageToken("t-1")))  // compiles
+GetForecastInput(city = city, token = Some(city))              // doesn't compile: not a PageToken
+```
+
+So the bound keeps all of the safety (no raw `String` where a `CityName` belongs, no `CityName` where a `PageToken` belongs), and drops the cost of reading values.
+
+**Without the bound** (`opaque type CityName = java.lang.String`), outside its companion a `CityName` has no relation to `String` at all. Every read needs `.value`:
+- `city.value.length` instead of `city.length`;
+- `assertEquals(out.user.userName.value, "alice")`, because munit's `assertEquals` only compares two types when one is a subtype of the other.
+
+That came to dozens of `.value` calls across the specs once the example clients were generated with opaque types, for no extra safety.
+
+The bound doesn't change any of the following:
+- **Construction.** `CityName("Oslo")` is still the only way in, so a value's type still records which shape it came from.
+- **One opaque type for another.** `CityName` and `PageToken` share a supertype (`String`), but neither is a subtype of the other.
+- **The wire format.** It's the same `String` at runtime.
+
+What remains:
+- **`.value` is still there** for the few places where the static type has to be exactly `String`. An example is a generic method whose type parameter would otherwise be inferred as `CityName`.
+- **Comparing an `Option` needs the expected side wrapped.** An `Option[CityName]` and a `Some[String]` aren't subtypes of each other, so `assertEquals(e.message, Some("slow down"))` doesn't compile. Write `Some(ErrorMessage("slow down"))`, or compare `e.message.map(_.value)`.
+
+Opaque types per example client:
+
+| Client | Opaque types |
+|---|---|
+| SQS | 5 (`MessageAttributeName`, `TagKey`, `TagValue`, `Token`, `ExceptionMessage`; its queue URLs and bodies are plain `String` shapes) |
+| DynamoDB | 116 |
+| KMS | 46 |
+| Secrets Manager | 51 |
+| Cognito | 127 |
+| IAM | 167 |
+| ELBv2 | 120 |
+| Weather | 4 (`CityName`, `PageSize`, `PageToken`, `ErrorMessage`) |
+
+To turn them off, generate with `--no-opaque-types` (smithy-build: `"opaqueTypes": false`): named simple shapes are then plain `String`, `Int` and so on, with no file of their own. [OpaqueTypesSpec](../../src/test/scala/example/OpaqueTypesSpec.scala) compares the Weather client with such a copy, [example.plain.weather](../../src/test/scala/example/plain/weather). It checks the compile-time errors, the JSON (for both derivations), error messages and missing required members.
 
 ### `ServiceInfo`: the service's facts
 
@@ -1842,7 +1900,7 @@ The table is the summary; each feature has a section after it saying why it was 
 | [Inline tuple traversal](#inline-tuple-traversal-for-error-registries) | `TypeRegistry.of` | Error registrations as boilerplate lambdas, with no type check |
 | [By-name context parameters](#by-name-context-parameters-for-recursive-shapes) | `Option`, `List`, `Map` codecs | Recursive shapes, which derivation alone would loop on |
 | [Context bounds with `as`](#context-bounds-with-as) | `Operation.of` | Seven positional constructor arguments per operation |
-| [Opaque types](#opaque-types-and-inline-val) | `Traits`; with `--opaque-types`, [named simple shapes](#opaque-types-for-named-simple-shapes) | A wrapper object around a `Map`; plain `String`s that could be swapped |
+| [Opaque types](#opaque-types-and-inline-val) | `Traits`; generated [named simple shapes](#opaque-types-for-named-simple-shapes) | A wrapper object around a `Map`; plain `String`s that could be swapped |
 | [Named tuples](#named-tuples) | `Headers` | `_1` and `_2`, or `(k, v)` patterns everywhere |
 | [Union types](#union-types) | `CallFailure` | A `Throwable` parameter with a catch-all case |
 | [`derives CanEqual`](#derives-canequal) | generated enums | Equality under `-language:strictEquality` |

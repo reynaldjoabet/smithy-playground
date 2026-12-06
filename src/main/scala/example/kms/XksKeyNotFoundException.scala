@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the external key store proxy could not find the external key.
   */
 final case class XksKeyNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "XksKeyNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateDelegationRequestResponse(
-    consoleDeepLink: scala.Option[java.lang.String] = scala.None,
-    delegationRequestId: scala.Option[java.lang.String] = scala.None
+    consoleDeepLink: scala.Option[consoleDeepLinkType] = scala.None,
+    delegationRequestId: scala.Option[delegationRequestIdType] = scala.None
 )
 
 object CreateDelegationRequestResponse {

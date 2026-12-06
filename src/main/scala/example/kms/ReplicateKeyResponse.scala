@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ReplicateKeyResponse(
     replicaKeyMetadata: scala.Option[KeyMetadata] = scala.None,
-    replicaPolicy: scala.Option[java.lang.String] = scala.None,
+    replicaPolicy: scala.Option[PolicyType] = scala.None,
     replicaTags: scala.Option[TagList] = scala.None
 )
 

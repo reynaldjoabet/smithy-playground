@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * The metadata needed to successfully rotate a managed external secret.
   */
 final case class ExternalSecretRotationMetadataItem(
-    key: scala.Option[java.lang.String] = scala.None,
-    value: scala.Option[java.lang.String] = scala.None
+    key: scala.Option[ExternalSecretRotationMetadataItemKeyType] = scala.None,
+    value: scala.Option[ExternalSecretRotationMetadataItemValueType] = scala.None
 )
 
 object ExternalSecretRotationMetadataItem {

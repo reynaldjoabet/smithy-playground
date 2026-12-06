@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified receipt handle isn't valid.
   */
 final case class ReceiptHandleIsInvalid(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "ReceiptHandleIsInvalid"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful CreateOpenIDConnectProvider request.
   */
 final case class CreateOpenIDConnectProviderResponse(
-    openIDConnectProviderArn: scala.Option[java.lang.String] = scala.None,
+    openIDConnectProviderArn: scala.Option[arnType] = scala.None,
     tags: scala.Option[tagListType] = scala.None
 )
 

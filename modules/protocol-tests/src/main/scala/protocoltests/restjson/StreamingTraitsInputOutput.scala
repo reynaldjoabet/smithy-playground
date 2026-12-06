@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class StreamingTraitsInputOutput(
     foo: scala.Option[java.lang.String] = scala.None,
-    blob: rt.Blob = rt.Blob.empty
+    blob: StreamingBlob = StreamingBlob(rt.Blob.empty)
 )
 
 object StreamingTraitsInputOutput {

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class AdministrativeOverride(
     state: scala.Option[TargetAdministrativeOverrideStateEnum] = scala.None,
     reason: scala.Option[TargetAdministrativeOverrideReasonEnum] = scala.None,
-    description: scala.Option[java.lang.String] = scala.None
+    description: scala.Option[Description] = scala.None
 )
 
 object AdministrativeOverride {

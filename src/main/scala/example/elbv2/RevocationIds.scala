@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type RevocationIds = scala.collection.immutable.List[scala.Long]
+type RevocationIds = scala.collection.immutable.List[RevocationId]
 
 object RevocationIds {
 

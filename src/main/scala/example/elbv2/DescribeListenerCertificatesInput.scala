@@ -4,9 +4,9 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class DescribeListenerCertificatesInput(
-    listenerArn: scala.Option[java.lang.String] = scala.None,
-    marker: scala.Option[java.lang.String] = scala.None,
-    pageSize: scala.Option[scala.Int] = scala.None
+    listenerArn: scala.Option[ListenerArn] = scala.None,
+    marker: scala.Option[Marker] = scala.None,
+    pageSize: scala.Option[PageSize] = scala.None
 )
 
 object DescribeListenerCertificatesInput {

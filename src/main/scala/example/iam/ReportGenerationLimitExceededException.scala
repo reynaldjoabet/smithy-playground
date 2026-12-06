@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * already running.
   */
 final case class ReportGenerationLimitExceededException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[reportGenerationLimitExceededMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "ReportGenerationLimitExceededException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

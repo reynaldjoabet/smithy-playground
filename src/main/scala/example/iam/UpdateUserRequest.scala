@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateUserRequest(
-    userName: java.lang.String,
-    newPath: scala.Option[java.lang.String] = scala.None,
-    newUserName: scala.Option[java.lang.String] = scala.None
+    userName: existingUserNameType,
+    newPath: scala.Option[pathType] = scala.None,
+    newUserName: scala.Option[userNameType] = scala.None
 )
 
 object UpdateUserRequest {

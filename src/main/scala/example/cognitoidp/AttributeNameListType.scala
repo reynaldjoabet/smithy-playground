@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type AttributeNameListType = scala.collection.immutable.List[java.lang.String]
+type AttributeNameListType = scala.collection.immutable.List[AttributeNameType]
 
 object AttributeNameListType {
 

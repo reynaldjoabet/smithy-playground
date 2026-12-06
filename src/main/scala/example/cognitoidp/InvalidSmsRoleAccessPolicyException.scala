@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * to publish using Amazon SNS.
   */
 final case class InvalidSmsRoleAccessPolicyException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InvalidSmsRoleAccessPolicyException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

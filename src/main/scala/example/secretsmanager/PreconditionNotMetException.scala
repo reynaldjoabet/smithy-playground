@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request failed because you did not complete all the prerequisite steps.
   */
 final case class PreconditionNotMetException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.secretsmanager", "PreconditionNotMetException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

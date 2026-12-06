@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class AttachedPermissionsBoundary(
     permissionsBoundaryType: scala.Option[PermissionsBoundaryAttachmentType] = scala.None,
-    permissionsBoundaryArn: scala.Option[java.lang.String] = scala.None
+    permissionsBoundaryArn: scala.Option[arnType] = scala.None
 )
 
 object AttachedPermissionsBoundary {

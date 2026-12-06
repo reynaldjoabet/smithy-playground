@@ -4,9 +4,9 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class RetireGrantRequest(
-    grantToken: scala.Option[java.lang.String] = scala.None,
-    keyId: scala.Option[java.lang.String] = scala.None,
-    grantId: scala.Option[java.lang.String] = scala.None,
+    grantToken: scala.Option[GrantTokenType] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
+    grantId: scala.Option[GrantIdType] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None
 )
 

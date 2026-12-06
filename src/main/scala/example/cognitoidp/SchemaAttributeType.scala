@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * A list of the user attributes and their properties in your user pool.
   */
 final case class SchemaAttributeType(
-    name: scala.Option[java.lang.String] = scala.None,
+    name: scala.Option[CustomAttributeNameType] = scala.None,
     attributeDataType: scala.Option[AttributeDataType] = scala.None,
     developerOnlyAttribute: scala.Option[scala.Boolean] = scala.None,
     mutable: scala.Option[scala.Boolean] = scala.None,

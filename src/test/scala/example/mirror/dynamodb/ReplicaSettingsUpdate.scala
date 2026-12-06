@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the settings for a global table in a Region that will be modified.
   */
 final case class ReplicaSettingsUpdate(
-    regionName: java.lang.String,
-    replicaProvisionedReadCapacityUnits: scala.Option[scala.Long] = scala.None,
+    regionName: RegionName,
+    replicaProvisionedReadCapacityUnits: scala.Option[PositiveLongObject] = scala.None,
     replicaProvisionedReadCapacityAutoScalingSettingsUpdate: scala.Option[
       AutoScalingSettingsUpdate
     ] = scala.None,

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The requested scheme is not valid.
   */
 final case class InvalidSchemeException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidSchemeException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

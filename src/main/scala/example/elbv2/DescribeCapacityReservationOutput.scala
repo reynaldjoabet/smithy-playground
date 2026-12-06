@@ -4,8 +4,8 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class DescribeCapacityReservationOutput(
-    lastModifiedTime: scala.Option[java.time.Instant] = scala.None,
-    decreaseRequestsRemaining: scala.Option[scala.Int] = scala.None,
+    lastModifiedTime: scala.Option[LastModifiedTime] = scala.None,
+    decreaseRequestsRemaining: scala.Option[DecreaseRequestsRemaining] = scala.None,
     minimumLoadBalancerCapacity: scala.Option[MinimumLoadBalancerCapacity] = scala.None,
     capacityReservationState: scala.Option[ZonalCapacityReservationStates] = scala.None
 )

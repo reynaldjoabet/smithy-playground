@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the most recent credential report has expired.
   */
 final case class CredentialReportExpiredException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[credentialReportExpiredExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "CredentialReportExpiredException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * The geographic location of the most recent activity on a session, derived from the IP address.
   */
 final case class SessionLocationType(
-    city: scala.Option[java.lang.String] = scala.None,
-    country: scala.Option[java.lang.String] = scala.None
+    city: scala.Option[SessionLocationCityType] = scala.None,
+    country: scala.Option[SessionLocationCountryType] = scala.None
 )
 
 object SessionLocationType {

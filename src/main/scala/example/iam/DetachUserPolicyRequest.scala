@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class DetachUserPolicyRequest(
-    userName: java.lang.String,
-    policyArn: java.lang.String
+    userName: userNameType,
+    policyArn: arnType
 )
 
 object DetachUserPolicyRequest {

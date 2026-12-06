@@ -4,11 +4,11 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class DescribeTargetGroupsInput(
-    loadBalancerArn: scala.Option[java.lang.String] = scala.None,
+    loadBalancerArn: scala.Option[LoadBalancerArn] = scala.None,
     targetGroupArns: scala.Option[TargetGroupArns] = scala.None,
     names: scala.Option[TargetGroupNames] = scala.None,
-    marker: scala.Option[java.lang.String] = scala.None,
-    pageSize: scala.Option[scala.Int] = scala.None
+    marker: scala.Option[Marker] = scala.None,
+    pageSize: scala.Option[PageSize] = scala.None
 )
 
 object DescribeTargetGroupsInput {

@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * The request representing the confirmation for a password reset.
   */
 final case class ConfirmForgotPasswordRequest(
-    clientId: java.lang.String,
-    secretHash: scala.Option[java.lang.String] = scala.None,
-    username: java.lang.String,
-    confirmationCode: java.lang.String,
-    password: java.lang.String,
+    clientId: ClientIdType,
+    secretHash: scala.Option[SecretHashType] = scala.None,
+    username: UsernameType,
+    confirmationCode: ConfirmationCodeType,
+    password: PasswordType,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     userContextData: scala.Option[UserContextDataType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None

@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class SetIpAddressTypeInput(
-    loadBalancerArn: scala.Option[java.lang.String] = scala.None,
+    loadBalancerArn: scala.Option[LoadBalancerArn] = scala.None,
     ipAddressType: scala.Option[IpAddressType] = scala.None
 )
 

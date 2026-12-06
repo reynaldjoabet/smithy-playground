@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified attribute doesn't exist.
   */
 final case class InvalidAttributeName(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "InvalidAttributeName"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

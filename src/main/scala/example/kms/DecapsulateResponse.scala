@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class DecapsulateResponse(
-    keyId: scala.Option[java.lang.String] = scala.None,
-    sharedSecret: scala.Option[rt.Blob] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
+    sharedSecret: scala.Option[PlaintextType] = scala.None,
     encapsulationAlgorithm: scala.Option[EncapsulationAlgorithmSpec] = scala.None
 )
 

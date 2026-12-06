@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the auto scaling settings of the replica.
   */
 final case class ReplicaAutoScalingDescription(
-    regionName: scala.Option[java.lang.String] = scala.None,
+    regionName: scala.Option[RegionName] = scala.None,
     globalSecondaryIndexes: scala.Option[ReplicaGlobalSecondaryIndexAutoScalingDescriptionList] =
       scala.None,
     replicaProvisionedReadCapacityAutoScalingSettings: scala.Option[

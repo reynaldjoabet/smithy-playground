@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   */
 final case class Action(
     `type`: scala.Option[ActionTypeEnum] = scala.None,
-    targetGroupArn: scala.Option[java.lang.String] = scala.None,
+    targetGroupArn: scala.Option[TargetGroupArn] = scala.None,
     authenticateOidcConfig: scala.Option[AuthenticateOidcActionConfig] = scala.None,
     authenticateCognitoConfig: scala.Option[AuthenticateCognitoActionConfig] = scala.None,
-    order: scala.Option[scala.Int] = scala.None,
+    order: scala.Option[ActionOrder] = scala.None,
     redirectConfig: scala.Option[RedirectActionConfig] = scala.None,
     fixedResponseConfig: scala.Option[FixedResponseActionConfig] = scala.None,
     forwardConfig: scala.Option[ForwardActionConfig] = scala.None,

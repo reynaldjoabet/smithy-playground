@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ExecuteStatementOutput(
     items: scala.Option[ItemList] = scala.None,
-    nextToken: scala.Option[java.lang.String] = scala.None,
+    nextToken: scala.Option[PartiQLNextToken] = scala.None,
     consumedCapacity: scala.Option[ConsumedCapacity] = scala.None,
     lastEvaluatedKey: scala.Option[Key] = scala.None
 )

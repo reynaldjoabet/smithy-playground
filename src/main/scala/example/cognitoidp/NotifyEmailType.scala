@@ -8,9 +8,9 @@ import smithy.scala.runtime as rt
   * protection automated response has a Notify action.
   */
 final case class NotifyEmailType(
-    subject: java.lang.String,
-    htmlBody: scala.Option[java.lang.String] = scala.None,
-    textBody: scala.Option[java.lang.String] = scala.None
+    subject: EmailNotificationSubjectType,
+    htmlBody: scala.Option[EmailNotificationBodyType] = scala.None,
+    textBody: scala.Option[EmailNotificationBodyType] = scala.None
 )
 
 object NotifyEmailType {

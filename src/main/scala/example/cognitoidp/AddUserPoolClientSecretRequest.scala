@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * The request to create a new client secret for a user pool app client.
   */
 final case class AddUserPoolClientSecretRequest(
-    userPoolId: java.lang.String,
-    clientId: java.lang.String,
-    clientSecret: scala.Option[java.lang.String] = scala.None
+    userPoolId: UserPoolIdType,
+    clientId: ClientIdType,
+    clientSecret: scala.Option[ClientSecretType] = scala.None
 )
 
 object AddUserPoolClientSecretRequest {

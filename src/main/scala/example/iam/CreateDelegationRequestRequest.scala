@@ -4,14 +4,14 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateDelegationRequestRequest(
-    ownerAccountId: scala.Option[java.lang.String] = scala.None,
-    description: java.lang.String,
+    ownerAccountId: scala.Option[accountIdType] = scala.None,
+    description: delegationRequestDescriptionType,
     permissions: DelegationPermission,
-    requestMessage: scala.Option[java.lang.String] = scala.None,
-    requestorWorkflowId: java.lang.String,
-    redirectUrl: scala.Option[java.lang.String] = scala.None,
-    notificationChannel: java.lang.String,
-    sessionDuration: scala.Int,
+    requestMessage: scala.Option[requestMessageType] = scala.None,
+    requestorWorkflowId: requestorWorkflowIdType,
+    redirectUrl: scala.Option[redirectUrlType] = scala.None,
+    notificationChannel: notificationChannelType,
+    sessionDuration: sessionDurationType,
     onlySendByOwner: scala.Option[scala.Boolean] = scala.None
 )
 

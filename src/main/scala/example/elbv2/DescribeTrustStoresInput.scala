@@ -6,8 +6,8 @@ import smithy.scala.runtime as rt
 final case class DescribeTrustStoresInput(
     trustStoreArns: scala.Option[TrustStoreArns] = scala.None,
     names: scala.Option[TrustStoreNames] = scala.None,
-    marker: scala.Option[java.lang.String] = scala.None,
-    pageSize: scala.Option[scala.Int] = scala.None
+    marker: scala.Option[Marker] = scala.None,
+    pageSize: scala.Option[PageSize] = scala.None
 )
 
 object DescribeTrustStoresInput {

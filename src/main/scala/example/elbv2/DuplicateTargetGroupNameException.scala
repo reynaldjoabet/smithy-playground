@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * A target group with the specified name already exists.
   */
 final case class DuplicateTargetGroupNameException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "DuplicateTargetGroupNameException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

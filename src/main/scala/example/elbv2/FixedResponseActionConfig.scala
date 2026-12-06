@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Information about an action that returns a custom HTTP response.
   */
 final case class FixedResponseActionConfig(
-    messageBody: scala.Option[java.lang.String] = scala.None,
-    statusCode: scala.Option[java.lang.String] = scala.None,
-    contentType: scala.Option[java.lang.String] = scala.None
+    messageBody: scala.Option[FixedResponseActionMessage] = scala.None,
+    statusCode: scala.Option[FixedResponseActionStatusCode] = scala.None,
+    contentType: scala.Option[FixedResponseActionContentType] = scala.None
 )
 
 object FixedResponseActionConfig {

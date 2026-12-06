@@ -3,7 +3,7 @@ package example.mirror.dynamodb
 
 import smithy.scala.runtime as rt
 
-type CsvHeaderList = scala.collection.immutable.List[java.lang.String]
+type CsvHeaderList = scala.collection.immutable.List[CsvHeader]
 
 object CsvHeaderList {
 

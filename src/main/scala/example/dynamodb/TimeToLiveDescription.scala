@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class TimeToLiveDescription(
     timeToLiveStatus: scala.Option[TimeToLiveStatus] = scala.None,
-    attributeName: scala.Option[java.lang.String] = scala.None
+    attributeName: scala.Option[TimeToLiveAttributeName] = scala.None
 )
 
 object TimeToLiveDescription {

@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * requirements for an CloudHSM key store.
   */
 final case class CloudHsmClusterInvalidConfigurationException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "CloudHsmClusterInvalidConfigurationException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

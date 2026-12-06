@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because KMS could not find the specified VPC endpoint service.
   */
 final case class XksProxyVpcEndpointServiceNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyVpcEndpointServiceNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

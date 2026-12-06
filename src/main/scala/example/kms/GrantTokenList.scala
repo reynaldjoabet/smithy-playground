@@ -3,7 +3,7 @@ package example.kms
 
 import smithy.scala.runtime as rt
 
-type GrantTokenList = scala.collection.immutable.List[java.lang.String]
+type GrantTokenList = scala.collection.immutable.List[GrantTokenType]
 
 object GrantTokenList {
 

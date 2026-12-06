@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the response from the server from the request to get information about the user.
   */
 final case class GetUserResponse(
-    username: java.lang.String,
+    username: UsernameType,
     userAttributes: AttributeListType,
     mfaOptions: scala.Option[MFAOptionListType] = scala.None,
     preferredMfaSetting: scala.Option[java.lang.String] = scala.None,

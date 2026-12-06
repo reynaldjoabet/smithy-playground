@@ -10,7 +10,7 @@ final case class GetGroupResponse(
     group: Group,
     users: userListType,
     isTruncated: scala.Boolean = false,
-    marker: scala.Option[java.lang.String] = scala.None
+    marker: scala.Option[responseMarkerType] = scala.None
 )
 
 object GetGroupResponse {

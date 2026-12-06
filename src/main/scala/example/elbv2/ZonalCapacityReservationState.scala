@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   */
 final case class ZonalCapacityReservationState(
     state: scala.Option[CapacityReservationStatus] = scala.None,
-    availabilityZone: scala.Option[java.lang.String] = scala.None,
-    effectiveCapacityUnits: scala.Option[scala.Double] = scala.None
+    availabilityZone: scala.Option[ZoneName] = scala.None,
+    effectiveCapacityUnits: scala.Option[CapacityUnitsDouble] = scala.None
 )
 
 object ZonalCapacityReservationState {

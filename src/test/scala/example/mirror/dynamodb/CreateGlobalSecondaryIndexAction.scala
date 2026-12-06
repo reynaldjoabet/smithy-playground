@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents a new global secondary index to be added to an existing table.
   */
 final case class CreateGlobalSecondaryIndexAction(
-    indexName: java.lang.String,
+    indexName: IndexName,
     keySchema: KeySchema,
     projection: Projection,
     provisionedThroughput: scala.Option[ProvisionedThroughput] = scala.None,

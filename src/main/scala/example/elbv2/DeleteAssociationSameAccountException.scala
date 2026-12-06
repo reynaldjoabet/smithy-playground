@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified association can't be within the same account.
   */
 final case class DeleteAssociationSameAccountException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "DeleteAssociationSameAccountException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

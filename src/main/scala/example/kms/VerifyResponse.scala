@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class VerifyResponse(
-    keyId: scala.Option[java.lang.String] = scala.None,
+    keyId: scala.Option[KeyIdType] = scala.None,
     signatureValid: scala.Boolean = false,
     signingAlgorithm: scala.Option[SigningAlgorithmSpec] = scala.None
 )

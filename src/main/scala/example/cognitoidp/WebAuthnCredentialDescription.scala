@@ -11,9 +11,9 @@ final case class WebAuthnCredentialDescription(
     credentialId: java.lang.String,
     friendlyCredentialName: java.lang.String,
     relyingPartyId: java.lang.String,
-    authenticatorAttachment: scala.Option[java.lang.String] = scala.None,
+    authenticatorAttachment: scala.Option[WebAuthnAuthenticatorAttachmentType] = scala.None,
     authenticatorTransports: WebAuthnAuthenticatorTransportsList,
-    createdAt: java.time.Instant
+    createdAt: DateType
 )
 
 object WebAuthnCredentialDescription {

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request failed because a provided policy could not be successfully evaluated.
   */
 final case class PolicyEvaluationException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[policyEvaluationErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "PolicyEvaluationException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "server"
     )
 

@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains information about each entry in the key list.
   */
 final case class KeyListEntry(
-    keyId: scala.Option[java.lang.String] = scala.None,
-    keyArn: scala.Option[java.lang.String] = scala.None
+    keyId: scala.Option[KeyIdType] = scala.None,
+    keyArn: scala.Option[ArnType] = scala.None
 )
 
 object KeyListEntry {

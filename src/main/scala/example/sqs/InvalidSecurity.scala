@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was not made over HTTPS or did not use SigV4 for signing.
   */
 final case class InvalidSecurity(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "InvalidSecurity"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

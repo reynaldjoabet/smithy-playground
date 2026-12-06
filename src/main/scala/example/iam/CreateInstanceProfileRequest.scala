@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateInstanceProfileRequest(
-    instanceProfileName: java.lang.String,
-    path: scala.Option[java.lang.String] = scala.None,
+    instanceProfileName: instanceProfileNameType,
+    path: scala.Option[pathType] = scala.None,
     tags: scala.Option[tagListType] = scala.None
 )
 

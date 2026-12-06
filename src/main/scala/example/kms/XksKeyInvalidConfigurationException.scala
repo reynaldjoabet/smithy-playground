@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * meet the configuration requirements for an external key store.
   */
 final case class XksKeyInvalidConfigurationException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "XksKeyInvalidConfigurationException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

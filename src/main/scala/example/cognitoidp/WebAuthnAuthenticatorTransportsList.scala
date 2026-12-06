@@ -3,7 +3,8 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type WebAuthnAuthenticatorTransportsList = scala.collection.immutable.List[java.lang.String]
+type WebAuthnAuthenticatorTransportsList =
+  scala.collection.immutable.List[WebAuthnAuthenticatorTransportType]
 
 object WebAuthnAuthenticatorTransportsList {
 

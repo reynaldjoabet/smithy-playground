@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GetKeyRotationStatusRequest(
-    keyId: java.lang.String
+    keyId: KeyIdType
 )
 
 object GetKeyRotationStatusRequest {

@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ConnectCustomKeyStoreRequest(
-    customKeyStoreId: java.lang.String
+    customKeyStoreId: CustomKeyStoreIdType
 )
 
 object ConnectCustomKeyStoreRequest {

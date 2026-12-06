@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * is not valid for this operation.
   */
 final case class UnsupportedOperationException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "UnsupportedOperationException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

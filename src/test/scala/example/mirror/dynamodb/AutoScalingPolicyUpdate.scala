@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the auto scaling policy to be modified.
   */
 final case class AutoScalingPolicyUpdate(
-    policyName: scala.Option[java.lang.String] = scala.None,
+    policyName: scala.Option[AutoScalingPolicyName] = scala.None,
     targetTrackingScalingPolicyConfiguration: AutoScalingTargetTrackingScalingPolicyConfigurationUpdate
 )
 

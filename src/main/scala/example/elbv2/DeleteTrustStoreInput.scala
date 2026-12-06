@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class DeleteTrustStoreInput(
-    trustStoreArn: scala.Option[java.lang.String] = scala.None
+    trustStoreArn: scala.Option[TrustStoreArn] = scala.None
 )
 
 object DeleteTrustStoreInput {

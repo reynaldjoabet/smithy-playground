@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ListPolicyTagsResponse(
     tags: tagListType,
     isTruncated: scala.Boolean = false,
-    marker: scala.Option[java.lang.String] = scala.None
+    marker: scala.Option[responseMarkerType] = scala.None
 )
 
 object ListPolicyTagsResponse {

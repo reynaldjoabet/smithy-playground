@@ -3,7 +3,7 @@ package example.sqs
 
 import smithy.scala.runtime as rt
 
-type TagMap = scala.collection.immutable.Map[java.lang.String, java.lang.String]
+type TagMap = scala.collection.immutable.Map[java.lang.String, TagValue]
 
 object TagMap {
 

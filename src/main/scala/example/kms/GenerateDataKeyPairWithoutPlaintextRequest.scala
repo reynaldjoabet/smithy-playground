@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class GenerateDataKeyPairWithoutPlaintextRequest(
     encryptionContext: scala.Option[EncryptionContextType] = scala.None,
-    keyId: java.lang.String,
+    keyId: KeyIdType,
     keyPairSpec: DataKeyPairSpec,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None

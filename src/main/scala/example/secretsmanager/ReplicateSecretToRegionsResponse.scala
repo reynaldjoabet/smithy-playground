@@ -4,7 +4,7 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class ReplicateSecretToRegionsResponse(
-    arn: scala.Option[java.lang.String] = scala.None,
+    arn: scala.Option[SecretARNType] = scala.None,
     replicationStatus: scala.Option[ReplicationStatusListType] = scala.None
 )
 

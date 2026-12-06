@@ -51,7 +51,8 @@ class AwsQueryClientSpec extends munit.FunSuite {
          |  <ResponseMetadata><RequestId>7a62c49f-347e-4fc4-9331-6e8eEXAMPLE</RequestId></ResponseMetadata>
          |</GetUserResponse>""".stripMargin
     )
-    val out = IAMClient(config(s)).getUser(GetUserRequest(userName = Some("alice")))
+    val out =
+      IAMClient(config(s)).getUser(GetUserRequest(userName = Some(existingUserNameType("alice"))))
 
     val req = s.requests.head
     assertEquals((req.method, req.path), ("POST", "/"))
@@ -67,7 +68,10 @@ class AwsQueryClientSpec extends munit.FunSuite {
 
     assertEquals(out.user.userName, "alice")
     assertEquals(out.user.createDate, Instant.parse("2024-05-01T10:00:00Z"))
-    assertEquals(out.user.tags, Some(List(example.iam.Tag("team", "payments"))))
+    assertEquals(
+      out.user.tags,
+      Some(List(example.iam.Tag(tagKeyType("team"), tagValueType("payments"))))
+    )
   }
 
   server.test("IAM: <ErrorResponse> with code NoSuchEntity is a NoSuchEntityException, with its message and request id") {
@@ -80,9 +84,9 @@ class AwsQueryClientSpec extends munit.FunSuite {
          |</ErrorResponse>""".stripMargin
       )
       val e = intercept[NoSuchEntityException](
-        IAMClient(config(s)).getUser(GetUserRequest(userName = Some("bob")))
+        IAMClient(config(s)).getUser(GetUserRequest(userName = Some(existingUserNameType("bob"))))
       )
-      assertEquals(e.message, Some("The user with name bob cannot be found."))
+      assertEquals(e.message, Some(noSuchEntityMessage("The user with name bob cannot be found.")))
       assertEquals(
         e.smithyMetadata.map(m => (m.code, m.statusCode, m.requestId)),
         Some(("NoSuchEntity", 404, Some("req-404")))
@@ -105,7 +109,7 @@ class AwsQueryClientSpec extends munit.FunSuite {
     s.reply(200, page(Seq("carol"), None))
 
     val names = IAMClient(config(s))
-      .listUsersPaginator(ListUsersRequest(maxItems = Some(2)))
+      .listUsersPaginator(ListUsersRequest(maxItems = Some(maxItemsType(2))))
       .flatMap(_.users.map(_.userName))
       .toList
     assertEquals(names, List("alice", "bob", "carol"))
@@ -140,7 +144,9 @@ class AwsQueryClientSpec extends munit.FunSuite {
         |</DescribeLoadBalancersResponse>""".stripMargin
     )
     val out = ElasticLoadBalancingv2Client(config(s)).describeLoadBalancers(
-      DescribeLoadBalancersInput(names = Some(List("web", "api")))
+      DescribeLoadBalancersInput(names =
+        Some(List(LoadBalancerName("web"), LoadBalancerName("api")))
+      )
     )
 
     val req = s.requests.head
@@ -161,11 +167,11 @@ class AwsQueryClientSpec extends munit.FunSuite {
     )
 
     val lb = out.loadBalancers.get.head
-    assertEquals(lb.loadBalancerName, Some("web"))
-    assertEquals(lb.dnsName, Some("web-1234.us-east-1.elb.amazonaws.com"))
+    assertEquals(lb.loadBalancerName, Some(LoadBalancerName("web")))
+    assertEquals(lb.dnsName, Some(DNSName("web-1234.us-east-1.elb.amazonaws.com")))
     assertEquals(lb.scheme, Some(LoadBalancerSchemeEnum.INTERNET_FACING))
     assertEquals(lb.`type`, Some(LoadBalancerTypeEnum.APPLICATION))
-    assertEquals(lb.createdTime, Some(Instant.parse("2024-05-01T10:00:00.123Z")))
+    assertEquals(lb.createdTime, Some(CreatedTime(Instant.parse("2024-05-01T10:00:00.123Z"))))
     assertEquals(lb.state.flatMap(_.code), Some(LoadBalancerStateEnum.ACTIVE))
     assertEquals(lb.availabilityZones.get.flatMap(_.subnetId), List("subnet-1", "subnet-2"))
   }
@@ -180,10 +186,10 @@ class AwsQueryClientSpec extends munit.FunSuite {
     )
     val e = intercept[LoadBalancerNotFoundException](
       ElasticLoadBalancingv2Client(config(s)).describeLoadBalancers(
-        DescribeLoadBalancersInput(names = Some(List("nope")))
+        DescribeLoadBalancersInput(names = Some(List(LoadBalancerName("nope"))))
       )
     )
-    assertEquals(e.message, Some("One or more load balancers not found"))
+    assertEquals(e.message, Some(ErrorDescription("One or more load balancers not found")))
   }
 
   // ------------------------------------------------------------------------------------------ recorded exchanges
@@ -220,8 +226,8 @@ class AwsQueryClientSpec extends munit.FunSuite {
     )
     val out = IAMClient(config(s)).createUser(
       CreateUserRequest(
-        userName = "docs-demo-user",
-        tags = Some(List(example.iam.Tag("team", "docs")))
+        userName = userNameType("docs-demo-user"),
+        tags = Some(List(example.iam.Tag(tagKeyType("team"), tagValueType("docs"))))
       )
     )
     assertEquals(
@@ -237,7 +243,7 @@ class AwsQueryClientSpec extends munit.FunSuite {
     val user = out.user.get
     assertEquals(user.arn, "arn:aws:iam::000000000000:user/docs-demo-user")
     assertEquals(user.createDate, Instant.parse("2026-11-26T18:30:05.490Z"))
-    assertEquals(user.tags, Some(List(example.iam.Tag("team", "docs"))))
+    assertEquals(user.tags, Some(List(example.iam.Tag(tagKeyType("team"), tagValueType("docs")))))
   }
 
   server.test("recorded IAM DeleteUser 409: DeleteConflict is a DeleteConflictException") { s =>
@@ -254,9 +260,12 @@ class AwsQueryClientSpec extends munit.FunSuite {
       "x-amzn-requestid" -> "e633372b-a70f-4010-8d50-2b4aa660deac"
     )
     val e = intercept[DeleteConflictException](
-      IAMClient(config(s)).deleteUser(DeleteUserRequest("docs-demo-user"))
+      IAMClient(config(s)).deleteUser(DeleteUserRequest(existingUserNameType("docs-demo-user")))
     )
-    assertEquals(e.message, Some("Cannot delete entity, must detach all policies first."))
+    assertEquals(
+      e.message,
+      Some(deleteConflictMessage("Cannot delete entity, must detach all policies first."))
+    )
     assertEquals(e.smithyMetadata.map(_.statusCode), Some(409))
   }
 
@@ -307,21 +316,21 @@ class AwsQueryClientSpec extends munit.FunSuite {
          |</DescribeLoadBalancersResponse>""".stripMargin
       )
       val out = ElasticLoadBalancingv2Client(config(s)).describeLoadBalancers(
-        DescribeLoadBalancersInput(loadBalancerArns = Some(List(arn)))
+        DescribeLoadBalancersInput(loadBalancerArns = Some(List(LoadBalancerArn(arn))))
       )
       assertEquals(form(s.requests.head.body).last, "LoadBalancerArns.member.1" -> arn)
 
       val lb = out.loadBalancers.get.head
-      assertEquals(lb.createdTime, Some(Instant.parse("2026-11-26T18:33:21.918857Z")))
-      assertEquals(lb.vpcId, Some("vpc-00000000000000001"))
-      assertEquals(lb.securityGroups, Some(List("sg-00000000000000013")))
+      assertEquals(lb.createdTime, Some(CreatedTime(Instant.parse("2026-11-26T18:33:21.918857Z"))))
+      assertEquals(lb.vpcId, Some(VpcId("vpc-00000000000000001")))
+      assertEquals(lb.securityGroups, Some(List(SecurityGroupId("sg-00000000000000013"))))
       assertEquals(lb.ipAddressType, Some(IpAddressType.IPV4))
       assertEquals(lb.enablePrefixForIpv6SourceNat, Some(EnablePrefixForIpv6SourceNatEnum.OFF))
       assertEquals(
         lb.availabilityZones.get.map(z => (z.zoneName, z.loadBalancerAddresses)),
         List(
-          (Some("us-east-1a"), Some(Nil)),
-          (Some("us-east-1b"), Some(Nil))
+          (Some(ZoneName("us-east-1a")), Some(Nil)),
+          (Some(ZoneName("us-east-1b")), Some(Nil))
         )
       )
   }
@@ -342,7 +351,7 @@ class AwsQueryClientSpec extends munit.FunSuite {
     )
     val e = intercept[example.elbv2.ResourceInUseException](
       ElasticLoadBalancingv2Client(config(s)).deleteTargetGroup(
-        DeleteTargetGroupInput(Some("arn:tg"))
+        DeleteTargetGroupInput(Some(TargetGroupArn("arn:tg")))
       )
     )
     assert(e.message.exists(_.startsWith("Target group 'arn:aws:elasticloadbalancing")), e.message)

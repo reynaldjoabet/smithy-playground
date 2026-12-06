@@ -4,9 +4,9 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class PutResourcePolicyResponse(
-    arn: scala.Option[java.lang.String] = scala.None,
-    name: scala.Option[java.lang.String] = scala.None,
-    policyName: scala.Option[java.lang.String] = scala.None
+    arn: scala.Option[SecretARNType] = scala.None,
+    name: scala.Option[NameType] = scala.None,
+    policyName: scala.Option[ResourcePolicyNameType] = scala.None
 )
 
 object PutResourcePolicyResponse {

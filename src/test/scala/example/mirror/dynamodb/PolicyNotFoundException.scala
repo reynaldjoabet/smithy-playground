@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The operation tried to access a nonexistent resource-based policy.
   */
 final case class PolicyNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "PolicyNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

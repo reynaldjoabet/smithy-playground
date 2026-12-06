@@ -7,13 +7,13 @@ import smithy.scala.runtime as rt
   * Contains information about each custom key store in the custom key store list.
   */
 final case class CustomKeyStoresListEntry(
-    customKeyStoreId: scala.Option[java.lang.String] = scala.None,
-    customKeyStoreName: scala.Option[java.lang.String] = scala.None,
-    cloudHsmClusterId: scala.Option[java.lang.String] = scala.None,
-    trustAnchorCertificate: scala.Option[java.lang.String] = scala.None,
+    customKeyStoreId: scala.Option[CustomKeyStoreIdType] = scala.None,
+    customKeyStoreName: scala.Option[CustomKeyStoreNameType] = scala.None,
+    cloudHsmClusterId: scala.Option[CloudHsmClusterIdType] = scala.None,
+    trustAnchorCertificate: scala.Option[TrustAnchorCertificateType] = scala.None,
     connectionState: scala.Option[ConnectionStateType] = scala.None,
     connectionErrorCode: scala.Option[ConnectionErrorCodeType] = scala.None,
-    creationDate: scala.Option[java.time.Instant] = scala.None,
+    creationDate: scala.Option[DateType] = scala.None,
     customKeyStoreType: scala.Option[CustomKeyStoreType] = scala.None,
     xksProxyConfiguration: scala.Option[XksProxyConfigurationType] = scala.None
 )

@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * delegated administrator account for centralized root access.
   */
 final case class AccountNotManagementOrDelegatedAdministratorException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "AccountNotManagementOrDelegatedAdministratorException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

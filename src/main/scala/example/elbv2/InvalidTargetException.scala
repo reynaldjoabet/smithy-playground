@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * unsupported instance type.
   */
 final case class InvalidTargetException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidTargetException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -4,7 +4,7 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class DescribeImportInput(
-    importArn: java.lang.String
+    importArn: ImportArn
 )
 
 object DescribeImportInput {

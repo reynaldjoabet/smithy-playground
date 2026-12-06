@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * original StartWebAuthnRegistration request.
   */
 final case class WebAuthnClientMismatchException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "WebAuthnClientMismatchException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

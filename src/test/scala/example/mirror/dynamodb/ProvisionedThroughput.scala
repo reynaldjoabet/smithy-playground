@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the provisioned throughput settings for the specified global secondary index.
   */
 final case class ProvisionedThroughput(
-    readCapacityUnits: scala.Long,
-    writeCapacityUnits: scala.Long
+    readCapacityUnits: PositiveLongObject,
+    writeCapacityUnits: PositiveLongObject
 )
 
 object ProvisionedThroughput {

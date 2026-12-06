@@ -8,9 +8,9 @@ import smithy.scala.runtime as rt
   */
 final case class PointInTimeRecoveryDescription(
     pointInTimeRecoveryStatus: scala.Option[PointInTimeRecoveryStatus] = scala.None,
-    recoveryPeriodInDays: scala.Option[scala.Int] = scala.None,
-    earliestRestorableDateTime: scala.Option[java.time.Instant] = scala.None,
-    latestRestorableDateTime: scala.Option[java.time.Instant] = scala.None
+    recoveryPeriodInDays: scala.Option[RecoveryPeriodInDays] = scala.None,
+    earliestRestorableDateTime: scala.Option[Date] = scala.None,
+    latestRestorableDateTime: scala.Option[Date] = scala.None
 )
 
 object PointInTimeRecoveryDescription {

@@ -7,26 +7,26 @@ import smithy.scala.runtime as rt
   * A structure that contains the details about a secret.
   */
 final case class SecretListEntry(
-    arn: scala.Option[java.lang.String] = scala.None,
-    name: scala.Option[java.lang.String] = scala.None,
-    `type`: scala.Option[java.lang.String] = scala.None,
-    description: scala.Option[java.lang.String] = scala.None,
-    kmsKeyId: scala.Option[java.lang.String] = scala.None,
-    rotationEnabled: scala.Option[scala.Boolean] = scala.None,
-    rotationLambdaARN: scala.Option[java.lang.String] = scala.None,
+    arn: scala.Option[SecretARNType] = scala.None,
+    name: scala.Option[SecretNameType] = scala.None,
+    `type`: scala.Option[MedeaTypeType] = scala.None,
+    description: scala.Option[DescriptionType] = scala.None,
+    kmsKeyId: scala.Option[KmsKeyIdType] = scala.None,
+    rotationEnabled: scala.Option[RotationEnabledType] = scala.None,
+    rotationLambdaARN: scala.Option[RotationLambdaARNType] = scala.None,
     rotationRules: scala.Option[RotationRulesType] = scala.None,
     externalSecretRotationMetadata: scala.Option[ExternalSecretRotationMetadataType] = scala.None,
-    externalSecretRotationRoleArn: scala.Option[java.lang.String] = scala.None,
-    lastRotatedDate: scala.Option[java.time.Instant] = scala.None,
-    lastChangedDate: scala.Option[java.time.Instant] = scala.None,
-    lastAccessedDate: scala.Option[java.time.Instant] = scala.None,
-    deletedDate: scala.Option[java.time.Instant] = scala.None,
-    nextRotationDate: scala.Option[java.time.Instant] = scala.None,
+    externalSecretRotationRoleArn: scala.Option[RoleARNType] = scala.None,
+    lastRotatedDate: scala.Option[LastRotatedDateType] = scala.None,
+    lastChangedDate: scala.Option[LastChangedDateType] = scala.None,
+    lastAccessedDate: scala.Option[LastAccessedDateType] = scala.None,
+    deletedDate: scala.Option[DeletedDateType] = scala.None,
+    nextRotationDate: scala.Option[NextRotationDateType] = scala.None,
     tags: scala.Option[TagListType] = scala.None,
     secretVersionsToStages: scala.Option[SecretVersionsToStagesMapType] = scala.None,
-    owningService: scala.Option[java.lang.String] = scala.None,
+    owningService: scala.Option[OwningServiceType] = scala.None,
     createdDate: scala.Option[java.time.Instant] = scala.None,
-    primaryRegion: scala.Option[java.lang.String] = scala.None
+    primaryRegion: scala.Option[RegionType] = scala.None
 )
 
 object SecretListEntry {

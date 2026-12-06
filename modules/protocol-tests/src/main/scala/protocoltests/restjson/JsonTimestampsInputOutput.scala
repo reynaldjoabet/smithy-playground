@@ -6,11 +6,11 @@ import smithy.scala.runtime as rt
 final case class JsonTimestampsInputOutput(
     normal: scala.Option[java.time.Instant] = scala.None,
     dateTime: scala.Option[java.time.Instant] = scala.None,
-    dateTimeOnTarget: scala.Option[java.time.Instant] = scala.None,
+    dateTimeOnTarget: scala.Option[DateTime] = scala.None,
     epochSeconds: scala.Option[java.time.Instant] = scala.None,
-    epochSecondsOnTarget: scala.Option[java.time.Instant] = scala.None,
+    epochSecondsOnTarget: scala.Option[EpochSeconds] = scala.None,
     httpDate: scala.Option[java.time.Instant] = scala.None,
-    httpDateOnTarget: scala.Option[java.time.Instant] = scala.None
+    httpDateOnTarget: scala.Option[HttpDate] = scala.None
 )
 
 object JsonTimestampsInputOutput {

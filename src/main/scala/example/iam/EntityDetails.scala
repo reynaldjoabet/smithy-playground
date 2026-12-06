@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
   */
 final case class EntityDetails(
     entityInfo: EntityInfo,
-    lastAuthenticated: scala.Option[java.time.Instant] = scala.None
+    lastAuthenticated: scala.Option[dateType] = scala.None
 )
 
 object EntityDetails {

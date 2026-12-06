@@ -4,8 +4,12 @@ package example.mirror.weather
 import smithy.scala.runtime as rt
 
 final case class Busy(
-    message: scala.Option[java.lang.String] = scala.None
-) extends rt.ServiceException(rt.ShapeId("example.weather", "Busy"), message.orNull, "server") {
+    message: scala.Option[ErrorMessage] = scala.None
+) extends rt.ServiceException(
+      rt.ShapeId("example.weather", "Busy"),
+      message.map(_.value).orNull,
+      "server"
+    ) {
 
   override def smithyRetryable: scala.Boolean  = true
   override def smithyThrottling: scala.Boolean = true

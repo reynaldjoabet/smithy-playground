@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * multi-factor authentication (MFA) isn't activated for the user pool.
   */
 final case class SoftwareTokenMFANotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "SoftwareTokenMFANotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents a replica to be removed.
   */
 final case class DeleteReplicaAction(
-    regionName: java.lang.String
+    regionName: RegionName
 )
 
 object DeleteReplicaAction {

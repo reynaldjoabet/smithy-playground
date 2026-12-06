@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type clientIDListType = scala.collection.immutable.List[java.lang.String]
+type clientIDListType = scala.collection.immutable.List[clientIDType]
 
 object clientIDListType {
 

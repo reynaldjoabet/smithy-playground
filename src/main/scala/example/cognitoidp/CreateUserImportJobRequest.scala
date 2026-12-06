@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Represents the request to create the user import job.
   */
 final case class CreateUserImportJobRequest(
-    jobName: java.lang.String,
-    userPoolId: java.lang.String,
-    cloudWatchLogsRoleArn: java.lang.String,
+    jobName: UserImportJobNameType,
+    userPoolId: UserPoolIdType,
+    cloudWatchLogsRoleArn: ArnType,
     passwordHashingAlgorithm: scala.Option[PasswordHashingAlgorithmType] = scala.None
 )
 

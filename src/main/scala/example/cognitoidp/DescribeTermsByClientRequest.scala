@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class DescribeTermsByClientRequest(
-    clientId: java.lang.String,
-    userPoolId: java.lang.String,
-    termsName: java.lang.String
+    clientId: ClientIdType,
+    userPoolId: UserPoolIdType,
+    termsName: TermsNameType
 )
 
 object DescribeTermsByClientRequest {

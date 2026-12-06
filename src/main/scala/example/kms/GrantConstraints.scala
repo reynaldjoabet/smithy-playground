@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class GrantConstraints(
     encryptionContextSubset: scala.Option[EncryptionContextType] = scala.None,
     encryptionContextEquals: scala.Option[EncryptionContextType] = scala.None,
-    sourceArn: scala.Option[java.lang.String] = scala.None
+    sourceArn: scala.Option[GrantConstraintSourceArnType] = scala.None
 )
 
 object GrantConstraints {

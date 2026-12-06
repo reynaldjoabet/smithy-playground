@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified subnet is out of available addresses.
   */
 final case class InvalidSubnetException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorDescription] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidSubnetException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

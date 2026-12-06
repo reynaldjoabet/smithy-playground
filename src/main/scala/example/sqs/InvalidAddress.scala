@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified ID is invalid.
   */
 final case class InvalidAddress(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ExceptionMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "InvalidAddress"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

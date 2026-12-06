@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains information about a condition context key.
   */
 final case class ContextEntry(
-    contextKeyName: scala.Option[java.lang.String] = scala.None,
+    contextKeyName: scala.Option[ContextKeyNameType] = scala.None,
     contextKeyValues: scala.Option[ContextKeyValueListType] = scala.None,
     contextKeyType: scala.Option[ContextKeyTypeEnum] = scala.None
 )

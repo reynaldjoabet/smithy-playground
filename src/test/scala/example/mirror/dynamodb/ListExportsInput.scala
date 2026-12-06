@@ -4,9 +4,9 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class ListExportsInput(
-    tableArn: scala.Option[java.lang.String] = scala.None,
-    maxResults: scala.Option[scala.Int] = scala.None,
-    nextToken: scala.Option[java.lang.String] = scala.None
+    tableArn: scala.Option[TableArn] = scala.None,
+    maxResults: scala.Option[ListExportsMaxLimit] = scala.None,
+    nextToken: scala.Option[ExportNextToken] = scala.None
 )
 
 object ListExportsInput {

@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Contains information about an IAM group, including all of the group's policies.
   */
 final case class GroupDetail(
-    path: scala.Option[java.lang.String] = scala.None,
-    groupName: scala.Option[java.lang.String] = scala.None,
-    groupId: scala.Option[java.lang.String] = scala.None,
-    arn: scala.Option[java.lang.String] = scala.None,
-    createDate: scala.Option[java.time.Instant] = scala.None,
+    path: scala.Option[pathType] = scala.None,
+    groupName: scala.Option[groupNameType] = scala.None,
+    groupId: scala.Option[idType] = scala.None,
+    arn: scala.Option[arnType] = scala.None,
+    createDate: scala.Option[dateType] = scala.None,
     groupPolicyList: scala.Option[policyDetailListType] = scala.None,
     attachedManagedPolicies: scala.Option[attachedPoliciesListType] = scala.None
 )

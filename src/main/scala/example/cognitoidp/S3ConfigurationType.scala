@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * protection.
   */
 final case class S3ConfigurationType(
-    bucketArn: scala.Option[java.lang.String] = scala.None
+    bucketArn: scala.Option[S3ArnType] = scala.None
 )
 
 object S3ConfigurationType {

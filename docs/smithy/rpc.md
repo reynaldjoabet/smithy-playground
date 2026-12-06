@@ -215,8 +215,8 @@ A single feature often uses both. `POST /v1/transfers` from [What HTTP leaves ou
 A Smithy model is RPC-shaped at heart: a service is a set of named operations, each with an input, an output and errors. The protocol trait only decides how a call travels. The generated Scala clients look the same whichever protocol is used:
 
 ```scala
-weather.getForecast(GetForecastInput(city = "Oslo"))    // rpcv2Json: POST /service/Weather/operation/GetForecast
-sqs.sendMessage(SendMessageRequest(queueUrl, "hello"))  // awsJson1_0: POST / with X-Amz-Target: AmazonSQS.SendMessage
+weather.getForecast(GetForecastInput(city = CityName("Oslo")))  // rpcv2Json: POST /service/Weather/operation/GetForecast
+sqs.sendMessage(SendMessageRequest(queueUrl, "hello"))            // awsJson1_0: POST / with X-Amz-Target: AmazonSQS.SendMessage
 ```
 
 Each method is a client stub: [`SQSClient.sendMessage`](../../src/main/scala/example/sqs/SQSClient.scala) is a single `pipeline.invoke(Operations.SendMessage, input)`, and the runtime's pipeline does the encoding, signing, sending, retrying and decoding.

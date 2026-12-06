@@ -7,12 +7,12 @@ import smithy.scala.runtime as rt
   * A short description of a user pool.
   */
 final case class UserPoolDescriptionType(
-    id: scala.Option[java.lang.String] = scala.None,
-    name: scala.Option[java.lang.String] = scala.None,
+    id: scala.Option[UserPoolIdType] = scala.None,
+    name: scala.Option[UserPoolNameType] = scala.None,
     lambdaConfig: scala.Option[LambdaConfigType] = scala.None,
     status: scala.Option[StatusType] = scala.None,
-    lastModifiedDate: scala.Option[java.time.Instant] = scala.None,
-    creationDate: scala.Option[java.time.Instant] = scala.None,
+    lastModifiedDate: scala.Option[DateType] = scala.None,
+    creationDate: scala.Option[DateType] = scala.None,
     replicaRegions: scala.Option[ReplicaRegionsType] = scala.None
 )
 

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the request to get the header information of the CSV file for the user import job.
   */
 final case class GetCSVHeaderRequest(
-    userPoolId: java.lang.String
+    userPoolId: UserPoolIdType
 )
 
 object GetCSVHeaderRequest {

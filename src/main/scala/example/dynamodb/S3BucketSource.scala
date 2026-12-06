@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * The S3 bucket that is being imported from.
   */
 final case class S3BucketSource(
-    s3BucketOwner: scala.Option[java.lang.String] = scala.None,
-    s3Bucket: java.lang.String,
-    s3KeyPrefix: scala.Option[java.lang.String] = scala.None
+    s3BucketOwner: scala.Option[S3BucketOwner] = scala.None,
+    s3Bucket: S3Bucket,
+    s3KeyPrefix: scala.Option[S3Prefix] = scala.None
 )
 
 object S3BucketSource {

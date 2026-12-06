@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Specifies failover configuration for multi-region user pool domains.
   */
 final case class FailoverType(
-    secondaryRegion: java.lang.String,
-    primaryRoute53HealthCheckId: java.lang.String
+    secondaryRegion: RegionNameType,
+    primaryRoute53HealthCheckId: HealthCheckIdType
 )
 
 object FailoverType {

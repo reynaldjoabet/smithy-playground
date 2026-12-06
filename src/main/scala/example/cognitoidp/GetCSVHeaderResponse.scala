@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * file for the user import job.
   */
 final case class GetCSVHeaderResponse(
-    userPoolId: scala.Option[java.lang.String] = scala.None,
+    userPoolId: scala.Option[UserPoolIdType] = scala.None,
     csvHeader: scala.Option[ListOfStringTypes] = scala.None
 )
 

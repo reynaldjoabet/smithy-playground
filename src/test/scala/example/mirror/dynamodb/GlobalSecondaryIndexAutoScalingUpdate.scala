@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * modified.
   */
 final case class GlobalSecondaryIndexAutoScalingUpdate(
-    indexName: scala.Option[java.lang.String] = scala.None,
+    indexName: scala.Option[IndexName] = scala.None,
     provisionedWriteCapacityAutoScalingUpdate: scala.Option[AutoScalingSettingsUpdate] = scala.None
 )
 

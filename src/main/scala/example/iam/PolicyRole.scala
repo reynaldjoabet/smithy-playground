@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains information about a role that a managed policy is attached to.
   */
 final case class PolicyRole(
-    roleName: scala.Option[java.lang.String] = scala.None,
-    roleId: scala.Option[java.lang.String] = scala.None
+    roleName: scala.Option[roleNameType] = scala.None,
+    roleId: scala.Option[idType] = scala.None
 )
 
 object PolicyRole {

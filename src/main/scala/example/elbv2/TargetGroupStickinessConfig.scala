@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about the target group stickiness for a rule.
   */
 final case class TargetGroupStickinessConfig(
-    enabled: scala.Option[scala.Boolean] = scala.None,
-    durationSeconds: scala.Option[scala.Int] = scala.None
+    enabled: scala.Option[TargetGroupStickinessEnabled] = scala.None,
+    durationSeconds: scala.Option[TargetGroupStickinessDurationSeconds] = scala.None
 )
 
 object TargetGroupStickinessConfig {

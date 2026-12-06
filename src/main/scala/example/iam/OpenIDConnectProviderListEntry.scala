@@ -7,7 +7,8 @@ import smithy.scala.runtime as rt
   * Contains the Amazon Resource Name (ARN) for an IAM OpenID Connect provider.
   */
 final case class OpenIDConnectProviderListEntry(
-    arn: scala.Option[java.lang.String] = scala.None
+    arn: scala.Option[arnType] = scala.None,
+    isTrustedIdentityPropagationEnabled: scala.Boolean = false
 )
 
 object OpenIDConnectProviderListEntry {
@@ -17,7 +18,8 @@ object OpenIDConnectProviderListEntry {
     rt.ShapeType.Structure,
     rt.Traits.empty
   )(
-    rt.MemberDef("Arn", () => rt.Prelude.String, rt.Traits.empty)
+    rt.MemberDef("Arn", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("IsTrustedIdentityPropagationEnabled", () => rt.Prelude.Boolean, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[OpenIDConnectProviderListEntry] =

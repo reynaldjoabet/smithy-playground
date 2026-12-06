@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains information about a user that a managed policy is attached to.
   */
 final case class PolicyUser(
-    userName: scala.Option[java.lang.String] = scala.None,
-    userId: scala.Option[java.lang.String] = scala.None
+    userName: scala.Option[userNameType] = scala.None,
+    userId: scala.Option[idType] = scala.None
 )
 
 object PolicyUser {

@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * in the DynamoDB table.
   */
 final case class DuplicateItemException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "DuplicateItemException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

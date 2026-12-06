@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreatePolicyVersionRequest(
-    policyArn: java.lang.String,
-    policyDocument: java.lang.String,
+    policyArn: arnType,
+    policyDocument: policyDocumentType,
     setAsDefault: scala.Option[scala.Boolean] = scala.None
 )
 

@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class SetDefaultPolicyVersionRequest(
-    policyArn: java.lang.String,
-    versionId: java.lang.String
+    policyArn: arnType,
+    versionId: policyVersionIdType
 )
 
 object SetDefaultPolicyVersionRequest {

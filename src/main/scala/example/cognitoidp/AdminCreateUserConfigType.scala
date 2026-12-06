@@ -8,7 +8,8 @@ import smithy.scala.runtime as rt
   */
 final case class AdminCreateUserConfigType(
     allowAdminCreateUserOnly: scala.Boolean = false,
-    unusedAccountValidityDays: scala.Int = 0,
+    unusedAccountValidityDays: AdminCreateUserUnusedAccountValidityDaysType =
+      AdminCreateUserUnusedAccountValidityDaysType(0),
     inviteMessageTemplate: scala.Option[MessageTemplateType] = scala.None
 )
 

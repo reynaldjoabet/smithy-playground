@@ -4,15 +4,15 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class ModifyTargetGroupInput(
-    targetGroupArn: scala.Option[java.lang.String] = scala.None,
+    targetGroupArn: scala.Option[TargetGroupArn] = scala.None,
     healthCheckProtocol: scala.Option[ProtocolEnum] = scala.None,
-    healthCheckPort: scala.Option[java.lang.String] = scala.None,
-    healthCheckPath: scala.Option[java.lang.String] = scala.None,
-    healthCheckEnabled: scala.Option[scala.Boolean] = scala.None,
-    healthCheckIntervalSeconds: scala.Option[scala.Int] = scala.None,
-    healthCheckTimeoutSeconds: scala.Option[scala.Int] = scala.None,
-    healthyThresholdCount: scala.Option[scala.Int] = scala.None,
-    unhealthyThresholdCount: scala.Option[scala.Int] = scala.None,
+    healthCheckPort: scala.Option[HealthCheckPort] = scala.None,
+    healthCheckPath: scala.Option[Path] = scala.None,
+    healthCheckEnabled: scala.Option[HealthCheckEnabled] = scala.None,
+    healthCheckIntervalSeconds: scala.Option[HealthCheckIntervalSeconds] = scala.None,
+    healthCheckTimeoutSeconds: scala.Option[HealthCheckTimeoutSeconds] = scala.None,
+    healthyThresholdCount: scala.Option[HealthCheckThresholdCount] = scala.None,
+    unhealthyThresholdCount: scala.Option[HealthCheckThresholdCount] = scala.None,
     matcher: scala.Option[Matcher] = scala.None
 )
 

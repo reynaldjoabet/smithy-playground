@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   */
 final case class TrackedActionLastAccessed(
     actionName: scala.Option[java.lang.String] = scala.None,
-    lastAccessedEntity: scala.Option[java.lang.String] = scala.None,
-    lastAccessedTime: scala.Option[java.time.Instant] = scala.None,
+    lastAccessedEntity: scala.Option[arnType] = scala.None,
+    lastAccessedTime: scala.Option[dateType] = scala.None,
     lastAccessedRegion: scala.Option[java.lang.String] = scala.None
 )
 

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Processing options for the CSV file being imported.
   */
 final case class CsvOptions(
-    delimiter: scala.Option[java.lang.String] = scala.None,
+    delimiter: scala.Option[CsvDelimiter] = scala.None,
     headerList: scala.Option[CsvHeaderList] = scala.None
 )
 

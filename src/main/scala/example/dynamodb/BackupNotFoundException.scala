@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Backup not found for the given BackupARN.
   */
 final case class BackupNotFoundException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[ErrorMessage] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "BackupNotFoundException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown when a user pool tag can't be set or updated.
   */
 final case class UserPoolTaggingException(
-    message: scala.Option[java.lang.String] = scala.None
+    message: scala.Option[MessageType] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UserPoolTaggingException"),
-      message.orNull,
+      message.map(_.value).orNull,
       "client"
     )
 
