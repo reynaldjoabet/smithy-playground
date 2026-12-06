@@ -23,107 +23,32 @@ Global / onChangedBuildSource := ReloadOnSourceChanges
 
 val smithyVersion = "1.75.1"
 
-val commonDependencies: Seq[ModuleID] = Seq(
-  // Smithy core
-  "software.amazon.smithy" % "smithy-model"         % smithyVersion,
-  "software.amazon.smithy" % "smithy-codegen-core"  % smithyVersion,
-  "software.amazon.smithy" % "smithy-trait-codegen" % smithyVersion,
-  "software.amazon.smithy" % "smithy-build"         % smithyVersion,
-  "software.amazon.smithy" % "smithy-utils"         % smithyVersion,
-  "software.amazon.smithy" % "smithy-jmespath"      % smithyVersion,
-  "software.amazon.smithy" % "smithy-diff"          % smithyVersion,
-  "software.amazon.smithy" % "smithy-linters"       % smithyVersion,
-  "software.amazon.smithy" % "smithy-syntax"        % smithyVersion,
-  // Smithy traits / protocols
-  "software.amazon.smithy" % "smithy-protocol-traits"      % smithyVersion,
-  "software.amazon.smithy" % "smithy-protocol-test-traits" % smithyVersion,
-  "software.amazon.smithy" % "smithy-validation-model"     % smithyVersion,
-  "software.amazon.smithy" % "smithy-rules-engine"         % smithyVersion,
-  "software.amazon.smithy" % "smithy-waiters"              % smithyVersion,
-  "software.amazon.smithy" % "smithy-mqtt-traits"          % smithyVersion,
-  "software.amazon.smithy" % "smithy-contract-traits"      % smithyVersion,
-  // Smithy AWS traits (needed to load AWS service models)
-  "software.amazon.smithy" % "smithy-aws-traits"                % smithyVersion,
-  "software.amazon.smithy" % "smithy-aws-iam-traits"            % smithyVersion,
-  "software.amazon.smithy" % "smithy-aws-cloudformation-traits" % smithyVersion,
-  "software.amazon.smithy" % "smithy-aws-cloudformation"        % smithyVersion,
-  "software.amazon.smithy" % "smithy-aws-endpoints"             % smithyVersion,
-  "software.amazon.smithy" % "smithy-aws-protocol-tests"        % smithyVersion,
-  "software.amazon.smithy" % "smithy-aws-smoke-test-model"      % smithyVersion,
-  "software.amazon.smithy" % "smithy-aws-apigateway-traits"     % smithyVersion,
-  // Smithy converters
-  "software.amazon.smithy" % "smithy-jsonschema"             % smithyVersion,
-  "software.amazon.smithy" % "smithy-openapi"                % smithyVersion,
-  "software.amazon.smithy" % "smithy-openapi-traits"         % smithyVersion,
-  "software.amazon.smithy" % "smithy-aws-apigateway-openapi" % smithyVersion,
-  // Smithy documentation generator
-  "software.amazon.smithy" % "smithy-docgen" % smithyVersion
-)
-
 val foryVersion = "1.7.8"
-
-val fory =
-  Seq(
-    "org.apache.fory" %% "fory-json-scala" % foryVersion,
-    "org.apache.fory" %% "fory-scala"      % foryVersion
-  )
-
-val jackson = Seq(
-  "tools.jackson.core"    % "jackson-databind"     % "3.3.0",
-  "tools.jackson.module" %% "jackson-module-scala" % "3.3.0"
-)
 
 // ZIO Blocks schema and its format modules. JSON is built into zio-blocks-schema (zio.blocks.schema.json);
 // there is no separate JSON or Protobuf module. Stay on 0.0.x: the "0.017" on Maven Central is a stray,
 // mis-numbered release that sorts above 0.0.56, so sbt-updates will suggest it. Don't take it.
 val zioBlocksVersion = "0.0.56"
 
-val zioBlocks = Seq(
-  "dev.zio" %% "zio-blocks-schema"             % zioBlocksVersion,
-  "dev.zio" %% "zio-blocks-schema-avro"        % zioBlocksVersion,
-  "dev.zio" %% "zio-blocks-schema-thrift"      % zioBlocksVersion,
-  "dev.zio" %% "zio-blocks-schema-bson"        % zioBlocksVersion,
-  "dev.zio" %% "zio-blocks-schema-messagepack" % zioBlocksVersion,
-  "dev.zio" %% "zio-blocks-schema-csv"         % zioBlocksVersion,
-  "dev.zio" %% "zio-blocks-schema-xml"         % zioBlocksVersion,
-  "dev.zio" %% "zio-blocks-schema-yaml"        % zioBlocksVersion
-)
-
-// Kindlings (https://github.com/kubuszok/kindlings): type class derivations built on Hearth.
+// Kindlings (https://github.com/kubuszok/kindlings): type class derivations built on Hearth. Its Iron and cats
+// integrations are on hearth's test classpath.
 val kindlingsVersion = "0.4.1"
 
-val kindlings = Seq(
-  // derivations
-  "com.kubuszok" %% "kindlings-avro-derivation"         % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-cats-derivation"         % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-cats-tagless-derivation" % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-circe-derivation"        % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-diff-derivation"         % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-fast-show-pretty"        % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-jsoniter-derivation"     % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-pureconfig-derivation"   % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-scalacheck-derivation"   % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-sconfig-derivation"      % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-tapir-schema-derivation" % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-ubjson-derivation"       % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-yaml-derivation"         % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-xml-derivation"          % kindlingsVersion,
-  // integrations
-  "com.kubuszok" %% "kindlings-cats-integration"    % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-iron-integration"    % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-neotype-integration" % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-newtype-integration" % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-refined-integration" % kindlingsVersion,
-  // extra
-  "com.kubuszok" %% "kindlings-jsoniter-json"          % kindlingsVersion,
-  "com.kubuszok" %% "kindlings-tapir-openapi-jsoniter" % kindlingsVersion
-)
-
+// The root holds the examples: generated clients (regenerate with scripts/generate-scala-clients.sh) whose codecs are
+// derived with Hearth (the generator's default), and tests that run them against a local HTTP server. Mirror-derived
+// copies in its tests check that both derivations agree. It also aggregates every module, so `sbt --client test` runs
+// them all.
 lazy val root = rootProject
+  .autoAggregate
+  .dependsOn(client, hearth, codecAvro, codecZioBlocks, codegen % Test)
   .settings(
-    name                 := "smithy-playground",
-    libraryDependencies  += munit % Test,
-    libraryDependencies ++= commonDependencies ++ jackson ++ fory ++ zioBlocks ++ kindlings
+    name           := "smithy-playground",
+    publish / skip := true,
+    libraryDependencies ++= Seq(
+      munit % Test,
+      // EventSchemasSpec validates real JsonCodec output against the exported JSON Schema.
+      "com.networknt" % "json-schema-validator" % "3.0.9" % Test
+    )
   )
 
 // ---------------------------------------------------------------------------------------------
@@ -141,6 +66,7 @@ lazy val root = rootProject
 //   modules/runtime/client       the client pipeline: retries, signing        smithy.scala.runtime
 //   modules/traits               trait definitions and validators             smithy.scala.traits
 //   modules/codegen              the generator                                smithy.scala.codegen
+//   src/, model/ (root project)  the examples: generated clients and specs    example
 //
 // Generated code refers to `smithy.scala.runtime` only, which core, client-core and client share.
 // ---------------------------------------------------------------------------------------------
@@ -273,16 +199,6 @@ lazy val codegen = module("codegen", "modules/codegen", "codegen")
 
 // --------------------------------------------------------------------------------------- examples and tests
 
-// Generated clients (regenerate with scripts/generate-scala-clients.sh). Their codecs are derived with Hearth (the
-// generator's default); Mirror-derived copies in its tests check that both derivations agree.
-lazy val examples = module("examples", "modules/examples", "examples")
-  .dependsOn(client, hearth, codecAvro, codecZioBlocks, codegen % Test)
-  .settings(
-    publish / skip       := true,
-    // EventSchemasSpec validates real JsonCodec output against the exported JSON Schema.
-    libraryDependencies += "com.networknt" % "json-schema-validator" % "3.0.9" % Test
-  )
-
 // Smithy's own protocol compliance tests (smithy-protocol-tests, smithy-aws-protocol-tests), run against generated
 // clients for the test services. scripts/generate-scala-clients.sh generates them; ProtocolComplianceSpec runs every
 // request and response test case of the implemented protocols through the runtime's protocols.
@@ -311,6 +227,6 @@ lazy val protocolTestsGen = module("protocolTestsGen", "modules/protocol-tests/g
 // JMH benchmarks for the format codecs: Jackson's JsonCodec against fory-json's ForyJsonCodec and the ZIO Blocks bridge.
 // Run with: sbt --client "bench/Jmh/run -i 5 -wi 3 -f 1"
 lazy val bench = module("bench", "modules/bench", "bench")
-  .dependsOn(examples, codecFory)
+  .dependsOn(root, codecFory)
   .enablePlugins(JmhPlugin)
   .settings(publish / skip := true)

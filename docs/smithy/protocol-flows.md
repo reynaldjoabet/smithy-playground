@@ -34,7 +34,7 @@ The implemented protocols are checked against Smithy's own protocol compliance t
 
 ## `awsJson1_0` and `awsJson1_1`: SQS `SendMessage`
 
-Every step exists. This is the path the [generated SQS and DynamoDB clients](scala-client.md) take, and what [GeneratedClientSpec](../../modules/examples/src/test/scala/example/GeneratedClientSpec.scala) and the emulator demo exercise. `awsJson1_1` differs only in its `Content-Type` (`application/x-amz-json-1.1`); the generated KMS, Secrets Manager and Cognito Identity Provider clients use it, and `EmulatorDemo` runs the last two against the emulator.
+Every step exists. This is the path the [generated SQS and DynamoDB clients](scala-client.md) take, and what [GeneratedClientSpec](../../src/test/scala/example/GeneratedClientSpec.scala) and the emulator demo exercise. `awsJson1_1` differs only in its `Content-Type` (`application/x-amz-json-1.1`); the generated KMS, Secrets Manager and Cognito Identity Provider clients use it, and `EmulatorDemo` runs the last two against the emulator.
 
 ```text
 BUILD TIME
@@ -102,7 +102,7 @@ RUN TIME: sqs.sendMessage(SendMessageRequest(queueUrl, "hello"))
 
 ## `rpcv2Json`: Weather `GetForecast`
 
-Every step exists. The operation's name is in the URL path rather than a header, and timestamps are always epoch seconds, because `rpcv2Json`'s `@protocolDefinition` doesn't list `timestampFormat`. [RpcV2JsonClientSpec](../../modules/examples/src/test/scala/example/RpcV2JsonClientSpec.scala) runs it.
+Every step exists. The operation's name is in the URL path rather than a header, and timestamps are always epoch seconds, because `rpcv2Json`'s `@protocolDefinition` doesn't list `timestampFormat`. [RpcV2JsonClientSpec](../../src/test/scala/example/RpcV2JsonClientSpec.scala) runs it.
 
 ```text
 BUILD TIME
@@ -388,7 +388,7 @@ RUN TIME: what s3.getObject(GetObjectRequest("my-bucket", "photos/cat.jpg")) nee
 
 ## `awsQuery`: IAM `CreateUser`
 
-Every step exists. Requests are forms ([FormUrlCodec](../../modules/codecs/form-url/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala)), responses XML ([XmlCodec](../../modules/codecs/xml/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala)), and [AwsQueryProtocol](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQuery.scala) adds `Action` and `Version`, unwraps `<…Result>`, and maps `<ErrorResponse>` codes through `@awsQueryError`. The wire format is taken apart, with real captures, in [`awsQuery`: STS, IAM and Elastic Load Balancing v2](http-and-formats.md#a-third-style-awsquery-sts-iam-and-elastic-load-balancing-v2). The generated IAM and Elastic Load Balancing v2 clients are tested in [AwsQueryClientSpec](../../modules/examples/src/test/scala/example/AwsQueryClientSpec.scala), including the exchanges recorded from the AWS Emulator in [iam.md](../aws-emulator/iam.md) and [elastic-load-balancing-v2.md](../aws-emulator/elastic-load-balancing-v2.md), and the protocol passes 74 of AWS's 77 awsQuery client compliance tests (the other 3: request compression, and a fixed idempotency token).
+Every step exists. Requests are forms ([FormUrlCodec](../../modules/codecs/form-url/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala)), responses XML ([XmlCodec](../../modules/codecs/xml/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala)), and [AwsQueryProtocol](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQuery.scala) adds `Action` and `Version`, unwraps `<…Result>`, and maps `<ErrorResponse>` codes through `@awsQueryError`. The wire format is taken apart, with real captures, in [`awsQuery`: STS, IAM and Elastic Load Balancing v2](http-and-formats.md#a-third-style-awsquery-sts-iam-and-elastic-load-balancing-v2). The generated IAM and Elastic Load Balancing v2 clients are tested in [AwsQueryClientSpec](../../src/test/scala/example/AwsQueryClientSpec.scala), including the exchanges recorded from the AWS Emulator in [iam.md](../aws-emulator/iam.md) and [elastic-load-balancing-v2.md](../aws-emulator/elastic-load-balancing-v2.md), and the protocol passes 74 of AWS's 77 awsQuery client compliance tests (the other 3: request compression, and a fixed idempotency token).
 
 ```text
 BUILD TIME

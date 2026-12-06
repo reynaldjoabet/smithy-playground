@@ -2,11 +2,11 @@
 set -euo pipefail
 
 # Update Smithy models from aws/api-models-aws GitHub repo.
-# Models are copied into src/main/resources/models.
+# Models are copied into aws-models.
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-DEST="$REPO_ROOT/src/main/resources/models"
+DEST="$REPO_ROOT/aws-models"
 TMPDIR=$(mktemp -d)
 
 trap 'rm -rf "$TMPDIR"' EXIT
@@ -137,4 +137,4 @@ for mapping in "${SERVICES[@]}"; do
 done
 
 echo ""
-echo "Done. Review changes with: git diff src/main/resources/models/"
+echo "Done. Review changes with: git diff aws-models/"

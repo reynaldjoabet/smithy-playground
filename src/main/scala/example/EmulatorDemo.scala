@@ -23,7 +23,7 @@ import example.sqs.*
   * Runs the generated clients against a local AWS Emulator and prints every HTTP exchange with all
   * its headers. The access key id and signatures are redacted.
   *
-  * Run with: sbt --client "examples/runMain example.EmulatorDemo [sqs] [dynamodb] [secretsmanager] [cognito]"
+  * Run with: sbt --client "runMain example.EmulatorDemo [sqs] [dynamodb] [secretsmanager] [cognito]"
   * With no service named it runs SQS and DynamoDB. (Emulator 1.0.1031 implements KMS, but there is no KMS demo here yet;
   * docs/aws-emulator/kms.md shows its calls.)
   */

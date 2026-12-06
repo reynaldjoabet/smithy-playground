@@ -233,7 +233,7 @@ Points to know:
 
 ## How it's tested
 
-[EventSchemasSpec](../../modules/examples/src/test/scala/example/EventSchemasSpec.scala), on Weather's `GetForecastOutput` and DynamoDB's `TableDescription` and `Put`:
+[EventSchemasSpec](../../src/test/scala/example/EventSchemasSpec.scala), on Weather's `GetForecastOutput` and DynamoDB's `TableDescription` and `Put`:
 - **The two entry points agree:** the schema exported from the model equals `AvroSchemas.of` on the generated companion's schema.
 - **Apache Avro reads our bytes:** values written by `AvroSchemaCodec` are decoded by Avro's own `GenericDatumReader`, with only the exported `.avsc` and no code from this repo. That includes the recursive `AttributeValue` union, a sparse list holding a `null`, and a timestamp read back as microseconds.
 

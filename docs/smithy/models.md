@@ -34,7 +34,7 @@ AmazonSQS (service)
 └── 21 more operations ...   every shape reachable from here is the service closure
 ```
 
-The same model can be written in the Smithy IDL (`.smithy`) or as a JSON AST. AWS publishes its service models as JSON AST, one file per service, in [aws/api-models-aws](https://github.com/aws/api-models-aws). This playground copies them into [src/main/resources/models](../../src/main/resources/models) with [scripts/update-aws-models.sh](../../scripts/update-aws-models.sh).
+The same model can be written in the Smithy IDL (`.smithy`) or as a JSON AST. AWS publishes its service models as JSON AST, one file per service, in [aws/api-models-aws](https://github.com/aws/api-models-aws). This playground copies them into [aws-models](../../aws-models) with [scripts/update-aws-models.sh](../../scripts/update-aws-models.sh).
 
 ## What acts on shapes, and what needs a service
 

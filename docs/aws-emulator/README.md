@@ -1,6 +1,6 @@
 # AWS services, as implemented by AWS Emulator
 
-[AWS Emulator](https://github.com/aws/aws-emulator) is a local emulator of the AWS APIs, built one Rust crate per service from the same Smithy models vendored under `src/main/resources/models`. Each page shows how the service is reached on the wire, walks through it end to end with real requests and responses captured from the emulator at `https://127.0.0.1:9297`, shows what every operation answers, and explains how a request is handled.
+[AWS Emulator](https://github.com/aws/aws-emulator) is a local emulator of the AWS APIs, built one Rust crate per service from the same Smithy models vendored under `aws-models`. Each page shows how the service is reached on the wire, walks through it end to end with real requests and responses captured from the emulator at `https://127.0.0.1:9297`, shows what every operation answers, and explains how a request is handled.
 
 | Service | Protocol |
 |---|---|

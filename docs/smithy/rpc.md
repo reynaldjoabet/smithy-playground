@@ -219,7 +219,7 @@ weather.getForecast(GetForecastInput(city = "Oslo"))    // rpcv2Json: POST /serv
 sqs.sendMessage(SendMessageRequest(queueUrl, "hello"))  // awsJson1_0: POST / with X-Amz-Target: AmazonSQS.SendMessage
 ```
 
-Each method is a client stub: [`SQSClient.sendMessage`](../../modules/examples/src/main/scala/example/sqs/SQSClient.scala) is a single `pipeline.invoke(Operations.SendMessage, input)`, and the runtime's pipeline does the encoding, signing, sending, retrying and decoding.
+Each method is a client stub: [`SQSClient.sendMessage`](../../src/main/scala/example/sqs/SQSClient.scala) is a single `pipeline.invoke(Operations.SendMessage, input)`, and the runtime's pipeline does the encoding, signing, sending, retrying and decoding.
 
 ## Further reading
 

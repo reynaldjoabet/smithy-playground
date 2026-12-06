@@ -30,8 +30,8 @@ class EventSchemasSpec extends munit.FunSuite {
   private val root: Path =
     Iterator.iterate(Paths.get(sys.props("user.dir")).toAbsolutePath)(_.getParent).find(p => Files.exists(p.resolve("build.sbt"))).get
 
-  private lazy val weather: Model  = ModelLoader.load(root.resolve("modules/examples/model/weather.smithy"))
-  private lazy val dynamodb: Model = ModelLoader.load(root.resolve("src/main/resources/models/dynamodb/dynamodb.json"))
+  private lazy val weather: Model  = ModelLoader.load(root.resolve("model/weather.smithy"))
+  private lazy val dynamodb: Model = ModelLoader.load(root.resolve("aws-models/dynamodb/dynamodb.json"))
 
   // Weather is an rpcv2Json service and DynamoDB an awsJson1_0 one: each codec as its protocol sets it up.
   private val rpcJson = new JsonCodec(EventSchemas.rpcv2Json)

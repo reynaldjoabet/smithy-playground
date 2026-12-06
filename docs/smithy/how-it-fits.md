@@ -125,10 +125,8 @@ That trust store replaces the JVM default, so use it only for processes that tal
 
 This repository works on the first stage, the model:
 
-- [src/main/resources/models](../../src/main/resources/models) holds the AWS models, refreshed from aws/api-models-aws by [scripts/update-aws-models.sh](../../scripts/update-aws-models.sh), the same input aws-sdk-go-v2 copies.
+- [aws-models](../../aws-models) holds the AWS models, refreshed from aws/api-models-aws by [scripts/update-aws-models.sh](../../scripts/update-aws-models.sh), the same input aws-sdk-go-v2 copies.
 - [smithy-build.json](../../smithy-build.json) defines projections (`public` and `admin`, filtered with `excludeByTrait`, `includeShapesByTag` and similar transforms) and runs the `openapi` plugin on them. That is steps 1 to 3 of [code generation](code-generation.md#inside-a-generator), with the OpenAPI converter where a code generator would run.
-- [MarkdownDocsPlugin.java](../../src/main/java/example/MarkdownDocsPlugin.java) is a `SmithyBuildPlugin` of its own, the same extension point `go-codegen` and `java-codegen` use.
-- [SmithyToScalaCodegen.scala](../../src/main/scala/SmithyToScalaCodegen.scala) is a minimal generator: it reads the JSON AST directly and writes Scala 3 case classes. It covers steps 5 and 6 (map names, generate code) in their simplest form, without the validation, symbol provider and integrations of a production generator.
 - [codegen.md](../../codegen.md) and the root [README](../../README.md) cover smithy-build, plugins and smithy-java's modules in more depth.
 - The [AWS Emulator pages](../aws-emulator/README.md) show the last stage, the bytes on the wire, for 36 services.
 

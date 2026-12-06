@@ -941,7 +941,7 @@ structure Reading {
 }
 ```
 
-The model is in this repo as [models/sensors/sensors.smithy](../../models/sensors/sensors.smithy), and [SensorsModelSpec](../../src/test/scala/SensorsModelSpec.scala) checks that it loads with no errors.
+The model is in this repo as [models/sensors/sensors.smithy](../../models/sensors/sensors.smithy).
 
 The two operations use different topics on purpose. `MqttTopicConflictValidator` requires operations that share a topic to share a payload. A publish's payload is its input structure, and a subscription's is its event-stream union, so one service can't both publish and subscribe on the same topic. A first draft that published readings to `sensors/{deviceId}/readings` and also subscribed to them was rejected with `MqttTopicConflict`. Devices publishing readings and an app watching them belong in two models: the devices' and the app's.
 

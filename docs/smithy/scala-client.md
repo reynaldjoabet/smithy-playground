@@ -22,7 +22,8 @@ modules/
   derivation/hearth     hearth         hearth              Hearth derivation (depends on core only)
   traits                traits         traits              JSON-RPC and FAPI traits and validators
   codegen               codegen        codegen             the generator
-  examples, protocol-tests (+gen), bench                   not published
+  protocol-tests (+gen), bench                             not published
+src/, model/            root           (package example)   the examples: generated clients and specs
 ```
 
 **Runtime**: what generated clients run on.
@@ -56,11 +57,11 @@ modules/
 | `traits` | [modules/traits](../../modules/traits) | This repo's own trait definitions ([JSON-RPC](json-rpc.md), [OAuth 2.1 and FAPI 2.0](fapi.md)) and their validators, in package `smithy.scala.traits`. On the classpath, a model can use the traits and the validators run. Depends on `smithy-model` only. |
 | `codegen` | [modules/codegen](../../modules/codegen) | The generator, in package `smithy.scala.codegen`. Reads a model with the Smithy Java libraries and writes Scala sources. Also a smithy-build plugin, `scala-client-codegen` (`ScalaClientCodegenPlugin`). `scala-server-codegen` (`ScalaServerCodegenPlugin`) is registered too, but only as a stub that fails with "not implemented yet". `EventSchemas` exports a [JSON Schema](json-schema.md) and an [Avro schema](avro-schema.md) for any shape, which is why this module depends on codecJson and codecAvro. |
 
-**Examples, tests and benchmarks**: not published.
+**Examples, tests and benchmarks**: not published. The examples are the root project itself, which also aggregates every module.
 
 | sbt project | Directory | What it is |
 |---|---|---|
-| `examples` | [modules/examples](../../modules/examples) | Generated SQS and DynamoDB (`awsJson1_0`), KMS, Secrets Manager and Cognito Identity Provider (`awsJson1_1`), IAM and Elastic Load Balancing v2 (`awsQuery`), Weather (`rpcv2Json`), and Notes (`rpcv2Json`, written in Smithy IDL 2.1) clients, with codecs derived by Hearth (the default), and tests that run them against a local HTTP server. `EmulatorDemo` runs SQS, DynamoDB, Secrets Manager and Cognito against the AWS emulator (`runMain example.EmulatorDemo secretsmanager cognito`). Its tests also hold Mirror-derived copies of the DynamoDB and Weather clients (`example.mirror.*`). |
+| `root` | [src](../../src) and [model](../../model), at the top level | Generated SQS and DynamoDB (`awsJson1_0`), KMS, Secrets Manager and Cognito Identity Provider (`awsJson1_1`), IAM and Elastic Load Balancing v2 (`awsQuery`), Weather (`rpcv2Json`), and Notes (`rpcv2Json`, written in Smithy IDL 2.1) clients, with codecs derived by Hearth (the default), and tests that run them against a local HTTP server. `EmulatorDemo` runs SQS, DynamoDB, Secrets Manager and Cognito against the AWS emulator (`runMain example.EmulatorDemo secretsmanager cognito`). Its tests also hold Mirror-derived copies of the DynamoDB and Weather clients (`example.mirror.*`). |
 | `protocolTests` | [modules/protocol-tests](../../modules/protocol-tests) | Clients generated for Smithy's protocol compliance test services (restJson1, rpcv2Cbor, awsQuery, awsJson1_0, awsJson1_1), and the specs that run every client test case against them ([below](#protocol-compliance-tests)). `protocolTestsGen` runs the generator with the test models on its classpath. |
 | `bench` | [modules/bench](../../modules/bench) | JMH benchmarks (sbt-jmh): Jackson's `JsonCodec` against the ZIO Blocks codecs ([results](#speed-jackson-against-zio-blocks)). |
 
@@ -248,7 +249,7 @@ jsonCodec.serialize(w => Day.codec.write(w, Day.schema, day))   // a JsonShapeWr
 avroCodec.serialize(w => Day.codec.write(w, Day.schema, day))   // an AvroShapeWriter: Avro bytes, same Day.codec
 ```
 
-The tests call it this way ([ParitySpec](../../modules/examples/src/test/scala/example/ParitySpec.scala), [AvroSchemaCodecSpec](../../modules/examples/src/test/scala/example/AvroSchemaCodecSpec.scala), [FormatBridgeSpec](../../modules/examples/src/test/scala/example/FormatBridgeSpec.scala)). In the client, the walk is `Operation.writeInput(w, value)`, which is `input.write(w, input.schema, value)`.
+The tests call it this way ([ParitySpec](../../src/test/scala/example/ParitySpec.scala), [AvroSchemaCodecSpec](../../src/test/scala/example/AvroSchemaCodecSpec.scala), [FormatBridgeSpec](../../src/test/scala/example/FormatBridgeSpec.scala)). In the client, the walk is `Operation.writeInput(w, value)`, which is `input.write(w, input.schema, value)`.
 
 So the schema is the shared vocabulary, the codec decides *what*, and the reader or writer decides *how*. The formats never see `Day`, which is why a new format means one new reader and writer pair, with no regeneration.
 
@@ -560,7 +561,7 @@ Keep one picture in mind for each:
 
 #### SQS `SendMessage`: names, required vs optional, nested structures
 
-**Model** ([sqs.json](../../src/main/resources/models/sqs/sqs.json), documentation removed):
+**Model** ([sqs.json](../../aws-models/sqs/sqs.json), documentation removed):
 
 ```json
 "com.amazonaws.sqs#SendMessage": {
@@ -607,7 +608,7 @@ Keep one picture in mind for each:
 
 **What the generator writes**: one file per shape. The `rt` prefix is `import smithy.scala.{runtime as rt}`.
 
-[SendMessageRequest.scala](../../modules/examples/src/main/scala/example/sqs/SendMessageRequest.scala): a structure, so it gets a case class, a schema and a Hearth codec.
+[SendMessageRequest.scala](../../src/main/scala/example/sqs/SendMessageRequest.scala): a structure, so it gets a case class, a schema and a Hearth codec.
 
 ```scala
 // Generated by smithy.scala.codegen from com.amazonaws.sqs#AmazonSQS. Do not edit.
@@ -640,7 +641,7 @@ object SendMessageRequest {
 }
 ```
 
-[MessageBodyAttributeMap.scala](../../modules/examples/src/main/scala/example/sqs/MessageBodyAttributeMap.scala): a map, so it gets a type alias and a schema with `key` and `value` members. It has no codec of its own: the runtime's generic `Map` codec reads the value schema from the member.
+[MessageBodyAttributeMap.scala](../../src/main/scala/example/sqs/MessageBodyAttributeMap.scala): a map, so it gets a type alias and a schema with `key` and `value` members. It has no codec of its own: the runtime's generic `Map` codec reads the value schema from the member.
 
 ```scala
 type MessageBodyAttributeMap = scala.collection.immutable.Map[java.lang.String, MessageAttributeValue]
@@ -653,7 +654,7 @@ object MessageBodyAttributeMap {
 }
 ```
 
-[MessageAttributeValue.scala](../../modules/examples/src/main/scala/example/sqs/MessageAttributeValue.scala): a structure again. Its one required member, `dataType`, comes last in the model, so it's the last constructor parameter.
+[MessageAttributeValue.scala](../../src/main/scala/example/sqs/MessageAttributeValue.scala): a structure again. Its one required member, `dataType`, comes last in the model, so it's the last constructor parameter.
 
 ```scala
 /** The user-specified message attribute value. */
@@ -678,7 +679,7 @@ object MessageAttributeValue {
 }
 ```
 
-[StringList.scala](../../modules/examples/src/main/scala/example/sqs/StringList.scala) and [BinaryList.scala](../../modules/examples/src/main/scala/example/sqs/BinaryList.scala): lists, so each gets a type alias and a schema with one `member`.
+[StringList.scala](../../src/main/scala/example/sqs/StringList.scala) and [BinaryList.scala](../../src/main/scala/example/sqs/BinaryList.scala): lists, so each gets a type alias and a schema with one `member`.
 
 ```scala
 type StringList = scala.collection.immutable.List[java.lang.String]
@@ -696,7 +697,7 @@ object BinaryList {
 }
 ```
 
-[MessageBodySystemAttributeMap.scala](../../modules/examples/src/main/scala/example/sqs/MessageBodySystemAttributeMap.scala): a map whose key is an **enum**.
+[MessageBodySystemAttributeMap.scala](../../src/main/scala/example/sqs/MessageBodySystemAttributeMap.scala): a map whose key is an **enum**.
 
 ```scala
 type MessageBodySystemAttributeMap = scala.collection.immutable.Map[java.lang.String, MessageSystemAttributeValue]
@@ -709,7 +710,7 @@ object MessageBodySystemAttributeMap {
 }
 ```
 
-[MessageSystemAttributeNameForSends.scala](../../modules/examples/src/main/scala/example/sqs/MessageSystemAttributeNameForSends.scala): an enum, which is open. It gets a simple schema, a codec that maps strings in and out, and `UnknownValue` for values added later.
+[MessageSystemAttributeNameForSends.scala](../../src/main/scala/example/sqs/MessageSystemAttributeNameForSends.scala): an enum, which is open. It gets a simple schema, a codec that maps strings in and out, and `UnknownValue` for values added later.
 
 ```scala
 enum MessageSystemAttributeNameForSends(val value: java.lang.String) derives CanEqual {
@@ -731,9 +732,9 @@ object MessageSystemAttributeNameForSends {
 }
 ```
 
-[MessageSystemAttributeValue.scala](../../modules/examples/src/main/scala/example/sqs/MessageSystemAttributeValue.scala) has the same five members as `MessageAttributeValue`, under its own name and shape id.
+[MessageSystemAttributeValue.scala](../../src/main/scala/example/sqs/MessageSystemAttributeValue.scala) has the same five members as `MessageAttributeValue`, under its own name and shape id.
 
-**How the client uses them** ([SQSClient.scala](../../modules/examples/src/main/scala/example/sqs/SQSClient.scala)):
+**How the client uses them** ([SQSClient.scala](../../src/main/scala/example/sqs/SQSClient.scala)):
 
 ```scala
 trait SQSClient {
@@ -1127,9 +1128,9 @@ The example clients are generated from these files:
 
 | Client | Model file | Format |
 |---|---|---|
-| SQS | `src/main/resources/models/sqs/sqs.json` | Smithy JSON AST, copied from aws/api-models-aws by `scripts/update-aws-models.sh` |
-| DynamoDB | `src/main/resources/models/dynamodb/dynamodb.json` | Smithy JSON AST |
-| Weather | `modules/examples/model/weather.smithy` | Smithy IDL 2.0 |
+| SQS | `aws-models/sqs/sqs.json` | Smithy JSON AST, copied from aws/api-models-aws by `scripts/update-aws-models.sh` |
+| DynamoDB | `aws-models/dynamodb/dynamodb.json` | Smithy JSON AST |
+| Weather | `model/weather.smithy` | Smithy IDL 2.0 |
 
 The generator never parses those files itself. [ModelLoader.load](../../modules/codegen/src/main/scala/smithy/scala/codegen/ModelLoader.scala) hands the file to Smithy's own Java `ModelAssembler`:
 
@@ -1192,8 +1193,6 @@ That rule is `NullableIndex`'s `SERVER` mode plus `@clientOptional`, and it isn'
 | `CLIENT_ZERO_VALUE_V1`, `CLIENT_ZERO_VALUE_V1_NO_INPUT` | Unstable. Only Smithy 1.0-style zero-value defaults count, for generators that predate IDL 2.0. |
 
 `ALLOW_UNKNOWN_TRAITS` is set so that an AWS model using a trait whose definition jar isn't on the generator's classpath still loads. Those traits don't affect the generated code.
-
-The root project's older `src/main/scala/SmithyToScalaCodegen.scala` works the other way: it reads a `model.json` with Jackson, field by field. That approach has no access to trait semantics, the prelude or the service closure.
 
 ### Which traits the generator keeps
 
@@ -1354,7 +1353,7 @@ For each shape in the service closure ([Walker](https://github.com/smithy-lang/s
 
 Member names become camelCase. Names that are Scala keywords are backticked (`` `type` ``), and names a case class already has get a trailing underscore (`copy_`). A missing `@idempotencyToken` member is filled with a UUID when the input is serialized, so the same token is sent on every retry.
 
-The generated SQS `SendMessageRequest`, for example, is [SendMessageRequest.scala](../../modules/examples/src/main/scala/example/sqs/SendMessageRequest.scala), and the client is [SQSClient.scala](../../modules/examples/src/main/scala/example/sqs/SQSClient.scala).
+The generated SQS `SendMessageRequest`, for example, is [SendMessageRequest.scala](../../src/main/scala/example/sqs/SendMessageRequest.scala), and the client is [SQSClient.scala](../../src/main/scala/example/sqs/SQSClient.scala).
 
 ### `ServiceInfo`: the service's facts
 
@@ -1388,7 +1387,7 @@ service DynamoDB_20120810 {
 }
 ```
 
-The generated [DynamoDBClient.scala](../../modules/examples/src/main/scala/example/dynamodb/DynamoDBClient.scala):
+The generated [DynamoDBClient.scala](../../src/main/scala/example/dynamodb/DynamoDBClient.scala):
 
 ```scala
 val service: rt.ServiceInfo = rt.ServiceInfo(
@@ -1411,7 +1410,7 @@ use smithy.protocols#rpcv2Json
 service Weather { ... }
 ```
 
-The generated [WeatherClient.scala](../../modules/examples/src/main/scala/example/weather/WeatherClient.scala):
+The generated [WeatherClient.scala](../../src/main/scala/example/weather/WeatherClient.scala):
 
 ```scala
 val service: rt.ServiceInfo = rt.ServiceInfo(
@@ -1599,7 +1598,7 @@ In smithy-build, add `"derivation": "mirror"` to the `scala-client-codegen` plug
 | A type it can't handle | the first missing given, from inside an inline expansion | every failure, each with its reasons, and a hint about logging |
 | Derivation log | none | `import smithy.scala.hearth.debug.logDerivation`, or `-Xmacro-settings:smithy.scala.hearth.logDerivation=true` |
 
-`scripts/generate-scala-clients.sh` also generates Mirror-derived copies of the DynamoDB and Weather clients (packages `example.mirror.*`) into the `examples` module's tests. [ParitySpec](../../modules/examples/src/test/scala/example/ParitySpec.scala) checks that both derivations write the same JSON and read each other's, for:
+`scripts/generate-scala-clients.sh` also generates Mirror-derived copies of the DynamoDB and Weather clients (packages `example.mirror.*`) into the root project's tests. [ParitySpec](../../src/test/scala/example/ParitySpec.scala) checks that both derivations write the same JSON and read each other's, for:
 - recursive `AttributeValue` items;
 - unknown union members;
 - missing required members (the same error);
@@ -1761,7 +1760,7 @@ Hearth's main selling point is writing a macro once and having it work on both S
 **Which fits this project:**
 
 1. **Long term: codecs written by the generator.** The generator already knows every member, trait and protocol rule, so the macro only rebuilds information the generator threw away. Writing the codecs out removes the Hearth dependency and its compiler plugin, and should compile faster on the big AWS services (not measured yet).
-2. **Keep `Mirror`** as the no-dependency fallback. It already exists, and [ParitySpec](../../modules/examples/src/test/scala/example/ParitySpec.scala) checks it against Hearth.
+2. **Keep `Mirror`** as the no-dependency fallback. It already exists, and [ParitySpec](../../src/test/scala/example/ParitySpec.scala) checks it against Hearth.
 3. **Magnolia** only for a hand-written type class over user-defined types outside generated code.
 
 ZIO Blocks derivation and jsoniter-scala are better used as *format* codecs underneath our own shape codec, which is how the [format bridge](#other-formats-through-zio-blocks) already works, than as the shape codec itself.
@@ -1831,22 +1830,22 @@ val chain = CredentialsProvider.cached(CredentialsProvider.chain(CredentialsProv
 | Test | What it checks |
 |---|---|
 | [CredentialsSpec](../../modules/runtime/client/src/test/scala/smithy/scala/runtime/CredentialsSpec.scala) | Every credential provider against stub servers and temporary files: the chain's skip-or-stop rule, the cache's refresh window, both profile files, `credential_process`, `source_profile` (signed `AssumeRole`, loops), STS errors, SSO, web identity token rotation, container URIs and tokens, and IMDSv2. |
-| [EmulatorCredentialsSpec](../../modules/examples/src/test/scala/example/EmulatorCredentialsSpec.scala) | A `role_arn` + `source_profile` profile against the AWS Emulator's STS: it assumes a role created for the test, then signs an SQS call with the session credentials. Skipped when the emulator isn't running. |
+| [EmulatorCredentialsSpec](../../src/test/scala/example/EmulatorCredentialsSpec.scala) | A `role_arn` + `source_profile` profile against the AWS Emulator's STS: it assumes a role created for the test, then signs an SQS call with the session credentials. Skipped when the emulator isn't running. |
 | [SigV4Spec](../../modules/runtime/auth/src/test/scala/smithy/scala/runtime/auth/SigV4Spec.scala) | Signatures from the AWS SigV4 test suite (`get-vanilla`, `post-vanilla`, `get-vanilla-query-order-key`) and session tokens. |
 | [JsonCodecSpec](../../modules/codecs/json/src/test/scala/smithy/scala/runtime/codecs/JsonCodecSpec.scala) | `@jsonName` and `@timestampFormat` per protocol settings, `NaN`, base64 blobs, skipping unknown fields. |
 | [ScalaClientGeneratorSpec](../../modules/codegen/src/test/scala/smithy/scala/codegen/ScalaClientGeneratorSpec.scala) | Generator output for a small model, rejection of unsupported protocols, and a run through `SmithyBuild` as a plugin. |
 | [HearthDerivationSpec](../../modules/derivation/hearth/src/test/scala/smithy/scala/hearth/HearthDerivationSpec.scala) | The Hearth derivation: a user-provided codec wins, a recursive case class derives as is, and an unsupported type reports every reason in one error. |
-| [ParitySpec](../../modules/examples/src/test/scala/example/ParitySpec.scala) | Both derivations on the same generated types (the default Hearth clients and their Mirror copies) write the same JSON and read each other's. |
-| [DerivationSpec](../../modules/examples/src/test/scala/example/DerivationSpec.scala) | The derived codecs on the generated clients: default values, error correction, enum values, union ordinals, recursive round-trips, and the compile error from `TypeRegistry.of`. |
-| [AvroSchemaCodecSpec](../../modules/examples/src/test/scala/example/AvroSchemaCodecSpec.scala) | Avro for the shape: round-trips (recursive unions, `@sparse` nulls, microsecond timestamps), the derived Avro schema, Apache Avro's `GenericDatumReader` reading our bytes and our reader reading `GenericDatumWriter` output, and sizes against the other codecs. |
-| [FormatBridgeSpec](../../modules/examples/src/test/scala/example/FormatBridgeSpec.scala) | Generated DynamoDB and Weather shapes written as ZIO Blocks JSON, MessagePack, Avro and YAML and read back. Also checks the JSON text, Thrift writing only, and the `DynamicValue` shape. |
+| [ParitySpec](../../src/test/scala/example/ParitySpec.scala) | Both derivations on the same generated types (the default Hearth clients and their Mirror copies) write the same JSON and read each other's. |
+| [DerivationSpec](../../src/test/scala/example/DerivationSpec.scala) | The derived codecs on the generated clients: default values, error correction, enum values, union ordinals, recursive round-trips, and the compile error from `TypeRegistry.of`. |
+| [AvroSchemaCodecSpec](../../src/test/scala/example/AvroSchemaCodecSpec.scala) | Avro for the shape: round-trips (recursive unions, `@sparse` nulls, microsecond timestamps), the derived Avro schema, Apache Avro's `GenericDatumReader` reading our bytes and our reader reading `GenericDatumWriter` output, and sizes against the other codecs. |
+| [FormatBridgeSpec](../../src/test/scala/example/FormatBridgeSpec.scala) | Generated DynamoDB and Weather shapes written as ZIO Blocks JSON, MessagePack, Avro and YAML and read back. Also checks the JSON text, Thrift writing only, and the `DynamicValue` shape. |
 | [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) | Smithy's protocol compliance tests for restJson1, rpcv2Cbor, awsQuery, awsJson1_0 and awsJson1_1, every client request and response test case ([above](#protocol-compliance-tests)). |
-| [AwsQueryClientSpec](../../modules/examples/src/test/scala/example/AwsQueryClientSpec.scala) | The generated IAM and Elastic Load Balancing v2 clients against a local server: forms, XML lists, nested structures, enums, timestamps, paginators, `@awsQueryError` codes, and the exchanges recorded from the AWS Emulator. |
+| [AwsQueryClientSpec](../../src/test/scala/example/AwsQueryClientSpec.scala) | The generated IAM and Elastic Load Balancing v2 clients against a local server: forms, XML lists, nested structures, enums, timestamps, paginators, `@awsQueryError` codes, and the exchanges recorded from the AWS Emulator. |
 | [XmlCodecSpec](../../modules/codecs/xml/src/test/scala/smithy/scala/runtime/codecs/XmlCodecSpec.scala) | The XML parser refuses external entities (XXE) and entity expansion. |
 | [OverHttpSpec](../../modules/protocol-tests/src/test/scala/protocoltests/OverHttpSpec.scala) | One restJson1 and one rpcv2Cbor call through the whole client against a local server. |
-| [GeneratedClientSpec](../../modules/examples/src/test/scala/example/GeneratedClientSpec.scala) | The generated SQS, DynamoDB and Weather clients against a local server: wire format, signing, modelled and unknown errors, retries, paginators, recursive unions, idempotency tokens, `rpcv2Json` paths and Unit input. |
+| [GeneratedClientSpec](../../src/test/scala/example/GeneratedClientSpec.scala) | The generated SQS, DynamoDB and Weather clients against a local server: wire format, signing, modelled and unknown errors, retries, paginators, recursive unions, idempotency tokens, `rpcv2Json` paths and Unit input. |
 
-Run them all with `sbt --client "runtimeAuth/test; client/test; codecJson/test; codecXml/test; codecFory/test; hearth/test; traits/test; codegen/test; examples/test; protocolTests/test"`. Those are the modules that have tests; the others are exercised through them.
+Run them all with `sbt --client test` from the root, which aggregates every module.
 
 ## What it leaves out
 

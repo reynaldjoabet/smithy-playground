@@ -2,7 +2,7 @@
 
 JSON Schema is a vocabulary for describing JSON documents: which properties an object has, their types, which are required, and constraints such as patterns, lengths and ranges. A validator takes a schema and a document, and says whether the document fits. That's all it does: it doesn't say how the document travels, and it knows nothing about operations or errors. In the [three jobs](http-and-formats.md#format-schema-and-protocol-three-separate-jobs) of data format, schema and protocol, it's a schema, for one data format, JSON.
 
-This repo exports a JSON Schema for any Smithy shape with [EventSchemas.scala](../../modules/codegen/src/main/scala/smithy/scala/codegen/EventSchemas.scala), and [EventSchemasSpec](../../modules/examples/src/test/scala/example/EventSchemasSpec.scala) checks that what `JsonCodec` writes passes it. The companion page, [Avro schemas from Smithy](avro-schema.md), does the same for Avro.
+This repo exports a JSON Schema for any Smithy shape with [EventSchemas.scala](../../modules/codegen/src/main/scala/smithy/scala/codegen/EventSchemas.scala), and [EventSchemasSpec](../../src/test/scala/example/EventSchemasSpec.scala) checks that what `JsonCodec` writes passes it. The companion page, [Avro schemas from Smithy](avro-schema.md), does the same for Avro.
 
 ## Why you'd need one when you have Smithy
 
@@ -185,7 +185,7 @@ What to notice:
 | Add an enum value | Pass | **Fail**: the old schema's `enum` list doesn't have it |
 | Tighten a `@pattern`, `@length` or `@range` | May fail | Pass |
 
-Adding an enum value is the surprising one. Smithy enums are open, and generated clients keep unknown values (this repo's generated enums have an `UnknownValue(raw)` case), but a JSON Schema `enum` is closed: a consumer validating with the old schema rejects the new value. [EventSchemasSpec](../../modules/examples/src/test/scala/example/EventSchemasSpec.scala) checks this. Either roll consumers forward before producers send the new value, or post-process the schema to replace `enum` with a plain `"type": "string"` for enums you expect to grow. Avro avoids it here by writing enums as strings ([Avro schemas from Smithy](avro-schema.md#how-smithy-shapes-become-avro)).
+Adding an enum value is the surprising one. Smithy enums are open, and generated clients keep unknown values (this repo's generated enums have an `UnknownValue(raw)` case), but a JSON Schema `enum` is closed: a consumer validating with the old schema rejects the new value. [EventSchemasSpec](../../src/test/scala/example/EventSchemasSpec.scala) checks this. Either roll consumers forward before producers send the new value, or post-process the schema to replace `enum` with a plain `"type": "string"` for enums you expect to grow. Avro avoids it here by writing enums as strings ([Avro schemas from Smithy](avro-schema.md#how-smithy-shapes-become-avro)).
 
 ## On the wire: Confluent's wire format
 
@@ -228,7 +228,7 @@ Points to know:
 
 ## How it's tested
 
-[EventSchemasSpec](../../modules/examples/src/test/scala/example/EventSchemasSpec.scala) exports schemas for Weather's `GetForecastOutput` (rpcv2Json: a union with a `Unit` member, a sparse list, a `date-time` timestamp) and DynamoDB's `TableDescription` and `Put` (awsJson: enums, longs, timestamps, the recursive `AttributeValue` union). It then:
+[EventSchemasSpec](../../src/test/scala/example/EventSchemasSpec.scala) exports schemas for Weather's `GetForecastOutput` (rpcv2Json: a union with a `Unit` member, a sparse list, a `date-time` timestamp) and DynamoDB's `TableDescription` and `Put` (awsJson: enums, longs, timestamps, the recursive `AttributeValue` union). It then:
 - writes values with `JsonCodec`, set up as each protocol sets it up, and validates them with [networknt json-schema-validator](https://github.com/networknt/json-schema-validator) (draft-07): no errors;
 - checks that the schema rejects a missing required member, a string where an integer belongs, a `date-time` string where epoch seconds belong, `10.5` for a `long`, and an unknown enum value.
 
