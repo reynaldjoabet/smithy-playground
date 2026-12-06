@@ -959,8 +959,8 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
   }
 
   /**
-    * A structure member: an empty Option is left out (an empty `@idempotencyToken` String gets a
-    * fresh token).
+    * A structure member: an empty Option is left out (an empty `@idempotencyToken` String, or an
+    * opaque type bounded by String, gets a fresh token).
     */
   private def fieldWriter[F: Type](
       shared: Shared,
@@ -976,7 +976,7 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
         import isOption.Underlying as Item
         writer[Item](shared).map { write => (sw, ms) =>
           val ifEmpty =
-            if (Type[Item] =:= Types.String)
+            if (Type[Item] <:< Types.String)
               Expr.quote {
                 if (Expr.splice(member(ms)).hasTrait(smithy.scala.runtime.Traits.IdempotencyToken))
                   Expr
