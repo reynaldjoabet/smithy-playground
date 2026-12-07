@@ -7,15 +7,15 @@ import smithy.scala.runtime as rt
   * The details of a set of terms documents.
   */
 final case class TermsType(
-    termsId: TermsIdType,
-    userPoolId: UserPoolIdType,
-    clientId: ClientIdType,
-    termsName: TermsNameType,
+    termsId: java.lang.String,
+    userPoolId: java.lang.String,
+    clientId: java.lang.String,
+    termsName: java.lang.String,
     termsSource: TermsSourceType,
     enforcement: TermsEnforcementType,
     links: LinksType,
-    creationDate: DateType,
-    lastModifiedDate: DateType
+    creationDate: java.time.Instant,
+    lastModifiedDate: java.time.Instant
 )
 
 object TermsType {

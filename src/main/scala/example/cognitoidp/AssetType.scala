@@ -10,8 +10,8 @@ final case class AssetType(
     category: AssetCategoryType,
     colorMode: ColorSchemeModeType,
     `extension`: AssetExtensionType,
-    bytes: scala.Option[AssetBytesType] = scala.None,
-    resourceId: scala.Option[ResourceIdType] = scala.None
+    bytes: scala.Option[rt.Blob] = scala.None,
+    resourceId: scala.Option[java.lang.String] = scala.None
 )
 
 object AssetType {

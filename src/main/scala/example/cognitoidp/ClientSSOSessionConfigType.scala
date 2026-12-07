@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The SSO session settings for a user pool app client.
   */
 final case class ClientSSOSessionConfigType(
-    maxValidityMinutes: SSOSessionMaxValidityMinutesType
+    maxValidityMinutes: scala.Int
 )
 
 object ClientSSOSessionConfigType {

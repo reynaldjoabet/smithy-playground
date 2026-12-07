@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class AdminDeleteSoftwareTokenRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType
+    userPoolId: java.lang.String,
+    username: java.lang.String
 )
 
 object AdminDeleteSoftwareTokenRequest {

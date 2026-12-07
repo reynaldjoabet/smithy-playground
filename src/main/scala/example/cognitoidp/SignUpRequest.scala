@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Represents the request to register a user.
   */
 final case class SignUpRequest(
-    clientId: ClientIdType,
-    secretHash: scala.Option[SecretHashType] = scala.None,
-    username: UsernameType,
-    password: scala.Option[PasswordType] = scala.None,
+    clientId: java.lang.String,
+    secretHash: scala.Option[java.lang.String] = scala.None,
+    username: java.lang.String,
+    password: scala.Option[java.lang.String] = scala.None,
     userAttributes: scala.Option[AttributeListType] = scala.None,
     validationData: scala.Option[AttributeListType] = scala.None,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,

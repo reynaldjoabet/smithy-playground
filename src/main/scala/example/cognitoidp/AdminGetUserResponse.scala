@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * administrator.
   */
 final case class AdminGetUserResponse(
-    username: UsernameType,
+    username: java.lang.String,
     userAttributes: scala.Option[AttributeListType] = scala.None,
-    userCreateDate: scala.Option[DateType] = scala.None,
-    userLastModifiedDate: scala.Option[DateType] = scala.None,
+    userCreateDate: scala.Option[java.time.Instant] = scala.None,
+    userLastModifiedDate: scala.Option[java.time.Instant] = scala.None,
     enabled: scala.Boolean = false,
     userStatus: scala.Option[UserStatusType] = scala.None,
     mfaOptions: scala.Option[MFAOptionListType] = scala.None,

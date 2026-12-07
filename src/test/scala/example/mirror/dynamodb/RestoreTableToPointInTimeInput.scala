@@ -4,11 +4,11 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class RestoreTableToPointInTimeInput(
-    sourceTableArn: scala.Option[TableArn] = scala.None,
-    sourceTableName: scala.Option[TableName] = scala.None,
-    targetTableName: TableName,
+    sourceTableArn: scala.Option[java.lang.String] = scala.None,
+    sourceTableName: scala.Option[java.lang.String] = scala.None,
+    targetTableName: java.lang.String,
     useLatestRestorableTime: scala.Option[scala.Boolean] = scala.None,
-    restoreDateTime: scala.Option[Date] = scala.None,
+    restoreDateTime: scala.Option[java.time.Instant] = scala.None,
     billingModeOverride: scala.Option[BillingMode] = scala.None,
     globalSecondaryIndexOverride: scala.Option[GlobalSecondaryIndexList] = scala.None,
     localSecondaryIndexOverride: scala.Option[LocalSecondaryIndexList] = scala.None,

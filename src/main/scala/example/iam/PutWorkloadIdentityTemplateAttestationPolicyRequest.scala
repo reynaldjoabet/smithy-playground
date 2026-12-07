@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class PutWorkloadIdentityTemplateAttestationPolicyRequest(
-    workloadIdentityTemplateArn: arnType,
-    attestationPolicy: policyDocumentType
+    workloadIdentityTemplateArn: java.lang.String,
+    attestationPolicy: java.lang.String
 )
 
 object PutWorkloadIdentityTemplateAttestationPolicyRequest {

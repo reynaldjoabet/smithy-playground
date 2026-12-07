@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents a Contributor Insights summary entry.
   */
 final case class ContributorInsightsSummary(
-    tableName: scala.Option[TableName] = scala.None,
-    indexName: scala.Option[IndexName] = scala.None,
+    tableName: scala.Option[java.lang.String] = scala.None,
+    indexName: scala.Option[java.lang.String] = scala.None,
     contributorInsightsStatus: scala.Option[ContributorInsightsStatus] = scala.None,
     contributorInsightsMode: scala.Option[ContributorInsightsMode] = scala.None
 )

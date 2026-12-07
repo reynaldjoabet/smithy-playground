@@ -26,7 +26,7 @@ object Payloads {
         )
       )
     ),
-    next = Some(PageToken("token-123")),
+    next = Some("token-123"),
     `type` = Kind.Rain(3)
   )
 
@@ -36,27 +36,23 @@ object Payloads {
   val put: Put = Put(
     item = (0 until 50).map { i =>
       s"attr$i" -> (i % 5 match {
-        case 0 => AttributeValue.S(StringAttributeValue(s"value number $i"))
-        case 1 => AttributeValue.N(NumberAttributeValue(i.toString))
-        case 2 => AttributeValue.B(BinaryAttributeValue(Blob.fromUtf8(s"bytes-$i" * 4)))
+        case 0 => AttributeValue.S(s"value number $i")
+        case 1 => AttributeValue.N(i.toString)
+        case 2 => AttributeValue.B(Blob.fromUtf8(s"bytes-$i" * 4))
         case 3 =>
           AttributeValue.L(
-            List(
-              AttributeValue.BOOL(BooleanAttributeValue(true)),
-              AttributeValue.N(NumberAttributeValue("1.5")),
-              AttributeValue.S(StringAttributeValue("x"))
-            )
+            List(AttributeValue.BOOL(true), AttributeValue.N("1.5"), AttributeValue.S("x"))
           )
         case _ =>
           AttributeValue.M(
             Map(
-              "a" -> AttributeValue.S(StringAttributeValue("b")),
-              "c" -> AttributeValue.M(Map("d" -> AttributeValue.N(NumberAttributeValue("2"))))
+              "a" -> AttributeValue.S("b"),
+              "c" -> AttributeValue.M(Map("d" -> AttributeValue.N("2")))
             )
           )
       })
     }.toMap,
-    tableName = TableArn("orders")
+    tableName = "orders"
   )
 
   def codec(name: String): Codec = name match {

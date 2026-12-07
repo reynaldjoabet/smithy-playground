@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type ResourceNameListType = scala.collection.immutable.List[ResourceNameType]
+type ResourceNameListType = scala.collection.immutable.List[java.lang.String]
 
 object ResourceNameListType {
 

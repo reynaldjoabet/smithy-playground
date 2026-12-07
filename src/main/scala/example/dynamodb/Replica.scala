@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the properties of a replica.
   */
 final case class Replica(
-    regionName: scala.Option[RegionName] = scala.None
+    regionName: scala.Option[java.lang.String] = scala.None
 )
 
 object Replica {

@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * Contains a list of thumbprints of identity provider server certificates.
   */
-type thumbprintListType = scala.collection.immutable.List[thumbprintType]
+type thumbprintListType = scala.collection.immutable.List[java.lang.String]
 
 object thumbprintListType {
 

@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GetParametersForImportResponse(
-    keyId: scala.Option[KeyIdType] = scala.None,
-    importToken: scala.Option[CiphertextType] = scala.None,
-    publicKey: scala.Option[PlaintextType] = scala.None,
-    parametersValidTo: scala.Option[DateType] = scala.None
+    keyId: scala.Option[java.lang.String] = scala.None,
+    importToken: scala.Option[rt.Blob] = scala.None,
+    publicKey: scala.Option[rt.Blob] = scala.None,
+    parametersValidTo: scala.Option[java.time.Instant] = scala.None
 )
 
 object GetParametersForImportResponse {

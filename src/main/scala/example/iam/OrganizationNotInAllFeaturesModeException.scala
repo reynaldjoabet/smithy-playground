@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because your organization does not have All features enabled.
   */
 final case class OrganizationNotInAllFeaturesModeException(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "OrganizationNotInAllFeaturesModeException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

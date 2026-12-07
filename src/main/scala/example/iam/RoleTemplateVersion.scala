@@ -8,29 +8,29 @@ import smithy.scala.runtime as rt
   * is used to create roles with AcquireRole.
   */
 final case class RoleTemplateVersion(
-    templateArn: scala.Option[arnType] = scala.None,
-    templateName: scala.Option[roleTemplateNameType] = scala.None,
-    templateVersionId: scala.Option[idType] = scala.None,
-    description: scala.Option[roleTemplateDescriptionType] = scala.None,
+    templateArn: scala.Option[java.lang.String] = scala.None,
+    templateName: scala.Option[java.lang.String] = scala.None,
+    templateVersionId: scala.Option[java.lang.String] = scala.None,
+    description: scala.Option[java.lang.String] = scala.None,
     majorVersion: scala.Option[scala.Int] = scala.None,
-    defaultMinorVersion: scala.Option[minorVersionType] = scala.None,
+    defaultMinorVersion: scala.Option[scala.Int] = scala.None,
     managedByType: scala.Option[managedByTypeType] = scala.None,
-    managedByValue: scala.Option[managedByValueType] = scala.None,
+    managedByValue: scala.Option[java.lang.String] = scala.None,
     enabled: scala.Boolean = false,
-    minorVersion: scala.Option[minorVersionType] = scala.None,
-    roleNamePattern: scala.Option[roleNamePatternType] = scala.None,
-    rolePathPattern: scala.Option[rolePathPatternType] = scala.None,
-    roleDescriptionPattern: scala.Option[roleDescriptionPatternType] = scala.None,
-    assumeRolePolicyDocumentTemplate: scala.Option[policyDocumentType] = scala.None,
+    minorVersion: scala.Option[scala.Int] = scala.None,
+    roleNamePattern: scala.Option[java.lang.String] = scala.None,
+    rolePathPattern: scala.Option[java.lang.String] = scala.None,
+    roleDescriptionPattern: scala.Option[java.lang.String] = scala.None,
+    assumeRolePolicyDocumentTemplate: scala.Option[java.lang.String] = scala.None,
     inlinePolicyTemplates: scala.Option[inlinePolicyTemplateListType] = scala.None,
     managedPolicyArns: scala.Option[managedPolicyArnListType] = scala.None,
-    permissionBoundaryArn: scala.Option[arnType] = scala.None,
+    permissionBoundaryArn: scala.Option[java.lang.String] = scala.None,
     parametersDefinition: scala.Option[parametersDefinitionListType] = scala.None,
     roleTagsTemplate: scala.Option[tagTemplateListType] = scala.None,
-    maxSessionDuration: scala.Option[roleMaxSessionDurationType] = scala.None,
+    maxSessionDuration: scala.Option[scala.Int] = scala.None,
     versionEnabled: scala.Boolean = false,
-    createTimestamp: scala.Option[dateType] = scala.None,
-    updateTimestamp: scala.Option[dateType] = scala.None
+    createTimestamp: scala.Option[java.time.Instant] = scala.None,
+    updateTimestamp: scala.Option[java.time.Instant] = scala.None
 )
 
 object RoleTemplateVersion {

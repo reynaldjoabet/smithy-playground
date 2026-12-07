@@ -4,8 +4,8 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class ListTagsOfResourceInput(
-    resourceArn: ResourceArnString,
-    nextToken: scala.Option[NextTokenString] = scala.None
+    resourceArn: java.lang.String,
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListTagsOfResourceInput {

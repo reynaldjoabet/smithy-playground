@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class CancelKeyDeletionResponse(
-    keyId: scala.Option[KeyIdType] = scala.None
+    keyId: scala.Option[java.lang.String] = scala.None
 )
 
 object CancelKeyDeletionResponse {

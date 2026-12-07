@@ -4,9 +4,9 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class ListImportsInput(
-    tableArn: scala.Option[TableArn] = scala.None,
-    pageSize: scala.Option[ListImportsMaxLimit] = scala.None,
-    nextToken: scala.Option[ImportNextToken] = scala.None
+    tableArn: scala.Option[java.lang.String] = scala.None,
+    pageSize: scala.Option[scala.Int] = scala.None,
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListImportsInput {

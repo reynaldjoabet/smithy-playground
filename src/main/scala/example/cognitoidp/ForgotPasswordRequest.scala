@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Represents the request to reset a user's password.
   */
 final case class ForgotPasswordRequest(
-    clientId: ClientIdType,
-    secretHash: scala.Option[SecretHashType] = scala.None,
+    clientId: java.lang.String,
+    secretHash: scala.Option[java.lang.String] = scala.None,
     userContextData: scala.Option[UserContextDataType] = scala.None,
-    username: UsernameType,
+    username: java.lang.String,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
 )

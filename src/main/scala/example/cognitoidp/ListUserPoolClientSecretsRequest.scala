@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * The request to list client secrets for a user pool app client.
   */
 final case class ListUserPoolClientSecretsRequest(
-    userPoolId: UserPoolIdType,
-    clientId: ClientIdType,
-    nextToken: scala.Option[PaginationKey] = scala.None
+    userPoolId: java.lang.String,
+    clientId: java.lang.String,
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListUserPoolClientSecretsRequest {

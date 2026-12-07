@@ -4,7 +4,7 @@ package protocoltests.restjson
 import smithy.scala.runtime as rt
 
 final case class MalformedContentTypeWithPayloadInput(
-    payload: scala.Option[JpegBlob] = scala.None
+    payload: scala.Option[rt.Blob] = scala.None
 )
 
 object MalformedContentTypeWithPayloadInput {

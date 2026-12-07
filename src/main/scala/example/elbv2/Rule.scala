@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Information about a rule.
   */
 final case class Rule(
-    ruleArn: scala.Option[RuleArn] = scala.None,
+    ruleArn: scala.Option[java.lang.String] = scala.None,
     priority: scala.Option[java.lang.String] = scala.None,
     conditions: scala.Option[RuleConditionList] = scala.None,
     actions: scala.Option[Actions] = scala.None,
-    isDefault: scala.Option[IsDefault] = scala.None,
+    isDefault: scala.Option[scala.Boolean] = scala.None,
     transforms: scala.Option[RuleTransformList] = scala.None
 )
 

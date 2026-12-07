@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to update the device status.
   */
 final case class UpdateDeviceStatusRequest(
-    accessToken: TokenModelType,
-    deviceKey: DeviceKeyType,
+    accessToken: java.lang.String,
+    deviceKey: java.lang.String,
     deviceRememberedStatus: scala.Option[DeviceRememberedStatusType] = scala.None
 )
 

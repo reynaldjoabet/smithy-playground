@@ -61,18 +61,14 @@ object EmulatorDemo {
 
     section("Secrets Manager: CreateSecret (ClientRequestToken filled in by @idempotencyToken)")
     val created = client.createSecret(
-      CreateSecretRequest(
-        NameType(name),
-        description = Some(example.secretsmanager.DescriptionType("demo")),
-        secretString = Some(SecretStringType("s3cr3t"))
-      )
+      CreateSecretRequest(name, description = Some("demo"), secretString = Some("s3cr3t"))
     )
     println(
       s"-> arn = ${created.arn.getOrElse("?")}, versionId = ${created.versionId.getOrElse("?")}"
     )
 
     section("Secrets Manager: GetSecretValue")
-    val value = client.getSecretValue(GetSecretValueRequest(SecretIdType(name)))
+    val value = client.getSecretValue(GetSecretValueRequest(name))
     println(s"-> secretString = ${value.secretString.getOrElse("?")}, createdDate = ${value.createdDate.getOrElse("?")}")
 
     section("Secrets Manager: ListSecrets (paginator)")
@@ -80,19 +76,16 @@ object EmulatorDemo {
       .listSecretsPaginator(ListSecretsRequest())
       .flatMap(_.secretList.getOrElse(Nil))
       .flatMap(_.name)
-      .map(_.value)
       .toList
     println(s"-> found = ${names.contains(name)} (${names.size} secrets listed)")
 
     section("Secrets Manager: DeleteSecret")
-    client.deleteSecret(
-      DeleteSecretRequest(SecretIdType(name), forceDeleteWithoutRecovery = Some(true))
-    ): Unit
+    client.deleteSecret(DeleteSecretRequest(name, forceDeleteWithoutRecovery = Some(true))): Unit
 
     section("Secrets Manager: GetSecretValue on the deleted secret (modelled error)")
     // AWS answers ResourceNotFoundException once a forced delete completes; the emulator answers
     // InvalidRequestException ("marked for deletion"). Both are modelled errors of GetSecretValue.
-    try client.getSecretValue(GetSecretValueRequest(SecretIdType(name))): Unit
+    try client.getSecretValue(GetSecretValueRequest(name)): Unit
     catch {
       case e: (example.secretsmanager.ResourceNotFoundException |
             example.secretsmanager.InvalidRequestException) =>
@@ -105,7 +98,7 @@ object EmulatorDemo {
   private def cognito(client: CognitoIdentityProviderClient): Unit = {
     section("Cognito: CreateUserPool")
     val poolId = client
-      .createUserPool(CreateUserPoolRequest(UserPoolNameType("scala-client-demo")))
+      .createUserPool(CreateUserPoolRequest("scala-client-demo"))
       .userPool
       .flatMap(_.id)
       .getOrElse(sys.error("no pool id"))
@@ -115,12 +108,8 @@ object EmulatorDemo {
     val user = client.adminCreateUser(
       AdminCreateUserRequest(
         poolId,
-        UsernameType("ada"),
-        userAttributes = Some(
-          List(
-            AttributeType(AttributeNameType("email"), Some(AttributeValueType("ada@example.com")))
-          )
-        ),
+        "ada",
+        userAttributes = Some(List(AttributeType("email", Some("ada@example.com")))),
         messageAction = Some(MessageActionType.SUPPRESS)
       )
     )
@@ -129,11 +118,7 @@ object EmulatorDemo {
     section("Cognito: AdminCreateUser again (modelled error)")
     try
       client.adminCreateUser(
-        AdminCreateUserRequest(
-          poolId,
-          UsernameType("ada"),
-          messageAction = Some(MessageActionType.SUPPRESS)
-        )
+        AdminCreateUserRequest(poolId, "ada", messageAction = Some(MessageActionType.SUPPRESS))
       ): Unit
     catch {
       case e: UsernameExistsException =>
@@ -142,7 +127,7 @@ object EmulatorDemo {
 
     section("Cognito: ListUserPools (paginator)")
     val pools = client
-      .listUserPoolsPaginator(ListUserPoolsRequest(maxResults = PoolQueryLimitType(10)))
+      .listUserPoolsPaginator(ListUserPoolsRequest(maxResults = 10))
       .flatMap(_.userPools.getOrElse(Nil))
       .flatMap(_.name)
       .toList
@@ -198,7 +183,7 @@ object EmulatorDemo {
   // -------------------------------------------------------------------------------------------- DynamoDB
 
   private def dynamodb(client: DynamoDBClient): Unit = {
-    val table = TableArn("scala-client-demo")
+    val table = "scala-client-demo"
 
     // A table left by an interrupted run is deleted first, without logging.
     WireLog.quietly {
@@ -214,10 +199,9 @@ object EmulatorDemo {
     section("DynamoDB: CreateTable")
     client.createTable(
       CreateTableInput(
-        attributeDefinitions =
-          Some(List(AttributeDefinition(KeySchemaAttributeName("pk"), ScalarAttributeType.S))),
+        attributeDefinitions = Some(List(AttributeDefinition("pk", ScalarAttributeType.S))),
         tableName = table,
-        keySchema = Some(List(KeySchemaElement(KeySchemaAttributeName("pk"), KeyType.HASH))),
+        keySchema = Some(List(KeySchemaElement("pk", KeyType.HASH))),
         billingMode = Some(BillingMode.PAY_PER_REQUEST)
       )
     ): Unit
@@ -237,22 +221,15 @@ object EmulatorDemo {
       PutItemInput(
         table,
         Map(
-          "pk"   -> AttributeValue.S(StringAttributeValue("item-1")),
-          "tags" -> AttributeValue.L(
-            List(
-              AttributeValue.S(StringAttributeValue("red")),
-              AttributeValue.N(NumberAttributeValue("42"))
-            )
-          ),
-          "meta" -> AttributeValue.M(Map("ok" -> AttributeValue.BOOL(BooleanAttributeValue(true))))
+          "pk"   -> AttributeValue.S("item-1"),
+          "tags" -> AttributeValue.L(List(AttributeValue.S("red"), AttributeValue.N("42"))),
+          "meta" -> AttributeValue.M(Map("ok" -> AttributeValue.BOOL(true)))
         )
       )
     ): Unit
 
     section("DynamoDB: GetItem")
-    val item = client
-      .getItem(GetItemInput(table, Map("pk" -> AttributeValue.S(StringAttributeValue("item-1")))))
-      .item
+    val item = client.getItem(GetItemInput(table, Map("pk" -> AttributeValue.S("item-1")))).item
     println(s"-> decoded: $item")
 
     section("DynamoDB: DeleteTable")
@@ -264,10 +241,7 @@ object EmulatorDemo {
     println(s"-> (waited for the table to go: $gone DescribeTable calls, not shown)")
 
     section("DynamoDB: GetItem on the deleted table (modelled error)")
-    try
-      client.getItem(
-        GetItemInput(table, Map("pk" -> AttributeValue.S(StringAttributeValue("item-1"))))
-      ): Unit
+    try client.getItem(GetItemInput(table, Map("pk" -> AttributeValue.S("item-1")))): Unit
     catch {
       case e: example.dynamodb.ResourceNotFoundException =>
         println(s"-> threw ${e.getClass.getSimpleName}: ${e.getMessage}")

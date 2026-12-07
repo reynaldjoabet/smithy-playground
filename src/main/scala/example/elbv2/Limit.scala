@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about an Elastic Load Balancing resource limit for your Amazon Web Services account.
   */
 final case class Limit(
-    name: scala.Option[Name] = scala.None,
-    max: scala.Option[Max] = scala.None
+    name: scala.Option[java.lang.String] = scala.None,
+    max: scala.Option[java.lang.String] = scala.None
 )
 
 object Limit {

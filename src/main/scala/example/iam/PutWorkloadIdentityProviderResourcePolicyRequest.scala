@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class PutWorkloadIdentityProviderResourcePolicyRequest(
-    workloadIdentityProviderArn: arnType,
-    policyDocument: policyDocumentType
+    workloadIdentityProviderArn: java.lang.String,
+    policyDocument: java.lang.String
 )
 
 object PutWorkloadIdentityProviderResourcePolicyRequest {

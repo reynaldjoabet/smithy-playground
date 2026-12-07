@@ -4,7 +4,7 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class PutResourcePolicyOutput(
-    revisionId: scala.Option[PolicyRevisionId] = scala.None
+    revisionId: scala.Option[java.lang.String] = scala.None
 )
 
 object PutResourcePolicyOutput {

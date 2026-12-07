@@ -7,17 +7,17 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful CreateWorkloadIdentityTemplate request.
   */
 final case class CreateWorkloadIdentityTemplateResponse(
-    name: WorkloadIdentityTemplateNameType,
-    templateId: idType,
-    description: scala.Option[WorkloadIdentityDescriptionType] = scala.None,
+    name: java.lang.String,
+    templateId: java.lang.String,
+    description: scala.Option[java.lang.String] = scala.None,
     resourceScope: WorkloadIdentityResourceScopeType,
-    arn: arnType,
-    workloadIdentityProviderArn: arnType,
-    pathPrefix: scala.Option[WorkloadIdentityPathPrefixType] = scala.None,
-    pathPattern: WorkloadIdentityTemplatePathPatternType,
-    attestationPolicy: scala.Option[policyDocumentType] = scala.None,
+    arn: java.lang.String,
+    workloadIdentityProviderArn: java.lang.String,
+    pathPrefix: scala.Option[java.lang.String] = scala.None,
+    pathPattern: java.lang.String,
+    attestationPolicy: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
-    createDate: dateType
+    createDate: java.time.Instant
 )
 
 object CreateWorkloadIdentityTemplateResponse {

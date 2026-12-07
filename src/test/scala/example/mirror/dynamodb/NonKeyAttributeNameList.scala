@@ -3,7 +3,7 @@ package example.mirror.dynamodb
 
 import smithy.scala.runtime as rt
 
-type NonKeyAttributeNameList = scala.collection.immutable.List[NonKeyAttributeName]
+type NonKeyAttributeNameList = scala.collection.immutable.List[java.lang.String]
 
 object NonKeyAttributeNameList {
 

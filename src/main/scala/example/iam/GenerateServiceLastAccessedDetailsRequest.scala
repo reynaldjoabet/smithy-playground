@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GenerateServiceLastAccessedDetailsRequest(
-    arn: arnType,
+    arn: java.lang.String,
     granularity: scala.Option[AccessAdvisorUsageGranularityType] = scala.None
 )
 

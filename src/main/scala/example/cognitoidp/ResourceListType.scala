@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type ResourceListType = scala.collection.immutable.List[ResourceServerIdentifierType]
+type ResourceListType = scala.collection.immutable.List[java.lang.String]
 
 object ResourceListType {
 

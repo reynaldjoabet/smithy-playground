@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Operation was rejected because there is an ongoing transaction for the item.
   */
 final case class TransactionConflictException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "TransactionConflictException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

@@ -7,14 +7,14 @@ import smithy.scala.runtime as rt
   * Represents the properties of a replica.
   */
 final case class ReplicaSettingsDescription(
-    regionName: RegionName,
+    regionName: java.lang.String,
     replicaStatus: scala.Option[ReplicaStatus] = scala.None,
     replicaBillingModeSummary: scala.Option[BillingModeSummary] = scala.None,
-    replicaProvisionedReadCapacityUnits: scala.Option[NonNegativeLongObject] = scala.None,
+    replicaProvisionedReadCapacityUnits: scala.Option[scala.Long] = scala.None,
     replicaProvisionedReadCapacityAutoScalingSettings: scala.Option[
       AutoScalingSettingsDescription
     ] = scala.None,
-    replicaProvisionedWriteCapacityUnits: scala.Option[NonNegativeLongObject] = scala.None,
+    replicaProvisionedWriteCapacityUnits: scala.Option[scala.Long] = scala.None,
     replicaProvisionedWriteCapacityAutoScalingSettings: scala.Option[
       AutoScalingSettingsDescription
     ] = scala.None,

@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   * (OTPs).
   */
 final case class EmailMfaConfigType(
-    message: scala.Option[EmailMfaMessageType] = scala.None,
-    subject: scala.Option[EmailMfaSubjectType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None,
+    subject: scala.Option[java.lang.String] = scala.None
 )
 
 object EmailMfaConfigType {

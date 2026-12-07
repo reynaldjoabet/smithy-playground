@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the properties of a local secondary index.
   */
 final case class LocalSecondaryIndexDescription(
-    indexName: scala.Option[IndexName] = scala.None,
+    indexName: scala.Option[java.lang.String] = scala.None,
     keySchema: scala.Option[KeySchema] = scala.None,
     projection: scala.Option[Projection] = scala.None,
     indexSizeBytes: scala.Option[scala.Long] = scala.None,

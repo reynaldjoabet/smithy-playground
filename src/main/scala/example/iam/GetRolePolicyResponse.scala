@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetRolePolicy request.
   */
 final case class GetRolePolicyResponse(
-    roleName: roleNameType,
-    policyName: policyNameType,
-    policyDocument: policyDocumentType
+    roleName: java.lang.String,
+    policyName: java.lang.String,
+    policyDocument: java.lang.String
 )
 
 object GetRolePolicyResponse {

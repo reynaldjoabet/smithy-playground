@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified ExportTime is outside of the point in time recovery window.
   */
 final case class InvalidExportTimeException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "InvalidExportTimeException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

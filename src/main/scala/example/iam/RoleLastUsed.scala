@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains information about the last time that an IAM role was used.
   */
 final case class RoleLastUsed(
-    lastUsedDate: scala.Option[dateType] = scala.None,
+    lastUsedDate: scala.Option[java.time.Instant] = scala.None,
     region: scala.Option[java.lang.String] = scala.None
 )
 

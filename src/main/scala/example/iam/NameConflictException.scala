@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * account.
   */
 final case class NameConflictException(
-    message: scala.Option[nameConflictMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "NameConflictException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

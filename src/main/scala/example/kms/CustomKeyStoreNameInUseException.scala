@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * another custom key store in the account.
   */
 final case class CustomKeyStoreNameInUseException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "CustomKeyStoreNameInUseException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

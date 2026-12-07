@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListResourceServersResponse(
     resourceServers: ResourceServersListType,
-    nextToken: scala.Option[PaginationKeyType] = scala.None
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListResourceServersResponse {

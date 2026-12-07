@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class ResetServiceSpecificCredentialRequest(
-    userName: scala.Option[userNameType] = scala.None,
-    serviceSpecificCredentialId: serviceSpecificCredentialId
+    userName: scala.Option[java.lang.String] = scala.None,
+    serviceSpecificCredentialId: java.lang.String
 )
 
 object ResetServiceSpecificCredentialRequest {

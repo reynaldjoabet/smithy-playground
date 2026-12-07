@@ -4,8 +4,8 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class DescribeContributorInsightsInput(
-    tableName: TableArn,
-    indexName: scala.Option[IndexName] = scala.None
+    tableName: java.lang.String,
+    indexName: scala.Option[java.lang.String] = scala.None
 )
 
 object DescribeContributorInsightsInput {

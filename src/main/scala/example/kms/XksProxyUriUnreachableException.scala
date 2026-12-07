@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * KMS was unable to reach the specified XksProxyUriPath.
   */
 final case class XksProxyUriUnreachableException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyUriUnreachableException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

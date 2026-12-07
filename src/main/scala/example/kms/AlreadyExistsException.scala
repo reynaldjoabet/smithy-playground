@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because it attempted to create a resource that already exists.
   */
 final case class AlreadyExistsException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "AlreadyExistsException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

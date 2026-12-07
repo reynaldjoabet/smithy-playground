@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request failed because it would exceed one of the Secrets Manager quotas.
   */
 final case class LimitExceededException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.secretsmanager", "LimitExceededException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

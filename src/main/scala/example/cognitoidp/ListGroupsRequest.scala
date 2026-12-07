@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class ListGroupsRequest(
-    userPoolId: UserPoolIdType,
-    limit: scala.Option[QueryLimitType] = scala.None,
-    nextToken: scala.Option[PaginationKey] = scala.None
+    userPoolId: java.lang.String,
+    limit: scala.Option[scala.Int] = scala.None,
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListGroupsRequest {

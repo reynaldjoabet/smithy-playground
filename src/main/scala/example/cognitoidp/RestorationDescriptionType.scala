@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * A summary of a point-in-time recovery of a user pool.
   */
 final case class RestorationDescriptionType(
-    restoreId: scala.Option[RestoreIdType] = scala.None,
+    restoreId: scala.Option[java.lang.String] = scala.None,
     restoreStatus: scala.Option[RestoreStatusType] = scala.None,
-    restoreTimestamp: scala.Option[DateType] = scala.None
+    restoreTimestamp: scala.Option[java.time.Instant] = scala.None
 )
 
 object RestorationDescriptionType {

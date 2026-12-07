@@ -4,11 +4,11 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class ModifyRuleInput(
-    ruleArn: scala.Option[RuleArn] = scala.None,
+    ruleArn: scala.Option[java.lang.String] = scala.None,
     conditions: scala.Option[RuleConditionList] = scala.None,
     actions: scala.Option[Actions] = scala.None,
     transforms: scala.Option[RuleTransformList] = scala.None,
-    resetTransforms: scala.Option[ResetTransforms] = scala.None
+    resetTransforms: scala.Option[scala.Boolean] = scala.None
 )
 
 object ModifyRuleInput {

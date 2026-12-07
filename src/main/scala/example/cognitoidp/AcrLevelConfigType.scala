@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * pool.
   */
 final case class AcrLevelConfigType(
-    acrValue: AcrValueType
+    acrValue: java.lang.String
 )
 
 object AcrLevelConfigType {

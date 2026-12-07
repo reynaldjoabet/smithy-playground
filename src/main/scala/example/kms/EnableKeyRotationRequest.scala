@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class EnableKeyRotationRequest(
-    keyId: KeyIdType,
-    rotationPeriodInDays: scala.Option[RotationPeriodInDaysType] = scala.None
+    keyId: java.lang.String,
+    rotationPeriodInDays: scala.Option[scala.Int] = scala.None
 )
 
 object EnableKeyRotationRequest {

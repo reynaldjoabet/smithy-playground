@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Contains the list of SAML providers for this account.
   */
 final case class SAMLProviderListEntry(
-    arn: scala.Option[arnType] = scala.None,
-    validUntil: scala.Option[dateType] = scala.None,
-    createDate: scala.Option[dateType] = scala.None,
+    arn: scala.Option[java.lang.String] = scala.None,
+    validUntil: scala.Option[java.time.Instant] = scala.None,
+    createDate: scala.Option[java.time.Instant] = scala.None,
     isTrustedIdentityPropagationEnabled: scala.Boolean = false
 )
 

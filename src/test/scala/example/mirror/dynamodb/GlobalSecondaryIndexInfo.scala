@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the properties of a global secondary index for the table when the backup was created.
   */
 final case class GlobalSecondaryIndexInfo(
-    indexName: scala.Option[IndexName] = scala.None,
+    indexName: scala.Option[java.lang.String] = scala.None,
     keySchema: scala.Option[KeySchema] = scala.None,
     projection: scala.Option[Projection] = scala.None,
     provisionedThroughput: scala.Option[ProvisionedThroughput] = scala.None,

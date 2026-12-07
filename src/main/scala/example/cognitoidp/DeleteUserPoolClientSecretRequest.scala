@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * The request to delete a specific client secret from a user pool app client.
   */
 final case class DeleteUserPoolClientSecretRequest(
-    userPoolId: UserPoolIdType,
-    clientId: ClientIdType,
-    clientSecretId: ClientSecretIdType
+    userPoolId: java.lang.String,
+    clientId: java.lang.String,
+    clientSecretId: java.lang.String
 )
 
 object DeleteUserPoolClientSecretRequest {

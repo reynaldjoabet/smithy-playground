@@ -7,14 +7,14 @@ import smithy.scala.runtime as rt
   * Contains additional details about a service-specific credential.
   */
 final case class ServiceSpecificCredentialMetadata(
-    userName: userNameType,
+    userName: java.lang.String,
     status: statusType,
-    serviceUserName: serviceUserName = serviceUserName(""),
-    serviceCredentialAlias: scala.Option[serviceCredentialAlias] = scala.None,
-    createDate: dateType,
-    expirationDate: scala.Option[dateType] = scala.None,
-    serviceSpecificCredentialId: serviceSpecificCredentialId,
-    serviceName: serviceName
+    serviceUserName: java.lang.String = "",
+    serviceCredentialAlias: scala.Option[java.lang.String] = scala.None,
+    createDate: java.time.Instant,
+    expirationDate: scala.Option[java.time.Instant] = scala.None,
+    serviceSpecificCredentialId: java.lang.String,
+    serviceName: java.lang.String
 )
 
 object ServiceSpecificCredentialMetadata {

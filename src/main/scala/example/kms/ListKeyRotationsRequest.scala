@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ListKeyRotationsRequest(
-    keyId: KeyIdType,
+    keyId: java.lang.String,
     includeKeyMaterial: scala.Option[IncludeKeyMaterial] = scala.None,
-    limit: scala.Option[LimitType] = scala.None,
-    marker: scala.Option[MarkerType] = scala.None
+    limit: scala.Option[scala.Int] = scala.None,
+    marker: scala.Option[java.lang.String] = scala.None
 )
 
 object ListKeyRotationsRequest {

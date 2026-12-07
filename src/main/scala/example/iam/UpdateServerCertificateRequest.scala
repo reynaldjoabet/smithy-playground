@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateServerCertificateRequest(
-    serverCertificateName: serverCertificateNameType,
-    newPath: scala.Option[pathType] = scala.None,
-    newServerCertificateName: scala.Option[serverCertificateNameType] = scala.None
+    serverCertificateName: java.lang.String,
+    newPath: scala.Option[java.lang.String] = scala.None,
+    newServerCertificateName: scala.Option[java.lang.String] = scala.None
 )
 
 object UpdateServerCertificateRequest {

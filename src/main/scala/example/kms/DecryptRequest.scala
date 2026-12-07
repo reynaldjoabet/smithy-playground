@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class DecryptRequest(
-    ciphertextBlob: scala.Option[CiphertextType] = scala.None,
+    ciphertextBlob: scala.Option[rt.Blob] = scala.None,
     encryptionContext: scala.Option[EncryptionContextType] = scala.None,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
-    keyId: scala.Option[KeyIdType] = scala.None,
+    keyId: scala.Option[java.lang.String] = scala.None,
     encryptionAlgorithm: scala.Option[EncryptionAlgorithmSpec] = scala.None,
     recipient: scala.Option[RecipientInfo] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None,

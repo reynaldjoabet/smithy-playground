@@ -11,7 +11,7 @@ final case class HeadersEvent(
     longHeader: scala.Option[scala.Long] = scala.None,
     blobHeader: scala.Option[rt.Blob] = scala.None,
     stringHeader: scala.Option[java.lang.String] = scala.None,
-    timestampHeader: scala.Option[DateTime] = scala.None
+    timestampHeader: scala.Option[java.time.Instant] = scala.None
 )
 
 object HeadersEvent {

@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type ActionNameListType = scala.collection.immutable.List[ActionNameType]
+type ActionNameListType = scala.collection.immutable.List[java.lang.String]
 
 object ActionNameListType {
 

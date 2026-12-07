@@ -8,22 +8,21 @@ import smithy.scala.runtime as rt
   * (OIDC) to authenticate users.
   */
 final case class AuthenticateOidcActionConfig(
-    issuer: scala.Option[AuthenticateOidcActionIssuer] = scala.None,
-    authorizationEndpoint: scala.Option[AuthenticateOidcActionAuthorizationEndpoint] = scala.None,
-    tokenEndpoint: scala.Option[AuthenticateOidcActionTokenEndpoint] = scala.None,
-    userInfoEndpoint: scala.Option[AuthenticateOidcActionUserInfoEndpoint] = scala.None,
-    clientId: scala.Option[AuthenticateOidcActionClientId] = scala.None,
-    clientSecret: scala.Option[AuthenticateOidcActionClientSecret] = scala.None,
-    sessionCookieName: scala.Option[AuthenticateOidcActionSessionCookieName] = scala.None,
-    scope: scala.Option[AuthenticateOidcActionScope] = scala.None,
-    sessionTimeout: scala.Option[AuthenticateOidcActionSessionTimeout] = scala.None,
+    issuer: scala.Option[java.lang.String] = scala.None,
+    authorizationEndpoint: scala.Option[java.lang.String] = scala.None,
+    tokenEndpoint: scala.Option[java.lang.String] = scala.None,
+    userInfoEndpoint: scala.Option[java.lang.String] = scala.None,
+    clientId: scala.Option[java.lang.String] = scala.None,
+    clientSecret: scala.Option[java.lang.String] = scala.None,
+    sessionCookieName: scala.Option[java.lang.String] = scala.None,
+    scope: scala.Option[java.lang.String] = scala.None,
+    sessionTimeout: scala.Option[scala.Long] = scala.None,
     authenticationRequestExtraParams: scala.Option[
       AuthenticateOidcActionAuthenticationRequestExtraParams
     ] = scala.None,
     onUnauthenticatedRequest: scala.Option[AuthenticateOidcActionConditionalBehaviorEnum] =
       scala.None,
-    useExistingClientSecret: scala.Option[AuthenticateOidcActionUseExistingClientSecret] =
-      scala.None
+    useExistingClientSecret: scala.Option[scala.Boolean] = scala.None
 )
 
 object AuthenticateOidcActionConfig {

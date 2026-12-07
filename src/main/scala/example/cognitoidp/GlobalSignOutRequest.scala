@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the request to sign out all devices.
   */
 final case class GlobalSignOutRequest(
-    accessToken: TokenModelType
+    accessToken: java.lang.String
 )
 
 object GlobalSignOutRequest {

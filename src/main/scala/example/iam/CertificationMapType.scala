@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type CertificationMapType = scala.collection.immutable.Map[java.lang.String, CertificationValueType]
+type CertificationMapType = scala.collection.immutable.Map[java.lang.String, java.lang.String]
 
 object CertificationMapType {
 

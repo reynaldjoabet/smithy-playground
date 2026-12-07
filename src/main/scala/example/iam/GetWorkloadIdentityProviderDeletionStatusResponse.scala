@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetWorkloadIdentityProviderDeletionStatus request.
   */
 final case class GetWorkloadIdentityProviderDeletionStatusResponse(
-    workloadIdentityProviderArn: arnType,
+    workloadIdentityProviderArn: java.lang.String,
     status: DeletionTaskStatusType
 )
 

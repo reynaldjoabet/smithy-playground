@@ -1252,11 +1252,11 @@ trait IAMClient {
     rt.Paginator.pages[
       GetAccountAuthorizationDetailsRequest,
       GetAccountAuthorizationDetailsResponse,
-      markerType
+      java.lang.String
     ](
       input,
       in => getAccountAuthorizationDetails(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1264,10 +1264,10 @@ trait IAMClient {
     * Returns a list of IAM users that are in the specified IAM group.
     */
   def getGroupPaginator(input: GetGroupRequest): scala.collection.Iterator[GetGroupResponse] =
-    rt.Paginator.pages[GetGroupRequest, GetGroupResponse, markerType](
+    rt.Paginator.pages[GetGroupRequest, GetGroupResponse, java.lang.String](
       input,
       in => getGroup(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1277,10 +1277,10 @@ trait IAMClient {
   def listAccessKeysPaginator(
       input: ListAccessKeysRequest
   ): scala.collection.Iterator[ListAccessKeysResponse] =
-    rt.Paginator.pages[ListAccessKeysRequest, ListAccessKeysResponse, markerType](
+    rt.Paginator.pages[ListAccessKeysRequest, ListAccessKeysResponse, java.lang.String](
       input,
       in => listAccessKeys(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1291,10 +1291,10 @@ trait IAMClient {
   def listAccountAliasesPaginator(
       input: ListAccountAliasesRequest
   ): scala.collection.Iterator[ListAccountAliasesResponse] =
-    rt.Paginator.pages[ListAccountAliasesRequest, ListAccountAliasesResponse, markerType](
+    rt.Paginator.pages[ListAccountAliasesRequest, ListAccountAliasesResponse, java.lang.String](
       input,
       in => listAccountAliases(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1305,10 +1305,10 @@ trait IAMClient {
       input: ListAttachedGroupPoliciesRequest
   ): scala.collection.Iterator[ListAttachedGroupPoliciesResponse] =
     rt.Paginator
-      .pages[ListAttachedGroupPoliciesRequest, ListAttachedGroupPoliciesResponse, markerType](
+      .pages[ListAttachedGroupPoliciesRequest, ListAttachedGroupPoliciesResponse, java.lang.String](
         input,
         in => listAttachedGroupPolicies(in),
-        out => out.marker.map(t => markerType(t.value)),
+        out => out.marker,
         (in, t) => in.copy(marker = scala.Some(t))
       )
 
@@ -1319,10 +1319,10 @@ trait IAMClient {
       input: ListAttachedRolePoliciesRequest
   ): scala.collection.Iterator[ListAttachedRolePoliciesResponse] =
     rt.Paginator
-      .pages[ListAttachedRolePoliciesRequest, ListAttachedRolePoliciesResponse, markerType](
+      .pages[ListAttachedRolePoliciesRequest, ListAttachedRolePoliciesResponse, java.lang.String](
         input,
         in => listAttachedRolePolicies(in),
-        out => out.marker.map(t => markerType(t.value)),
+        out => out.marker,
         (in, t) => in.copy(marker = scala.Some(t))
       )
 
@@ -1333,10 +1333,10 @@ trait IAMClient {
       input: ListAttachedUserPoliciesRequest
   ): scala.collection.Iterator[ListAttachedUserPoliciesResponse] =
     rt.Paginator
-      .pages[ListAttachedUserPoliciesRequest, ListAttachedUserPoliciesResponse, markerType](
+      .pages[ListAttachedUserPoliciesRequest, ListAttachedUserPoliciesResponse, java.lang.String](
         input,
         in => listAttachedUserPolicies(in),
-        out => out.marker.map(t => markerType(t.value)),
+        out => out.marker,
         (in, t) => in.copy(marker = scala.Some(t))
       )
 
@@ -1346,12 +1346,13 @@ trait IAMClient {
   def listEntitiesForPolicyPaginator(
       input: ListEntitiesForPolicyRequest
   ): scala.collection.Iterator[ListEntitiesForPolicyResponse] =
-    rt.Paginator.pages[ListEntitiesForPolicyRequest, ListEntitiesForPolicyResponse, markerType](
-      input,
-      in => listEntitiesForPolicy(in),
-      out => out.marker.map(t => markerType(t.value)),
-      (in, t) => in.copy(marker = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[ListEntitiesForPolicyRequest, ListEntitiesForPolicyResponse, java.lang.String](
+        input,
+        in => listEntitiesForPolicy(in),
+        out => out.marker,
+        (in, t) => in.copy(marker = scala.Some(t))
+      )
 
   /**
     * Lists the names of the inline policies that are embedded in the specified IAM group.
@@ -1359,10 +1360,10 @@ trait IAMClient {
   def listGroupPoliciesPaginator(
       input: ListGroupPoliciesRequest
   ): scala.collection.Iterator[ListGroupPoliciesResponse] =
-    rt.Paginator.pages[ListGroupPoliciesRequest, ListGroupPoliciesResponse, markerType](
+    rt.Paginator.pages[ListGroupPoliciesRequest, ListGroupPoliciesResponse, java.lang.String](
       input,
       in => listGroupPolicies(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1370,10 +1371,10 @@ trait IAMClient {
     * Lists the IAM groups that have the specified path prefix.
     */
   def listGroupsPaginator(input: ListGroupsRequest): scala.collection.Iterator[ListGroupsResponse] =
-    rt.Paginator.pages[ListGroupsRequest, ListGroupsResponse, markerType](
+    rt.Paginator.pages[ListGroupsRequest, ListGroupsResponse, java.lang.String](
       input,
       in => listGroups(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1383,10 +1384,10 @@ trait IAMClient {
   def listGroupsForUserPaginator(
       input: ListGroupsForUserRequest
   ): scala.collection.Iterator[ListGroupsForUserResponse] =
-    rt.Paginator.pages[ListGroupsForUserRequest, ListGroupsForUserResponse, markerType](
+    rt.Paginator.pages[ListGroupsForUserRequest, ListGroupsForUserResponse, java.lang.String](
       input,
       in => listGroupsForUser(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1396,12 +1397,13 @@ trait IAMClient {
   def listInstanceProfileTagsPaginator(
       input: ListInstanceProfileTagsRequest
   ): scala.collection.Iterator[ListInstanceProfileTagsResponse] =
-    rt.Paginator.pages[ListInstanceProfileTagsRequest, ListInstanceProfileTagsResponse, markerType](
-      input,
-      in => listInstanceProfileTags(in),
-      out => out.marker.map(t => markerType(t.value)),
-      (in, t) => in.copy(marker = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[ListInstanceProfileTagsRequest, ListInstanceProfileTagsResponse, java.lang.String](
+        input,
+        in => listInstanceProfileTags(in),
+        out => out.marker,
+        (in, t) => in.copy(marker = scala.Some(t))
+      )
 
   /**
     * Lists the instance profiles that have the specified path prefix.
@@ -1409,10 +1411,10 @@ trait IAMClient {
   def listInstanceProfilesPaginator(
       input: ListInstanceProfilesRequest
   ): scala.collection.Iterator[ListInstanceProfilesResponse] =
-    rt.Paginator.pages[ListInstanceProfilesRequest, ListInstanceProfilesResponse, markerType](
+    rt.Paginator.pages[ListInstanceProfilesRequest, ListInstanceProfilesResponse, java.lang.String](
       input,
       in => listInstanceProfiles(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1422,13 +1424,16 @@ trait IAMClient {
   def listInstanceProfilesForRolePaginator(
       input: ListInstanceProfilesForRoleRequest
   ): scala.collection.Iterator[ListInstanceProfilesForRoleResponse] =
-    rt.Paginator
-      .pages[ListInstanceProfilesForRoleRequest, ListInstanceProfilesForRoleResponse, markerType](
-        input,
-        in => listInstanceProfilesForRole(in),
-        out => out.marker.map(t => markerType(t.value)),
-        (in, t) => in.copy(marker = scala.Some(t))
-      )
+    rt.Paginator.pages[
+      ListInstanceProfilesForRoleRequest,
+      ListInstanceProfilesForRoleResponse,
+      java.lang.String
+    ](
+      input,
+      in => listInstanceProfilesForRole(in),
+      out => out.marker,
+      (in, t) => in.copy(marker = scala.Some(t))
+    )
 
   /**
     * Lists the tags that are attached to the specified IAM virtual multi-factor authentication
@@ -1437,10 +1442,10 @@ trait IAMClient {
   def listMFADeviceTagsPaginator(
       input: ListMFADeviceTagsRequest
   ): scala.collection.Iterator[ListMFADeviceTagsResponse] =
-    rt.Paginator.pages[ListMFADeviceTagsRequest, ListMFADeviceTagsResponse, markerType](
+    rt.Paginator.pages[ListMFADeviceTagsRequest, ListMFADeviceTagsResponse, java.lang.String](
       input,
       in => listMFADeviceTags(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1450,10 +1455,10 @@ trait IAMClient {
   def listMFADevicesPaginator(
       input: ListMFADevicesRequest
   ): scala.collection.Iterator[ListMFADevicesResponse] =
-    rt.Paginator.pages[ListMFADevicesRequest, ListMFADevicesResponse, markerType](
+    rt.Paginator.pages[ListMFADevicesRequest, ListMFADevicesResponse, java.lang.String](
       input,
       in => listMFADevices(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1467,11 +1472,11 @@ trait IAMClient {
     rt.Paginator.pages[
       ListOpenIDConnectProviderTagsRequest,
       ListOpenIDConnectProviderTagsResponse,
-      markerType
+      java.lang.String
     ](
       input,
       in => listOpenIDConnectProviderTags(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1483,10 +1488,10 @@ trait IAMClient {
   def listPoliciesPaginator(
       input: ListPoliciesRequest
   ): scala.collection.Iterator[ListPoliciesResponse] =
-    rt.Paginator.pages[ListPoliciesRequest, ListPoliciesResponse, markerType](
+    rt.Paginator.pages[ListPoliciesRequest, ListPoliciesResponse, java.lang.String](
       input,
       in => listPolicies(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1496,10 +1501,10 @@ trait IAMClient {
   def listPolicyTagsPaginator(
       input: ListPolicyTagsRequest
   ): scala.collection.Iterator[ListPolicyTagsResponse] =
-    rt.Paginator.pages[ListPolicyTagsRequest, ListPolicyTagsResponse, markerType](
+    rt.Paginator.pages[ListPolicyTagsRequest, ListPolicyTagsResponse, java.lang.String](
       input,
       in => listPolicyTags(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1510,10 +1515,10 @@ trait IAMClient {
   def listPolicyVersionsPaginator(
       input: ListPolicyVersionsRequest
   ): scala.collection.Iterator[ListPolicyVersionsResponse] =
-    rt.Paginator.pages[ListPolicyVersionsRequest, ListPolicyVersionsResponse, markerType](
+    rt.Paginator.pages[ListPolicyVersionsRequest, ListPolicyVersionsResponse, java.lang.String](
       input,
       in => listPolicyVersions(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1523,10 +1528,10 @@ trait IAMClient {
   def listRolePoliciesPaginator(
       input: ListRolePoliciesRequest
   ): scala.collection.Iterator[ListRolePoliciesResponse] =
-    rt.Paginator.pages[ListRolePoliciesRequest, ListRolePoliciesResponse, markerType](
+    rt.Paginator.pages[ListRolePoliciesRequest, ListRolePoliciesResponse, java.lang.String](
       input,
       in => listRolePolicies(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1536,10 +1541,10 @@ trait IAMClient {
   def listRoleTagsPaginator(
       input: ListRoleTagsRequest
   ): scala.collection.Iterator[ListRoleTagsResponse] =
-    rt.Paginator.pages[ListRoleTagsRequest, ListRoleTagsResponse, markerType](
+    rt.Paginator.pages[ListRoleTagsRequest, ListRoleTagsResponse, java.lang.String](
       input,
       in => listRoleTags(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1547,10 +1552,10 @@ trait IAMClient {
     * Lists the IAM roles that have the specified path prefix.
     */
   def listRolesPaginator(input: ListRolesRequest): scala.collection.Iterator[ListRolesResponse] =
-    rt.Paginator.pages[ListRolesRequest, ListRolesResponse, markerType](
+    rt.Paginator.pages[ListRolesRequest, ListRolesResponse, java.lang.String](
       input,
       in => listRoles(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1561,10 +1566,10 @@ trait IAMClient {
   def listSAMLProviderTagsPaginator(
       input: ListSAMLProviderTagsRequest
   ): scala.collection.Iterator[ListSAMLProviderTagsResponse] =
-    rt.Paginator.pages[ListSAMLProviderTagsRequest, ListSAMLProviderTagsResponse, markerType](
+    rt.Paginator.pages[ListSAMLProviderTagsRequest, ListSAMLProviderTagsResponse, java.lang.String](
       input,
       in => listSAMLProviderTags(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1574,10 +1579,10 @@ trait IAMClient {
   def listSSHPublicKeysPaginator(
       input: ListSSHPublicKeysRequest
   ): scala.collection.Iterator[ListSSHPublicKeysResponse] =
-    rt.Paginator.pages[ListSSHPublicKeysRequest, ListSSHPublicKeysResponse, markerType](
+    rt.Paginator.pages[ListSSHPublicKeysRequest, ListSSHPublicKeysResponse, java.lang.String](
       input,
       in => listSSHPublicKeys(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1588,10 +1593,10 @@ trait IAMClient {
       input: ListServerCertificateTagsRequest
   ): scala.collection.Iterator[ListServerCertificateTagsResponse] =
     rt.Paginator
-      .pages[ListServerCertificateTagsRequest, ListServerCertificateTagsResponse, markerType](
+      .pages[ListServerCertificateTagsRequest, ListServerCertificateTagsResponse, java.lang.String](
         input,
         in => listServerCertificateTags(in),
-        out => out.marker.map(t => markerType(t.value)),
+        out => out.marker,
         (in, t) => in.copy(marker = scala.Some(t))
       )
 
@@ -1601,12 +1606,13 @@ trait IAMClient {
   def listServerCertificatesPaginator(
       input: ListServerCertificatesRequest
   ): scala.collection.Iterator[ListServerCertificatesResponse] =
-    rt.Paginator.pages[ListServerCertificatesRequest, ListServerCertificatesResponse, markerType](
-      input,
-      in => listServerCertificates(in),
-      out => out.marker.map(t => markerType(t.value)),
-      (in, t) => in.copy(marker = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[ListServerCertificatesRequest, ListServerCertificatesResponse, java.lang.String](
+        input,
+        in => listServerCertificates(in),
+        out => out.marker,
+        (in, t) => in.copy(marker = scala.Some(t))
+      )
 
   /**
     * Returns information about the signing certificates associated with the specified IAM user.
@@ -1614,12 +1620,13 @@ trait IAMClient {
   def listSigningCertificatesPaginator(
       input: ListSigningCertificatesRequest
   ): scala.collection.Iterator[ListSigningCertificatesResponse] =
-    rt.Paginator.pages[ListSigningCertificatesRequest, ListSigningCertificatesResponse, markerType](
-      input,
-      in => listSigningCertificates(in),
-      out => out.marker.map(t => markerType(t.value)),
-      (in, t) => in.copy(marker = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[ListSigningCertificatesRequest, ListSigningCertificatesResponse, java.lang.String](
+        input,
+        in => listSigningCertificates(in),
+        out => out.marker,
+        (in, t) => in.copy(marker = scala.Some(t))
+      )
 
   /**
     * Lists the names of the inline policies embedded in the specified IAM user.
@@ -1627,10 +1634,10 @@ trait IAMClient {
   def listUserPoliciesPaginator(
       input: ListUserPoliciesRequest
   ): scala.collection.Iterator[ListUserPoliciesResponse] =
-    rt.Paginator.pages[ListUserPoliciesRequest, ListUserPoliciesResponse, markerType](
+    rt.Paginator.pages[ListUserPoliciesRequest, ListUserPoliciesResponse, java.lang.String](
       input,
       in => listUserPolicies(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1640,10 +1647,10 @@ trait IAMClient {
   def listUserTagsPaginator(
       input: ListUserTagsRequest
   ): scala.collection.Iterator[ListUserTagsResponse] =
-    rt.Paginator.pages[ListUserTagsRequest, ListUserTagsResponse, markerType](
+    rt.Paginator.pages[ListUserTagsRequest, ListUserTagsResponse, java.lang.String](
       input,
       in => listUserTags(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1651,10 +1658,10 @@ trait IAMClient {
     * Lists the IAM users that have the specified path prefix.
     */
   def listUsersPaginator(input: ListUsersRequest): scala.collection.Iterator[ListUsersResponse] =
-    rt.Paginator.pages[ListUsersRequest, ListUsersResponse, markerType](
+    rt.Paginator.pages[ListUsersRequest, ListUsersResponse, java.lang.String](
       input,
       in => listUsers(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1664,12 +1671,13 @@ trait IAMClient {
   def listVirtualMFADevicesPaginator(
       input: ListVirtualMFADevicesRequest
   ): scala.collection.Iterator[ListVirtualMFADevicesResponse] =
-    rt.Paginator.pages[ListVirtualMFADevicesRequest, ListVirtualMFADevicesResponse, markerType](
-      input,
-      in => listVirtualMFADevices(in),
-      out => out.marker.map(t => markerType(t.value)),
-      (in, t) => in.copy(marker = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[ListVirtualMFADevicesRequest, ListVirtualMFADevicesResponse, java.lang.String](
+        input,
+        in => listVirtualMFADevices(in),
+        out => out.marker,
+        (in, t) => in.copy(marker = scala.Some(t))
+      )
 
   /**
     * Lists every outbound signer of a workload identity provider: X.509 and JWT, in every status,
@@ -1681,11 +1689,11 @@ trait IAMClient {
     rt.Paginator.pages[
       ListWorkloadIdentityProviderOutboundSignersRequest,
       ListWorkloadIdentityProviderOutboundSignersResponse,
-      markerType
+      java.lang.String
     ](
       input,
       in => listWorkloadIdentityProviderOutboundSigners(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1698,11 +1706,11 @@ trait IAMClient {
     rt.Paginator.pages[
       ListWorkloadIdentityProviderTagsRequest,
       ListWorkloadIdentityProviderTagsResponse,
-      markerType
+      java.lang.String
     ](
       input,
       in => listWorkloadIdentityProviderTags(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1715,11 +1723,11 @@ trait IAMClient {
     rt.Paginator.pages[
       ListWorkloadIdentityProvidersRequest,
       ListWorkloadIdentityProvidersResponse,
-      markerType
+      java.lang.String
     ](
       input,
       in => listWorkloadIdentityProviders(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1732,11 +1740,11 @@ trait IAMClient {
     rt.Paginator.pages[
       ListWorkloadIdentityTemplateTagsRequest,
       ListWorkloadIdentityTemplateTagsResponse,
-      markerType
+      java.lang.String
     ](
       input,
       in => listWorkloadIdentityTemplateTags(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1749,11 +1757,11 @@ trait IAMClient {
     rt.Paginator.pages[
       ListWorkloadIdentityTemplatesRequest,
       ListWorkloadIdentityTemplatesResponse,
-      markerType
+      java.lang.String
     ](
       input,
       in => listWorkloadIdentityTemplates(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1765,10 +1773,10 @@ trait IAMClient {
   def simulateCustomPolicyPaginator(
       input: SimulateCustomPolicyRequest
   ): scala.collection.Iterator[SimulatePolicyResponse] =
-    rt.Paginator.pages[SimulateCustomPolicyRequest, SimulatePolicyResponse, markerType](
+    rt.Paginator.pages[SimulateCustomPolicyRequest, SimulatePolicyResponse, java.lang.String](
       input,
       in => simulateCustomPolicy(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 
@@ -1779,10 +1787,10 @@ trait IAMClient {
   def simulatePrincipalPolicyPaginator(
       input: SimulatePrincipalPolicyRequest
   ): scala.collection.Iterator[SimulatePolicyResponse] =
-    rt.Paginator.pages[SimulatePrincipalPolicyRequest, SimulatePolicyResponse, markerType](
+    rt.Paginator.pages[SimulatePrincipalPolicyRequest, SimulatePolicyResponse, java.lang.String](
       input,
       in => simulatePrincipalPolicy(in),
-      out => out.marker.map(t => markerType(t.value)),
+      out => out.marker,
       (in, t) => in.copy(marker = scala.Some(t))
     )
 

@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ExecuteTransactionInput(
     transactStatements: ParameterizedStatements,
-    clientRequestToken: scala.Option[ClientRequestToken] = scala.None,
+    clientRequestToken: scala.Option[java.lang.String] = scala.None,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None
 )
 

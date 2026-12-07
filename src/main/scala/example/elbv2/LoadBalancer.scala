@@ -7,22 +7,21 @@ import smithy.scala.runtime as rt
   * Information about a load balancer.
   */
 final case class LoadBalancer(
-    loadBalancerArn: scala.Option[LoadBalancerArn] = scala.None,
-    dnsName: scala.Option[DNSName] = scala.None,
-    canonicalHostedZoneId: scala.Option[CanonicalHostedZoneId] = scala.None,
-    createdTime: scala.Option[CreatedTime] = scala.None,
-    loadBalancerName: scala.Option[LoadBalancerName] = scala.None,
+    loadBalancerArn: scala.Option[java.lang.String] = scala.None,
+    dnsName: scala.Option[java.lang.String] = scala.None,
+    canonicalHostedZoneId: scala.Option[java.lang.String] = scala.None,
+    createdTime: scala.Option[java.time.Instant] = scala.None,
+    loadBalancerName: scala.Option[java.lang.String] = scala.None,
     scheme: scala.Option[LoadBalancerSchemeEnum] = scala.None,
-    vpcId: scala.Option[VpcId] = scala.None,
+    vpcId: scala.Option[java.lang.String] = scala.None,
     state: scala.Option[LoadBalancerState] = scala.None,
     `type`: scala.Option[LoadBalancerTypeEnum] = scala.None,
     availabilityZones: scala.Option[AvailabilityZones] = scala.None,
     securityGroups: scala.Option[SecurityGroups] = scala.None,
     ipAddressType: scala.Option[IpAddressType] = scala.None,
-    customerOwnedIpv4Pool: scala.Option[CustomerOwnedIpv4Pool] = scala.None,
-    enforceSecurityGroupInboundRulesOnPrivateLinkTraffic: scala.Option[
-      EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic
-    ] = scala.None,
+    customerOwnedIpv4Pool: scala.Option[java.lang.String] = scala.None,
+    enforceSecurityGroupInboundRulesOnPrivateLinkTraffic: scala.Option[java.lang.String] =
+      scala.None,
     enablePrefixForIpv6SourceNat: scala.Option[EnablePrefixForIpv6SourceNatEnum] = scala.None,
     ipamPools: scala.Option[IpamPools] = scala.None
 )

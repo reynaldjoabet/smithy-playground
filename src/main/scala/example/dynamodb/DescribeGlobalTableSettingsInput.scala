@@ -4,7 +4,7 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class DescribeGlobalTableSettingsInput(
-    globalTableName: TableName
+    globalTableName: java.lang.String
 )
 
 object DescribeGlobalTableSettingsInput {

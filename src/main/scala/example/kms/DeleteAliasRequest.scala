@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class DeleteAliasRequest(
-    aliasName: AliasNameType
+    aliasName: java.lang.String
 )
 
 object DeleteAliasRequest {

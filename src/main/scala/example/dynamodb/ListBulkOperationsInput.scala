@@ -4,8 +4,8 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class ListBulkOperationsInput(
-    maxResults: scala.Option[ListBulkOperationsMaxLimit] = scala.None,
-    nextToken: scala.Option[BulkOperationNextToken] = scala.None
+    maxResults: scala.Option[scala.Int] = scala.None,
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListBulkOperationsInput {

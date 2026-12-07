@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the input of an UpdateTimeToLive operation.
   */
 final case class UpdateTimeToLiveInput(
-    tableName: TableArn,
+    tableName: java.lang.String,
     timeToLiveSpecification: TimeToLiveSpecification
 )
 

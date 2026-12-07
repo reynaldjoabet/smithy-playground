@@ -4,7 +4,7 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class GetUserPoolSessionConfigurationResponse(
-    userPoolId: scala.Option[UserPoolIdType] = scala.None,
+    userPoolId: scala.Option[java.lang.String] = scala.None,
     userSessionTracking: scala.Option[UserSessionTrackingType] = scala.None,
     tokenSession: scala.Option[UserPoolTokenSessionConfigType] = scala.None
 )

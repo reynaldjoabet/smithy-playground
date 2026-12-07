@@ -7,14 +7,14 @@ import smithy.scala.runtime as rt
   * Contains information about one workload identity provider.
   */
 final case class WorkloadIdentityProviderListEntry(
-    arn: arnType,
-    providerName: workloadIdentityProviderNameType,
-    providerId: idType,
+    arn: java.lang.String,
+    providerName: java.lang.String,
+    providerId: java.lang.String,
     resourceScope: workloadIdentityProviderScopeType,
     scheme: workloadIdentityProviderSchemeType,
-    description: scala.Option[workloadIdentityProviderDescriptionType] = scala.None,
-    workloadIdentityDomain: scala.Option[WorkloadIdentityDomainType] = scala.None,
-    createDate: dateType
+    description: scala.Option[java.lang.String] = scala.None,
+    workloadIdentityDomain: scala.Option[java.lang.String] = scala.None,
+    createDate: java.time.Instant
 )
 
 object WorkloadIdentityProviderListEntry {

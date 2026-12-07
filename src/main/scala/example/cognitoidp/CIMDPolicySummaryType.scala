@@ -7,12 +7,12 @@ import smithy.scala.runtime as rt
   * A summary of a Client ID Metadata Document (CIMD) policy, returned by.
   */
 final case class CIMDPolicySummaryType(
-    cimdPolicyId: CIMDPolicyIdType,
-    clientId: scala.Option[ClientIdType] = scala.None,
-    policyName: CIMDPolicyNameType,
-    cacheDuration: scala.Option[CacheDurationType] = scala.None,
-    creationDate: scala.Option[DateType] = scala.None,
-    lastModifiedDate: scala.Option[DateType] = scala.None
+    cimdPolicyId: java.lang.String,
+    clientId: scala.Option[java.lang.String] = scala.None,
+    policyName: java.lang.String,
+    cacheDuration: scala.Option[scala.Int] = scala.None,
+    creationDate: scala.Option[java.time.Instant] = scala.None,
+    lastModifiedDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object CIMDPolicySummaryType {

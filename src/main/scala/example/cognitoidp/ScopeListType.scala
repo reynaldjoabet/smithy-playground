@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type ScopeListType = scala.collection.immutable.List[ScopeType]
+type ScopeListType = scala.collection.immutable.List[java.lang.String]
 
 object ScopeListType {
 

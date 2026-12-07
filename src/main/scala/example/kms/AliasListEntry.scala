@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Contains information about an alias.
   */
 final case class AliasListEntry(
-    aliasName: scala.Option[AliasNameType] = scala.None,
-    aliasArn: scala.Option[ArnType] = scala.None,
-    targetKeyId: scala.Option[KeyIdType] = scala.None,
-    creationDate: scala.Option[DateType] = scala.None,
-    lastUpdatedDate: scala.Option[DateType] = scala.None
+    aliasName: scala.Option[java.lang.String] = scala.None,
+    aliasArn: scala.Option[java.lang.String] = scala.None,
+    targetKeyId: scala.Option[java.lang.String] = scala.None,
+    creationDate: scala.Option[java.time.Instant] = scala.None,
+    lastUpdatedDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object AliasListEntry {

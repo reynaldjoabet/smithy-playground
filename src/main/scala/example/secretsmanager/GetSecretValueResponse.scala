@@ -4,13 +4,13 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class GetSecretValueResponse(
-    arn: scala.Option[SecretARNType] = scala.None,
-    name: scala.Option[SecretNameType] = scala.None,
-    versionId: scala.Option[SecretVersionIdType] = scala.None,
-    secretBinary: scala.Option[SecretBinaryType] = scala.None,
-    secretString: scala.Option[SecretStringType] = scala.None,
+    arn: scala.Option[java.lang.String] = scala.None,
+    name: scala.Option[java.lang.String] = scala.None,
+    versionId: scala.Option[java.lang.String] = scala.None,
+    secretBinary: scala.Option[rt.Blob] = scala.None,
+    secretString: scala.Option[java.lang.String] = scala.None,
     versionStages: scala.Option[SecretVersionStagesType] = scala.None,
-    createdDate: scala.Option[CreatedDateType] = scala.None
+    createdDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object GetSecretValueResponse {

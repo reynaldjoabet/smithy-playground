@@ -10,9 +10,9 @@ import smithy.scala.runtime as rt
 final case class WorkloadIdentityX509OutboundSignerDetail(
     configuration: scala.Option[WorkloadIdentityPrivateCa] = scala.None,
     status: scala.Option[workloadIdentityOutboundSignerStatusType] = scala.None,
-    startSigningTime: scala.Option[dateType] = scala.None,
-    endSigningTime: scala.Option[dateType] = scala.None,
-    discoveryExpirationTime: scala.Option[dateType] = scala.None
+    startSigningTime: scala.Option[java.time.Instant] = scala.None,
+    endSigningTime: scala.Option[java.time.Instant] = scala.None,
+    discoveryExpirationTime: scala.Option[java.time.Instant] = scala.None
 )
 
 object WorkloadIdentityX509OutboundSignerDetail {

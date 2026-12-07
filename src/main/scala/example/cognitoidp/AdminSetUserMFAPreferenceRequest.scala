@@ -8,8 +8,8 @@ final case class AdminSetUserMFAPreferenceRequest(
     softwareTokenMfaSettings: scala.Option[SoftwareTokenMfaSettingsType] = scala.None,
     emailMfaSettings: scala.Option[EmailMfaSettingsType] = scala.None,
     webAuthnMfaSettings: scala.Option[WebAuthnMfaSettingsType] = scala.None,
-    username: UsernameType,
-    userPoolId: UserPoolIdType
+    username: java.lang.String,
+    userPoolId: java.lang.String
 )
 
 object AdminSetUserMFAPreferenceRequest {

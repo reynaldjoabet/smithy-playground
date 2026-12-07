@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   * owning account.
   */
 final case class WorkloadIdentityPrivateCa(
-    certificateAuthorityId: workloadIdentityCertificateAuthorityIdType,
-    accountId: accountIdType
+    certificateAuthorityId: java.lang.String,
+    accountId: java.lang.String
 )
 
 object WorkloadIdentityPrivateCa {

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified ALPN policy is not supported.
   */
 final case class ALPNPolicyNotSupportedException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "ALPNPolicyNotSupportedException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class CreateUserPoolDomainRequest(
-    domain: DomainType,
-    userPoolId: UserPoolIdType,
-    managedLoginVersion: scala.Option[WrappedIntegerType] = scala.None,
+    domain: java.lang.String,
+    userPoolId: java.lang.String,
+    managedLoginVersion: scala.Option[scala.Int] = scala.None,
     customDomainConfig: scala.Option[CustomDomainConfigType] = scala.None,
     routing: scala.Option[RoutingType] = scala.None
 )

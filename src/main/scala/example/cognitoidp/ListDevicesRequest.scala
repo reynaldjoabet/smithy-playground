@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Represents the request to list the devices.
   */
 final case class ListDevicesRequest(
-    accessToken: TokenModelType,
-    limit: scala.Option[QueryLimitType] = scala.None,
-    paginationToken: scala.Option[SearchPaginationTokenType] = scala.None
+    accessToken: java.lang.String,
+    limit: scala.Option[scala.Int] = scala.None,
+    paginationToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListDevicesRequest {

@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ScheduleKeyDeletionRequest(
-    keyId: KeyIdType,
-    pendingWindowInDays: scala.Option[PendingWindowInDaysType] = scala.None
+    keyId: java.lang.String,
+    pendingWindowInDays: scala.Option[scala.Int] = scala.None
 )
 
 object ScheduleKeyDeletionRequest {

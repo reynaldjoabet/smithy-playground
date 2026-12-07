@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class AddClientIDToOpenIDConnectProviderRequest(
-    openIDConnectProviderArn: arnType,
-    clientID: clientIDType
+    openIDConnectProviderArn: java.lang.String,
+    clientID: java.lang.String
 )
 
 object AddClientIDToOpenIDConnectProviderRequest {

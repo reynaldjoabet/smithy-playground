@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class SignResponse(
-    keyId: scala.Option[KeyIdType] = scala.None,
-    signature: scala.Option[CiphertextType] = scala.None,
+    keyId: scala.Option[java.lang.String] = scala.None,
+    signature: scala.Option[rt.Blob] = scala.None,
     signingAlgorithm: scala.Option[SigningAlgorithmSpec] = scala.None
 )
 

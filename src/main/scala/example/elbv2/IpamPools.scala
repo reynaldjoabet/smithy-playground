@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * An IPAM pool is a collection of IP address CIDRs.
   */
 final case class IpamPools(
-    ipv4IpamPoolId: scala.Option[IpamPoolId] = scala.None
+    ipv4IpamPoolId: scala.Option[java.lang.String] = scala.None
 )
 
 object IpamPools {

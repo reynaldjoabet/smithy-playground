@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * The request to sign out of all devices, as an administrator.
   */
 final case class AdminUserGlobalSignOutRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType
+    userPoolId: java.lang.String,
+    username: java.lang.String
 )
 
 object AdminUserGlobalSignOutRequest {

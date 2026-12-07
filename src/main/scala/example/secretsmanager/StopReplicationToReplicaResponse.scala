@@ -4,7 +4,7 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class StopReplicationToReplicaResponse(
-    arn: scala.Option[SecretARNType] = scala.None
+    arn: scala.Option[java.lang.String] = scala.None
 )
 
 object StopReplicationToReplicaResponse {

@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class GetForecastOutput(
     days: scala.Option[Days] = scala.None,
-    next: scala.Option[PageToken] = scala.None,
+    next: scala.Option[java.lang.String] = scala.None,
     `type`: Kind
 )
 

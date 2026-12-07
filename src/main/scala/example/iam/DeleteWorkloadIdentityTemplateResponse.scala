@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful DeleteWorkloadIdentityTemplate request.
   */
 final case class DeleteWorkloadIdentityTemplateResponse(
-    workloadIdentityTemplateArn: arnType,
+    workloadIdentityTemplateArn: java.lang.String,
     status: WorkloadIdentityTemplateDeletionStatusType
 )
 

@@ -4,13 +4,13 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class UpdateSecretRequest(
-    secretId: SecretIdType,
-    clientRequestToken: scala.Option[ClientRequestTokenType] = scala.None,
-    description: scala.Option[DescriptionType] = scala.None,
-    kmsKeyId: scala.Option[KmsKeyIdType] = scala.None,
-    secretBinary: scala.Option[SecretBinaryType] = scala.None,
-    secretString: scala.Option[SecretStringType] = scala.None,
-    `type`: scala.Option[MedeaTypeType] = scala.None
+    secretId: java.lang.String,
+    clientRequestToken: scala.Option[java.lang.String] = scala.None,
+    description: scala.Option[java.lang.String] = scala.None,
+    kmsKeyId: scala.Option[java.lang.String] = scala.None,
+    secretBinary: scala.Option[rt.Blob] = scala.None,
+    secretString: scala.Option[java.lang.String] = scala.None,
+    `type`: scala.Option[java.lang.String] = scala.None
 )
 
 object UpdateSecretRequest {

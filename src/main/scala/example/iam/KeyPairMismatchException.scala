@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the public key certificate and the private key do not match.
   */
 final case class KeyPairMismatchException(
-    message: scala.Option[keyPairMismatchMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "KeyPairMismatchException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

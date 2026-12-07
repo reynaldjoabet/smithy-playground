@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The confirm-device request.
   */
 final case class ConfirmDeviceRequest(
-    accessToken: TokenModelType,
-    deviceKey: DeviceKeyType,
+    accessToken: java.lang.String,
+    deviceKey: java.lang.String,
     deviceSecretVerifierConfig: scala.Option[DeviceSecretVerifierConfigType] = scala.None,
-    deviceName: scala.Option[DeviceNameType] = scala.None
+    deviceName: scala.Option[java.lang.String] = scala.None
 )
 
 object ConfirmDeviceRequest {

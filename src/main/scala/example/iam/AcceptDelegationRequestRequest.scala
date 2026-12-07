@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class AcceptDelegationRequestRequest(
-    delegationRequestId: delegationRequestIdType
+    delegationRequestId: java.lang.String
 )
 
 object AcceptDelegationRequestRequest {

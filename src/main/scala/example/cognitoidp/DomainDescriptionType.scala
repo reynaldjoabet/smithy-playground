@@ -8,15 +8,15 @@ import smithy.scala.runtime as rt
   * endpoints.
   */
 final case class DomainDescriptionType(
-    userPoolId: scala.Option[UserPoolIdType] = scala.None,
-    awsAccountId: scala.Option[AWSAccountIdType] = scala.None,
-    domain: scala.Option[DomainType] = scala.None,
-    s3Bucket: scala.Option[S3BucketType] = scala.None,
+    userPoolId: scala.Option[java.lang.String] = scala.None,
+    awsAccountId: scala.Option[java.lang.String] = scala.None,
+    domain: scala.Option[java.lang.String] = scala.None,
+    s3Bucket: scala.Option[java.lang.String] = scala.None,
     cloudFrontDistribution: scala.Option[java.lang.String] = scala.None,
-    version: scala.Option[DomainVersionType] = scala.None,
+    version: scala.Option[java.lang.String] = scala.None,
     status: scala.Option[DomainStatusType] = scala.None,
     customDomainConfig: scala.Option[CustomDomainConfigType] = scala.None,
-    managedLoginVersion: scala.Option[WrappedIntegerType] = scala.None,
+    managedLoginVersion: scala.Option[scala.Int] = scala.None,
     routing: scala.Option[RoutingType] = scala.None
 )
 

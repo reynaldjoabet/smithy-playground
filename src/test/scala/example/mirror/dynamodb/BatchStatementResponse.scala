@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class BatchStatementResponse(
     error: scala.Option[BatchStatementError] = scala.None,
-    tableName: scala.Option[TableName] = scala.None,
+    tableName: scala.Option[java.lang.String] = scala.None,
     item: scala.Option[AttributeMap] = scala.None
 )
 

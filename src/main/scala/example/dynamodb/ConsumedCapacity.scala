@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The capacity units consumed by an operation.
   */
 final case class ConsumedCapacity(
-    tableName: scala.Option[TableArn] = scala.None,
-    capacityUnits: scala.Option[ConsumedCapacityUnits] = scala.None,
-    readCapacityUnits: scala.Option[ConsumedCapacityUnits] = scala.None,
-    writeCapacityUnits: scala.Option[ConsumedCapacityUnits] = scala.None,
+    tableName: scala.Option[java.lang.String] = scala.None,
+    capacityUnits: scala.Option[scala.Double] = scala.None,
+    readCapacityUnits: scala.Option[scala.Double] = scala.None,
+    writeCapacityUnits: scala.Option[scala.Double] = scala.None,
     table: scala.Option[Capacity] = scala.None,
     localSecondaryIndexes: scala.Option[SecondaryIndexesCapacityMap] = scala.None,
     globalSecondaryIndexes: scala.Option[SecondaryIndexesCapacityMap] = scala.None,

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because your organization still has organization-level resources.
   */
 final case class OrganizationLevelResourcesExistException(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "OrganizationLevelResourcesExistException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

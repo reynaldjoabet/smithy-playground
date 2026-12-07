@@ -8,13 +8,13 @@ import smithy.scala.runtime as rt
   * listeners.
   */
 final case class TooManyUniqueTargetGroupsPerLoadBalancerException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId(
         "com.amazonaws.elasticloadbalancingv2",
         "TooManyUniqueTargetGroupsPerLoadBalancerException"
       ),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

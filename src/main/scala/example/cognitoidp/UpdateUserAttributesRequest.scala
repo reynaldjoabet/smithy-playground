@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class UpdateUserAttributesRequest(
     userAttributes: AttributeListType,
-    accessToken: TokenModelType,
+    accessToken: java.lang.String,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
 )
 

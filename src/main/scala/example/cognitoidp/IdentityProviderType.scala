@@ -7,15 +7,15 @@ import smithy.scala.runtime as rt
   * A user pool identity provider (IdP).
   */
 final case class IdentityProviderType(
-    userPoolId: scala.Option[UserPoolIdType] = scala.None,
-    providerName: scala.Option[ProviderNameType] = scala.None,
+    userPoolId: scala.Option[java.lang.String] = scala.None,
+    providerName: scala.Option[java.lang.String] = scala.None,
     providerType: scala.Option[IdentityProviderTypeType] = scala.None,
     providerDetails: scala.Option[ProviderDetailsType] = scala.None,
     attributeMapping: scala.Option[AttributeMappingType] = scala.None,
     idpIdentifiers: scala.Option[IdpIdentifiersListType] = scala.None,
     acrMapping: scala.Option[AcrMappingType] = scala.None,
-    lastModifiedDate: scala.Option[DateType] = scala.None,
-    creationDate: scala.Option[DateType] = scala.None
+    lastModifiedDate: scala.Option[java.time.Instant] = scala.None,
+    creationDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object IdentityProviderType {

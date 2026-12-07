@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetMFADeviceRequest(
-    serialNumber: serialNumberType,
-    userName: scala.Option[userNameType] = scala.None
+    serialNumber: java.lang.String,
+    userName: scala.Option[java.lang.String] = scala.None
 )
 
 object GetMFADeviceRequest {

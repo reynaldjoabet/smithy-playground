@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents a single element of a key schema.
   */
 final case class KeySchemaElement(
-    attributeName: KeySchemaAttributeName,
+    attributeName: java.lang.String,
     keyType: KeyType
 )
 

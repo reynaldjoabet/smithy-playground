@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class RevokeUserSessionRequest(
-    accessToken: TokenModelType,
-    sessionId: SessionIdType,
+    accessToken: java.lang.String,
+    sessionId: java.lang.String,
     revokeAssociatedSessions: scala.Option[RevokeAssociatedSessionsType] = scala.None
 )
 

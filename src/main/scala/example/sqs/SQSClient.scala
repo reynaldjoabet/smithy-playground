@@ -138,18 +138,19 @@ trait SQSClient {
   def listDeadLetterSourceQueuesPaginator(
       input: ListDeadLetterSourceQueuesRequest
   ): scala.collection.Iterator[ListDeadLetterSourceQueuesResult] =
-    rt.Paginator.pages[ListDeadLetterSourceQueuesRequest, ListDeadLetterSourceQueuesResult, Token](
-      input,
-      in => listDeadLetterSourceQueues(in),
-      out => out.nextToken,
-      (in, t) => in.copy(nextToken = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[ListDeadLetterSourceQueuesRequest, ListDeadLetterSourceQueuesResult, java.lang.String](
+        input,
+        in => listDeadLetterSourceQueues(in),
+        out => out.nextToken,
+        (in, t) => in.copy(nextToken = scala.Some(t))
+      )
 
   /**
     * Returns a list of your queues in the current region.
     */
   def listQueuesPaginator(input: ListQueuesRequest): scala.collection.Iterator[ListQueuesResult] =
-    rt.Paginator.pages[ListQueuesRequest, ListQueuesResult, Token](
+    rt.Paginator.pages[ListQueuesRequest, ListQueuesResult, java.lang.String](
       input,
       in => listQueues(in),
       out => out.nextToken,

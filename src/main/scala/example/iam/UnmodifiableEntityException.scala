@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * resources.
   */
 final case class UnmodifiableEntityException(
-    message: scala.Option[unmodifiableEntityMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "UnmodifiableEntityException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

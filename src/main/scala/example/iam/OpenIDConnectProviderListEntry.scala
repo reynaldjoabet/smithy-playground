@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the Amazon Resource Name (ARN) for an IAM OpenID Connect provider.
   */
 final case class OpenIDConnectProviderListEntry(
-    arn: scala.Option[arnType] = scala.None,
+    arn: scala.Option[java.lang.String] = scala.None,
     isTrustedIdentityPropagationEnabled: scala.Boolean = false
 )
 

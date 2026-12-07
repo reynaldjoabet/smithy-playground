@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetWorkloadIdentityTemplateAttestationPolicy request.
   */
 final case class GetWorkloadIdentityTemplateAttestationPolicyResponse(
-    workloadIdentityTemplateArn: arnType,
-    attestationPolicy: policyDocumentType
+    workloadIdentityTemplateArn: java.lang.String,
+    attestationPolicy: java.lang.String
 )
 
 object GetWorkloadIdentityTemplateAttestationPolicyResponse {

@@ -4,13 +4,13 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateSAMLProviderRequest(
-    samlMetadataDocument: scala.Option[SAMLMetadataDocumentType] = scala.None,
-    samlProviderArn: arnType,
+    samlMetadataDocument: scala.Option[java.lang.String] = scala.None,
+    samlProviderArn: java.lang.String,
     assertionEncryptionMode: scala.Option[assertionEncryptionModeType] = scala.None,
-    addPrivateKey: scala.Option[privateKeyType] = scala.None,
-    removePrivateKey: scala.Option[privateKeyIdType] = scala.None,
+    addPrivateKey: scala.Option[java.lang.String] = scala.None,
+    removePrivateKey: scala.Option[java.lang.String] = scala.None,
     contextProvider: scala.Option[ContextProvider] = scala.None,
-    identityCenterInstanceArn: scala.Option[identityCenterInstanceArnType] = scala.None,
+    identityCenterInstanceArn: scala.Option[java.lang.String] = scala.None,
     removeContextProvider: scala.Option[scala.Boolean] = scala.None,
     removeIdentityCenterInstance: scala.Option[scala.Boolean] = scala.None
 )

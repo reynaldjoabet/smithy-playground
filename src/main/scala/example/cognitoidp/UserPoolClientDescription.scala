@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * A short description of a user pool app client.
   */
 final case class UserPoolClientDescription(
-    clientId: scala.Option[ClientIdType] = scala.None,
-    userPoolId: scala.Option[UserPoolIdType] = scala.None,
-    clientName: scala.Option[ClientNameType] = scala.None
+    clientId: scala.Option[java.lang.String] = scala.None,
+    userPoolId: scala.Option[java.lang.String] = scala.None,
+    clientName: scala.Option[java.lang.String] = scala.None
 )
 
 object UserPoolClientDescription {

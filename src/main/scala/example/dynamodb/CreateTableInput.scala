@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class CreateTableInput(
     attributeDefinitions: scala.Option[AttributeDefinitions] = scala.None,
-    tableName: TableArn,
+    tableName: java.lang.String,
     keySchema: scala.Option[KeySchema] = scala.None,
     localSecondaryIndexes: scala.Option[LocalSecondaryIndexList] = scala.None,
     globalSecondaryIndexes: scala.Option[GlobalSecondaryIndexList] = scala.None,
@@ -18,11 +18,11 @@ final case class CreateTableInput(
     sseSpecification: scala.Option[SSESpecification] = scala.None,
     tags: scala.Option[TagList] = scala.None,
     tableClass: scala.Option[TableClass] = scala.None,
-    deletionProtectionEnabled: scala.Option[DeletionProtectionEnabled] = scala.None,
+    deletionProtectionEnabled: scala.Option[scala.Boolean] = scala.None,
     warmThroughput: scala.Option[WarmThroughput] = scala.None,
-    resourcePolicy: scala.Option[ResourcePolicy] = scala.None,
+    resourcePolicy: scala.Option[java.lang.String] = scala.None,
     onDemandThroughput: scala.Option[OnDemandThroughput] = scala.None,
-    globalTableSourceArn: scala.Option[TableArn] = scala.None,
+    globalTableSourceArn: scala.Option[java.lang.String] = scala.None,
     globalTableSettingsReplicationMode: scala.Option[GlobalTableSettingsReplicationMode] =
       scala.None,
     vectorIndexes: scala.Option[VectorIndexList] = scala.None

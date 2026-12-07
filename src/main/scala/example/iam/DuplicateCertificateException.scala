@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * account.
   */
 final case class DuplicateCertificateException(
-    message: scala.Option[duplicateCertificateMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "DuplicateCertificateException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

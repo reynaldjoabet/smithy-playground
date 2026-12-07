@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request that enables the user as an administrator.
   */
 final case class AdminEnableUserRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType
+    userPoolId: java.lang.String,
+    username: java.lang.String
 )
 
 object AdminEnableUserRequest {

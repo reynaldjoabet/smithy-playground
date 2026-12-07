@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class DeleteSSHPublicKeyRequest(
-    userName: userNameType,
-    sshPublicKeyId: publicKeyIdType
+    userName: java.lang.String,
+    sshPublicKeyId: java.lang.String
 )
 
 object DeleteSSHPublicKeyRequest {

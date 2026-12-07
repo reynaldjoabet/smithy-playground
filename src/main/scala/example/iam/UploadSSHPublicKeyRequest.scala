@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UploadSSHPublicKeyRequest(
-    userName: userNameType,
-    sshPublicKeyBody: publicKeyMaterialType
+    userName: java.lang.String,
+    sshPublicKeyBody: java.lang.String
 )
 
 object UploadSSHPublicKeyRequest {

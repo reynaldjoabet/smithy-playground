@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class AddTrustStoreRevocationsInput(
-    trustStoreArn: scala.Option[TrustStoreArn] = scala.None,
+    trustStoreArn: scala.Option[java.lang.String] = scala.None,
     revocationContents: scala.Option[RevocationContents] = scala.None
 )
 

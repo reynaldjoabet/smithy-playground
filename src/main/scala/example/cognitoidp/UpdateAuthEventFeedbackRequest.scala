@@ -4,10 +4,10 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class UpdateAuthEventFeedbackRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType,
-    eventId: EventIdType,
-    feedbackToken: TokenModelType,
+    userPoolId: java.lang.String,
+    username: java.lang.String,
+    eventId: java.lang.String,
+    feedbackToken: java.lang.String,
     feedbackValue: FeedbackValueType
 )
 

@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to get the specified user as an administrator.
   */
 final case class AdminGetUserRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType
+    userPoolId: java.lang.String,
+    username: java.lang.String
 )
 
 object AdminGetUserRequest {

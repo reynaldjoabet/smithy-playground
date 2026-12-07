@@ -4,8 +4,8 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class DeleteResourcePolicyInput(
-    resourceArn: ResourceArnString,
-    expectedRevisionId: scala.Option[PolicyRevisionId] = scala.None
+    resourceArn: java.lang.String,
+    expectedRevisionId: scala.Option[java.lang.String] = scala.None
 )
 
 object DeleteResourcePolicyInput {

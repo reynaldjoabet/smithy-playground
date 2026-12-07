@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class TagRoleRequest(
-    roleName: roleNameType,
+    roleName: java.lang.String,
     tags: tagListType
 )
 

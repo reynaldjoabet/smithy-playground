@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateAccessKeyRequest(
-    userName: scala.Option[existingUserNameType] = scala.None
+    userName: scala.Option[java.lang.String] = scala.None
 )
 
 object CreateAccessKeyRequest {

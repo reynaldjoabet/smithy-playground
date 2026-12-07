@@ -4,7 +4,7 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class GetUserPoolMfaConfigRequest(
-    userPoolId: UserPoolIdType
+    userPoolId: java.lang.String
 )
 
 object GetUserPoolMfaConfigRequest {

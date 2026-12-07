@@ -7,7 +7,7 @@ final case class TransactWriteItemsInput(
     transactItems: TransactWriteItemList,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
     returnItemCollectionMetrics: scala.Option[ReturnItemCollectionMetrics] = scala.None,
-    clientRequestToken: scala.Option[ClientRequestToken] = scala.None
+    clientRequestToken: scala.Option[java.lang.String] = scala.None
 )
 
 object TransactWriteItemsInput {

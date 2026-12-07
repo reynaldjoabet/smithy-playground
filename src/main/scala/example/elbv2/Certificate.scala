@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about an SSL server certificate.
   */
 final case class Certificate(
-    certificateArn: scala.Option[CertificateArn] = scala.None,
-    isDefault: scala.Option[Default] = scala.None
+    certificateArn: scala.Option[java.lang.String] = scala.None,
+    isDefault: scala.Option[scala.Boolean] = scala.None
 )
 
 object Certificate {

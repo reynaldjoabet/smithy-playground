@@ -4,17 +4,17 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class CreateKeyRequest(
-    policy: scala.Option[PolicyType] = scala.None,
-    description: scala.Option[DescriptionType] = scala.None,
+    policy: scala.Option[java.lang.String] = scala.None,
+    description: scala.Option[java.lang.String] = scala.None,
     keyUsage: scala.Option[KeyUsageType] = scala.None,
     customerMasterKeySpec: scala.Option[CustomerMasterKeySpec] = scala.None,
     keySpec: scala.Option[KeySpec] = scala.None,
     origin: scala.Option[OriginType] = scala.None,
-    customKeyStoreId: scala.Option[CustomKeyStoreIdType] = scala.None,
+    customKeyStoreId: scala.Option[java.lang.String] = scala.None,
     bypassPolicyLockoutSafetyCheck: scala.Option[scala.Boolean] = scala.None,
     tags: scala.Option[TagList] = scala.None,
     multiRegion: scala.Option[scala.Boolean] = scala.None,
-    xksKeyId: scala.Option[XksKeyIdType] = scala.None
+    xksKeyId: scala.Option[java.lang.String] = scala.None
 )
 
 object CreateKeyRequest {

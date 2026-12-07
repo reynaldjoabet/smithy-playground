@@ -4,7 +4,7 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class ImportTableInput(
-    clientToken: scala.Option[ClientToken] = scala.None,
+    clientToken: scala.Option[java.lang.String] = scala.None,
     s3BucketSource: S3BucketSource,
     inputFormat: InputFormat,
     inputFormatOptions: scala.Option[InputFormatOptions] = scala.None,

@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class TagResourceRequest(
-    keyId: KeyIdType,
+    keyId: java.lang.String,
     tags: TagList
 )
 

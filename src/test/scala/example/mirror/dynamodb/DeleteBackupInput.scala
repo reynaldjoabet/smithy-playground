@@ -4,7 +4,7 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class DeleteBackupInput(
-    backupArn: BackupArn
+    backupArn: java.lang.String
 )
 
 object DeleteBackupInput {

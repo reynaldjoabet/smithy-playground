@@ -4,8 +4,8 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class UpdateKinesisStreamingDestinationOutput(
-    tableName: scala.Option[TableName] = scala.None,
-    streamArn: scala.Option[StreamArn] = scala.None,
+    tableName: scala.Option[java.lang.String] = scala.None,
+    streamArn: scala.Option[java.lang.String] = scala.None,
     destinationStatus: scala.Option[DestinationStatus] = scala.None,
     updateKinesisStreamingConfiguration: scala.Option[UpdateKinesisStreamingConfiguration] =
       scala.None

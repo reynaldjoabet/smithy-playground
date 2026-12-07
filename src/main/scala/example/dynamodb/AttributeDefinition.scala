@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents an attribute for describing the schema for the table and indexes.
   */
 final case class AttributeDefinition(
-    attributeName: KeySchemaAttributeName,
+    attributeName: java.lang.String,
     attributeType: ScalarAttributeType
 )
 

@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class DeleteRuleInput(
-    ruleArn: scala.Option[RuleArn] = scala.None
+    ruleArn: scala.Option[java.lang.String] = scala.None
 )
 
 object DeleteRuleInput {

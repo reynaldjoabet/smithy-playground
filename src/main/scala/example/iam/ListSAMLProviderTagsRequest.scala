@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class ListSAMLProviderTagsRequest(
-    samlProviderArn: arnType,
-    marker: scala.Option[markerType] = scala.None,
-    maxItems: scala.Option[maxItemsType] = scala.None
+    samlProviderArn: java.lang.String,
+    marker: scala.Option[java.lang.String] = scala.None,
+    maxItems: scala.Option[scala.Int] = scala.None
 )
 
 object ListSAMLProviderTagsRequest {

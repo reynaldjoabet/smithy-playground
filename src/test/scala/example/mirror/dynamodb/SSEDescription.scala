@@ -9,8 +9,8 @@ import smithy.scala.runtime as rt
 final case class SSEDescription(
     status: scala.Option[SSEStatus] = scala.None,
     sseType: scala.Option[SSEType] = scala.None,
-    kmsMasterKeyArn: scala.Option[KMSMasterKeyArn] = scala.None,
-    inaccessibleEncryptionDateTime: scala.Option[Date] = scala.None
+    kmsMasterKeyArn: scala.Option[java.lang.String] = scala.None,
+    inaccessibleEncryptionDateTime: scala.Option[java.time.Instant] = scala.None
 )
 
 object SSEDescription {

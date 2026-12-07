@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class TagSAMLProviderRequest(
-    samlProviderArn: arnType,
+    samlProviderArn: java.lang.String,
     tags: tagListType
 )
 

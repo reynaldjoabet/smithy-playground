@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * values of an external OpenID Connect (OIDC) identity provider (IdP), so that your application
   * gets a consistent step-up experience regardless of which IdP authenticated the user.
   */
-type AcrMappingType = scala.collection.immutable.Map[java.lang.String, AcrValueType]
+type AcrMappingType = scala.collection.immutable.Map[java.lang.String, java.lang.String]
 
 object AcrMappingType {
 

@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class AdminRevokeUserSessionRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType,
-    sessionId: SessionIdType,
+    userPoolId: java.lang.String,
+    username: java.lang.String,
+    sessionId: java.lang.String,
     revokeAssociatedSessions: scala.Option[RevokeAssociatedSessionsType] = scala.None
 )
 

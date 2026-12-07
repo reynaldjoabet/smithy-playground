@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * or the subscriber is operating in the wrong Amazon Web Services Region.
   */
 final case class TableNotFoundException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "TableNotFoundException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

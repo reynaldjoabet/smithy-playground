@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the specified entity or resource could not be found.
   */
 final case class KmsNotFound(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "KmsNotFound"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

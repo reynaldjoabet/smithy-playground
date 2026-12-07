@@ -10,10 +10,10 @@ final case class InitiateAuthRequest(
     authFlow: AuthFlowType,
     authParameters: scala.Option[AuthParametersType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None,
-    clientId: ClientIdType,
+    clientId: java.lang.String,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     userContextData: scala.Option[UserContextDataType] = scala.None,
-    session: scala.Option[SessionType] = scala.None
+    session: scala.Option[java.lang.String] = scala.None
 )
 
 object InitiateAuthRequest {

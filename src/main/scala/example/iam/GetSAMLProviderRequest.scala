@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetSAMLProviderRequest(
-    samlProviderArn: arnType
+    samlProviderArn: java.lang.String
 )
 
 object GetSAMLProviderRequest {

@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Sends the forgot device request, as an administrator.
   */
 final case class AdminForgetDeviceRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType,
-    deviceKey: DeviceKeyType
+    userPoolId: java.lang.String,
+    username: java.lang.String,
+    deviceKey: java.lang.String
 )
 
 object AdminForgetDeviceRequest {

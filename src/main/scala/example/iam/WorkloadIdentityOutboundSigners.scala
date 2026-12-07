@@ -9,8 +9,8 @@ import smithy.scala.runtime as rt
 final case class WorkloadIdentityOutboundSigners(
     x509: scala.Option[workloadIdentityX509OutboundSignerListType] = scala.None,
     jwt: scala.Option[workloadIdentityJwtOutboundSignerListType] = scala.None,
-    oidcIssuerUri: scala.Option[workloadIdentitySignerUriType] = scala.None,
-    bundleEndpointUrl: scala.Option[workloadIdentitySignerUriType] = scala.None
+    oidcIssuerUri: scala.Option[java.lang.String] = scala.None,
+    bundleEndpointUrl: scala.Option[java.lang.String] = scala.None
 )
 
 object WorkloadIdentityOutboundSigners {

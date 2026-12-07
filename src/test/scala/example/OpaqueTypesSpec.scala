@@ -8,10 +8,10 @@ import smithy.scala.runtime.*
 import smithy.scala.runtime.codecs.*
 
 /**
-  * Named simple shapes are opaque types by default: `example.weather` (Hearth) and
-  * `example.mirror.weather` (Mirror). `example.plain.weather` was generated with
-  * `--no-opaque-types`. The opaque types must keep the plain client's wire format and stop a
-  * `String` from going where a `CityName` belongs.
+  * Weather generated with `--opaque-types`: `example.opaque.weather` (Hearth) and
+  * `example.opaque.mirror.weather` (Mirror). Named simple shapes become opaque types, which must
+  * keep the wire format of the plain client (`example.weather`) and stop a `String` from going
+  * where a `CityName` belongs.
   */
 class OpaqueTypesSpec extends munit.FunSuite {
 
@@ -24,27 +24,31 @@ class OpaqueTypesSpec extends munit.FunSuite {
     json.deserialize(text.getBytes(UTF_8))(r => c.read(r, c.schema))
 
   test("the opaque types are checked at compile time") {
-    assert(typeChecks("""example.weather.GetForecastInput(example.weather.CityName("Oslo"))"""))
-    assert(!typeChecks("""example.weather.GetForecastInput("Oslo")"""))
     assert(
-      !typeChecks(
-        """example.weather.GetForecastInput(example.weather.CityName("Oslo"),
-             token = Some(example.weather.CityName("x")))"""
+      typeChecks(
+        """example.opaque.weather.GetForecastInput(example.opaque.weather.CityName("Oslo"))"""
       )
     )
-    // The copy generated with --no-opaque-types takes a String.
-    assert(typeChecks("""example.plain.weather.GetForecastInput("Oslo")"""))
+    assert(!typeChecks("""example.opaque.weather.GetForecastInput("Oslo")"""))
+    assert(
+      !typeChecks(
+        """example.opaque.weather.GetForecastInput(example.opaque.weather.CityName("Oslo"),
+             token = Some(example.opaque.weather.CityName("x")))"""
+      )
+    )
+    // The plain client takes a String.
+    assert(typeChecks("""example.weather.GetForecastInput("Oslo")"""))
   }
 
   test("the same JSON as the plain client, with both derivations") {
-    import example.mirror.weather as m
-    import example.plain.weather as p
-    import example.weather as h
+    import example.opaque.mirror.weather as m
+    import example.opaque.weather as o
+    import example.weather as p
     val plain  = p.GetForecastInput("Oslo", size = Some(3), token = Some("t-1"))
-    val hearth = h.GetForecastInput(
-      h.CityName("Oslo"),
-      size = Some(h.PageSize(3)),
-      token = Some(h.PageToken("t-1"))
+    val hearth = o.GetForecastInput(
+      o.CityName("Oslo"),
+      size = Some(o.PageSize(3)),
+      token = Some(o.PageToken("t-1"))
     )
     val mirror = m.GetForecastInput(
       m.CityName("Oslo"),
@@ -53,12 +57,12 @@ class OpaqueTypesSpec extends munit.FunSuite {
     )
     assertEquals(write(hearth), write(plain))
     assertEquals(write(mirror), write(plain))
-    assertEquals(read[h.GetForecastInput](write(plain)), hearth)
+    assertEquals(read[o.GetForecastInput](write(plain)), hearth)
     assertEquals(read[m.GetForecastInput](write(plain)), mirror)
   }
 
   test("the value inside, and equality") {
-    import example.weather.*
+    import example.opaque.weather.*
     val city = CityName("Oslo")
     assertEquals(city.value, "Oslo")
     assert(city == CityName("Oslo"))
@@ -69,15 +73,15 @@ class OpaqueTypesSpec extends munit.FunSuite {
   }
 
   test("an error's message comes from its opaque message member") {
-    import example.weather.*
+    import example.opaque.weather.*
     assertEquals(Busy(Some(ErrorMessage("slow down"))).getMessage, "slow down")
     // No message: the same fallback as the plain client's.
-    assertEquals(Busy().getMessage, example.plain.weather.Busy().getMessage)
+    assertEquals(Busy().getMessage, example.weather.Busy().getMessage)
   }
 
   test("a missing required member reads as the base type's zero value") {
-    assertEquals(read[example.weather.GetForecastInput]("{}").city.value, "")
-    assertEquals(read[example.mirror.weather.GetForecastInput]("{}").city.value, "")
+    assertEquals(read[example.opaque.weather.GetForecastInput]("{}").city.value, "")
+    assertEquals(read[example.opaque.mirror.weather.GetForecastInput]("{}").city.value, "")
   }
 
 }

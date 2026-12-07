@@ -4,10 +4,10 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateLoginProfileRequest(
-    userName: scala.Option[userNameType] = scala.None,
-    password: scala.Option[passwordType] = scala.None,
+    userName: scala.Option[java.lang.String] = scala.None,
+    password: scala.Option[java.lang.String] = scala.None,
     passwordResetRequired: scala.Option[scala.Boolean] = scala.None,
-    maxSigninSessionDuration: scala.Option[maxSigninSessionDurationType] = scala.None
+    maxSigninSessionDuration: scala.Option[scala.Int] = scala.None
 )
 
 object CreateLoginProfileRequest {

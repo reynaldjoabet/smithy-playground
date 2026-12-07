@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * There is insufficient capacity to reserve.
   */
 final case class InsufficientCapacityException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InsufficientCapacityException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "server"
     )
 

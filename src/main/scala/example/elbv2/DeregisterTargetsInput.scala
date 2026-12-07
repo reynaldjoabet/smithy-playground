@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class DeregisterTargetsInput(
-    targetGroupArn: scala.Option[TargetGroupArn] = scala.None,
+    targetGroupArn: scala.Option[java.lang.String] = scala.None,
     targets: scala.Option[TargetDescriptions] = scala.None
 )
 

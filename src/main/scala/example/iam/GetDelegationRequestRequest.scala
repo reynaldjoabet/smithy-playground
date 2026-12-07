@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetDelegationRequestRequest(
-    delegationRequestId: delegationRequestIdType,
+    delegationRequestId: java.lang.String,
     delegationPermissionCheck: scala.Option[scala.Boolean] = scala.None
 )
 

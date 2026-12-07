@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified action violates a limit.
   */
 final case class OverLimit(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "OverLimit"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified trust store does not exist.
   */
 final case class TrustStoreNotFoundException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TrustStoreNotFoundException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Information about a target.
   */
 final case class TargetDescription(
-    id: scala.Option[TargetId] = scala.None,
-    port: scala.Option[Port] = scala.None,
-    availabilityZone: scala.Option[ZoneName] = scala.None,
-    quicServerId: scala.Option[QuicServerId] = scala.None
+    id: scala.Option[java.lang.String] = scala.None,
+    port: scala.Option[scala.Int] = scala.None,
+    availabilityZone: scala.Option[java.lang.String] = scala.None,
+    quicServerId: scala.Option[java.lang.String] = scala.None
 )
 
 object TargetDescription {

@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents a failure a contributor insights operation.
   */
 final case class FailureException(
-    exceptionName: scala.Option[ExceptionName] = scala.None,
-    exceptionDescription: scala.Option[ExceptionDescription] = scala.None
+    exceptionName: scala.Option[java.lang.String] = scala.None,
+    exceptionDescription: scala.Option[java.lang.String] = scala.None
 )
 
 object FailureException {

@@ -3,8 +3,7 @@ package example.kms
 
 import smithy.scala.runtime as rt
 
-type EncryptionContextType =
-  scala.collection.immutable.Map[java.lang.String, EncryptionContextValue]
+type EncryptionContextType = scala.collection.immutable.Map[java.lang.String, java.lang.String]
 
 object EncryptionContextType {
 

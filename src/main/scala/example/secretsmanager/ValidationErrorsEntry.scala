@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Displays errors that occurred during validation of the resource policy.
   */
 final case class ValidationErrorsEntry(
-    checkName: scala.Option[NameType] = scala.None,
-    errorMessage: scala.Option[ErrorMessage] = scala.None
+    checkName: scala.Option[java.lang.String] = scala.None,
+    errorMessage: scala.Option[java.lang.String] = scala.None
 )
 
 object ValidationErrorsEntry {

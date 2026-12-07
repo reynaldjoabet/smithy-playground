@@ -8,14 +8,14 @@ import smithy.scala.runtime as rt
   * ListWorkloadIdentityTemplates page.
   */
 final case class WorkloadIdentityTemplateSummary(
-    name: WorkloadIdentityTemplateNameType,
-    arn: arnType,
-    workloadIdentityProviderArn: arnType,
+    name: java.lang.String,
+    arn: java.lang.String,
+    workloadIdentityProviderArn: java.lang.String,
     resourceScope: WorkloadIdentityResourceScopeType,
-    description: scala.Option[WorkloadIdentityDescriptionType] = scala.None,
-    pathPrefix: scala.Option[WorkloadIdentityPathPrefixType] = scala.None,
-    pathPattern: WorkloadIdentityTemplatePathPatternType,
-    createDate: dateType
+    description: scala.Option[java.lang.String] = scala.None,
+    pathPrefix: scala.Option[java.lang.String] = scala.None,
+    pathPattern: java.lang.String,
+    createDate: java.time.Instant
 )
 
 object WorkloadIdentityTemplateSummary {

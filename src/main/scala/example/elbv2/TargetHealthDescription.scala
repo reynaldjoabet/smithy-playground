@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class TargetHealthDescription(
     target: scala.Option[TargetDescription] = scala.None,
-    healthCheckPort: scala.Option[HealthCheckPort] = scala.None,
+    healthCheckPort: scala.Option[java.lang.String] = scala.None,
     targetHealth: scala.Option[TargetHealth] = scala.None,
     anomalyDetection: scala.Option[AnomalyDetection] = scala.None,
     administrativeOverride: scala.Option[AdministrativeOverride] = scala.None

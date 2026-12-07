@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class UpdateKeyDescriptionRequest(
-    keyId: KeyIdType,
-    description: DescriptionType
+    keyId: java.lang.String,
+    description: java.lang.String
 )
 
 object UpdateKeyDescriptionRequest {

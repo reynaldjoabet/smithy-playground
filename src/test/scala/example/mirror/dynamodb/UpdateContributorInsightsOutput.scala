@@ -4,8 +4,8 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class UpdateContributorInsightsOutput(
-    tableName: scala.Option[TableName] = scala.None,
-    indexName: scala.Option[IndexName] = scala.None,
+    tableName: scala.Option[java.lang.String] = scala.None,
+    indexName: scala.Option[java.lang.String] = scala.None,
     contributorInsightsStatus: scala.Option[ContributorInsightsStatus] = scala.None,
     contributorInsightsMode: scala.Option[ContributorInsightsMode] = scala.None
 )

@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class UpdatePrimaryRegionRequest(
-    keyId: KeyIdType,
-    primaryRegion: RegionType
+    keyId: java.lang.String,
+    primaryRegion: java.lang.String
 )
 
 object UpdatePrimaryRegionRequest {

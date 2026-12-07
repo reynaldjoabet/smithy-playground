@@ -8,11 +8,11 @@ import smithy.scala.runtime as rt
   * application.
   */
 final case class DeviceType(
-    deviceKey: scala.Option[DeviceKeyType] = scala.None,
+    deviceKey: scala.Option[java.lang.String] = scala.None,
     deviceAttributes: scala.Option[AttributeListType] = scala.None,
-    deviceCreateDate: scala.Option[DateType] = scala.None,
-    deviceLastModifiedDate: scala.Option[DateType] = scala.None,
-    deviceLastAuthenticatedDate: scala.Option[DateType] = scala.None
+    deviceCreateDate: scala.Option[java.time.Instant] = scala.None,
+    deviceLastModifiedDate: scala.Option[java.time.Instant] = scala.None,
+    deviceLastAuthenticatedDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object DeviceType {

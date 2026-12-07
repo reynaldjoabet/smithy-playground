@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GetKeyPolicyResponse(
-    policy: scala.Option[PolicyType] = scala.None,
-    policyName: scala.Option[PolicyNameType] = scala.None
+    policy: scala.Option[java.lang.String] = scala.None,
+    policyName: scala.Option[java.lang.String] = scala.None
 )
 
 object GetKeyPolicyResponse {

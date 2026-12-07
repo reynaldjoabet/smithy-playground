@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type URLPatternListType = scala.collection.immutable.List[URLPatternType]
+type URLPatternListType = scala.collection.immutable.List[java.lang.String]
 
 object URLPatternListType {
 

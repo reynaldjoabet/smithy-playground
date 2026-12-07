@@ -4,13 +4,13 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateWorkloadIdentityTemplateRequest(
-    name: scala.Option[WorkloadIdentityTemplateNameType] = scala.None,
-    description: scala.Option[WorkloadIdentityDescriptionType] = scala.None,
+    name: scala.Option[java.lang.String] = scala.None,
+    description: scala.Option[java.lang.String] = scala.None,
     resourceScope: scala.Option[WorkloadIdentityResourceScopeType] = scala.None,
-    workloadIdentityProviderArn: scala.Option[arnType] = scala.None,
-    pathPrefix: scala.Option[WorkloadIdentityPathPrefixType] = scala.None,
-    pathPattern: scala.Option[WorkloadIdentityTemplatePathPatternType] = scala.None,
-    attestationPolicy: scala.Option[policyDocumentType] = scala.None,
+    workloadIdentityProviderArn: scala.Option[java.lang.String] = scala.None,
+    pathPrefix: scala.Option[java.lang.String] = scala.None,
+    pathPattern: scala.Option[java.lang.String] = scala.None,
+    attestationPolicy: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
     templateDefinition: scala.Option[WorkloadIdentityTemplateDefinitionType] = scala.None
 )

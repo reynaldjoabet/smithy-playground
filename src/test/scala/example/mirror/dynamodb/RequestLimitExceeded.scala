@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Throughput exceeds the current throughput quota for your account.
   */
 final case class RequestLimitExceeded(
-    message: scala.Option[ErrorMessage] = scala.None,
+    message: scala.Option[java.lang.String] = scala.None,
     throttlingReasons: scala.Option[ThrottlingReasonList] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "RequestLimitExceeded"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

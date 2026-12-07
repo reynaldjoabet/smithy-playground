@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class DeleteAccessKeyRequest(
-    userName: scala.Option[existingUserNameType] = scala.None,
-    accessKeyId: accessKeyIdType
+    userName: scala.Option[java.lang.String] = scala.None,
+    accessKeyId: java.lang.String
 )
 
 object DeleteAccessKeyRequest {

@@ -8,26 +8,26 @@ import smithy.scala.runtime as rt
   * associated metadata.
   */
 final case class DelegationRequest(
-    delegationRequestId: scala.Option[delegationRequestIdType] = scala.None,
-    ownerAccountId: scala.Option[accountIdType] = scala.None,
-    description: scala.Option[delegationRequestDescriptionType] = scala.None,
-    requestMessage: scala.Option[requestMessageType] = scala.None,
+    delegationRequestId: scala.Option[java.lang.String] = scala.None,
+    ownerAccountId: scala.Option[java.lang.String] = scala.None,
+    description: scala.Option[java.lang.String] = scala.None,
+    requestMessage: scala.Option[java.lang.String] = scala.None,
     permissions: scala.Option[DelegationPermission] = scala.None,
-    permissionPolicy: scala.Option[permissionType] = scala.None,
+    permissionPolicy: scala.Option[java.lang.String] = scala.None,
     rolePermissionRestrictionArns: scala.Option[rolePermissionRestrictionArnListType] = scala.None,
-    ownerId: scala.Option[ownerIdType] = scala.None,
-    approverId: scala.Option[arnType] = scala.None,
+    ownerId: scala.Option[java.lang.String] = scala.None,
+    approverId: scala.Option[java.lang.String] = scala.None,
     state: scala.Option[stateType] = scala.None,
-    expirationTime: scala.Option[dateType] = scala.None,
-    requestorId: scala.Option[accountIdType] = scala.None,
-    requestorName: scala.Option[requestorNameType] = scala.None,
-    createDate: scala.Option[dateType] = scala.None,
-    sessionDuration: scala.Option[sessionDurationType] = scala.None,
-    redirectUrl: scala.Option[redirectUrlType] = scala.None,
-    notes: scala.Option[notesType] = scala.None,
-    rejectionReason: scala.Option[notesType] = scala.None,
+    expirationTime: scala.Option[java.time.Instant] = scala.None,
+    requestorId: scala.Option[java.lang.String] = scala.None,
+    requestorName: scala.Option[java.lang.String] = scala.None,
+    createDate: scala.Option[java.time.Instant] = scala.None,
+    sessionDuration: scala.Option[scala.Int] = scala.None,
+    redirectUrl: scala.Option[java.lang.String] = scala.None,
+    notes: scala.Option[java.lang.String] = scala.None,
+    rejectionReason: scala.Option[java.lang.String] = scala.None,
     onlySendByOwner: scala.Boolean = false,
-    updatedTime: scala.Option[dateType] = scala.None
+    updatedTime: scala.Option[java.time.Instant] = scala.None
 )
 
 object DelegationRequest {

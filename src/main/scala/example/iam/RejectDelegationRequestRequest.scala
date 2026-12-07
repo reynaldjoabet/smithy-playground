@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class RejectDelegationRequestRequest(
-    delegationRequestId: delegationRequestIdType,
-    notes: scala.Option[notesType] = scala.None
+    delegationRequestId: java.lang.String,
+    notes: scala.Option[java.lang.String] = scala.None
 )
 
 object RejectDelegationRequestRequest {

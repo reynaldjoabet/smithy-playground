@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Information about a static IP address for a load balancer.
   */
 final case class LoadBalancerAddress(
-    ipAddress: scala.Option[IpAddress] = scala.None,
-    allocationId: scala.Option[AllocationId] = scala.None,
-    privateIPv4Address: scala.Option[PrivateIPv4Address] = scala.None,
-    iPv6Address: scala.Option[IPv6Address] = scala.None
+    ipAddress: scala.Option[java.lang.String] = scala.None,
+    allocationId: scala.Option[java.lang.String] = scala.None,
+    privateIPv4Address: scala.Option[java.lang.String] = scala.None,
+    iPv6Address: scala.Option[java.lang.String] = scala.None
 )
 
 object LoadBalancerAddress {

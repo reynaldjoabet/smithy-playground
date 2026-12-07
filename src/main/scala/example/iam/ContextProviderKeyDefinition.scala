@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   * token to a target trusted context key.
   */
 final case class ContextProviderKeyDefinition(
-    sourceKey: contextProviderSourceKeyType,
-    targetKey: scala.Option[contextProviderTargetKeyType] = scala.None
+    sourceKey: java.lang.String,
+    targetKey: scala.Option[java.lang.String] = scala.None
 )
 
 object ContextProviderKeyDefinition {

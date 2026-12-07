@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class VerifyRequest(
-    keyId: KeyIdType,
-    message: PlaintextType,
+    keyId: java.lang.String,
+    message: rt.Blob,
     messageType: scala.Option[MessageType] = scala.None,
-    signature: CiphertextType,
+    signature: rt.Blob,
     signingAlgorithm: SigningAlgorithmSpec,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None

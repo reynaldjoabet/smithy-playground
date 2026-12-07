@@ -7,19 +7,19 @@ import smithy.scala.runtime as rt
   * Contains metadata about a KMS key.
   */
 final case class KeyMetadata(
-    awsAccountId: scala.Option[AWSAccountIdType] = scala.None,
-    keyId: KeyIdType,
-    arn: scala.Option[ArnType] = scala.None,
-    creationDate: scala.Option[DateType] = scala.None,
+    awsAccountId: scala.Option[java.lang.String] = scala.None,
+    keyId: java.lang.String,
+    arn: scala.Option[java.lang.String] = scala.None,
+    creationDate: scala.Option[java.time.Instant] = scala.None,
     enabled: scala.Boolean = false,
-    description: scala.Option[DescriptionType] = scala.None,
+    description: scala.Option[java.lang.String] = scala.None,
     keyUsage: scala.Option[KeyUsageType] = scala.None,
     keyState: scala.Option[KeyState] = scala.None,
-    deletionDate: scala.Option[DateType] = scala.None,
-    validTo: scala.Option[DateType] = scala.None,
+    deletionDate: scala.Option[java.time.Instant] = scala.None,
+    validTo: scala.Option[java.time.Instant] = scala.None,
     origin: scala.Option[OriginType] = scala.None,
-    customKeyStoreId: scala.Option[CustomKeyStoreIdType] = scala.None,
-    cloudHsmClusterId: scala.Option[CloudHsmClusterIdType] = scala.None,
+    customKeyStoreId: scala.Option[java.lang.String] = scala.None,
+    cloudHsmClusterId: scala.Option[java.lang.String] = scala.None,
     expirationModel: scala.Option[ExpirationModelType] = scala.None,
     keyManager: scala.Option[KeyManagerType] = scala.None,
     customerMasterKeySpec: scala.Option[CustomerMasterKeySpec] = scala.None,
@@ -30,10 +30,10 @@ final case class KeyMetadata(
     encapsulationAlgorithms: scala.Option[EncapsulationAlgorithmSpecList] = scala.None,
     multiRegion: scala.Option[scala.Boolean] = scala.None,
     multiRegionConfiguration: scala.Option[MultiRegionConfiguration] = scala.None,
-    pendingDeletionWindowInDays: scala.Option[PendingWindowInDaysType] = scala.None,
+    pendingDeletionWindowInDays: scala.Option[scala.Int] = scala.None,
     macAlgorithms: scala.Option[MacAlgorithmSpecList] = scala.None,
     xksKeyConfiguration: scala.Option[XksKeyConfigurationType] = scala.None,
-    currentKeyMaterialId: scala.Option[BackingKeyIdType] = scala.None
+    currentKeyMaterialId: scala.Option[java.lang.String] = scala.None
 )
 
 object KeyMetadata {

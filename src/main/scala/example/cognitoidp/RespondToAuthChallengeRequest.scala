@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * The request to respond to an authentication challenge.
   */
 final case class RespondToAuthChallengeRequest(
-    clientId: ClientIdType,
+    clientId: java.lang.String,
     challengeName: ChallengeNameType,
-    session: scala.Option[SessionType] = scala.None,
+    session: scala.Option[java.lang.String] = scala.None,
     challengeResponses: scala.Option[ChallengeResponsesType] = scala.None,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     userContextData: scala.Option[UserContextDataType] = scala.None,

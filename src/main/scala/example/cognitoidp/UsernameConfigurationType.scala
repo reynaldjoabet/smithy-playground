@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The configuration of a user pool for username case sensitivity.
   */
 final case class UsernameConfigurationType(
-    caseSensitive: WrappedBooleanType
+    caseSensitive: scala.Boolean
 )
 
 object UsernameConfigurationType {

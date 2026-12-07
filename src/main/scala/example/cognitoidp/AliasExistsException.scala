@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * number that has already been supplied as an alias for a different user profile.
   */
 final case class AliasExistsException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "AliasExistsException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

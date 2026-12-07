@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class VerifyMacResponse(
-    keyId: scala.Option[KeyIdType] = scala.None,
+    keyId: scala.Option[java.lang.String] = scala.None,
     macValid: scala.Boolean = false,
     macAlgorithm: scala.Option[MacAlgorithmSpec] = scala.None
 )

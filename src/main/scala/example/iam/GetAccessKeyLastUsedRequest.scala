@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetAccessKeyLastUsedRequest(
-    accessKeyId: accessKeyIdType
+    accessKeyId: java.lang.String
 )
 
 object GetAccessKeyLastUsedRequest {

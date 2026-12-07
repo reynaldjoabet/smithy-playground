@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The requested configuration is not valid.
   */
 final case class InvalidConfigurationRequestException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidConfigurationRequestException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

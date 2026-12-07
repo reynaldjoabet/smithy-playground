@@ -3,7 +3,7 @@ package example.secretsmanager
 
 import smithy.scala.runtime as rt
 
-type KmsKeyIdListType = scala.collection.immutable.List[KmsKeyIdType]
+type KmsKeyIdListType = scala.collection.immutable.List[java.lang.String]
 
 object KmsKeyIdListType {
 

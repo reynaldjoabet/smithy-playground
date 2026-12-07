@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateWorkloadIdentityProviderOutboundSignerRequest(
-    workloadIdentityProviderArn: arnType,
+    workloadIdentityProviderArn: java.lang.String,
     outboundSigner: WorkloadIdentityOutboundSignerConfiguration,
-    signingDelayInHours: scala.Option[workloadIdentitySigningDelayInHoursType] = scala.None
+    signingDelayInHours: scala.Option[scala.Int] = scala.None
 )
 
 object CreateWorkloadIdentityProviderOutboundSignerRequest {

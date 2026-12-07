@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class VerifySoftwareTokenResponse(
     status: scala.Option[VerifySoftwareTokenResponseType] = scala.None,
-    session: scala.Option[SessionType] = scala.None
+    session: scala.Option[java.lang.String] = scala.None
 )
 
 object VerifySoftwareTokenResponse {

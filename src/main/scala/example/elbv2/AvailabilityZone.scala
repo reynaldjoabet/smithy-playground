@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Information about an Availability Zone.
   */
 final case class AvailabilityZone(
-    zoneName: scala.Option[ZoneName] = scala.None,
-    subnetId: scala.Option[SubnetId] = scala.None,
-    outpostId: scala.Option[OutpostId] = scala.None,
+    zoneName: scala.Option[java.lang.String] = scala.None,
+    subnetId: scala.Option[java.lang.String] = scala.None,
+    outpostId: scala.Option[java.lang.String] = scala.None,
     loadBalancerAddresses: scala.Option[LoadBalancerAddresses] = scala.None,
     sourceNatIpv6Prefixes: scala.Option[SourceNatIpv6Prefixes] = scala.None
 )

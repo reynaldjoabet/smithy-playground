@@ -4,15 +4,15 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateAccountPasswordPolicyRequest(
-    minimumPasswordLength: scala.Option[minimumPasswordLengthType] = scala.None,
+    minimumPasswordLength: scala.Option[scala.Int] = scala.None,
     requireSymbols: scala.Option[scala.Boolean] = scala.None,
     requireNumbers: scala.Option[scala.Boolean] = scala.None,
     requireUppercaseCharacters: scala.Option[scala.Boolean] = scala.None,
     requireLowercaseCharacters: scala.Option[scala.Boolean] = scala.None,
     allowUsersToChangePassword: scala.Option[scala.Boolean] = scala.None,
-    maxPasswordAge: scala.Option[maxPasswordAgeType] = scala.None,
-    passwordReusePrevention: scala.Option[passwordReusePreventionType] = scala.None,
-    hardExpiry: scala.Option[booleanObjectType] = scala.None
+    maxPasswordAge: scala.Option[scala.Int] = scala.None,
+    passwordReusePrevention: scala.Option[scala.Int] = scala.None,
+    hardExpiry: scala.Option[scala.Boolean] = scala.None
 )
 
 object UpdateAccountPasswordPolicyRequest {

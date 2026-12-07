@@ -6,11 +6,11 @@ import smithy.scala.runtime as rt
 final case class GetServiceLastAccessedDetailsResponse(
     jobStatus: jobStatusType,
     jobType: scala.Option[AccessAdvisorUsageGranularityType] = scala.None,
-    jobCreationDate: dateType,
+    jobCreationDate: java.time.Instant,
     servicesLastAccessed: ServicesLastAccessed,
-    jobCompletionDate: dateType,
+    jobCompletionDate: java.time.Instant,
     isTruncated: scala.Boolean = false,
-    marker: scala.Option[responseMarkerType] = scala.None,
+    marker: scala.Option[java.lang.String] = scala.None,
     error: scala.Option[ErrorDetails] = scala.None
 )
 

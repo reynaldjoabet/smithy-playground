@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class ListResourceServersRequest(
-    userPoolId: UserPoolIdType,
-    maxResults: scala.Option[ListResourceServersLimitType] = scala.None,
-    nextToken: scala.Option[PaginationKeyType] = scala.None
+    userPoolId: java.lang.String,
+    maxResults: scala.Option[scala.Int] = scala.None,
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListResourceServersRequest {

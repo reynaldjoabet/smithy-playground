@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * The request was denied due to request throttling.
   */
 final case class ThrottlingException(
-    message: scala.Option[AvailabilityErrorMessage] = scala.None,
+    message: scala.Option[java.lang.String] = scala.None,
     throttlingReasons: scala.Option[ThrottlingReasonList] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "ThrottlingException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

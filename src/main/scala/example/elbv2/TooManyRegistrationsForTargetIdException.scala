@@ -7,13 +7,13 @@ import smithy.scala.runtime as rt
   * You've reached the limit on the number of times a target can be registered with a load balancer.
   */
 final case class TooManyRegistrationsForTargetIdException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId(
         "com.amazonaws.elasticloadbalancingv2",
         "TooManyRegistrationsForTargetIdException"
       ),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 enum PolicyIdentifier derives CanEqual {
 
   case PolicyType(value: PolicyIdentifierPolicyType)
-  case PolicyArn(value: arnType)
+  case PolicyArn(value: java.lang.String)
   case InlinePolicyIdentifier(value: InlinePolicyIdentifierType)
 
   /**

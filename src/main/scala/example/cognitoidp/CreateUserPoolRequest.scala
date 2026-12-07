@@ -7,18 +7,18 @@ import smithy.scala.runtime as rt
   * Represents the request to create a user pool.
   */
 final case class CreateUserPoolRequest(
-    poolName: UserPoolNameType,
+    poolName: java.lang.String,
     policies: scala.Option[UserPoolPolicyType] = scala.None,
     deletionProtection: scala.Option[DeletionProtectionType] = scala.None,
     lambdaConfig: scala.Option[LambdaConfigType] = scala.None,
     autoVerifiedAttributes: scala.Option[VerifiedAttributesListType] = scala.None,
     aliasAttributes: scala.Option[AliasAttributesListType] = scala.None,
     usernameAttributes: scala.Option[UsernameAttributesListType] = scala.None,
-    smsVerificationMessage: scala.Option[SmsVerificationMessageType] = scala.None,
-    emailVerificationMessage: scala.Option[EmailVerificationMessageType] = scala.None,
-    emailVerificationSubject: scala.Option[EmailVerificationSubjectType] = scala.None,
+    smsVerificationMessage: scala.Option[java.lang.String] = scala.None,
+    emailVerificationMessage: scala.Option[java.lang.String] = scala.None,
+    emailVerificationSubject: scala.Option[java.lang.String] = scala.None,
     verificationMessageTemplate: scala.Option[VerificationMessageTemplateType] = scala.None,
-    smsAuthenticationMessage: scala.Option[SmsVerificationMessageType] = scala.None,
+    smsAuthenticationMessage: scala.Option[java.lang.String] = scala.None,
     mfaConfiguration: scala.Option[UserPoolMfaType] = scala.None,
     userAttributeUpdateSettings: scala.Option[UserAttributeUpdateSettingsType] = scala.None,
     deviceConfiguration: scala.Option[DeviceConfigurationType] = scala.None,

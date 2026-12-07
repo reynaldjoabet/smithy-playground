@@ -4,8 +4,8 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class RestoreSecretResponse(
-    arn: scala.Option[SecretARNType] = scala.None,
-    name: scala.Option[SecretNameType] = scala.None
+    arn: scala.Option[java.lang.String] = scala.None,
+    name: scala.Option[java.lang.String] = scala.None
 )
 
 object RestoreSecretResponse {

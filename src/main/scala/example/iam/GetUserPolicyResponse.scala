@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetUserPolicy request.
   */
 final case class GetUserPolicyResponse(
-    userName: existingUserNameType,
-    policyName: policyNameType,
-    policyDocument: policyDocumentType
+    userName: java.lang.String,
+    policyName: java.lang.String,
+    policyDocument: java.lang.String
 )
 
 object GetUserPolicyResponse {

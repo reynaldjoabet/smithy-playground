@@ -4,9 +4,9 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class ListContributorInsightsInput(
-    tableName: scala.Option[TableArn] = scala.None,
-    nextToken: scala.Option[NextTokenString] = scala.None,
-    maxResults: scala.Option[ListContributorInsightsLimit] = scala.None
+    tableName: scala.Option[java.lang.String] = scala.None,
+    nextToken: scala.Option[java.lang.String] = scala.None,
+    maxResults: scala.Option[scala.Int] = scala.None
 )
 
 object ListContributorInsightsInput {

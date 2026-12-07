@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the input of a DeleteTable operation.
   */
 final case class DeleteTableInput(
-    tableName: TableArn
+    tableName: java.lang.String
 )
 
 object DeleteTableInput {

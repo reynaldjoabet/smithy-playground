@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * A load balancer with the specified name already exists.
   */
 final case class DuplicateLoadBalancerNameException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "DuplicateLoadBalancerNameException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

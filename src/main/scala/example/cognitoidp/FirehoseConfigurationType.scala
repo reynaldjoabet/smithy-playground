@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * threat protection.
   */
 final case class FirehoseConfigurationType(
-    streamArn: scala.Option[ArnType] = scala.None
+    streamArn: scala.Option[java.lang.String] = scala.None
 )
 
 object FirehoseConfigurationType {

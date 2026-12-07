@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Describes a Kinesis data stream destination.
   */
 final case class KinesisDataStreamDestination(
-    streamArn: scala.Option[StreamArn] = scala.None,
+    streamArn: scala.Option[java.lang.String] = scala.None,
     destinationStatus: scala.Option[DestinationStatus] = scala.None,
     destinationStatusDescription: scala.Option[java.lang.String] = scala.None,
     approximateCreationDateTimePrecision: scala.Option[ApproximateCreationDateTimePrecision] =

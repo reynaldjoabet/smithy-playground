@@ -7,14 +7,14 @@ import smithy.scala.runtime as rt
   * Represents the request to exchange a subject token for a new token.
   */
 final case class GetDerivedTokenRequest(
-    clientId: ClientIdType,
-    clientSecret: scala.Option[ClientSecretType] = scala.None,
-    subjectToken: GetDerivedTokenTokenModelType,
+    clientId: java.lang.String,
+    clientSecret: scala.Option[java.lang.String] = scala.None,
+    subjectToken: java.lang.String,
     subjectTokenType: TokenTypeIdentifierType,
-    subjectTokenProviderName: scala.Option[ProviderNameType] = scala.None,
-    actorToken: scala.Option[GetDerivedTokenTokenModelType] = scala.None,
+    subjectTokenProviderName: scala.Option[java.lang.String] = scala.None,
+    actorToken: scala.Option[java.lang.String] = scala.None,
     actorTokenType: scala.Option[TokenTypeIdentifierType] = scala.None,
-    actorTokenProviderName: scala.Option[ProviderNameType] = scala.None,
+    actorTokenProviderName: scala.Option[java.lang.String] = scala.None,
     scopes: scala.Option[ScopeListType] = scala.None,
     audiences: scala.Option[AudienceListType] = scala.None,
     resources: scala.Option[ResourceListType] = scala.None,

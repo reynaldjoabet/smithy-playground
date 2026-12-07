@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Contains the filter criteria used to limit which items are included in an export.
   */
 final case class FilterSpecification(
-    filterExpression: scala.Option[ConditionExpression] = scala.None,
-    projectionExpression: scala.Option[ProjectionExpression] = scala.None,
-    keyConditionExpression: scala.Option[KeyExpression] = scala.None,
+    filterExpression: scala.Option[java.lang.String] = scala.None,
+    projectionExpression: scala.Option[java.lang.String] = scala.None,
+    keyConditionExpression: scala.Option[java.lang.String] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None
 )

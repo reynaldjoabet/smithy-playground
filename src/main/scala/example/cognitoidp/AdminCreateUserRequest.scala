@@ -7,12 +7,12 @@ import smithy.scala.runtime as rt
   * Creates a new user in the specified user pool.
   */
 final case class AdminCreateUserRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType,
+    userPoolId: java.lang.String,
+    username: java.lang.String,
     userAttributes: scala.Option[AttributeListType] = scala.None,
     validationData: scala.Option[AttributeListType] = scala.None,
-    temporaryPassword: scala.Option[PasswordType] = scala.None,
-    forceAliasCreation: scala.Option[ForceAliasCreation] = scala.None,
+    temporaryPassword: scala.Option[java.lang.String] = scala.None,
+    forceAliasCreation: scala.Option[scala.Boolean] = scala.None,
     messageAction: scala.Option[MessageActionType] = scala.None,
     desiredDeliveryMediums: scala.Option[DeliveryMediumListType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None

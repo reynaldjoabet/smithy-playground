@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListBackupsOutput(
     backupSummaries: scala.Option[BackupSummaries] = scala.None,
-    lastEvaluatedBackupArn: scala.Option[BackupArn] = scala.None
+    lastEvaluatedBackupArn: scala.Option[java.lang.String] = scala.None
 )
 
 object ListBackupsOutput {

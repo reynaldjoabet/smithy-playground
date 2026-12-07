@@ -7,15 +7,15 @@ import smithy.scala.runtime as rt
   * Contains the details of the table when the backup was created.
   */
 final case class SourceTableDetails(
-    tableName: TableName,
-    tableId: TableId,
-    tableArn: scala.Option[TableArn] = scala.None,
+    tableName: java.lang.String,
+    tableId: java.lang.String,
+    tableArn: scala.Option[java.lang.String] = scala.None,
     tableSizeBytes: scala.Option[scala.Long] = scala.None,
     keySchema: KeySchema,
-    tableCreationDateTime: TableCreationDateTime,
+    tableCreationDateTime: java.time.Instant,
     provisionedThroughput: ProvisionedThroughput,
     onDemandThroughput: scala.Option[OnDemandThroughput] = scala.None,
-    itemCount: scala.Option[ItemCount] = scala.None,
+    itemCount: scala.Option[scala.Long] = scala.None,
     billingMode: scala.Option[BillingMode] = scala.None
 )
 

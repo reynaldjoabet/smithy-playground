@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class CodeDeliveryDetailsType(
     destination: scala.Option[java.lang.String] = scala.None,
     deliveryMedium: scala.Option[DeliveryMediumType] = scala.None,
-    attributeName: scala.Option[AttributeNameType] = scala.None
+    attributeName: scala.Option[java.lang.String] = scala.None
 )
 
 object CodeDeliveryDetailsType {

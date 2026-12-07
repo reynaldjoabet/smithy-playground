@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type ContextKeyValueListType = scala.collection.immutable.List[ContextKeyValueType]
+type ContextKeyValueListType = scala.collection.immutable.List[java.lang.String]
 
 object ContextKeyValueListType {
 

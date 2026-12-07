@@ -5,8 +5,8 @@ import smithy.scala.runtime as rt
 
 final case class ListSecretsRequest(
     includePlannedDeletion: scala.Option[scala.Boolean] = scala.None,
-    maxResults: scala.Option[MaxResultsType] = scala.None,
-    nextToken: scala.Option[NextTokenType] = scala.None,
+    maxResults: scala.Option[scala.Int] = scala.None,
+    nextToken: scala.Option[java.lang.String] = scala.None,
     filters: scala.Option[FiltersListType] = scala.None,
     sortOrder: scala.Option[SortOrderType] = scala.None,
     sortBy: scala.Option[SortByType] = scala.None

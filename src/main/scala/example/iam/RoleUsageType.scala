@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * returned by the service.
   */
 final case class RoleUsageType(
-    region: scala.Option[RegionNameType] = scala.None,
+    region: scala.Option[java.lang.String] = scala.None,
     resources: scala.Option[ArnListType] = scala.None
 )
 

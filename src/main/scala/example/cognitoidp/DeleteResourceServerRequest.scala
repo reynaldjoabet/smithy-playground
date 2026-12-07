@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class DeleteResourceServerRequest(
-    userPoolId: UserPoolIdType,
-    identifier: ResourceServerIdentifierType
+    userPoolId: java.lang.String,
+    identifier: java.lang.String
 )
 
 object DeleteResourceServerRequest {

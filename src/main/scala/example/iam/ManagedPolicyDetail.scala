@@ -8,17 +8,17 @@ import smithy.scala.runtime as rt
   * number of principal entities (users, groups, and roles) that the policy is attached to.
   */
 final case class ManagedPolicyDetail(
-    policyName: scala.Option[policyNameType] = scala.None,
-    policyId: scala.Option[idType] = scala.None,
-    arn: scala.Option[arnType] = scala.None,
-    path: scala.Option[policyPathType] = scala.None,
-    defaultVersionId: scala.Option[policyVersionIdType] = scala.None,
-    attachmentCount: scala.Option[attachmentCountType] = scala.None,
-    permissionsBoundaryUsageCount: scala.Option[attachmentCountType] = scala.None,
+    policyName: scala.Option[java.lang.String] = scala.None,
+    policyId: scala.Option[java.lang.String] = scala.None,
+    arn: scala.Option[java.lang.String] = scala.None,
+    path: scala.Option[java.lang.String] = scala.None,
+    defaultVersionId: scala.Option[java.lang.String] = scala.None,
+    attachmentCount: scala.Option[scala.Int] = scala.None,
+    permissionsBoundaryUsageCount: scala.Option[scala.Int] = scala.None,
     isAttachable: scala.Boolean = false,
-    description: scala.Option[policyDescriptionType] = scala.None,
-    createDate: scala.Option[dateType] = scala.None,
-    updateDate: scala.Option[dateType] = scala.None,
+    description: scala.Option[java.lang.String] = scala.None,
+    createDate: scala.Option[java.time.Instant] = scala.None,
+    updateDate: scala.Option[java.time.Instant] = scala.None,
     policyVersionList: scala.Option[policyDocumentVersionListType] = scala.None
 )
 

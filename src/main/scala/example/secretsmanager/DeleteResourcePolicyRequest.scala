@@ -4,8 +4,8 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class DeleteResourcePolicyRequest(
-    secretId: SecretIdType,
-    policyName: scala.Option[ResourcePolicyNameType] = scala.None
+    secretId: java.lang.String,
+    policyName: scala.Option[java.lang.String] = scala.None
 )
 
 object DeleteResourcePolicyRequest {

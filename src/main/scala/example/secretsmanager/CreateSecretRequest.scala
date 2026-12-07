@@ -4,17 +4,17 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class CreateSecretRequest(
-    name: NameType,
-    clientRequestToken: scala.Option[ClientRequestTokenType] = scala.None,
-    description: scala.Option[DescriptionType] = scala.None,
-    kmsKeyId: scala.Option[KmsKeyIdType] = scala.None,
-    secretBinary: scala.Option[SecretBinaryType] = scala.None,
-    secretString: scala.Option[SecretStringType] = scala.None,
+    name: java.lang.String,
+    clientRequestToken: scala.Option[java.lang.String] = scala.None,
+    description: scala.Option[java.lang.String] = scala.None,
+    kmsKeyId: scala.Option[java.lang.String] = scala.None,
+    secretBinary: scala.Option[rt.Blob] = scala.None,
+    secretString: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[TagListType] = scala.None,
     addReplicaRegions: scala.Option[AddReplicaRegionListType] = scala.None,
     forceOverwriteReplicaSecret: scala.Option[scala.Boolean] = scala.None,
-    `type`: scala.Option[MedeaTypeType] = scala.None,
-    crossAccountPrimaryARN: scala.Option[SecretARNType] = scala.None
+    `type`: scala.Option[java.lang.String] = scala.None,
+    crossAccountPrimaryARN: scala.Option[java.lang.String] = scala.None
 )
 
 object CreateSecretRequest {

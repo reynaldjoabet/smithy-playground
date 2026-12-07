@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * There is another ongoing conflicting backup control plane operation on the table.
   */
 final case class BackupInUseException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "BackupInUseException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

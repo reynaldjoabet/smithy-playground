@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class UpdateTableInput(
     attributeDefinitions: scala.Option[AttributeDefinitions] = scala.None,
-    tableName: TableArn,
+    tableName: java.lang.String,
     billingMode: scala.Option[BillingMode] = scala.None,
     provisionedThroughput: scala.Option[ProvisionedThroughput] = scala.None,
     globalSecondaryIndexUpdates: scala.Option[GlobalSecondaryIndexUpdateList] = scala.None,
@@ -16,14 +16,14 @@ final case class UpdateTableInput(
     sseSpecification: scala.Option[SSESpecification] = scala.None,
     replicaUpdates: scala.Option[ReplicationGroupUpdateList] = scala.None,
     tableClass: scala.Option[TableClass] = scala.None,
-    deletionProtectionEnabled: scala.Option[DeletionProtectionEnabled] = scala.None,
+    deletionProtectionEnabled: scala.Option[scala.Boolean] = scala.None,
     multiRegionConsistency: scala.Option[MultiRegionConsistency] = scala.None,
     globalTableWitnessUpdates: scala.Option[GlobalTableWitnessGroupUpdateList] = scala.None,
     onDemandThroughput: scala.Option[OnDemandThroughput] = scala.None,
     warmThroughput: scala.Option[WarmThroughput] = scala.None,
     globalTableSettingsReplicationMode: scala.Option[GlobalTableSettingsReplicationMode] =
       scala.None,
-    disassociationProtectionEnabled: scala.Option[DisassociationProtectionEnabled] = scala.None,
+    disassociationProtectionEnabled: scala.Option[scala.Boolean] = scala.None,
     vectorIndexUpdates: scala.Option[VectorIndexUpdateList] = scala.None
 )
 

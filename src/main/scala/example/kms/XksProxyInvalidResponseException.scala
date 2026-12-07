@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * KMS cannot interpret the response it received from the external key store proxy.
   */
 final case class XksProxyInvalidResponseException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyInvalidResponseException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

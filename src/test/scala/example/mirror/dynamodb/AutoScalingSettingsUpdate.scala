@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * index.
   */
 final case class AutoScalingSettingsUpdate(
-    minimumUnits: scala.Option[PositiveLongObject] = scala.None,
-    maximumUnits: scala.Option[PositiveLongObject] = scala.None,
+    minimumUnits: scala.Option[scala.Long] = scala.None,
+    maximumUnits: scala.Option[scala.Long] = scala.None,
     autoScalingDisabled: scala.Option[scala.Boolean] = scala.None,
-    autoScalingRoleArn: scala.Option[AutoScalingRoleArn] = scala.None,
+    autoScalingRoleArn: scala.Option[java.lang.String] = scala.None,
     scalingPolicyUpdate: scala.Option[AutoScalingPolicyUpdate] = scala.None
 )
 

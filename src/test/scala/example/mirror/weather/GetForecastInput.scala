@@ -4,9 +4,9 @@ package example.mirror.weather
 import smithy.scala.runtime as rt
 
 final case class GetForecastInput(
-    city: CityName,
-    size: scala.Option[PageSize] = scala.None,
-    token: scala.Option[PageToken] = scala.None,
+    city: java.lang.String,
+    size: scala.Option[scala.Int] = scala.None,
+    token: scala.Option[java.lang.String] = scala.None,
     units: scala.Option[Units] = scala.None,
     detail: scala.Option[Detail] = scala.None
 )

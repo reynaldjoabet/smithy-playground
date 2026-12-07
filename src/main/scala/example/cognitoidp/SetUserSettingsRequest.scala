@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the request to set user settings.
   */
 final case class SetUserSettingsRequest(
-    accessToken: TokenModelType,
+    accessToken: java.lang.String,
     mfaOptions: MFAOptionListType
 )
 

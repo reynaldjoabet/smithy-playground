@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type ListenerArns = scala.collection.immutable.List[ListenerArn]
+type ListenerArns = scala.collection.immutable.List[java.lang.String]
 
 object ListenerArns {
 

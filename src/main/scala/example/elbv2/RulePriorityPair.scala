@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about the priorities for the rules for a listener.
   */
 final case class RulePriorityPair(
-    ruleArn: scala.Option[RuleArn] = scala.None,
-    priority: scala.Option[RulePriority] = scala.None
+    ruleArn: scala.Option[java.lang.String] = scala.None,
+    priority: scala.Option[scala.Int] = scala.None
 )
 
 object RulePriorityPair {

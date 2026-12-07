@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about a target group attribute.
   */
 final case class TargetGroupAttribute(
-    key: scala.Option[TargetGroupAttributeKey] = scala.None,
-    value: scala.Option[TargetGroupAttributeValue] = scala.None
+    key: scala.Option[java.lang.String] = scala.None,
+    value: scala.Option[java.lang.String] = scala.None
 )
 
 object TargetGroupAttribute {

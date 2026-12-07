@@ -4,10 +4,10 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class ModifyListenerInput(
-    listenerArn: scala.Option[ListenerArn] = scala.None,
-    port: scala.Option[Port] = scala.None,
+    listenerArn: scala.Option[java.lang.String] = scala.None,
+    port: scala.Option[scala.Int] = scala.None,
     protocol: scala.Option[ProtocolEnum] = scala.None,
-    sslPolicy: scala.Option[SslPolicyName] = scala.None,
+    sslPolicy: scala.Option[java.lang.String] = scala.None,
     certificates: scala.Option[CertificateList] = scala.None,
     defaultActions: scala.Option[Actions] = scala.None,
     alpnPolicy: scala.Option[AlpnPolicyName] = scala.None,

@@ -9,8 +9,8 @@ import smithy.scala.runtime as rt
   */
 final case class CancellationReason(
     item: scala.Option[AttributeMap] = scala.None,
-    code: scala.Option[Code] = scala.None,
-    message: scala.Option[ErrorMessage] = scala.None
+    code: scala.Option[java.lang.String] = scala.None,
+    message: scala.Option[java.lang.String] = scala.None
 )
 
 object CancellationReason {

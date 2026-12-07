@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * request.
   */
 final case class KmsInvalidState(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "KmsInvalidState"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

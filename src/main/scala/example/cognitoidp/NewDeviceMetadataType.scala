@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * remember devices and a user signs in with an unrecognized device.
   */
 final case class NewDeviceMetadataType(
-    deviceKey: scala.Option[DeviceKeyType] = scala.None,
+    deviceKey: scala.Option[java.lang.String] = scala.None,
     deviceGroupKey: scala.Option[java.lang.String] = scala.None
 )
 

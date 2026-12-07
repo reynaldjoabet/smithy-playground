@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class NotifyConfigurationType(
     from: scala.Option[java.lang.String] = scala.None,
     replyTo: scala.Option[java.lang.String] = scala.None,
-    sourceArn: ArnType,
+    sourceArn: java.lang.String,
     blockEmail: scala.Option[NotifyEmailType] = scala.None,
     noActionEmail: scala.Option[NotifyEmailType] = scala.None,
     mfaEmail: scala.Option[NotifyEmailType] = scala.None

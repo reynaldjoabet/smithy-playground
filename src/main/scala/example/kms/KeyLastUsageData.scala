@@ -9,9 +9,9 @@ import smithy.scala.runtime as rt
   */
 final case class KeyLastUsageData(
     operation: scala.Option[KeyLastUsageTrackingOperation] = scala.None,
-    timestamp: scala.Option[DateType] = scala.None,
-    cloudTrailEventId: scala.Option[CloudTrailEventIdType] = scala.None,
-    kmsRequestId: scala.Option[KmsRequestIdType] = scala.None
+    timestamp: scala.Option[java.time.Instant] = scala.None,
+    cloudTrailEventId: scala.Option[java.lang.String] = scala.None,
+    kmsRequestId: scala.Option[java.lang.String] = scala.None
 )
 
 object KeyLastUsageData {

@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   * vector write request bytes.
   */
 final case class VectorCapacity(
-    vectorSearchRequestBytes: scala.Option[ConsumedCapacityUnits] = scala.None,
-    vectorWriteRequestBytes: scala.Option[ConsumedCapacityUnits] = scala.None
+    vectorSearchRequestBytes: scala.Option[scala.Double] = scala.None,
+    vectorWriteRequestBytes: scala.Option[scala.Double] = scala.None
 )
 
 object VectorCapacity {

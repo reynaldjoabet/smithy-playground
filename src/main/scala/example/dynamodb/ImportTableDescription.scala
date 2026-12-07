@@ -7,25 +7,25 @@ import smithy.scala.runtime as rt
   * Represents the properties of the table being imported into.
   */
 final case class ImportTableDescription(
-    importArn: scala.Option[ImportArn] = scala.None,
+    importArn: scala.Option[java.lang.String] = scala.None,
     importStatus: scala.Option[ImportStatus] = scala.None,
-    tableArn: scala.Option[TableArn] = scala.None,
-    tableId: scala.Option[TableId] = scala.None,
-    clientToken: scala.Option[ClientToken] = scala.None,
+    tableArn: scala.Option[java.lang.String] = scala.None,
+    tableId: scala.Option[java.lang.String] = scala.None,
+    clientToken: scala.Option[java.lang.String] = scala.None,
     s3BucketSource: scala.Option[S3BucketSource] = scala.None,
-    errorCount: ErrorCount = ErrorCount(0L),
-    cloudWatchLogGroupArn: scala.Option[CloudWatchLogGroupArn] = scala.None,
+    errorCount: scala.Long = 0L,
+    cloudWatchLogGroupArn: scala.Option[java.lang.String] = scala.None,
     inputFormat: scala.Option[InputFormat] = scala.None,
     inputFormatOptions: scala.Option[InputFormatOptions] = scala.None,
     inputCompressionType: scala.Option[InputCompressionType] = scala.None,
     tableCreationParameters: scala.Option[TableCreationParameters] = scala.None,
-    startTime: scala.Option[ImportStartTime] = scala.None,
-    endTime: scala.Option[ImportEndTime] = scala.None,
+    startTime: scala.Option[java.time.Instant] = scala.None,
+    endTime: scala.Option[java.time.Instant] = scala.None,
     processedSizeBytes: scala.Option[scala.Long] = scala.None,
-    processedItemCount: ProcessedItemCount = ProcessedItemCount(0L),
-    importedItemCount: ImportedItemCount = ImportedItemCount(0L),
-    failureCode: scala.Option[FailureCode] = scala.None,
-    failureMessage: scala.Option[FailureMessage] = scala.None
+    processedItemCount: scala.Long = 0L,
+    importedItemCount: scala.Long = 0L,
+    failureCode: scala.Option[java.lang.String] = scala.None,
+    failureMessage: scala.Option[java.lang.String] = scala.None
 )
 
 object ImportTableDescription {

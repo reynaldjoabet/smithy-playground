@@ -4,9 +4,9 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class UpdateGlobalTableSettingsInput(
-    globalTableName: TableName,
+    globalTableName: java.lang.String,
     globalTableBillingMode: scala.Option[BillingMode] = scala.None,
-    globalTableProvisionedWriteCapacityUnits: scala.Option[PositiveLongObject] = scala.None,
+    globalTableProvisionedWriteCapacityUnits: scala.Option[scala.Long] = scala.None,
     globalTableProvisionedWriteCapacityAutoScalingSettingsUpdate: scala.Option[
       AutoScalingSettingsUpdate
     ] = scala.None,

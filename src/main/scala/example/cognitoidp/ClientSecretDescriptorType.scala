@@ -8,9 +8,9 @@ import smithy.scala.runtime as rt
   * timestamp.
   */
 final case class ClientSecretDescriptorType(
-    clientSecretId: scala.Option[ClientSecretIdType] = scala.None,
-    clientSecretValue: scala.Option[ClientSecretType] = scala.None,
-    clientSecretCreateDate: scala.Option[DateType] = scala.None
+    clientSecretId: scala.Option[java.lang.String] = scala.None,
+    clientSecretValue: scala.Option[java.lang.String] = scala.None,
+    clientSecretCreateDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object ClientSecretDescriptorType {

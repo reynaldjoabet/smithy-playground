@@ -12,7 +12,7 @@ final case class GetAccountAuthorizationDetailsResponse(
     roleDetailList: scala.Option[roleDetailListType] = scala.None,
     policies: scala.Option[ManagedPolicyDetailListType] = scala.None,
     isTruncated: scala.Boolean = false,
-    marker: scala.Option[responseMarkerType] = scala.None
+    marker: scala.Option[java.lang.String] = scala.None
 )
 
 object GetAccountAuthorizationDetailsResponse {

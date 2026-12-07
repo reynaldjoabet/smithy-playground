@@ -4,8 +4,8 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class RestoreTableFromBackupInput(
-    targetTableName: TableName,
-    backupArn: BackupArn,
+    targetTableName: java.lang.String,
+    backupArn: java.lang.String,
     billingModeOverride: scala.Option[BillingMode] = scala.None,
     globalSecondaryIndexOverride: scala.Option[GlobalSecondaryIndexList] = scala.None,
     localSecondaryIndexOverride: scala.Option[LocalSecondaryIndexList] = scala.None,

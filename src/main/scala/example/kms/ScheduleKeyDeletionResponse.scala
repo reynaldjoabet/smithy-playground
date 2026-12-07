@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ScheduleKeyDeletionResponse(
-    keyId: scala.Option[KeyIdType] = scala.None,
-    deletionDate: scala.Option[DateType] = scala.None,
+    keyId: scala.Option[java.lang.String] = scala.None,
+    deletionDate: scala.Option[java.time.Instant] = scala.None,
     keyState: scala.Option[KeyState] = scala.None,
-    pendingWindowInDays: scala.Option[PendingWindowInDaysType] = scala.None
+    pendingWindowInDays: scala.Option[scala.Int] = scala.None
 )
 
 object ScheduleKeyDeletionResponse {

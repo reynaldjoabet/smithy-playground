@@ -7,16 +7,16 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful CreateWorkloadIdentityProvider request.
   */
 final case class CreateWorkloadIdentityProviderResponse(
-    arn: arnType,
+    arn: java.lang.String,
     resourceScope: workloadIdentityProviderScopeType,
-    providerName: workloadIdentityProviderNameType,
-    providerId: idType,
-    description: scala.Option[workloadIdentityProviderDescriptionType] = scala.None,
+    providerName: java.lang.String,
+    providerId: java.lang.String,
+    description: scala.Option[java.lang.String] = scala.None,
     scheme: workloadIdentityProviderSchemeType,
-    workloadIdentityDomain: scala.Option[WorkloadIdentityDomainType] = scala.None,
+    workloadIdentityDomain: scala.Option[java.lang.String] = scala.None,
     outboundSigners: scala.Option[WorkloadIdentityOutboundSigners] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
-    createDate: dateType
+    createDate: java.time.Instant
 )
 
 object CreateWorkloadIdentityProviderResponse {

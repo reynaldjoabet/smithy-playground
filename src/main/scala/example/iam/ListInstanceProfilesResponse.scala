@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ListInstanceProfilesResponse(
     instanceProfiles: instanceProfileListType,
     isTruncated: scala.Boolean = false,
-    marker: scala.Option[responseMarkerType] = scala.None
+    marker: scala.Option[java.lang.String] = scala.None
 )
 
 object ListInstanceProfilesResponse {

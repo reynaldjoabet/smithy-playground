@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was denied due to request throttling.
   */
 final case class RequestThrottled(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "RequestThrottled"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

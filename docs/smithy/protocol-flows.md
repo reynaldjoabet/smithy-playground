@@ -124,7 +124,7 @@ BUILD TIME
 │       WeatherClient.scala with Operations.GetForecast                                        │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
-RUN TIME: weather.getForecast(GetForecastInput(CityName("Oslo")))
+RUN TIME: weather.getForecast(GetForecastInput("Oslo"))
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✓ 6   Pipeline             pipeline.invoke(Operations.GetForecast, input)                    │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
@@ -561,7 +561,7 @@ BUILD TIME
 │       ProtocolInfo.JsonRpc (jsonrpc#jsonRpc) exists, but forService throws                   │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 
-RUN TIME: what weather.getForecast(GetForecastInput(CityName("Oslo"))) needs
+RUN TIME: what weather.getForecast(GetForecastInput("Oslo")) needs
 ┌──────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ✓ 6   Pipeline             unchanged                                                         │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘

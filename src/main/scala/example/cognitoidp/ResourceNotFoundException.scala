@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown when the Amazon Cognito service can't find the requested resource.
   */
 final case class ResourceNotFoundException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ResourceNotFoundException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

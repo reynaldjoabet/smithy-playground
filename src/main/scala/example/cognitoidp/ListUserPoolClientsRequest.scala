@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Represents the request to list the user pool clients.
   */
 final case class ListUserPoolClientsRequest(
-    userPoolId: UserPoolIdType,
-    maxResults: scala.Option[QueryLimit] = scala.None,
-    nextToken: scala.Option[PaginationKey] = scala.None,
+    userPoolId: java.lang.String,
+    maxResults: scala.Option[scala.Int] = scala.None,
+    nextToken: scala.Option[java.lang.String] = scala.None,
     clientType: scala.Option[ClientTypeType] = scala.None
 )
 

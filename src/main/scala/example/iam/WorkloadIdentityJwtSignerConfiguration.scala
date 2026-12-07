@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the configuration of an IAM-managed JWT signing key.
   */
 final case class WorkloadIdentityJwtSignerConfiguration(
-    keyAlgorithm: workloadIdentitySignerAlgorithmType
+    keyAlgorithm: java.lang.String
 )
 
 object WorkloadIdentityJwtSignerConfiguration {

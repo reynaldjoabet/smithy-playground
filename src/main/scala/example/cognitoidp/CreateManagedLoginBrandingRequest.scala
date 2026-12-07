@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class CreateManagedLoginBrandingRequest(
-    userPoolId: UserPoolIdType,
-    clientId: ClientIdType,
+    userPoolId: java.lang.String,
+    clientId: java.lang.String,
     useCognitoProvidedValues: scala.Option[scala.Boolean] = scala.None,
     settings: scala.Option[rt.Document] = scala.None,
     assets: scala.Option[AssetListType] = scala.None

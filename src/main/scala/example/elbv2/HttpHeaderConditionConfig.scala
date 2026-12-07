@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Information about an HTTP header condition.
   */
 final case class HttpHeaderConditionConfig(
-    httpHeaderName: scala.Option[HttpHeaderConditionName] = scala.None,
+    httpHeaderName: scala.Option[java.lang.String] = scala.None,
     values: scala.Option[ListOfString] = scala.None,
     regexValues: scala.Option[ListOfString] = scala.None
 )

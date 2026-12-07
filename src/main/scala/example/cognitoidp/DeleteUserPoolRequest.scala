@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the request to delete a user pool.
   */
 final case class DeleteUserPoolRequest(
-    userPoolId: UserPoolIdType
+    userPoolId: java.lang.String
 )
 
 object DeleteUserPoolRequest {

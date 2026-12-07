@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateServiceSpecificCredentialRequest(
-    userName: userNameType,
-    serviceName: serviceName,
-    credentialAgeDays: scala.Option[credentialAgeDays] = scala.None
+    userName: java.lang.String,
+    serviceName: java.lang.String,
+    credentialAgeDays: scala.Option[scala.Int] = scala.None
 )
 
 object CreateServiceSpecificCredentialRequest {

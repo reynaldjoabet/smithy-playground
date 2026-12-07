@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Represents the output of a DescribeLimits operation.
   */
 final case class DescribeLimitsOutput(
-    accountMaxReadCapacityUnits: scala.Option[PositiveLongObject] = scala.None,
-    accountMaxWriteCapacityUnits: scala.Option[PositiveLongObject] = scala.None,
-    tableMaxReadCapacityUnits: scala.Option[PositiveLongObject] = scala.None,
-    tableMaxWriteCapacityUnits: scala.Option[PositiveLongObject] = scala.None
+    accountMaxReadCapacityUnits: scala.Option[scala.Long] = scala.None,
+    accountMaxWriteCapacityUnits: scala.Option[scala.Long] = scala.None,
+    tableMaxReadCapacityUnits: scala.Option[scala.Long] = scala.None,
+    tableMaxWriteCapacityUnits: scala.Option[scala.Long] = scala.None
 )
 
 object DescribeLimitsOutput {

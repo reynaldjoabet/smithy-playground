@@ -4,7 +4,7 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class UpdateContinuousBackupsInput(
-    tableName: TableArn,
+    tableName: java.lang.String,
     pointInTimeRecoverySpecification: PointInTimeRecoverySpecification
 )
 

@@ -4,11 +4,11 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UploadServerCertificateRequest(
-    path: scala.Option[pathType] = scala.None,
-    serverCertificateName: serverCertificateNameType,
-    certificateBody: certificateBodyType,
-    privateKey: privateKeyType,
-    certificateChain: scala.Option[certificateChainType] = scala.None,
+    path: scala.Option[java.lang.String] = scala.None,
+    serverCertificateName: java.lang.String,
+    certificateBody: java.lang.String,
+    privateKey: java.lang.String,
+    certificateChain: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None
 )
 

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown when Amazon Cognito encounters an internal server error.
   */
 final case class InternalServerException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InternalServerException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "server"
     )
 

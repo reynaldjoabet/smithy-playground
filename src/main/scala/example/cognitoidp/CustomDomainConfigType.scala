@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The configuration for a custom domain, including the SSL certificate and TLS security policy.
   */
 final case class CustomDomainConfigType(
-    certificateArn: ArnType,
+    certificateArn: java.lang.String,
     securityPolicy: scala.Option[SecurityPolicyType] = scala.None
 )
 

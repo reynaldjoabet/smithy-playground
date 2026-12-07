@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateAccountAliasRequest(
-    accountAlias: accountAliasType
+    accountAlias: java.lang.String
 )
 
 object CreateAccountAliasRequest {

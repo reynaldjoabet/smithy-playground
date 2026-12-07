@@ -32,32 +32,25 @@ class AvroSchemaCodecSpec extends munit.FunSuite {
     c.deserialize(bytes)(r => sc.read(r, sc.schema))
 
   private val table = TableDescription(
-    tableName = Some(TableName("orders")),
+    tableName = Some("orders"),
     tableStatus = Some(TableStatus.ACTIVE),
-    creationDateTime = Some(Date(Instant.parse("2026-11-27T09:30:00.250123Z"))),
+    creationDateTime = Some(Instant.parse("2026-11-27T09:30:00.250123Z")),
     itemCount = Some(42L),
     provisionedThroughput = Some(
-      ProvisionedThroughputDescription(
-        readCapacityUnits = Some(NonNegativeLongObject(5L)),
-        writeCapacityUnits = Some(NonNegativeLongObject(1L))
-      )
+      ProvisionedThroughputDescription(readCapacityUnits = Some(5L), writeCapacityUnits = Some(1L))
     )
   )
 
   private val put = Put(
     item = Map(
-      "id"   -> AttributeValue.S(StringAttributeValue("o-1")),
-      "data" -> AttributeValue.B(BinaryAttributeValue(Blob.fromUtf8("bytes"))),
+      "id"   -> AttributeValue.S("o-1"),
+      "data" -> AttributeValue.B(Blob.fromUtf8("bytes")),
       "tags" -> AttributeValue.L(
-        List(
-          AttributeValue.N(NumberAttributeValue("1")),
-          AttributeValue.BOOL(BooleanAttributeValue(true)),
-          AttributeValue.NULL(NullAttributeValue(true))
-        )
+        List(AttributeValue.N("1"), AttributeValue.BOOL(true), AttributeValue.NULL(true))
       ),
       "inner" -> AttributeValue.M(Map("deep" -> AttributeValue.M(Map.empty)))
     ),
-    tableName = TableArn("orders")
+    tableName = "orders"
   )
 
   private val forecast = GetForecastOutput(
@@ -67,7 +60,7 @@ class AvroSchemaCodecSpec extends munit.FunSuite {
         None
       )
     ),
-    next = Some(PageToken("token: with a colon")),
+    next = Some("token: with a colon"),
     `type` = Kind.Sunny
   )
 
@@ -142,7 +135,7 @@ class AvroSchemaCodecSpec extends munit.FunSuite {
     enc.flush()
     assertEquals(
       read[GetForecastOutput](codec, out.toByteArray),
-      GetForecastOutput(next = Some(PageToken("n")), `type` = Kind.Rain(7))
+      GetForecastOutput(next = Some("n"), `type` = Kind.Rain(7))
     )
   }
 

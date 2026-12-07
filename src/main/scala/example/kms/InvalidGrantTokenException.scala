@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the specified grant token is not valid.
   */
 final case class InvalidGrantTokenException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "InvalidGrantTokenException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

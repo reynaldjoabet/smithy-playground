@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Contains information about an SSH public key, without the key's body or fingerprint.
   */
 final case class SSHPublicKeyMetadata(
-    userName: userNameType,
-    sshPublicKeyId: publicKeyIdType,
+    userName: java.lang.String,
+    sshPublicKeyId: java.lang.String,
     status: statusType,
-    uploadDate: dateType
+    uploadDate: java.time.Instant
 )
 
 object SSHPublicKeyMetadata {

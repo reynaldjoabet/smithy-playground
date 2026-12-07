@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListKeyRotationsResponse(
     rotations: scala.Option[RotationsList] = scala.None,
-    nextMarker: scala.Option[MarkerType] = scala.None,
+    nextMarker: scala.Option[java.lang.String] = scala.None,
     truncated: scala.Boolean = false
 )
 

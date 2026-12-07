@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The pool-wide token session settings for a user pool.
   */
 final case class UserPoolTokenSessionConfigType(
-    maxPerUser: MaxSessionsPerUserType
+    maxPerUser: scala.Int
 )
 
 object UserPoolTokenSessionConfigType {

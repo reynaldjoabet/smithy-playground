@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the specified KMS key is not enabled.
   */
 final case class DisabledException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "DisabledException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

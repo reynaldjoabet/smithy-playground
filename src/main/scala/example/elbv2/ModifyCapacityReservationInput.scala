@@ -4,9 +4,9 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class ModifyCapacityReservationInput(
-    loadBalancerArn: scala.Option[LoadBalancerArn] = scala.None,
+    loadBalancerArn: scala.Option[java.lang.String] = scala.None,
     minimumLoadBalancerCapacity: scala.Option[MinimumLoadBalancerCapacity] = scala.None,
-    resetCapacityReservation: scala.Option[ResetCapacityReservation] = scala.None
+    resetCapacityReservation: scala.Option[scala.Boolean] = scala.None
 )
 
 object ModifyCapacityReservationInput {

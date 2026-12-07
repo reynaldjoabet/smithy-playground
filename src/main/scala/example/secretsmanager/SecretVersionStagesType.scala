@@ -3,7 +3,7 @@ package example.secretsmanager
 
 import smithy.scala.runtime as rt
 
-type SecretVersionStagesType = scala.collection.immutable.List[SecretVersionStageType]
+type SecretVersionStagesType = scala.collection.immutable.List[java.lang.String]
 
 object SecretVersionStagesType {
 

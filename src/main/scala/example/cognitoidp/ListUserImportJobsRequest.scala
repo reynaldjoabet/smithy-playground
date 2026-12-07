@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Represents the request to list the user import jobs.
   */
 final case class ListUserImportJobsRequest(
-    userPoolId: UserPoolIdType,
-    maxResults: PoolQueryLimitType,
-    paginationToken: scala.Option[PaginationKeyType] = scala.None
+    userPoolId: java.lang.String,
+    maxResults: scala.Int,
+    paginationToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListUserImportJobsRequest {

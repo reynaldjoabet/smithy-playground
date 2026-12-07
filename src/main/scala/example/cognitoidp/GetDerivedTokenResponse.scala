@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the response to a token exchange request.
   */
 final case class GetDerivedTokenResponse(
-    issuedToken: TokenModelType,
+    issuedToken: java.lang.String,
     issuedTokenType: IssuedTokenTypeIdentifierType,
     tokenType: OAuthTokenTypeType,
     expiresIn: scala.Int = 0,

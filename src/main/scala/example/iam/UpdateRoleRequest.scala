@@ -4,11 +4,11 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateRoleRequest(
-    roleName: roleNameType,
-    description: scala.Option[roleDescriptionType] = scala.None,
-    maxSessionDuration: scala.Option[roleMaxSessionDurationType] = scala.None,
-    maxSigninSessionDuration: scala.Option[maxSigninSessionDurationType] = scala.None,
-    resetMaxSigninSessionDuration: scala.Option[booleanObjectType] = scala.None
+    roleName: java.lang.String,
+    description: scala.Option[java.lang.String] = scala.None,
+    maxSessionDuration: scala.Option[scala.Int] = scala.None,
+    maxSigninSessionDuration: scala.Option[scala.Int] = scala.None,
+    resetMaxSigninSessionDuration: scala.Option[scala.Boolean] = scala.None
 )
 
 object UpdateRoleRequest {

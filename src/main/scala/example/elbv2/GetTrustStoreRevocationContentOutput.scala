@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class GetTrustStoreRevocationContentOutput(
-    location: scala.Option[Location] = scala.None
+    location: scala.Option[java.lang.String] = scala.None
 )
 
 object GetTrustStoreRevocationContentOutput {

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class RecipientInfo(
     keyEncryptionAlgorithm: scala.Option[KeyEncryptionMechanism] = scala.None,
-    attestationDocument: scala.Option[AttestationDocumentType] = scala.None
+    attestationDocument: scala.Option[rt.Blob] = scala.None
 )
 
 object RecipientInfo {

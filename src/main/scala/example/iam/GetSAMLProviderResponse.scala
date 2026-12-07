@@ -7,17 +7,17 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetSAMLProvider request.
   */
 final case class GetSAMLProviderResponse(
-    samlProviderUUID: scala.Option[privateKeyIdType] = scala.None,
-    samlMetadataDocument: scala.Option[SAMLMetadataDocumentType] = scala.None,
+    samlProviderUUID: scala.Option[java.lang.String] = scala.None,
+    samlMetadataDocument: scala.Option[java.lang.String] = scala.None,
     contextProvider: scala.Option[ContextProvider] = scala.None,
     samlKeyHashes: scala.Option[SAMLKeyHashListType] = scala.None,
-    createDate: scala.Option[dateType] = scala.None,
-    validUntil: scala.Option[dateType] = scala.None,
+    createDate: scala.Option[java.time.Instant] = scala.None,
+    validUntil: scala.Option[java.time.Instant] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
     assertionEncryptionMode: scala.Option[assertionEncryptionModeType] = scala.None,
     privateKeyList: scala.Option[privateKeyList] = scala.None,
-    identityCenterInstanceArn: scala.Option[identityCenterInstanceArnType] = scala.None,
-    identityStoreArn: scala.Option[arnType] = scala.None
+    identityCenterInstanceArn: scala.Option[java.lang.String] = scala.None,
+    identityStoreArn: scala.Option[java.lang.String] = scala.None
 )
 
 object GetSAMLProviderResponse {

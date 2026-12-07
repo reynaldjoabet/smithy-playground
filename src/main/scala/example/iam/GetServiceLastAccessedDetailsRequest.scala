@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetServiceLastAccessedDetailsRequest(
-    jobId: jobIDType,
-    maxItems: scala.Option[maxItemsType] = scala.None,
-    marker: scala.Option[markerType] = scala.None
+    jobId: java.lang.String,
+    maxItems: scala.Option[scala.Int] = scala.None,
+    marker: scala.Option[java.lang.String] = scala.None
 )
 
 object GetServiceLastAccessedDetailsRequest {

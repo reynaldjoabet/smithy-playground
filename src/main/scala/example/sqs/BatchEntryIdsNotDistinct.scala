@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Two or more batch entries in the request have the same Id.
   */
 final case class BatchEntryIdsNotDistinct(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "BatchEntryIdsNotDistinct"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

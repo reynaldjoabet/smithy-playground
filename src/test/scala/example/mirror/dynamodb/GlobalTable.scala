@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the properties of a global table.
   */
 final case class GlobalTable(
-    globalTableName: scala.Option[TableName] = scala.None,
+    globalTableName: scala.Option[java.lang.String] = scala.None,
     replicationGroup: scala.Option[ReplicaList] = scala.None
 )
 

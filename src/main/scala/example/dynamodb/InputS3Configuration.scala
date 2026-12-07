@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Contains the Amazon S3 location and format settings for bulk operation input.
   */
 final case class InputS3Configuration(
-    s3BucketOwner: scala.Option[S3BucketOwner] = scala.None,
-    s3Bucket: S3Bucket,
-    s3KeyPrefix: scala.Option[S3Prefix] = scala.None,
+    s3BucketOwner: scala.Option[java.lang.String] = scala.None,
+    s3Bucket: java.lang.String,
+    s3KeyPrefix: scala.Option[java.lang.String] = scala.None,
     inputFormat: BulkOperationInputFormat,
     inputCompressionType: scala.Option[InputCompressionType] = scala.None
 )

@@ -27,9 +27,10 @@ import Naming.*
   * Generates a Scala 3 client for one service: a case class, enum or type alias per shape (each
   * with a schema and schema-driven write/read methods), error classes, and the client.
   *
-  * A named simple shape (`string TableName`) becomes `opaque type TableName <: String = String`, so
-  * a `TableName` and an `IndexName` can't be swapped; with `opaqueTypes = false` it is plain
-  * `String`. Names that only restate a type (`String`, `BoxedInteger`, `LongObject`…) stay plain.
+  * A named simple shape (`string TableName`) is its plain Scala type (`String`). With
+  * `opaqueTypes`, it becomes `opaque type TableName <: String = String`, so a `TableName` and an
+  * `IndexName` can't be swapped. Names that only restate a type (`String`, `BoxedInteger`,
+  * `LongObject`…) stay plain.
   *
   * Generated code only describes shapes. The wire format lives in the runtime's codecs and
   * protocols, so supporting another protocol is a runtime change, not a generator change.
@@ -44,7 +45,7 @@ object ScalaClientGenerator {
       serviceId: ShapeId,
       packageName: String,
       derivation: Derivation = Derivation.Hearth,
-      opaqueTypes: Boolean = true
+      opaqueTypes: Boolean = false
   ): Map[String, String] =
     new Generator(
       model,
@@ -204,7 +205,7 @@ private final class Generator(
   }
 
   /**
-    * A named simple shape that gets its own opaque type (unless `opaqueTypes` is off).
+    * A named simple shape that gets its own opaque type (only with `opaqueTypes`).
     */
   private def isOpaque(s: Shape): Boolean =
     opaqueTypes && !Prelude.isPreludeShape(s.getId) &&

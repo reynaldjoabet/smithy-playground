@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * the simulation.
   */
 final case class Statement(
-    sourcePolicyId: scala.Option[PolicyIdentifierType] = scala.None,
+    sourcePolicyId: scala.Option[java.lang.String] = scala.None,
     sourcePolicyType: scala.Option[PolicySourceType] = scala.None,
     startPosition: scala.Option[Position] = scala.None,
     endPosition: scala.Option[Position] = scala.None

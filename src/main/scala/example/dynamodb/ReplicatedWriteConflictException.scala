@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * request in another Region.
   */
 final case class ReplicatedWriteConflictException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "ReplicatedWriteConflictException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     ) {
   override def smithyRetryable: scala.Boolean = true

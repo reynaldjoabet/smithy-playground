@@ -4,7 +4,7 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class RemoveRegionsFromReplicationRequest(
-    secretId: SecretIdType,
+    secretId: java.lang.String,
     removeReplicaRegions: RemoveReplicaRegionListType
 )
 

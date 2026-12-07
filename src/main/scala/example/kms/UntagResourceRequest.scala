@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class UntagResourceRequest(
-    keyId: KeyIdType,
+    keyId: java.lang.String,
     tagKeys: TagKeyList
 )
 

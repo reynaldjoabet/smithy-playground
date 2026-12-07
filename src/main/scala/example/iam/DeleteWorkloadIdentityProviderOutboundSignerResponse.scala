@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful DeleteWorkloadIdentityProviderOutboundSigner request.
   */
 final case class DeleteWorkloadIdentityProviderOutboundSignerResponse(
-    workloadIdentityProviderArn: arnType,
+    workloadIdentityProviderArn: java.lang.String,
     outboundSigner: WorkloadIdentityOutboundSignerConfiguration,
     status: workloadIdentityOutboundSignerDeletionStatusType
 )

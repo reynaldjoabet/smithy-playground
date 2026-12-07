@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Contains summary information about a bulk operation.
   */
 final case class BulkOperationSummary(
-    bulkOperationArn: BulkOperationArn,
+    bulkOperationArn: java.lang.String,
     bulkOperationStatus: BulkOperationStatus,
-    startTime: BulkOperationStartTime,
-    endTime: scala.Option[BulkOperationEndTime] = scala.None
+    startTime: java.time.Instant,
+    endTime: scala.Option[java.time.Instant] = scala.None
 )
 
 object BulkOperationSummary {

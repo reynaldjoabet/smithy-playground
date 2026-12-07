@@ -3,7 +3,7 @@ package example.kms
 
 import smithy.scala.runtime as rt
 
-type TagKeyList = scala.collection.immutable.List[TagKeyType]
+type TagKeyList = scala.collection.immutable.List[java.lang.String]
 
 object TagKeyList {
 

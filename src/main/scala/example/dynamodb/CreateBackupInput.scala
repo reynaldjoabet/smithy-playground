@@ -4,8 +4,8 @@ package example.dynamodb
 import smithy.scala.runtime as rt
 
 final case class CreateBackupInput(
-    tableName: TableArn,
-    backupName: BackupName
+    tableName: java.lang.String,
+    backupName: java.lang.String
 )
 
 object CreateBackupInput {

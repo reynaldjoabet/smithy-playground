@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the new provisioned throughput settings to be applied to a global secondary index.
   */
 final case class UpdateGlobalSecondaryIndexAction(
-    indexName: IndexName,
+    indexName: java.lang.String,
     provisionedThroughput: scala.Option[ProvisionedThroughput] = scala.None,
     onDemandThroughput: scala.Option[OnDemandThroughput] = scala.None,
     warmThroughput: scala.Option[WarmThroughput] = scala.None

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Contains information about a version of a managed policy.
   */
 final case class PolicyVersion(
-    document: scala.Option[policyDocumentType] = scala.None,
-    versionId: scala.Option[policyVersionIdType] = scala.None,
+    document: scala.Option[java.lang.String] = scala.None,
+    versionId: scala.Option[java.lang.String] = scala.None,
     isDefaultVersion: scala.Boolean = false,
-    createDate: scala.Option[dateType] = scala.None
+    createDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object PolicyVersion {

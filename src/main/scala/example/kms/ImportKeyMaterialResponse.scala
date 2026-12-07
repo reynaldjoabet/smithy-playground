@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ImportKeyMaterialResponse(
-    keyId: scala.Option[KeyIdType] = scala.None,
-    keyMaterialId: scala.Option[BackingKeyIdType] = scala.None
+    keyId: scala.Option[java.lang.String] = scala.None,
+    keyMaterialId: scala.Option[java.lang.String] = scala.None
 )
 
 object ImportKeyMaterialResponse {

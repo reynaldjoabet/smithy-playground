@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class ListCIMDPoliciesRequest(
-    userPoolId: UserPoolIdType,
-    nextToken: scala.Option[PaginationKeyType] = scala.None,
-    maxResults: scala.Option[PoolQueryLimitType] = scala.None
+    userPoolId: java.lang.String,
+    nextToken: scala.Option[java.lang.String] = scala.None,
+    maxResults: scala.Option[scala.Int] = scala.None
 )
 
 object ListCIMDPoliciesRequest {

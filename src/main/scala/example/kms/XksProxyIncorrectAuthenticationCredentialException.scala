@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * external key store proxy.
   */
 final case class XksProxyIncorrectAuthenticationCredentialException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyIncorrectAuthenticationCredentialException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

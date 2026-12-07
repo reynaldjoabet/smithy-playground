@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class ListAccountAliasesRequest(
-    marker: scala.Option[markerType] = scala.None,
-    maxItems: scala.Option[maxItemsType] = scala.None
+    marker: scala.Option[java.lang.String] = scala.None,
+    maxItems: scala.Option[scala.Int] = scala.None
 )
 
 object ListAccountAliasesRequest {

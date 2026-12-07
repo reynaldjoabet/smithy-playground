@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class GetClientTokenRequest(
-    clientId: ClientIdType,
-    secret: ClientSecretType,
+    clientId: java.lang.String,
+    secret: java.lang.String,
     scopes: scala.Option[ScopeListType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
 )

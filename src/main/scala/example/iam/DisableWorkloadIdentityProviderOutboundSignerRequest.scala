@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class DisableWorkloadIdentityProviderOutboundSignerRequest(
-    workloadIdentityProviderArn: arnType,
+    workloadIdentityProviderArn: java.lang.String,
     signerType: workloadIdentityOutboundSignerTypeType
 )
 

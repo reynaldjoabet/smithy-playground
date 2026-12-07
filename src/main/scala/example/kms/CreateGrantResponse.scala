@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class CreateGrantResponse(
-    grantToken: scala.Option[GrantTokenType] = scala.None,
-    grantId: scala.Option[GrantIdType] = scala.None
+    grantToken: scala.Option[java.lang.String] = scala.None,
+    grantId: scala.Option[java.lang.String] = scala.None
 )
 
 object CreateGrantResponse {

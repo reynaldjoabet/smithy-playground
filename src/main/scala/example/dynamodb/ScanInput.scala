@@ -7,22 +7,22 @@ import smithy.scala.runtime as rt
   * Represents the input of a Scan operation.
   */
 final case class ScanInput(
-    tableName: TableArn,
-    indexName: scala.Option[IndexName] = scala.None,
+    tableName: java.lang.String,
+    indexName: scala.Option[java.lang.String] = scala.None,
     attributesToGet: scala.Option[AttributeNameList] = scala.None,
-    limit: scala.Option[PositiveIntegerObject] = scala.None,
+    limit: scala.Option[scala.Int] = scala.None,
     select: scala.Option[Select] = scala.None,
     scanFilter: scala.Option[FilterConditionMap] = scala.None,
     conditionalOperator: scala.Option[ConditionalOperator] = scala.None,
     exclusiveStartKey: scala.Option[Key] = scala.None,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
-    totalSegments: scala.Option[ScanTotalSegments] = scala.None,
-    segment: scala.Option[ScanSegment] = scala.None,
-    projectionExpression: scala.Option[ProjectionExpression] = scala.None,
-    filterExpression: scala.Option[ConditionExpression] = scala.None,
+    totalSegments: scala.Option[scala.Int] = scala.None,
+    segment: scala.Option[scala.Int] = scala.None,
+    projectionExpression: scala.Option[java.lang.String] = scala.None,
+    filterExpression: scala.Option[java.lang.String] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
-    consistentRead: scala.Option[ConsistentRead] = scala.None
+    consistentRead: scala.Option[scala.Boolean] = scala.None
 )
 
 object ScanInput {

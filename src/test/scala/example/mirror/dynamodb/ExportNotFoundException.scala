@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified export was not found.
   */
 final case class ExportNotFoundException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "ExportNotFoundException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class InitiatePointInTimeRecoveryRequest(
-    userPoolId: UserPoolIdType,
-    restoreTimestamp: DateType
+    userPoolId: java.lang.String,
+    restoreTimestamp: java.time.Instant
 )
 
 object InitiatePointInTimeRecoveryRequest {

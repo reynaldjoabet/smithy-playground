@@ -4,9 +4,9 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class GenerateMacResponse(
-    mac: scala.Option[CiphertextType] = scala.None,
+    mac: scala.Option[rt.Blob] = scala.None,
     macAlgorithm: scala.Option[MacAlgorithmSpec] = scala.None,
-    keyId: scala.Option[KeyIdType] = scala.None
+    keyId: scala.Option[java.lang.String] = scala.None
 )
 
 object GenerateMacResponse {

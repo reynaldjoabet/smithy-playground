@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetHumanReadableSummaryResponse(
-    summaryContent: scala.Option[summaryContentType] = scala.None,
-    locale: scala.Option[localeType] = scala.None,
+    summaryContent: scala.Option[java.lang.String] = scala.None,
+    locale: scala.Option[java.lang.String] = scala.None,
     summaryState: scala.Option[summaryStateType] = scala.None
 )
 

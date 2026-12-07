@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Contains information about a virtual MFA device.
   */
 final case class VirtualMFADevice(
-    serialNumber: serialNumberType,
-    base32StringSeed: scala.Option[BootstrapDatum] = scala.None,
-    qrCodePNG: scala.Option[BootstrapDatum] = scala.None,
+    serialNumber: java.lang.String,
+    base32StringSeed: scala.Option[rt.Blob] = scala.None,
+    qrCodePNG: scala.Option[rt.Blob] = scala.None,
     user: scala.Option[User] = scala.None,
-    enableDate: scala.Option[dateType] = scala.None,
+    enableDate: scala.Option[java.time.Instant] = scala.None,
     tags: scala.Option[tagListType] = scala.None
 )
 

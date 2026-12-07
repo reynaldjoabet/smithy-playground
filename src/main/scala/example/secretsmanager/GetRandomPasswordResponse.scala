@@ -4,7 +4,7 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class GetRandomPasswordResponse(
-    randomPassword: scala.Option[RandomPasswordType] = scala.None
+    randomPassword: scala.Option[java.lang.String] = scala.None
 )
 
 object GetRandomPasswordResponse {

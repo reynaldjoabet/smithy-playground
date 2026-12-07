@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified certificate does not exist.
   */
 final case class CertificateNotFoundException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "CertificateNotFoundException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

@@ -4,8 +4,8 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class UpdateKinesisStreamingDestinationInput(
-    tableName: TableArn,
-    streamArn: StreamArn,
+    tableName: java.lang.String,
+    streamArn: java.lang.String,
     updateKinesisStreamingConfiguration: scala.Option[UpdateKinesisStreamingConfiguration] =
       scala.None
 )

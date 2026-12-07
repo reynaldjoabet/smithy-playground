@@ -8,11 +8,11 @@ import smithy.scala.runtime as rt
   * attempted to access an Amazon Web Services service.
   */
 final case class AccessDetail(
-    serviceName: serviceNameType,
-    serviceNamespace: serviceNamespaceType,
+    serviceName: java.lang.String,
+    serviceNamespace: java.lang.String,
     region: scala.Option[java.lang.String] = scala.None,
-    entityPath: scala.Option[organizationsEntityPathType] = scala.None,
-    lastAuthenticatedTime: scala.Option[dateType] = scala.None,
+    entityPath: scala.Option[java.lang.String] = scala.None,
+    lastAuthenticatedTime: scala.Option[java.time.Instant] = scala.None,
     totalAuthenticatedEntities: scala.Option[scala.Int] = scala.None
 )
 

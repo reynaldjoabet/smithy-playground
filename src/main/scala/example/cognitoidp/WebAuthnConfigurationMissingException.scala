@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * pool domain.
   */
 final case class WebAuthnConfigurationMissingException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "WebAuthnConfigurationMissingException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

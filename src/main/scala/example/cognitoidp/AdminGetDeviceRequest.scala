@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Represents the request to get the device, as an administrator.
   */
 final case class AdminGetDeviceRequest(
-    deviceKey: DeviceKeyType,
-    userPoolId: UserPoolIdType,
-    username: UsernameType
+    deviceKey: java.lang.String,
+    userPoolId: java.lang.String,
+    username: java.lang.String
 )
 
 object AdminGetDeviceRequest {

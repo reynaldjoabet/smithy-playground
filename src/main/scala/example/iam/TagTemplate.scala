@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents a tag that is applied to roles that are created from a role template.
   */
 final case class TagTemplate(
-    key: tagTemplateKeyType,
-    value: tagTemplateValueType
+    key: java.lang.String,
+    value: java.lang.String
 )
 
 object TagTemplate {

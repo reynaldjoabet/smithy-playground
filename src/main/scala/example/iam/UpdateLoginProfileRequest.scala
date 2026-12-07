@@ -4,11 +4,11 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateLoginProfileRequest(
-    userName: userNameType,
-    password: scala.Option[passwordType] = scala.None,
-    passwordResetRequired: scala.Option[booleanObjectType] = scala.None,
-    maxSigninSessionDuration: scala.Option[maxSigninSessionDurationType] = scala.None,
-    resetMaxSigninSessionDuration: scala.Option[booleanObjectType] = scala.None
+    userName: java.lang.String,
+    password: scala.Option[java.lang.String] = scala.None,
+    passwordResetRequired: scala.Option[scala.Boolean] = scala.None,
+    maxSigninSessionDuration: scala.Option[scala.Int] = scala.None,
+    resetMaxSigninSessionDuration: scala.Option[scala.Boolean] = scala.None
 )
 
 object UpdateLoginProfileRequest {

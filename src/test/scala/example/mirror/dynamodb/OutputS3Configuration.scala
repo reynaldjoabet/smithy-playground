@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Contains the Amazon S3 location, encryption settings, and output types for a bulk operation.
   */
 final case class OutputS3Configuration(
-    s3BucketOwner: scala.Option[S3BucketOwner] = scala.None,
-    s3Bucket: scala.Option[S3Bucket] = scala.None,
-    s3KeyPrefix: scala.Option[S3Prefix] = scala.None,
+    s3BucketOwner: scala.Option[java.lang.String] = scala.None,
+    s3Bucket: scala.Option[java.lang.String] = scala.None,
+    s3KeyPrefix: scala.Option[java.lang.String] = scala.None,
     s3SseAlgorithm: scala.Option[S3SseAlgorithm] = scala.None,
-    s3SseKmsKeyId: scala.Option[S3SseKmsKeyId] = scala.None,
+    s3SseKmsKeyId: scala.Option[java.lang.String] = scala.None,
     outputType: OutputTypeList
 )
 

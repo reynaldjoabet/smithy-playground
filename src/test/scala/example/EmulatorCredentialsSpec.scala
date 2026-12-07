@@ -42,18 +42,17 @@ class EmulatorCredentialsSpec extends munit.FunSuite {
     val arn  = iam
       .createRole(
         CreateRoleRequest(
-          roleName = roleNameType(role),
-          assumeRolePolicyDocument =
-            policyDocumentType("""{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":"arn:aws:iam::000000000000:root"},"Action":"sts:AssumeRole"}]}""")
+          roleName = role,
+          assumeRolePolicyDocument = """{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":"arn:aws:iam::000000000000:root"},"Action":"sts:AssumeRole"}]}"""
         )
       )
       .role
       .arn
     iam.putRolePolicy(
       PutRolePolicyRequest(
-        roleNameType(role),
-        policyNameType("sqs-list"),
-        policyDocumentType("""{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"sqs:ListQueues","Resource":"*"}]}""")
+        role,
+        "sqs-list",
+        """{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"sqs:ListQueues","Resource":"*"}]}"""
       )
     )
     try {
@@ -87,8 +86,8 @@ class EmulatorCredentialsSpec extends munit.FunSuite {
       val sqs = SQSClient(base.copy(credentials = provider))
       sqs.listQueues(ListQueuesRequest()): Unit
     } finally {
-      iam.deleteRolePolicy(DeleteRolePolicyRequest(roleNameType(role), policyNameType("sqs-list")))
-      iam.deleteRole(DeleteRoleRequest(roleNameType(role)))
+      iam.deleteRolePolicy(DeleteRolePolicyRequest(role, "sqs-list"))
+      iam.deleteRole(DeleteRoleRequest(role))
     }
   }
 

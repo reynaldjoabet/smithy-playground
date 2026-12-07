@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class ListMFADeviceTagsRequest(
-    serialNumber: serialNumberType,
-    marker: scala.Option[markerType] = scala.None,
-    maxItems: scala.Option[maxItemsType] = scala.None
+    serialNumber: java.lang.String,
+    marker: scala.Option[java.lang.String] = scala.None,
+    maxItems: scala.Option[scala.Int] = scala.None
 )
 
 object ListMFADeviceTagsRequest {

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Information about a revocation file in use by a trust store.
   */
 final case class TrustStoreRevocation(
-    trustStoreArn: scala.Option[TrustStoreArn] = scala.None,
-    revocationId: scala.Option[RevocationId] = scala.None,
+    trustStoreArn: scala.Option[java.lang.String] = scala.None,
+    revocationId: scala.Option[scala.Long] = scala.None,
     revocationType: scala.Option[RevocationType] = scala.None,
-    numberOfRevokedEntries: scala.Option[NumberOfRevokedEntries] = scala.None
+    numberOfRevokedEntries: scala.Option[scala.Long] = scala.None
 )
 
 object TrustStoreRevocation {

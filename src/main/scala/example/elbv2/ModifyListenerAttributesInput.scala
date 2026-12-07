@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class ModifyListenerAttributesInput(
-    listenerArn: scala.Option[ListenerArn] = scala.None,
+    listenerArn: scala.Option[java.lang.String] = scala.None,
     attributes: scala.Option[ListenerAttributes] = scala.None
 )
 

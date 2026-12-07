@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class UpdateClientMetadataURLStateRequest(
-    userPoolId: UserPoolIdType,
-    cimdPolicyId: CIMDPolicyIdType,
-    url: MetadataURLType,
+    userPoolId: java.lang.String,
+    cimdPolicyId: java.lang.String,
+    url: java.lang.String,
     action: CIMDCacheActionType
 )
 

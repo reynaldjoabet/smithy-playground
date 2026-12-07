@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains the results of a simulation.
   */
 final case class EvaluationResult(
-    evalActionName: ActionNameType,
-    evalResourceName: scala.Option[ResourceNameType] = scala.None,
+    evalActionName: java.lang.String,
+    evalResourceName: scala.Option[java.lang.String] = scala.None,
     evalDecision: PolicyEvaluationDecisionType,
     matchedStatements: scala.Option[StatementListType] = scala.None,
     missingContextValues: scala.Option[ContextKeyNamesResultListType] = scala.None,

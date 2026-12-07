@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type TargetGroupArns = scala.collection.immutable.List[TargetGroupArn]
+type TargetGroupArns = scala.collection.immutable.List[java.lang.String]
 
 object TargetGroupArns {
 

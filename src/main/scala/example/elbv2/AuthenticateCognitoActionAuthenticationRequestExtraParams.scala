@@ -3,10 +3,8 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-type AuthenticateCognitoActionAuthenticationRequestExtraParams = scala.collection.immutable.Map[
-  java.lang.String,
-  AuthenticateCognitoActionAuthenticationRequestParamValue
-]
+type AuthenticateCognitoActionAuthenticationRequestExtraParams =
+  scala.collection.immutable.Map[java.lang.String, java.lang.String]
 
 object AuthenticateCognitoActionAuthenticationRequestExtraParams {
 

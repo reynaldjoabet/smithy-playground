@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the bulk put bytes used during a bulk operation.
   */
 final case class BulkOperationBytes(
-    bulkPutBytes: scala.Option[NonNegativeLongObject] = scala.None
+    bulkPutBytes: scala.Option[scala.Long] = scala.None
 )
 
 object BulkOperationBytes {

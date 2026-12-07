@@ -4,10 +4,10 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class CreateCIMDPolicyRequest(
-    userPoolId: UserPoolIdType,
-    clientId: ClientIdType,
-    policyName: CIMDPolicyNameType,
-    cacheDuration: scala.Option[CacheDurationType] = scala.None,
+    userPoolId: java.lang.String,
+    clientId: java.lang.String,
+    policyName: java.lang.String,
+    cacheDuration: scala.Option[scala.Int] = scala.None,
     urlPatterns: URLPatternListType
 )
 

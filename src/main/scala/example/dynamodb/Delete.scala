@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   */
 final case class Delete(
     key: Key,
-    tableName: TableArn,
-    conditionExpression: scala.Option[ConditionExpression] = scala.None,
+    tableName: java.lang.String,
+    conditionExpression: scala.Option[java.lang.String] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =

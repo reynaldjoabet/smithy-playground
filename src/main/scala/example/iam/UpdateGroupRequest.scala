@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateGroupRequest(
-    groupName: groupNameType,
-    newPath: scala.Option[pathType] = scala.None,
-    newGroupName: scala.Option[groupNameType] = scala.None
+    groupName: java.lang.String,
+    newPath: scala.Option[java.lang.String] = scala.None,
+    newGroupName: scala.Option[java.lang.String] = scala.None
 )
 
 object UpdateGroupRequest {

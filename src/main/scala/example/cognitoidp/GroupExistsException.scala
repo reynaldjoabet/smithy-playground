@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * pool.
   */
 final case class GroupExistsException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "GroupExistsException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

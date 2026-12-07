@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * (user, group, or role).
   */
 final case class ListPoliciesGrantingServiceAccessEntry(
-    serviceNamespace: scala.Option[serviceNamespaceType] = scala.None,
+    serviceNamespace: scala.Option[java.lang.String] = scala.None,
     policies: scala.Option[policyGrantingServiceAccessListType] = scala.None
 )
 

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class PointInTimeRecoverySpecification(
     pointInTimeRecoveryEnabled: scala.Boolean,
-    recoveryPeriodInDays: scala.Option[RecoveryPeriodInDays] = scala.None
+    recoveryPeriodInDays: scala.Option[scala.Int] = scala.None
 )
 
 object PointInTimeRecoverySpecification {

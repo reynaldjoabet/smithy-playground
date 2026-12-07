@@ -7,13 +7,13 @@ import smithy.scala.runtime as rt
   * A container for the UI customization information for the hosted UI in a user pool.
   */
 final case class UICustomizationType(
-    userPoolId: scala.Option[UserPoolIdType] = scala.None,
-    clientId: scala.Option[ClientIdType] = scala.None,
-    imageUrl: scala.Option[ImageUrlType] = scala.None,
-    css: scala.Option[CSSType] = scala.None,
-    cssVersion: scala.Option[CSSVersionType] = scala.None,
-    lastModifiedDate: scala.Option[DateType] = scala.None,
-    creationDate: scala.Option[DateType] = scala.None
+    userPoolId: scala.Option[java.lang.String] = scala.None,
+    clientId: scala.Option[java.lang.String] = scala.None,
+    imageUrl: scala.Option[java.lang.String] = scala.None,
+    css: scala.Option[java.lang.String] = scala.None,
+    cssVersion: scala.Option[java.lang.String] = scala.None,
+    lastModifiedDate: scala.Option[java.time.Instant] = scala.None,
+    creationDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object UICustomizationType {

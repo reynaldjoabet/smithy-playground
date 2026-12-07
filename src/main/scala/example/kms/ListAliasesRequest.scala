@@ -4,9 +4,9 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ListAliasesRequest(
-    keyId: scala.Option[KeyIdType] = scala.None,
-    limit: scala.Option[LimitType] = scala.None,
-    marker: scala.Option[MarkerType] = scala.None
+    keyId: scala.Option[java.lang.String] = scala.None,
+    limit: scala.Option[scala.Int] = scala.None,
+    marker: scala.Option[java.lang.String] = scala.None
 )
 
 object ListAliasesRequest {

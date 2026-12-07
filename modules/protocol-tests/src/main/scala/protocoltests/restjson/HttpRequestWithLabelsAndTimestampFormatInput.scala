@@ -8,9 +8,9 @@ final case class HttpRequestWithLabelsAndTimestampFormatInput(
     memberHttpDate: java.time.Instant,
     memberDateTime: java.time.Instant,
     defaultFormat: java.time.Instant,
-    targetEpochSeconds: EpochSeconds,
-    targetHttpDate: HttpDate,
-    targetDateTime: DateTime
+    targetEpochSeconds: java.time.Instant,
+    targetHttpDate: java.time.Instant,
+    targetDateTime: java.time.Instant
 )
 
 object HttpRequestWithLabelsAndTimestampFormatInput {

@@ -4,7 +4,7 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class DescribeKinesisStreamingDestinationOutput(
-    tableName: scala.Option[TableName] = scala.None,
+    tableName: scala.Option[java.lang.String] = scala.None,
     kinesisDataStreamDestinations: scala.Option[KinesisDataStreamDestinations] = scala.None
 )
 

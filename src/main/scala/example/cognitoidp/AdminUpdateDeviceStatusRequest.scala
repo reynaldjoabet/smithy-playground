@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * The request to update the device status, as an administrator.
   */
 final case class AdminUpdateDeviceStatusRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType,
-    deviceKey: DeviceKeyType,
+    userPoolId: java.lang.String,
+    username: java.lang.String,
+    deviceKey: java.lang.String,
     deviceRememberedStatus: scala.Option[DeviceRememberedStatusType] = scala.None
 )
 

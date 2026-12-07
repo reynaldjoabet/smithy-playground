@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Contains the configuration of a vector index as it existed at the time a backup was created.
   */
 final case class VectorIndexInfo(
-    indexName: scala.Option[IndexName] = scala.None,
+    indexName: scala.Option[java.lang.String] = scala.None,
     vectorAttribute: scala.Option[VectorAttributeDefinition] = scala.None,
     searchSchema: scala.Option[SearchSchema] = scala.None,
     projection: scala.Option[Projection] = scala.None,
-    dimensions: scala.Option[PositiveLongObject] = scala.None,
+    dimensions: scala.Option[scala.Long] = scala.None,
     distanceFunction: scala.Option[VectorDistanceFunction] = scala.None
 )
 

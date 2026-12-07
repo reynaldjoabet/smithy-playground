@@ -3,7 +3,7 @@ package example.kms
 
 import smithy.scala.runtime as rt
 
-type PolicyNameList = scala.collection.immutable.List[PolicyNameType]
+type PolicyNameList = scala.collection.immutable.List[java.lang.String]
 
 object PolicyNameList {
 

@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateRoleDescriptionRequest(
-    roleName: roleNameType,
-    description: roleDescriptionType
+    roleName: java.lang.String,
+    description: java.lang.String
 )
 
 object UpdateRoleDescriptionRequest {

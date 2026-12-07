@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetMFADeviceResponse(
-    userName: scala.Option[userNameType] = scala.None,
-    serialNumber: serialNumberType,
-    enableDate: scala.Option[dateType] = scala.None,
+    userName: scala.Option[java.lang.String] = scala.None,
+    serialNumber: java.lang.String,
+    enableDate: scala.Option[java.time.Instant] = scala.None,
     certifications: scala.Option[CertificationMapType] = scala.None
 )
 

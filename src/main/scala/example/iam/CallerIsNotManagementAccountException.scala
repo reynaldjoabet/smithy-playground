@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * for the organization.
   */
 final case class CallerIsNotManagementAccountException(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "CallerIsNotManagementAccountException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

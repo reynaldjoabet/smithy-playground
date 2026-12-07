@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The batch request doesn't contain any entries.
   */
 final case class EmptyBatchRequest(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "EmptyBatchRequest"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

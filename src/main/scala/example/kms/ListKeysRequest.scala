@@ -4,8 +4,8 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ListKeysRequest(
-    limit: scala.Option[LimitType] = scala.None,
-    marker: scala.Option[MarkerType] = scala.None,
+    limit: scala.Option[scala.Int] = scala.None,
+    marker: scala.Option[java.lang.String] = scala.None,
     resourceOwners: scala.Option[ResourceOwnersList] = scala.None
 )
 

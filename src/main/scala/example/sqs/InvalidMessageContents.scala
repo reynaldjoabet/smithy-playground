@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The message contains characters outside the allowed set.
   */
 final case class InvalidMessageContents(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "InvalidMessageContents"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

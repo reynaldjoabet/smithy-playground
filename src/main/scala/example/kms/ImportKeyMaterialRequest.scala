@@ -4,14 +4,14 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ImportKeyMaterialRequest(
-    keyId: KeyIdType,
-    importToken: CiphertextType,
-    encryptedKeyMaterial: CiphertextType,
-    validTo: scala.Option[DateType] = scala.None,
+    keyId: java.lang.String,
+    importToken: rt.Blob,
+    encryptedKeyMaterial: rt.Blob,
+    validTo: scala.Option[java.time.Instant] = scala.None,
     expirationModel: scala.Option[ExpirationModelType] = scala.None,
     importType: scala.Option[ImportType] = scala.None,
-    keyMaterialDescription: scala.Option[KeyMaterialDescriptionType] = scala.None,
-    keyMaterialId: scala.Option[BackingKeyIdType] = scala.None
+    keyMaterialDescription: scala.Option[java.lang.String] = scala.None,
+    keyMaterialId: scala.Option[java.lang.String] = scala.None
 )
 
 object ImportKeyMaterialRequest {

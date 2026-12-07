@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Represents the settings used to enable server-side encryption.
   */
 final case class SSESpecification(
-    enabled: scala.Option[SSEEnabled] = scala.None,
+    enabled: scala.Option[scala.Boolean] = scala.None,
     sseType: scala.Option[SSEType] = scala.None,
-    kmsMasterKeyId: scala.Option[KMSMasterKeyId] = scala.None
+    kmsMasterKeyId: scala.Option[java.lang.String] = scala.None
 )
 
 object SSESpecification {

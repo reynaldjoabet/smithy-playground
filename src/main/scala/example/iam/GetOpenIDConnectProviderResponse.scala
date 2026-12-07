@@ -7,14 +7,14 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetOpenIDConnectProvider request.
   */
 final case class GetOpenIDConnectProviderResponse(
-    url: scala.Option[OpenIDConnectProviderUrlType] = scala.None,
+    url: scala.Option[java.lang.String] = scala.None,
     clientIDList: scala.Option[clientIDListType] = scala.None,
     thumbprintList: scala.Option[thumbprintListType] = scala.None,
-    createDate: scala.Option[dateType] = scala.None,
+    createDate: scala.Option[java.time.Instant] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
     contextProvider: scala.Option[ContextProvider] = scala.None,
-    identityCenterInstanceArn: scala.Option[identityCenterInstanceArnType] = scala.None,
-    identityStoreArn: scala.Option[arnType] = scala.None
+    identityCenterInstanceArn: scala.Option[java.lang.String] = scala.None,
+    identityStoreArn: scala.Option[java.lang.String] = scala.None
 )
 
 object GetOpenIDConnectProviderResponse {

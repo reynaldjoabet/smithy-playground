@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetAccessKeyLastUsed request.
   */
 final case class GetAccessKeyLastUsedResponse(
-    userName: scala.Option[existingUserNameType] = scala.None,
+    userName: scala.Option[java.lang.String] = scala.None,
     accessKeyLastUsed: scala.Option[AccessKeyLastUsed] = scala.None
 )
 

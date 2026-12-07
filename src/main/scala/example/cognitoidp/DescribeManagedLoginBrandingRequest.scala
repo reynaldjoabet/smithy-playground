@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class DescribeManagedLoginBrandingRequest(
-    userPoolId: UserPoolIdType,
-    managedLoginBrandingId: ManagedLoginBrandingIdType,
+    userPoolId: java.lang.String,
+    managedLoginBrandingId: java.lang.String,
     returnMergedResources: scala.Option[scala.Boolean] = scala.None
 )
 

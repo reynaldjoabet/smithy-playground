@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type tagKeyListType = scala.collection.immutable.List[tagKeyType]
+type tagKeyListType = scala.collection.immutable.List[java.lang.String]
 
 object tagKeyListType {
 

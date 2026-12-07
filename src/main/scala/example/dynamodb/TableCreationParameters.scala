@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The parameters for the table created as part of the import operation.
   */
 final case class TableCreationParameters(
-    tableName: TableName,
+    tableName: java.lang.String,
     attributeDefinitions: AttributeDefinitions,
     keySchema: KeySchema,
     billingMode: scala.Option[BillingMode] = scala.None,

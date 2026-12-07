@@ -9,9 +9,9 @@ import smithy.scala.runtime as rt
   */
 final case class ContextProvider(
     keyDefinitionList: scala.Option[keyDefinitionListType] = scala.None,
-    subjectSourceKey: contextProviderSourceKeyType,
-    subjectTypeValue: scala.Option[subjectTypeValueType] = scala.None,
-    subjectTypeSourceKey: scala.Option[contextProviderSourceKeyType] = scala.None
+    subjectSourceKey: java.lang.String,
+    subjectTypeValue: scala.Option[java.lang.String] = scala.None,
+    subjectTypeSourceKey: scala.Option[java.lang.String] = scala.None
 )
 
 object ContextProvider {

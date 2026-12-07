@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * You've reached the limit on the number of target groups for your Amazon Web Services account.
   */
 final case class TooManyTargetGroupsException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyTargetGroupsException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

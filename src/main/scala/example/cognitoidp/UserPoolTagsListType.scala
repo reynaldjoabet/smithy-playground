@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type UserPoolTagsListType = scala.collection.immutable.List[TagKeysType]
+type UserPoolTagsListType = scala.collection.immutable.List[java.lang.String]
 
 object UserPoolTagsListType {
 

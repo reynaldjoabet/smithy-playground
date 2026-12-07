@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * The request to respond to the authentication challenge, as an administrator.
   */
 final case class AdminRespondToAuthChallengeRequest(
-    userPoolId: UserPoolIdType,
-    clientId: ClientIdType,
+    userPoolId: java.lang.String,
+    clientId: java.lang.String,
     challengeName: ChallengeNameType,
     challengeResponses: scala.Option[ChallengeResponsesType] = scala.None,
-    session: scala.Option[SessionType] = scala.None,
+    session: scala.Option[java.lang.String] = scala.None,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     contextData: scala.Option[ContextDataType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None

@@ -8,13 +8,13 @@ import smithy.scala.runtime as rt
   * provider.
   */
 final case class WebAuthnCredentialNotSupportedException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId(
         "com.amazonaws.cognitoidentityprovider",
         "WebAuthnCredentialNotSupportedException"
       ),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

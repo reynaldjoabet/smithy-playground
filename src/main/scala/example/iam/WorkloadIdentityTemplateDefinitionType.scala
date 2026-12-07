@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * open.
   */
 final case class WorkloadIdentityTemplateDefinitionType(
-    templateDefinitionArn: arnType,
+    templateDefinitionArn: java.lang.String,
     replacementValues: scala.Option[mapStringWorkloadIdentityReplacementValueEntry] = scala.None
 )
 

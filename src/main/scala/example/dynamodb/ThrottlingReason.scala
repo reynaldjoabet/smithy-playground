@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   * resource.
   */
 final case class ThrottlingReason(
-    reason: scala.Option[Reason] = scala.None,
-    resource: scala.Option[Resource] = scala.None
+    reason: scala.Option[java.lang.String] = scala.None,
+    resource: scala.Option[java.lang.String] = scala.None
 )
 
 object ThrottlingReason {

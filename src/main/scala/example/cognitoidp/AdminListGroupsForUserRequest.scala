@@ -4,10 +4,10 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class AdminListGroupsForUserRequest(
-    username: UsernameType,
-    userPoolId: UserPoolIdType,
-    limit: scala.Option[QueryLimitType] = scala.None,
-    nextToken: scala.Option[PaginationKey] = scala.None
+    username: java.lang.String,
+    userPoolId: java.lang.String,
+    limit: scala.Option[scala.Int] = scala.None,
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object AdminListGroupsForUserRequest {

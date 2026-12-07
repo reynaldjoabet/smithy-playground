@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Contains information about an Amazon Web Services access key, without its secret key.
   */
 final case class AccessKeyMetadata(
-    userName: scala.Option[userNameType] = scala.None,
-    accessKeyId: scala.Option[accessKeyIdType] = scala.None,
+    userName: scala.Option[java.lang.String] = scala.None,
+    accessKeyId: scala.Option[java.lang.String] = scala.None,
     status: scala.Option[statusType] = scala.None,
-    createDate: scala.Option[dateType] = scala.None
+    createDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object AccessKeyMetadata {

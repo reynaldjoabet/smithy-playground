@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * with multi-Region eventual consistency (MREC).
   */
 final case class DisassociateReplicationGroupMemberAction(
-    regionName: RegionName,
+    regionName: java.lang.String,
     disassociationMode: DisassociationMode
 )
 

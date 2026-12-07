@@ -10,7 +10,7 @@ final case class ClientCertificateIdentityFilter(
     field: scala.Option[ClientCertificateIdentityFilterField] = scala.None,
     action: scala.Option[ClientCertificateIdentityFilterAction] = scala.None,
     matchType: scala.Option[ClientCertificateIdentityFilterMatchType] = scala.None,
-    value: scala.Option[ClientCertificateIdentityFilterValue] = scala.None
+    value: scala.Option[java.lang.String] = scala.None
 )
 
 object ClientCertificateIdentityFilter {

@@ -7,17 +7,17 @@ import smithy.scala.runtime as rt
   * Contains information about a grant.
   */
 final case class GrantListEntry(
-    keyId: scala.Option[KeyIdType] = scala.None,
-    grantId: scala.Option[GrantIdType] = scala.None,
-    name: scala.Option[GrantNameType] = scala.None,
-    creationDate: scala.Option[DateType] = scala.None,
-    granteePrincipal: scala.Option[PrincipalIdType] = scala.None,
-    retiringPrincipal: scala.Option[PrincipalIdType] = scala.None,
-    issuingAccount: scala.Option[PrincipalIdType] = scala.None,
+    keyId: scala.Option[java.lang.String] = scala.None,
+    grantId: scala.Option[java.lang.String] = scala.None,
+    name: scala.Option[java.lang.String] = scala.None,
+    creationDate: scala.Option[java.time.Instant] = scala.None,
+    granteePrincipal: scala.Option[java.lang.String] = scala.None,
+    retiringPrincipal: scala.Option[java.lang.String] = scala.None,
+    issuingAccount: scala.Option[java.lang.String] = scala.None,
     operations: scala.Option[GrantOperationList] = scala.None,
     constraints: scala.Option[GrantConstraints] = scala.None,
-    granteeServicePrincipal: scala.Option[ServicePrincipalType] = scala.None,
-    retiringServicePrincipal: scala.Option[ServicePrincipalType] = scala.None
+    granteeServicePrincipal: scala.Option[java.lang.String] = scala.None,
+    retiringServicePrincipal: scala.Option[java.lang.String] = scala.None
 )
 
 object GrantListEntry {

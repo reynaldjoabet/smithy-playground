@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * progress for that pool.
   */
 final case class UserImportInProgressException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UserImportInProgressException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

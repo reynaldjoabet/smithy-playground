@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the auto scaling configuration for a replica global secondary index.
   */
 final case class ReplicaGlobalSecondaryIndexAutoScalingDescription(
-    indexName: scala.Option[IndexName] = scala.None,
+    indexName: scala.Option[java.lang.String] = scala.None,
     indexStatus: scala.Option[IndexStatus] = scala.None,
     provisionedReadCapacityAutoScalingSettings: scala.Option[AutoScalingSettingsDescription] =
       scala.None,

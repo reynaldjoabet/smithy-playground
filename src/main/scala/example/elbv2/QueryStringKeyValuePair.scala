@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Information about a key/value pair.
   */
 final case class QueryStringKeyValuePair(
-    key: scala.Option[StringValue] = scala.None,
-    value: scala.Option[StringValue] = scala.None
+    key: scala.Option[java.lang.String] = scala.None,
+    value: scala.Option[java.lang.String] = scala.None
 )
 
 object QueryStringKeyValuePair {

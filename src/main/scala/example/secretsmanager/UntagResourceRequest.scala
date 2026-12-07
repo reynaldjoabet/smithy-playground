@@ -4,7 +4,7 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class UntagResourceRequest(
-    secretId: SecretIdType,
+    secretId: java.lang.String,
     tagKeys: TagKeyListType
 )
 

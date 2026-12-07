@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains the private keys for the SAML provider.
   */
 final case class SAMLPrivateKey(
-    keyId: scala.Option[privateKeyIdType] = scala.None,
-    timestamp: scala.Option[dateType] = scala.None
+    keyId: scala.Option[java.lang.String] = scala.None,
+    timestamp: scala.Option[java.time.Instant] = scala.None
 )
 
 object SAMLPrivateKey {

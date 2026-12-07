@@ -8,9 +8,9 @@ import smithy.scala.runtime as rt
   * from, including its ARN and replication status.
   */
 final case class CrossAccountPrimaryType(
-    primarySecretARN: scala.Option[SecretARNType] = scala.None,
+    primarySecretARN: scala.Option[java.lang.String] = scala.None,
     replicationStatus: scala.Option[StatusType] = scala.None,
-    statusMessage: scala.Option[StatusMessageType] = scala.None
+    statusMessage: scala.Option[java.lang.String] = scala.None
 )
 
 object CrossAccountPrimaryType {

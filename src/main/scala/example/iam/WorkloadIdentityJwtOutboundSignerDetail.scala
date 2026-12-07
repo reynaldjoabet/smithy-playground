@@ -8,9 +8,9 @@ import smithy.scala.runtime as rt
   * WorkloadIdentityOutboundSigners object.
   */
 final case class WorkloadIdentityJwtOutboundSignerDetail(
-    signingAlgorithm: scala.Option[workloadIdentitySignerAlgorithmType] = scala.None,
+    signingAlgorithm: scala.Option[java.lang.String] = scala.None,
     configuration: scala.Option[WorkloadIdentityJwtSignerConfiguration] = scala.None,
-    startSigningTime: scala.Option[dateType] = scala.None
+    startSigningTime: scala.Option[java.time.Instant] = scala.None
 )
 
 object WorkloadIdentityJwtOutboundSignerDetail {

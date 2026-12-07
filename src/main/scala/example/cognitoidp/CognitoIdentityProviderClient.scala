@@ -905,7 +905,7 @@ trait CognitoIdentityProviderClient {
       input: AdminListGroupsForUserRequest
   ): scala.collection.Iterator[AdminListGroupsForUserResponse] =
     rt.Paginator
-      .pages[AdminListGroupsForUserRequest, AdminListGroupsForUserResponse, PaginationKey](
+      .pages[AdminListGroupsForUserRequest, AdminListGroupsForUserResponse, java.lang.String](
         input,
         in => adminListGroupsForUser(in),
         out => out.nextToken,
@@ -920,7 +920,7 @@ trait CognitoIdentityProviderClient {
       input: AdminListUserAuthEventsRequest
   ): scala.collection.Iterator[AdminListUserAuthEventsResponse] =
     rt.Paginator
-      .pages[AdminListUserAuthEventsRequest, AdminListUserAuthEventsResponse, PaginationKey](
+      .pages[AdminListUserAuthEventsRequest, AdminListUserAuthEventsResponse, java.lang.String](
         input,
         in => adminListUserAuthEvents(in),
         out => out.nextToken,
@@ -933,7 +933,7 @@ trait CognitoIdentityProviderClient {
   def listCIMDPoliciesPaginator(
       input: ListCIMDPoliciesRequest
   ): scala.collection.Iterator[ListCIMDPoliciesResponse] =
-    rt.Paginator.pages[ListCIMDPoliciesRequest, ListCIMDPoliciesResponse, PaginationKeyType](
+    rt.Paginator.pages[ListCIMDPoliciesRequest, ListCIMDPoliciesResponse, java.lang.String](
       input,
       in => listCIMDPolicies(in),
       out => out.nextToken,
@@ -948,7 +948,7 @@ trait CognitoIdentityProviderClient {
       input: ListClientMetadataURLsRequest
   ): scala.collection.Iterator[ListClientMetadataURLsResponse] =
     rt.Paginator
-      .pages[ListClientMetadataURLsRequest, ListClientMetadataURLsResponse, PaginationKeyType](
+      .pages[ListClientMetadataURLsRequest, ListClientMetadataURLsResponse, java.lang.String](
         input,
         in => listClientMetadataURLs(in),
         out => out.nextToken,
@@ -959,7 +959,7 @@ trait CognitoIdentityProviderClient {
     * Given a user pool ID, returns user pool groups and their details.
     */
   def listGroupsPaginator(input: ListGroupsRequest): scala.collection.Iterator[ListGroupsResponse] =
-    rt.Paginator.pages[ListGroupsRequest, ListGroupsResponse, PaginationKey](
+    rt.Paginator.pages[ListGroupsRequest, ListGroupsResponse, java.lang.String](
       input,
       in => listGroups(in),
       out => out.nextToken,
@@ -973,7 +973,7 @@ trait CognitoIdentityProviderClient {
       input: ListIdentityProvidersRequest
   ): scala.collection.Iterator[ListIdentityProvidersResponse] =
     rt.Paginator
-      .pages[ListIdentityProvidersRequest, ListIdentityProvidersResponse, PaginationKeyType](
+      .pages[ListIdentityProvidersRequest, ListIdentityProvidersResponse, java.lang.String](
         input,
         in => listIdentityProviders(in),
         out => out.nextToken,
@@ -986,7 +986,7 @@ trait CognitoIdentityProviderClient {
   def listResourceServersPaginator(
       input: ListResourceServersRequest
   ): scala.collection.Iterator[ListResourceServersResponse] =
-    rt.Paginator.pages[ListResourceServersRequest, ListResourceServersResponse, PaginationKeyType](
+    rt.Paginator.pages[ListResourceServersRequest, ListResourceServersResponse, java.lang.String](
       input,
       in => listResourceServers(in),
       out => out.nextToken,
@@ -999,7 +999,7 @@ trait CognitoIdentityProviderClient {
   def listUserPoolClientsPaginator(
       input: ListUserPoolClientsRequest
   ): scala.collection.Iterator[ListUserPoolClientsResponse] =
-    rt.Paginator.pages[ListUserPoolClientsRequest, ListUserPoolClientsResponse, PaginationKey](
+    rt.Paginator.pages[ListUserPoolClientsRequest, ListUserPoolClientsResponse, java.lang.String](
       input,
       in => listUserPoolClients(in),
       out => out.nextToken,
@@ -1012,7 +1012,7 @@ trait CognitoIdentityProviderClient {
   def listUserPoolsPaginator(
       input: ListUserPoolsRequest
   ): scala.collection.Iterator[ListUserPoolsResponse] =
-    rt.Paginator.pages[ListUserPoolsRequest, ListUserPoolsResponse, PaginationKeyType](
+    rt.Paginator.pages[ListUserPoolsRequest, ListUserPoolsResponse, java.lang.String](
       input,
       in => listUserPools(in),
       out => out.nextToken,
@@ -1023,7 +1023,7 @@ trait CognitoIdentityProviderClient {
     * Given a user pool ID, returns a list of users and their basic details in a user pool.
     */
   def listUsersPaginator(input: ListUsersRequest): scala.collection.Iterator[ListUsersResponse] =
-    rt.Paginator.pages[ListUsersRequest, ListUsersResponse, SearchPaginationTokenType](
+    rt.Paginator.pages[ListUsersRequest, ListUsersResponse, java.lang.String](
       input,
       in => listUsers(in),
       out => out.paginationToken,
@@ -1036,7 +1036,7 @@ trait CognitoIdentityProviderClient {
   def listUsersInGroupPaginator(
       input: ListUsersInGroupRequest
   ): scala.collection.Iterator[ListUsersInGroupResponse] =
-    rt.Paginator.pages[ListUsersInGroupRequest, ListUsersInGroupResponse, PaginationKey](
+    rt.Paginator.pages[ListUsersInGroupRequest, ListUsersInGroupResponse, java.lang.String](
       input,
       in => listUsersInGroup(in),
       out => out.nextToken,

@@ -7,16 +7,16 @@ import smithy.scala.runtime as rt
   * Contains details for the backup.
   */
 final case class BackupSummary(
-    tableName: scala.Option[TableName] = scala.None,
-    tableId: scala.Option[TableId] = scala.None,
-    tableArn: scala.Option[TableArn] = scala.None,
-    backupArn: scala.Option[BackupArn] = scala.None,
-    backupName: scala.Option[BackupName] = scala.None,
-    backupCreationDateTime: scala.Option[BackupCreationDateTime] = scala.None,
-    backupExpiryDateTime: scala.Option[Date] = scala.None,
+    tableName: scala.Option[java.lang.String] = scala.None,
+    tableId: scala.Option[java.lang.String] = scala.None,
+    tableArn: scala.Option[java.lang.String] = scala.None,
+    backupArn: scala.Option[java.lang.String] = scala.None,
+    backupName: scala.Option[java.lang.String] = scala.None,
+    backupCreationDateTime: scala.Option[java.time.Instant] = scala.None,
+    backupExpiryDateTime: scala.Option[java.time.Instant] = scala.None,
     backupStatus: scala.Option[BackupStatus] = scala.None,
     backupType: scala.Option[BackupType] = scala.None,
-    backupSizeBytes: scala.Option[BackupSizeBytes] = scala.None
+    backupSizeBytes: scala.Option[scala.Long] = scala.None
 )
 
 object BackupSummary {

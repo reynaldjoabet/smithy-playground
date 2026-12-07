@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateServiceLinkedRoleRequest(
-    awsServiceName: groupNameType,
-    description: scala.Option[roleDescriptionType] = scala.None,
-    customSuffix: scala.Option[customSuffixType] = scala.None
+    awsServiceName: java.lang.String,
+    description: scala.Option[java.lang.String] = scala.None,
+    customSuffix: scala.Option[java.lang.String] = scala.None
 )
 
 object CreateServiceLinkedRoleRequest {

@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   * rule.
   */
 final case class TargetGroupTuple(
-    targetGroupArn: scala.Option[TargetGroupArn] = scala.None,
-    weight: scala.Option[TargetGroupWeight] = scala.None
+    targetGroupArn: scala.Option[java.lang.String] = scala.None,
+    weight: scala.Option[scala.Int] = scala.None
 )
 
 object TargetGroupTuple {

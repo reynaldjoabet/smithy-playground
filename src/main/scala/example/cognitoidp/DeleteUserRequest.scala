@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the request to delete a user.
   */
 final case class DeleteUserRequest(
-    accessToken: TokenModelType
+    accessToken: java.lang.String
 )
 
 object DeleteUserRequest {

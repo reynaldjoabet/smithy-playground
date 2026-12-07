@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful GetWorkloadIdentityProviderResourcePolicy request.
   */
 final case class GetWorkloadIdentityProviderResourcePolicyResponse(
-    arn: arnType,
-    policyDocument: policyDocumentType
+    arn: java.lang.String,
+    policyDocument: java.lang.String
 )
 
 object GetWorkloadIdentityProviderResourcePolicyResponse {

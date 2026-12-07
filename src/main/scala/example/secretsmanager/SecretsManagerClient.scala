@@ -168,7 +168,7 @@ trait SecretsManagerClient {
   def batchGetSecretValuePaginator(
       input: BatchGetSecretValueRequest
   ): scala.collection.Iterator[BatchGetSecretValueResponse] =
-    rt.Paginator.pages[BatchGetSecretValueRequest, BatchGetSecretValueResponse, NextTokenType](
+    rt.Paginator.pages[BatchGetSecretValueRequest, BatchGetSecretValueResponse, java.lang.String](
       input,
       in => batchGetSecretValue(in),
       out => out.nextToken,
@@ -181,7 +181,7 @@ trait SecretsManagerClient {
   def listResourcePoliciesPaginator(
       input: ListResourcePoliciesRequest
   ): scala.collection.Iterator[ListResourcePoliciesResponse] =
-    rt.Paginator.pages[ListResourcePoliciesRequest, ListResourcePoliciesResponse, NextTokenType](
+    rt.Paginator.pages[ListResourcePoliciesRequest, ListResourcePoliciesResponse, java.lang.String](
       input,
       in => listResourcePolicies(in),
       out => out.nextToken,
@@ -194,7 +194,7 @@ trait SecretsManagerClient {
   def listSecretVersionIdsPaginator(
       input: ListSecretVersionIdsRequest
   ): scala.collection.Iterator[ListSecretVersionIdsResponse] =
-    rt.Paginator.pages[ListSecretVersionIdsRequest, ListSecretVersionIdsResponse, NextTokenType](
+    rt.Paginator.pages[ListSecretVersionIdsRequest, ListSecretVersionIdsResponse, java.lang.String](
       input,
       in => listSecretVersionIds(in),
       out => out.nextToken,
@@ -208,7 +208,7 @@ trait SecretsManagerClient {
   def listSecretsPaginator(
       input: ListSecretsRequest
   ): scala.collection.Iterator[ListSecretsResponse] =
-    rt.Paginator.pages[ListSecretsRequest, ListSecretsResponse, NextTokenType](
+    rt.Paginator.pages[ListSecretsRequest, ListSecretsResponse, java.lang.String](
       input,
       in => listSecrets(in),
       out => out.nextToken,

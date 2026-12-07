@@ -7,14 +7,14 @@ import smithy.scala.runtime as rt
   * Initiates the authorization request, as an administrator.
   */
 final case class AdminInitiateAuthRequest(
-    userPoolId: UserPoolIdType,
-    clientId: ClientIdType,
+    userPoolId: java.lang.String,
+    clientId: java.lang.String,
     authFlow: AuthFlowType,
     authParameters: scala.Option[AuthParametersType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     contextData: scala.Option[ContextDataType] = scala.None,
-    session: scala.Option[SessionType] = scala.None
+    session: scala.Option[java.lang.String] = scala.None
 )
 
 object AdminInitiateAuthRequest {

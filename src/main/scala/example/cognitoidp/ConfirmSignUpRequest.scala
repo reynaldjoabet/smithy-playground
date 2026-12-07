@@ -7,15 +7,15 @@ import smithy.scala.runtime as rt
   * Represents the request to confirm registration of a user.
   */
 final case class ConfirmSignUpRequest(
-    clientId: ClientIdType,
-    secretHash: scala.Option[SecretHashType] = scala.None,
-    username: UsernameType,
-    confirmationCode: ConfirmationCodeType,
-    forceAliasCreation: scala.Option[ForceAliasCreation] = scala.None,
+    clientId: java.lang.String,
+    secretHash: scala.Option[java.lang.String] = scala.None,
+    username: java.lang.String,
+    confirmationCode: java.lang.String,
+    forceAliasCreation: scala.Option[scala.Boolean] = scala.None,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     userContextData: scala.Option[UserContextDataType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None,
-    session: scala.Option[SessionType] = scala.None
+    session: scala.Option[java.lang.String] = scala.None
 )
 
 object ConfirmSignUpRequest {

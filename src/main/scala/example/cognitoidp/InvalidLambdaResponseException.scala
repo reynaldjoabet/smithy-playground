@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * This exception is thrown when Amazon Cognito encounters an invalid Lambda response.
   */
 final case class InvalidLambdaResponseException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InvalidLambdaResponseException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Ensure that the QueueUrl is correct and that the queue has not been deleted.
   */
 final case class QueueDoesNotExist(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "QueueDoesNotExist"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

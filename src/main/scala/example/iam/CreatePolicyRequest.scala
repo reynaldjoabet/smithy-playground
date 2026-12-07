@@ -4,10 +4,10 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreatePolicyRequest(
-    policyName: policyNameType,
-    path: scala.Option[policyPathType] = scala.None,
-    policyDocument: policyDocumentType,
-    description: scala.Option[policyDescriptionType] = scala.None,
+    policyName: java.lang.String,
+    path: scala.Option[java.lang.String] = scala.None,
+    policyDocument: java.lang.String,
+    description: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None
 )
 

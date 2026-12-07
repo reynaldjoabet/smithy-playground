@@ -8,11 +8,11 @@ import smithy.scala.runtime as rt
   * capacity units, along with data about increases and decreases.
   */
 final case class ProvisionedThroughputDescription(
-    lastIncreaseDateTime: scala.Option[Date] = scala.None,
-    lastDecreaseDateTime: scala.Option[Date] = scala.None,
-    numberOfDecreasesToday: scala.Option[PositiveLongObject] = scala.None,
-    readCapacityUnits: scala.Option[NonNegativeLongObject] = scala.None,
-    writeCapacityUnits: scala.Option[NonNegativeLongObject] = scala.None
+    lastIncreaseDateTime: scala.Option[java.time.Instant] = scala.None,
+    lastDecreaseDateTime: scala.Option[java.time.Instant] = scala.None,
+    numberOfDecreasesToday: scala.Option[scala.Long] = scala.None,
+    readCapacityUnits: scala.Option[scala.Long] = scala.None,
+    writeCapacityUnits: scala.Option[scala.Long] = scala.None
 )
 
 object ProvisionedThroughputDescription {

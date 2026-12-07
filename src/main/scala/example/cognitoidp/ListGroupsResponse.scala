@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListGroupsResponse(
     groups: scala.Option[GroupListType] = scala.None,
-    nextToken: scala.Option[PaginationKey] = scala.None
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListGroupsResponse {

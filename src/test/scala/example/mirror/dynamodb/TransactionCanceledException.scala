@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * The entire transaction request was canceled.
   */
 final case class TransactionCanceledException(
-    message: scala.Option[ErrorMessage] = scala.None,
+    message: scala.Option[java.lang.String] = scala.None,
     cancellationReasons: scala.Option[CancellationReasonList] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "TransactionCanceledException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

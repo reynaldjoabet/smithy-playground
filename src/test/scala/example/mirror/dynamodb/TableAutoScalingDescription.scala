@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the auto scaling configuration for a global table.
   */
 final case class TableAutoScalingDescription(
-    tableName: scala.Option[TableName] = scala.None,
+    tableName: scala.Option[java.lang.String] = scala.None,
     tableStatus: scala.Option[TableStatus] = scala.None,
     replicas: scala.Option[ReplicaAutoScalingDescriptionList] = scala.None
 )

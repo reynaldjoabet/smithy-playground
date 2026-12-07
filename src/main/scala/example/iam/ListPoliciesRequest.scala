@@ -6,10 +6,10 @@ import smithy.scala.runtime as rt
 final case class ListPoliciesRequest(
     scope: scala.Option[policyScopeType] = scala.None,
     onlyAttached: scala.Option[scala.Boolean] = scala.None,
-    pathPrefix: scala.Option[policyPathType] = scala.None,
+    pathPrefix: scala.Option[java.lang.String] = scala.None,
     policyUsageFilter: scala.Option[PolicyUsageType] = scala.None,
-    marker: scala.Option[markerType] = scala.None,
-    maxItems: scala.Option[maxItemsType] = scala.None
+    marker: scala.Option[java.lang.String] = scala.None,
+    maxItems: scala.Option[scala.Int] = scala.None
 )
 
 object ListPoliciesRequest {

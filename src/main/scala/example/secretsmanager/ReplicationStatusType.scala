@@ -8,11 +8,11 @@ import smithy.scala.runtime as rt
   * KMSKeyId, status, and status message.
   */
 final case class ReplicationStatusType(
-    region: scala.Option[RegionType] = scala.None,
-    kmsKeyId: scala.Option[KmsKeyIdType] = scala.None,
+    region: scala.Option[java.lang.String] = scala.None,
+    kmsKeyId: scala.Option[java.lang.String] = scala.None,
     status: scala.Option[StatusType] = scala.None,
-    statusMessage: scala.Option[StatusMessageType] = scala.None,
-    lastAccessedDate: scala.Option[LastAccessedDateType] = scala.None
+    statusMessage: scala.Option[java.lang.String] = scala.None,
+    lastAccessedDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object ReplicationStatusType {

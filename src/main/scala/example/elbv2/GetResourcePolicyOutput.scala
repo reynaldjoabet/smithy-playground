@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class GetResourcePolicyOutput(
-    policy: scala.Option[Policy] = scala.None
+    policy: scala.Option[java.lang.String] = scala.None
 )
 
 object GetResourcePolicyOutput {

@@ -4,7 +4,7 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class TagResourceRequest(
-    resourceArn: ArnType,
+    resourceArn: java.lang.String,
     tags: UserPoolTagsType
 )
 

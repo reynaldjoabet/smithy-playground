@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * external key store in this Amazon Web Services Region.
   */
 final case class XksProxyUriEndpointInUseException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyUriEndpointInUseException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

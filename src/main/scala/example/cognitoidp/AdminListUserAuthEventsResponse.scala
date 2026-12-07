@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class AdminListUserAuthEventsResponse(
     authEvents: scala.Option[AuthEventsType] = scala.None,
-    nextToken: scala.Option[PaginationKey] = scala.None
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object AdminListUserAuthEventsResponse {

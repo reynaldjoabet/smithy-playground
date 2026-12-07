@@ -4,11 +4,11 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class ListWorkloadIdentityTemplatesRequest(
-    workloadIdentityProviderArn: arnType,
+    workloadIdentityProviderArn: java.lang.String,
     resourceScope: scala.Option[WorkloadIdentityResourceScopeType] = scala.None,
-    marker: scala.Option[markerType] = scala.None,
-    maxItems: scala.Option[maxItemsType] = scala.None,
-    filter: scala.Option[workloadIdentityTemplateFilterType] = scala.None
+    marker: scala.Option[java.lang.String] = scala.None,
+    maxItems: scala.Option[scala.Int] = scala.None,
+    filter: scala.Option[java.lang.String] = scala.None
 )
 
 object ListWorkloadIdentityTemplatesRequest {

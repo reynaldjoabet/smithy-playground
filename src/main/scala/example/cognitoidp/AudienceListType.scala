@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-type AudienceListType = scala.collection.immutable.List[AudienceType]
+type AudienceListType = scala.collection.immutable.List[java.lang.String]
 
 object AudienceListType {
 

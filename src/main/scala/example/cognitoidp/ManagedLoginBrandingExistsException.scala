@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * client that already has an assigned style.
   */
 final case class ManagedLoginBrandingExistsException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ManagedLoginBrandingExistsException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

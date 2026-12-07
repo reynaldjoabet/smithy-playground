@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class GetUICustomizationRequest(
-    userPoolId: UserPoolIdType,
-    clientId: scala.Option[ClientIdType] = scala.None
+    userPoolId: java.lang.String,
+    clientId: scala.Option[java.lang.String] = scala.None
 )
 
 object GetUICustomizationRequest {

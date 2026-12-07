@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because a specified ARN, or an ARN in a key policy, is not valid.
   */
 final case class InvalidArnException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "InvalidArnException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

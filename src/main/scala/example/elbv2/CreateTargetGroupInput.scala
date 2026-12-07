@@ -4,24 +4,24 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class CreateTargetGroupInput(
-    name: scala.Option[TargetGroupName] = scala.None,
+    name: scala.Option[java.lang.String] = scala.None,
     protocol: scala.Option[ProtocolEnum] = scala.None,
-    protocolVersion: scala.Option[ProtocolVersion] = scala.None,
-    port: scala.Option[Port] = scala.None,
-    vpcId: scala.Option[VpcId] = scala.None,
+    protocolVersion: scala.Option[java.lang.String] = scala.None,
+    port: scala.Option[scala.Int] = scala.None,
+    vpcId: scala.Option[java.lang.String] = scala.None,
     healthCheckProtocol: scala.Option[ProtocolEnum] = scala.None,
-    healthCheckPort: scala.Option[HealthCheckPort] = scala.None,
-    healthCheckEnabled: scala.Option[HealthCheckEnabled] = scala.None,
-    healthCheckPath: scala.Option[Path] = scala.None,
-    healthCheckIntervalSeconds: scala.Option[HealthCheckIntervalSeconds] = scala.None,
-    healthCheckTimeoutSeconds: scala.Option[HealthCheckTimeoutSeconds] = scala.None,
-    healthyThresholdCount: scala.Option[HealthCheckThresholdCount] = scala.None,
-    unhealthyThresholdCount: scala.Option[HealthCheckThresholdCount] = scala.None,
+    healthCheckPort: scala.Option[java.lang.String] = scala.None,
+    healthCheckEnabled: scala.Option[scala.Boolean] = scala.None,
+    healthCheckPath: scala.Option[java.lang.String] = scala.None,
+    healthCheckIntervalSeconds: scala.Option[scala.Int] = scala.None,
+    healthCheckTimeoutSeconds: scala.Option[scala.Int] = scala.None,
+    healthyThresholdCount: scala.Option[scala.Int] = scala.None,
+    unhealthyThresholdCount: scala.Option[scala.Int] = scala.None,
     matcher: scala.Option[Matcher] = scala.None,
     targetType: scala.Option[TargetTypeEnum] = scala.None,
     tags: scala.Option[TagList] = scala.None,
     ipAddressType: scala.Option[TargetGroupIpAddressTypeEnum] = scala.None,
-    targetControlPort: scala.Option[TargetControlPort] = scala.None
+    targetControlPort: scala.Option[scala.Int] = scala.None
 )
 
 object CreateTargetGroupInput {

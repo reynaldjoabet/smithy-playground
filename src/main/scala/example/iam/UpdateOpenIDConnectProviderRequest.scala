@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UpdateOpenIDConnectProviderRequest(
-    openIDConnectProviderArn: arnType,
+    openIDConnectProviderArn: java.lang.String,
     contextProvider: scala.Option[ContextProvider] = scala.None,
-    identityCenterInstanceArn: scala.Option[identityCenterInstanceArnType] = scala.None,
+    identityCenterInstanceArn: scala.Option[java.lang.String] = scala.None,
     removeContextProvider: scala.Option[scala.Boolean] = scala.None,
     removeIdentityCenterInstance: scala.Option[scala.Boolean] = scala.None
 )

@@ -4,7 +4,7 @@ package protocoltests.awsquery
 import smithy.scala.runtime as rt
 
 final case class DatetimeOffsetsOutput(
-    datetime: scala.Option[DateTime] = scala.None
+    datetime: scala.Option[java.time.Instant] = scala.None
 )
 
 object DatetimeOffsetsOutput {

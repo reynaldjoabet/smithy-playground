@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request processing has failed because of an unknown error, exception or failure.
   */
 final case class ServiceFailureException(
-    message: scala.Option[serviceFailureExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "ServiceFailureException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "server"
     )
 

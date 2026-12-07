@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * began tracking this information on April 22, 2015.
   */
 final case class AccessKeyLastUsed(
-    lastUsedDate: scala.Option[dateType] = scala.None,
+    lastUsedDate: scala.Option[java.time.Instant] = scala.None,
     serviceName: java.lang.String,
     region: java.lang.String
 )

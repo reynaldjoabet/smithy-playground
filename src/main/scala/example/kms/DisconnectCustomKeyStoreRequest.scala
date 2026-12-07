@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class DisconnectCustomKeyStoreRequest(
-    customKeyStoreId: CustomKeyStoreIdType
+    customKeyStoreId: java.lang.String
 )
 
 object DisconnectCustomKeyStoreRequest {

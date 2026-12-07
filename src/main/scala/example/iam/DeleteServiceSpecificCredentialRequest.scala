@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class DeleteServiceSpecificCredentialRequest(
-    userName: scala.Option[userNameType] = scala.None,
-    serviceSpecificCredentialId: serviceSpecificCredentialId
+    userName: scala.Option[java.lang.String] = scala.None,
+    serviceSpecificCredentialId: java.lang.String
 )
 
 object DeleteServiceSpecificCredentialRequest {

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class DeleteUserAttributesRequest(
     userAttributeNames: AttributeNameListType,
-    accessToken: TokenModelType
+    accessToken: java.lang.String
 )
 
 object DeleteUserAttributesRequest {

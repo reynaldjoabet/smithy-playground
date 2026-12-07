@@ -4,10 +4,10 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class AssociateCrossAccountReplicaRequest(
-    secretId: SecretIdType,
-    crossAccountReplicaARN: SecretARNType,
+    secretId: java.lang.String,
+    crossAccountReplicaARN: java.lang.String,
     replicaRestriction: scala.Option[ReplicaRestrictionType] = scala.None,
-    replicationRoleARN: scala.Option[RoleARNType] = scala.None
+    replicationRoleARN: scala.Option[java.lang.String] = scala.None
 )
 
 object AssociateCrossAccountReplicaRequest {

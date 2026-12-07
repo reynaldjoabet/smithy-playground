@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class SslPolicy(
     sslProtocols: scala.Option[SslProtocols] = scala.None,
     ciphers: scala.Option[Ciphers] = scala.None,
-    name: scala.Option[SslPolicyName] = scala.None,
+    name: scala.Option[java.lang.String] = scala.None,
     supportedLoadBalancerTypes: scala.Option[ListOfString] = scala.None
 )
 

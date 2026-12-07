@@ -4,13 +4,13 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ReEncryptResponse(
-    ciphertextBlob: scala.Option[CiphertextType] = scala.None,
-    sourceKeyId: scala.Option[KeyIdType] = scala.None,
-    keyId: scala.Option[KeyIdType] = scala.None,
+    ciphertextBlob: scala.Option[rt.Blob] = scala.None,
+    sourceKeyId: scala.Option[java.lang.String] = scala.None,
+    keyId: scala.Option[java.lang.String] = scala.None,
     sourceEncryptionAlgorithm: scala.Option[EncryptionAlgorithmSpec] = scala.None,
     destinationEncryptionAlgorithm: scala.Option[EncryptionAlgorithmSpec] = scala.None,
-    sourceKeyMaterialId: scala.Option[BackingKeyIdType] = scala.None,
-    destinationKeyMaterialId: scala.Option[BackingKeyIdType] = scala.None
+    sourceKeyMaterialId: scala.Option[java.lang.String] = scala.None,
+    destinationKeyMaterialId: scala.Option[java.lang.String] = scala.None
 )
 
 object ReEncryptResponse {

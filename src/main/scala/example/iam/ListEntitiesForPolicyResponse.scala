@@ -11,7 +11,7 @@ final case class ListEntitiesForPolicyResponse(
     policyUsers: scala.Option[PolicyUserListType] = scala.None,
     policyRoles: scala.Option[PolicyRoleListType] = scala.None,
     isTruncated: scala.Boolean = false,
-    marker: scala.Option[responseMarkerType] = scala.None
+    marker: scala.Option[java.lang.String] = scala.None
 )
 
 object ListEntitiesForPolicyResponse {

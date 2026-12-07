@@ -4,7 +4,7 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class SetUserPoolMfaConfigRequest(
-    userPoolId: UserPoolIdType,
+    userPoolId: java.lang.String,
     smsMfaConfiguration: scala.Option[SmsMfaConfigType] = scala.None,
     softwareTokenMfaConfiguration: scala.Option[SoftwareTokenMfaConfigType] = scala.None,
     emailMfaConfiguration: scala.Option[EmailMfaConfigType] = scala.None,

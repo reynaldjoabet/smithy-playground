@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class CustomSMSLambdaVersionConfigType(
     lambdaVersion: CustomSMSSenderLambdaVersionType,
-    lambdaArn: ArnType
+    lambdaArn: java.lang.String
 )
 
 object CustomSMSLambdaVersionConfigType {

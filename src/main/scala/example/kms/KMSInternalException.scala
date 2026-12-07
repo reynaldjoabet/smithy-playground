@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because an internal exception occurred.
   */
 final case class KMSInternalException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "KMSInternalException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "server"
     )
 

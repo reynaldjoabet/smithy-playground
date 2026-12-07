@@ -7,13 +7,13 @@ import smithy.scala.runtime as rt
   * A user pool group.
   */
 final case class GroupType(
-    groupName: scala.Option[GroupNameType] = scala.None,
-    userPoolId: scala.Option[UserPoolIdType] = scala.None,
-    description: scala.Option[DescriptionType] = scala.None,
-    roleArn: scala.Option[ArnType] = scala.None,
-    precedence: scala.Option[PrecedenceType] = scala.None,
-    lastModifiedDate: scala.Option[DateType] = scala.None,
-    creationDate: scala.Option[DateType] = scala.None
+    groupName: scala.Option[java.lang.String] = scala.None,
+    userPoolId: scala.Option[java.lang.String] = scala.None,
+    description: scala.Option[java.lang.String] = scala.None,
+    roleArn: scala.Option[java.lang.String] = scala.None,
+    precedence: scala.Option[scala.Int] = scala.None,
+    lastModifiedDate: scala.Option[java.time.Instant] = scala.None,
+    creationDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object GroupType {

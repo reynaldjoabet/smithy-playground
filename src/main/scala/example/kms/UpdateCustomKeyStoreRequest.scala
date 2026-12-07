@@ -4,14 +4,14 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class UpdateCustomKeyStoreRequest(
-    customKeyStoreId: CustomKeyStoreIdType,
-    newCustomKeyStoreName: scala.Option[CustomKeyStoreNameType] = scala.None,
-    keyStorePassword: scala.Option[KeyStorePasswordType] = scala.None,
-    cloudHsmClusterId: scala.Option[CloudHsmClusterIdType] = scala.None,
-    xksProxyUriEndpoint: scala.Option[XksProxyUriEndpointType] = scala.None,
-    xksProxyUriPath: scala.Option[XksProxyUriPathType] = scala.None,
-    xksProxyVpcEndpointServiceName: scala.Option[XksProxyVpcEndpointServiceNameType] = scala.None,
-    xksProxyVpcEndpointServiceOwner: scala.Option[AccountIdType] = scala.None,
+    customKeyStoreId: java.lang.String,
+    newCustomKeyStoreName: scala.Option[java.lang.String] = scala.None,
+    keyStorePassword: scala.Option[java.lang.String] = scala.None,
+    cloudHsmClusterId: scala.Option[java.lang.String] = scala.None,
+    xksProxyUriEndpoint: scala.Option[java.lang.String] = scala.None,
+    xksProxyUriPath: scala.Option[java.lang.String] = scala.None,
+    xksProxyVpcEndpointServiceName: scala.Option[java.lang.String] = scala.None,
+    xksProxyVpcEndpointServiceOwner: scala.Option[java.lang.String] = scala.None,
     xksProxyAuthenticationCredential: scala.Option[XksProxyAuthenticationCredentialType] =
       scala.None,
     xksProxyConnectivity: scala.Option[XksProxyConnectivityType] = scala.None

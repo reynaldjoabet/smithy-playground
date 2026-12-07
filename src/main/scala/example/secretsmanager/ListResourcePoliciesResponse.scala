@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListResourcePoliciesResponse(
     resourcePolicies: ResourcePolicySummaryListType,
-    nextToken: scala.Option[NextTokenType] = scala.None
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListResourcePoliciesResponse {

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class CustomEmailLambdaVersionConfigType(
     lambdaVersion: CustomEmailSenderLambdaVersionType,
-    lambdaArn: ArnType
+    lambdaArn: java.lang.String
 )
 
 object CustomEmailLambdaVersionConfigType {

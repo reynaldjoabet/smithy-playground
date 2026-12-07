@@ -5,8 +5,8 @@ import smithy.scala.runtime as rt
 
 final case class DescribeSSLPoliciesInput(
     names: scala.Option[SslPolicyNames] = scala.None,
-    marker: scala.Option[Marker] = scala.None,
-    pageSize: scala.Option[PageSize] = scala.None,
+    marker: scala.Option[java.lang.String] = scala.None,
+    pageSize: scala.Option[scala.Int] = scala.None,
     loadBalancerType: scala.Option[LoadBalancerTypeEnum] = scala.None
 )
 

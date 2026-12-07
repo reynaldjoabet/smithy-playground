@@ -3,7 +3,7 @@ package example.dynamodb
 
 import smithy.scala.runtime as rt
 
-type AttributeNameList = scala.collection.immutable.List[AttributeName]
+type AttributeNameList = scala.collection.immutable.List[java.lang.String]
 
 object AttributeNameList {
 

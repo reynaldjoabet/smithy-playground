@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Contains the user name and password create date for a user.
   */
 final case class LoginProfile(
-    userName: userNameType,
-    createDate: dateType,
+    userName: java.lang.String,
+    createDate: java.time.Instant,
     passwordResetRequired: scala.Boolean = false,
-    maxSigninSessionDuration: scala.Option[maxSigninSessionDurationType] = scala.None
+    maxSigninSessionDuration: scala.Option[scala.Int] = scala.None
 )
 
 object LoginProfile {

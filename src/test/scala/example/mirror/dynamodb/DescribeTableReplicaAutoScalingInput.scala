@@ -4,7 +4,7 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class DescribeTableReplicaAutoScalingInput(
-    tableName: TableArn
+    tableName: java.lang.String
 )
 
 object DescribeTableReplicaAutoScalingInput {

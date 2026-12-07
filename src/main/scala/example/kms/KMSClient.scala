@@ -320,12 +320,13 @@ trait KMSClient {
   def describeCustomKeyStoresPaginator(
       input: DescribeCustomKeyStoresRequest
   ): scala.collection.Iterator[DescribeCustomKeyStoresResponse] =
-    rt.Paginator.pages[DescribeCustomKeyStoresRequest, DescribeCustomKeyStoresResponse, MarkerType](
-      input,
-      in => describeCustomKeyStores(in),
-      out => out.nextMarker,
-      (in, t) => in.copy(marker = scala.Some(t))
-    )
+    rt.Paginator
+      .pages[DescribeCustomKeyStoresRequest, DescribeCustomKeyStoresResponse, java.lang.String](
+        input,
+        in => describeCustomKeyStores(in),
+        out => out.nextMarker,
+        (in, t) => in.copy(marker = scala.Some(t))
+      )
 
   /**
     * Gets a list of aliases in the caller's Amazon Web Services account and region.
@@ -333,7 +334,7 @@ trait KMSClient {
   def listAliasesPaginator(
       input: ListAliasesRequest
   ): scala.collection.Iterator[ListAliasesResponse] =
-    rt.Paginator.pages[ListAliasesRequest, ListAliasesResponse, MarkerType](
+    rt.Paginator.pages[ListAliasesRequest, ListAliasesResponse, java.lang.String](
       input,
       in => listAliases(in),
       out => out.nextMarker,
@@ -344,7 +345,7 @@ trait KMSClient {
     * Gets a list of all grants for the specified KMS key.
     */
   def listGrantsPaginator(input: ListGrantsRequest): scala.collection.Iterator[ListGrantsResponse] =
-    rt.Paginator.pages[ListGrantsRequest, ListGrantsResponse, MarkerType](
+    rt.Paginator.pages[ListGrantsRequest, ListGrantsResponse, java.lang.String](
       input,
       in => listGrants(in),
       out => out.nextMarker,
@@ -357,7 +358,7 @@ trait KMSClient {
   def listKeyPoliciesPaginator(
       input: ListKeyPoliciesRequest
   ): scala.collection.Iterator[ListKeyPoliciesResponse] =
-    rt.Paginator.pages[ListKeyPoliciesRequest, ListKeyPoliciesResponse, MarkerType](
+    rt.Paginator.pages[ListKeyPoliciesRequest, ListKeyPoliciesResponse, java.lang.String](
       input,
       in => listKeyPolicies(in),
       out => out.nextMarker,
@@ -370,7 +371,7 @@ trait KMSClient {
   def listKeyRotationsPaginator(
       input: ListKeyRotationsRequest
   ): scala.collection.Iterator[ListKeyRotationsResponse] =
-    rt.Paginator.pages[ListKeyRotationsRequest, ListKeyRotationsResponse, MarkerType](
+    rt.Paginator.pages[ListKeyRotationsRequest, ListKeyRotationsResponse, java.lang.String](
       input,
       in => listKeyRotations(in),
       out => out.nextMarker,
@@ -381,7 +382,7 @@ trait KMSClient {
     * Gets a list of all KMS keys in the caller's Amazon Web Services account and Region.
     */
   def listKeysPaginator(input: ListKeysRequest): scala.collection.Iterator[ListKeysResponse] =
-    rt.Paginator.pages[ListKeysRequest, ListKeysResponse, MarkerType](
+    rt.Paginator.pages[ListKeysRequest, ListKeysResponse, java.lang.String](
       input,
       in => listKeys(in),
       out => out.nextMarker,
@@ -394,7 +395,7 @@ trait KMSClient {
   def listResourceTagsPaginator(
       input: ListResourceTagsRequest
   ): scala.collection.Iterator[ListResourceTagsResponse] =
-    rt.Paginator.pages[ListResourceTagsRequest, ListResourceTagsResponse, MarkerType](
+    rt.Paginator.pages[ListResourceTagsRequest, ListResourceTagsResponse, java.lang.String](
       input,
       in => listResourceTags(in),
       out => out.nextMarker,
@@ -408,7 +409,7 @@ trait KMSClient {
   def listRetirableGrantsPaginator(
       input: ListRetirableGrantsRequest
   ): scala.collection.Iterator[ListGrantsResponse] =
-    rt.Paginator.pages[ListRetirableGrantsRequest, ListGrantsResponse, MarkerType](
+    rt.Paginator.pages[ListRetirableGrantsRequest, ListGrantsResponse, java.lang.String](
       input,
       in => listRetirableGrants(in),
       out => out.nextMarker,

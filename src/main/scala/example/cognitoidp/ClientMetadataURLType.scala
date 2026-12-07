@@ -8,9 +8,9 @@ import smithy.scala.runtime as rt
   * Document (CIMD) policy, with its cache state.
   */
 final case class ClientMetadataURLType(
-    url: MetadataURLType,
-    cachedDate: scala.Option[DateType] = scala.None,
-    expirationDate: scala.Option[DateType] = scala.None
+    url: java.lang.String,
+    cachedDate: scala.Option[java.time.Instant] = scala.None,
+    expirationDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object ClientMetadataURLType {

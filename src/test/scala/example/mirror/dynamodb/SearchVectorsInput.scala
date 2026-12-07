@@ -4,15 +4,15 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class SearchVectorsInput(
-    tableName: TableArn,
-    indexName: IndexName,
+    tableName: java.lang.String,
+    indexName: java.lang.String,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
-    projectionExpression: scala.Option[ProjectionExpression] = scala.None,
+    projectionExpression: scala.Option[java.lang.String] = scala.None,
     searchVector: SearchVectorList,
     searchConditionExpression: scala.Option[java.lang.String] = scala.None,
-    topK: TopKInteger
+    topK: scala.Int
 )
 
 object SearchVectorsInput {

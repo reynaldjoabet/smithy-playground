@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateUserRequest(
-    path: scala.Option[pathType] = scala.None,
-    userName: userNameType,
-    permissionsBoundary: scala.Option[arnType] = scala.None,
+    path: scala.Option[java.lang.String] = scala.None,
+    userName: java.lang.String,
+    permissionsBoundary: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None
 )
 

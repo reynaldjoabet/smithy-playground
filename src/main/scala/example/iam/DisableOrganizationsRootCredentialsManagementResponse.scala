@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class DisableOrganizationsRootCredentialsManagementResponse(
-    organizationId: scala.Option[OrganizationIdType] = scala.None,
+    organizationId: scala.Option[java.lang.String] = scala.None,
     enabledFeatures: scala.Option[FeaturesListType] = scala.None
 )
 

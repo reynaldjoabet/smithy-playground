@@ -4,7 +4,7 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class EncapsulateRequest(
-    keyId: KeyIdType,
+    keyId: java.lang.String,
     encapsulationAlgorithm: EncapsulationAlgorithmSpec,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None

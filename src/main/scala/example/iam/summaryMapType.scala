@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type summaryMapType = scala.collection.immutable.Map[java.lang.String, summaryValueType]
+type summaryMapType = scala.collection.immutable.Map[java.lang.String, scala.Int]
 
 object summaryMapType {
 

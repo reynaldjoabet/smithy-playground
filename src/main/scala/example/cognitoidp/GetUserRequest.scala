@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the request to get information about the user.
   */
 final case class GetUserRequest(
-    accessToken: TokenModelType
+    accessToken: java.lang.String
 )
 
 object GetUserRequest {

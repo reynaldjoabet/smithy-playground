@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * A structure that defines the rotation configuration for the secret.
   */
 final case class RotationRulesType(
-    automaticallyAfterDays: scala.Option[AutomaticallyRotateAfterDaysType] = scala.None,
-    duration: scala.Option[DurationType] = scala.None,
-    scheduleExpression: scala.Option[ScheduleExpressionType] = scala.None
+    automaticallyAfterDays: scala.Option[scala.Long] = scala.None,
+    duration: scala.Option[java.lang.String] = scala.None,
+    scheduleExpression: scala.Option[java.lang.String] = scala.None
 )
 
 object RotationRulesType {

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Backups have not yet been enabled for this table.
   */
 final case class ContinuousBackupsUnavailableException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "ContinuousBackupsUnavailableException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

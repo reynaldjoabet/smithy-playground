@@ -369,7 +369,7 @@ trait DynamoDBClient {
   def listBulkOperationsPaginator(
       input: ListBulkOperationsInput
   ): scala.collection.Iterator[ListBulkOperationsOutput] =
-    rt.Paginator.pages[ListBulkOperationsInput, ListBulkOperationsOutput, BulkOperationNextToken](
+    rt.Paginator.pages[ListBulkOperationsInput, ListBulkOperationsOutput, java.lang.String](
       input,
       in => listBulkOperations(in),
       out => out.nextToken,
@@ -383,7 +383,7 @@ trait DynamoDBClient {
       input: ListContributorInsightsInput
   ): scala.collection.Iterator[ListContributorInsightsOutput] =
     rt.Paginator
-      .pages[ListContributorInsightsInput, ListContributorInsightsOutput, NextTokenString](
+      .pages[ListContributorInsightsInput, ListContributorInsightsOutput, java.lang.String](
         input,
         in => listContributorInsights(in),
         out => out.nextToken,
@@ -394,7 +394,7 @@ trait DynamoDBClient {
     * Lists completed exports within the past 90 days, in reverse alphanumeric order of ExportArn.
     */
   def listExportsPaginator(input: ListExportsInput): scala.collection.Iterator[ListExportsOutput] =
-    rt.Paginator.pages[ListExportsInput, ListExportsOutput, ExportNextToken](
+    rt.Paginator.pages[ListExportsInput, ListExportsOutput, java.lang.String](
       input,
       in => listExports(in),
       out => out.nextToken,
@@ -405,7 +405,7 @@ trait DynamoDBClient {
     * Lists completed imports within the past 90 days.
     */
   def listImportsPaginator(input: ListImportsInput): scala.collection.Iterator[ListImportsOutput] =
-    rt.Paginator.pages[ListImportsInput, ListImportsOutput, ImportNextToken](
+    rt.Paginator.pages[ListImportsInput, ListImportsOutput, java.lang.String](
       input,
       in => listImports(in),
       out => out.nextToken,
@@ -416,7 +416,7 @@ trait DynamoDBClient {
     * Returns an array of table names associated with the current account and endpoint.
     */
   def listTablesPaginator(input: ListTablesInput): scala.collection.Iterator[ListTablesOutput] =
-    rt.Paginator.pages[ListTablesInput, ListTablesOutput, TableName](
+    rt.Paginator.pages[ListTablesInput, ListTablesOutput, java.lang.String](
       input,
       in => listTables(in),
       out => out.lastEvaluatedTableName,

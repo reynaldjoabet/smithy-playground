@@ -4,14 +4,14 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class ExportTableToPointInTimeInput(
-    tableArn: TableArn,
-    exportTime: scala.Option[ExportTime] = scala.None,
-    clientToken: scala.Option[ClientToken] = scala.None,
-    s3Bucket: S3Bucket,
-    s3BucketOwner: scala.Option[S3BucketOwner] = scala.None,
-    s3Prefix: scala.Option[S3Prefix] = scala.None,
+    tableArn: java.lang.String,
+    exportTime: scala.Option[java.time.Instant] = scala.None,
+    clientToken: scala.Option[java.lang.String] = scala.None,
+    s3Bucket: java.lang.String,
+    s3BucketOwner: scala.Option[java.lang.String] = scala.None,
+    s3Prefix: scala.Option[java.lang.String] = scala.None,
     s3SseAlgorithm: scala.Option[S3SseAlgorithm] = scala.None,
-    s3SseKmsKeyId: scala.Option[S3SseKmsKeyId] = scala.None,
+    s3SseKmsKeyId: scala.Option[java.lang.String] = scala.None,
     exportFormat: scala.Option[ExportFormat] = scala.None,
     exportType: scala.Option[ExportType] = scala.None,
     incrementalExportSpecification: scala.Option[IncrementalExportSpecification] = scala.None,

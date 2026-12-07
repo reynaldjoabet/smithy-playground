@@ -3,7 +3,7 @@ package example.mirror.dynamodb
 
 import smithy.scala.runtime as rt
 
-type StringSetAttributeValue = scala.collection.immutable.List[StringAttributeValue]
+type StringSetAttributeValue = scala.collection.immutable.List[java.lang.String]
 
 object StringSetAttributeValue {
 

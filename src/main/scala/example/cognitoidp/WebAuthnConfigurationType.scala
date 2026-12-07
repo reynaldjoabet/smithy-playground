@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * in a user pool.
   */
 final case class WebAuthnConfigurationType(
-    relyingPartyId: scala.Option[RelyingPartyIdType] = scala.None,
+    relyingPartyId: scala.Option[java.lang.String] = scala.None,
     userVerification: scala.Option[UserVerificationType] = scala.None,
     factorConfiguration: scala.Option[WebAuthnFactorConfigurationType] = scala.None
 )

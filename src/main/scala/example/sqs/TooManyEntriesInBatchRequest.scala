@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The batch request contains more entries than permissible.
   */
 final case class TooManyEntriesInBatchRequest(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "TooManyEntriesInBatchRequest"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

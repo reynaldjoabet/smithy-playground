@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to reset a user's password as an administrator.
   */
 final case class AdminResetUserPasswordRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType,
+    userPoolId: java.lang.String,
+    username: java.lang.String,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
 )
 

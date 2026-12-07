@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Information about a subnet mapping.
   */
 final case class SubnetMapping(
-    subnetId: scala.Option[SubnetId] = scala.None,
-    allocationId: scala.Option[AllocationId] = scala.None,
-    privateIPv4Address: scala.Option[PrivateIPv4Address] = scala.None,
-    iPv6Address: scala.Option[IPv6Address] = scala.None,
-    sourceNatIpv6Prefix: scala.Option[SourceNatIpv6Prefix] = scala.None
+    subnetId: scala.Option[java.lang.String] = scala.None,
+    allocationId: scala.Option[java.lang.String] = scala.None,
+    privateIPv4Address: scala.Option[java.lang.String] = scala.None,
+    iPv6Address: scala.Option[java.lang.String] = scala.None,
+    sourceNatIpv6Prefix: scala.Option[java.lang.String] = scala.None
 )
 
 object SubnetMapping {

@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class UploadSigningCertificateRequest(
-    userName: scala.Option[existingUserNameType] = scala.None,
-    certificateBody: certificateBodyType
+    userName: scala.Option[java.lang.String] = scala.None,
+    certificateBody: java.lang.String
 )
 
 object UploadSigningCertificateRequest {

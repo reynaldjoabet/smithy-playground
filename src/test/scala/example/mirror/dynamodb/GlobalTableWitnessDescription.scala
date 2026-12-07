@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the properties of a witness Region in a MRSC global table.
   */
 final case class GlobalTableWitnessDescription(
-    regionName: scala.Option[RegionName] = scala.None,
+    regionName: scala.Option[java.lang.String] = scala.None,
     witnessStatus: scala.Option[WitnessStatus] = scala.None
 )
 

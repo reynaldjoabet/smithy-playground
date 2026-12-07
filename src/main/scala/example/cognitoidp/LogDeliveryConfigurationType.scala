@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * GetLogDeliveryConfiguration request.
   */
 final case class LogDeliveryConfigurationType(
-    userPoolId: UserPoolIdType,
+    userPoolId: java.lang.String,
     logConfigurations: LogConfigurationListType
 )
 

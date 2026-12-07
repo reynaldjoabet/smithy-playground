@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * An item collection is too large.
   */
 final case class ItemCollectionSizeLimitExceededException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "ItemCollectionSizeLimitExceededException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

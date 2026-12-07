@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateVirtualMFADeviceRequest(
-    path: scala.Option[pathType] = scala.None,
-    virtualMFADeviceName: virtualMFADeviceName,
+    path: scala.Option[java.lang.String] = scala.None,
+    virtualMFADeviceName: java.lang.String,
     tags: scala.Option[tagListType] = scala.None
 )
 

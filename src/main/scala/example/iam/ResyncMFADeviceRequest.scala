@@ -4,10 +4,10 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class ResyncMFADeviceRequest(
-    userName: existingUserNameType,
-    serialNumber: serialNumberType,
-    authenticationCode1: authenticationCodeType,
-    authenticationCode2: authenticationCodeType
+    userName: java.lang.String,
+    serialNumber: java.lang.String,
+    authenticationCode1: java.lang.String,
+    authenticationCode2: java.lang.String
 )
 
 object ResyncMFADeviceRequest {

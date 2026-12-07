@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the public key encoding format is unsupported or unrecognized.
   */
 final case class UnrecognizedPublicKeyEncodingException(
-    message: scala.Option[unrecognizedPublicKeyEncodingMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "UnrecognizedPublicKeyEncodingException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

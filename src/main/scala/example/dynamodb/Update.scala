@@ -8,9 +8,9 @@ import smithy.scala.runtime as rt
   */
 final case class Update(
     key: Key,
-    updateExpression: UpdateExpression,
-    tableName: TableArn,
-    conditionExpression: scala.Option[ConditionExpression] = scala.None,
+    updateExpression: java.lang.String,
+    tableName: java.lang.String,
+    conditionExpression: scala.Option[java.lang.String] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =

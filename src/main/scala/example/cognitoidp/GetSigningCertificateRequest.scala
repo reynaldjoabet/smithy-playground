@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Request to get a signing certificate from Amazon Cognito.
   */
 final case class GetSigningCertificateRequest(
-    userPoolId: UserPoolIdType
+    userPoolId: java.lang.String
 )
 
 object GetSigningCertificateRequest {

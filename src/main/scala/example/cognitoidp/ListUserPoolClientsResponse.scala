@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ListUserPoolClientsResponse(
     userPoolClients: scala.Option[UserPoolClientListType] = scala.None,
-    nextToken: scala.Option[PaginationKey] = scala.None
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListUserPoolClientsResponse {

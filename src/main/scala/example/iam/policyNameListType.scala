@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * Contains a list of policy names.
   */
-type policyNameListType = scala.collection.immutable.List[policyNameType]
+type policyNameListType = scala.collection.immutable.List[java.lang.String]
 
 object policyNameListType {
 

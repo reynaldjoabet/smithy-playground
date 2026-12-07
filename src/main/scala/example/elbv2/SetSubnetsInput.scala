@@ -4,7 +4,7 @@ package example.elbv2
 import smithy.scala.runtime as rt
 
 final case class SetSubnetsInput(
-    loadBalancerArn: scala.Option[LoadBalancerArn] = scala.None,
+    loadBalancerArn: scala.Option[java.lang.String] = scala.None,
     subnets: scala.Option[Subnets] = scala.None,
     subnetMappings: scala.Option[SubnetMappings] = scala.None,
     ipAddressType: scala.Option[IpAddressType] = scala.None,

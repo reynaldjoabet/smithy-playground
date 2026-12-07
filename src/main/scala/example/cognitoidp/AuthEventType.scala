@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class AuthEventType(
     eventId: scala.Option[java.lang.String] = scala.None,
     eventType: scala.Option[EventType] = scala.None,
-    creationDate: scala.Option[DateType] = scala.None,
+    creationDate: scala.Option[java.time.Instant] = scala.None,
     eventResponse: scala.Option[EventResponseType] = scala.None,
     eventRisk: scala.Option[EventRiskType] = scala.None,
     challengeResponses: scala.Option[ChallengeResponseListType] = scala.None,

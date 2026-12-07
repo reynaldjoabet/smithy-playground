@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * You've reached the limit on the number of trust stores for your Amazon Web Services account.
   */
 final case class TooManyTrustStoresException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyTrustStoresException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

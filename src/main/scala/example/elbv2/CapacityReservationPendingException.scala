@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * There is a pending capacity reservation.
   */
 final case class CapacityReservationPendingException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "CapacityReservationPendingException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

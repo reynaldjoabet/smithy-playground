@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * has been invalidated by refresh-token rotation.
   */
 final case class RefreshTokenReuseException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "RefreshTokenReuseException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

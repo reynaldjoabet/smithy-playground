@@ -4,11 +4,11 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class StartBulkPutItemsInput(
-    clientToken: scala.Option[ClientToken] = scala.None,
+    clientToken: scala.Option[java.lang.String] = scala.None,
     inputS3Configuration: InputS3Configuration,
     outputS3Configuration: OutputS3Configuration,
-    tableName: TableArn,
-    maxWriteRequestUnits: scala.Option[BulkOperationMaxWriteRequestUnits] = scala.None,
+    tableName: java.lang.String,
+    maxWriteRequestUnits: scala.Option[scala.Long] = scala.None,
     performanceTier: scala.Option[BulkOperationPerformanceTier] = scala.None
 )
 

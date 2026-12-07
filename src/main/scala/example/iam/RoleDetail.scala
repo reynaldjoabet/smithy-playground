@@ -7,12 +7,12 @@ import smithy.scala.runtime as rt
   * Contains information about an IAM role, including all of the role's policies.
   */
 final case class RoleDetail(
-    path: scala.Option[pathType] = scala.None,
-    roleName: scala.Option[roleNameType] = scala.None,
-    roleId: scala.Option[idType] = scala.None,
-    arn: scala.Option[arnType] = scala.None,
-    createDate: scala.Option[dateType] = scala.None,
-    assumeRolePolicyDocument: scala.Option[policyDocumentType] = scala.None,
+    path: scala.Option[java.lang.String] = scala.None,
+    roleName: scala.Option[java.lang.String] = scala.None,
+    roleId: scala.Option[java.lang.String] = scala.None,
+    arn: scala.Option[java.lang.String] = scala.None,
+    createDate: scala.Option[java.time.Instant] = scala.None,
+    assumeRolePolicyDocument: scala.Option[java.lang.String] = scala.None,
     instanceProfileList: scala.Option[instanceProfileListType] = scala.None,
     rolePolicyList: scala.Option[policyDetailListType] = scala.None,
     attachedManagedPolicies: scala.Option[attachedPoliciesListType] = scala.None,

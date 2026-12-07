@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class ListWebAuthnCredentialsRequest(
-    accessToken: TokenModelType,
-    nextToken: scala.Option[PaginationKey] = scala.None,
-    maxResults: scala.Option[WebAuthnCredentialsQueryLimitType] = scala.None
+    accessToken: java.lang.String,
+    nextToken: scala.Option[java.lang.String] = scala.None,
+    maxResults: scala.Option[scala.Int] = scala.None
 )
 
 object ListWebAuthnCredentialsRequest {

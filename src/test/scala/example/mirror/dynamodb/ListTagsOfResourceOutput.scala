@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListTagsOfResourceOutput(
     tags: scala.Option[TagList] = scala.None,
-    nextToken: scala.Option[NextTokenString] = scala.None
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListTagsOfResourceOutput {

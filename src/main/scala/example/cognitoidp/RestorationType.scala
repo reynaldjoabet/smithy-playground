@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The details of a point-in-time recovery of a user pool.
   */
 final case class RestorationType(
-    restoreId: scala.Option[RestoreIdType] = scala.None,
+    restoreId: scala.Option[java.lang.String] = scala.None,
     restoreStatus: scala.Option[RestoreStatusType] = scala.None,
-    restoreTimestamp: scala.Option[DateType] = scala.None,
-    triggerTimestamp: scala.Option[DateType] = scala.None,
+    restoreTimestamp: scala.Option[java.time.Instant] = scala.None,
+    triggerTimestamp: scala.Option[java.time.Instant] = scala.None,
     restorePreview: scala.Option[RestorePreviewListType] = scala.None
 )
 

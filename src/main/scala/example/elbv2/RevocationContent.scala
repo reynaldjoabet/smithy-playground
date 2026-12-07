@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Information about a revocation file.
   */
 final case class RevocationContent(
-    s3Bucket: scala.Option[S3Bucket] = scala.None,
-    s3Key: scala.Option[S3Key] = scala.None,
-    s3ObjectVersion: scala.Option[S3ObjectVersion] = scala.None,
+    s3Bucket: scala.Option[java.lang.String] = scala.None,
+    s3Key: scala.Option[java.lang.String] = scala.None,
+    s3ObjectVersion: scala.Option[java.lang.String] = scala.None,
     revocationType: scala.Option[RevocationType] = scala.None
 )
 

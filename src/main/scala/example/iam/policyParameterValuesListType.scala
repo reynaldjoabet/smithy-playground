@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type policyParameterValuesListType = scala.collection.immutable.List[policyParameterValueType]
+type policyParameterValuesListType = scala.collection.immutable.List[java.lang.String]
 
 object policyParameterValuesListType {
 

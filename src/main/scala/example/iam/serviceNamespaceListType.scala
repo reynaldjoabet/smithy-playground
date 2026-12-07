@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-type serviceNamespaceListType = scala.collection.immutable.List[serviceNamespaceType]
+type serviceNamespaceListType = scala.collection.immutable.List[java.lang.String]
 
 object serviceNamespaceListType {
 

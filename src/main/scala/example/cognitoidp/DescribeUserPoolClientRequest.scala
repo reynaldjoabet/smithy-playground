@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to describe a user pool client.
   */
 final case class DescribeUserPoolClientRequest(
-    userPoolId: UserPoolIdType,
-    clientId: ClientIdType
+    userPoolId: java.lang.String,
+    clientId: java.lang.String
 )
 
 object DescribeUserPoolClientRequest {

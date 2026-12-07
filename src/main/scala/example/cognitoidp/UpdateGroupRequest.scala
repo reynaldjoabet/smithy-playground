@@ -4,11 +4,11 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class UpdateGroupRequest(
-    groupName: GroupNameType,
-    userPoolId: UserPoolIdType,
-    description: scala.Option[DescriptionType] = scala.None,
-    roleArn: scala.Option[ArnType] = scala.None,
-    precedence: scala.Option[PrecedenceType] = scala.None
+    groupName: java.lang.String,
+    userPoolId: java.lang.String,
+    description: scala.Option[java.lang.String] = scala.None,
+    roleArn: scala.Option[java.lang.String] = scala.None,
+    precedence: scala.Option[scala.Int] = scala.None
 )
 
 object UpdateGroupRequest {

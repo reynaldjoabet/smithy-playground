@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified configuration is not valid with this protocol.
   */
 final case class IncompatibleProtocolsException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "IncompatibleProtocolsException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

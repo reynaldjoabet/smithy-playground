@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ListDevicesResponse(
     devices: scala.Option[DeviceListType] = scala.None,
-    paginationToken: scala.Option[SearchPaginationTokenType] = scala.None
+    paginationToken: scala.Option[java.lang.String] = scala.None
 )
 
 object ListDevicesResponse {

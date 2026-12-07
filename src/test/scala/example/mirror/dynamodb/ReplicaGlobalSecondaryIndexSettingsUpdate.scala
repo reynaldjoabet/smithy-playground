@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the settings of a global secondary index for a global table that will be modified.
   */
 final case class ReplicaGlobalSecondaryIndexSettingsUpdate(
-    indexName: IndexName,
-    provisionedReadCapacityUnits: scala.Option[PositiveLongObject] = scala.None,
+    indexName: java.lang.String,
+    provisionedReadCapacityUnits: scala.Option[scala.Long] = scala.None,
     provisionedReadCapacityAutoScalingSettingsUpdate: scala.Option[AutoScalingSettingsUpdate] =
       scala.None
 )

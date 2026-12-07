@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class TagServerCertificateRequest(
-    serverCertificateName: serverCertificateNameType,
+    serverCertificateName: java.lang.String,
     tags: tagListType
 )
 

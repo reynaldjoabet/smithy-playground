@@ -7,14 +7,14 @@ import smithy.scala.runtime as rt
   * The configuration of a Client ID Metadata Document (CIMD) policy.
   */
 final case class CIMDPolicyType(
-    userPoolId: UserPoolIdType,
-    cimdPolicyId: CIMDPolicyIdType,
-    clientId: scala.Option[ClientIdType] = scala.None,
-    policyName: CIMDPolicyNameType,
-    cacheDuration: scala.Option[CacheDurationType] = scala.None,
+    userPoolId: java.lang.String,
+    cimdPolicyId: java.lang.String,
+    clientId: scala.Option[java.lang.String] = scala.None,
+    policyName: java.lang.String,
+    cacheDuration: scala.Option[scala.Int] = scala.None,
     urlPatterns: scala.Option[URLPatternListType] = scala.None,
-    creationDate: scala.Option[DateType] = scala.None,
-    lastModifiedDate: scala.Option[DateType] = scala.None
+    creationDate: scala.Option[java.time.Instant] = scala.None,
+    lastModifiedDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object CIMDPolicyType {

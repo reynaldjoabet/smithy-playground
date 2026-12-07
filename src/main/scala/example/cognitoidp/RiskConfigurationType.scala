@@ -7,15 +7,15 @@ import smithy.scala.runtime as rt
   * The settings of risk configuration for threat protection with threat protection in a user pool.
   */
 final case class RiskConfigurationType(
-    userPoolId: scala.Option[UserPoolIdType] = scala.None,
-    clientId: scala.Option[ClientIdType] = scala.None,
+    userPoolId: scala.Option[java.lang.String] = scala.None,
+    clientId: scala.Option[java.lang.String] = scala.None,
     compromisedCredentialsRiskConfiguration: scala.Option[
       CompromisedCredentialsRiskConfigurationType
     ] = scala.None,
     accountTakeoverRiskConfiguration: scala.Option[AccountTakeoverRiskConfigurationType] =
       scala.None,
     riskExceptionConfiguration: scala.Option[RiskExceptionConfigurationType] = scala.None,
-    lastModifiedDate: scala.Option[DateType] = scala.None
+    lastModifiedDate: scala.Option[java.time.Instant] = scala.None
 )
 
 object RiskConfigurationType {

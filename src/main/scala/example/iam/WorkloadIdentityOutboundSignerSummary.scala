@@ -10,10 +10,10 @@ final case class WorkloadIdentityOutboundSignerSummary(
     signerType: workloadIdentityOutboundSignerTypeType,
     configuration: scala.Option[WorkloadIdentityOutboundSignerDetailConfiguration] = scala.None,
     status: scala.Option[workloadIdentityOutboundSignerStatusType] = scala.None,
-    signingAlgorithm: scala.Option[workloadIdentitySignerAlgorithmType] = scala.None,
-    startSigningTime: dateType,
-    endSigningTime: scala.Option[dateType] = scala.None,
-    discoveryExpirationTime: scala.Option[dateType] = scala.None
+    signingAlgorithm: scala.Option[java.lang.String] = scala.None,
+    startSigningTime: java.time.Instant,
+    endSigningTime: scala.Option[java.time.Instant] = scala.None,
+    discoveryExpirationTime: scala.Option[java.time.Instant] = scala.None
 )
 
 object WorkloadIdentityOutboundSignerSummary {

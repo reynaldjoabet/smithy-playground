@@ -4,10 +4,10 @@ package example.kms
 import smithy.scala.runtime as rt
 
 final case class ListRetirableGrantsRequest(
-    limit: scala.Option[LimitType] = scala.None,
-    marker: scala.Option[MarkerType] = scala.None,
-    retiringPrincipal: scala.Option[PrincipalIdType] = scala.None,
-    retiringServicePrincipal: scala.Option[ServicePrincipalType] = scala.None
+    limit: scala.Option[scala.Int] = scala.None,
+    marker: scala.Option[java.lang.String] = scala.None,
+    retiringPrincipal: scala.Option[java.lang.String] = scala.None,
+    retiringServicePrincipal: scala.Option[java.lang.String] = scala.None
 )
 
 object ListRetirableGrantsRequest {

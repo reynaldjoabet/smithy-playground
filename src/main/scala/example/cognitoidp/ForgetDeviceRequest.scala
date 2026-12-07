@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the request to forget the device.
   */
 final case class ForgetDeviceRequest(
-    accessToken: scala.Option[TokenModelType] = scala.None,
-    deviceKey: DeviceKeyType
+    accessToken: scala.Option[java.lang.String] = scala.None,
+    deviceKey: java.lang.String
 )
 
 object ForgetDeviceRequest {

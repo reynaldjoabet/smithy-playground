@@ -4,8 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class DeleteCIMDPolicyRequest(
-    userPoolId: UserPoolIdType,
-    cimdPolicyId: CIMDPolicyIdType
+    userPoolId: java.lang.String,
+    cimdPolicyId: java.lang.String
 )
 
 object DeleteCIMDPolicyRequest {

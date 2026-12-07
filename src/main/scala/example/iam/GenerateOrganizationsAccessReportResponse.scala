@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GenerateOrganizationsAccessReportResponse(
-    jobId: scala.Option[jobIDType] = scala.None
+    jobId: scala.Option[java.lang.String] = scala.None
 )
 
 object GenerateOrganizationsAccessReportResponse {

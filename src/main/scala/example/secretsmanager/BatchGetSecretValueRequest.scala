@@ -6,8 +6,8 @@ import smithy.scala.runtime as rt
 final case class BatchGetSecretValueRequest(
     secretIdList: scala.Option[SecretIdListType] = scala.None,
     filters: scala.Option[FiltersListType] = scala.None,
-    maxResults: scala.Option[MaxResultsBatchType] = scala.None,
-    nextToken: scala.Option[NextTokenType] = scala.None
+    maxResults: scala.Option[scala.Int] = scala.None,
+    nextToken: scala.Option[java.lang.String] = scala.None
 )
 
 object BatchGetSecretValueRequest {

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains information about the permissions being delegated in a delegation request.
   */
 final case class DelegationPermission(
-    policyTemplateArn: scala.Option[arnType] = scala.None,
+    policyTemplateArn: scala.Option[java.lang.String] = scala.None,
     parameters: scala.Option[policyParameterListType] = scala.None
 )
 

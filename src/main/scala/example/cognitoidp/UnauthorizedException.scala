@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Exception that is thrown when the request isn't authorized.
   */
 final case class UnauthorizedException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UnauthorizedException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

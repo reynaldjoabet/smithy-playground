@@ -3,7 +3,7 @@ package example.secretsmanager
 
 import smithy.scala.runtime as rt
 
-type RemoveReplicaRegionListType = scala.collection.immutable.List[RegionType]
+type RemoveReplicaRegionListType = scala.collection.immutable.List[java.lang.String]
 
 object RemoveReplicaRegionListType {
 

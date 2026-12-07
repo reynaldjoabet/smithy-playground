@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class AdminRemoveUserFromGroupRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType,
-    groupName: GroupNameType
+    userPoolId: java.lang.String,
+    username: java.lang.String,
+    groupName: java.lang.String
 )
 
 object AdminRemoveUserFromGroupRequest {

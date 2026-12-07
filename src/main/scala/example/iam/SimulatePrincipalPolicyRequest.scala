@@ -4,19 +4,19 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class SimulatePrincipalPolicyRequest(
-    policySourceArn: arnType,
+    policySourceArn: java.lang.String,
     policyInputList: scala.Option[SimulationPolicyListType] = scala.None,
     permissionsBoundaryPolicyInputList: scala.Option[SimulationPolicyListType] = scala.None,
     policyExclusionList: scala.Option[PolicyExclusionsListType] = scala.None,
     actionNames: ActionNameListType,
     resourceArns: scala.Option[ResourceNameListType] = scala.None,
-    resourcePolicy: scala.Option[policyDocumentType] = scala.None,
-    resourceOwner: scala.Option[ResourceNameType] = scala.None,
-    callerArn: scala.Option[ResourceNameType] = scala.None,
+    resourcePolicy: scala.Option[java.lang.String] = scala.None,
+    resourceOwner: scala.Option[java.lang.String] = scala.None,
+    callerArn: scala.Option[java.lang.String] = scala.None,
     contextEntries: scala.Option[ContextEntryListType] = scala.None,
-    resourceHandlingOption: scala.Option[ResourceHandlingOptionType] = scala.None,
-    maxItems: scala.Option[maxItemsType] = scala.None,
-    marker: scala.Option[markerType] = scala.None
+    resourceHandlingOption: scala.Option[java.lang.String] = scala.None,
+    maxItems: scala.Option[scala.Int] = scala.None,
+    marker: scala.Option[java.lang.String] = scala.None
 )
 
 object SimulatePrincipalPolicyRequest {

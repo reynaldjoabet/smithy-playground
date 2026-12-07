@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains information about an IAM policy, including the policy document.
   */
 final case class PolicyDetail(
-    policyName: scala.Option[policyNameType] = scala.None,
-    policyDocument: scala.Option[policyDocumentType] = scala.None
+    policyName: scala.Option[java.lang.String] = scala.None,
+    policyDocument: scala.Option[java.lang.String] = scala.None
 )
 
 object PolicyDetail {

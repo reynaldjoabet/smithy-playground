@@ -4,10 +4,10 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class ListAttachedGroupPoliciesRequest(
-    groupName: groupNameType,
-    pathPrefix: scala.Option[policyPathType] = scala.None,
-    marker: scala.Option[markerType] = scala.None,
-    maxItems: scala.Option[maxItemsType] = scala.None
+    groupName: java.lang.String,
+    pathPrefix: scala.Option[java.lang.String] = scala.None,
+    marker: scala.Option[java.lang.String] = scala.None,
+    maxItems: scala.Option[scala.Int] = scala.None
 )
 
 object ListAttachedGroupPoliciesRequest {

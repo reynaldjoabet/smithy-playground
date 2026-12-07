@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Information about a cross-account replica secret.
   */
 final case class CrossAccountReplicaEntry(
-    replicaSecretARN: scala.Option[SecretARNType] = scala.None,
-    replicationRoleARN: scala.Option[RoleARNType] = scala.None,
+    replicaSecretARN: scala.Option[java.lang.String] = scala.None,
+    replicationRoleARN: scala.Option[java.lang.String] = scala.None,
     replicationStatus: scala.Option[StatusType] = scala.None,
-    statusMessage: scala.Option[StatusMessageType] = scala.None
+    statusMessage: scala.Option[java.lang.String] = scala.None
 )
 
 object CrossAccountReplicaEntry {

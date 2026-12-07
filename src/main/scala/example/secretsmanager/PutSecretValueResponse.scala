@@ -4,9 +4,9 @@ package example.secretsmanager
 import smithy.scala.runtime as rt
 
 final case class PutSecretValueResponse(
-    arn: scala.Option[SecretARNType] = scala.None,
-    name: scala.Option[SecretNameType] = scala.None,
-    versionId: scala.Option[SecretVersionIdType] = scala.None,
+    arn: scala.Option[java.lang.String] = scala.None,
+    name: scala.Option[java.lang.String] = scala.None,
+    versionId: scala.Option[java.lang.String] = scala.None,
     versionStages: scala.Option[SecretVersionStagesType] = scala.None
 )
 

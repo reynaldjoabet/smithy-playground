@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the certificate is invalid.
   */
 final case class InvalidCertificateException(
-    message: scala.Option[invalidCertificateMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "InvalidCertificateException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

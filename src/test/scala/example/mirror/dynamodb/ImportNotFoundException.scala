@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified import was not found.
   */
 final case class ImportNotFoundException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "ImportNotFoundException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

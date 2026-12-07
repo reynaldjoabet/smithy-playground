@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class RefreshTokenRotationType(
     feature: FeatureType,
-    retryGracePeriodSeconds: scala.Option[RetryGracePeriodSecondsType] = scala.None
+    retryGracePeriodSeconds: scala.Option[scala.Int] = scala.None
 )
 
 object RefreshTokenRotationType {

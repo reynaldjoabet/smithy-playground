@@ -4,13 +4,13 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateRoleRequest(
-    path: scala.Option[pathType] = scala.None,
-    roleName: roleNameType,
-    assumeRolePolicyDocument: policyDocumentType,
-    description: scala.Option[roleDescriptionType] = scala.None,
-    maxSessionDuration: scala.Option[roleMaxSessionDurationType] = scala.None,
-    maxSigninSessionDuration: scala.Option[maxSigninSessionDurationType] = scala.None,
-    permissionsBoundary: scala.Option[arnType] = scala.None,
+    path: scala.Option[java.lang.String] = scala.None,
+    roleName: java.lang.String,
+    assumeRolePolicyDocument: java.lang.String,
+    description: scala.Option[java.lang.String] = scala.None,
+    maxSessionDuration: scala.Option[scala.Int] = scala.None,
+    maxSigninSessionDuration: scala.Option[scala.Int] = scala.None,
+    permissionsBoundary: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None
 )
 

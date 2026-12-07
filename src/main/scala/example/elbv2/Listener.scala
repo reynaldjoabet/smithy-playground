@@ -7,12 +7,12 @@ import smithy.scala.runtime as rt
   * Information about a listener.
   */
 final case class Listener(
-    listenerArn: scala.Option[ListenerArn] = scala.None,
-    loadBalancerArn: scala.Option[LoadBalancerArn] = scala.None,
-    port: scala.Option[Port] = scala.None,
+    listenerArn: scala.Option[java.lang.String] = scala.None,
+    loadBalancerArn: scala.Option[java.lang.String] = scala.None,
+    port: scala.Option[scala.Int] = scala.None,
     protocol: scala.Option[ProtocolEnum] = scala.None,
     certificates: scala.Option[CertificateList] = scala.None,
-    sslPolicy: scala.Option[SslPolicyName] = scala.None,
+    sslPolicy: scala.Option[java.lang.String] = scala.None,
     defaultActions: scala.Option[Actions] = scala.None,
     alpnPolicy: scala.Option[AlpnPolicyName] = scala.None,
     mutualAuthentication: scala.Option[MutualAuthenticationAttributes] = scala.None

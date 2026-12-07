@@ -7,19 +7,19 @@ import smithy.scala.runtime as rt
   * A user import job in a user pool.
   */
 final case class UserImportJobType(
-    jobName: scala.Option[UserImportJobNameType] = scala.None,
-    jobId: scala.Option[UserImportJobIdType] = scala.None,
-    userPoolId: scala.Option[UserPoolIdType] = scala.None,
-    preSignedUrl: scala.Option[PreSignedUrlType] = scala.None,
-    creationDate: scala.Option[DateType] = scala.None,
-    startDate: scala.Option[DateType] = scala.None,
-    completionDate: scala.Option[DateType] = scala.None,
+    jobName: scala.Option[java.lang.String] = scala.None,
+    jobId: scala.Option[java.lang.String] = scala.None,
+    userPoolId: scala.Option[java.lang.String] = scala.None,
+    preSignedUrl: scala.Option[java.lang.String] = scala.None,
+    creationDate: scala.Option[java.time.Instant] = scala.None,
+    startDate: scala.Option[java.time.Instant] = scala.None,
+    completionDate: scala.Option[java.time.Instant] = scala.None,
     status: scala.Option[UserImportJobStatusType] = scala.None,
-    cloudWatchLogsRoleArn: scala.Option[ArnType] = scala.None,
+    cloudWatchLogsRoleArn: scala.Option[java.lang.String] = scala.None,
     importedUsers: scala.Long = 0L,
     skippedUsers: scala.Long = 0L,
     failedUsers: scala.Long = 0L,
-    completionMessage: scala.Option[CompletionMessageType] = scala.None,
+    completionMessage: scala.Option[java.lang.String] = scala.None,
     passwordHashingAlgorithm: scala.Option[PasswordHashingAlgorithmType] = scala.None
 )
 

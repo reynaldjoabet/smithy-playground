@@ -4,9 +4,9 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 final case class UpdateResourceServerRequest(
-    userPoolId: UserPoolIdType,
-    identifier: ResourceServerIdentifierType,
-    name: ResourceServerNameType,
+    userPoolId: java.lang.String,
+    identifier: java.lang.String,
+    name: java.lang.String,
     scopes: scala.Option[ResourceServerScopeListType] = scala.None
 )
 

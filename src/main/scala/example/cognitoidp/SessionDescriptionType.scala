@@ -7,16 +7,16 @@ import smithy.scala.runtime as rt
   * Describes an active user session.
   */
 final case class SessionDescriptionType(
-    sessionId: scala.Option[SessionIdType] = scala.None,
+    sessionId: scala.Option[java.lang.String] = scala.None,
     sessionType: scala.Option[SessionTypeType] = scala.None,
-    clientId: scala.Option[ClientIdType] = scala.None,
-    createDate: scala.Option[DateType] = scala.None,
-    lastActiveDate: scala.Option[DateType] = scala.None,
-    deviceType: scala.Option[SessionDeviceType] = scala.None,
-    lastIPAddress: scala.Option[SessionIpAddressType] = scala.None,
+    clientId: scala.Option[java.lang.String] = scala.None,
+    createDate: scala.Option[java.time.Instant] = scala.None,
+    lastActiveDate: scala.Option[java.time.Instant] = scala.None,
+    deviceType: scala.Option[java.lang.String] = scala.None,
+    lastIPAddress: scala.Option[java.lang.String] = scala.None,
     lastLocation: scala.Option[SessionLocationType] = scala.None,
-    originSessionId: scala.Option[SessionIdType] = scala.None,
-    isCurrentSession: scala.Option[WrappedBooleanType] = scala.None
+    originSessionId: scala.Option[java.lang.String] = scala.None,
+    isCurrentSession: scala.Option[scala.Boolean] = scala.None
 )
 
 object SessionDescriptionType {

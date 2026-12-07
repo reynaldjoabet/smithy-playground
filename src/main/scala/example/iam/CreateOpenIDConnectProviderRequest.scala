@@ -4,12 +4,12 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class CreateOpenIDConnectProviderRequest(
-    url: OpenIDConnectProviderUrlType,
+    url: java.lang.String,
     clientIDList: scala.Option[clientIDListType] = scala.None,
     thumbprintList: scala.Option[thumbprintListType] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
     contextProvider: scala.Option[ContextProvider] = scala.None,
-    identityCenterInstanceArn: scala.Option[identityCenterInstanceArnType] = scala.None
+    identityCenterInstanceArn: scala.Option[java.lang.String] = scala.None
 )
 
 object CreateOpenIDConnectProviderRequest {

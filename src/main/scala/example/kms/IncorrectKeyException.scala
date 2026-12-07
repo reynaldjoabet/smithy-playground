@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the specified KMS key cannot decrypt the data.
   */
 final case class IncorrectKeyException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "IncorrectKeyException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

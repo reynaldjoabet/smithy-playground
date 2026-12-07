@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Secrets Manager can't decrypt the protected secret text using the provided KMS key.
   */
 final case class DecryptionFailure(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.secretsmanager", "DecryptionFailure"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because of the ConnectionState of the custom key store.
   */
 final case class CustomKeyStoreInvalidStateException(
-    message: scala.Option[ErrorMessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.kms", "CustomKeyStoreInvalidStateException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

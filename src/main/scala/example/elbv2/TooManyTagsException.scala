@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * You've reached the limit on the number of tags for this resource.
   */
 final case class TooManyTagsException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyTagsException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

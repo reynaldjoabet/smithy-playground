@@ -8,10 +8,10 @@ import smithy.scala.runtime as rt
   * the user pool relying party id.
   */
 final case class WebAuthnOriginNotAllowedException(
-    message: scala.Option[MessageType] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "WebAuthnOriginNotAllowedException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

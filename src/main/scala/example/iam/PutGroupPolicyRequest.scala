@@ -4,9 +4,9 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class PutGroupPolicyRequest(
-    groupName: groupNameType,
-    policyName: policyNameType,
-    policyDocument: policyDocumentType
+    groupName: java.lang.String,
+    policyName: java.lang.String,
+    policyDocument: java.lang.String
 )
 
 object PutGroupPolicyRequest {

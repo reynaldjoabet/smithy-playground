@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because it referenced a resource entity that does not exist.
   */
 final case class NoSuchEntityException(
-    message: scala.Option[noSuchEntityMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "NoSuchEntityException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

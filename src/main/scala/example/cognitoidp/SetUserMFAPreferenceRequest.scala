@@ -8,7 +8,7 @@ final case class SetUserMFAPreferenceRequest(
     softwareTokenMfaSettings: scala.Option[SoftwareTokenMfaSettingsType] = scala.None,
     emailMfaSettings: scala.Option[EmailMfaSettingsType] = scala.None,
     webAuthnMfaSettings: scala.Option[WebAuthnMfaSettingsType] = scala.None,
-    accessToken: TokenModelType
+    accessToken: java.lang.String
 )
 
 object SetUserMFAPreferenceRequest {

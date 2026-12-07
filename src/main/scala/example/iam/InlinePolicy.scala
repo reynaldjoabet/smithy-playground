@@ -8,8 +8,8 @@ import smithy.scala.runtime as rt
   * template.
   */
 final case class InlinePolicy(
-    policyName: policyNameType,
-    policyDocument: policyDocumentType
+    policyName: java.lang.String,
+    policyDocument: java.lang.String
 )
 
 object InlinePolicy {

@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class GetContextKeysForPrincipalPolicyRequest(
-    policySourceArn: arnType,
+    policySourceArn: java.lang.String,
     policyInputList: scala.Option[SimulationPolicyListType] = scala.None
 )
 

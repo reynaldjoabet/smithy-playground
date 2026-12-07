@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Represents the request to list devices, as an administrator.
   */
 final case class AdminListDevicesRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType,
-    limit: scala.Option[QueryLimitType] = scala.None,
-    paginationToken: scala.Option[SearchPaginationTokenType] = scala.None
+    userPoolId: java.lang.String,
+    username: java.lang.String,
+    limit: scala.Option[scala.Int] = scala.None,
+    paginationToken: scala.Option[java.lang.String] = scala.None
 )
 
 object AdminListDevicesRequest {

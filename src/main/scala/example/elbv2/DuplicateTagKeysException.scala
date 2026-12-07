@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * A tag key was specified more than once.
   */
 final case class DuplicateTagKeysException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "DuplicateTagKeysException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

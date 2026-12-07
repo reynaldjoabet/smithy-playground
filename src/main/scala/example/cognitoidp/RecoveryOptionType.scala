@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * A recovery option for a user.
   */
 final case class RecoveryOptionType(
-    priority: PriorityType,
+    priority: scala.Int,
     name: RecoveryOptionNameType
 )
 

@@ -7,16 +7,16 @@ import smithy.scala.runtime as rt
   * Contains information about the account password policy.
   */
 final case class PasswordPolicy(
-    minimumPasswordLength: scala.Option[minimumPasswordLengthType] = scala.None,
+    minimumPasswordLength: scala.Option[scala.Int] = scala.None,
     requireSymbols: scala.Boolean = false,
     requireNumbers: scala.Boolean = false,
     requireUppercaseCharacters: scala.Boolean = false,
     requireLowercaseCharacters: scala.Boolean = false,
     allowUsersToChangePassword: scala.Boolean = false,
     expirePasswords: scala.Boolean = false,
-    maxPasswordAge: scala.Option[maxPasswordAgeType] = scala.None,
-    passwordReusePrevention: scala.Option[passwordReusePreventionType] = scala.None,
-    hardExpiry: scala.Option[booleanObjectType] = scala.None
+    maxPasswordAge: scala.Option[scala.Int] = scala.None,
+    passwordReusePrevention: scala.Option[scala.Int] = scala.None,
+    hardExpiry: scala.Option[scala.Boolean] = scala.None
 )
 
 object PasswordPolicy {

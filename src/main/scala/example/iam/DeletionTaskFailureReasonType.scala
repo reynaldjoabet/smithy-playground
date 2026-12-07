@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The reason that the service-linked role deletion failed.
   */
 final case class DeletionTaskFailureReasonType(
-    reason: scala.Option[ReasonType] = scala.None,
+    reason: scala.Option[java.lang.String] = scala.None,
     roleUsageList: scala.Option[RoleUsageListType] = scala.None
 )
 

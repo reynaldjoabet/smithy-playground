@@ -8,11 +8,11 @@ import smithy.scala.runtime as rt
   * (user, group, or role).
   */
 final case class PolicyGrantingServiceAccess(
-    policyName: policyNameType,
+    policyName: java.lang.String,
     policyType: policyType,
-    policyArn: scala.Option[arnType] = scala.None,
+    policyArn: scala.Option[java.lang.String] = scala.None,
     entityType: scala.Option[policyOwnerEntityType] = scala.None,
-    entityName: scala.Option[entityNameType] = scala.None
+    entityName: scala.Option[java.lang.String] = scala.None
 )
 
 object PolicyGrantingServiceAccess {

@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Contains the row and column of a location of a Statement element in a policy document.
   */
 final case class Position(
-    line: LineNumber = LineNumber(0),
-    column: ColumnNumber = ColumnNumber(0)
+    line: scala.Int = 0,
+    column: scala.Int = 0
 )
 
 object Position {

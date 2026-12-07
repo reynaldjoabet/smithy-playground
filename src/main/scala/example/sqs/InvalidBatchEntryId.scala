@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The Id of a batch entry in a batch request doesn't abide by the specification.
   */
 final case class InvalidBatchEntryId(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "InvalidBatchEntryId"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

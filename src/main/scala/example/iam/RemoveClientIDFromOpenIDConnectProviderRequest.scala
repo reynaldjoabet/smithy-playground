@@ -4,8 +4,8 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class RemoveClientIDFromOpenIDConnectProviderRequest(
-    openIDConnectProviderArn: arnType,
-    clientID: clientIDType
+    openIDConnectProviderArn: java.lang.String,
+    clientID: java.lang.String
 )
 
 object RemoveClientIDFromOpenIDConnectProviderRequest {

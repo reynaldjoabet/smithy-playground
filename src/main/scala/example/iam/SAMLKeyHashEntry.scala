@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the key hashes that are associated with a SAML identity provider issuer.
   */
 final case class SAMLKeyHashEntry(
-    issuerURL: scala.Option[SAMLIssuerURLType] = scala.None,
+    issuerURL: scala.Option[java.lang.String] = scala.None,
     keyHashes: scala.Option[KeyHashListType] = scala.None
 )
 

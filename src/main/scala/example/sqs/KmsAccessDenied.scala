@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The caller doesn't have the required KMS access.
   */
 final case class KmsAccessDenied(
-    message: scala.Option[ExceptionMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.sqs", "KmsAccessDenied"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

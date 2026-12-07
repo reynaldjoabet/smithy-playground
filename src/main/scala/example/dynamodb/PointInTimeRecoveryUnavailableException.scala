@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * Point in time recovery has not yet been enabled for this source table.
   */
 final case class PointInTimeRecoveryUnavailableException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "PointInTimeRecoveryUnavailableException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

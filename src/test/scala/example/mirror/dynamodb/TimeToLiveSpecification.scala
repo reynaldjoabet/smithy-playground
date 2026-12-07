@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Represents the settings used to enable or disable Time to Live (TTL) for the specified table.
   */
 final case class TimeToLiveSpecification(
-    enabled: TimeToLiveEnabled,
-    attributeName: TimeToLiveAttributeName
+    enabled: scala.Boolean,
+    attributeName: java.lang.String
 )
 
 object TimeToLiveSpecification {

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   * ENFORCED, mode.
   */
 final case class AccountTakeoverActionType(
-    notify_ : AccountTakeoverActionNotifyType = AccountTakeoverActionNotifyType(false),
+    notify_ : scala.Boolean = false,
     eventAction: AccountTakeoverEventActionType
 )
 

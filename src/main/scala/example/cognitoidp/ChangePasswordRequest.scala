@@ -7,9 +7,9 @@ import smithy.scala.runtime as rt
   * Represents the request to change a user password.
   */
 final case class ChangePasswordRequest(
-    previousPassword: scala.Option[PasswordType] = scala.None,
-    proposedPassword: PasswordType,
-    accessToken: TokenModelType
+    previousPassword: scala.Option[java.lang.String] = scala.None,
+    proposedPassword: java.lang.String,
+    accessToken: java.lang.String
 )
 
 object ChangePasswordRequest {

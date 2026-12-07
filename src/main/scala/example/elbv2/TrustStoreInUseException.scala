@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The specified trust store is currently in use.
   */
 final case class TrustStoreInUseException(
-    message: scala.Option[ErrorDescription] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TrustStoreInUseException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

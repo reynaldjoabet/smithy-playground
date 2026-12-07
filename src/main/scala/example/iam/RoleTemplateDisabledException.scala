@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * The request was rejected because the specified role template is disabled.
   */
 final case class RoleTemplateDisabledException(
-    message: scala.Option[roleTemplateDisabledMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.iam", "RoleTemplateDisabledException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

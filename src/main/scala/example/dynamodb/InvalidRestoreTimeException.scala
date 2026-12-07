@@ -7,10 +7,10 @@ import smithy.scala.runtime as rt
   * An invalid restore time was specified.
   */
 final case class InvalidRestoreTimeException(
-    message: scala.Option[ErrorMessage] = scala.None
+    message: scala.Option[java.lang.String] = scala.None
 ) extends rt.ServiceException(
       rt.ShapeId("com.amazonaws.dynamodb", "InvalidRestoreTimeException"),
-      message.map(_.value).orNull,
+      message.orNull,
       "client"
     )
 

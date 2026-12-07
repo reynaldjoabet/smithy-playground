@@ -4,11 +4,11 @@ package example.mirror.dynamodb
 import smithy.scala.runtime as rt
 
 final case class ListBackupsInput(
-    tableName: scala.Option[TableArn] = scala.None,
-    limit: scala.Option[BackupsInputLimit] = scala.None,
-    timeRangeLowerBound: scala.Option[TimeRangeLowerBound] = scala.None,
-    timeRangeUpperBound: scala.Option[TimeRangeUpperBound] = scala.None,
-    exclusiveStartBackupArn: scala.Option[BackupArn] = scala.None,
+    tableName: scala.Option[java.lang.String] = scala.None,
+    limit: scala.Option[scala.Int] = scala.None,
+    timeRangeLowerBound: scala.Option[java.time.Instant] = scala.None,
+    timeRangeUpperBound: scala.Option[java.time.Instant] = scala.None,
+    exclusiveStartBackupArn: scala.Option[java.lang.String] = scala.None,
     backupType: scala.Option[BackupTypeFilter] = scala.None
 )
 

@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Contains the response to a successful DeleteWorkloadIdentityProvider request.
   */
 final case class DeleteWorkloadIdentityProviderResponse(
-    deletionTaskId: scala.Option[DeletionTaskIdType] = scala.None
+    deletionTaskId: scala.Option[java.lang.String] = scala.None
 )
 
 object DeleteWorkloadIdentityProviderResponse {

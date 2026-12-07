@@ -7,8 +7,8 @@ import smithy.scala.runtime as rt
   * Confirm a user's registration as a user pool administrator.
   */
 final case class AdminConfirmSignUpRequest(
-    userPoolId: UserPoolIdType,
-    username: UsernameType,
+    userPoolId: java.lang.String,
+    username: java.lang.String,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
 )
 

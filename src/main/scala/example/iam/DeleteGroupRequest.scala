@@ -4,7 +4,7 @@ package example.iam
 import smithy.scala.runtime as rt
 
 final case class DeleteGroupRequest(
-    groupName: groupNameType
+    groupName: java.lang.String
 )
 
 object DeleteGroupRequest {

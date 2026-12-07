@@ -7,11 +7,11 @@ import smithy.scala.runtime as rt
   * Information about a trust store.
   */
 final case class TrustStore(
-    name: scala.Option[TrustStoreName] = scala.None,
-    trustStoreArn: scala.Option[TrustStoreArn] = scala.None,
+    name: scala.Option[java.lang.String] = scala.None,
+    trustStoreArn: scala.Option[java.lang.String] = scala.None,
     status: scala.Option[TrustStoreStatus] = scala.None,
-    numberOfCaCertificates: scala.Option[NumberOfCaCertificates] = scala.None,
-    totalRevokedEntries: scala.Option[TotalRevokedEntries] = scala.None
+    numberOfCaCertificates: scala.Option[scala.Int] = scala.None,
+    totalRevokedEntries: scala.Option[scala.Long] = scala.None
 )
 
 object TrustStore {
