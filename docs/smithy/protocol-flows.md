@@ -7,10 +7,10 @@ This page follows one real operation through this repo's generator and runtime, 
 | 1-4 | Load the model, walk the service closure, keep the runtime traits, write one file per shape | [client-codegen](../../modules/codegen) (`ModelLoader.load`, `ScalaClientGenerator`) |
 | 5 | Write the client file, which names the protocol | `ScalaClientGenerator.protocolExpr` |
 | 6 | The call pipeline: endpoint, retries, order of steps | [ClientPipeline.scala](../../modules/runtime/client/src/main/scala/smithy/scala/runtime/ClientPipeline.scala) |
-| 7 | The protocol: method, path, headers, where each member goes | [Protocols.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala) |
+| 7 | The protocol: method, path, headers, where each member goes | [protocols/](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols), one file per protocol |
 | 8, 13 | The shape codec: walks the Scala value, or builds it | Generated code, derived by [Hearth](../../modules/derivation/hearth) |
 | 9, 12 | The format codec: bytes in one format | [codecs/](../../modules/codecs) |
-| 10-11 | Auth (SigV4) and transport (JDK `HttpClient`) | [SigV4.scala](../../modules/runtime/auth/src/main/scala/smithy/scala/runtime/auth/SigV4.scala), [Http.scala](../../modules/runtime/http/src/main/scala/smithy/scala/runtime/http/Http.scala) |
+| 10-11 | Auth (SigV4) and transport (JDK `HttpClient`) | [SigV4.scala](../../modules/runtime/auth/src/main/scala/smithy/scala/runtime/auth/SigV4.scala), [JavaHttpTransport.scala](../../modules/runtime/http/src/main/scala/smithy/scala/runtime/http/JavaHttpTransport.scala) |
 | 14 | Errors: from the response to a typed exception | The protocol, plus the operation's `TypeRegistry` |
 
 `✓` means the step works for that protocol today, and `✗` means it's missing.
@@ -31,6 +31,143 @@ This page follows one real operation through this repo's generator and runtime, 
 In every diagram, steps 1-4, 6, 8, 11 and 13 are the same. Model loading, schemas, the Hearth shape codecs, the pipeline and the transport don't depend on the protocol. What changes is the protocol (steps 5, 7 and 14) and the format codec (steps 9 and 12), plus SigV4 for S3.
 
 The implemented protocols are checked against Smithy's own protocol compliance tests: `@httpRequestTests` and `@httpResponseTests` from the `smithy-protocol-tests` and `smithy-aws-protocol-tests` jars, run by [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) against clients generated for the test services. Each request test builds the input from the test's `params`, serializes it, and checks the method, host, path, query, headers and body; each response test reads the test's response and compares it with the output or error built from `params`. A test for a feature the runtime doesn't have is listed with its reason and reported as ignored, not left out. For awsJson that is `@requestCompression` (2 tests per version). The awsJson suites also caught a code generator bug: a member that is both `@required` and `@default` got no Scala default, so when a response left it out, error correction filled in the type's zero value (`""`, `false`, `0`) instead of the model's default.
+
+## From the protocol trait to the bytes
+
+The protocol is named in exactly one place, the service trait in the model. The generator turns it into one enum value in the client. When the client is built, one `match` turns that value into a protocol object holding a configured codec. Nothing below that asks which protocol is in use. Here is the path for the Weather client (`@rpcv2Json`); the line numbers are as of 2026-12-07:
+
+```
+┌────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 1  MODEL: PROTOCOL TRAIT                         model/weather.smithy                      │
+│    @rpcv2Json service Weather                                                              │
+└──────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                               ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 2  CODEGEN  (build time)                         ScalaClientGenerator.scala                │
+│    protocolExpr: trait -> "rt.ProtocolInfo.RpcV2Json"         :629                         │
+│    protocolTraits: which traits to keep in schemas            :335                         │
+│    per shape: lazy val schema + given codec (Hearth)                                       │
+└──────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                               ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 3  GENERATED CLIENT                              WeatherClient.scala                       │
+│    service = ServiceInfo(..., ProtocolInfo.RpcV2Json)  :24                                 │
+│    Operations.GetForecast = Operation.of[In, Out](...)                                     │
+│      -> summons GetForecastInput.codec, GetForecastOutput.codec                            │
+└──────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                               ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 4  PROTOCOL + CODEC  (once)                      ClientPipeline.scala:17                   │
+│    ClientProtocol.forService(service)            ClientProtocol.scala:27                   │
+│      RpcV2Json -> new RpcV2JsonProtocol(...)     RpcV2JsonProtocol.scala:10                │
+│        json.codec(JsonSettings(useJsonName=false,                                          │
+│                                useTimestampFormat=false)) -> JsonCodec                     │
+└──────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                               ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 5  SERIALIZATION: getForecast(input)             WeatherClient.scala:57                    │
+│    pipeline.invoke(GetForecast, input)           ClientPipeline.scala:21                   │
+│    protocol.createRequest                        RpcV2Protocol.scala:19                    │
+│      method, path, headers         (protocol's job)                                        │
+│      body = codec.serialize(w => op.writeInput(w, input))                                  │
+│                                                  RpcProtocol.scala:17                      │
+└──────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                               ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 6  FORMAT CODEC (Codec)                          JsonCodec.scala:32                        │
+│    Jackson generator + JsonShapeWriter.root(gen, this)                                     │
+│    runs writeShape(writer)                                                                 │
+└──────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                               ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 7  SHAPE CODEC  (format-blind)                   Operation.scala:19                        │
+│    inputCodec.write(writer, schema, value)                                                 │
+│      writer.writeStruct(schema) { w =>                                                     │
+│        w.writeString(citySchema, city) ... }                                               │
+└──────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                               ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 8  SHAPE SERIALIZER (ShapeWriter)                JsonCodec.scala:166                       │
+│    writeString: gen.writeName(fieldName(schema)); gen.writeString(v)                       │
+│    fieldName/timestampFormat read schema traits per JsonSettings                           │
+└──────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                               ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────┐
+│ 9  SIGN, TRANSMIT, DESERIALIZE                   ClientPipeline.scala:43                   │
+│    sign (SigV4 if listed) -> transport.send -> HttpResponse                                │
+│    protocol.deserializeResponse                  RpcProtocol.scala:33                      │
+│      2xx: codec.deserialize(body)(op.readOutput)  (same chain, reversed)                   │
+│      else: readTree -> __type -> TypeRegistry.find -> error codec                          │
+└────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Each step
+
+1. **The model.** [weather.smithy](../../model/weather.smithy) puts `@rpcv2Json` on the service. This is the only place the protocol is named.
+
+2. **The generator** reads the protocol in two places:
+   - [protocolExpr](../../modules/codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L629) checks the service's trait and writes the matching `rt.ProtocolInfo.X`. A protocol it doesn't support stops generation.
+   - [protocolTraits](../../modules/codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L335) reads the protocol's `@protocolDefinition(traits: [...])`. That decides which traits (`@jsonName`, `@timestampFormat`, `@http`, …) are copied into the generated schemas, so the runtime can see them later.
+
+   Apart from that, the generated code doesn't depend on the protocol. Every structure gets a `schema` and a `given codec` (derived by Hearth or Mirror), and neither knows about JSON, CBOR or XML.
+
+3. **The generated client.** [WeatherClient.scala:24](../../src/main/scala/example/weather/WeatherClient.scala#L24) keeps the protocol as data: `ServiceInfo(..., rt.ProtocolInfo.RpcV2Json)`. [ProtocolInfo](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/ServiceInfo.scala) is an enum with one case per protocol trait. Each `Operations.X` is built with [Operation.of](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L41), which takes the input and output codecs from its context bounds, and the error codecs through `TypeRegistry.of[Busy *: EmptyTuple]`.
+
+4. **Where the protocol becomes a codec.** This happens once, when the client is built:
+   - [ClientPipeline:17](../../modules/runtime/client/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L17) calls `ClientProtocol.forService(service)`.
+   - [ClientProtocol.forService](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L27) matches on the enum. This is the only runtime `match` on it.
+   - Each protocol class builds its codec with that protocol's settings:
+
+   | Protocol | Class | Codec and settings |
+   |:--|:--|:--|
+   | awsJson1_0 / 1_1 | `AwsJsonProtocol` ([AwsJsonProtocol.scala:14](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsJsonProtocol.scala#L14)) | JSON, `useJsonName=false`, `useTimestampFormat=true` |
+   | rpcv2Json | `RpcV2JsonProtocol` ([RpcV2JsonProtocol.scala:10](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/RpcV2JsonProtocol.scala#L10)) | JSON, both `false` |
+   | rpcv2Cbor | `RpcV2CborProtocol` ([RpcV2CborProtocol.scala:9](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/RpcV2CborProtocol.scala#L9)) | `CborCodec` |
+   | restJson1 | `RestJson1Protocol` ([RestJson1Protocol.scala:15](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/RestJson1Protocol.scala#L15)) | JSON, both `true`, plus `@http` bindings |
+   | awsQuery | `AwsQueryProtocol` ([AwsQueryProtocol.scala:23](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQueryProtocol.scala#L23)) | `FormUrlCodec` to write, `XmlCodec` to read |
+
+   The `JsonEngine` parameter (Jackson by default, or Fory) only picks the library that writes the JSON. The settings still come from the protocol.
+
+5. **Serialization.** `getForecast(input)` ([WeatherClient.scala:57](../../src/main/scala/example/weather/WeatherClient.scala#L57)) calls [pipeline.invoke](../../modules/runtime/client/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L21), which calls `protocol.createRequest` ([RpcV2Protocol.scala:19](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/RpcV2Protocol.scala#L19)). The protocol builds the HTTP framing itself: `POST /service/Weather/operation/GetForecast` and the `Smithy-Protocol: rpc-v2-json` header. For the body, it passes a function to its codec: [codec.serialize(w => operation.writeInput(w, input))](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L17).
+
+6. **The format codec** (a `Codec`). [JsonCodec.serialize](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L32) opens a Jackson generator, wraps it in a `JsonShapeWriter`, and runs that function with the writer.
+
+7. **The shape codec.** [Operation.writeInput](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L19) calls the generated codec with the writer and the schema. The codec walks the value and calls abstract `ShapeWriter` methods, such as `writeStruct(schema)` and `writeString(memberSchema, city)`. It doesn't know what format it is writing.
+
+8. **The shape serializer** (`ShapeWriter` here, `ShapeSerializer` in smithy-java). This is where the protocol's choices take effect. [JsonShapeWriter.writeString](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L166) writes the field name from [fieldName](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L67), which uses `@jsonName` only when the settings say so. Timestamps go through [timestampFormat](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L78) in the same way. The traits come from the schema (copied in step 2), and the decision whether to use them comes from the protocol (step 4).
+
+9. **Signing, transmit and deserialization.** [attempt](../../modules/runtime/client/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L43) runs inside the retry loop: interceptors, then SigV4 signing if the operation lists it, then `transport.send`. Then [deserializeResponse](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L33) handles the reply:
+   - **2xx:** the same chain runs in reverse, `codec.deserialize(body)(operation.readOutput)`. That creates a `JsonShapeReader`, and the generated codec's `read` pulls tokens from it.
+   - **An error status:** the body is parsed into a tree to find the code. Each protocol keeps the code in its own place: rpcv2 uses `__type`, and awsJson uses the `X-Amzn-Errortype` header, then `__type`, then `code`. The code is looked up in the operation's `TypeRegistry`, and the matching error's codec reads the body into the generated exception.
+
+### The layers
+
+| Layer | Decides | Knows the protocol? |
+|:--|:--|:--|
+| Model trait | which protocol | is the source |
+| Generator | the `ProtocolInfo` value; which traits go into schemas | yes, at build time |
+| `ClientProtocol` | method, path, headers, where the error code is, **which codec and settings** | yes |
+| `Codec` (JSON, CBOR, XML, form) | bytes to and from writer and reader calls, applying its settings to schema traits | no, only its settings |
+| Shape codec (generated) | walks the Scala value | no |
+
+So the generated case classes and codecs are the same for every protocol. Switching Weather from `@rpcv2Json` to `@awsJson1_1` changes one enum value in `WeatherClient.service`, and with it the protocol object and codec settings chosen in step 4. The structures are generated the same way; only the traits copied into their schemas (step 2) could differ.
+
+### Names, against smithy-java's
+
+The step names follow the Smithy reference architecture as smithy-java implements it: serialization, signing, transmit, deserialization. Most of the types have the same names as smithy-java's. Where they differ, the table says so:
+
+| This repo | smithy-java | Same thing? |
+|:--|:--|:--|
+| `ClientProtocol`: `createRequest`, `deserializeResponse`, `id` | `ClientProtocol`: `createRequest`, `deserializeResponse`, `id()`, plus `payloadCodec()` and `setServiceEndpoint` | Yes. Their `id()` is a `ShapeId`, ours the trait id as a string. |
+| `Codec`, `JsonCodec`, `JsonSettings(useJsonName, useTimestampFormat)` | `Codec`, `JsonCodec`, `JsonSettings` with `useJsonName` and `useTimestampFormat` | Yes. "Format codec" is these docs' phrase for a `Codec`, to tell it apart from the shape codec; a protocol's own is its `payloadCodec()`. |
+| `ClientPipeline`, `ClientConfig`, `TypeRegistry` | `ClientPipeline`, `ClientConfig`, `TypeRegistry` | Yes |
+| `ShapeWriter`, `ShapeReader` | `ShapeSerializer`, `ShapeDeserializer` | Yes, under other names |
+| `Operation`: `writeInput`, `readOutput`, `errors`, `authSchemes` | `ApiOperation`: `inputSchema`, `outputBuilder`, `errorRegistry`, `effectiveAuthSchemes` | Yes, under other names |
+| `ServiceInfo` | `ApiService` | Yes, under another name |
+| `HttpTransport.send` | `ClientTransport.send` | Yes, under another name |
+| `Interceptor`: `modifyBeforeSigning`, `modifyBeforeTransmit`, `afterAttempt` | `ClientInterceptor`: the same two, and `readAfterAttempt` | Yes; theirs has many more hooks |
+| `ProtocolInfo` and `ClientProtocol.forService`, one `match` | the trait's `ShapeId`, and a `ClientProtocolFactory.createProtocol(settings, trait)` found through `ServiceLoader` | No. Ours is a closed enum, so the compiler checks the `match`; theirs lets a jar on the classpath add a protocol. |
+| Shape codec: `ShapeCodec[A]`, `SchemaCodec[A]` | none: each generated class implements `SerializableStruct.serializeMembers`, and reads through its `ShapeBuilder` | No. Ours is a type class derived at compile time, so the generated case classes stay plain. |
 
 ## `awsJson1_0` and `awsJson1_1`: SQS `SendMessage`
 
@@ -238,7 +375,7 @@ RUN TIME: client.simpleScalarProperties(SimpleScalarStructure(longValue = Some(9
 
 ## `restJson1`: `HttpPayloadTraits`
 
-Every step exists. The JSON codec needed nothing new; the work was the HTTP binding protocol ([HttpBindings.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpBindings.scala)): each member goes wherever its binding trait says, to the path, the query, a header, the payload or the JSON body. See [HTTP and REST](http-and-formats.md#http-and-rest) for the bindings. The shape codecs don't know any of it: they write the structure as always, to a writer that routes each member, and read it from a reader that offers each member from where it was bound. The example is from Smithy's restJson1 compliance test service, whose 244 client test cases (every one but the event-stream tests) [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) runs.
+Every step exists. The JSON codec needed nothing new; the work was the HTTP binding protocol ([HttpBindingProtocol.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpBindingProtocol.scala)): each member goes wherever its binding trait says, to the path, the query, a header, the payload or the JSON body. See [HTTP and REST](http-and-formats.md#http-and-rest) for the bindings. The shape codecs don't know any of it: they write the structure as always, to a writer that routes each member, and read it from a reader that offers each member from where it was bound. The example is from Smithy's restJson1 compliance test service, whose 244 client test cases (every one but the event-stream tests) [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) runs.
 
 ```text
 BUILD TIME
@@ -388,7 +525,7 @@ RUN TIME: what s3.getObject(GetObjectRequest("my-bucket", "photos/cat.jpg")) nee
 
 ## `awsQuery`: IAM `CreateUser`
 
-Every step exists. Requests are forms ([FormUrlCodec](../../modules/codecs/form-url/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala)), responses XML ([XmlCodec](../../modules/codecs/xml/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala)), and [AwsQueryProtocol](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQuery.scala) adds `Action` and `Version`, unwraps `<…Result>`, and maps `<ErrorResponse>` codes through `@awsQueryError`. The wire format is taken apart, with real captures, in [`awsQuery`: STS, IAM and Elastic Load Balancing v2](http-and-formats.md#a-third-style-awsquery-sts-iam-and-elastic-load-balancing-v2). The generated IAM and Elastic Load Balancing v2 clients are tested in [AwsQueryClientSpec](../../src/test/scala/example/AwsQueryClientSpec.scala), including the exchanges recorded from the AWS Emulator in [iam.md](../aws-emulator/iam.md) and [elastic-load-balancing-v2.md](../aws-emulator/elastic-load-balancing-v2.md), and the protocol passes 74 of AWS's 77 awsQuery client compliance tests (the other 3: request compression, and a fixed idempotency token).
+Every step exists. Requests are forms ([FormUrlCodec](../../modules/codecs/form-url/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala)), responses XML ([XmlCodec](../../modules/codecs/xml/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala)), and [AwsQueryProtocol](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQueryProtocol.scala) adds `Action` and `Version`, unwraps `<…Result>`, and maps `<ErrorResponse>` codes through `@awsQueryError`. The wire format is taken apart, with real captures, in [`awsQuery`: STS, IAM and Elastic Load Balancing v2](http-and-formats.md#a-third-style-awsquery-sts-iam-and-elastic-load-balancing-v2). The generated IAM and Elastic Load Balancing v2 clients are tested in [AwsQueryClientSpec](../../src/test/scala/example/AwsQueryClientSpec.scala), including the exchanges recorded from the AWS Emulator in [iam.md](../aws-emulator/iam.md) and [elastic-load-balancing-v2.md](../aws-emulator/elastic-load-balancing-v2.md), and the protocol passes 74 of AWS's 77 awsQuery client compliance tests (the other 3: request compression, and a fixed idempotency token).
 
 ```text
 BUILD TIME
