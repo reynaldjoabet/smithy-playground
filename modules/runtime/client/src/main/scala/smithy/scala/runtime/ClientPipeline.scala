@@ -83,6 +83,8 @@ object ClientPipeline {
 
   /**
     * [[CredentialsProvider.Default]] becomes the default chain on the client's transport and clock.
+    * Any other provider is used as given: like the AWS SDKs, the client asks it on every call, and
+    * the provider decides what to keep.
     */
   private[runtime] def credentials(
       config: ClientConfig,

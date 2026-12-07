@@ -150,16 +150,27 @@ object CredentialsProvider {
   }
 
   /**
-    * Keeps the credentials until `refreshBefore` their expiration (forever when they have none).
-    * The refresh happens on the calling thread, one thread at a time; if it fails while the old
-    * credentials haven't expired yet, they're used and the next call tries again.
+    * Keeps the credentials, and fetches new ones before they expire, as the AWS SDK for Java's
+    * `CachedSupplier` does:
+    *   - Credentials without an expiration (long-term keys) are fetched once.
+    *   - From `refreshBefore` their expiration, one call refreshes them while the others keep
+    *     getting the current ones (the SDK's default `OneCallerBlocks`). If the refresh fails, the
+    *     current credentials are kept and a later call tries again.
+    *   - When there are none yet, or they have expired, calls wait for one fetch.
+    *
+    * @param background
+    *   where the refresh in the window runs: on the calling thread by default, or
+    *   [[CredentialsProvider.refreshThread]] so no call waits (the SDK's opt-in
+    *   `asyncCredentialUpdateEnabled`)
     */
   def cached(
       provider: CredentialsProvider,
       refreshBefore: Duration = Duration.ofMinutes(5),
-      clock: () => Instant = () => Instant.now()
+      clock: () => Instant = () => Instant.now(),
+      background: Runnable => Unit = _.run()
   ): CredentialsProvider = new CredentialsProvider {
     @volatile private var current: Option[Credentials] = None
+    private val refreshing                             = new java.util.concurrent.atomic.AtomicBoolean(false)
 
     private def fresh(c: Credentials): Boolean =
       c.expiration.forall(e => clock().isBefore(e.minus(refreshBefore)))
@@ -167,21 +178,43 @@ object CredentialsProvider {
 
     def resolve(): Credentials = current match {
       case Some(c) if fresh(c) => c
-      case _                   =>
-        synchronized {
-          current match {
-            case Some(c) if fresh(c) => c
-            case old                 =>
-              try {
-                val c = provider.resolve()
-                current = Some(c)
-                c
-              } catch {
-                case _: RuntimeException if old.exists(valid) => old.get
-              }
-          }
-        }
+      case Some(c) if valid(c) =>
+        refresh()
+        current.filter(valid).getOrElse(c)
+      case _ => fetchNow()
     }
+
+    /**
+      * Starts a refresh unless one is running. A failure keeps the current credentials.
+      */
+    private def refresh(): Unit =
+      if (refreshing.compareAndSet(false, true))
+        try
+          background { () =>
+            try current = Some(provider.resolve())
+            catch { case _: RuntimeException => () }
+            finally refreshing.set(false)
+          }
+        catch { case e: Throwable => refreshing.set(false); throw e }
+
+    private def fetchNow(): Credentials = synchronized {
+      current match {
+        case Some(c) if valid(c) => c // another thread fetched them while this one waited
+        case _                   =>
+          val c = provider.resolve()
+          current = Some(c)
+          c
+      }
+    }
+  }
+
+  /**
+    * For [[cached]]: runs each refresh on its own daemon thread, which never keeps the JVM alive.
+    */
+  val refreshThread: Runnable => Unit = r => {
+    val t = new Thread(r, "smithy-credentials-refresh")
+    t.setDaemon(true)
+    t.start()
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -387,6 +420,64 @@ object CredentialsProvider {
       env: Map[String, String] = sys.env,
       transport: HttpTransport = JavaHttpTransport.default,
       clock: () => Instant = () => Instant.now()
+  ): CredentialsProvider =
+    new ReloadingProfile(
+      ProfileFiles.paths(env),
+      () => cached(readProfile(name, env, transport, clock), clock = clock)
+    )
+
+  /**
+    * The profile's credentials, kept until they near expiry, as the AWS SDK for Java's
+    * `ProfileCredentialsProvider` keeps them. The files are checked at most once every
+    * `checkEvery`, and a change to either one (its modification time) starts again from the files.
+    */
+  private final class ReloadingProfile(
+      paths: List[Path],
+      load: () => CredentialsProvider,
+      checkEvery: Duration = Duration.ofSeconds(1)
+  ) extends CredentialsProvider {
+
+    private final class Loaded(
+        val stamps: List[Long],
+        val provider: CredentialsProvider
+    )
+
+    @volatile private var loaded: Option[Loaded] = None
+    @volatile private var checkedAt              = 0L
+
+    private def stamps(): List[Long] =
+      paths.map(p =>
+        try Files.getLastModifiedTime(p).toMillis
+        catch { case _: java.io.IOException => -1L } // missing
+      )
+
+    def resolve(): Credentials = {
+      val now     = System.nanoTime()
+      val current = loaded match {
+        case Some(l) if now - checkedAt < checkEvery.toNanos => l
+        case _                                               =>
+          synchronized {
+            val s = stamps()
+            checkedAt = now
+            loaded match {
+              case Some(l) if l.stamps == s => l
+              case _                        =>
+                val l = new Loaded(s, load())
+                loaded = Some(l)
+                l
+            }
+          }
+      }
+      current.provider.resolve()
+    }
+
+  }
+
+  private def readProfile(
+      name: Option[String],
+      env: Map[String, String],
+      transport: HttpTransport,
+      clock: () => Instant
   ): CredentialsProvider = () => {
     val explicit = name.orElse(env.get("AWS_PROFILE").filter(_.nonEmpty))
     val files    = ProfileFiles.load(env)
@@ -835,6 +926,15 @@ private[runtime] object ProfileFiles {
       case Some(p)                       => Paths.get(p)
       case None                          => home(env).resolve(".aws").resolve(default)
     }
+
+  /**
+    * The credentials file, then the config file.
+    */
+  def paths(env: Map[String, String]): List[Path] =
+    List(
+      path(env, "AWS_SHARED_CREDENTIALS_FILE", "credentials"),
+      path(env, "AWS_CONFIG_FILE", "config")
+    )
 
   def load(env: Map[String, String]): ProfileFiles = {
     val config      = path(env, "AWS_CONFIG_FILE", "config")

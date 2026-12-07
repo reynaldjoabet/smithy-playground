@@ -145,6 +145,7 @@ class CredentialsSpec extends munit.FunSuite {
   }
 
   test("cached: reused until 5 minutes before expiry; a failed refresh keeps valid credentials, not expired ones") {
+    // Refreshes run on the calling thread here, so each step is deterministic.
     var now                         = Instant.parse("2030-01-01T00:00:00Z")
     val calls                       = new AtomicInteger
     var failing                     = false
@@ -152,7 +153,7 @@ class CredentialsSpec extends munit.FunSuite {
       if (failing) throw new CredentialsException("down")
       Credentials(s"AK${calls.incrementAndGet()}", "SK", expiration = Some(now.plusSeconds(3600)))
     }
-    val cached = CredentialsProvider.cached(source, clock = () => now)
+    val cached = CredentialsProvider.cached(source, clock = () => now, background = _.run())
     assertEquals(cached.resolve().accessKeyId, "AK1")
     now = now.plusSeconds(3600 - 301)
     assertEquals(cached.resolve().accessKeyId, "AK1")
@@ -174,6 +175,65 @@ class CredentialsSpec extends munit.FunSuite {
       CredentialsProvider.cached(() => Credentials(s"AK${calls.incrementAndGet()}", "SK"))
     (1 to 5).foreach(_ => cached.resolve())
     assertEquals(calls.get, 1)
+  }
+
+  test(
+    "cached: by default, one call in the refresh window refreshes; with refreshThread, none waits"
+  ) {
+    val now                         = Instant.parse("2030-01-01T00:00:00Z")
+    var clock                       = now
+    val calls                       = new AtomicInteger
+    val source: CredentialsProvider = () =>
+      Credentials(s"AK${calls.incrementAndGet()}", "SK", expiration = Some(clock.plusSeconds(3600)))
+    val cached = CredentialsProvider.cached(source, clock = () => clock)
+    assertEquals(cached.resolve().accessKeyId, "AK1")
+    clock = now.plusSeconds(3600 - 60)
+    assertEquals(cached.resolve().accessKeyId, "AK2") // this call did the refresh itself
+    assert(CredentialsProvider.refreshThread ne null)
+  }
+
+  test("cached: in the refresh window, calls get the current credentials while one refresh runs in the background") {
+    val now                         = Instant.parse("2030-01-01T00:00:00Z")
+    var clock                       = now
+    val calls                       = new AtomicInteger
+    val scheduled                   = new ConcurrentLinkedQueue[Runnable]()
+    val source: CredentialsProvider = () =>
+      Credentials(s"AK${calls.incrementAndGet()}", "SK", expiration = Some(clock.plusSeconds(3600)))
+    val cached =
+      CredentialsProvider.cached(source, clock = () => clock, background = scheduled.add(_): Unit)
+
+    assertEquals(cached.resolve().accessKeyId, "AK1") // none yet: fetched on the calling thread
+    clock = now.plusSeconds(3600 - 60)                // inside the window, not expired
+    (1 to 10).foreach(_ => assertEquals(cached.resolve().accessKeyId, "AK1"))
+    assertEquals(scheduled.size, 1) // ten calls, one refresh
+    assertEquals(calls.get, 1)      // and nobody waited for it
+
+    scheduled.poll().run()
+    assertEquals(cached.resolve().accessKeyId, "AK2")
+    assertEquals(calls.get, 2)
+  }
+
+  test("cached: a failed background refresh keeps the credentials, and the next call tries again") {
+    val now                         = Instant.parse("2030-01-01T00:00:00Z")
+    var clock                       = now
+    var failing                     = false
+    val calls                       = new AtomicInteger
+    val scheduled                   = new ConcurrentLinkedQueue[Runnable]()
+    val source: CredentialsProvider = () => {
+      calls.incrementAndGet()
+      if (failing) throw new CredentialsException("down")
+      Credentials(s"AK${calls.get}", "SK", expiration = Some(clock.plusSeconds(3600)))
+    }
+    val cached =
+      CredentialsProvider.cached(source, clock = () => clock, background = scheduled.add(_): Unit)
+
+    cached.resolve(): Unit
+    clock = now.plusSeconds(3600 - 60)
+    failing = true
+    assertEquals(cached.resolve().accessKeyId, "AK1")
+    scheduled.poll().run() // fails quietly
+    assertEquals(cached.resolve().accessKeyId, "AK1")
+    assertEquals(scheduled.size, 1) // a new refresh was started
   }
 
   // ------------------------------------------------------------------------------------------- profiles
@@ -267,6 +327,48 @@ class CredentialsSpec extends munit.FunSuite {
     intercept[CredentialsException](
       CredentialsProvider.profile(Some("v2"), env = env).resolve()
     ): Unit
+  }
+
+  test("profile: the role's credentials are kept, so STS is called once for many calls") {
+    withStub(_ => 200 -> stsResponse("AssumeRole", "ASIAROLE")) { sts =>
+      val dir = tempDir()
+      write(dir, ".aws/credentials", "[base]\naws_access_key_id = AK\naws_secret_access_key = SK\n")
+      write(
+        dir,
+        ".aws/config",
+        "[profile app]\nrole_arn = arn:aws:iam::1:role/app\nsource_profile = base\n"
+      )
+      val provider = CredentialsProvider.profile(
+        Some("app"),
+        env = isolated(dir, "AWS_ENDPOINT_URL_STS" -> sts.url),
+        transport = transport
+      )
+      (1 to 5).foreach(_ => assertEquals(provider.resolve().accessKeyId, "ASIAROLE"))
+      assertEquals(sts.requests.size, 1)
+    }
+  }
+
+  test("profile: a changed file is read again, within a second") {
+    val dir   = tempDir()
+    val creds = file(
+      dir,
+      ".aws/credentials",
+      "[default]\naws_access_key_id = AK1\naws_secret_access_key = SK\n"
+    )
+    val provider = CredentialsProvider.profile(env = isolated(dir))
+    assertEquals(provider.resolve().accessKeyId, "AK1")
+
+    Files.writeString(
+      creds,
+      "[default]\naws_access_key_id = AK2\naws_secret_access_key = SK\n"
+    ): Unit
+    Files.setLastModifiedTime(
+      creds,
+      java.nio.file.attribute.FileTime
+        .from(Files.getLastModifiedTime(creds).toInstant.plusSeconds(10))
+    ): Unit
+    Thread.sleep(1100)
+    assertEquals(provider.resolve().accessKeyId, "AK2")
   }
 
   test("profile: role_arn with source_profile signs AssumeRole with the source's keys; loops are refused") {
