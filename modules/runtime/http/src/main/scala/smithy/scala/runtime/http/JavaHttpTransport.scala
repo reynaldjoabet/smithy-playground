@@ -5,67 +5,11 @@ import java.io.IOException
 import java.net.http.HttpClient
 import java.net.http.HttpRequest as JRequest
 import java.net.http.HttpResponse as JResponse
-import java.net.URI
 import java.time.Duration
 
 import scala.jdk.CollectionConverters.*
 
 import javax.net.ssl.SSLContext
-
-/**
-  * Header names compare case-insensitively; order is kept. Entries are named tuples.
-  */
-final case class Headers(entries: Vector[(name: String, value: String)]) {
-
-  def get(name: String): Option[String] = entries.find(_.name.equalsIgnoreCase(name)).map(_.value)
-
-  def set(name: String, value: String): Headers =
-    Headers(entries.filterNot(_.name.equalsIgnoreCase(name)).appended((name = name, value = value)))
-
-  override def toString: String =
-    entries.map(e => s"${e.name}: ${e.value}").mkString("Headers(", ", ", ")")
-
-}
-
-object Headers {
-
-  val empty: Headers = Headers(Vector.empty)
-
-  def apply(pairs: (String, String)*): Headers = Headers(
-    pairs.toVector.map((n, v) => (name = n, value = v))
-  )
-
-}
-
-final case class HttpRequest(method: String, uri: URI, headers: Headers, body: Array[Byte]) {
-
-  def withHeader(name: String, value: String): HttpRequest =
-    copy(headers = headers.set(name, value))
-
-}
-
-/**
-  * `protocol` is the HTTP version the transport actually used, such as `HTTP/1.1` or `HTTP/2`.
-  */
-final case class HttpResponse(
-    status: Int,
-    headers: Headers,
-    body: Array[Byte],
-    protocol: String = "HTTP/1.1"
-)
-
-/**
-  * The transport sends bytes and returns bytes. It knows nothing about Smithy.
-  */
-trait HttpTransport {
-  def send(request: HttpRequest): HttpResponse
-}
-
-/**
-  * A network failure: nothing came back, so the request may be retried.
-  */
-final class TransportException(message: String, cause: Throwable)
-    extends RuntimeException(message, cause)
 
 /**
   * The JDK's `java.net.http` client.

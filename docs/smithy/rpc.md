@@ -189,7 +189,7 @@ A service can even carry several protocol traits at once, and a client picks one
 | Interface definition | none required (OpenRPC is optional) | `.proto`, required | a Smithy model, required |
 | Exact wire spec and shared tests | the specification only | yes | yes, for each protocol (`@httpRequestTests`, `@httpResponseTests`) |
 
-The price of Smithy's flexibility is that each protocol has to be implemented in each language's runtime. The client generator for a language only supports the protocols its runtime implements: this repo's Scala runtime, for example, implements `awsJson1_0`, `awsJson1_1`, `rpcv2Json`, `rpcv2Cbor`, `restJson1` and `awsQuery`. It recognizes the JSON-RPC trait but refuses it, and has no gRPC at all ([`ClientProtocol.forService`](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/Protocols.scala)).
+The price of Smithy's flexibility is that each protocol has to be implemented in each language's runtime. The client generator for a language only supports the protocols its runtime implements: this repo's Scala runtime, for example, implements `awsJson1_0`, `awsJson1_1`, `rpcv2Json`, `rpcv2Cbor`, `restJson1` and `awsQuery`. It recognizes the JSON-RPC trait but refuses it, and has no gRPC at all ([`ClientProtocol.forService`](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala)).
 
 ## What a local call never has to deal with
 

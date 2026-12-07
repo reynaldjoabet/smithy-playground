@@ -1,11 +1,9 @@
 package smithy.scala.runtime
 package codecs
 
-import java.math.BigDecimal as JBigDecimal
 import java.nio.charset.StandardCharsets
 import java.time.format.DateTimeFormatter
 import java.time.Instant
-import java.time.ZoneOffset
 import java.util.Base64
 
 import tools.jackson.core.util.ByteArrayBuilder
@@ -15,30 +13,6 @@ import tools.jackson.core.JsonParser
 import tools.jackson.core.JsonToken
 import tools.jackson.databind.json.JsonMapper
 import tools.jackson.databind.JsonNode
-
-/**
-  * How a protocol wants JSON written.
-  *
-  * @param useJsonName
-  *   honour `@jsonName` (restJson1 does; awsJson and rpcv2Json don't)
-  * @param useTimestampFormat
-  *   honour `@timestampFormat` (awsJson does; rpcv2Json always uses epoch seconds)
-  */
-final case class JsonSettings(useJsonName: Boolean, useTimestampFormat: Boolean)
-
-/**
-  * The engine behind the JSON protocols: makes the codec a protocol uses from that protocol's
-  * settings. Jackson's [[JsonCodec]] by default; `ForyJsonCodec.engine` (module
-  * `modules/codecs/fory`) writes and reads the same JSON with Apache Fory's fory-json instead. Pass
-  * one to [[smithy.scala.runtime.ClientProtocol.forService]].
-  */
-trait JsonEngine {
-  def codec(settings: JsonSettings): TreeCodec
-}
-
-object JsonEngine {
-  val Jackson: JsonEngine = settings => new JsonCodec(settings)
-}
 
 /**
   * The JSON codec: knows the format, nothing about HTTP. Used by awsJson1_0/1_1, rpcv2Json and

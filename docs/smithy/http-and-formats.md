@@ -1024,7 +1024,7 @@ X-Amz-Target: AmazonSQS.SendMessage
 | Caching, conditional requests | No (every call is a `POST`) | Yes, with ordinary HTTP headers |
 | Generator and runtime work | Small: one rule for every operation | More: every member's binding must be honoured |
 
-That last row is why this repo's runtime started with RPC protocols. Its `restJson1` client ([HttpBindings.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpBindings.scala)) does all of it:
+That last row is why this repo's runtime started with RPC protocols. Its `restJson1` client ([HttpBindingProtocol.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/HttpBindingProtocol.scala)) does all of it:
 - **Request URIs:** expanding the URI template, with label escaping and greedy labels.
 - **Query and headers:** writing query parameters and headers, with their own formats for timestamps and lists.
 - **Bodies:** putting only the *unbound* members in the JSON body, or the `@httpPayload` member on its own.
@@ -1286,7 +1286,7 @@ This is also where SQS came from. SQS moved from `awsQuery` to `awsJson1_0`, whi
 Yes. The generated IAM and Elastic Load Balancing v2 clients are in [client-example](../../src/main/scala/example) (`example.iam`, `example.elbv2`); STS, SNS, CloudFormation and RDS generate the same way. The model side needed nothing new: [the traits the generator keeps](scala-client.md#which-traits-the-generator-keeps) come from `awsQuery`'s `@protocolDefinition`, so `@xmlName`, `@xmlFlattened`, `@xmlNamespace` and `@awsQueryError` reach the schemas, and the client passes the service `version`. The runtime has three new pieces:
 - **[FormUrlCodec](../../modules/codecs/form-url/src/main/scala/smithy/scala/runtime/codecs/FormUrlCodec.scala):** turns `ShapeWriter` calls into the dotted `member.n` keys.
 - **[XmlCodec](../../modules/codecs/xml/src/main/scala/smithy/scala/runtime/codecs/XmlCodec.scala):** reads `<member>` lists, `<entry>` maps, flattened members and attributes, matching by local name. DTDs and external entities are refused.
-- **[AwsQueryProtocol](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQuery.scala):** `POST /` with `Action`, `Version` and the form; reads `<Op>Result`; maps `<ErrorResponse>` errors by their `@awsQueryError` code.
+- **[AwsQueryProtocol](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/AwsQueryProtocol.scala):** `POST /` with `Action`, `Version` and the form; reads `<Op>Result`; maps `<ErrorResponse>` errors by their `@awsQueryError` code.
 
 [One call through each protocol](protocol-flows.md#awsquery-iam-createuser) shows this as a step-by-step diagram, next to every other protocol. The shape codecs, Hearth derivation and schemas didn't change. [AwsQueryClientSpec](../../src/test/scala/example/AwsQueryClientSpec.scala) replays the emulator exchanges recorded in [iam.md](../aws-emulator/iam.md) and [elastic-load-balancing-v2.md](../aws-emulator/elastic-load-balancing-v2.md), and AWS's awsQuery compliance tests run in [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala).
 
