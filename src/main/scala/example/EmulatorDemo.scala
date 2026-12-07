@@ -31,22 +31,27 @@ object EmulatorDemo {
   private[example] val emulatorDir: Path =
     Paths.get(sys.props("user.home"), ".aws", "emulator", "9297")
 
+  /**
+    * A client configuration for the emulator: its endpoint (or `AWS_ENDPOINT_URL`), the `[default]`
+    * profile of the credentials file it writes, and a transport that trusts its certificate.
+    */
+  def config(interceptors: List[Interceptor] = Nil): ClientConfig =
+    ClientConfig(
+      region = "us-east-1",
+      endpoint = Some(URI.create(sys.env.getOrElse("AWS_ENDPOINT_URL", "https://127.0.0.1:9297"))),
+      credentials = CredentialsProvider.profile(env = emulatorEnv),
+      transport = JavaHttpTransport(sslContext = Some(trusting(emulatorDir.resolve("ca.pem")))),
+      interceptors = interceptors
+    )
+
   def main(args: Array[String]): Unit = {
     // --jdk-log also prints java.net.http's own header log, to compare with the one below.
     // It isn't redacted, so it shows the real access key id and signatures.
     if (args.contains("--jdk-log"))
       System.setProperty("jdk.httpclient.HttpClient.log", "headers"): Unit
-    val endpoint = URI.create(sys.env.getOrElse("AWS_ENDPOINT_URL", "https://127.0.0.1:9297"))
-    val config   = ClientConfig(
-      region = "us-east-1",
-      endpoint = Some(endpoint),
-      // The [default] profile of the credentials file the emulator writes, read by the runtime's profile provider.
-      credentials = CredentialsProvider.profile(env = emulatorEnv),
-      transport = JavaHttpTransport(sslContext = Some(trusting(emulatorDir.resolve("ca.pem")))),
-      interceptors = List(WireLog)
-    )
-    val named = args.filterNot(_.startsWith("--")).toSet
-    val run   = if (named.isEmpty) Set("sqs", "dynamodb") else named
+    val config = EmulatorDemo.config(interceptors = List(WireLog))
+    val named  = args.filterNot(_.startsWith("--")).toSet
+    val run    = if (named.isEmpty) Set("sqs", "dynamodb") else named
     if (run("sqs")) sqs(SQSClient(config))
     if (run("dynamodb")) dynamodb(DynamoDBClient(config))
     if (run("secretsmanager")) secretsManager(SecretsManagerClient(config))
