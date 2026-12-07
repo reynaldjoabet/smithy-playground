@@ -51,6 +51,31 @@ class SigV4Spec extends munit.FunSuite {
     )
   }
 
+  private def signWith(value: String): String =
+    SigV4
+      .sign(
+        HttpRequest(
+          "GET",
+          URI.create("https://example.amazonaws.com/"),
+          Headers("My-Header1" -> value),
+          Array.emptyByteArray
+        ),
+        creds,
+        "us-east-1",
+        "service",
+        now
+      )
+      .headers
+      .get("Authorization")
+      .get
+
+  test("header values: runs of whitespace sign as one space, and the ends are trimmed") {
+    val plain = signWith("value1 value2 value3")
+    assertEquals(signWith("  value1   value2\t\tvalue3  "), plain)
+    assertEquals(signWith("value1 \n value2 value3"), plain)
+    assertNotEquals(signWith("value1value2 value3"), plain)
+  }
+
   test("session token is added and signed") {
     val signed = SigV4.sign(
       HttpRequest(

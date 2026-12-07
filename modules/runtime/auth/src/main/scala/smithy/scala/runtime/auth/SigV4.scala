@@ -9,6 +9,8 @@ import java.security.MessageDigest
 import java.time.format.DateTimeFormatter
 import java.time.Instant
 import java.time.ZoneOffset
+import java.util.regex.Pattern
+import java.util.HexFormat
 
 import smithy.scala.runtime.http.*
 import javax.crypto.spec.SecretKeySpec
@@ -22,6 +24,8 @@ object SigV4 {
 
   private val AmzDate   = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'").withZone(ZoneOffset.UTC)
   private val ShortDate = DateTimeFormatter.ofPattern("yyyyMMdd").withZone(ZoneOffset.UTC)
+  private val Hex       = HexFormat.of()
+  private val Spaces    = Pattern.compile("\\s+")
 
   // Headers that proxies or the HTTP client may change, so they're never signed.
   private val unsigned = Set(
@@ -39,16 +43,28 @@ object SigV4 {
       region: String,
       service: String,
       now: Instant
+  ): HttpRequest = sign(request, credentials, region, service, now, SigningKeyCache.shared)
+
+  private[auth] def sign(
+      request: HttpRequest,
+      credentials: Credentials,
+      region: String,
+      service: String,
+      now: Instant,
+      keys: SigningKeyCache
   ): HttpRequest = {
     val amzDate = AmzDate.format(now)
     val date    = ShortDate.format(now)
+    // One digest and one MAC for the whole signature: looking them up is the costly part.
+    val digest = MessageDigest.getInstance("SHA-256")
+    val mac    = Mac.getInstance("HmacSHA256")
 
     val withDate = request.withHeader("X-Amz-Date", amzDate)
     val toSign   =
       credentials.sessionToken.fold(withDate)(t => withDate.withHeader("X-Amz-Security-Token", t))
 
     val headers = (("host" -> hostHeader(request.uri)) +: toSign.headers.entries
-      .map(h => h.name.toLowerCase -> h.value.trim.replaceAll("\\s+", " "))
+      .map(h => h.name.toLowerCase -> collapseSpaces(h.value.trim))
       .filterNot((k, _) => k == "host" || unsigned.contains(k)))
       .groupMap(_._1)(_._2)
       .toVector
@@ -56,23 +72,32 @@ object SigV4 {
     val signedHeaders    = headers.map(_._1).mkString(";")
     val canonicalHeaders = headers.map((k, vs) => s"$k:${vs.mkString(",")}\n").mkString
 
-    val canonicalRequest = Seq(
-      request.method,
-      canonicalPath(request.uri),
-      canonicalQuery(request.uri),
-      canonicalHeaders,
-      signedHeaders,
-      hex(sha256(request.body))
-    ).mkString("\n")
+    val canonicalRequest = new java.lang.StringBuilder(canonicalHeaders.length + 256)
+      .append(request.method)
+      .append('\n')
+      .append(canonicalPath(request.uri))
+      .append('\n')
+      .append(canonicalQuery(request.uri))
+      .append('\n')
+      .append(canonicalHeaders)
+      .append('\n')
+      .append(signedHeaders)
+      .append('\n')
+      .append(Hex.formatHex(digest.digest(request.body)))
+      .toString
 
     val scope        = s"$date/$region/$service/aws4_request"
     val stringToSign =
-      Seq("AWS4-HMAC-SHA256", amzDate, scope, hex(sha256(canonicalRequest.getBytes(UTF_8))))
-        .mkString("\n")
+      s"AWS4-HMAC-SHA256\n$amzDate\n$scope\n${Hex.formatHex(digest.digest(canonicalRequest.getBytes(UTF_8)))}"
 
-    val key = Seq(date, region, service, "aws4_request")
-      .foldLeft(("AWS4" + credentials.secretAccessKey).getBytes(UTF_8))((k, part) => hmac(k, part))
-    val signature = hex(hmac(key, stringToSign))
+    // The key changes once a day per (secret, region, service), so it's derived once and kept.
+    val cacheKey = SigningKeyCache.Key(credentials.secretAccessKey, region, service)
+    val key      = keys.get(cacheKey, now).getOrElse {
+      val derived = signingKey(mac, credentials.secretAccessKey, date, region, service)
+      keys.put(cacheKey, derived, now)
+      derived
+    }
+    val signature = Hex.formatHex(hmac(mac, key, stringToSign))
 
     toSign.withHeader(
       "Authorization",
@@ -115,15 +140,48 @@ object SigV4 {
   private def encode(s: String): String =
     URLEncoder.encode(s, UTF_8).replace("+", "%20").replace("*", "%2A").replace("%7E", "~")
 
-  private def sha256(bytes: Array[Byte]): Array[Byte] =
-    MessageDigest.getInstance("SHA-256").digest(bytes)
+  /**
+    * The SigV4 key derivation: four HMACs, from the secret down to the `aws4_request` scope.
+    */
+  private def signingKey(
+      mac: Mac,
+      secretAccessKey: String,
+      date: String,
+      region: String,
+      service: String
+  ): Array[Byte] = {
+    val kDate    = hmac(mac, ("AWS4" + secretAccessKey).getBytes(UTF_8), date)
+    val kRegion  = hmac(mac, kDate, region)
+    val kService = hmac(mac, kRegion, service)
+    hmac(mac, kService, "aws4_request")
+  }
 
-  private def hmac(key: Array[Byte], data: String): Array[Byte] = {
-    val mac = Mac.getInstance("HmacSHA256")
+  /**
+    * `mac` re-keyed with `key`: `init` resets it, so one instance serves every step.
+    */
+  private def hmac(mac: Mac, key: Array[Byte], data: String): Array[Byte] = {
     mac.init(new SecretKeySpec(key, "HmacSHA256"))
     mac.doFinal(data.getBytes(UTF_8))
   }
 
-  private def hex(bytes: Array[Byte]): String = bytes.map(b => f"${b & 0xff}%02x").mkString
+  /**
+    * Runs of whitespace become one space, as SigV4's canonical headers require. Most values have
+    * none, so they skip the regular expression.
+    */
+  private def collapseSpaces(value: String): String = {
+    var i     = 0
+    var plain = true
+    while (plain && i < value.length) {
+      val c = value.charAt(i)
+      if (
+        Character.isWhitespace(c) && (c != ' ' || (i + 1 < value.length && Character.isWhitespace(
+          value.charAt(i + 1)
+        )))
+      )
+        plain = false
+      i += 1
+    }
+    if (plain) value else Spaces.matcher(value).replaceAll(" ")
+  }
 
 }
