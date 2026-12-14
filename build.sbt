@@ -147,7 +147,7 @@ lazy val codecFory = module("codecFory", "modules/codecs/fory", "codec-fory")
 // from each member's smithy.protocols#idx trait; protobuf-java supplies CodedOutputStream / CodedInputStream.
 lazy val codecProtobuf = module("codecProtobuf", "modules/codecs/protobuf", "codec-protobuf")
   .dependsOn(runtimeCore)
-  .settings(libraryDependencies += "com.google.protobuf" % "protobuf-java" % "4.36.2")
+  .settings(libraryDependencies += "com.google.protobuf" % "protobuf-java" % "4.37.0")
 
 // --------------------------------------------------------------------------------------- auth, protocols, client
 
