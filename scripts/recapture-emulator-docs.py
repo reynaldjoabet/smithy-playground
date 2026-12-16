@@ -40,7 +40,8 @@ SECRET_FIELDS = {
     "AccessToken", "accessToken", "SecretAccessKey", "secretAccessKey", "clientSecret", "ClientSecret",
     "SessionToken", "sessionToken", "APIKey", "SshKey", "SshPublicKey", "SecretString", "SecretBinary",
     "SecretKey", "PASSWORD", "Password", "NEW_PASSWORD", "NewPassword", "OldPassword", "ProposedPassword",
-    "PreviousPassword", "RandomPassword", "MasterUserPassword", "TemporaryPassword", "deviceCode", "userCode",
+    "PreviousPassword", "RandomPassword", "MasterUserPassword", "TemporaryPassword", "adminUserPassword",
+    "Passwords", "deviceCode", "userCode",
     "authorizationToken", "AuthToken", "Session", "RefreshToken", "refreshToken", "IdToken", "idToken",
     "Token", "QRCodePNG", "x-amz-sso_bearer_token", "x-amz-security-token",
 }
@@ -63,6 +64,9 @@ STEP_SECRETS = {
     ("cognito-identity-provider.md", "6. AdminSetUserPassword"): {"Password": PERM},
     ("cognito-identity-provider.md", "7. InitiateAuth"): {"PASSWORD": PERM},
     ("cognito-identity-provider.md", "9. InitiateAuth"): {"PASSWORD": WRONG},
+    # The Data API reads the database credentials from the secret, so it must hold them as JSON.
+    ("rds-data.md", "3. AWS Secrets Manager: CreateSecret"): {
+        "SecretString": json.dumps({"username": "docsadmin", "password": PERM}, separators=(",", ":"))},
 }
 
 
@@ -418,15 +422,19 @@ def run_page(page):
                 continue
             break
         new_text = r["body"].decode("utf-8", "replace")
-        old_tree, new_tree = tree(e["resp"]["body"]), tree(r["body"])
-        if old_tree is not None and new_tree is not None: st.learn(old_tree, new_tree)
-        st.learn_text(e["resp"]["body"], new_text)
         st.see_new(new_text)
-        # Location (a created resource) and ETag (CloudFront's If-Match on later updates) carry new values in headers.
-        old_h = {k.lower(): v for k, v in e["resp"]["headers"]}
-        for nk, nv in r["headers"]:
-            ov = old_h.get(nk.lower())
-            if nk.lower() in ("location", "etag") and ov and ov != nv: st.ids[ov] = nv
+        # Only walkthrough answers hold ids that later requests reuse. A reference answer can pair unrelated
+        # strings: IAM's GetAccountSummary lists its map in a different order on every run, which once
+        # taught "Groups" -> "AttachedPoliciesPerRoleQuota" and sent ListGroups as an unknown action.
+        if e["section"] == "walkthrough":
+            old_tree, new_tree = tree(e["resp"]["body"]), tree(r["body"])
+            if old_tree is not None and new_tree is not None: st.learn(old_tree, new_tree)
+            st.learn_text(e["resp"]["body"], new_text)
+            # Location (a created resource) and ETag (CloudFront's If-Match on later updates) carry new values in headers.
+            old_h = {k.lower(): v for k, v in e["resp"]["headers"]}
+            for nk, nv in r["headers"]:
+                ov = old_h.get(nk.lower())
+                if nk.lower() in ("location", "etag") and ov and ov != nv: st.ids[ov] = nv
         results.append({"e": e, "headers": hs, "body": wire_body, "ct": ct, "target": target, "resp": r,
                         "retries": attempt})
     conn.close()
@@ -442,6 +450,9 @@ def redact_text(s, st):
         if len(v) >= 6: s = s.replace(v, "<redacted>")
     for f in SECRET_FIELDS:
         s = re.sub(r'("%s"\s*:\s*)"(?:[^"\\]|\\.)*"' % re.escape(f), r'\1"<redacted>"', s)
+        # A list of secrets, such as MemoryDB's Passwords: every string in it.
+        s = re.sub(r'("%s"\s*:\s*\[)([^\]]*)' % re.escape(f),
+                   lambda m: m.group(1) + re.sub(r'"(?:[^"\\]|\\.)*"', '"<redacted>"', m.group(2)), s)
         s = re.sub(r"(<%s>)[^<]*(</%s>)" % (re.escape(f), re.escape(f)), r"\1<redacted>\2", s)
         s = re.sub(r"(^|\n&|&)(%s=)[^&\n]*" % re.escape(f), r"\1\2<redacted>", s)
     return s
@@ -503,7 +514,8 @@ def render_blocks(st, results, lim):
         e, r = res["e"], res["resp"]
         n = lim[e["section"]]
         lines = [f"{e['req']['method']} {res['target']} HTTP/1.1"] + [f"{k}: {redact_header(k, v)}" for k, v in res["headers"]]
-        body = truncate(redact_text(pretty(res["body"], res["ct"]), st), n)
+        # Requests are never cut short: the next recapture sends them again from the page.
+        body = redact_text(pretty(res["body"], res["ct"]), st)
         edits.append((e["req_span"], redact_text("\n".join(lines) + ("\n\n" + body if body else "") + "\n", st)))
         ct = next((v for k, v in r["headers"] if k.lower() == "content-type"), "")
         lines = [f"{r['version']} {r['status']} {r['reason']}"] + [f"{k}: {redact_header(k, v)}" for k, v in r["headers"]]
