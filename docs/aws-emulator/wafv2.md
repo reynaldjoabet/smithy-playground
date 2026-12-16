@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `wafv2`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `wafv2`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListWebACLs`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.CreateIPSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095840Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo-blocked",
@@ -62,15 +62,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 267
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:40 GMT
 
 {
   "Summary": {
     "Name": "docs-demo-blocked",
-    "Id": "f3e42805-4a85-48a5-a7ec-af6bfa9baf11",
+    "Id": "6a0e01bf-e2e7-4ba0-b9c5-f66a9e8ad26f",
     "Description": "",
-    "LockToken": "87b1f5dc-49a5-4d44-9c21-c5e747e53700",
-    "ARN": "arn:aws:wafv2:us-east-1:000000000000:regional/ipset/docs-demo-blocked/f3e42805-4a85-48a5-a7ec-af6bfa9baf11"
+    "LockToken": "cb5b1498-90ed-4f05-baa0-6c8f4572e1e6",
+    "ARN": "arn:aws:wafv2:us-east-1:000000000000:regional/ipset/docs-demo-blocked/6a0e01bf-e2e7-4ba0-b9c5-f66a9e8ad26f"
   }
 }
 ```
@@ -86,9 +86,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.CreateWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095840Z
 Content-Length: 516
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo-acl",
@@ -102,7 +102,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
       "Priority": 0,
       "Statement": {
         "IPSetReferenceStatement": {
-          "ARN": "arn:aws:wafv2:us-east-1:000000000000:regional/ipset/docs-demo-blocked/f3e42805-4a85-48a5-a7ec-af6bfa9baf11"
+          "ARN": "arn:aws:wafv2:us-east-1:000000000000:regional/ipset/docs-demo-blocked/6a0e01bf-e2e7-4ba0-b9c5-f66a9e8ad26f"
         }
       },
       "Action": {
@@ -129,15 +129,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 260
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:40 GMT
 
 {
   "Summary": {
     "Name": "docs-demo-acl",
-    "Id": "7b3e424a-36c5-4f71-9600-3ac760469894",
+    "Id": "c1416f29-24d4-44a9-bc2d-3b5ebb5d1a77",
     "Description": "",
-    "LockToken": "4639ea67-1b1f-4d71-b30c-b760ee63d95b",
-    "ARN": "arn:aws:wafv2:us-east-1:000000000000:regional/webacl/docs-demo-acl/7b3e424a-36c5-4f71-9600-3ac760469894"
+    "LockToken": "552d5a04-a04e-4ee6-974c-04cf1993c330",
+    "ARN": "arn:aws:wafv2:us-east-1:000000000000:regional/webacl/docs-demo-acl/c1416f29-24d4-44a9-bc2d-3b5ebb5d1a77"
   }
 }
 ```
@@ -153,14 +153,14 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095840Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo-acl",
   "Scope": "REGIONAL",
-  "Id": "7b3e424a-36c5-4f71-9600-3ac760469894"
+  "Id": "c1416f29-24d4-44a9-bc2d-3b5ebb5d1a77"
 }
 ```
 
@@ -170,13 +170,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 990
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:40 GMT
 
 {
   "WebACL": {
     "Name": "docs-demo-acl",
-    "Id": "7b3e424a-36c5-4f71-9600-3ac760469894",
-    "ARN": "arn:aws:wafv2:us-east-1:000000000000:regional/webacl/docs-demo-acl/7b3e424a-36c5-4f71-9600-3ac760469894",
+    "Id": "c1416f29-24d4-44a9-bc2d-3b5ebb5d1a77",
+    "ARN": "arn:aws:wafv2:us-east-1:000000000000:regional/webacl/docs-demo-acl/c1416f29-24d4-44a9-bc2d-3b5ebb5d1a77",
     "DefaultAction": {
       "Allow": {}
     },
@@ -187,7 +187,7 @@ date: Thu, 03 Dec 2026 15:57:20 GMT
         "Priority": 0,
         "Statement": {
           "IPSetReferenceStatement": {
-            "ARN": "arn:aws:wafv2:us-east-1:000000000000:regional/ipset/docs-demo-blocked/f3e42805-4a85-48a5-a7ec-af6bfa9baf11"
+            "ARN": "arn:aws:wafv2:us-east-1:000000000000:regional/ipset/docs-demo-blocked/6a0e01bf-e2e7-4ba0-b9c5-f66a9e8ad26f"
           }
         },
         "Action": {
@@ -216,7 +216,7 @@ date: Thu, 03 Dec 2026 15:57:20 GMT
       "Mode": "DISABLED"
     }
   },
-  "LockToken": "4639ea67-1b1f-4d71-b30c-b760ee63d95b"
+  "LockToken": "552d5a04-a04e-4ee6-974c-04cf1993c330"
 }
 ```
 
@@ -231,15 +231,15 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteIPSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095840Z
 Content-Length: 142
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo-blocked",
   "Scope": "REGIONAL",
-  "Id": "f3e42805-4a85-48a5-a7ec-af6bfa9baf11",
-  "LockToken": "87b1f5dc-49a5-4d44-9c21-c5e747e53700"
+  "Id": "6a0e01bf-e2e7-4ba0-b9c5-f66a9e8ad26f",
+  "LockToken": "cb5b1498-90ed-4f05-baa0-6c8f4572e1e6"
 }
 ```
 
@@ -249,7 +249,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 192
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:40 GMT
 
 {
   "__type": "WAFAssociatedItemException",
@@ -268,14 +268,14 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095840Z
 Content-Length: 138
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo-acl",
   "Scope": "REGIONAL",
-  "Id": "7b3e424a-36c5-4f71-9600-3ac760469894",
+  "Id": "c1416f29-24d4-44a9-bc2d-3b5ebb5d1a77",
   "LockToken": "00000000-0000-0000-0000-000000000000"
 }
 ```
@@ -286,7 +286,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 177
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFOptimisticLockException",
@@ -305,15 +305,15 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 138
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo-acl",
   "Scope": "REGIONAL",
-  "Id": "7b3e424a-36c5-4f71-9600-3ac760469894",
-  "LockToken": "4639ea67-1b1f-4d71-b30c-b760ee63d95b"
+  "Id": "c1416f29-24d4-44a9-bc2d-3b5ebb5d1a77",
+  "LockToken": "552d5a04-a04e-4ee6-974c-04cf1993c330"
 }
 ```
 
@@ -323,7 +323,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {}
 ```
@@ -339,15 +339,15 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteIPSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 142
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo-blocked",
   "Scope": "REGIONAL",
-  "Id": "f3e42805-4a85-48a5-a7ec-af6bfa9baf11",
-  "LockToken": "87b1f5dc-49a5-4d44-9c21-c5e747e53700"
+  "Id": "6a0e01bf-e2e7-4ba0-b9c5-f66a9e8ad26f",
+  "LockToken": "cb5b1498-90ed-4f05-baa0-6c8f4572e1e6"
 }
 ```
 
@@ -357,7 +357,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {}
 ```
@@ -366,7 +366,7 @@ date: Thu, 03 Dec 2026 15:57:20 GMT
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 59 operations, 15 accepted the placeholder call, 0 answer `501 NotImplemented`, and the rest refused it with a modelled error.
+Of 59 operations, 14 accepted the placeholder call, 0 answer `501 NotImplemented`, and the rest refused it with a modelled error.
 
 ### AssociateWebACL
 
@@ -377,9 +377,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.AssociateWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "WebACLArn": "arn:aws:wafv2:us-east-1:000000000000:example/example",
@@ -391,7 +391,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -413,9 +413,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.CheckCapacity
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 187
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT",
@@ -438,7 +438,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 14
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "Capacity": 0
@@ -456,9 +456,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.CreateAPIKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT",
@@ -471,8 +471,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 109
-date: Thu, 03 Dec 2026 15:57:20 GMT
+content-length: 249
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "APIKey": "<redacted>"
@@ -490,9 +490,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.CreateIPSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 89
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -508,7 +508,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 266
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -530,9 +530,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.CreateRegexPatternSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -547,15 +547,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 255
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "Summary": {
     "Name": "example",
-    "Id": "15ae4ba7-0bf4-43ff-921e-441913f0cd1c",
+    "Id": "216a9fa1-8033-4d43-bdad-9dc677675bc7",
     "Description": "",
-    "LockToken": "92b44c08-e989-4d35-b711-75c6d8b290f1",
-    "ARN": "arn:aws:wafv2:us-east-1:000000000000:global/regexpatternset/example/15ae4ba7-0bf4-43ff-921e-441913f0cd1c"
+    "LockToken": "e5d79a37-40da-4ed2-ae0f-e6a76b77e9e1",
+    "ARN": "arn:aws:wafv2:us-east-1:000000000000:global/regexpatternset/example/216a9fa1-8033-4d43-bdad-9dc677675bc7"
   }
 }
 ```
@@ -571,9 +571,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.CreateRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 160
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -591,15 +591,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 249
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "Summary": {
     "Name": "example",
-    "Id": "355b116f-53e9-4403-acdd-43aefdebfd3f",
+    "Id": "2f72969b-f857-4702-bd52-014061f6487a",
     "Description": "",
-    "LockToken": "a53a766a-fe40-4ab3-92ff-85388729b4e8",
-    "ARN": "arn:aws:wafv2:us-east-1:000000000000:global/rulegroup/example/355b116f-53e9-4403-acdd-43aefdebfd3f"
+    "LockToken": "ac58a230-7553-4c2c-9106-98c41fc2630b",
+    "ARN": "arn:aws:wafv2:us-east-1:000000000000:global/rulegroup/example/2f72969b-f857-4702-bd52-014061f6487a"
   }
 }
 ```
@@ -615,9 +615,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.CreateWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 166
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -635,7 +635,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 346
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -657,9 +657,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteAPIKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Content-Length: 130
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+X-Amz-Date: 20261216T095841Z
+Content-Length: 50
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT",
@@ -668,15 +668,20 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 2
-date: Thu, 03 Dec 2026 15:57:20 GMT
+content-length: 257
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
-{}
+{
+  "__type": "WAFInvalidParameterException",
+  "message": "Error reason: The parameter contains formatting that is not valid., field: null, parameter: docs-demo-secret",
+  "Parameter": "docs-demo-secret",
+  "Reason": "The parameter contains formatting that is not valid."
+}
 ```
 
-Accepted: the emulator answered `200 OK` even with placeholder values.
+`400` `WAFInvalidParameterException`: the placeholder values failed the operation's input validation.
 
 ### DeleteFirewallManagerRuleGroups
 
@@ -687,9 +692,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteFirewallManagerRuleGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "WebACLArn": "arn:aws:wafv2:us-east-1:000000000000:example/example",
@@ -701,7 +706,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 234
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -720,9 +725,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteIPSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -736,7 +741,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 378
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -755,9 +760,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteLoggingConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:wafv2:us-east-1:000000000000:example/example"
@@ -768,7 +773,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -790,9 +795,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeletePermissionPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:wafv2:us-east-1:000000000000:example/example"
@@ -803,7 +808,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -825,9 +830,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteRegexPatternSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -841,7 +846,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 378
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -860,9 +865,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -876,7 +881,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 378
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -895,9 +900,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DeleteWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -911,7 +916,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 378
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -930,9 +935,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DescribeAllManagedProducts
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT"
@@ -942,8 +947,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 10016
-date: Thu, 03 Dec 2026 15:57:20 GMT
+content-length: 12325
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "ManagedProducts": [
@@ -965,7 +970,7 @@ date: Thu, 03 Dec 2026 15:57:20 GMT
       "ProductLink": "http://aws.amazon.com/marketplace/pp/B081TD6XL1",
       "ProductTitle": "Cyber Security Cloud Managed Rules for AWS WAF -HighSecurity OWASP Set-",
       "ProductDescription": "The Cyber Security Cloud OWASP ruleset is designed to mitigate and minimize vulnerabilities, including all those on OWASP Top 10 Web Application Threats list.",
-… (189 more lines)
+… (233 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -979,9 +984,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DescribeManagedProductsByVendor
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "VendorName": "example",
@@ -993,7 +998,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 22
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "ManagedProducts": []
@@ -1011,9 +1016,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DescribeManagedRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "VendorName": "example",
@@ -1026,7 +1031,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 143
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFNonexistentItemException",
@@ -1045,9 +1050,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.DisassociateWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:wafv2:us-east-1:000000000000:example/example"
@@ -1058,7 +1063,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -1080,9 +1085,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GenerateMobileSdkReleaseUrl
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Platform": "IOS",
@@ -1094,7 +1099,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 102
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidOperationException",
@@ -1113,9 +1118,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetDecryptedAPIKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Content-Length: 130
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+X-Amz-Date: 20261216T095841Z
+Content-Length: 50
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT",
@@ -1126,16 +1131,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 132
-date: Thu, 03 Dec 2026 15:57:20 GMT
+content-length: 257
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
-  "__type": "WAFNonexistentItemException",
-  "Message": "AWS WAF couldn’t perform the operation because your resource doesn’t exist."
+  "__type": "WAFInvalidParameterException",
+  "message": "Error reason: The parameter contains formatting that is not valid., field: null, parameter: docs-demo-secret",
+  "Parameter": "docs-demo-secret",
+  "Reason": "The parameter contains formatting that is not valid."
 }
 ```
 
-`400` `WAFNonexistentItemException`.
+`400` `WAFInvalidParameterException`: the placeholder values failed the operation's input validation.
 
 ### GetIPSet
 
@@ -1146,9 +1153,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetIPSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -1161,7 +1168,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 221
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -1180,9 +1187,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetLoggingConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:wafv2:us-east-1:000000000000:example/example"
@@ -1193,7 +1200,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -1215,9 +1222,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetManagedRuleSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -1230,7 +1237,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 221
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -1249,9 +1256,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetMobileSdkRelease
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Platform": "IOS",
@@ -1263,7 +1270,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 102
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidOperationException",
@@ -1282,9 +1289,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetPermissionPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:wafv2:us-east-1:000000000000:example/example"
@@ -1295,7 +1302,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -1317,9 +1324,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetRateBasedStatementManagedKeys
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT",
@@ -1333,7 +1340,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 227
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -1352,9 +1359,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetRegexPatternSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -1367,7 +1374,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 221
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -1386,9 +1393,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetRevenueStatistics
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 164
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "StatisticType": "TOP_SOURCES_BY_REVENUE",
@@ -1405,7 +1412,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 83
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -1424,9 +1431,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetRevenueStatisticsSummary
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 123
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TimeWindow": {
@@ -1442,7 +1449,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 83
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -1461,9 +1468,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetRevenueStatisticsTimeSeries
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 178
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "StatisticType": "DATE_HISTOGRAM",
@@ -1481,7 +1488,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 83
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -1500,9 +1507,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1511,7 +1518,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 284
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -1533,9 +1540,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetSampledRequests
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 212
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "WebAclArn": "arn:aws:wafv2:us-east-1:000000000000:example/example",
@@ -1553,7 +1560,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 83
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -1572,9 +1579,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetTopPathStatisticsByTraffic
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 216
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "WebAclArn": "arn:aws:wafv2:us-east-1:000000000000:example/example",
@@ -1592,7 +1599,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 83
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -1611,9 +1618,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1622,7 +1629,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 155
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -1641,9 +1648,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.GetWebACLForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:wafv2:us-east-1:000000000000:example/example"
@@ -1654,7 +1661,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -1676,9 +1683,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListAPIKeys
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT"
@@ -1688,11 +1695,21 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 89
-date: Thu, 03 Dec 2026 15:57:20 GMT
+content-length: 448
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
-  "APIKeySummaries": [],
+  "NextMarker": "00000000000000000001",
+  "APIKeySummaries": [
+    {
+      "TokenDomains": [
+        "example"
+      ],
+      "APIKey": "<redacted>",
+      "CreationTimestamp": 1797415121.048,
+      "Version": 1
+    }
+  ],
   "ApplicationIntegrationURL": "https://127.0.0.1:9297/aa730e0b0523/"
 }
 ```
@@ -1708,9 +1725,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListAvailableManagedRuleGroupVersions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "VendorName": "example",
@@ -1723,7 +1740,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 143
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFNonexistentItemException",
@@ -1742,9 +1759,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListAvailableManagedRuleGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT"
@@ -1755,7 +1772,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 5084
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "NextMarker": "AWSManagedRulesAntiDDoSRuleSet",
@@ -1791,9 +1808,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListIPSets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT"
@@ -1804,7 +1821,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 13
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "IPSets": []
@@ -1822,9 +1839,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListLoggingConfigurations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT"
@@ -1835,7 +1852,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 28
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "LoggingConfigurations": []
@@ -1853,9 +1870,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListManagedRuleSets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT"
@@ -1866,7 +1883,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 22
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "ManagedRuleSets": []
@@ -1884,9 +1901,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListMobileSdkReleases
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Platform": "IOS"
@@ -1897,7 +1914,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 102
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidOperationException",
@@ -1916,9 +1933,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListRegexPatternSets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT"
@@ -1929,17 +1946,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 289
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "NextMarker": "example",
   "RegexPatternSets": [
     {
       "Name": "example",
-      "Id": "15ae4ba7-0bf4-43ff-921e-441913f0cd1c",
+      "Id": "216a9fa1-8033-4d43-bdad-9dc677675bc7",
       "Description": "",
-      "LockToken": "92b44c08-e989-4d35-b711-75c6d8b290f1",
-      "ARN": "arn:aws:wafv2:us-east-1:000000000000:global/regexpatternset/example/15ae4ba7-0bf4-43ff-921e-441913f0cd1c"
+      "LockToken": "e5d79a37-40da-4ed2-ae0f-e6a76b77e9e1",
+      "ARN": "arn:aws:wafv2:us-east-1:000000000000:global/regexpatternset/example/216a9fa1-8033-4d43-bdad-9dc677675bc7"
     }
   ]
 }
@@ -1956,9 +1973,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListResourcesForWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "WebACLArn": "arn:aws:wafv2:us-east-1:000000000000:example/example"
@@ -1969,7 +1986,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -1991,9 +2008,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListRuleGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT"
@@ -2004,17 +2021,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 277
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "NextMarker": "example",
   "RuleGroups": [
     {
       "Name": "example",
-      "Id": "355b116f-53e9-4403-acdd-43aefdebfd3f",
+      "Id": "2f72969b-f857-4702-bd52-014061f6487a",
       "Description": "",
-      "LockToken": "a53a766a-fe40-4ab3-92ff-85388729b4e8",
-      "ARN": "arn:aws:wafv2:us-east-1:000000000000:global/rulegroup/example/355b116f-53e9-4403-acdd-43aefdebfd3f"
+      "LockToken": "ac58a230-7553-4c2c-9106-98c41fc2630b",
+      "ARN": "arn:aws:wafv2:us-east-1:000000000000:global/rulegroup/example/2f72969b-f857-4702-bd52-014061f6487a"
     }
   ]
 }
@@ -2031,9 +2048,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListSettlementRecords
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 123
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TimeWindow": {
@@ -2049,7 +2066,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 83
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -2068,9 +2085,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "arn:aws:wafv2:us-east-1:000000000000:example/example"
@@ -2081,7 +2098,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -2103,9 +2120,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.ListWebACLs
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "CLOUDFRONT"
@@ -2116,7 +2133,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 14
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "WebACLs": []
@@ -2134,9 +2151,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.PutLoggingConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 144
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "LoggingConfiguration": {
@@ -2152,7 +2169,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -2174,9 +2191,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.PutManagedRuleSetVersions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -2190,7 +2207,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 221
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -2209,9 +2226,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.PutPermissionPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 89
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:wafv2:us-east-1:000000000000:example/example",
@@ -2223,7 +2240,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 154
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidPermissionPolicyException",
@@ -2242,9 +2259,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "arn:aws:wafv2:us-east-1:000000000000:example/example",
@@ -2261,7 +2278,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -2283,9 +2300,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 92
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "arn:aws:wafv2:us-east-1:000000000000:example/example",
@@ -2299,7 +2316,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 480
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "WAFInvalidParameterException",
@@ -2321,9 +2338,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.UpdateIPSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 100
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -2340,7 +2357,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 378
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -2359,9 +2376,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.UpdateManagedRuleSetVersionExpiryDate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 145
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -2377,7 +2394,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 83
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -2396,9 +2413,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.UpdateRegexPatternSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 105
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -2415,7 +2432,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 378
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -2434,9 +2451,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.UpdateRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 184
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -2455,7 +2472,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 378
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",
@@ -2474,9 +2491,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSWAF_20190729.UpdateWebACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095841Z
 Content-Length: 203
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/wafv2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -2496,7 +2513,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/wa
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 378
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:41 GMT
 
 {
   "__type": "ValidationException",

@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `cloudformation`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `cloudformation`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListStacks`:
 
@@ -39,9 +39,9 @@ The template's parameters and description.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 585
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ValidateTemplate
 &Version=2010-05-15
@@ -54,7 +54,7 @@ Action=ValidateTemplate
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 519
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ValidateTemplateResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <ValidateTemplateResult>
@@ -68,7 +68,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Description>docs demo: one SQS queue</Description>
   </ValidateTemplateResult>
   <ResponseMetadata>
-    <RequestId>bfb0b077-13c6-452e-ac9e-0fee5c38cf27</RequestId>
+    <RequestId>82ed6c89-c5e2-42cc-9ade-890216ac48c8</RequestId>
   </ResponseMetadata>
 </ValidateTemplateResponse>
 ```
@@ -81,9 +81,9 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 750
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateStack
 &Version=2010-05-15
@@ -101,15 +101,15 @@ Action=CreateStack
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 418
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <CreateStackResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <CreateStackResult>
-    <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</StackId>
-    <OperationId>565a7e80-9794-8874-be4b-ec6f4263401e</OperationId>
+    <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/48bde82c-8509-5d27-e317-03ee6c81ceb6</StackId>
+    <OperationId>75aad78c-dfbd-aa67-5ce5-3a9695fd5fd4</OperationId>
   </CreateStackResult>
   <ResponseMetadata>
-    <RequestId>ebe883a9-dfed-4a7d-94aa-7f0245b2a10b</RequestId>
+    <RequestId>fe3df40b-17bc-4881-b04b-cabe5cee5afd</RequestId>
   </ResponseMetadata>
 </CreateStackResponse>
 ```
@@ -124,9 +124,9 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStacks
 &Version=2010-05-15
@@ -138,14 +138,14 @@ Action=DescribeStacks
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1517
-date: Thu, 03 Dec 2026 17:02:14 GMT
+content-length: 1425
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <DescribeStacksResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <DescribeStacksResult>
     <Stacks>
       <member xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
-        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</StackId>
+        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/48bde82c-8509-5d27-e317-03ee6c81ceb6</StackId>
         <StackName>docs-demo</StackName>
         <Description>docs demo: one SQS queue</Description>
         <Parameters>
@@ -154,21 +154,16 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
             <ParameterValue>docs-demo-cfn-queue</ParameterValue>
           </member>
         </Parameters>
-        <CreationTime>2026-12-03T17:02:14.02829Z</CreationTime>
+        <CreationTime>2026-12-16T09:56:38.745633Z</CreationTime>
         <RollbackConfiguration></RollbackConfiguration>
-        <StackStatus>CREATE_COMPLETE</StackStatus>
+        <StackStatus>CREATE_IN_PROGRESS</StackStatus>
+        <StackStatusReason>User Initiated</StackStatusReason>
         <DisableRollback>false</DisableRollback>
         <DeploymentConfig>
           <Mode>STANDARD</Mode>
           <DisableRollback>false</DisableRollback>
         </DeploymentConfig>
         <NotificationARNs></NotificationARNs>
-        <Outputs>
-          <member>
-            <OutputKey>QueueUrl</OutputKey>
-            <OutputValue>https://127.0.0.1:9297/000000000000/docs-demo-cfn-queue</OutputValue>
-          </member>
-        </Outputs>
         <Tags>
           <member>
             <Key>app</Key>
@@ -182,14 +177,14 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
         <LastOperations>
           <member>
             <OperationType>CREATE_STACK</OperationType>
-            <OperationId>565a7e80-9794-8874-be4b-ec6f4263401e</OperationId>
+            <OperationId>75aad78c-dfbd-aa67-5ce5-3a9695fd5fd4</OperationId>
           </member>
         </LastOperations>
       </member>
     </Stacks>
   </DescribeStacksResult>
   <ResponseMetadata>
-    <RequestId>b1b56e3f-8c8c-4dc8-93b7-586c0819c62b</RequestId>
+    <RequestId>8e3c1073-d0c1-45cb-b9de-1ee59b0d4aa0</RequestId>
   </ResponseMetadata>
 </DescribeStacksResponse>
 ```
@@ -202,9 +197,9 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackResources
 &Version=2010-05-15
@@ -216,28 +211,15 @@ Action=DescribeStackResources
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 923
-date: Thu, 03 Dec 2026 17:02:14 GMT
+content-length: 315
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <DescribeStackResourcesResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <DescribeStackResourcesResult>
-    <StackResources>
-      <member xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
-        <StackName>docs-demo</StackName>
-        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</StackId>
-        <LogicalResourceId>Queue</LogicalResourceId>
-        <PhysicalResourceId>https://127.0.0.1:9297/000000000000/docs-demo-cfn-queue</PhysicalResourceId>
-        <ResourceType>AWS::SQS::Queue</ResourceType>
-        <Timestamp>2026-12-03T17:02:14.27829Z</Timestamp>
-        <ResourceStatus>CREATE_COMPLETE</ResourceStatus>
-        <DriftInformation>
-          <StackResourceDriftStatus>NOT_CHECKED</StackResourceDriftStatus>
-        </DriftInformation>
-      </member>
-    </StackResources>
+    <StackResources></StackResources>
   </DescribeStackResourcesResult>
   <ResponseMetadata>
-    <RequestId>65894486-d511-43fe-8fa1-b495fb514541</RequestId>
+    <RequestId>123b2138-1b0f-4a26-9be2-7f912bf2a1bb</RequestId>
   </ResponseMetadata>
 </DescribeStackResourcesResponse>
 ```
@@ -252,9 +234,9 @@ Newest first.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackEvents
 &Version=2010-05-15
@@ -266,70 +248,70 @@ Action=DescribeStackEvents
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 5068
-date: Thu, 03 Dec 2026 17:02:14 GMT
+content-length: 3598
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <DescribeStackEventsResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <DescribeStackEventsResult>
     <StackEvents>
       <member xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
-        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</StackId>
-        <EventId>8af65ff1-303f-4e4e-e60c-dc3c32589ad3</EventId>
+        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/48bde82c-8509-5d27-e317-03ee6c81ceb6</StackId>
+        <EventId>f44d3f7f-4d7e-f654-bc0d-be23b591217b</EventId>
         <StackName>docs-demo</StackName>
-        <OperationId>565a7e80-9794-8874-be4b-ec6f4263401e</OperationId>
-        <LogicalResourceId>docs-demo</LogicalResourceId>
-        <PhysicalResourceId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</PhysicalResourceId>
-        <ResourceType>AWS::CloudFormation::Stack</ResourceType>
-        <Timestamp>2026-12-03T17:02:14.52829Z</Timestamp>
-        <ResourceStatus>CREATE_COMPLETE</ResourceStatus>
-        <ClientRequestToken>75abe333-39c1-d1bb-6129-1548389644e5</ClientRequestToken>
-      </member>
-      <member>
-        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</StackId>
-        <EventId>5daed206-41eb-6d16-3555-9b78f5c9760b</EventId>
-        <StackName>docs-demo</StackName>
-        <OperationId>565a7e80-9794-8874-be4b-ec6f4263401e</OperationId>
+        <OperationId>75aad78c-dfbd-aa67-5ce5-3a9695fd5fd4</OperationId>
         <LogicalResourceId>Queue</LogicalResourceId>
         <PhysicalResourceId>https://127.0.0.1:9297/000000000000/docs-demo-cfn-queue</PhysicalResourceId>
         <ResourceType>AWS::SQS::Queue</ResourceType>
-        <Timestamp>2026-12-03T17:02:14.27829Z</Timestamp>
-        <ResourceStatus>CREATE_COMPLETE</ResourceStatus>
-        <ResourceProperties>{&quot;QueueName&quot;:&quot;docs-demo-cfn-queue&quot;,&quot;VisibilityTimeout&quot;:60}</ResourceProperties>
-        <ClientRequestToken>75abe333-39c1-d1bb-6129-1548389644e5</ClientRequestToken>
-      </member>
-      <member>
-        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</StackId>
-        <EventId>480b4f59-6cae-bf55-63d8-11132cd0b2bf</EventId>
-        <StackName>docs-demo</StackName>
-        <OperationId>565a7e80-9794-8874-be4b-ec6f4263401e</OperationId>
-        <LogicalResourceId>Queue</LogicalResourceId>
-        <PhysicalResourceId>https://127.0.0.1:9297/000000000000/docs-demo-cfn-queue</PhysicalResourceId>
-        <ResourceType>AWS::SQS::Queue</ResourceType>
-        <Timestamp>2026-12-03T17:02:14.028293Z</Timestamp>
+        <Timestamp>2026-12-16T09:56:38.745636Z</Timestamp>
         <ResourceStatus>CREATE_IN_PROGRESS</ResourceStatus>
         <ResourceStatusReason>Eventual consistency check initiated</ResourceStatusReason>
         <ResourceProperties>{&quot;QueueName&quot;:&quot;docs-demo-cfn-queue&quot;,&quot;VisibilityTimeout&quot;:60}</ResourceProperties>
-        <ClientRequestToken>75abe333-39c1-d1bb-6129-1548389644e5</ClientRequestToken>
+        <ClientRequestToken>611150f7-5c07-8657-a426-4a5e890149aa</ClientRequestToken>
         <DetailedStatus>CONFIGURATION_COMPLETE</DetailedStatus>
       </member>
       <member>
-        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</StackId>
-        <EventId>a03b709a-2ff7-ddf5-020c-bae0789e0fab</EventId>
+        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/48bde82c-8509-5d27-e317-03ee6c81ceb6</StackId>
+        <EventId>4beb0d0c-9ff5-2704-48c1-d63dde0eeda8</EventId>
         <StackName>docs-demo</StackName>
-        <OperationId>565a7e80-9794-8874-be4b-ec6f4263401e</OperationId>
+        <OperationId>75aad78c-dfbd-aa67-5ce5-3a9695fd5fd4</OperationId>
         <LogicalResourceId>Queue</LogicalResourceId>
         <PhysicalResourceId>https://127.0.0.1:9297/000000000000/docs-demo-cfn-queue</PhysicalResourceId>
         <ResourceType>AWS::SQS::Queue</ResourceType>
-        <Timestamp>2026-12-03T17:02:14.028292Z</Timestamp>
+        <Timestamp>2026-12-16T09:56:38.745635Z</Timestamp>
         <ResourceStatus>CREATE_IN_PROGRESS</ResourceStatus>
         <ResourceStatusReason>Resource creation Initiated</ResourceStatusReason>
         <ResourceProperties>{&quot;QueueName&quot;:&quot;docs-demo-cfn-queue&quot;,&quot;VisibilityTimeout&quot;:60}</ResourceProperties>
-        <ClientRequestToken>75abe333-39c1-d1bb-6129-1548389644e5</ClientRequestToken>
+        <ClientRequestToken>611150f7-5c07-8657-a426-4a5e890149aa</ClientRequestToken>
       </member>
       <member>
-        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</StackId>
-        <EventId>f4e3d645-711a-6da4-8b23-d121671e1262</EventId>
-… (29 more lines)
+        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/48bde82c-8509-5d27-e317-03ee6c81ceb6</StackId>
+        <EventId>a887c8af-ac06-4f8c-bf8f-0c8377c248ae</EventId>
+        <StackName>docs-demo</StackName>
+        <OperationId>75aad78c-dfbd-aa67-5ce5-3a9695fd5fd4</OperationId>
+        <LogicalResourceId>Queue</LogicalResourceId>
+        <PhysicalResourceId></PhysicalResourceId>
+        <ResourceType>AWS::SQS::Queue</ResourceType>
+        <Timestamp>2026-12-16T09:56:38.745634Z</Timestamp>
+        <ResourceStatus>CREATE_IN_PROGRESS</ResourceStatus>
+        <ResourceProperties>{&quot;QueueName&quot;:&quot;docs-demo-cfn-queue&quot;,&quot;VisibilityTimeout&quot;:60}</ResourceProperties>
+        <ClientRequestToken>611150f7-5c07-8657-a426-4a5e890149aa</ClientRequestToken>
+      </member>
+      <member>
+        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/48bde82c-8509-5d27-e317-03ee6c81ceb6</StackId>
+        <EventId>4481b749-5ff4-e1d5-d3da-c93a268b1fe3</EventId>
+        <StackName>docs-demo</StackName>
+        <OperationId>75aad78c-dfbd-aa67-5ce5-3a9695fd5fd4</OperationId>
+        <LogicalResourceId>docs-demo</LogicalResourceId>
+        <PhysicalResourceId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/48bde82c-8509-5d27-e317-03ee6c81ceb6</PhysicalResourceId>
+        <ResourceType>AWS::CloudFormation::Stack</ResourceType>
+        <Timestamp>2026-12-16T09:56:38.745633Z</Timestamp>
+        <ResourceStatus>CREATE_IN_PROGRESS</ResourceStatus>
+        <ResourceStatusReason>User Initiated</ResourceStatusReason>
+        <ClientRequestToken>611150f7-5c07-8657-a426-4a5e890149aa</ClientRequestToken>
+      </member>
+    </StackEvents>
+  </DescribeStackEventsResult>
+… (4 more lines)
 ```
 
 ### 6. DeleteStack
@@ -342,9 +324,9 @@ Deletes the queue too.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteStack
 &Version=2010-05-15
@@ -357,12 +339,12 @@ Action=DeleteStack
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 238
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <DeleteStackResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <DeleteStackResult></DeleteStackResult>
   <ResponseMetadata>
-    <RequestId>6085b2fe-8e86-4ce0-90da-28c241d3a5e6</RequestId>
+    <RequestId>d2458740-83fb-4c48-a00b-cb3d6b56d64e</RequestId>
   </ResponseMetadata>
 </DeleteStackResponse>
 ```
@@ -371,7 +353,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 92 operations, 15 accepted the placeholder call, 1 answer `501 NotImplemented`, and the rest refused it with a modelled error.
+Of 92 operations, 16 accepted the placeholder call, 0 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.1285* answered `501` in 1.0.1031.
 
 ### ActivateOrganizationsAccess
 
@@ -381,9 +363,9 @@ Activate trusted access with Organizations.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ActivateOrganizationsAccess
 &Version=2010-05-15
@@ -392,9 +374,9 @@ Action=ActivateOrganizationsAccess
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a35b070d-9a53-4c85-bcf4-ed0819f581f4
+x-amzn-requestid: 0a6eafe4-d6e0-45ec-8d4e-ee31809f70c3
 content-length: 311
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -402,7 +384,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>You must have an organization setup before operating a SERVICE_MANAGED stack set</Message>
   </Error>
-  <RequestId>a35b070d-9a53-4c85-bcf4-ed0819f581f4</RequestId>
+  <RequestId>0a6eafe4-d6e0-45ec-8d4e-ee31809f70c3</RequestId>
 </ErrorResponse>
 ```
 
@@ -416,9 +398,9 @@ Activates a public third-party extension, such as a resource or module, to make 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ActivateType
 &Version=2010-05-15
@@ -427,9 +409,9 @@ Action=ActivateType
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a9e3e9a7-4139-4b53-b477-158387173652
+x-amzn-requestid: 904a11dc-dd64-4d35-8332-1b7f80cd616b
 content-length: 347
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -437,7 +419,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>Either PublicTypeArn, or both Type and TypeName, must be specified to identify the public extension to activate</Message>
   </Error>
-  <RequestId>a9e3e9a7-4139-4b53-b477-158387173652</RequestId>
+  <RequestId>904a11dc-dd64-4d35-8332-1b7f80cd616b</RequestId>
 </ErrorResponse>
 ```
 
@@ -451,9 +433,9 @@ Returns configuration data for the specified CloudFormation extensions, from the
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=BatchDescribeTypeConfigurations
 &Version=2010-05-15
@@ -462,9 +444,9 @@ Action=BatchDescribeTypeConfigurations
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3c0e8643-5ed2-4235-9525-0b766f6cf154
+x-amzn-requestid: 09afbf97-9626-4bd6-a1de-a38665959470
 content-length: 329
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -473,7 +455,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value null at &apos;typeConfigurationIdentifiers&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>3c0e8643-5ed2-4235-9525-0b766f6cf154</RequestId>
+  <RequestId>09afbf97-9626-4bd6-a1de-a38665959470</RequestId>
 </ErrorResponse>
 ```
 
@@ -487,9 +469,9 @@ Cancels an update on the specified stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CancelUpdateStack
 &Version=2010-05-15
@@ -499,9 +481,9 @@ Action=CancelUpdateStack
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c7ebc4c4-3be6-4768-92c8-0780d4a91965
+x-amzn-requestid: a1eb9ff9-291b-4863-bc32-f99a4d9b7dd3
 content-length: 260
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -509,7 +491,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack: example does not exist</Message>
   </Error>
-  <RequestId>c7ebc4c4-3be6-4768-92c8-0780d4a91965</RequestId>
+  <RequestId>a1eb9ff9-291b-4863-bc32-f99a4d9b7dd3</RequestId>
 </ErrorResponse>
 ```
 
@@ -523,9 +505,9 @@ Continues rolling back a stack from UPDATE_ROLLBACK_FAILED to UPDATE_ROLLBACK_CO
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ContinueUpdateRollback
 &Version=2010-05-15
@@ -535,9 +517,9 @@ Action=ContinueUpdateRollback
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3fab9c36-2630-4e54-b0f2-167e7d4f39fb
+x-amzn-requestid: c8e25a63-3551-4eba-9f59-e530e51f8553
 content-length: 260
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -545,7 +527,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack: example does not exist</Message>
   </Error>
-  <RequestId>3fab9c36-2630-4e54-b0f2-167e7d4f39fb</RequestId>
+  <RequestId>c8e25a63-3551-4eba-9f59-e530e51f8553</RequestId>
 </ErrorResponse>
 ```
 
@@ -559,9 +541,9 @@ Creates a list of changes that will be applied to a stack so that you can review
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateChangeSet
 &Version=2010-05-15
@@ -572,9 +554,9 @@ Action=CreateChangeSet
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 62656fcf-57c7-4cad-812c-2a10ace3f416
+x-amzn-requestid: 64a2cb2e-0b35-4c28-9a8e-1f3b89f34399
 content-length: 286
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -582,7 +564,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either Template URL or Template Body must be specified.</Message>
   </Error>
-  <RequestId>62656fcf-57c7-4cad-812c-2a10ace3f416</RequestId>
+  <RequestId>64a2cb2e-0b35-4c28-9a8e-1f3b89f34399</RequestId>
 </ErrorResponse>
 ```
 
@@ -596,9 +578,9 @@ Creates a template from existing resources that are not already managed with Clo
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateGeneratedTemplate
 &Version=2010-05-15
@@ -609,15 +591,15 @@ Action=CreateGeneratedTemplate
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 540
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <CreateGeneratedTemplateResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <CreateGeneratedTemplateResult>
-    <GeneratedTemplateId>arn:aws:cloudformation:us-east-1:000000000000:generatedtemplate/03e1515d-9aa0-e347-bd26-a8e4c165162a</GeneratedTemplateId>
-    <Arn>arn:aws:cloudformation:us-east-1:000000000000:generatedtemplate/03e1515d-9aa0-e347-bd26-a8e4c165162a</Arn>
+    <GeneratedTemplateId>arn:aws:cloudformation:us-east-1:000000000000:generatedtemplate/3921e962-5dac-eb53-d60f-9fe4891de969</GeneratedTemplateId>
+    <Arn>arn:aws:cloudformation:us-east-1:000000000000:generatedtemplate/3921e962-5dac-eb53-d60f-9fe4891de969</Arn>
   </CreateGeneratedTemplateResult>
   <ResponseMetadata>
-    <RequestId>f07c01f1-1610-4661-a6a4-24e9faecb0ad</RequestId>
+    <RequestId>60277928-3784-4d25-a832-38f5c4bdee30</RequestId>
   </ResponseMetadata>
 </CreateGeneratedTemplateResponse>
 ```
@@ -632,9 +614,9 @@ Creates a stack as specified in the template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateStack
 &Version=2010-05-15
@@ -644,9 +626,9 @@ Action=CreateStack
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e49ad5bb-01de-43d5-9448-7beee4af21a4
+x-amzn-requestid: 77ad8eb5-472a-448f-8194-c07eb5eef3eb
 content-length: 283
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -654,7 +636,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either TemplateBody or TemplateURL must be specified</Message>
   </Error>
-  <RequestId>e49ad5bb-01de-43d5-9448-7beee4af21a4</RequestId>
+  <RequestId>77ad8eb5-472a-448f-8194-c07eb5eef3eb</RequestId>
 </ErrorResponse>
 ```
 
@@ -668,9 +650,9 @@ Creates stack instances for the specified accounts, within the specified Amazon 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 92
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateStackInstances
 &Version=2010-05-15
@@ -681,9 +663,9 @@ Action=CreateStackInstances
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: fc9aee8d-5b7e-404c-9124-021fd078fb7f
+x-amzn-requestid: cfd8a4e2-e684-40db-8bcc-34dd5101b118
 content-length: 307
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -691,7 +673,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>You must specify at least one value for either Accounts or DeploymentTargets</Message>
   </Error>
-  <RequestId>fc9aee8d-5b7e-404c-9124-021fd078fb7f</RequestId>
+  <RequestId>cfd8a4e2-e684-40db-8bcc-34dd5101b118</RequestId>
 </ErrorResponse>
 ```
 
@@ -705,9 +687,9 @@ Creates a refactor across multiple stacks, with the list of stacks and resources
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateStackRefactor
 &Version=2010-05-15
@@ -716,9 +698,9 @@ Action=CreateStackRefactor
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e44e0729-e594-4228-96c9-0aed889bab1b
+x-amzn-requestid: e370b657-c454-4cd1-bbe5-7480b6e39a7f
 content-length: 317
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -727,7 +709,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value null at &apos;stackDefinitions&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>e44e0729-e594-4228-96c9-0aed889bab1b</RequestId>
+  <RequestId>e370b657-c454-4cd1-bbe5-7480b6e39a7f</RequestId>
 </ErrorResponse>
 ```
 
@@ -741,9 +723,9 @@ Creates a StackSet.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateStackSet
 &Version=2010-05-15
@@ -753,9 +735,9 @@ Action=CreateStackSet
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 050fb587-9bdb-4791-8587-6886d89714b6
+x-amzn-requestid: 4fbbd932-d8d8-41de-9cb6-5696a78a763d
 content-length: 283
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -763,7 +745,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either TemplateBody or TemplateURL must be specified</Message>
   </Error>
-  <RequestId>050fb587-9bdb-4791-8587-6886d89714b6</RequestId>
+  <RequestId>4fbbd932-d8d8-41de-9cb6-5696a78a763d</RequestId>
 </ErrorResponse>
 ```
 
@@ -777,9 +759,9 @@ Deactivates trusted access with Organizations.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeactivateOrganizationsAccess
 &Version=2010-05-15
@@ -788,9 +770,9 @@ Action=DeactivateOrganizationsAccess
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1ee3686a-078d-4812-a8b9-098fb9fe0b0f
+x-amzn-requestid: 565136ec-b516-4a80-8631-6affc66a2c0c
 content-length: 311
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -798,7 +780,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>You must have an organization setup before operating a SERVICE_MANAGED stack set</Message>
   </Error>
-  <RequestId>1ee3686a-078d-4812-a8b9-098fb9fe0b0f</RequestId>
+  <RequestId>565136ec-b516-4a80-8631-6affc66a2c0c</RequestId>
 </ErrorResponse>
 ```
 
@@ -812,9 +794,9 @@ Deactivates a public third-party extension, such as a resource or module, or a C
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeactivateType
 &Version=2010-05-15
@@ -823,9 +805,9 @@ Action=DeactivateType
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: be94617a-1531-4dd4-885a-31129fcb59f6
+x-amzn-requestid: dc1a03e3-da06-4f76-ae74-feb35f54cbe6
 content-length: 317
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -833,7 +815,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>Either Arn, or both Type and TypeName, must be specified to identify an extension</Message>
   </Error>
-  <RequestId>be94617a-1531-4dd4-885a-31129fcb59f6</RequestId>
+  <RequestId>dc1a03e3-da06-4f76-ae74-feb35f54cbe6</RequestId>
 </ErrorResponse>
 ```
 
@@ -847,9 +829,9 @@ Deletes the specified change set.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteChangeSet
 &Version=2010-05-15
@@ -859,9 +841,9 @@ Action=DeleteChangeSet
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 12abc69e-c043-4754-8e8c-931159ee1311
+x-amzn-requestid: 84b453a3-00dd-4dd7-af90-74988365a7b7
 content-length: 313
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -869,7 +851,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>StackName must be specified if ChangeSetName is not specified as an ARN: [example]</Message>
   </Error>
-  <RequestId>12abc69e-c043-4754-8e8c-931159ee1311</RequestId>
+  <RequestId>84b453a3-00dd-4dd7-af90-74988365a7b7</RequestId>
 </ErrorResponse>
 ```
 
@@ -883,9 +865,9 @@ Deleted a generated template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteGeneratedTemplate
 &Version=2010-05-15
@@ -896,12 +878,12 @@ Action=DeleteGeneratedTemplate
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 286
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <DeleteGeneratedTemplateResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <DeleteGeneratedTemplateResult></DeleteGeneratedTemplateResult>
   <ResponseMetadata>
-    <RequestId>2ff05353-e8cc-4c1d-a299-faab7a144e07</RequestId>
+    <RequestId>08421f73-7632-4c32-98ac-616f37deaf83</RequestId>
   </ResponseMetadata>
 </DeleteGeneratedTemplateResponse>
 ```
@@ -916,9 +898,9 @@ Deletes a specified stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteStack
 &Version=2010-05-15
@@ -929,12 +911,12 @@ Action=DeleteStack
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 238
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <DeleteStackResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <DeleteStackResult></DeleteStackResult>
   <ResponseMetadata>
-    <RequestId>85eed938-3939-40b2-9b42-7890145c9f13</RequestId>
+    <RequestId>5efec08f-67cd-448f-ac71-5186681607ad</RequestId>
   </ResponseMetadata>
 </DeleteStackResponse>
 ```
@@ -949,9 +931,9 @@ Deletes stack instances for the specified accounts, in the specified Amazon Web 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 111
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteStackInstances
 &Version=2010-05-15
@@ -963,9 +945,9 @@ Action=DeleteStackInstances
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 9d4786e4-d506-4f5b-8b84-b84434449ac0
+x-amzn-requestid: d8416df1-2f67-4c63-aff4-7980e11659cf
 content-length: 307
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -973,7 +955,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>You must specify at least one value for either Accounts or DeploymentTargets</Message>
   </Error>
-  <RequestId>9d4786e4-d506-4f5b-8b84-b84434449ac0</RequestId>
+  <RequestId>d8416df1-2f67-4c63-aff4-7980e11659cf</RequestId>
 </ErrorResponse>
 ```
 
@@ -987,9 +969,9 @@ Deletes a StackSet.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteStackSet
 &Version=2010-05-15
@@ -1000,12 +982,12 @@ Action=DeleteStackSet
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 250
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <DeleteStackSetResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <DeleteStackSetResult></DeleteStackSetResult>
   <ResponseMetadata>
-    <RequestId>1292279e-9d71-475e-9e7c-81a56b6f811d</RequestId>
+    <RequestId>e9b894c4-207c-4ac2-9b0d-380a90e89398</RequestId>
   </ResponseMetadata>
 </DeleteStackSetResponse>
 ```
@@ -1020,9 +1002,9 @@ Marks an extension or extension version as DEPRECATED in the CloudFormation regi
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeregisterType
 &Version=2010-05-15
@@ -1031,9 +1013,9 @@ Action=DeregisterType
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d0f34c56-c4dc-497c-9b03-848baf16ca71
+x-amzn-requestid: 280f8ebe-d515-47a7-85d3-e9f96276bd35
 content-length: 317
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1041,7 +1023,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>Either Arn, or both Type and TypeName, must be specified to identify an extension</Message>
   </Error>
-  <RequestId>d0f34c56-c4dc-497c-9b03-848baf16ca71</RequestId>
+  <RequestId>280f8ebe-d515-47a7-85d3-e9f96276bd35</RequestId>
 </ErrorResponse>
 ```
 
@@ -1055,9 +1037,9 @@ Retrieves your account's CloudFormation limits, such as the maximum number of st
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAccountLimits
 &Version=2010-05-15
@@ -1067,7 +1049,7 @@ Action=DescribeAccountLimits
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 566
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <DescribeAccountLimitsResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <DescribeAccountLimitsResult>
@@ -1087,7 +1069,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     </AccountLimits>
   </DescribeAccountLimitsResult>
   <ResponseMetadata>
-    <RequestId>0e38dec2-d649-41ab-a1c8-b190d6bf974b</RequestId>
+    <RequestId>c49dc8ec-87af-4aaf-aa2c-94f9a1a0e091</RequestId>
   </ResponseMetadata>
 … (1 more lines)
 ```
@@ -1102,9 +1084,9 @@ Returns the inputs for the change set and a list of changes that CloudFormation 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeChangeSet
 &Version=2010-05-15
@@ -1114,9 +1096,9 @@ Action=DescribeChangeSet
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 725370fc-3e0d-4dd7-9bce-3edf7824319e
+x-amzn-requestid: 9c68c1e8-e7b5-4116-b8de-68c35f5ad29f
 content-length: 313
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1124,7 +1106,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>StackName must be specified if ChangeSetName is not specified as an ARN: [example]</Message>
   </Error>
-  <RequestId>725370fc-3e0d-4dd7-9bce-3edf7824319e</RequestId>
+  <RequestId>9c68c1e8-e7b5-4116-b8de-68c35f5ad29f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1138,9 +1120,9 @@ Returns Hook-related information for the change set and a list of changes that C
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeChangeSetHooks
 &Version=2010-05-15
@@ -1150,9 +1132,9 @@ Action=DescribeChangeSetHooks
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 91b40736-8a2e-4b8b-8724-b12f8b8b4296
+x-amzn-requestid: 6e250dde-d094-4203-ab02-051ed16eae2c
 content-length: 313
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1160,7 +1142,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>StackName must be specified if ChangeSetName is not specified as an ARN: [example]</Message>
   </Error>
-  <RequestId>91b40736-8a2e-4b8b-8724-b12f8b8b4296</RequestId>
+  <RequestId>6e250dde-d094-4203-ab02-051ed16eae2c</RequestId>
 </ErrorResponse>
 ```
 
@@ -1174,9 +1156,9 @@ Returns CloudFormation events based on flexible query criteria.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEvents
 &Version=2010-05-15
@@ -1185,9 +1167,9 @@ Action=DescribeEvents
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e7234b4a-5537-45a1-b3c5-36112640b158
+x-amzn-requestid: 111a3487-10d0-4c76-9fda-31c4ddf0849b
 content-length: 296
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1195,7 +1177,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>One of ChangeSetName, OperationId or StackName must be specified.</Message>
   </Error>
-  <RequestId>e7234b4a-5537-45a1-b3c5-36112640b158</RequestId>
+  <RequestId>111a3487-10d0-4c76-9fda-31c4ddf0849b</RequestId>
 </ErrorResponse>
 ```
 
@@ -1209,9 +1191,9 @@ Describes a generated template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeGeneratedTemplate
 &Version=2010-05-15
@@ -1221,17 +1203,17 @@ Action=DescribeGeneratedTemplate
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: a3bfa509-fd82-42d8-98a3-f5d0935dd8e4
+x-amzn-requestid: af71f5ad-8718-4058-a271-fb1fbccc1e7e
 content-length: 456
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
     <Type>Sender</Type>
     <Code>GeneratedTemplateNotFound</Code>
-    <Message>Template with arn example does not exist (Service: CfnTemplateGenerationServiceLambda; Status Code: 400; Error Code: GeneratedTemplateNotFoundException; Request ID: a3bfa509-fd82-42d8-98a3-f5d0935dd8e4; Proxy: null)</Message>
+    <Message>Template with arn example does not exist (Service: CfnTemplateGenerationServiceLambda; Status Code: 400; Error Code: GeneratedTemplateNotFoundException; Request ID: af71f5ad-8718-4058-a271-fb1fbccc1e7e; Proxy: null)</Message>
   </Error>
-  <RequestId>a3bfa509-fd82-42d8-98a3-f5d0935dd8e4</RequestId>
+  <RequestId>af71f5ad-8718-4058-a271-fb1fbccc1e7e</RequestId>
 </ErrorResponse>
 ```
 
@@ -1245,9 +1227,9 @@ Retrieves information about the account's OrganizationAccess status.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeOrganizationsAccess
 &Version=2010-05-15
@@ -1256,9 +1238,9 @@ Action=DescribeOrganizationsAccess
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 71cbbf35-2b43-4674-8b20-03e45acb09bb
+x-amzn-requestid: 569dcefc-8b25-4c90-8ec3-4ebcb2ea7dee
 content-length: 311
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1266,7 +1248,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>You must have an organization setup before operating a SERVICE_MANAGED stack set</Message>
   </Error>
-  <RequestId>71cbbf35-2b43-4674-8b20-03e45acb09bb</RequestId>
+  <RequestId>569dcefc-8b25-4c90-8ec3-4ebcb2ea7dee</RequestId>
 </ErrorResponse>
 ```
 
@@ -1280,9 +1262,9 @@ Returns information about a CloudFormation extension publisher.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribePublisher
 &Version=2010-05-15
@@ -1291,9 +1273,9 @@ Action=DescribePublisher
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ab747e21-b176-4075-b4bc-cc48072e3791
+x-amzn-requestid: 854814f9-0590-448e-a343-fbf1892b00ca
 content-length: 373
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1301,7 +1283,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>The account [000000000000] is not registered as a publisher, if you want to describe a specific publisher, please specify the publisherID</Message>
   </Error>
-  <RequestId>ab747e21-b176-4075-b4bc-cc48072e3791</RequestId>
+  <RequestId>854814f9-0590-448e-a343-fbf1892b00ca</RequestId>
 </ErrorResponse>
 ```
 
@@ -1315,9 +1297,9 @@ Describes details of a resource scan.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeResourceScan
 &Version=2010-05-15
@@ -1327,9 +1309,9 @@ Action=DescribeResourceScan
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e3576362-a6c8-4cec-9d3c-47ffdf139362
+x-amzn-requestid: 4ad94cd2-6cb9-4c3f-8b75-88efe32727b9
 content-length: 468
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1337,7 +1319,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;resourceScanId&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: arn:[a-z0-9-]+:cloudformation:[a-z0-9-]+:[0-9]{12}:resourceScan/[a-z0-9-]+</Message>
   </Error>
-  <RequestId>e3576362-a6c8-4cec-9d3c-47ffdf139362</RequestId>
+  <RequestId>4ad94cd2-6cb9-4c3f-8b75-88efe32727b9</RequestId>
 </ErrorResponse>
 ```
 
@@ -1351,9 +1333,9 @@ Returns information about a stack drift detection operation.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 89
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackDriftDetectionStatus
 &Version=2010-05-15
@@ -1363,9 +1345,9 @@ Action=DescribeStackDriftDetectionStatus
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2e268d22-9dfd-4a1a-b081-84314eed456c
+x-amzn-requestid: 98c6cb13-a5ba-448a-a5b2-5bad53ef32ef
 content-length: 284
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1373,7 +1355,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack drift detection result [example] does not exist</Message>
   </Error>
-  <RequestId>2e268d22-9dfd-4a1a-b081-84314eed456c</RequestId>
+  <RequestId>98c6cb13-a5ba-448a-a5b2-5bad53ef32ef</RequestId>
 </ErrorResponse>
 ```
 
@@ -1387,9 +1369,9 @@ Returns all stack related events for a specified stack in reverse chronological 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackEvents
 &Version=2010-05-15
@@ -1399,9 +1381,9 @@ Action=DescribeStackEvents
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 66fcfd02-4dde-44cd-b96f-a1571e5bac97
+x-amzn-requestid: a69838f7-758b-4768-a587-ea58793dc85c
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1409,7 +1391,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack [example] does not exist</Message>
   </Error>
-  <RequestId>66fcfd02-4dde-44cd-b96f-a1571e5bac97</RequestId>
+  <RequestId>a69838f7-758b-4768-a587-ea58793dc85c</RequestId>
 </ErrorResponse>
 ```
 
@@ -1423,9 +1405,9 @@ Returns the stack instance that's associated with the specified StackSet, Amazon
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 125
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackInstance
 &Version=2010-05-15
@@ -1437,18 +1419,18 @@ Action=DescribeStackInstance
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6fa2b6bb-8d88-4250-b74e-03df99367b29
-content-length: 372
-date: Thu, 03 Dec 2026 17:02:14 GMT
+x-amzn-requestid: 5084b1f7-729e-4fe2-b3b9-b934c602de3a
+content-length: 370
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>ValidationError</Code>
-    <Message>1 validation error detected: Value &apos;example&apos; at &apos;stackInstanceAccount&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: ^[0-9]{12}$</Message>
+    <Message>1 validation error detected: Value &apos;example&apos; at &apos;stackInstanceAccount&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: [0-9]{12}</Message>
   </Error>
-  <RequestId>6fa2b6bb-8d88-4250-b74e-03df99367b29</RequestId>
+  <RequestId>5084b1f7-729e-4fe2-b3b9-b934c602de3a</RequestId>
 </ErrorResponse>
 ```
 
@@ -1462,9 +1444,9 @@ Describes the stack refactor status.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackRefactor
 &Version=2010-05-15
@@ -1474,9 +1456,9 @@ Action=DescribeStackRefactor
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 0eb27f22-4fa8-4b24-86f5-86fba390b0fd
+x-amzn-requestid: 2ac798cd-afa2-4362-a70f-179d282cb511
 content-length: 285
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1484,7 +1466,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>StackRefactorNotFoundException</Code>
     <Message>Stack refactor [example] does not exist</Message>
   </Error>
-  <RequestId>0eb27f22-4fa8-4b24-86f5-86fba390b0fd</RequestId>
+  <RequestId>2ac798cd-afa2-4362-a70f-179d282cb511</RequestId>
 </ErrorResponse>
 ```
 
@@ -1498,9 +1480,9 @@ Returns a description of the specified resource in the specified stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackResource
 &Version=2010-05-15
@@ -1511,9 +1493,9 @@ Action=DescribeStackResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b4aaa05f-f5c1-493a-a794-f75fed6452f2
+x-amzn-requestid: 497fbdee-7199-4cbc-9fec-2960b72f7134
 content-length: 271
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1521,7 +1503,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack &apos;example&apos; does not exist</Message>
   </Error>
-  <RequestId>b4aaa05f-f5c1-493a-a794-f75fed6452f2</RequestId>
+  <RequestId>497fbdee-7199-4cbc-9fec-2960b72f7134</RequestId>
 </ErrorResponse>
 ```
 
@@ -1535,9 +1517,9 @@ Returns drift information for the resources that have been checked for drift in 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackResourceDrifts
 &Version=2010-05-15
@@ -1547,9 +1529,9 @@ Action=DescribeStackResourceDrifts
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d99cdebc-9ca5-44a6-93f6-59050ca6fa8c
+x-amzn-requestid: 8107ba5f-87e5-43c5-958b-b1f970355c30
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1557,7 +1539,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack [example] does not exist</Message>
   </Error>
-  <RequestId>d99cdebc-9ca5-44a6-93f6-59050ca6fa8c</RequestId>
+  <RequestId>8107ba5f-87e5-43c5-958b-b1f970355c30</RequestId>
 </ErrorResponse>
 ```
 
@@ -1571,9 +1553,9 @@ Returns Amazon Web Services resource descriptions for running and deleted stacks
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackResources
 &Version=2010-05-15
@@ -1582,9 +1564,9 @@ Action=DescribeStackResources
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 57e411d7-56ec-4f3d-85ef-e21ee5a49f4a
+x-amzn-requestid: 097cac40-877d-49e7-a99a-6c31baf129c3
 content-length: 288
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1592,7 +1574,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either StackName or PhysicalResourceId must be specified.</Message>
   </Error>
-  <RequestId>57e411d7-56ec-4f3d-85ef-e21ee5a49f4a</RequestId>
+  <RequestId>097cac40-877d-49e7-a99a-6c31baf129c3</RequestId>
 </ErrorResponse>
 ```
 
@@ -1606,9 +1588,9 @@ Returns the description of the specified StackSet.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackSet
 &Version=2010-05-15
@@ -1618,9 +1600,9 @@ Action=DescribeStackSet
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 3dfc4f43-0544-4478-ab98-48fb911abee3
+x-amzn-requestid: 191abad9-4776-46b9-b657-0005a55a8179
 content-length: 267
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1628,7 +1610,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>StackSetNotFoundException</Code>
     <Message>StackSet example not found</Message>
   </Error>
-  <RequestId>3dfc4f43-0544-4478-ab98-48fb911abee3</RequestId>
+  <RequestId>191abad9-4776-46b9-b657-0005a55a8179</RequestId>
 </ErrorResponse>
 ```
 
@@ -1642,9 +1624,9 @@ Returns the description of the specified StackSet operation.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 92
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStackSetOperation
 &Version=2010-05-15
@@ -1655,9 +1637,9 @@ Action=DescribeStackSetOperation
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 6eada997-a979-4c76-85fc-6507c51c76d7
+x-amzn-requestid: 5d140d37-192f-4c96-b3f4-d2a603d7d119
 content-length: 267
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1665,7 +1647,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>StackSetNotFoundException</Code>
     <Message>StackSet example not found</Message>
   </Error>
-  <RequestId>6eada997-a979-4c76-85fc-6507c51c76d7</RequestId>
+  <RequestId>5d140d37-192f-4c96-b3f4-d2a603d7d119</RequestId>
 </ErrorResponse>
 ```
 
@@ -1679,9 +1661,9 @@ Returns the description for the specified stack; if no stack name was specified,
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeStacks
 &Version=2010-05-15
@@ -1690,30 +1672,17 @@ Action=DescribeStacks
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1573
-date: Thu, 03 Dec 2026 17:02:14 GMT
+content-length: 267
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <DescribeStacksResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <DescribeStacksResult>
-    <Stacks>
-      <member xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
-        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</StackId>
-        <StackName>docs-demo</StackName>
-        <Description>docs demo: one SQS queue</Description>
-        <Parameters>
-          <member>
-            <ParameterKey>QueueName</ParameterKey>
-            <ParameterValue>docs-demo-cfn-queue</ParameterValue>
-          </member>
-        </Parameters>
-        <CreationTime>2026-12-03T17:02:14.02829Z</CreationTime>
-        <RollbackConfiguration></RollbackConfiguration>
-        <StackStatus>DELETE_IN_PROGRESS</StackStatus>
-        <StackStatusReason>User Initiated</StackStatusReason>
-        <DisableRollback>false</DisableRollback>
-        <DeploymentConfig>
-          <Mode>STANDARD</Mode>
-… (32 more lines)
+    <Stacks></Stacks>
+  </DescribeStacksResult>
+  <ResponseMetadata>
+    <RequestId>22c6242c-0684-451a-8f73-eb4bcbc62b44</RequestId>
+  </ResponseMetadata>
+</DescribeStacksResponse>
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1726,9 +1695,9 @@ Returns detailed information about an extension from the CloudFormation registry
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeType
 &Version=2010-05-15
@@ -1737,9 +1706,9 @@ Action=DescribeType
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 56081612-3472-4fb5-acc4-a4b312e1b0c2
+x-amzn-requestid: b3ae5c29-d5d0-4dc4-b9fa-5ed4e27141a2
 content-length: 317
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1747,7 +1716,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>Either Arn, or both Type and TypeName, must be specified to identify an extension</Message>
   </Error>
-  <RequestId>56081612-3472-4fb5-acc4-a4b312e1b0c2</RequestId>
+  <RequestId>b3ae5c29-d5d0-4dc4-b9fa-5ed4e27141a2</RequestId>
 </ErrorResponse>
 ```
 
@@ -1761,9 +1730,9 @@ Returns information about an extension's registration, including its current sta
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeTypeRegistration
 &Version=2010-05-15
@@ -1773,9 +1742,9 @@ Action=DescribeTypeRegistration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a7835252-96eb-42d5-bcd1-37f979452eaf
+x-amzn-requestid: 6449d74b-bacc-48e4-b581-48bd5972fd7c
 content-length: 251
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1783,7 +1752,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>UUID is invalid</Message>
   </Error>
-  <RequestId>a7835252-96eb-42d5-bcd1-37f979452eaf</RequestId>
+  <RequestId>6449d74b-bacc-48e4-b581-48bd5972fd7c</RequestId>
 </ErrorResponse>
 ```
 
@@ -1797,9 +1766,9 @@ Detects whether a stack's actual configuration differs, or has drifted, from its
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetectStackDrift
 &Version=2010-05-15
@@ -1809,9 +1778,9 @@ Action=DetectStackDrift
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: bc5754a5-35b1-4472-8e25-d1aab91d81d1
+x-amzn-requestid: 0392df19-7897-4e28-8185-d9362e281c74
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1819,7 +1788,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack [example] does not exist</Message>
   </Error>
-  <RequestId>bc5754a5-35b1-4472-8e25-d1aab91d81d1</RequestId>
+  <RequestId>0392df19-7897-4e28-8185-d9362e281c74</RequestId>
 </ErrorResponse>
 ```
 
@@ -1833,9 +1802,9 @@ Returns information about whether a resource's actual configuration differs, or 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetectStackResourceDrift
 &Version=2010-05-15
@@ -1846,9 +1815,9 @@ Action=DetectStackResourceDrift
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0c4f5251-c10d-4639-9842-d1555d6aad4c
+x-amzn-requestid: d32c362d-51e2-40f6-9ef4-24a6f2ab4bee
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1856,7 +1825,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack [example] does not exist</Message>
   </Error>
-  <RequestId>0c4f5251-c10d-4639-9842-d1555d6aad4c</RequestId>
+  <RequestId>d32c362d-51e2-40f6-9ef4-24a6f2ab4bee</RequestId>
 </ErrorResponse>
 ```
 
@@ -1870,9 +1839,9 @@ Detect drift on a StackSet.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetectStackSetDrift
 &Version=2010-05-15
@@ -1882,9 +1851,9 @@ Action=DetectStackSetDrift
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 64fde56d-b5af-4caa-8c50-d3fdef59912b
+x-amzn-requestid: 2bd665c0-9fed-4fdb-bca5-a9bd758db1a3
 content-length: 267
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1892,7 +1861,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>StackSetNotFoundException</Code>
     <Message>StackSet example not found</Message>
   </Error>
-  <RequestId>64fde56d-b5af-4caa-8c50-d3fdef59912b</RequestId>
+  <RequestId>2bd665c0-9fed-4fdb-bca5-a9bd758db1a3</RequestId>
 </ErrorResponse>
 ```
 
@@ -1906,9 +1875,9 @@ Returns the estimated monthly cost of a template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=EstimateTemplateCost
 &Version=2010-05-15
@@ -1917,9 +1886,9 @@ Action=EstimateTemplateCost
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d59f15ac-8744-439b-9948-7c04420fd88a
+x-amzn-requestid: 3bf14065-a194-4c1d-9d4e-9306ce06dcf9
 content-length: 283
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1927,7 +1896,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either TemplateBody or TemplateURL must be specified</Message>
   </Error>
-  <RequestId>d59f15ac-8744-439b-9948-7c04420fd88a</RequestId>
+  <RequestId>3bf14065-a194-4c1d-9d4e-9306ce06dcf9</RequestId>
 </ErrorResponse>
 ```
 
@@ -1941,9 +1910,9 @@ Updates a stack using the input information that was provided when the specified
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ExecuteChangeSet
 &Version=2010-05-15
@@ -1953,9 +1922,9 @@ Action=ExecuteChangeSet
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4bfc4ee4-a22e-4cc5-90c8-c5cda5a4104c
+x-amzn-requestid: 4726fc8c-e345-48b3-b1c6-e39075753022
 content-length: 313
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1963,7 +1932,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>StackName must be specified if ChangeSetName is not specified as an ARN: [example]</Message>
   </Error>
-  <RequestId>4bfc4ee4-a22e-4cc5-90c8-c5cda5a4104c</RequestId>
+  <RequestId>4726fc8c-e345-48b3-b1c6-e39075753022</RequestId>
 </ErrorResponse>
 ```
 
@@ -1977,9 +1946,9 @@ Executes the stack refactor operation.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ExecuteStackRefactor
 &Version=2010-05-15
@@ -1989,9 +1958,9 @@ Action=ExecuteStackRefactor
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8b53733b-c391-49cc-bfed-02f7d61769f4
+x-amzn-requestid: 34676d54-665d-4726-889b-0ac5f2e1d2f5
 content-length: 270
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -1999,7 +1968,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack refactor [example] does not exist</Message>
   </Error>
-  <RequestId>8b53733b-c391-49cc-bfed-02f7d61769f4</RequestId>
+  <RequestId>34676d54-665d-4726-889b-0ac5f2e1d2f5</RequestId>
 </ErrorResponse>
 ```
 
@@ -2013,9 +1982,9 @@ Retrieves a generated template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetGeneratedTemplate
 &Version=2010-05-15
@@ -2025,17 +1994,17 @@ Action=GetGeneratedTemplate
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 4afb5f09-08c9-4db4-baa8-c54e5cfb5235
+x-amzn-requestid: 0e195506-d4f6-4261-a744-acce11a28b10
 content-length: 456
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
     <Type>Sender</Type>
     <Code>GeneratedTemplateNotFound</Code>
-    <Message>Template with arn example does not exist (Service: CfnTemplateGenerationServiceLambda; Status Code: 400; Error Code: GeneratedTemplateNotFoundException; Request ID: 4afb5f09-08c9-4db4-baa8-c54e5cfb5235; Proxy: null)</Message>
+    <Message>Template with arn example does not exist (Service: CfnTemplateGenerationServiceLambda; Status Code: 400; Error Code: GeneratedTemplateNotFoundException; Request ID: 0e195506-d4f6-4261-a744-acce11a28b10; Proxy: null)</Message>
   </Error>
-  <RequestId>4afb5f09-08c9-4db4-baa8-c54e5cfb5235</RequestId>
+  <RequestId>0e195506-d4f6-4261-a744-acce11a28b10</RequestId>
 </ErrorResponse>
 ```
 
@@ -2049,9 +2018,9 @@ Retrieves detailed information and remediation guidance for a Hook invocation re
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 39
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetHookResult
 &Version=2010-05-15
@@ -2060,9 +2029,9 @@ Action=GetHookResult
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 849844f1-2e1c-4b2d-b8b2-b2649183d3b5
+x-amzn-requestid: 4a256901-fb9d-480e-bfb6-79e50880cab5
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2070,7 +2039,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>HookResultId must be specified</Message>
   </Error>
-  <RequestId>849844f1-2e1c-4b2d-b8b2-b2649183d3b5</RequestId>
+  <RequestId>4a256901-fb9d-480e-bfb6-79e50880cab5</RequestId>
 </ErrorResponse>
 ```
 
@@ -2084,9 +2053,9 @@ Returns the stack policy for a specified stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetStackPolicy
 &Version=2010-05-15
@@ -2096,9 +2065,9 @@ Action=GetStackPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c6fa4ed8-9e05-425f-b79f-18cd33446d07
+x-amzn-requestid: aea8cefb-ae72-48a1-bc3d-a049f1e20f1e
 content-length: 260
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2106,7 +2075,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack: example does not exist</Message>
   </Error>
-  <RequestId>c6fa4ed8-9e05-425f-b79f-18cd33446d07</RequestId>
+  <RequestId>aea8cefb-ae72-48a1-bc3d-a049f1e20f1e</RequestId>
 </ErrorResponse>
 ```
 
@@ -2120,9 +2089,9 @@ Returns the template body for a specified stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetTemplate
 &Version=2010-05-15
@@ -2131,9 +2100,9 @@ Action=GetTemplate
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 02295b9a-096e-42c7-84ab-40a21cb67221
+x-amzn-requestid: 6eb67bb5-bc97-4967-b719-c4eccdc8fdc6
 content-length: 282
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2141,7 +2110,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either StackName or ChangeSetName must be specified</Message>
   </Error>
-  <RequestId>02295b9a-096e-42c7-84ab-40a21cb67221</RequestId>
+  <RequestId>6eb67bb5-bc97-4967-b719-c4eccdc8fdc6</RequestId>
 </ErrorResponse>
 ```
 
@@ -2155,9 +2124,9 @@ Returns information about a new or existing template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetTemplateSummary
 &Version=2010-05-15
@@ -2166,9 +2135,9 @@ Action=GetTemplateSummary
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 88d1976f-5c00-4746-9f06-9ad7860c41e5
+x-amzn-requestid: d26054e9-1048-4c76-b867-86c3c9fbc751
 content-length: 304
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2176,7 +2145,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Exactly one of Template URL, Template Body, Stack Name must be specified.</Message>
   </Error>
-  <RequestId>88d1976f-5c00-4746-9f06-9ad7860c41e5</RequestId>
+  <RequestId>d26054e9-1048-4c76-b867-86c3c9fbc751</RequestId>
 </ErrorResponse>
 ```
 
@@ -2190,9 +2159,9 @@ Import existing stacks into a new StackSets.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ImportStacksToStackSet
 &Version=2010-05-15
@@ -2202,9 +2171,9 @@ Action=ImportStacksToStackSet
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0d74e832-d089-4cc6-8516-c71376653cfe
+x-amzn-requestid: c8d69bda-02f6-49ef-90dc-781e61a8fcdc
 content-length: 279
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2212,7 +2181,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either StackIds or StackIdsUrl must be specified</Message>
   </Error>
-  <RequestId>0d74e832-d089-4cc6-8516-c71376653cfe</RequestId>
+  <RequestId>c8d69bda-02f6-49ef-90dc-781e61a8fcdc</RequestId>
 </ErrorResponse>
 ```
 
@@ -2226,9 +2195,9 @@ Returns the ID and status of each active change set for a stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListChangeSets
 &Version=2010-05-15
@@ -2238,9 +2207,9 @@ Action=ListChangeSets
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6fdf9898-5030-4eb3-b541-b80c0cc1033e
+x-amzn-requestid: 4277bfc6-02ab-413a-a385-b738c63627a2
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2248,7 +2217,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack [example] does not exist</Message>
   </Error>
-  <RequestId>6fdf9898-5030-4eb3-b541-b80c0cc1033e</RequestId>
+  <RequestId>4277bfc6-02ab-413a-a385-b738c63627a2</RequestId>
 </ErrorResponse>
 ```
 
@@ -2262,9 +2231,9 @@ Lists all exported output values in the account and Region in which you call thi
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListExports
 &Version=2010-05-15
@@ -2274,14 +2243,14 @@ Action=ListExports
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 257
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ListExportsResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <ListExportsResult>
     <Exports></Exports>
   </ListExportsResult>
   <ResponseMetadata>
-    <RequestId>f4f6664f-5f97-427f-98d0-e2a9f9a2cc45</RequestId>
+    <RequestId>58f893fb-ca54-480a-828d-bd20f41f8391</RequestId>
   </ResponseMetadata>
 </ListExportsResponse>
 ```
@@ -2296,9 +2265,9 @@ Lists your generated templates in this Region.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListGeneratedTemplates
 &Version=2010-05-15
@@ -2308,14 +2277,14 @@ Action=ListGeneratedTemplates
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 305
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ListGeneratedTemplatesResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <ListGeneratedTemplatesResult>
     <Summaries></Summaries>
   </ListGeneratedTemplatesResult>
   <ResponseMetadata>
-    <RequestId>e5b1df8f-1041-4929-a9dd-677d3b697774</RequestId>
+    <RequestId>e20ccd11-bf5e-482d-a602-d5cc4d68200f</RequestId>
   </ResponseMetadata>
 </ListGeneratedTemplatesResponse>
 ```
@@ -2330,9 +2299,9 @@ Returns summaries of invoked Hooks.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListHookResults
 &Version=2010-05-15
@@ -2342,14 +2311,14 @@ Action=ListHookResults
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 281
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ListHookResultsResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <ListHookResultsResult>
     <HookResults></HookResults>
   </ListHookResultsResult>
   <ResponseMetadata>
-    <RequestId>b271c63c-64ce-4421-93f3-71deb05cd8c8</RequestId>
+    <RequestId>a0280917-7ef8-4433-bf72-4f0c9bf38331</RequestId>
   </ResponseMetadata>
 </ListHookResultsResponse>
 ```
@@ -2364,9 +2333,9 @@ Lists all stacks that are importing an exported output value.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 56
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListImports
 &Version=2010-05-15
@@ -2376,9 +2345,9 @@ Action=ListImports
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ba506ff7-a19d-442e-bdbb-c1009aec53aa
+x-amzn-requestid: e91c4256-11a5-4d77-8fa9-92513017466c
 content-length: 273
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2386,7 +2355,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Export &apos;example&apos; does not exist.</Message>
   </Error>
-  <RequestId>ba506ff7-a19d-442e-bdbb-c1009aec53aa</RequestId>
+  <RequestId>e91c4256-11a5-4d77-8fa9-92513017466c</RequestId>
 </ErrorResponse>
 ```
 
@@ -2400,9 +2369,9 @@ Lists the related resources for a list of resources from a resource scan.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 239
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListResourceScanRelatedResources
 &Version=2010-05-15
@@ -2415,9 +2384,9 @@ Action=ListResourceScanRelatedResources
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1d9f4045-1f07-4132-88c7-caaf2aedeba0
+x-amzn-requestid: 9c465f0e-bf00-4a21-accb-a31bc4482b1c
 content-length: 468
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2425,7 +2394,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;resourceScanId&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: arn:[a-z0-9-]+:cloudformation:[a-z0-9-]+:[0-9]{12}:resourceScan/[a-z0-9-]+</Message>
   </Error>
-  <RequestId>1d9f4045-1f07-4132-88c7-caaf2aedeba0</RequestId>
+  <RequestId>9c465f0e-bf00-4a21-accb-a31bc4482b1c</RequestId>
 </ErrorResponse>
 ```
 
@@ -2439,9 +2408,9 @@ Lists the resources from a resource scan.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095638Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListResourceScanResources
 &Version=2010-05-15
@@ -2451,9 +2420,9 @@ Action=ListResourceScanResources
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e85b690b-2280-4ba6-98e1-fc2240535a10
+x-amzn-requestid: c93f77ec-c946-48c4-8088-810772dff617
 content-length: 468
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:38 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2461,7 +2430,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;resourceScanId&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: arn:[a-z0-9-]+:cloudformation:[a-z0-9-]+:[0-9]{12}:resourceScan/[a-z0-9-]+</Message>
   </Error>
-  <RequestId>e85b690b-2280-4ba6-98e1-fc2240535a10</RequestId>
+  <RequestId>c93f77ec-c946-48c4-8088-810772dff617</RequestId>
 </ErrorResponse>
 ```
 
@@ -2475,9 +2444,9 @@ List the resource scans from newest to oldest.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListResourceScans
 &Version=2010-05-15
@@ -2487,14 +2456,14 @@ Action=ListResourceScans
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 309
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ListResourceScansResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <ListResourceScansResult>
     <ResourceScanSummaries></ResourceScanSummaries>
   </ListResourceScansResult>
   <ResponseMetadata>
-    <RequestId>078e8691-03dd-4f93-b92d-fd778f8ac809</RequestId>
+    <RequestId>368219d0-e8d5-43af-b80e-df370b6de983</RequestId>
   </ResponseMetadata>
 </ListResourceScansResponse>
 ```
@@ -2509,9 +2478,9 @@ Returns drift information for resources in a stack instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 155
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListStackInstanceResourceDrifts
 &Version=2010-05-15
@@ -2524,18 +2493,18 @@ Action=ListStackInstanceResourceDrifts
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 950ac7a8-5a83-476b-ac77-7644afaed910
-content-length: 372
-date: Thu, 03 Dec 2026 17:02:14 GMT
+x-amzn-requestid: 41af00e1-39d4-486b-932b-147bf6065a3f
+content-length: 370
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>ValidationError</Code>
-    <Message>1 validation error detected: Value &apos;example&apos; at &apos;stackInstanceAccount&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: ^[0-9]{12}$</Message>
+    <Message>1 validation error detected: Value &apos;example&apos; at &apos;stackInstanceAccount&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: [0-9]{12}</Message>
   </Error>
-  <RequestId>950ac7a8-5a83-476b-ac77-7644afaed910</RequestId>
+  <RequestId>41af00e1-39d4-486b-932b-147bf6065a3f</RequestId>
 </ErrorResponse>
 ```
 
@@ -2549,9 +2518,9 @@ Returns summary information about stack instances that are associated with the s
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListStackInstances
 &Version=2010-05-15
@@ -2561,9 +2530,9 @@ Action=ListStackInstances
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: bd55cdf9-108c-4fc2-8cf7-fba95e01638d
+x-amzn-requestid: 01daf426-ac8a-4f4b-9c4e-3f9f5ac89163
 content-length: 267
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2571,7 +2540,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>StackSetNotFoundException</Code>
     <Message>StackSet example not found</Message>
   </Error>
-  <RequestId>bd55cdf9-108c-4fc2-8cf7-fba95e01638d</RequestId>
+  <RequestId>01daf426-ac8a-4f4b-9c4e-3f9f5ac89163</RequestId>
 </ErrorResponse>
 ```
 
@@ -2585,9 +2554,9 @@ Lists the stack refactor actions that will be taken after calling the ExecuteSta
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListStackRefactorActions
 &Version=2010-05-15
@@ -2597,9 +2566,9 @@ Action=ListStackRefactorActions
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: e782e86c-feb1-4897-b3e3-95bfdeeb3e17
+x-amzn-requestid: 70622f99-b6bd-4005-a530-d6bb138d153f
 content-length: 285
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2607,7 +2576,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>StackRefactorNotFoundException</Code>
     <Message>Stack refactor [example] does not exist</Message>
   </Error>
-  <RequestId>e782e86c-feb1-4897-b3e3-95bfdeeb3e17</RequestId>
+  <RequestId>70622f99-b6bd-4005-a530-d6bb138d153f</RequestId>
 </ErrorResponse>
 ```
 
@@ -2617,36 +2586,37 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
 
 Lists all account stack refactor operations and their statuses.
 
+*Implemented as of emulator 1.0.1285 (captured 2026-12-16).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListStackRefactors
 &Version=2010-05-15
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 200 OK
 content-type: text/xml
-x-amzn-requestid: ceec6c21-ac47-42e0-a4fb-41a8711185b1
-content-length: 311
-date: Thu, 03 Dec 2026 17:02:14 GMT
+content-length: 315
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
-<ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
-  <Error>
-    <Type>Receiver</Type>
-    <Code>NotImplemented</Code>
-    <Message>operation ListStackRefactors is scaffolded but not implemented in this emulator</Message>
-  </Error>
-  <RequestId>ceec6c21-ac47-42e0-a4fb-41a8711185b1</RequestId>
-</ErrorResponse>
+<ListStackRefactorsResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
+  <ListStackRefactorsResult>
+    <StackRefactorSummaries></StackRefactorSummaries>
+  </ListStackRefactorsResult>
+  <ResponseMetadata>
+    <RequestId>33adc8db-f195-4fde-af71-14538c35acf0</RequestId>
+  </ResponseMetadata>
+</ListStackRefactorsResponse>
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+Accepted: the emulator answered `200 OK` even with placeholder values.
 
 ### ListStackResources
 
@@ -2656,9 +2626,9 @@ Returns descriptions of all resources of the specified stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListStackResources
 &Version=2010-05-15
@@ -2668,9 +2638,9 @@ Action=ListStackResources
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 76df2b52-dfda-4375-a622-0dd844fdf924
+x-amzn-requestid: bc41c4e6-779c-4bb1-9a6c-af275c30a3fb
 content-length: 267
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2678,7 +2648,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack with id example does not exist</Message>
   </Error>
-  <RequestId>76df2b52-dfda-4375-a622-0dd844fdf924</RequestId>
+  <RequestId>bc41c4e6-779c-4bb1-9a6c-af275c30a3fb</RequestId>
 </ErrorResponse>
 ```
 
@@ -2692,9 +2662,9 @@ Returns summary information about deployment targets for a StackSet.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListStackSetAutoDeploymentTargets
 &Version=2010-05-15
@@ -2704,9 +2674,9 @@ Action=ListStackSetAutoDeploymentTargets
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 53174427-c6bd-422b-a19c-556d93aee0d8
+x-amzn-requestid: c7b06bb1-f24c-4e3b-8951-2c85434a4339
 content-length: 267
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2714,7 +2684,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>StackSetNotFoundException</Code>
     <Message>StackSet example not found</Message>
   </Error>
-  <RequestId>53174427-c6bd-422b-a19c-556d93aee0d8</RequestId>
+  <RequestId>c7b06bb1-f24c-4e3b-8951-2c85434a4339</RequestId>
 </ErrorResponse>
 ```
 
@@ -2728,9 +2698,9 @@ Returns summary information about the results of a StackSet operation.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListStackSetOperationResults
 &Version=2010-05-15
@@ -2741,9 +2711,9 @@ Action=ListStackSetOperationResults
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: a0b05aa2-922c-442a-9070-511bcfc683b4
+x-amzn-requestid: dffa8fd1-5bf3-407a-84ba-1231566a56c5
 content-length: 267
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2751,7 +2721,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>StackSetNotFoundException</Code>
     <Message>StackSet example not found</Message>
   </Error>
-  <RequestId>a0b05aa2-922c-442a-9070-511bcfc683b4</RequestId>
+  <RequestId>dffa8fd1-5bf3-407a-84ba-1231566a56c5</RequestId>
 </ErrorResponse>
 ```
 
@@ -2765,9 +2735,9 @@ Returns summary information about operations performed on a StackSet.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListStackSetOperations
 &Version=2010-05-15
@@ -2777,9 +2747,9 @@ Action=ListStackSetOperations
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c54415d7-c8c6-4383-83e2-d8d4252bd452
+x-amzn-requestid: 04b75709-1976-4e76-bea1-a45bb868747d
 content-length: 267
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2787,7 +2757,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>StackSetNotFoundException</Code>
     <Message>StackSet example not found</Message>
   </Error>
-  <RequestId>c54415d7-c8c6-4383-83e2-d8d4252bd452</RequestId>
+  <RequestId>04b75709-1976-4e76-bea1-a45bb868747d</RequestId>
 </ErrorResponse>
 ```
 
@@ -2801,9 +2771,9 @@ Returns summary information about StackSets that are associated with the user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 39
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListStackSets
 &Version=2010-05-15
@@ -2813,14 +2783,14 @@ Action=ListStackSets
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 269
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ListStackSetsResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <ListStackSetsResult>
     <Summaries></Summaries>
   </ListStackSetsResult>
   <ResponseMetadata>
-    <RequestId>5627ac92-c995-463f-a866-083c87772680</RequestId>
+    <RequestId>32d578be-1934-4d06-a5d9-2215ebdda81e</RequestId>
   </ResponseMetadata>
 </ListStackSetsResponse>
 ```
@@ -2835,9 +2805,9 @@ Returns the summary information for stacks whose status matches the specified St
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 36
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListStacks
 &Version=2010-05-15
@@ -2846,26 +2816,26 @@ Action=ListStacks
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 954
-date: Thu, 03 Dec 2026 17:02:14 GMT
+content-length: 955
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ListStacksResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <ListStacksResult>
     <StackSummaries>
       <member xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
-        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/a4a3be5e-a95b-74cf-ee86-8a0a4220549c</StackId>
+        <StackId>arn:aws:cloudformation:us-east-1:000000000000:stack/docs-demo/48bde82c-8509-5d27-e317-03ee6c81ceb6</StackId>
         <StackName>docs-demo</StackName>
         <TemplateDescription>docs demo: one SQS queue</TemplateDescription>
-        <CreationTime>2026-12-03T17:02:14.02829Z</CreationTime>
-        <StackStatus>DELETE_IN_PROGRESS</StackStatus>
-        <StackStatusReason>User Initiated</StackStatusReason>
+        <CreationTime>2026-12-16T09:56:38.745633Z</CreationTime>
+        <DeletionTime>2026-12-16T09:56:38.821044Z</DeletionTime>
+        <StackStatus>DELETE_COMPLETE</StackStatus>
         <DriftInformation>
           <StackDriftStatus>NOT_CHECKED</StackDriftStatus>
         </DriftInformation>
         <LastOperations>
           <member>
             <OperationType>DELETE_STACK</OperationType>
-            <OperationId>0c149201-0f4a-9633-eaf9-490d078a50f3</OperationId>
+            <OperationId>99d16e21-29cd-fb3d-a361-499eeb0f243a</OperationId>
           </member>
         </LastOperations>
       </member>
@@ -2882,9 +2852,9 @@ Returns a list of registration tokens for the specified extension(s).
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListTypeRegistrations
 &Version=2010-05-15
@@ -2894,14 +2864,14 @@ Action=ListTypeRegistrations
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 325
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ListTypeRegistrationsResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <ListTypeRegistrationsResult>
     <RegistrationTokenList></RegistrationTokenList>
   </ListTypeRegistrationsResult>
   <ResponseMetadata>
-    <RequestId>04b7e68c-5a59-4f5d-9e54-7c87962fcd8a</RequestId>
+    <RequestId>c5be3705-c6ac-48ac-8fd9-ba888516a40d</RequestId>
   </ResponseMetadata>
 </ListTypeRegistrationsResponse>
 ```
@@ -2916,9 +2886,9 @@ Returns summary information about the versions of an extension.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListTypeVersions
 &Version=2010-05-15
@@ -2927,9 +2897,9 @@ Action=ListTypeVersions
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 061a35c8-53a7-4d89-9ae6-6568c229d34e
+x-amzn-requestid: c56f777e-e739-4b2d-b365-b4a4b761de9d
 content-length: 317
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -2937,7 +2907,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>Either Arn, or both Type and TypeName, must be specified to identify an extension</Message>
   </Error>
-  <RequestId>061a35c8-53a7-4d89-9ae6-6568c229d34e</RequestId>
+  <RequestId>c56f777e-e739-4b2d-b365-b4a4b761de9d</RequestId>
 </ErrorResponse>
 ```
 
@@ -2951,9 +2921,9 @@ Returns summary information about all extensions, including your private resourc
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListTypes
 &Version=2010-05-15
@@ -2963,14 +2933,14 @@ Action=ListTypes
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ListTypesResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <ListTypesResult>
     <TypeSummaries></TypeSummaries>
   </ListTypesResult>
   <ResponseMetadata>
-    <RequestId>f532d54a-b356-4838-8e0c-72add6f76e51</RequestId>
+    <RequestId>f090799e-5b5c-44f6-8ffe-070fb91016f3</RequestId>
   </ResponseMetadata>
 </ListTypesResponse>
 ```
@@ -2985,9 +2955,9 @@ Publishes the specified extension to the CloudFormation registry as a public ext
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PublishType
 &Version=2010-05-15
@@ -2996,9 +2966,9 @@ Action=PublishType
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: bf74103e-2940-45f4-8404-0ed15b202f76
+x-amzn-requestid: af0c40ea-db4f-47e1-bedf-fdc69bf8332c
 content-length: 317
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3006,7 +2976,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>Either Arn, or both Type and TypeName, must be specified to identify an extension</Message>
   </Error>
-  <RequestId>bf74103e-2940-45f4-8404-0ed15b202f76</RequestId>
+  <RequestId>af0c40ea-db4f-47e1-bedf-fdc69bf8332c</RequestId>
 </ErrorResponse>
 ```
 
@@ -3020,9 +2990,9 @@ Reports progress of a resource handler to CloudFormation.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RecordHandlerProgress
 &Version=2010-05-15
@@ -3033,17 +3003,17 @@ Action=RecordHandlerProgress
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 621ebffe-8056-41e0-a7ea-3baa163d8039
-content-length: 273
-date: Thu, 03 Dec 2026 17:02:14 GMT
+content-length: 234
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
-<ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
+<?xml version="1.0"?>
+<ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>ValidationError</Code>
     <Message>BearerToken &apos;example&apos; is invalid</Message>
   </Error>
-  <RequestId>621ebffe-8056-41e0-a7ea-3baa163d8039</RequestId>
+  <RequestId>d290b724-65b5-e35b-50ee-ec726c070dc6</RequestId>
 </ErrorResponse>
 ```
 
@@ -3057,9 +3027,9 @@ Registers your account as a publisher of public extensions in the CloudFormation
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RegisterPublisher
 &Version=2010-05-15
@@ -3068,9 +3038,9 @@ Action=RegisterPublisher
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 689069c5-3afe-4fbc-ac6a-9e0e76eb766d
+x-amzn-requestid: 9d01fde2-08c3-4e5b-8c23-5b92a40b0a0c
 content-length: 424
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3078,7 +3048,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>AcceptTermsAndConditions must be true: the terms and conditions for publishing extensions in the CloudFormation registry have to be accepted to register as a publisher of public extensions</Message>
   </Error>
-  <RequestId>689069c5-3afe-4fbc-ac6a-9e0e76eb766d</RequestId>
+  <RequestId>9d01fde2-08c3-4e5b-8c23-5b92a40b0a0c</RequestId>
 </ErrorResponse>
 ```
 
@@ -3092,9 +3062,9 @@ Registers an extension with the CloudFormation service.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RegisterType
 &Version=2010-05-15
@@ -3105,18 +3075,18 @@ Action=RegisterType
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 7d604515-57a9-4c23-9917-c54f2f0c5ef7
-content-length: 424
-date: Thu, 03 Dec 2026 17:02:14 GMT
+x-amzn-requestid: 43ad770c-dc37-439d-b5ce-1621ec29c724
+content-length: 422
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>ValidationError</Code>
-    <Message>1 validation error detected: Value &apos;examplexxx&apos; at &apos;typeName&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}$</Message>
+    <Message>1 validation error detected: Value &apos;examplexxx&apos; at &apos;typeName&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: [A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}</Message>
   </Error>
-  <RequestId>7d604515-57a9-4c23-9917-c54f2f0c5ef7</RequestId>
+  <RequestId>43ad770c-dc37-439d-b5ce-1621ec29c724</RequestId>
 </ErrorResponse>
 ```
 
@@ -3130,9 +3100,9 @@ Removes an alias from a stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveAlias
 &Version=2010-05-15
@@ -3142,9 +3112,9 @@ Action=RemoveAlias
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b8891e20-e692-4e3b-a004-b9da10a10e58
+x-amzn-requestid: a22a98d0-8703-4823-969f-fe638700ae11
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3152,7 +3122,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Alias [example] does not exist</Message>
   </Error>
-  <RequestId>b8891e20-e692-4e3b-a004-b9da10a10e58</RequestId>
+  <RequestId>a22a98d0-8703-4823-969f-fe638700ae11</RequestId>
 </ErrorResponse>
 ```
 
@@ -3166,9 +3136,9 @@ When specifying RollbackStack, you preserve the state of previously provisioned 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RollbackStack
 &Version=2010-05-15
@@ -3178,9 +3148,9 @@ Action=RollbackStack
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 681ac81b-c6ae-404a-9dd2-6e021da8a9fd
+x-amzn-requestid: 73caed69-a2a1-4168-ad1a-ad2e59f9ff60
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3188,7 +3158,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack [example] does not exist</Message>
   </Error>
-  <RequestId>681ac81b-c6ae-404a-9dd2-6e021da8a9fd</RequestId>
+  <RequestId>73caed69-a2a1-4168-ad1a-ad2e59f9ff60</RequestId>
 </ErrorResponse>
 ```
 
@@ -3202,9 +3172,9 @@ Assigns an alias to an existing stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetAlias
 &Version=2010-05-15
@@ -3215,9 +3185,9 @@ Action=SetAlias
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e78b2f6d-e1a6-417a-8147-71c13a945a30
+x-amzn-requestid: 6825b345-0bfb-4998-b23e-7eb857938f44
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3225,7 +3195,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack [example] does not exist</Message>
   </Error>
-  <RequestId>e78b2f6d-e1a6-417a-8147-71c13a945a30</RequestId>
+  <RequestId>6825b345-0bfb-4998-b23e-7eb857938f44</RequestId>
 </ErrorResponse>
 ```
 
@@ -3239,9 +3209,9 @@ Sets a stack policy for a specified stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetStackPolicy
 &Version=2010-05-15
@@ -3251,9 +3221,9 @@ Action=SetStackPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2b9da9aa-62c2-472e-b386-d02e72416697
+x-amzn-requestid: 32eabd49-4fa4-4c99-bcca-53bf66f64354
 content-length: 289
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3261,7 +3231,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either StackPolicyBody or StackPolicyURL must be specified</Message>
   </Error>
-  <RequestId>2b9da9aa-62c2-472e-b386-d02e72416697</RequestId>
+  <RequestId>32eabd49-4fa4-4c99-bcca-53bf66f64354</RequestId>
 </ErrorResponse>
 ```
 
@@ -3275,9 +3245,9 @@ Specifies the configuration data for a CloudFormation extension, such as a resou
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetTypeConfiguration
 &Version=2010-05-15
@@ -3287,9 +3257,9 @@ Action=SetTypeConfiguration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 51324cdc-50bf-436c-bc6a-1555813b763b
+x-amzn-requestid: 435030ec-7440-42f5-84ce-884d2a23dddf
 content-length: 321
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3297,7 +3267,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>Either TypeArn, or both Type and TypeName, must be specified to identify an extension</Message>
   </Error>
-  <RequestId>51324cdc-50bf-436c-bc6a-1555813b763b</RequestId>
+  <RequestId>435030ec-7440-42f5-84ce-884d2a23dddf</RequestId>
 </ErrorResponse>
 ```
 
@@ -3311,9 +3281,9 @@ Specify the default version of an extension.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetTypeDefaultVersion
 &Version=2010-05-15
@@ -3322,9 +3292,9 @@ Action=SetTypeDefaultVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2eacd146-bec1-4735-b01b-3f4b0dc219b9
+x-amzn-requestid: 3440a9e6-208d-47a0-8b35-c0485b276a57
 content-length: 317
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3332,7 +3302,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>Either Arn, or both Type and TypeName, must be specified to identify an extension</Message>
   </Error>
-  <RequestId>2eacd146-bec1-4735-b01b-3f4b0dc219b9</RequestId>
+  <RequestId>3440a9e6-208d-47a0-8b35-c0485b276a57</RequestId>
 </ErrorResponse>
 ```
 
@@ -3346,9 +3316,9 @@ Sends a signal to the specified resource with a success or failure status.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 116
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SignalResource
 &Version=2010-05-15
@@ -3361,9 +3331,9 @@ Action=SignalResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3e3a2787-8d0d-46d4-85c8-2e2bd48bce6e
+x-amzn-requestid: b69affcd-a912-40c1-a918-0f0ebe78f8be
 content-length: 259
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3371,7 +3341,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack example does not exist</Message>
   </Error>
-  <RequestId>3e3a2787-8d0d-46d4-85c8-2e2bd48bce6e</RequestId>
+  <RequestId>b69affcd-a912-40c1-a918-0f0ebe78f8be</RequestId>
 </ErrorResponse>
 ```
 
@@ -3385,9 +3355,9 @@ Starts a scan of the resources in this account in this Region.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StartResourceScan
 &Version=2010-05-15
@@ -3397,14 +3367,14 @@ Action=StartResourceScan
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 390
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <StartResourceScanResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <StartResourceScanResult>
-    <ResourceScanId>arn:aws:cloudformation:us-east-1:000000000000:resourceScan/b2c9e4c7-111e-7fe7-0bf8-e454f337de92</ResourceScanId>
+    <ResourceScanId>arn:aws:cloudformation:us-east-1:000000000000:resourceScan/d4a754b1-36e0-d2d5-ee76-a2aad3e57580</ResourceScanId>
   </StartResourceScanResult>
   <ResponseMetadata>
-    <RequestId>70ff2c2a-c1c5-4381-a7ff-86e2e8e96ffe</RequestId>
+    <RequestId>00216c70-92d4-4d19-894a-dec4554aca2a</RequestId>
   </ResponseMetadata>
 </StartResourceScanResponse>
 ```
@@ -3419,9 +3389,9 @@ Stops an in-progress operation on a StackSet and its associated stack instances.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StopStackSetOperation
 &Version=2010-05-15
@@ -3432,9 +3402,9 @@ Action=StopStackSetOperation
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 25695cda-832b-4857-9a14-01a8a65f9c60
+x-amzn-requestid: 1e7ba39d-36ea-4adc-b2aa-507af0ca493e
 content-length: 267
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3442,7 +3412,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>StackSetNotFoundException</Code>
     <Message>StackSet example not found</Message>
   </Error>
-  <RequestId>25695cda-832b-4857-9a14-01a8a65f9c60</RequestId>
+  <RequestId>1e7ba39d-36ea-4adc-b2aa-507af0ca493e</RequestId>
 </ErrorResponse>
 ```
 
@@ -3456,9 +3426,9 @@ Tests a registered extension to make sure it meets all necessary requirements fo
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 34
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TestType
 &Version=2010-05-15
@@ -3467,9 +3437,9 @@ Action=TestType
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6d965485-cd38-46e0-b62e-e4a88583e756
+x-amzn-requestid: a9559c1a-5617-4980-8621-de89e1cf54ef
 content-length: 317
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3477,7 +3447,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>CFNRegistryException</Code>
     <Message>Either Arn, or both Type and TypeName, must be specified to identify an extension</Message>
   </Error>
-  <RequestId>6d965485-cd38-46e0-b62e-e4a88583e756</RequestId>
+  <RequestId>a9559c1a-5617-4980-8621-de89e1cf54ef</RequestId>
 </ErrorResponse>
 ```
 
@@ -3491,9 +3461,9 @@ Updates a generated template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateGeneratedTemplate
 &Version=2010-05-15
@@ -3503,17 +3473,17 @@ Action=UpdateGeneratedTemplate
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: bd89335e-aa40-48dc-b0d0-ad627d27ed8f
+x-amzn-requestid: c431eec2-e22e-494a-8549-4a3c71720822
 content-length: 456
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
     <Type>Sender</Type>
     <Code>GeneratedTemplateNotFound</Code>
-    <Message>Template with arn example does not exist (Service: CfnTemplateGenerationServiceLambda; Status Code: 400; Error Code: GeneratedTemplateNotFoundException; Request ID: bd89335e-aa40-48dc-b0d0-ad627d27ed8f; Proxy: null)</Message>
+    <Message>Template with arn example does not exist (Service: CfnTemplateGenerationServiceLambda; Status Code: 400; Error Code: GeneratedTemplateNotFoundException; Request ID: c431eec2-e22e-494a-8549-4a3c71720822; Proxy: null)</Message>
   </Error>
-  <RequestId>bd89335e-aa40-48dc-b0d0-ad627d27ed8f</RequestId>
+  <RequestId>c431eec2-e22e-494a-8549-4a3c71720822</RequestId>
 </ErrorResponse>
 ```
 
@@ -3527,9 +3497,9 @@ Updates a stack as specified in the template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateStack
 &Version=2010-05-15
@@ -3539,9 +3509,9 @@ Action=UpdateStack
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2d32da00-b5ff-4873-b257-ec675033e4e6
+x-amzn-requestid: 969c2e0e-5db0-417c-97e4-5327b47bf2dd
 content-length: 286
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3549,7 +3519,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either Template URL or Template Body must be specified.</Message>
   </Error>
-  <RequestId>2d32da00-b5ff-4873-b257-ec675033e4e6</RequestId>
+  <RequestId>969c2e0e-5db0-417c-97e4-5327b47bf2dd</RequestId>
 </ErrorResponse>
 ```
 
@@ -3563,9 +3533,9 @@ Updates the parameter values for stack instances for the specified accounts, wit
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 92
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateStackInstances
 &Version=2010-05-15
@@ -3576,9 +3546,9 @@ Action=UpdateStackInstances
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d42bdf14-d10f-46f0-8b55-34279e4d5a12
+x-amzn-requestid: a6cd8772-29d7-4421-a057-3ad88ebd42ec
 content-length: 307
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3586,7 +3556,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>You must specify at least one value for either Accounts or DeploymentTargets</Message>
   </Error>
-  <RequestId>d42bdf14-d10f-46f0-8b55-34279e4d5a12</RequestId>
+  <RequestId>a6cd8772-29d7-4421-a057-3ad88ebd42ec</RequestId>
 </ErrorResponse>
 ```
 
@@ -3600,9 +3570,9 @@ Updates the StackSet and associated stack instances in the specified accounts an
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateStackSet
 &Version=2010-05-15
@@ -3612,9 +3582,9 @@ Action=UpdateStackSet
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0e83f8f1-50e6-486f-997b-3b50a63c2cfe
+x-amzn-requestid: 590771b1-24c3-41be-97d7-2be28e7360a7
 content-length: 286
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3622,7 +3592,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either Template URL or Template Body must be specified.</Message>
   </Error>
-  <RequestId>0e83f8f1-50e6-486f-997b-3b50a63c2cfe</RequestId>
+  <RequestId>590771b1-24c3-41be-97d7-2be28e7360a7</RequestId>
 </ErrorResponse>
 ```
 
@@ -3636,9 +3606,9 @@ Updates termination protection for the specified stack.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 105
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateTerminationProtection
 &Version=2010-05-15
@@ -3649,9 +3619,9 @@ Action=UpdateTerminationProtection
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0c491ffe-0cdd-49b3-a136-a19f5e03973f
+x-amzn-requestid: 11a8bdfb-3618-4f0d-8a55-2e9b0c602ebe
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3659,7 +3629,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Stack [example] does not exist</Message>
   </Error>
-  <RequestId>0c491ffe-0cdd-49b3-a136-a19f5e03973f</RequestId>
+  <RequestId>11a8bdfb-3618-4f0d-8a55-2e9b0c602ebe</RequestId>
 </ErrorResponse>
 ```
 
@@ -3673,9 +3643,9 @@ Validates a specified template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170214Z
+X-Amz-Date: 20261216T095639Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudformation/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ValidateTemplate
 &Version=2010-05-15
@@ -3684,9 +3654,9 @@ Action=ValidateTemplate
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 210d30f0-5327-4f2e-aadf-3573042eb634
+x-amzn-requestid: 197c5fe7-c392-44bc-9b04-9482f03fc3de
 content-length: 283
-date: Thu, 03 Dec 2026 17:02:14 GMT
+date: Wed, 16 Dec 2026 09:56:39 GMT
 
 <ErrorResponse xmlns="http://cloudformation.amazonaws.com/doc/2010-05-15/">
   <Error>
@@ -3694,7 +3664,7 @@ date: Thu, 03 Dec 2026 17:02:14 GMT
     <Code>ValidationError</Code>
     <Message>Either TemplateBody or TemplateURL must be specified</Message>
   </Error>
-  <RequestId>210d30f0-5327-4f2e-aadf-3573042eb634</RequestId>
+  <RequestId>197c5fe7-c392-44bc-9b04-9482f03fc3de</RequestId>
 </ErrorResponse>
 ```
 

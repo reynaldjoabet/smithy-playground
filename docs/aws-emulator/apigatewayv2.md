@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `apigateway`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `apigateway`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `GetApis`:
 
@@ -36,9 +36,9 @@ Answers 201 with the API's id and its `apiEndpoint`, which keeps the AWS `execut
 POST /v2/apis HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "orders-api",
@@ -51,14 +51,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ap
 ```http
 HTTP/1.1 201 Created
 content-type: application/json
-content-length: 389
-date: Thu, 03 Dec 2026 15:56:28 GMT
+content-length: 359
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
-  "apiEndpoint": "https://127.0.0.1:36499/_aws/execute-api/mp67t4dbd4",
-  "apiId": "mp67t4dbd4",
+  "apiEndpoint": "https://127.0.0.1:37747",
+  "apiId": "e77k44w5b0",
   "apiKeySelectionExpression": "$request.header.x-api-key",
-  "createdDate": "2026-12-03T15:56:28.80181Z",
+  "createdDate": "2026-12-16T09:56:28.358Z",
   "disableSchemaValidation": false,
   "disableExecuteApiEndpoint": false,
   "ipAddressType": "ipv4",
@@ -76,12 +76,12 @@ An integration is the backend a route forwards to.
 **Request**
 
 ```http
-POST /v2/apis/mp67t4dbd4/integrations HTTP/1.1
+POST /v2/apis/e77k44w5b0/integrations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 133
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "integrationMethod": "GET",
@@ -97,11 +97,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ap
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 211
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "connectionType": "INTERNET",
-  "integrationId": "ur7ayid",
+  "integrationId": "390335c",
   "integrationMethod": "GET",
   "integrationType": "HTTP_PROXY",
   "integrationUri": "https://example.com/orders",
@@ -117,16 +117,16 @@ A route key is the HTTP method and path; `Target` wires it to the integration.
 **Request**
 
 ```http
-POST /v2/apis/mp67t4dbd4/routes HTTP/1.1
+POST /v2/apis/e77k44w5b0/routes HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "routeKey": "GET /orders",
-  "target": "integrations/ur7ayid"
+  "target": "integrations/390335c"
 }
 ```
 
@@ -136,14 +136,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ap
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 128
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "apiKeyRequired": false,
   "authorizationType": "NONE",
-  "routeId": "t1iw09q",
+  "routeId": "2jcp6wq",
   "routeKey": "GET /orders",
-  "target": "integrations/ur7ayid"
+  "target": "integrations/390335c"
 }
 ```
 
@@ -154,12 +154,12 @@ date: Thu, 03 Dec 2026 15:56:28 GMT
 **Request**
 
 ```http
-POST /v2/apis/mp67t4dbd4/stages HTTP/1.1
+POST /v2/apis/e77k44w5b0/stages HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "autoDeploy": true,
@@ -172,18 +172,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ap
 ```http
 HTTP/1.1 201 Created
 content-type: application/json
-content-length: 351
-date: Thu, 03 Dec 2026 15:56:28 GMT
+content-length: 345
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "autoDeploy": true,
-  "createdDate": "2026-12-03T15:56:28.808703Z",
+  "createdDate": "2026-12-16T09:56:28.379Z",
   "defaultRouteSettings": {
     "detailedMetricsEnabled": false
   },
-  "deploymentId": "wjslhw",
-  "lastDeploymentStatusMessage": "Successfully deployed stage with deployment id 'wjslhw'",
-  "lastUpdatedDate": "2026-12-03T15:56:28.808703Z",
+  "deploymentId": "51lenj",
+  "lastDeploymentStatusMessage": "Successfully deployed stage with deployment id '51lenj'",
+  "lastUpdatedDate": "2026-12-16T09:56:28.379Z",
   "routeSettings": {},
   "stageName": "$default",
   "stageVariables": {},
@@ -198,10 +198,10 @@ Lists the API's routes.
 **Request**
 
 ```http
-GET /v2/apis/mp67t4dbd4/routes HTTP/1.1
+GET /v2/apis/e77k44w5b0/routes HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -210,16 +210,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ap
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 140
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "items": [
     {
       "apiKeyRequired": false,
       "authorizationType": "NONE",
-      "routeId": "t1iw09q",
+      "routeId": "2jcp6wq",
       "routeKey": "GET /orders",
-      "target": "integrations/ur7ayid"
+      "target": "integrations/390335c"
     }
   ]
 }
@@ -234,8 +234,8 @@ An unknown id answers 404 `NotFoundException`.
 ```http
 GET /v2/apis/nosuchapi HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -245,7 +245,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 98
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -260,10 +260,10 @@ Deleting the API removes its routes, integrations and stages; 204 No Content.
 **Request**
 
 ```http
-DELETE /v2/apis/mp67t4dbd4 HTTP/1.1
+DELETE /v2/apis/e77k44w5b0 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -271,14 +271,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ap
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 ```
 
 ## Operations
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 103 operations, 8 accepted the placeholder call, 3 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.1031* answered `501` in 1.0.629. Operations marked *Implemented as of emulator 1.0.595* answered `501` in 1.0.385 and were captured again on 2026-11-24.
+Of 103 operations, 8 accepted the placeholder call, 1 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.1285* answered `501` in 1.0.1031. Operations marked *Implemented as of emulator 1.0.1031* answered `501` in 1.0.629. Operations marked *Implemented as of emulator 1.0.595* answered `501` in 1.0.385 and were captured again on 2026-11-24.
 
 ### CreateApi
 
@@ -288,9 +288,9 @@ Creates an Api resource.
 POST /v2/apis HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -303,7 +303,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 77
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -321,9 +321,9 @@ Creates an API mapping.
 POST /v2/domainnames/example/apimappings HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "apiId": "example",
@@ -336,7 +336,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -354,9 +354,9 @@ Creates an Authorizer for an API.
 POST /v2/apis/example/authorizers HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "authorizerType": "REQUEST",
@@ -372,7 +372,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -389,8 +389,8 @@ Creates a Deployment for an API.
 ```http
 POST /v2/apis/example/deployments HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -398,7 +398,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -416,9 +416,9 @@ Creates a domain name.
 POST /v2/domainnames HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "domainName": "example"
@@ -430,7 +430,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 98
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -448,9 +448,9 @@ Creates an Integration.
 POST /v2/apis/example/integrations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "integrationType": "AWS"
@@ -462,7 +462,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -480,9 +480,9 @@ Creates an IntegrationResponses.
 POST /v2/apis/example/integrations/example/integrationresponses HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 36
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "integrationResponseKey": "example"
@@ -494,7 +494,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -512,9 +512,9 @@ Creates a Model for an API.
 POST /v2/apis/example/models HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -527,7 +527,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -545,9 +545,9 @@ Creates a portal.
 POST /v2/portals HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 275
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "authorization": {},
@@ -573,7 +573,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 108
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -591,9 +591,9 @@ Creates a new portal product.
 POST /v2/portalproducts HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "displayName": "example"
@@ -603,8 +603,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ap
 ```http
 HTTP/1.1 201 Created
 content-type: application/json
-content-length: 253
-date: Thu, 03 Dec 2026 15:56:28 GMT
+content-length: 250
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "displayName": "example",
@@ -612,7 +612,7 @@ date: Thu, 03 Dec 2026 15:56:28 GMT
     "contents": [],
     "productPageArns": []
   },
-  "lastModified": "2026-12-03T15:56:28.827135Z",
+  "lastModified": "2026-12-16T09:56:28.449Z",
   "portalProductArn": "arn:aws:apigateway:us-east-1:000000000000:/portalproducts/cetidi75uc",
   "portalProductId": "cetidi75uc",
   "tags": {}
@@ -629,9 +629,9 @@ Creates a new product page for a portal product.
 POST /v2/portalproducts/example/productpages HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "displayContent": {
@@ -646,7 +646,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 100
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -664,9 +664,9 @@ Creates a product REST endpoint page for a portal product.
 POST /v2/portalproducts/example/productrestendpointpages HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "restEndpointIdentifier": {}
@@ -678,7 +678,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 113
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -696,9 +696,9 @@ Creates a Route for an API.
 POST /v2/apis/example/routes HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "routeKey": "example"
@@ -710,7 +710,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -728,9 +728,9 @@ Creates a RouteResponse for a Route.
 POST /v2/apis/example/routes/example/routeresponses HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "routeResponseKey": "example"
@@ -742,7 +742,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -760,9 +760,9 @@ Creates a RoutingRule.
 POST /v2/domainnames/example/routingrules HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "actions": [
@@ -785,7 +785,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 146
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -803,9 +803,9 @@ Creates a Stage for an API.
 POST /v2/apis/example/stages HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "stageName": "example"
@@ -817,7 +817,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -835,9 +835,9 @@ Creates a VPC link.
 POST /v2/vpclinks HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -852,7 +852,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 156
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -869,8 +869,8 @@ Deletes the AccessLogSettings for a Stage.
 ```http
 DELETE /v2/apis/example/stages/example/accesslogsettings HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -878,7 +878,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -895,8 +895,8 @@ Deletes an Api resource.
 ```http
 DELETE /v2/apis/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -904,7 +904,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -921,8 +921,8 @@ Deletes an API mapping.
 ```http
 DELETE /v2/domainnames/example/apimappings/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -930,7 +930,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -947,8 +947,8 @@ Deletes an Authorizer.
 ```http
 DELETE /v2/apis/example/authorizers/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -956,7 +956,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -973,8 +973,8 @@ Deletes a CORS configuration.
 ```http
 DELETE /v2/apis/example/cors HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -982,7 +982,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -999,8 +999,8 @@ Deletes a Deployment.
 ```http
 DELETE /v2/apis/example/deployments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1008,7 +1008,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 82
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1025,8 +1025,8 @@ Deletes a domain name.
 ```http
 DELETE /v2/domainnames/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1034,7 +1034,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1051,8 +1051,8 @@ Deletes an Integration.
 ```http
 DELETE /v2/apis/example/integrations/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1060,7 +1060,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1077,8 +1077,8 @@ Deletes an IntegrationResponses.
 ```http
 DELETE /v2/apis/example/integrations/example/integrationresponses/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1086,7 +1086,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1103,8 +1103,8 @@ Deletes a Model.
 ```http
 DELETE /v2/apis/example/models/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1112,7 +1112,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1129,14 +1129,14 @@ Deletes a portal.
 ```http
 DELETE /v2/portals/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 ```
 
 Accepted: the emulator answered `204 No Content` even with placeholder values.
@@ -1148,14 +1148,14 @@ Deletes a portal product.
 ```http
 DELETE /v2/portalproducts/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 ```
 
 Accepted: the emulator answered `204 No Content` even with placeholder values.
@@ -1167,8 +1167,8 @@ Deletes the sharing policy for a portal product.
 ```http
 DELETE /v2/portalproducts/example/sharingpolicy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1176,7 +1176,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 100
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1193,8 +1193,8 @@ Deletes a product page of a portal product.
 ```http
 DELETE /v2/portalproducts/example/productpages/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1202,7 +1202,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 100
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1219,8 +1219,8 @@ Deletes a product REST endpoint page.
 ```http
 DELETE /v2/portalproducts/example/productrestendpointpages/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1228,7 +1228,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 100
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1245,8 +1245,8 @@ Deletes a Route.
 ```http
 DELETE /v2/apis/example/routes/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1254,7 +1254,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1271,8 +1271,8 @@ Deletes a route request parameter.
 ```http
 DELETE /v2/apis/example/routes/example/requestparameters/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1280,7 +1280,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1297,8 +1297,8 @@ Deletes a RouteResponse.
 ```http
 DELETE /v2/apis/example/routes/example/routeresponses/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1306,7 +1306,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1323,8 +1323,8 @@ Deletes the RouteSettings for a stage.
 ```http
 DELETE /v2/apis/example/stages/example/routesettings/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1332,7 +1332,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1349,8 +1349,8 @@ Deletes a routing rule.
 ```http
 DELETE /v2/domainnames/example/routingrules/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1358,7 +1358,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1375,8 +1375,8 @@ Deletes a Stage.
 ```http
 DELETE /v2/apis/example/stages/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1384,7 +1384,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1401,8 +1401,8 @@ Deletes a VPC link.
 ```http
 DELETE /v2/vpclinks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1410,7 +1410,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 80
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1427,8 +1427,8 @@ Deletes the publication of a portal portal.
 ```http
 DELETE /v2/portals/example/publish HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1436,7 +1436,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 59
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1453,8 +1453,8 @@ date: Thu, 03 Dec 2026 15:56:28 GMT
 ```http
 GET /v2/apis/example/exports/example?outputType=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1462,7 +1462,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 125
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -1479,8 +1479,8 @@ Gets an Api resource.
 ```http
 GET /v2/apis/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1488,7 +1488,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1505,8 +1505,8 @@ Gets an API mapping.
 ```http
 GET /v2/domainnames/example/apimappings/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1514,7 +1514,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1531,8 +1531,8 @@ Gets API mappings.
 ```http
 GET /v2/domainnames/example/apimappings HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1540,7 +1540,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1557,15 +1557,15 @@ Gets a collection of Api resources.
 ```http
 GET /v2/apis HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 12
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "items": []
@@ -1581,8 +1581,8 @@ Gets an Authorizer.
 ```http
 GET /v2/apis/example/authorizers/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1590,7 +1590,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 82
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1607,8 +1607,8 @@ Gets the Authorizers for an API.
 ```http
 GET /v2/apis/example/authorizers HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1616,7 +1616,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1633,8 +1633,8 @@ Gets a Deployment.
 ```http
 GET /v2/apis/example/deployments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1642,7 +1642,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 82
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1659,8 +1659,8 @@ Gets the Deployments for an API.
 ```http
 GET /v2/apis/example/deployments HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1668,7 +1668,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1685,8 +1685,8 @@ Gets a domain name.
 ```http
 GET /v2/domainnames/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1694,7 +1694,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1711,15 +1711,15 @@ Gets the domain names for an AWS account.
 ```http
 GET /v2/domainnames HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 12
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "items": []
@@ -1735,8 +1735,8 @@ Gets an Integration.
 ```http
 GET /v2/apis/example/integrations/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1744,7 +1744,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1761,8 +1761,8 @@ Gets an IntegrationResponses.
 ```http
 GET /v2/apis/example/integrations/example/integrationresponses/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1770,7 +1770,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1787,8 +1787,8 @@ Gets the IntegrationResponses for an Integration.
 ```http
 GET /v2/apis/example/integrations/example/integrationresponses HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1796,7 +1796,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1813,8 +1813,8 @@ Gets the Integrations for an API.
 ```http
 GET /v2/apis/example/integrations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1822,7 +1822,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1839,8 +1839,8 @@ Gets a Model.
 ```http
 GET /v2/apis/example/models/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1848,7 +1848,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 86
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1865,8 +1865,8 @@ Gets a model template.
 ```http
 GET /v2/apis/example/models/example/template HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1874,7 +1874,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 86
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1891,8 +1891,8 @@ Gets the Models for an API.
 ```http
 GET /v2/apis/example/models HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1900,7 +1900,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1917,8 +1917,8 @@ Gets a portal.
 ```http
 GET /v2/portals/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1926,7 +1926,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 59
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1943,8 +1943,8 @@ Gets a portal product.
 ```http
 GET /v2/portalproducts/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1952,7 +1952,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 100
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1969,8 +1969,8 @@ Gets the sharing policy for a portal product.
 ```http
 GET /v2/portalproducts/example/sharingpolicy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1978,7 +1978,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 100
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -1995,8 +1995,8 @@ Gets a product page of a portal product.
 ```http
 GET /v2/portalproducts/example/productpages/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2004,7 +2004,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 64
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2021,8 +2021,8 @@ Gets a product REST endpoint page.
 ```http
 GET /v2/portalproducts/example/productrestendpointpages/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2030,7 +2030,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 76
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2047,8 +2047,8 @@ Gets a Route.
 ```http
 GET /v2/apis/example/routes/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2056,7 +2056,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2073,8 +2073,8 @@ Gets a RouteResponse.
 ```http
 GET /v2/apis/example/routes/example/routeresponses/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2082,7 +2082,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2099,8 +2099,8 @@ Gets the RouteResponses for a Route.
 ```http
 GET /v2/apis/example/routes/example/routeresponses HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2108,7 +2108,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2125,8 +2125,8 @@ Gets the Routes for an API.
 ```http
 GET /v2/apis/example/routes HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2134,7 +2134,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2151,8 +2151,8 @@ Gets a routing rule.
 ```http
 GET /v2/domainnames/example/routingrules/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2160,7 +2160,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2177,8 +2177,8 @@ Gets a Stage.
 ```http
 GET /v2/apis/example/stages/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2186,7 +2186,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2203,8 +2203,8 @@ Gets the Stages for an API.
 ```http
 GET /v2/apis/example/stages HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2212,7 +2212,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2231,8 +2231,8 @@ Gets a collection of Tag resources.
 ```http
 GET /v2/tags/arn%3Aaws%3Aapigatewayv2%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2240,7 +2240,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 81
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -2257,8 +2257,8 @@ Gets a VPC link.
 ```http
 GET /v2/vpclinks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2266,7 +2266,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 80
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2283,15 +2283,15 @@ Gets a collection of VPC links.
 ```http
 GET /v2/vpclinks HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 12
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "items": []
@@ -2308,9 +2308,9 @@ Imports an API.
 PUT /v2/apis HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "body": "example"
@@ -2322,7 +2322,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 122
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -2339,22 +2339,22 @@ Lists portal products.
 ```http
 GET /v2/portalproducts HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 307
-date: Thu, 03 Dec 2026 15:56:28 GMT
+content-length: 304
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "items": [
     {
       "description": "",
       "displayName": "example",
-      "lastModified": "2026-12-03T15:56:28.827135Z",
+      "lastModified": "2026-12-16T09:56:28.449Z",
       "portalProductArn": "arn:aws:apigateway:us-east-1:000000000000:/portalproducts/cetidi75uc",
       "portalProductId": "cetidi75uc",
       "tags": {}
@@ -2373,15 +2373,15 @@ Lists portals.
 ```http
 GET /v2/portals HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 12
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "items": []
@@ -2397,8 +2397,8 @@ Lists the product pages for a portal product.
 ```http
 GET /v2/portalproducts/example/productpages HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2406,7 +2406,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 117
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotImplemented",
@@ -2420,27 +2420,29 @@ Not implemented in the emulator yet: it answers `501 NotImplemented` for every r
 
 Lists the product REST endpoint pages of a portal product.
 
+*Implemented as of emulator 1.0.1285 (captured 2026-12-16).*
+
 ```http
 GET /v2/portalproducts/example/productrestendpointpages HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 404 Not Found
 content-type: application/json
-x-amzn-errortype: NotImplemented
-content-length: 129
-date: Thu, 03 Dec 2026 15:56:28 GMT
+x-amzn-errortype: NotFoundException
+content-length: 100
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
-  "__type": "NotImplemented",
-  "message": "operation ListProductRestEndpointPages is scaffolded but not implemented in this emulator"
+  "__type": "NotFoundException",
+  "message": "Product not found in account 000000000000 with id example"
 }
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`404` `NotFoundException`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### ListRoutingRules
 
@@ -2449,8 +2451,8 @@ Lists routing rules.
 ```http
 GET /v2/domainnames/example/routingrules HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2458,7 +2460,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2475,8 +2477,8 @@ Creates a portal preview.
 ```http
 POST /v2/portals/example/preview HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2484,7 +2486,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 59
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2501,8 +2503,8 @@ Publishes a portal.
 ```http
 POST /v2/portals/example/publish HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2510,7 +2512,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 59
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2528,9 +2530,9 @@ Updates the sharing policy for a portal product.
 PUT /v2/portalproducts/example/sharingpolicy HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "policyDocument": "example"
@@ -2542,7 +2544,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 100
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2560,9 +2562,9 @@ Updates a routing rule.
 PUT /v2/domainnames/example/routingrules/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "actions": [
@@ -2585,7 +2587,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 146
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -2603,9 +2605,9 @@ Puts an Api resource.
 PUT /v2/apis/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "body": "example"
@@ -2617,7 +2619,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2634,8 +2636,8 @@ Resets all authorizer cache entries on a stage.
 ```http
 DELETE /v2/apis/example/stages/example/cache/authorizers HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2643,7 +2645,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2662,8 +2664,8 @@ Creates a new Tag resource to represent a tag.
 ```http
 POST /v2/tags/arn%3Aaws%3Aapigatewayv2%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2671,7 +2673,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 81
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -2690,8 +2692,8 @@ Deletes a Tag.
 ```http
 DELETE /v2/tags/arn%3Aaws%3Aapigatewayv2%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2699,7 +2701,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 81
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "BadRequestException",
@@ -2716,8 +2718,8 @@ Updates an Api resource.
 ```http
 PATCH /v2/apis/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095628Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2725,7 +2727,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2743,9 +2745,9 @@ The API mapping.
 PATCH /v2/domainnames/example/apimappings/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
+X-Amz-Date: 20261216T095628Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "apiId": "example"
@@ -2757,7 +2759,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:28 GMT
 
 {
   "__type": "NotFoundException",
@@ -2774,8 +2776,8 @@ Updates an Authorizer.
 ```http
 PATCH /v2/apis/example/authorizers/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2783,7 +2785,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -2797,27 +2799,29 @@ date: Thu, 03 Dec 2026 15:56:28 GMT
 
 Updates a Deployment.
 
+*Implemented as of emulator 1.0.1285 (captured 2026-12-16).*
+
 ```http
 PATCH /v2/apis/example/deployments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 404 Not Found
 content-type: application/json
-x-amzn-errortype: NotImplemented
-content-length: 117
-date: Thu, 03 Dec 2026 15:56:28 GMT
+x-amzn-errortype: NotFoundException
+content-length: 96
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
-  "__type": "NotImplemented",
-  "message": "operation UpdateDeployment is scaffolded but not implemented in this emulator"
+  "__type": "NotFoundException",
+  "message": "Invalid API identifier specified 000000000000:example"
 }
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`404` `NotFoundException`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### UpdateDomainName
 
@@ -2826,8 +2830,8 @@ Updates a domain name.
 ```http
 PATCH /v2/domainnames/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2835,7 +2839,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 83
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -2852,8 +2856,8 @@ Updates an Integration.
 ```http
 PATCH /v2/apis/example/integrations/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2861,7 +2865,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -2878,8 +2882,8 @@ Updates an IntegrationResponses.
 ```http
 PATCH /v2/apis/example/integrations/example/integrationresponses/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2887,7 +2891,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -2906,8 +2910,8 @@ Updates a Model.
 ```http
 PATCH /v2/apis/example/models/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2915,7 +2919,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -2932,8 +2936,8 @@ Updates a portal.
 ```http
 PATCH /v2/portals/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2941,7 +2945,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 59
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -2958,8 +2962,8 @@ Updates the portal product.
 ```http
 PATCH /v2/portalproducts/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2967,7 +2971,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 100
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -2984,8 +2988,8 @@ Updates a product page of a portal product.
 ```http
 PATCH /v2/portalproducts/example/productpages/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2993,7 +2997,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 64
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -3010,8 +3014,8 @@ Updates a product REST endpoint page.
 ```http
 PATCH /v2/portalproducts/example/productrestendpointpages/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3019,7 +3023,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 76
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -3036,8 +3040,8 @@ Updates a Route.
 ```http
 PATCH /v2/apis/example/routes/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3045,7 +3049,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -3062,8 +3066,8 @@ Updates a RouteResponse.
 ```http
 PATCH /v2/apis/example/routes/example/routeresponses/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3071,7 +3075,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -3088,8 +3092,8 @@ Updates a Stage.
 ```http
 PATCH /v2/apis/example/stages/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3097,7 +3101,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 96
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",
@@ -3114,8 +3118,8 @@ Updates a VPC link.
 ```http
 PATCH /v2/vpclinks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095629Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3123,7 +3127,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 80
-date: Thu, 03 Dec 2026 15:56:28 GMT
+date: Wed, 16 Dec 2026 09:56:29 GMT
 
 {
   "__type": "NotFoundException",

@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `elasticache`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `elasticache`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeCacheClusters`:
 
@@ -39,9 +39,9 @@ A subnet group says which subnets the cache nodes may be placed in.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155703Z
+X-Amz-Date: 20261216T095747Z
 Content-Length: 227
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateCacheSubnetGroup
 &Version=2015-02-02
@@ -57,7 +57,7 @@ Action=CreateCacheSubnetGroup
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1129
-date: Thu, 03 Dec 2026 15:57:03 GMT
+date: Wed, 16 Dec 2026 09:57:47 GMT
 
 <CreateCacheSubnetGroupResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <CreateCacheSubnetGroupResult>
@@ -92,7 +92,7 @@ date: Thu, 03 Dec 2026 15:57:03 GMT
     </CacheSubnetGroup>
   </CreateCacheSubnetGroupResult>
   <ResponseMetadata>
-    <RequestId>e3b07586-6441-4564-a8f9-898412bfeaaa</RequestId>
+    <RequestId>3e7a18e4-24a2-41f6-ba3c-a6640eacf6b9</RequestId>
   </ResponseMetadata>
 </CreateCacheSubnetGroupResponse>
 ```
@@ -107,9 +107,9 @@ The cluster starts in `creating`.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155703Z
+X-Amz-Date: 20261216T095747Z
 Content-Length: 164
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateCacheCluster
 &Version=2015-02-02
@@ -125,21 +125,21 @@ Action=CreateCacheCluster
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1799
-date: Thu, 03 Dec 2026 15:57:03 GMT
+content-length: 1833
+date: Wed, 16 Dec 2026 09:57:47 GMT
 
 <CreateCacheClusterResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <CreateCacheClusterResult>
     <CacheCluster xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
       <CacheClusterId>docs-demo-redis</CacheClusterId>
-      <ClientDownloadLandingPage>https://console.aws.amazon.com/elasticache/home#client-download:</ClientDownloadLandingPage>
+      <ClientDownloadLandingPage>https://127.0.0.1:9297/elasticache/home#client-download:</ClientDownloadLandingPage>
       <CacheNodeType>cache.t3.micro</CacheNodeType>
       <Engine>redis</Engine>
       <EngineVersion>7.1.0</EngineVersion>
       <CacheClusterStatus>creating</CacheClusterStatus>
       <NumCacheNodes>1</NumCacheNodes>
       <PreferredAvailabilityZone>us-east-1a</PreferredAvailabilityZone>
-      <CacheClusterCreateTime>2026-12-03T15:57:03.144867Z</CacheClusterCreateTime>
+      <CacheClusterCreateTime>2026-12-16T09:57:47.514789Z</CacheClusterCreateTime>
       <PreferredMaintenanceWindow>sun:23:00-mon:01:30</PreferredMaintenanceWindow>
       <PendingModifiedValues></PendingModifiedValues>
       <CacheSecurityGroups></CacheSecurityGroups>
@@ -159,10 +159,11 @@ date: Thu, 03 Dec 2026 15:57:03 GMT
       <LogDeliveryConfigurations></LogDeliveryConfigurations>
       <NetworkType>ipv4</NetworkType>
       <IpDiscovery>ipv4</IpDiscovery>
+      <DeleteProtection>false</DeleteProtection>
     </CacheCluster>
   </CreateCacheClusterResult>
   <ResponseMetadata>
-    <RequestId>870ba8d9-1e0c-4b0d-90d7-c2f7361f66cc</RequestId>
+    <RequestId>12a934eb-9ded-4382-ac1c-87a15cdd4e01</RequestId>
   </ResponseMetadata>
 </CreateCacheClusterResponse>
 ```
@@ -177,9 +178,9 @@ Poll until `available`. The node's endpoint is a local address and port the emul
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155703Z
+X-Amz-Date: 20261216T095747Z
 Content-Length: 101
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeCacheClusters
 &Version=2015-02-02
@@ -192,26 +193,22 @@ Action=DescribeCacheClusters
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 2317
-date: Thu, 03 Dec 2026 15:57:06 GMT
+content-length: 1876
+date: Wed, 16 Dec 2026 09:57:47 GMT
 
 <DescribeCacheClustersResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeCacheClustersResult>
     <CacheClusters>
       <CacheCluster xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
         <CacheClusterId>docs-demo-redis</CacheClusterId>
-        <ConfigurationEndpoint>
-          <Address>127.0.148.47</Address>
-          <Port>37935</Port>
-        </ConfigurationEndpoint>
-        <ClientDownloadLandingPage>https://console.aws.amazon.com/elasticache/home#client-download:</ClientDownloadLandingPage>
+        <ClientDownloadLandingPage>https://127.0.0.1:9297/elasticache/home#client-download:</ClientDownloadLandingPage>
         <CacheNodeType>cache.t3.micro</CacheNodeType>
         <Engine>redis</Engine>
         <EngineVersion>7.1.0</EngineVersion>
-        <CacheClusterStatus>available</CacheClusterStatus>
+        <CacheClusterStatus>creating</CacheClusterStatus>
         <NumCacheNodes>1</NumCacheNodes>
         <PreferredAvailabilityZone>us-east-1a</PreferredAvailabilityZone>
-        <CacheClusterCreateTime>2026-12-03T15:57:03.144867Z</CacheClusterCreateTime>
+        <CacheClusterCreateTime>2026-12-16T09:57:47.514789Z</CacheClusterCreateTime>
         <PreferredMaintenanceWindow>sun:23:00-mon:01:30</PreferredMaintenanceWindow>
         <PendingModifiedValues></PendingModifiedValues>
         <CacheSecurityGroups></CacheSecurityGroups>
@@ -221,19 +218,6 @@ date: Thu, 03 Dec 2026 15:57:06 GMT
           <CacheNodeIdsToReboot></CacheNodeIdsToReboot>
         </CacheParameterGroup>
         <CacheSubnetGroupName>docs-demo</CacheSubnetGroupName>
-        <CacheNodes>
-          <CacheNode>
-            <CacheNodeId>0001</CacheNodeId>
-            <CacheNodeStatus>available</CacheNodeStatus>
-            <CacheNodeCreateTime>2026-12-03T15:57:03.144867Z</CacheNodeCreateTime>
-            <Endpoint>
-              <Address>127.0.148.47</Address>
-              <Port>37935</Port>
-            </Endpoint>
-            <ParameterGroupStatus>in-sync</ParameterGroupStatus>
-            <CustomerAvailabilityZone>us-east-1a</CustomerAvailabilityZone>
-          </CacheNode>
-        </CacheNodes>
         <AutoMinorVersionUpgrade>true</AutoMinorVersionUpgrade>
         <SnapshotRetentionLimit>0</SnapshotRetentionLimit>
         <AuthTokenEnabled>false</AuthTokenEnabled>
@@ -244,11 +228,12 @@ date: Thu, 03 Dec 2026 15:57:06 GMT
         <LogDeliveryConfigurations></LogDeliveryConfigurations>
         <NetworkType>ipv4</NetworkType>
         <IpDiscovery>ipv4</IpDiscovery>
+        <DeleteProtection>false</DeleteProtection>
       </CacheCluster>
     </CacheClusters>
   </DescribeCacheClustersResult>
   <ResponseMetadata>
-    <RequestId>56fef2a2-c204-4263-9ef2-e293baacd1bd</RequestId>
+    <RequestId>f6cbb1dc-695f-416e-888c-3304f81b1429</RequestId>
   </ResponseMetadata>
 </DescribeCacheClustersResponse>
 ```
@@ -263,9 +248,9 @@ An unknown id answers `CacheClusterNotFound`.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155706Z
+X-Amz-Date: 20261216T095747Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeCacheClusters
 &Version=2015-02-02
@@ -277,9 +262,9 @@ Action=DescribeCacheClusters
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 4789fc44-8efa-4a69-b2c2-6957b572d7ff
+x-amzn-requestid: 66fd0c20-080b-44fe-9fcb-c5b4eaf75df2
 content-length: 261
-date: Thu, 03 Dec 2026 15:57:06 GMT
+date: Wed, 16 Dec 2026 09:57:47 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -287,7 +272,7 @@ date: Thu, 03 Dec 2026 15:57:06 GMT
     <Code>CacheClusterNotFound</Code>
     <Message>CacheCluster not found: nope</Message>
   </Error>
-  <RequestId>4789fc44-8efa-4a69-b2c2-6957b572d7ff</RequestId>
+  <RequestId>66fd0c20-080b-44fe-9fcb-c5b4eaf75df2</RequestId>
 </ErrorResponse>
 ```
 
@@ -301,9 +286,9 @@ Deletion moves the cluster to `deleting`.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155706Z
+X-Amz-Date: 20261216T095750Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteCacheCluster
 &Version=2015-02-02
@@ -315,25 +300,25 @@ Action=DeleteCacheCluster
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1895
-date: Thu, 03 Dec 2026 15:57:06 GMT
+content-length: 1930
+date: Wed, 16 Dec 2026 09:57:50 GMT
 
 <DeleteCacheClusterResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DeleteCacheClusterResult>
     <CacheCluster xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
       <CacheClusterId>docs-demo-redis</CacheClusterId>
       <ConfigurationEndpoint>
-        <Address>127.0.148.47</Address>
-        <Port>37935</Port>
+        <Address>127.0.135.253</Address>
+        <Port>34813</Port>
       </ConfigurationEndpoint>
-      <ClientDownloadLandingPage>https://console.aws.amazon.com/elasticache/home#client-download:</ClientDownloadLandingPage>
+      <ClientDownloadLandingPage>https://127.0.0.1:9297/elasticache/home#client-download:</ClientDownloadLandingPage>
       <CacheNodeType>cache.t3.micro</CacheNodeType>
       <Engine>redis</Engine>
       <EngineVersion>7.1.0</EngineVersion>
       <CacheClusterStatus>deleting</CacheClusterStatus>
       <NumCacheNodes>1</NumCacheNodes>
       <PreferredAvailabilityZone>us-east-1a</PreferredAvailabilityZone>
-      <CacheClusterCreateTime>2026-12-03T15:57:03.144867Z</CacheClusterCreateTime>
+      <CacheClusterCreateTime>2026-12-16T09:57:47.514789Z</CacheClusterCreateTime>
       <PreferredMaintenanceWindow>sun:23:00-mon:01:30</PreferredMaintenanceWindow>
       <PendingModifiedValues></PendingModifiedValues>
       <CacheSecurityGroups></CacheSecurityGroups>
@@ -353,10 +338,11 @@ date: Thu, 03 Dec 2026 15:57:06 GMT
       <LogDeliveryConfigurations></LogDeliveryConfigurations>
       <NetworkType>ipv4</NetworkType>
       <IpDiscovery>ipv4</IpDiscovery>
+      <DeleteProtection>false</DeleteProtection>
     </CacheCluster>
   </DeleteCacheClusterResult>
   <ResponseMetadata>
-    <RequestId>f6a47727-87ae-4ad1-b992-36c7881cfbfb</RequestId>
+    <RequestId>849dc834-0d0e-49ce-a4fe-1cbeedec4eba</RequestId>
   </ResponseMetadata>
 </DeleteCacheClusterResponse>
 ```
@@ -371,9 +357,9 @@ Poll until the cluster is gone, so the subnet group is free.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155706Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeCacheClusters
 &Version=2015-02-02
@@ -385,9 +371,9 @@ Action=DescribeCacheClusters
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 813421b4-08b1-4e6e-841a-76c7c461023c
+x-amzn-requestid: 36bc3941-a5d4-4bde-a20e-b4efea7c48d0
 content-length: 272
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -395,7 +381,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>CacheClusterNotFound</Code>
     <Message>CacheCluster not found: docs-demo-redis</Message>
   </Error>
-  <RequestId>813421b4-08b1-4e6e-841a-76c7c461023c</RequestId>
+  <RequestId>36bc3941-a5d4-4bde-a20e-b4efea7c48d0</RequestId>
 </ErrorResponse>
 ```
 
@@ -409,9 +395,9 @@ Remove the subnet group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteCacheSubnetGroup
 &Version=2015-02-02
@@ -424,12 +410,12 @@ Action=DeleteCacheSubnetGroup
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 279
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DeleteCacheSubnetGroupResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DeleteCacheSubnetGroupResult></DeleteCacheSubnetGroupResult>
   <ResponseMetadata>
-    <RequestId>edd868a4-4377-4091-bf0c-d23c418b3826</RequestId>
+    <RequestId>f55c84cd-0eec-41ea-aba0-d56ae8095c29</RequestId>
   </ResponseMetadata>
 </DeleteCacheSubnetGroupResponse>
 ```
@@ -438,7 +424,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 77 operations, 18 accepted the placeholder call, 1 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.595* answered `501` in 1.0.385 and were captured again on 2026-11-24.
+Of 77 operations, 17 accepted the placeholder call, 0 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.1285* answered `501` in 1.0.1031. Operations marked *Implemented as of emulator 1.0.595* answered `501` in 1.0.385 and were captured again on 2026-11-24.
 
 ### AddTagsToResource
 
@@ -448,9 +434,9 @@ A tag is a key-value pair where the key and value are case-sensitive.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AddTagsToResource
 &Version=2015-02-02
@@ -460,9 +446,9 @@ Action=AddTagsToResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0bfcd4e0-6053-4b0a-b73e-20642a528934
+x-amzn-requestid: d914dd9c-0d1d-43bb-bb4e-638d1006b751
 content-length: 234
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -471,7 +457,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>The parameter Tags must be provided.</Message>
   </Error>
-  <RequestId>0bfcd4e0-6053-4b0a-b73e-20642a528934</RequestId>
+  <RequestId>d914dd9c-0d1d-43bb-bb4e-638d1006b751</RequestId>
 </ErrorResponse>
 ```
 
@@ -485,9 +471,9 @@ Allows network ingress to a cache security group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 152
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AuthorizeCacheSecurityGroupIngress
 &Version=2015-02-02
@@ -499,9 +485,9 @@ Action=AuthorizeCacheSecurityGroupIngress
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 57329a77-ccd8-46fb-ac3e-06124d831a44
+x-amzn-requestid: ac016ad1-f840-4a2a-8faf-f79c5c1febfa
 content-length: 317
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -509,7 +495,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Use of cache security groups is not permitted in this API version for your account.</Message>
   </Error>
-  <RequestId>57329a77-ccd8-46fb-ac3e-06124d831a44</RequestId>
+  <RequestId>ac016ad1-f840-4a2a-8faf-f79c5c1febfa</RequestId>
 </ErrorResponse>
 ```
 
@@ -523,9 +509,9 @@ Apply the service update.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=BatchApplyUpdateAction
 &Version=2015-02-02
@@ -535,9 +521,9 @@ Action=BatchApplyUpdateAction
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 35c01112-be2d-4851-8177-8c7b5e453718
+x-amzn-requestid: d7abc0a1-82a5-4773-a3d6-ba476612a6aa
 content-length: 340
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -545,7 +531,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>CacheClusterIds or ReplicationGroupIds must name at least one resource to apply service update example to.</Message>
   </Error>
-  <RequestId>35c01112-be2d-4851-8177-8c7b5e453718</RequestId>
+  <RequestId>d7abc0a1-82a5-4773-a3d6-ba476612a6aa</RequestId>
 </ErrorResponse>
 ```
 
@@ -559,9 +545,9 @@ Stop the service update.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=BatchStopUpdateAction
 &Version=2015-02-02
@@ -571,9 +557,9 @@ Action=BatchStopUpdateAction
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 61a40e30-78a4-472b-9a6c-9cb40e8f0af8
+x-amzn-requestid: 53120f2e-a04c-4550-a502-cd72ff2ed84c
 content-length: 339
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -581,7 +567,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>CacheClusterIds or ReplicationGroupIds must name at least one resource to stop service update example on.</Message>
   </Error>
-  <RequestId>61a40e30-78a4-472b-9a6c-9cb40e8f0af8</RequestId>
+  <RequestId>53120f2e-a04c-4550-a502-cd72ff2ed84c</RequestId>
 </ErrorResponse>
 ```
 
@@ -595,9 +581,9 @@ Completes the migration of data.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CompleteMigration
 &Version=2015-02-02
@@ -606,9 +592,9 @@ Action=CompleteMigration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8a5700da-84fa-4d46-8f50-5dc3a21340ba
+x-amzn-requestid: a377e212-c858-4a36-aeec-a7f82fd17364
 content-length: 336
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -616,7 +602,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Either ReplicationGroupId or ServerlessCacheName must be provided to name the target of the migration.</Message>
   </Error>
-  <RequestId>8a5700da-84fa-4d46-8f50-5dc3a21340ba</RequestId>
+  <RequestId>a377e212-c858-4a36-aeec-a7f82fd17364</RequestId>
 </ErrorResponse>
 ```
 
@@ -632,9 +618,9 @@ Creates a copy of an existing serverless cache’s snapshot.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CopyServerlessCacheSnapshot
 &Version=2015-02-02
@@ -645,9 +631,9 @@ Action=CopyServerlessCacheSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: a1c2e660-ce41-47de-a07c-6972109a7288
+x-amzn-requestid: 45bca91a-0262-43b7-bafc-b60542dd1cf0
 content-length: 297
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -655,7 +641,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>ServerlessCacheSnapshotNotFoundFault</Code>
     <Message>Source serverless cache snapshot does not exist.</Message>
   </Error>
-  <RequestId>a1c2e660-ce41-47de-a07c-6972109a7288</RequestId>
+  <RequestId>45bca91a-0262-43b7-bafc-b60542dd1cf0</RequestId>
 </ErrorResponse>
 ```
 
@@ -669,9 +655,9 @@ Makes a copy of an existing snapshot.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 92
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CopySnapshot
 &Version=2015-02-02
@@ -682,9 +668,9 @@ Action=CopySnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 8ffef755-2ddc-483c-985e-7d0a137a5575
+x-amzn-requestid: b567539e-bc4c-47cd-8b39-50592fdb8681
 content-length: 270
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -692,7 +678,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>SnapshotNotFoundFault</Code>
     <Message>Snapshot with name example not found</Message>
   </Error>
-  <RequestId>8ffef755-2ddc-483c-985e-7d0a137a5575</RequestId>
+  <RequestId>b567539e-bc4c-47cd-8b39-50592fdb8681</RequestId>
 </ErrorResponse>
 ```
 
@@ -706,9 +692,9 @@ Creates a cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateCacheCluster
 &Version=2015-02-02
@@ -718,9 +704,9 @@ Action=CreateCacheCluster
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 54e2b07a-66cf-415c-b94a-f61f9cd94f10
+x-amzn-requestid: b62c8922-5236-49b8-bffc-adb986b54408
 content-length: 300
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -728,7 +714,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>The parameter CacheNodeType must be provided and must not be null.</Message>
   </Error>
-  <RequestId>54e2b07a-66cf-415c-b94a-f61f9cd94f10</RequestId>
+  <RequestId>b62c8922-5236-49b8-bffc-adb986b54408</RequestId>
 </ErrorResponse>
 ```
 
@@ -742,9 +728,9 @@ Creates a new Amazon ElastiCache cache parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateCacheParameterGroup
 &Version=2015-02-02
@@ -756,9 +742,9 @@ Action=CreateCacheParameterGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ba9c7efc-f6f7-4b10-897d-466f8a78aaa9
+x-amzn-requestid: 017d6389-1078-4a78-90b8-bfdc26b33555
 content-length: 306
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -766,7 +752,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>CacheParameterGroupFamily example is not a valid parameter group family.</Message>
   </Error>
-  <RequestId>ba9c7efc-f6f7-4b10-897d-466f8a78aaa9</RequestId>
+  <RequestId>017d6389-1078-4a78-90b8-bfdc26b33555</RequestId>
 </ErrorResponse>
 ```
 
@@ -780,9 +766,9 @@ Creates a new cache security group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 101
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateCacheSecurityGroup
 &Version=2015-02-02
@@ -793,9 +779,9 @@ Action=CreateCacheSecurityGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8f7b81ef-7234-4482-9ce5-1c7e902af97b
+x-amzn-requestid: a0e04ab7-2932-4dc8-b514-6787023b768d
 content-length: 317
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -803,7 +789,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Use of cache security groups is not permitted in this API version for your account.</Message>
   </Error>
-  <RequestId>8f7b81ef-7234-4482-9ce5-1c7e902af97b</RequestId>
+  <RequestId>a0e04ab7-2932-4dc8-b514-6787023b768d</RequestId>
 </ErrorResponse>
 ```
 
@@ -817,9 +803,9 @@ Creates a new cache subnet group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 150
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateCacheSubnetGroup
 &Version=2015-02-02
@@ -831,9 +817,9 @@ Action=CreateCacheSubnetGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 62d1ec1b-07eb-427f-918d-dd90993c3677
+x-amzn-requestid: 4bc5f354-ad50-4570-9964-bcb825fd8fe5
 content-length: 279
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -841,7 +827,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidSubnet</Code>
     <Message>Invalid value example for SubnetIds: not a subnet id.</Message>
   </Error>
-  <RequestId>62d1ec1b-07eb-427f-918d-dd90993c3677</RequestId>
+  <RequestId>4bc5f354-ad50-4570-9964-bcb825fd8fe5</RequestId>
 </ErrorResponse>
 ```
 
@@ -855,9 +841,9 @@ Global Datastore offers fully managed, fast, reliable and secure cross-region re
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 127
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateGlobalReplicationGroup
 &Version=2015-02-02
@@ -868,9 +854,9 @@ Action=CreateGlobalReplicationGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 6fb22d1c-1139-45ff-810d-54ebf468baed
+x-amzn-requestid: 11ca0c2a-aa23-420f-b1e7-423a0879f6ec
 content-length: 289
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -878,7 +864,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>ReplicationGroupNotFoundFault</Code>
     <Message>Replication group &apos;example&apos; not found</Message>
   </Error>
-  <RequestId>6fb22d1c-1139-45ff-810d-54ebf468baed</RequestId>
+  <RequestId>11ca0c2a-aa23-420f-b1e7-423a0879f6ec</RequestId>
 </ErrorResponse>
 ```
 
@@ -892,9 +878,9 @@ Creates a Valkey or Redis OSS (cluster mode disabled) or a Valkey or Redis OSS (
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 111
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateReplicationGroup
 &Version=2015-02-02
@@ -905,8 +891,8 @@ Action=CreateReplicationGroup
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 2036
-date: Thu, 03 Dec 2026 15:57:09 GMT
+content-length: 2084
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <CreateReplicationGroupResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <CreateReplicationGroupResult>
@@ -924,11 +910,11 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
           <NodeGroupId>0001</NodeGroupId>
           <Status>creating</Status>
           <PrimaryEndpoint>
-            <Address>127.0.0.1</Address>
-            <Port>45747</Port>
+            <Address>127.0.149.253</Address>
+            <Port>6379</Port>
           </PrimaryEndpoint>
           <ReaderEndpoint>
-… (38 more lines)
+… (39 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -941,9 +927,9 @@ Creates a serverless cache.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateServerlessCache
 &Version=2015-02-02
@@ -954,9 +940,9 @@ Action=CreateServerlessCache
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d230fbae-c47b-4c1a-92f8-c529f974a9db
+x-amzn-requestid: 9a77e1b7-c98a-4bae-978a-d4d9e91f5482
 content-length: 285
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -964,7 +950,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Specified engine does not support serverless cache.</Message>
   </Error>
-  <RequestId>d230fbae-c47b-4c1a-92f8-c529f974a9db</RequestId>
+  <RequestId>9a77e1b7-c98a-4bae-978a-d4d9e91f5482</RequestId>
 </ErrorResponse>
 ```
 
@@ -978,9 +964,9 @@ This API creates a copy of an entire ServerlessCache at a specific moment in tim
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateServerlessCacheSnapshot
 &Version=2015-02-02
@@ -991,9 +977,9 @@ Action=CreateServerlessCacheSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: b641991c-7c7e-4a39-a4b9-d0434c8d6a23
+x-amzn-requestid: 9b0858a8-dee2-47ad-a845-73d5c1ce85a6
 content-length: 286
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1001,7 +987,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>ServerlessCacheNotFoundFault</Code>
     <Message>Serverless cache with name example not found.</Message>
   </Error>
-  <RequestId>b641991c-7c7e-4a39-a4b9-d0434c8d6a23</RequestId>
+  <RequestId>9b0858a8-dee2-47ad-a845-73d5c1ce85a6</RequestId>
 </ErrorResponse>
 ```
 
@@ -1015,9 +1001,9 @@ Creates a copy of an entire cluster or replication group at a specific moment in
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateSnapshot
 &Version=2015-02-02
@@ -1027,9 +1013,9 @@ Action=CreateSnapshot
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c8b36e2f-4836-4ea8-88eb-a6e01ac754e0
+x-amzn-requestid: 17f897c2-4158-486b-9e02-b274ae1dc406
 content-length: 367
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1037,7 +1023,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>Either CacheClusterId or ReplicationGroupId must be specified: a snapshot is taken of an existing cluster or replication group.</Message>
   </Error>
-  <RequestId>c8b36e2f-4836-4ea8-88eb-a6e01ac754e0</RequestId>
+  <RequestId>17f897c2-4158-486b-9e02-b274ae1dc406</RequestId>
 </ErrorResponse>
 ```
 
@@ -1051,9 +1037,9 @@ For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateUser
 &Version=2015-02-02
@@ -1066,9 +1052,9 @@ Action=CreateUser
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: f68b6def-e3b8-4810-a30f-e03094cad808
+x-amzn-requestid: b3b43976-fdd6-432f-a6a2-7bebc51d5594
 content-length: 301
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1076,7 +1062,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Access control options are available for Redis version 6.0 onwards.</Message>
   </Error>
-  <RequestId>f68b6def-e3b8-4810-a30f-e03094cad808</RequestId>
+  <RequestId>b3b43976-fdd6-432f-a6a2-7bebc51d5594</RequestId>
 </ErrorResponse>
 ```
 
@@ -1090,9 +1076,9 @@ For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user g
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateUserGroup
 &Version=2015-02-02
@@ -1103,9 +1089,9 @@ Action=CreateUserGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 559732e9-70ce-4a6e-8163-77e297d72eec
+x-amzn-requestid: 607ea7d2-7e65-426a-9a19-b75ed51532f2
 content-length: 301
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1113,7 +1099,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Access control options are available for Redis version 6.0 onwards.</Message>
   </Error>
-  <RequestId>559732e9-70ce-4a6e-8163-77e297d72eec</RequestId>
+  <RequestId>607ea7d2-7e65-426a-9a19-b75ed51532f2</RequestId>
 </ErrorResponse>
 ```
 
@@ -1127,9 +1113,9 @@ Decreases the number of node groups in a Global datastore
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 141
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DecreaseNodeGroupsInGlobalReplicationGroup
 &Version=2015-02-02
@@ -1141,9 +1127,9 @@ Action=DecreaseNodeGroupsInGlobalReplicationGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d9aff5cf-8922-4e6d-8ba5-115dc94f785c
+x-amzn-requestid: 0627354e-f4aa-4bdf-b2b3-4abbd17183cf
 content-length: 408
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1151,7 +1137,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid value false for ApplyImmediately: this emulator applies a Global datastore change at once, and the GlobalReplicationGroup shape has no member to report a pending one.</Message>
   </Error>
-  <RequestId>d9aff5cf-8922-4e6d-8ba5-115dc94f785c</RequestId>
+  <RequestId>0627354e-f4aa-4bdf-b2b3-4abbd17183cf</RequestId>
 </ErrorResponse>
 ```
 
@@ -1165,9 +1151,9 @@ Dynamically decreases the number of replicas in a Valkey or Redis OSS (cluster m
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DecreaseReplicaCount
 &Version=2015-02-02
@@ -1178,9 +1164,9 @@ Action=DecreaseReplicaCount
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e1bbfd0b-a6ad-4ccb-918b-9d1236b37645
+x-amzn-requestid: e29c9e27-4ccd-4e0c-878c-01b6a9ea8bb0
 content-length: 326
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1188,7 +1174,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid value false for ApplyImmediately: ApplyImmediately=False is not currently supported.</Message>
   </Error>
-  <RequestId>e1bbfd0b-a6ad-4ccb-918b-9d1236b37645</RequestId>
+  <RequestId>e29c9e27-4ccd-4e0c-878c-01b6a9ea8bb0</RequestId>
 </ErrorResponse>
 ```
 
@@ -1202,9 +1188,9 @@ Deletes a previously provisioned cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteCacheCluster
 &Version=2015-02-02
@@ -1214,9 +1200,9 @@ Action=DeleteCacheCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: d5c04b4a-2d37-46c0-8203-ff6f58db7f9b
+x-amzn-requestid: f9e8d02d-6073-4bbf-95de-eaf17075381e
 content-length: 264
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1224,7 +1210,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>CacheClusterNotFound</Code>
     <Message>CacheCluster not found: example</Message>
   </Error>
-  <RequestId>d5c04b4a-2d37-46c0-8203-ff6f58db7f9b</RequestId>
+  <RequestId>f9e8d02d-6073-4bbf-95de-eaf17075381e</RequestId>
 </ErrorResponse>
 ```
 
@@ -1238,9 +1224,9 @@ Deletes the specified cache parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteCacheParameterGroup
 &Version=2015-02-02
@@ -1250,9 +1236,9 @@ Action=DeleteCacheParameterGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: ce6c9ae8-c848-4549-8f75-a04d1010e6a9
+x-amzn-requestid: 8bf06da6-20db-4e13-882b-3d08c65954ce
 content-length: 277
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1260,7 +1246,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>CacheParameterGroupNotFound</Code>
     <Message>CacheParameterGroupnot found: example</Message>
   </Error>
-  <RequestId>ce6c9ae8-c848-4549-8f75-a04d1010e6a9</RequestId>
+  <RequestId>8bf06da6-20db-4e13-882b-3d08c65954ce</RequestId>
 </ErrorResponse>
 ```
 
@@ -1274,9 +1260,9 @@ Deletes a cache security group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteCacheSecurityGroup
 &Version=2015-02-02
@@ -1286,9 +1272,9 @@ Action=DeleteCacheSecurityGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 7ea714e3-723c-47c4-99c6-471b23c1e259
+x-amzn-requestid: e6eec1c7-6d6e-42f2-93d5-453c59ed261f
 content-length: 317
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1296,7 +1282,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Use of cache security groups is not permitted in this API version for your account.</Message>
   </Error>
-  <RequestId>7ea714e3-723c-47c4-99c6-471b23c1e259</RequestId>
+  <RequestId>e6eec1c7-6d6e-42f2-93d5-453c59ed261f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1310,9 +1296,9 @@ Deletes a cache subnet group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteCacheSubnetGroup
 &Version=2015-02-02
@@ -1322,9 +1308,9 @@ Action=DeleteCacheSubnetGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 653a784d-dada-4fd6-b236-36f8ddd5974d
+x-amzn-requestid: e1061ea1-ab9b-40d6-9631-f323fd172e5a
 content-length: 284
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1332,7 +1318,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>CacheSubnetGroupNotFoundFault</Code>
     <Message>Cache Subnet Group example does not exist.</Message>
   </Error>
-  <RequestId>653a784d-dada-4fd6-b236-36f8ddd5974d</RequestId>
+  <RequestId>e1061ea1-ab9b-40d6-9631-f323fd172e5a</RequestId>
 </ErrorResponse>
 ```
 
@@ -1346,9 +1332,9 @@ Deleting a Global datastore is a two-step process: First, you must DisassociateG
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 123
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteGlobalReplicationGroup
 &Version=2015-02-02
@@ -1359,9 +1345,9 @@ Action=DeleteGlobalReplicationGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 531739f9-dfec-4f33-b466-976a28c3d051
+x-amzn-requestid: 6228ae93-843c-4a8f-9e65-bb93f7745ac9
 content-length: 282
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1369,7 +1355,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>GlobalReplicationGroupNotFoundFault</Code>
     <Message>Global Replication Group not found</Message>
   </Error>
-  <RequestId>531739f9-dfec-4f33-b466-976a28c3d051</RequestId>
+  <RequestId>6228ae93-843c-4a8f-9e65-bb93f7745ac9</RequestId>
 </ErrorResponse>
 ```
 
@@ -1385,9 +1371,9 @@ Deletes an existing replication group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteReplicationGroup
 &Version=2015-02-02
@@ -1397,9 +1383,9 @@ Action=DeleteReplicationGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8d5e71f8-c2a4-462c-970e-f340a8dffbc4
+x-amzn-requestid: 1eae80fd-8120-4b29-8a0a-61588362c053
 content-length: 305
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1407,7 +1393,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>InvalidReplicationGroupState</Code>
     <Message>Cache cluster example-001 is not in a valid state to be deleted.</Message>
   </Error>
-  <RequestId>8d5e71f8-c2a4-462c-970e-f340a8dffbc4</RequestId>
+  <RequestId>1eae80fd-8120-4b29-8a0a-61588362c053</RequestId>
 </ErrorResponse>
 ```
 
@@ -1421,9 +1407,9 @@ Deletes a specified existing serverless cache.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteServerlessCache
 &Version=2015-02-02
@@ -1433,9 +1419,9 @@ Action=DeleteServerlessCache
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: a8d7aea2-4c39-47a4-ad39-cf0c8adeff21
+x-amzn-requestid: 6de160ad-59d1-436f-b1bc-e1af1169725d
 content-length: 286
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1443,7 +1429,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>ServerlessCacheNotFoundFault</Code>
     <Message>Serverless cache with name example not found.</Message>
   </Error>
-  <RequestId>a8d7aea2-4c39-47a4-ad39-cf0c8adeff21</RequestId>
+  <RequestId>6de160ad-59d1-436f-b1bc-e1af1169725d</RequestId>
 </ErrorResponse>
 ```
 
@@ -1459,9 +1445,9 @@ Deletes an existing serverless cache snapshot.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteServerlessCacheSnapshot
 &Version=2015-02-02
@@ -1471,9 +1457,9 @@ Action=DeleteServerlessCacheSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 6c2b511f-8a89-49ec-8044-96f32b81c972
+x-amzn-requestid: fb20215d-7d3e-4568-8f3d-f6743a74a881
 content-length: 311
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1481,7 +1467,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>ServerlessCacheSnapshotNotFoundFault</Code>
     <Message>Serverless cache snapshot with specified name does not exists.</Message>
   </Error>
-  <RequestId>6c2b511f-8a89-49ec-8044-96f32b81c972</RequestId>
+  <RequestId>fb20215d-7d3e-4568-8f3d-f6743a74a881</RequestId>
 </ErrorResponse>
 ```
 
@@ -1495,9 +1481,9 @@ Deletes an existing snapshot.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteSnapshot
 &Version=2015-02-02
@@ -1507,9 +1493,9 @@ Action=DeleteSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 0d6cd9cb-419d-48cd-b235-b4c50aeb28ac
+x-amzn-requestid: 788f0ca2-6073-4665-a161-a48bda2420ae
 content-length: 270
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1517,7 +1503,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>SnapshotNotFoundFault</Code>
     <Message>Snapshot with name example not found</Message>
   </Error>
-  <RequestId>0d6cd9cb-419d-48cd-b235-b4c50aeb28ac</RequestId>
+  <RequestId>788f0ca2-6073-4665-a161-a48bda2420ae</RequestId>
 </ErrorResponse>
 ```
 
@@ -1531,9 +1517,9 @@ For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteUser
 &Version=2015-02-02
@@ -1543,9 +1529,9 @@ Action=DeleteUser
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: ec0c2bb3-748e-4dae-8d18-b2a4ed7fab21
+x-amzn-requestid: 83aafe97-0701-44d7-90d8-f0a8bf18f61e
 content-length: 248
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1553,7 +1539,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>UserNotFound</Code>
     <Message>User example not found.</Message>
   </Error>
-  <RequestId>ec0c2bb3-748e-4dae-8d18-b2a4ed7fab21</RequestId>
+  <RequestId>83aafe97-0701-44d7-90d8-f0a8bf18f61e</RequestId>
 </ErrorResponse>
 ```
 
@@ -1567,9 +1553,9 @@ For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteUserGroup
 &Version=2015-02-02
@@ -1579,9 +1565,9 @@ Action=DeleteUserGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 6b7cb806-0915-44ff-8a7f-8c9ff02b5409
+x-amzn-requestid: cb0ec07f-cc6e-4bc0-b50c-57825edc7e48
 content-length: 259
-date: Thu, 03 Dec 2026 15:57:09 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1589,7 +1575,7 @@ date: Thu, 03 Dec 2026 15:57:09 GMT
     <Code>UserGroupNotFound</Code>
     <Message>User group example not found.</Message>
   </Error>
-  <RequestId>6b7cb806-0915-44ff-8a7f-8c9ff02b5409</RequestId>
+  <RequestId>cb0ec07f-cc6e-4bc0-b50c-57825edc7e48</RequestId>
 </ErrorResponse>
 ```
 
@@ -1603,9 +1589,9 @@ Returns information about all provisioned clusters if no cluster identifier is s
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155709Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeCacheClusters
 &Version=2015-02-02
@@ -1614,30 +1600,30 @@ Action=DescribeCacheClusters
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1877
-date: Thu, 03 Dec 2026 15:57:12 GMT
+content-length: 1817
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeCacheClustersResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeCacheClustersResult>
     <CacheClusters>
       <CacheCluster xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
         <CacheClusterId>example-001</CacheClusterId>
-        <ConfigurationEndpoint>
-          <Address>127.0.0.1</Address>
-          <Port>45747</Port>
-        </ConfigurationEndpoint>
-        <ClientDownloadLandingPage>https://console.aws.amazon.com/elasticache/home#client-download:</ClientDownloadLandingPage>
+        <ClientDownloadLandingPage>https://127.0.0.1:9297/elasticache/home#client-download:</ClientDownloadLandingPage>
         <Engine>redis</Engine>
         <EngineVersion>7.1.0</EngineVersion>
-        <CacheClusterStatus>available</CacheClusterStatus>
+        <CacheClusterStatus>creating</CacheClusterStatus>
         <NumCacheNodes>1</NumCacheNodes>
         <PreferredAvailabilityZone>us-east-1a</PreferredAvailabilityZone>
-        <CacheClusterCreateTime>2026-12-03T15:57:09.218153Z</CacheClusterCreateTime>
+        <CacheClusterCreateTime>2026-12-16T09:57:53.741647Z</CacheClusterCreateTime>
         <PreferredMaintenanceWindow>sun:23:00-mon:01:30</PreferredMaintenanceWindow>
         <PendingModifiedValues></PendingModifiedValues>
         <CacheSecurityGroups></CacheSecurityGroups>
         <CacheParameterGroup>
-… (22 more lines)
+          <CacheParameterGroupName>default.redis7</CacheParameterGroupName>
+          <ParameterApplyStatus>in-sync</ParameterApplyStatus>
+          <CacheNodeIdsToReboot></CacheNodeIdsToReboot>
+        </CacheParameterGroup>
+… (19 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values. See [the walkthrough](#3-describecacheclusters) for a successful call.
@@ -1650,9 +1636,9 @@ Returns a list of the available cache engines and their versions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeCacheEngineVersions
 &Version=2015-02-02
@@ -1662,7 +1648,7 @@ Action=DescribeCacheEngineVersions
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 7575
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeCacheEngineVersionsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeCacheEngineVersionsResult>
@@ -1697,9 +1683,9 @@ Returns a list of cache parameter group descriptions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeCacheParameterGroups
 &Version=2015-02-02
@@ -1709,7 +1695,7 @@ Action=DescribeCacheParameterGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 8132
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeCacheParameterGroupsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeCacheParameterGroupsResult>
@@ -1744,9 +1730,9 @@ Returns the detailed parameter list for a particular cache parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 85
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeCacheParameters
 &Version=2015-02-02
@@ -1756,9 +1742,9 @@ Action=DescribeCacheParameters
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 7f4af787-5064-424b-9bee-3f2918e02fed
+x-amzn-requestid: 5f7e000e-0b11-4871-ad09-8de52f373693
 content-length: 281
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1766,7 +1752,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>CacheParameterGroupNotFound</Code>
     <Message>CacheParameterGroupnot found: example-001</Message>
   </Error>
-  <RequestId>7f4af787-5064-424b-9bee-3f2918e02fed</RequestId>
+  <RequestId>5f7e000e-0b11-4871-ad09-8de52f373693</RequestId>
 </ErrorResponse>
 ```
 
@@ -1780,9 +1766,9 @@ Returns a list of cache security group descriptions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeCacheSecurityGroups
 &Version=2015-02-02
@@ -1791,9 +1777,9 @@ Action=DescribeCacheSecurityGroups
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8bf9dc97-2c76-4c58-9528-e1c2d7ee004f
+x-amzn-requestid: 96e2e958-6cff-4331-b500-75a07edbfc84
 content-length: 317
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1801,7 +1787,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Use of cache security groups is not permitted in this API version for your account.</Message>
   </Error>
-  <RequestId>8bf9dc97-2c76-4c58-9528-e1c2d7ee004f</RequestId>
+  <RequestId>96e2e958-6cff-4331-b500-75a07edbfc84</RequestId>
 </ErrorResponse>
 ```
 
@@ -1815,9 +1801,9 @@ Returns a list of cache subnet group descriptions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeCacheSubnetGroups
 &Version=2015-02-02
@@ -1827,14 +1813,14 @@ Action=DescribeCacheSubnetGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 330
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeCacheSubnetGroupsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeCacheSubnetGroupsResult>
     <CacheSubnetGroups></CacheSubnetGroups>
   </DescribeCacheSubnetGroupsResult>
   <ResponseMetadata>
-    <RequestId>e03e47bd-1197-4d0a-806b-63a5b4dcd48d</RequestId>
+    <RequestId>149205f8-46de-4b76-a4f8-099e9b759d99</RequestId>
   </ResponseMetadata>
 </DescribeCacheSubnetGroupsResponse>
 ```
@@ -1849,9 +1835,9 @@ Returns the default engine and system parameter information for the specified ca
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEngineDefaultParameters
 &Version=2015-02-02
@@ -1861,9 +1847,9 @@ Action=DescribeEngineDefaultParameters
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 62f4e932-e870-44d1-ac68-a12fad948cd4
+x-amzn-requestid: 75b72c41-06bd-4170-b6c5-f6de70b6da2b
 content-length: 310
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -1871,7 +1857,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>CacheParameterGroupFamily example-001 is not a valid parameter group family.</Message>
   </Error>
-  <RequestId>62f4e932-e870-44d1-ac68-a12fad948cd4</RequestId>
+  <RequestId>75b72c41-06bd-4170-b6c5-f6de70b6da2b</RequestId>
 </ErrorResponse>
 ```
 
@@ -1885,9 +1871,9 @@ Returns events related to clusters, cache security groups, and cache parameter g
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEvents
 &Version=2015-02-02
@@ -1896,8 +1882,8 @@ Action=DescribeEvents
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1718
-date: Thu, 03 Dec 2026 15:57:12 GMT
+content-length: 1282
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeEventsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeEventsResult>
@@ -1905,21 +1891,21 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
       <Event xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
         <SourceIdentifier>example</SourceIdentifier>
         <SourceType>replication-group</SourceType>
-        <Message>Replication group status changed from creating to available</Message>
-        <Date>2026-12-03T15:57:12.218153Z</Date>
-      </Event>
-      <Event>
-        <SourceIdentifier>example-001</SourceIdentifier>
-        <SourceType>cache-cluster</SourceType>
-        <Message>Cache cluster status changed from creating to available</Message>
-        <Date>2026-12-03T15:57:12.218153Z</Date>
-      </Event>
-      <Event>
-        <SourceIdentifier>example</SourceIdentifier>
-        <SourceType>replication-group</SourceType>
         <Message>Replication group created</Message>
-        <Date>2026-12-03T15:57:09.218153Z</Date>
-… (31 more lines)
+        <Date>2026-12-16T09:57:53.741647Z</Date>
+      </Event>
+      <Event>
+        <SourceIdentifier>docs-demo</SourceIdentifier>
+        <SourceType>cache-subnet-group</SourceType>
+        <Message>Cache subnet group deleted</Message>
+        <Date>2026-12-16T09:57:53.687357Z</Date>
+      </Event>
+      <Event>
+        <SourceIdentifier>docs-demo-redis</SourceIdentifier>
+        <SourceType>cache-cluster</SourceType>
+        <Message>Cache cluster deleted</Message>
+        <Date>2026-12-16T09:57:50.6018Z</Date>
+… (19 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1932,9 +1918,9 @@ Returns information about a particular global replication group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeGlobalReplicationGroups
 &Version=2015-02-02
@@ -1944,14 +1930,14 @@ Action=DescribeGlobalReplicationGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 366
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeGlobalReplicationGroupsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeGlobalReplicationGroupsResult>
     <GlobalReplicationGroups></GlobalReplicationGroups>
   </DescribeGlobalReplicationGroupsResult>
   <ResponseMetadata>
-    <RequestId>31f4b396-36c5-4c97-946a-a50507a2186b</RequestId>
+    <RequestId>ee1cdfb0-ff91-40ea-bc73-2f306f26b79f</RequestId>
   </ResponseMetadata>
 </DescribeGlobalReplicationGroupsResponse>
 ```
@@ -1966,9 +1952,9 @@ Returns information about a particular replication group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeReplicationGroups
 &Version=2015-02-02
@@ -1977,8 +1963,8 @@ Action=DescribeReplicationGroups
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 2164
-date: Thu, 03 Dec 2026 15:57:12 GMT
+content-length: 2135
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeReplicationGroupsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeReplicationGroupsResult>
@@ -1987,7 +1973,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
         <ReplicationGroupId>example</ReplicationGroupId>
         <Description>example</Description>
         <GlobalReplicationGroupInfo></GlobalReplicationGroupInfo>
-        <Status>available</Status>
+        <Status>creating</Status>
         <PendingModifiedValues></PendingModifiedValues>
         <MemberClusters>
           <ClusterId>example-001</ClusterId>
@@ -1995,12 +1981,12 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
         <NodeGroups>
           <NodeGroup>
             <NodeGroupId>0001</NodeGroupId>
-            <Status>available</Status>
+            <Status>creating</Status>
             <PrimaryEndpoint>
-              <Address>127.0.0.1</Address>
-              <Port>45747</Port>
+              <Address>127.0.149.253</Address>
+              <Port>6379</Port>
             </PrimaryEndpoint>
-… (44 more lines)
+… (41 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -2013,9 +1999,9 @@ Returns information about reserved cache nodes for this account, or about a spec
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeReservedCacheNodes
 &Version=2015-02-02
@@ -2025,14 +2011,14 @@ Action=DescribeReservedCacheNodes
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 336
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeReservedCacheNodesResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeReservedCacheNodesResult>
     <ReservedCacheNodes></ReservedCacheNodes>
   </DescribeReservedCacheNodesResult>
   <ResponseMetadata>
-    <RequestId>5676e1bc-88aa-40ae-8744-225eb5fc29c7</RequestId>
+    <RequestId>0b273df1-31e3-4426-9513-9de47ce2b87a</RequestId>
   </ResponseMetadata>
 </DescribeReservedCacheNodesResponse>
 ```
@@ -2047,9 +2033,9 @@ Lists available reserved cache node offerings.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeReservedCacheNodesOfferings
 &Version=2015-02-02
@@ -2059,7 +2045,7 @@ Action=DescribeReservedCacheNodesOfferings
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 56263
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeReservedCacheNodesOfferingsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeReservedCacheNodesOfferingsResult>
@@ -2094,9 +2080,9 @@ Returns information about serverless cache snapshots.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeServerlessCacheSnapshots
 &Version=2015-02-02
@@ -2106,14 +2092,14 @@ Action=DescribeServerlessCacheSnapshots
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 372
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeServerlessCacheSnapshotsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeServerlessCacheSnapshotsResult>
     <ServerlessCacheSnapshots></ServerlessCacheSnapshots>
   </DescribeServerlessCacheSnapshotsResult>
   <ResponseMetadata>
-    <RequestId>588eb732-e7ae-4e74-bb93-8ee58bf9521e</RequestId>
+    <RequestId>676fcb55-c854-41a4-adb0-dd97526eba85</RequestId>
   </ResponseMetadata>
 </DescribeServerlessCacheSnapshotsResponse>
 ```
@@ -2128,9 +2114,9 @@ Returns information about a specific serverless cache.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeServerlessCaches
 &Version=2015-02-02
@@ -2140,14 +2126,14 @@ Action=DescribeServerlessCaches
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 324
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeServerlessCachesResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeServerlessCachesResult>
     <ServerlessCaches></ServerlessCaches>
   </DescribeServerlessCachesResult>
   <ResponseMetadata>
-    <RequestId>2817c84e-815e-43ff-a127-5031dafbc26e</RequestId>
+    <RequestId>baf30af7-8edc-44b4-8827-8fd9d35b8dde</RequestId>
   </ResponseMetadata>
 </DescribeServerlessCachesResponse>
 ```
@@ -2162,9 +2148,9 @@ Returns details of the service updates
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeServiceUpdates
 &Version=2015-02-02
@@ -2174,7 +2160,7 @@ Action=DescribeServiceUpdates
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 7739
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeServiceUpdatesResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeServiceUpdatesResult>
@@ -2209,9 +2195,9 @@ Returns information about cluster or replication group snapshots.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeSnapshots
 &Version=2015-02-02
@@ -2221,14 +2207,14 @@ Action=DescribeSnapshots
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 282
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeSnapshotsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeSnapshotsResult>
     <Snapshots></Snapshots>
   </DescribeSnapshotsResult>
   <ResponseMetadata>
-    <RequestId>fff87ddd-0703-4cf2-beab-a1f4ccb4c1d5</RequestId>
+    <RequestId>6fc70cae-9e4e-40bd-bf8e-62918693ed91</RequestId>
   </ResponseMetadata>
 </DescribeSnapshotsResponse>
 ```
@@ -2243,9 +2229,9 @@ Returns details of the update actions
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeUpdateActions
 &Version=2015-02-02
@@ -2255,7 +2241,7 @@ Action=DescribeUpdateActions
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 7107
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeUpdateActionsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeUpdateActionsResult>
@@ -2268,10 +2254,10 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
         <ServiceUpdateStatus>available</ServiceUpdateStatus>
         <ServiceUpdateRecommendedApplyByDate>2039-01-01T00:00:00Z</ServiceUpdateRecommendedApplyByDate>
         <ServiceUpdateType>engine-major-version-update</ServiceUpdateType>
-        <UpdateActionAvailableDate>2026-12-03T15:57:09.218153Z</UpdateActionAvailableDate>
+        <UpdateActionAvailableDate>2026-12-16T09:57:53.741647Z</UpdateActionAvailableDate>
         <UpdateActionStatus>not-applied</UpdateActionStatus>
         <NodesUpdated>0/1</NodesUpdated>
-        <UpdateActionStatusModifiedDate>2026-12-03T15:57:09.218153Z</UpdateActionStatusModifiedDate>
+        <UpdateActionStatusModifiedDate>2026-12-16T09:57:53.741647Z</UpdateActionStatusModifiedDate>
         <SlaMet>n/a</SlaMet>
         <EstimatedUpdateTime>15 minutes</EstimatedUpdateTime>
         <Engine>redis</Engine>
@@ -2290,9 +2276,9 @@ Returns a list of user groups.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeUserGroups
 &Version=2015-02-02
@@ -2302,14 +2288,14 @@ Action=DescribeUserGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 288
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeUserGroupsResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeUserGroupsResult>
     <UserGroups></UserGroups>
   </DescribeUserGroupsResult>
   <ResponseMetadata>
-    <RequestId>8d68896c-f69a-4c97-8756-be6aac369bea</RequestId>
+    <RequestId>90f6b0b9-c070-4bd6-8cbb-0da8cd6dd593</RequestId>
   </ResponseMetadata>
 </DescribeUserGroupsResponse>
 ```
@@ -2324,9 +2310,9 @@ Returns a list of users.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 39
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeUsers
 &Version=2015-02-02
@@ -2336,7 +2322,7 @@ Action=DescribeUsers
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 676
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <DescribeUsersResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <DescribeUsersResult>
@@ -2357,7 +2343,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     </Users>
   </DescribeUsersResult>
   <ResponseMetadata>
-    <RequestId>bdfbf25a-83a4-421e-b534-3097f5855e50</RequestId>
+    <RequestId>fd64172f-3ff0-425d-95b6-162c2188ccdd</RequestId>
 … (2 more lines)
 ```
 
@@ -2371,23 +2357,23 @@ Remove a secondary cluster from the Global datastore using the Global datastore 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 163
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 157
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DisassociateGlobalReplicationGroup
 &Version=2015-02-02
-&GlobalReplicationGroupId=example-001
-&ReplicationGroupId=example-001
-&ReplicationGroupRegion=example-001
+&GlobalReplicationGroupId=docs-demo
+&ReplicationGroupId=docs-demo
+&ReplicationGroupRegion=docs-demo
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 96395b2b-c1bf-4425-ad40-85d885830304
+x-amzn-requestid: 52b9312d-2ce4-4370-bb30-a581fd252c7e
 content-length: 282
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -2395,7 +2381,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>GlobalReplicationGroupNotFoundFault</Code>
     <Message>Global Replication Group not found</Message>
   </Error>
-  <RequestId>96395b2b-c1bf-4425-ad40-85d885830304</RequestId>
+  <RequestId>52b9312d-2ce4-4370-bb30-a581fd252c7e</RequestId>
 </ErrorResponse>
 ```
 
@@ -2409,22 +2395,22 @@ Provides the functionality to export the serverless cache snapshot data to Amazo
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 120
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 116
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ExportServerlessCacheSnapshot
 &Version=2015-02-02
-&ServerlessCacheSnapshotName=example-001
-&S3BucketName=example-001
+&ServerlessCacheSnapshotName=docs-demo
+&S3BucketName=docs-demo
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: bbb39909-d35d-4f02-a1c6-a04699a9c00e
+x-amzn-requestid: a80cda6f-d9ef-417f-849d-035052d159fc
 content-length: 311
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -2432,7 +2418,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>ServerlessCacheSnapshotNotFoundFault</Code>
     <Message>Serverless cache snapshot with specified name does not exists.</Message>
   </Error>
-  <RequestId>bbb39909-d35d-4f02-a1c6-a04699a9c00e</RequestId>
+  <RequestId>a80cda6f-d9ef-417f-849d-035052d159fc</RequestId>
 </ErrorResponse>
 ```
 
@@ -2446,23 +2432,23 @@ Used to failover the primary region to a secondary region.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 157
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 151
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=FailoverGlobalReplicationGroup
 &Version=2015-02-02
-&GlobalReplicationGroupId=example-001
-&PrimaryRegion=example-001
-&PrimaryReplicationGroupId=example-001
+&GlobalReplicationGroupId=docs-demo
+&PrimaryRegion=docs-demo
+&PrimaryReplicationGroupId=docs-demo
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 143b18de-f6e8-40ef-b95f-5eb1e929aaee
+x-amzn-requestid: a523634c-7b55-4977-98c0-aae52eded544
 content-length: 282
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -2470,7 +2456,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>GlobalReplicationGroupNotFoundFault</Code>
     <Message>Global Replication Group not found</Message>
   </Error>
-  <RequestId>143b18de-f6e8-40ef-b95f-5eb1e929aaee</RequestId>
+  <RequestId>a523634c-7b55-4977-98c0-aae52eded544</RequestId>
 </ErrorResponse>
 ```
 
@@ -2484,13 +2470,13 @@ Increase the number of node groups in the Global datastore
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 145
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 143
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=IncreaseNodeGroupsInGlobalReplicationGroup
 &Version=2015-02-02
-&GlobalReplicationGroupId=example-001
+&GlobalReplicationGroupId=docs-demo
 &NodeGroupCount=1
 &ApplyImmediately=false
 ```
@@ -2498,9 +2484,9 @@ Action=IncreaseNodeGroupsInGlobalReplicationGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: bf31b026-1950-4aae-be19-899424818fb1
+x-amzn-requestid: c0002a64-5014-4f90-8893-c659a84b10e3
 content-length: 408
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -2508,7 +2494,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid value false for ApplyImmediately: this emulator applies a Global datastore change at once, and the GlobalReplicationGroup shape has no member to report a pending one.</Message>
   </Error>
-  <RequestId>bf31b026-1950-4aae-be19-899424818fb1</RequestId>
+  <RequestId>c0002a64-5014-4f90-8893-c659a84b10e3</RequestId>
 </ErrorResponse>
 ```
 
@@ -2522,22 +2508,22 @@ Dynamically increases the number of replicas in a Valkey or Redis OSS (cluster m
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 100
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 98
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=IncreaseReplicaCount
 &Version=2015-02-02
-&ReplicationGroupId=example-001
+&ReplicationGroupId=docs-demo
 &ApplyImmediately=false
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 040e2a1d-8e8a-439e-a03e-a2558c929bf4
+x-amzn-requestid: 3d734849-49ec-41cc-955b-f242708cc4ff
 content-length: 326
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -2545,7 +2531,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid value false for ApplyImmediately: ApplyImmediately=False is not currently supported.</Message>
   </Error>
-  <RequestId>040e2a1d-8e8a-439e-a03e-a2558c929bf4</RequestId>
+  <RequestId>3d734849-49ec-41cc-955b-f242708cc4ff</RequestId>
 </ErrorResponse>
 ```
 
@@ -2559,9 +2545,9 @@ Lists all available node types that you can scale with your cluster's replicatio
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListAllowedNodeTypeModifications
 &Version=2015-02-02
@@ -2570,9 +2556,9 @@ Action=ListAllowedNodeTypeModifications
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: f1aa2bb6-5f55-4507-b793-b3996b8a311a
+x-amzn-requestid: f012b6d2-624e-4b8f-87b1-f6920142b100
 content-length: 302
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -2580,7 +2566,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>Either CacheClusterId or ReplicationGroupId must be specified.</Message>
   </Error>
-  <RequestId>f1aa2bb6-5f55-4507-b793-b3996b8a311a</RequestId>
+  <RequestId>f012b6d2-624e-4b8f-87b1-f6920142b100</RequestId>
 </ErrorResponse>
 ```
 
@@ -2594,21 +2580,21 @@ Lists all tags currently on a named resource.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 68
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListTagsForResource
 &Version=2015-02-02
-&ResourceName=example-001
+&ResourceName=docs-demo
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 5bcfb742-43ff-4aa2-84ae-f469e8df184d
+x-amzn-requestid: cfad29ab-cf94-4db9-bb76-47e25c34776e
 content-length: 267
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -2616,7 +2602,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidARN</Code>
     <Message>Input ARN string does not have 7 components.</Message>
   </Error>
-  <RequestId>5bcfb742-43ff-4aa2-84ae-f469e8df184d</RequestId>
+  <RequestId>cfad29ab-cf94-4db9-bb76-47e25c34776e</RequestId>
 </ErrorResponse>
 ```
 
@@ -2630,45 +2616,33 @@ Modifies the settings for a cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 69
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyCacheCluster
 &Version=2015-02-02
-&CacheClusterId=example-001
+&CacheClusterId=docs-demo
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 404 Not Found
 content-type: text/xml
-content-length: 2209
-date: Thu, 03 Dec 2026 15:57:12 GMT
+x-amzn-requestid: 2145fabe-a43c-4166-bf41-8c6038be73d2
+content-length: 266
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
-<ModifyCacheClusterResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
-  <ModifyCacheClusterResult>
-    <CacheCluster xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
-      <CacheClusterId>example-001</CacheClusterId>
-      <ConfigurationEndpoint>
-        <Address>127.0.0.1</Address>
-        <Port>45747</Port>
-      </ConfigurationEndpoint>
-      <ClientDownloadLandingPage>https://console.aws.amazon.com/elasticache/home#client-download:</ClientDownloadLandingPage>
-      <Engine>redis</Engine>
-      <EngineVersion>7.1.0</EngineVersion>
-      <CacheClusterStatus>available</CacheClusterStatus>
-      <NumCacheNodes>1</NumCacheNodes>
-      <PreferredAvailabilityZone>us-east-1a</PreferredAvailabilityZone>
-      <CacheClusterCreateTime>2026-12-03T15:57:09.218153Z</CacheClusterCreateTime>
-      <PreferredMaintenanceWindow>sun:23:00-mon:01:30</PreferredMaintenanceWindow>
-      <PendingModifiedValues></PendingModifiedValues>
-      <CacheSecurityGroups></CacheSecurityGroups>
-      <CacheParameterGroup>
-        <CacheParameterGroupName>default.redis7</CacheParameterGroupName>
-… (33 more lines)
+<ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>CacheClusterNotFound</Code>
+    <Message>CacheCluster not found: docs-demo</Message>
+  </Error>
+  <RequestId>2145fabe-a43c-4166-bf41-8c6038be73d2</RequestId>
+</ErrorResponse>
 ```
 
-Accepted: the emulator answered `200 OK` even with placeholder values.
+`404` `CacheClusterNotFound`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### ModifyCacheParameterGroup
 
@@ -2678,21 +2652,21 @@ Modifies the parameters of a cache parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 85
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyCacheParameterGroup
 &Version=2015-02-02
-&CacheParameterGroupName=example-001
+&CacheParameterGroupName=docs-demo
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 9b3f0529-96ef-485a-a6c2-937bf30437ef
+x-amzn-requestid: 7c72fecf-26d9-4786-b1c9-5379cb880cd2
 content-length: 249
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -2701,7 +2675,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>The parameter ParameterNameValues must be provided.</Message>
   </Error>
-  <RequestId>9b3f0529-96ef-485a-a6c2-937bf30437ef</RequestId>
+  <RequestId>7c72fecf-26d9-4786-b1c9-5379cb880cd2</RequestId>
 </ErrorResponse>
 ```
 
@@ -2715,29 +2689,29 @@ Modifies an existing cache subnet group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 79
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyCacheSubnetGroup
 &Version=2015-02-02
-&CacheSubnetGroupName=example-001
+&CacheSubnetGroupName=docs-demo
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0cb6a8ca-65ff-4d89-aa94-28a8f119bf38
-content-length: 288
-date: Thu, 03 Dec 2026 15:57:12 GMT
+x-amzn-requestid: 6b66d1cc-1f8d-4828-a44a-712e5f1211e2
+content-length: 286
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
     <Type>Sender</Type>
     <Code>CacheSubnetGroupNotFoundFault</Code>
-    <Message>Cache Subnet Group example-001 does not exist.</Message>
+    <Message>Cache Subnet Group docs-demo does not exist.</Message>
   </Error>
-  <RequestId>0cb6a8ca-65ff-4d89-aa94-28a8f119bf38</RequestId>
+  <RequestId>6b66d1cc-1f8d-4828-a44a-712e5f1211e2</RequestId>
 </ErrorResponse>
 ```
 
@@ -2751,22 +2725,22 @@ Modifies the settings for a Global datastore.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 114
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 112
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyGlobalReplicationGroup
 &Version=2015-02-02
-&GlobalReplicationGroupId=example-001
+&GlobalReplicationGroupId=docs-demo
 &ApplyImmediately=false
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b737b410-8f8c-4c85-a74b-92806b2ad6a9
+x-amzn-requestid: 53a6777e-1b38-4c51-afa9-59cf5b7183af
 content-length: 408
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -2774,7 +2748,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid value false for ApplyImmediately: this emulator applies a Global datastore change at once, and the GlobalReplicationGroup shape has no member to report a pending one.</Message>
   </Error>
-  <RequestId>b737b410-8f8c-4c85-a74b-92806b2ad6a9</RequestId>
+  <RequestId>53a6777e-1b38-4c51-afa9-59cf5b7183af</RequestId>
 </ErrorResponse>
 ```
 
@@ -2788,29 +2762,29 @@ Modifies the settings for a replication group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 77
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyReplicationGroup
 &Version=2015-02-02
-&ReplicationGroupId=example-001
+&ReplicationGroupId=docs-demo
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 8bc6dc1d-f72f-4611-9d6d-2b3cee62332f
-content-length: 293
-date: Thu, 03 Dec 2026 15:57:12 GMT
+x-amzn-requestid: b89ae03d-3497-47d7-a46f-399da33ebb63
+content-length: 291
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
     <Type>Sender</Type>
     <Code>ReplicationGroupNotFoundFault</Code>
-    <Message>Replication group &apos;example-001&apos; not found</Message>
+    <Message>Replication group &apos;docs-demo&apos; not found</Message>
   </Error>
-  <RequestId>8bc6dc1d-f72f-4611-9d6d-2b3cee62332f</RequestId>
+  <RequestId>b89ae03d-3497-47d7-a46f-399da33ebb63</RequestId>
 </ErrorResponse>
 ```
 
@@ -2824,13 +2798,13 @@ Modifies a replication group's shards (node groups) by allowing you to add shard
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 135
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyReplicationGroupShardConfiguration
 &Version=2015-02-02
-&ReplicationGroupId=example-001
+&ReplicationGroupId=docs-demo
 &NodeGroupCount=1
 &ApplyImmediately=false
 ```
@@ -2838,9 +2812,9 @@ Action=ModifyReplicationGroupShardConfiguration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 94294aaa-c01d-42ed-a6f5-fab1bcdf127f
+x-amzn-requestid: 8501974d-af50-42c6-82f6-5f645dceb86a
 content-length: 366
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -2848,7 +2822,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid value false for ApplyImmediately: the shard reconfiguration process begins immediately, so the only permitted value is true.</Message>
   </Error>
-  <RequestId>94294aaa-c01d-42ed-a6f5-fab1bcdf127f</RequestId>
+  <RequestId>8501974d-af50-42c6-82f6-5f645dceb86a</RequestId>
 </ErrorResponse>
 ```
 
@@ -2862,29 +2836,29 @@ This API modifies the attributes of a serverless cache.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 77
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyServerlessCache
 &Version=2015-02-02
-&ServerlessCacheName=example-001
+&ServerlessCacheName=docs-demo
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: a6c8779b-fc2c-4876-a2fb-bffa93b05740
-content-length: 290
-date: Thu, 03 Dec 2026 15:57:12 GMT
+x-amzn-requestid: b62a01cb-35fc-4739-aa0d-5072c13cfcff
+content-length: 288
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
     <Type>Sender</Type>
     <Code>ServerlessCacheNotFoundFault</Code>
-    <Message>Serverless cache with name example-001 not found.</Message>
+    <Message>Serverless cache with name docs-demo not found.</Message>
   </Error>
-  <RequestId>a6c8779b-fc2c-4876-a2fb-bffa93b05740</RequestId>
+  <RequestId>b62a01cb-35fc-4739-aa0d-5072c13cfcff</RequestId>
 </ErrorResponse>
 ```
 
@@ -2898,21 +2872,21 @@ Changes user password(s) and/or access string.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 53
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyUser
 &Version=2015-02-02
-&UserId=example-001
+&UserId=docs-demo
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4c301f9e-a8b8-412c-82b0-cb67bb007dd3
+x-amzn-requestid: 7c1fa9e9-603d-40eb-826c-0525793f30bc
 content-length: 375
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -2920,7 +2894,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>No modifications were requested: name AccessString, AppendAccessString, Engine, Passwords, NoPasswordRequired or an AuthenticationMode.</Message>
   </Error>
-  <RequestId>4c301f9e-a8b8-412c-82b0-cb67bb007dd3</RequestId>
+  <RequestId>7c1fa9e9-603d-40eb-826c-0525793f30bc</RequestId>
 </ErrorResponse>
 ```
 
@@ -2934,29 +2908,29 @@ Changes the list of users that belong to the user group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 63
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyUserGroup
 &Version=2015-02-02
-&UserGroupId=example-001
+&UserGroupId=docs-demo
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6e5ef852-55ca-42f9-a4a9-987a5e70345a
-content-length: 318
-date: Thu, 03 Dec 2026 15:57:12 GMT
+x-amzn-requestid: c3b6706e-3c69-4100-bda7-842c08dffd48
+content-length: 307
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
     <Type>Sender</Type>
     <Code>InvalidParameterCombination</Code>
-    <Message>No modifications were requested: name Engine, UserIdsToAdd or UserIdsToRemove.</Message>
+    <Message>Please specify the list of user identifiers to be added or removed.</Message>
   </Error>
-  <RequestId>6e5ef852-55ca-42f9-a4a9-987a5e70345a</RequestId>
+  <RequestId>c3b6706e-3c69-4100-bda7-842c08dffd48</RequestId>
 </ErrorResponse>
 ```
 
@@ -2970,21 +2944,21 @@ Prepares the serverless cache for data migration by validating the configuration
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 72
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PrepareMigration
 &Version=2015-02-02
-&ServerlessCacheName=example-001
+&ServerlessCacheName=docs-demo
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2a028ee4-d4fb-4ca0-a617-9a0fc8f0eaf6
+x-amzn-requestid: 706b5de9-f434-458a-879a-aae56429f2d8
 content-length: 254
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -2993,7 +2967,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>The parameter CustomerNodeEndpointList must be provided.</Message>
   </Error>
-  <RequestId>2a028ee4-d4fb-4ca0-a617-9a0fc8f0eaf6</RequestId>
+  <RequestId>706b5de9-f434-458a-879a-aae56429f2d8</RequestId>
 </ErrorResponse>
 ```
 
@@ -3007,29 +2981,29 @@ Allows you to purchase a reserved cache node offering.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 101
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 99
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PurchaseReservedCacheNodesOffering
 &Version=2015-02-02
-&ReservedCacheNodesOfferingId=example-001
+&ReservedCacheNodesOfferingId=docs-demo
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c879188f-6fb0-4f14-b936-3d1931af698a
-content-length: 298
-date: Thu, 03 Dec 2026 15:57:12 GMT
+x-amzn-requestid: a44aca12-e257-4daa-aacf-28117b991281
+content-length: 296
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
     <Type>Sender</Type>
     <Code>ReservedCacheNodesOfferingNotFound</Code>
-    <Message>ReservedCacheNodesOfferingId example-001 not found.</Message>
+    <Message>ReservedCacheNodesOfferingId docs-demo not found.</Message>
   </Error>
-  <RequestId>c879188f-6fb0-4f14-b936-3d1931af698a</RequestId>
+  <RequestId>a44aca12-e257-4daa-aacf-28117b991281</RequestId>
 </ErrorResponse>
 ```
 
@@ -3043,22 +3017,22 @@ Redistribute slots to ensure uniform distribution across existing shards in the 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 124
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 122
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RebalanceSlotsInGlobalReplicationGroup
 &Version=2015-02-02
-&GlobalReplicationGroupId=example-001
+&GlobalReplicationGroupId=docs-demo
 &ApplyImmediately=false
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c4d98487-e1e6-4f18-978f-28f4777f661e
+x-amzn-requestid: e923386d-b474-4288-a61c-b837dc4ec673
 content-length: 408
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -3066,7 +3040,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid value false for ApplyImmediately: this emulator applies a Global datastore change at once, and the GlobalReplicationGroup shape has no member to report a pending one.</Message>
   </Error>
-  <RequestId>c4d98487-e1e6-4f18-978f-28f4777f661e</RequestId>
+  <RequestId>e923386d-b474-4288-a61c-b837dc4ec673</RequestId>
 </ErrorResponse>
 ```
 
@@ -3080,34 +3054,34 @@ Reboots some, or all, of the cache nodes within a provisioned cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 118
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 114
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RebootCacheCluster
 &Version=2015-02-02
-&CacheClusterId=example-001
-&CacheNodeIdsToReboot.CacheNodeId.1=example-001
+&CacheClusterId=docs-demo
+&CacheNodeIdsToReboot.CacheNodeId.1=docs-demo
 ```
 
 ```http
-HTTP/1.1 400 Bad Request
+HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 356050ef-5ff0-49f5-a51d-5a14303e4ae6
-content-length: 333
-date: Thu, 03 Dec 2026 15:57:12 GMT
+x-amzn-requestid: fda063fd-d059-4785-9844-4ce62815f259
+content-length: 266
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
     <Type>Sender</Type>
-    <Code>ValidationException</Code>
-    <Message>Invalid value example-001 for CacheNodeIdsToReboot: cache cluster example-001 has no such cache node.</Message>
+    <Code>CacheClusterNotFound</Code>
+    <Message>CacheCluster not found: docs-demo</Message>
   </Error>
-  <RequestId>356050ef-5ff0-49f5-a51d-5a14303e4ae6</RequestId>
+  <RequestId>fda063fd-d059-4785-9844-4ce62815f259</RequestId>
 </ErrorResponse>
 ```
 
-`400` `ValidationException`: the placeholder values failed the operation's input validation.
+`404` `CacheClusterNotFound`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### RemoveTagsFromResource
 
@@ -3117,22 +3091,22 @@ Removes the tags identified by the TagKeys list from the named resource.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 98
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveTagsFromResource
 &Version=2015-02-02
-&ResourceName=example-001
-&TagKeys.member.1=example-001
+&ResourceName=docs-demo
+&TagKeys.member.1=docs-demo
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3caacd75-48be-416c-a84b-52adc779248b
+x-amzn-requestid: c1ef81c5-fc8f-493d-a9b1-15eba3095719
 content-length: 267
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -3140,7 +3114,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidARN</Code>
     <Message>Input ARN string does not have 7 components.</Message>
   </Error>
-  <RequestId>3caacd75-48be-416c-a84b-52adc779248b</RequestId>
+  <RequestId>c1ef81c5-fc8f-493d-a9b1-15eba3095719</RequestId>
 </ErrorResponse>
 ```
 
@@ -3154,21 +3128,21 @@ Modifies the parameters of a cache parameter group to the engine or system defau
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 84
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ResetCacheParameterGroup
 &Version=2015-02-02
-&CacheParameterGroupName=example-001
+&CacheParameterGroupName=docs-demo
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3d47ec77-746f-4ebc-bca1-103cd9a5e90e
+x-amzn-requestid: ccc74295-ee23-4007-ac3c-3c74302c4497
 content-length: 335
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -3176,7 +3150,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>ParameterNameValues must name at least one parameter to reset when ResetAllParameters is false.</Message>
   </Error>
-  <RequestId>3d47ec77-746f-4ebc-bca1-103cd9a5e90e</RequestId>
+  <RequestId>ccc74295-ee23-4007-ac3c-3c74302c4497</RequestId>
 </ErrorResponse>
 ```
 
@@ -3190,23 +3164,23 @@ Revokes ingress from a cache security group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 161
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 155
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RevokeCacheSecurityGroupIngress
 &Version=2015-02-02
-&CacheSecurityGroupName=example-001
-&EC2SecurityGroupName=example-001
-&EC2SecurityGroupOwnerId=example-001
+&CacheSecurityGroupName=docs-demo
+&EC2SecurityGroupName=docs-demo
+&EC2SecurityGroupOwnerId=docs-demo
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 5e998328-f8d2-4120-932d-e990b8005173
+x-amzn-requestid: 28a2fdc7-2d3d-4603-b2a5-65959f295174
 content-length: 317
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -3214,7 +3188,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Use of cache security groups is not permitted in this API version for your account.</Message>
   </Error>
-  <RequestId>5e998328-f8d2-4120-932d-e990b8005173</RequestId>
+  <RequestId>28a2fdc7-2d3d-4603-b2a5-65959f295174</RequestId>
 </ErrorResponse>
 ```
 
@@ -3228,9 +3202,9 @@ Starts the migration of data.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
+X-Amz-Date: 20261216T095753Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StartMigration
 &Version=2015-02-02
@@ -3239,9 +3213,9 @@ Action=StartMigration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c5e6bdf8-9bd2-4b9a-8209-c8e846b5e458
+x-amzn-requestid: cbd83691-abe6-4452-b8df-edc2afb833e2
 content-length: 336
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
@@ -3249,7 +3223,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Either ReplicationGroupId or ServerlessCacheName must be provided to name the target of the migration.</Message>
   </Error>
-  <RequestId>c5e6bdf8-9bd2-4b9a-8209-c8e846b5e458</RequestId>
+  <RequestId>cbd83691-abe6-4452-b8df-edc2afb833e2</RequestId>
 </ErrorResponse>
 ```
 
@@ -3259,37 +3233,39 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
 
 Stops an ongoing data sync between the source and the serverless cache.
 
+*Implemented as of emulator 1.0.1285 (captured 2026-12-16).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 69
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StopMigration
 &Version=2015-02-02
-&ServerlessCacheName=example-001
+&ServerlessCacheName=docs-demo
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 986be0df-a6dc-4f36-8efc-d4238b7891cf
-content-length: 303
-date: Thu, 03 Dec 2026 15:57:12 GMT
+x-amzn-requestid: 0c871a33-8b59-431f-b9d1-b62b8aefa2ed
+content-length: 288
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
-    <Type>Receiver</Type>
-    <Code>NotImplemented</Code>
-    <Message>operation StopMigration is scaffolded but not implemented in this emulator</Message>
+    <Type>Sender</Type>
+    <Code>ServerlessCacheNotFoundFault</Code>
+    <Message>Serverless cache with name docs-demo not found.</Message>
   </Error>
-  <RequestId>986be0df-a6dc-4f36-8efc-d4238b7891cf</RequestId>
+  <RequestId>0c871a33-8b59-431f-b9d1-b62b8aefa2ed</RequestId>
 </ErrorResponse>
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`404` `ServerlessCacheNotFoundFault`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### TestFailover
 
@@ -3299,30 +3275,30 @@ Represents the input of a TestFailover operation which tests automatic failover 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 81
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TestFailover
 &Version=2015-02-02
-&ReplicationGroupId=example-001
+&ReplicationGroupId=docs-demo
 &NodeGroupId=1
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: bc54b31b-e616-466b-8f0e-85e5f0c4bedb
-content-length: 287
-date: Thu, 03 Dec 2026 15:57:12 GMT
+x-amzn-requestid: de4cd442-f135-490a-9962-7ed1055e0362
+content-length: 285
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <ErrorResponse xmlns="http://elasticache.amazonaws.com/doc/2015-02-02/">
   <Error>
     <Type>Sender</Type>
     <Code>ReplicationGroupNotFoundFault</Code>
-    <Message>Replication group example-001 does not exist.</Message>
+    <Message>Replication group docs-demo does not exist.</Message>
   </Error>
-  <RequestId>bc54b31b-e616-466b-8f0e-85e5f0c4bedb</RequestId>
+  <RequestId>de4cd442-f135-490a-9962-7ed1055e0362</RequestId>
 </ErrorResponse>
 ```
 
@@ -3336,21 +3312,21 @@ Async API to test connection between source and target replication group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155712Z
-Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095753Z
+Content-Length: 68
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticache/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TestMigration
 &Version=2015-02-02
-&ReplicationGroupId=example-001
+&ReplicationGroupId=docs-demo
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6bda7fdc-221c-4c2c-8721-3d85298827c8
+x-amzn-requestid: faf1f93d-cddf-49d1-8e61-1f6ed435b20a
 content-length: 254
-date: Thu, 03 Dec 2026 15:57:12 GMT
+date: Wed, 16 Dec 2026 09:57:53 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -3359,7 +3335,7 @@ date: Thu, 03 Dec 2026 15:57:12 GMT
     <Code>InvalidParameterValue</Code>
     <Message>The parameter CustomerNodeEndpointList must be provided.</Message>
   </Error>
-  <RequestId>6bda7fdc-221c-4c2c-8721-3d85298827c8</RequestId>
+  <RequestId>faf1f93d-cddf-49d1-8e61-1f6ed435b20a</RequestId>
 </ErrorResponse>
 ```
 

@@ -49,6 +49,36 @@
 | [Amazon Bedrock](bedrock.md) | `restJson1` |
 | [Amazon Bedrock Runtime](bedrock-runtime.md) | `restJson1` |
 | [AWS Network Firewall](network-firewall.md) | `awsJson1_0` |
+| [Amazon API Gateway (REST APIs)](api-gateway.md) | `restJson1` |
+| [Amazon API Gateway Management API (WebSocket connections)](apigatewaymanagementapi.md) | `restJson1` |
+| [Amazon CloudWatch](cloudwatch.md) | `awsJson1_0` |
+| [Amazon EventBridge (CloudWatch Events)](cloudwatch-events.md) | `awsJson1_1` |
+| [Amazon DynamoDB Accelerator (DAX)](dax.md) | `awsJson1_1` |
+| [Amazon DocumentDB with MongoDB compatibility](docdb.md) | `awsQuery` |
+| [Amazon DocumentDB Elastic Clusters](docdb-elastic.md) | `restJson1` |
+| [Amazon Aurora DSQL](dsql.md) | `restJson1` |
+| [AWS EC2 Instance Connect](ec2-instance-connect.md) | `awsJson1_1` |
+| [AWS Elastic Beanstalk](elastic-beanstalk.md) | `awsQuery` |
+| [Amazon MSK Connect](kafkaconnect.md) | `restJson1` |
+| [Amazon Keyspaces](keyspaces.md) | `awsJson1_0` |
+| [Amazon MemoryDB](memorydb.md) | `awsJson1_1` |
+| [Amazon Neptune](neptune.md) | `awsQuery` |
+| [Amazon Neptune Graph](neptune-graph.md) | `restJson1` |
+| [Amazon RDS Data API](rds-data.md) | `restJson1` |
+| [AWS Resource Groups](resource-groups.md) | `restJson1` |
+| [AWS Resource Groups Tagging API](resource-groups-tagging-api.md) | `awsJson1_1` |
+| [Route 53 Application Recovery Controller (data plane)](route53-recovery-cluster.md) | `awsJson1_0` |
+| [Route 53 Application Recovery Controller (control plane)](route53-recovery-control-config.md) | `restJson1` |
+| [Route 53 Application Recovery Controller (readiness check)](route53-recovery-readiness.md) | `restJson1` |
+| [Amazon Route 53 Global Resolver](route53globalresolver.md) | `restJson1` |
+| [Route 53 Profiles](route53profiles.md) | `restJson1` |
+| [Amazon Route 53 Resolver](route53resolver.md) | `awsJson1_1` |
+| [Amazon S3 Control](s3-control.md) | `restXml` |
+| [Amazon S3 on Outposts](s3outposts.md) | `restJson1` |
+| [Amazon S3 Tables](s3tables.md) | `restJson1` |
+| [Amazon S3 Vectors](s3vectors.md) | `restJson1` |
+| [AWS WAF Classic](waf.md) | `awsJson1_1` |
+| [AWS WAF Classic Regional](waf-regional.md) | `awsJson1_1` |
 
 
 ## How the emulator is built

@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `acm`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `acm`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListCertificates`:
 
@@ -41,9 +41,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RequestCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 154
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "api.docs-demo.example.com",
@@ -61,10 +61,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 104
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
-  "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/eef3a66a-b827-46d4-b7fc-bea8047de22b"
+  "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/7f146b87-5eb6-4b82-9b18-8c7121803605"
 }
 ```
 
@@ -79,12 +79,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DescribeCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/eef3a66a-b827-46d4-b7fc-bea8047de22b"
+  "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/7f146b87-5eb6-4b82-9b18-8c7121803605"
 }
 ```
 
@@ -94,11 +94,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 1356
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "Certificate": {
-    "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/eef3a66a-b827-46d4-b7fc-bea8047de22b",
+    "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/7f146b87-5eb6-4b82-9b18-8c7121803605",
     "DomainName": "api.docs-demo.example.com",
     "SubjectAlternativeNames": [
       "api.docs-demo.example.com",
@@ -110,9 +110,9 @@ date: Thu, 03 Dec 2026 17:02:13 GMT
         "ValidationDomain": "api.docs-demo.example.com",
         "ValidationStatus": "PENDING_VALIDATION",
         "ResourceRecord": {
-          "Name": "_80349750bf37255fc1ee777db6413206.api.docs-demo.example.com.",
+          "Name": "_8891a91d4002294d61632c858568978f.api.docs-demo.example.com.",
           "Type": "CNAME",
-          "Value": "_094449910248dea2ca1cc7a611d673aa.8f4426248a.acm-validations.aws."
+          "Value": "_b09f2a018b3309fff2dd6aba8e43b162.fc132b282e.acm-validations.aws."
         },
         "ValidationMethod": "DNS"
       },
@@ -121,16 +121,16 @@ date: Thu, 03 Dec 2026 17:02:13 GMT
         "ValidationDomain": "www.docs-demo.example.com",
         "ValidationStatus": "PENDING_VALIDATION",
         "ResourceRecord": {
-          "Name": "_eaf18b2258f6e04d43080a42e6c6ec54.www.docs-demo.example.com.",
+          "Name": "_7a559d3aafa4171d2daafd27615bcd5c.www.docs-demo.example.com.",
           "Type": "CNAME",
-          "Value": "_f883de1501967596f634f3811566cd93.aac6f1192f.acm-validations.aws."
+          "Value": "_3af70e82d593830e115acc9d46cbb332.8954505697.acm-validations.aws."
         },
         "ValidationMethod": "DNS"
       }
     ],
     "Subject": "CN=api.docs-demo.example.com",
     "Issuer": "Amazon",
-    "CreatedAt": 1796317333.495,
+    "CreatedAt": 1797414984.445,
     "Status": "PENDING_VALIDATION",
     "KeyAlgorithm": "RSA-2048",
     "SignatureAlgorithm": "SHA256WITHRSA",
@@ -157,12 +157,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.AddTagsToCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 147
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/eef3a66a-b827-46d4-b7fc-bea8047de22b",
+  "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/7f146b87-5eb6-4b82-9b18-8c7121803605",
   "Tags": [
     {
       "Key": "app",
@@ -178,7 +178,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {}
 ```
@@ -192,9 +192,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListCertificates
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -205,12 +205,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 549
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "CertificateSummaryList": [
     {
-      "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/eef3a66a-b827-46d4-b7fc-bea8047de22b",
+      "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/7f146b87-5eb6-4b82-9b18-8c7121803605",
       "DomainName": "api.docs-demo.example.com",
       "SubjectAlternativeNameSummaries": [
         "api.docs-demo.example.com",
@@ -224,7 +224,7 @@ date: Thu, 03 Dec 2026 17:02:13 GMT
       "InUse": false,
       "Exported": false,
       "RenewalEligibility": "INELIGIBLE",
-      "CreatedAt": 1796317333.495,
+      "CreatedAt": 1797414984.445,
       "CertificateKeyPairOrigin": "AWS_MANAGED"
     }
   ]
@@ -242,12 +242,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DeleteCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/eef3a66a-b827-46d4-b7fc-bea8047de22b"
+  "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/7f146b87-5eb6-4b82-9b18-8c7121803605"
 }
 ```
 
@@ -257,7 +257,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {}
 ```
@@ -277,9 +277,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.AddTagsToCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -295,7 +295,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -314,9 +314,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.CreateAcmeDomainValidation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 142
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -330,12 +330,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 259
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 299
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -350,9 +350,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.CreateAcmeEndpoint
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AuthorizationBehavior": "PRE_APPROVED",
@@ -366,10 +366,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 107
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
-  "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:acme-endpoint/d4faf500-7376-4349-ad94-a3ebbdebe9f2"
+  "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:acme-endpoint/0b9bf48c-6f05-42c4-88b8-190648ad8ebe"
 }
 ```
 
@@ -384,9 +384,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.CreateAcmeExternalAccountBinding
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 135
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -397,12 +397,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 409
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 489
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value of the input at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+; Value of the input at 'roleArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:iam::[0-9]{12}:role/.+"
+  "message": "2 validation errors detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+; Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'roleArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:iam::[0-9]{12}:role/.+"
 }
 ```
 
@@ -417,9 +417,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DeleteAcmeDomainValidation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeDomainValidationArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -429,12 +429,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 304
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 344
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeDomainValidationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-domain-validation/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeDomainValidationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-domain-validation/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -449,9 +449,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DeleteAcmeEndpoint
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -461,12 +461,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 259
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 299
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -481,9 +481,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DeleteAcmeExternalAccountBinding
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeExternalAccountBindingArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -493,12 +493,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 317
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 357
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeExternalAccountBindingArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-external-account-binding/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeExternalAccountBindingArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-external-account-binding/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -513,9 +513,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DeleteCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -526,7 +526,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -545,9 +545,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DeleteMemberCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -558,7 +558,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 124
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",
@@ -577,9 +577,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DeleteMemberCertificateAuthority
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateAuthorityArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -590,7 +590,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 275
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
@@ -609,9 +609,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DescribeAcmeAccount
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -622,12 +622,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 259
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 299
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -642,9 +642,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DescribeAcmeDomainValidation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeDomainValidationArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -654,12 +654,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 304
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 344
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeDomainValidationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-domain-validation/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeDomainValidationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-domain-validation/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -674,9 +674,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DescribeAcmeEndpoint
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -686,12 +686,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 259
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 299
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -706,9 +706,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DescribeAcmeExternalAccountBinding
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeExternalAccountBindingArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -718,12 +718,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 317
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 357
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeExternalAccountBindingArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-external-account-binding/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeExternalAccountBindingArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-external-account-binding/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -738,9 +738,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.DescribeCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -751,7 +751,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -770,9 +770,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ExportCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -784,7 +784,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -803,9 +803,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.GetAccountConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -814,7 +814,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 40
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "ExpiryEvents": {
@@ -834,9 +834,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.GetAcmeExternalAccountBindingCredentials
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeExternalAccountBindingArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -846,12 +846,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 317
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 357
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeExternalAccountBindingArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-external-account-binding/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeExternalAccountBindingArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-external-account-binding/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -866,9 +866,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.GetCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -879,7 +879,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -898,9 +898,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.GetInventoryConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -909,7 +909,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 126
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",
@@ -928,9 +928,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.GetInventoryInsights
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RequestedAggregates": [
@@ -945,7 +945,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 121
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",
@@ -964,9 +964,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ImportCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Certificate": "ZXhhbXBsZQ==",
@@ -978,7 +978,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 154
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
@@ -997,9 +997,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListAcmeAccounts
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1009,12 +1009,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 259
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 299
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -1029,9 +1029,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListAcmeDomainValidations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1041,12 +1041,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 259
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 299
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -1061,9 +1061,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListAcmeEndpoints
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1071,22 +1071,22 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 405
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 403
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "AcmeEndpoints": [
     {
-      "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:acme-endpoint/d4faf500-7376-4349-ad94-a3ebbdebe9f2",
-      "EndpointUrl": "https://127.0.0.1:33405/d4faf500-7376-4349-ad94-a3ebbdebe9f2/directory",
-      "Status": "CREATING",
+      "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:acme-endpoint/0b9bf48c-6f05-42c4-88b8-190648ad8ebe",
+      "EndpointUrl": "https://127.0.0.1:42855/0b9bf48c-6f05-42c4-88b8-190648ad8ebe/directory",
+      "Status": "ACTIVE",
       "AuthorizationBehavior": "PRE_APPROVED",
       "Contact": "REQUIRED",
       "CertificateAuthority": {
         "PublicCertificateAuthority": {}
       },
-      "CreatedAt": 1796317333.557,
-      "UpdatedAt": 1796317333.557
+      "CreatedAt": 1797414984.511,
+      "UpdatedAt": 1797414984.511
     }
   ]
 }
@@ -1103,9 +1103,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListAcmeExternalAccountBindings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1115,12 +1115,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 259
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 299
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -1135,9 +1135,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListCertificateDomainValidations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1147,12 +1147,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 258
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 260
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'certificateArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:certificate/[\\w+=,.@-]+"
+  "message": "1 validation error detected: Value of the input at 'certificateArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:certificate/[\\w+=,.@-]+.*"
 }
 ```
 
@@ -1167,9 +1167,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListCertificates
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1178,7 +1178,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 29
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "CertificateSummaryList": []
@@ -1196,9 +1196,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListInventoryFindings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateIdentifier": "example"
@@ -1209,7 +1209,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 122
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",
@@ -1228,9 +1228,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListInventoryRelatedResources
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateIdentifier": "example"
@@ -1241,7 +1241,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 130
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",
@@ -1260,9 +1260,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListInventoryUsages
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateIdentifier": "example"
@@ -1273,7 +1273,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 120
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",
@@ -1292,9 +1292,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListTagsForCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1305,7 +1305,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -1324,9 +1324,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1337,7 +1337,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 125
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1356,9 +1356,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.PutAccountConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdempotencyToken": "example"
@@ -1369,7 +1369,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {}
 ```
@@ -1385,9 +1385,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.PutInventoryConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RegionalScope": {
@@ -1404,7 +1404,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 126
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",
@@ -1423,9 +1423,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RemoveTagsFromCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -1441,7 +1441,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -1460,9 +1460,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RenewCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1473,7 +1473,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -1492,9 +1492,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RenewMemberCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1505,7 +1505,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 123
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",
@@ -1524,9 +1524,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RequestCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -1537,10 +1537,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 104
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
-  "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/451cb675-1a9b-4e46-9297-2051109dd21f"
+  "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/a54549b5-f0d7-4616-ac98-34aa37c7ca11"
 }
 ```
 
@@ -1555,9 +1555,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.ResendValidationEmail
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -1570,7 +1570,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -1589,9 +1589,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RestoreMemberCertificateAuthority
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateAuthorityArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1602,7 +1602,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 275
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
@@ -1621,9 +1621,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RevokeAcmeAccount
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -1634,12 +1634,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 259
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 299
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -1654,9 +1654,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RevokeAcmeExternalAccountBinding
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeExternalAccountBindingArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1666,12 +1666,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 317
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 357
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeExternalAccountBindingArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-external-account-binding/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeExternalAccountBindingArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-external-account-binding/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -1686,9 +1686,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RevokeCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -1700,7 +1700,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -1719,9 +1719,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RevokeMemberCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -1733,7 +1733,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 124
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",
@@ -1752,9 +1752,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.RevokeMemberIssuedCertificate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 143
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateAuthorityArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -1767,7 +1767,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 275
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
@@ -1786,9 +1786,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.SearchCertificates
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1797,12 +1797,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 538
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "Results": [
     {
-      "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/451cb675-1a9b-4e46-9297-2051109dd21f",
+      "CertificateArn": "arn:aws:acm:us-east-1:000000000000:certificate/a54549b5-f0d7-4616-ac98-34aa37c7ca11",
       "X509Attributes": {
         "Subject": {
           "CommonName": "example"
@@ -1816,7 +1816,7 @@ date: Thu, 03 Dec 2026 17:02:13 GMT
       },
       "CertificateMetadata": {
         "AcmCertificateMetadata": {
-          "CreatedAt": 1796317333.716,
+          "CreatedAt": 1797414984.685,
           "Exported": false,
           "InUse": false,
 … (11 more lines)
@@ -1833,9 +1833,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.SearchInventory
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1844,7 +1844,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 116
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",
@@ -1863,9 +1863,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -1881,7 +1881,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 125
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1900,9 +1900,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -1916,7 +1916,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 125
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1935,9 +1935,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.UpdateAcmeDomainValidation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeDomainValidationArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1947,12 +1947,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 304
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 344
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeDomainValidationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-domain-validation/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeDomainValidationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-domain-validation/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -1967,9 +1967,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.UpdateAcmeEndpoint
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AcmeEndpointArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -1979,12 +1979,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 259
-date: Thu, 03 Dec 2026 17:02:13 GMT
+content-length: 299
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value of the input at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'arn:aws:acm:us-east-1:000000000000:example/example' at 'acmeEndpointArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -1999,9 +1999,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.UpdateCertificateOptions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -2013,7 +2013,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 114
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "InvalidArnException",
@@ -2032,9 +2032,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.UpdateMemberCertificateAuthority
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateAuthorityArn": "arn:aws:acm:us-east-1:000000000000:example/example"
@@ -2045,7 +2045,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 275
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "ValidationException",
@@ -2064,9 +2064,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: CertificateManager.UpdateMemberCertificateOptions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170213Z
+X-Amz-Date: 20261216T095624Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/acm/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CertificateArn": "arn:aws:acm:us-east-1:000000000000:example/example",
@@ -2078,7 +2078,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ac
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 131
-date: Thu, 03 Dec 2026 17:02:13 GMT
+date: Wed, 16 Dec 2026 09:56:24 GMT
 
 {
   "__type": "NotImplemented",

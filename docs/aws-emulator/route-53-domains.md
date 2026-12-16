@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53domains`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53domains`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListDomains`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.CheckDomainAvailability
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "docs-demo-example.com"
@@ -57,7 +57,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 91
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "Availability": "AVAILABLE",
@@ -80,9 +80,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.RegisterDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 752
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "docs-demo-example.com",
@@ -132,10 +132,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 54
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
-  "OperationId": "e5ea2ef7-b746-40be-8f93-78e3fbe61d90"
+  "OperationId": "9c180a6c-25bd-4a25-908a-5e43b22d121a"
 }
 ```
 
@@ -150,12 +150,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.GetOperationDetail
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "OperationId": "e5ea2ef7-b746-40be-8f93-78e3fbe61d90"
+  "OperationId": "9c180a6c-25bd-4a25-908a-5e43b22d121a"
 }
 ```
 
@@ -165,15 +165,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 201
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
-  "OperationId": "e5ea2ef7-b746-40be-8f93-78e3fbe61d90",
+  "OperationId": "9c180a6c-25bd-4a25-908a-5e43b22d121a",
   "Status": "SUBMITTED",
   "DomainName": "docs-demo-example.com",
   "Type": "REGISTER_DOMAIN",
-  "SubmittedDate": 1796313438.009,
-  "LastUpdatedDate": 1796313438.009
+  "SubmittedDate": 1797415103.471,
+  "LastUpdatedDate": 1797415103.471
 }
 ```
 
@@ -188,9 +188,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.ListDomains
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -201,7 +201,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 113
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "Domains": [
@@ -209,7 +209,7 @@ date: Thu, 03 Dec 2026 15:57:18 GMT
       "DomainName": "docs-demo-example.com",
       "AutoRenew": true,
       "TransferLock": true,
-      "Expiry": 1827849438.009
+      "Expiry": 1828951103.471
     }
   ]
 }
@@ -226,9 +226,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.GetDomainDetail
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "docs-demo-example.com"
@@ -241,7 +241,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 1156
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "DomainName": "docs-demo-example.com",
@@ -300,9 +300,9 @@ date: Thu, 03 Dec 2026 15:57:18 GMT
   "RegistrantPrivacy": true,
   "TechPrivacy": true,
   "RegistrarName": "Amazon Registrar, Inc.",
-  "CreationDate": 1796313438.009,
-  "UpdatedDate": 1796313438.009,
-  "ExpirationDate": 1827849438.009,
+  "CreationDate": 1797415103.471,
+  "UpdatedDate": 1797415103.471,
+  "ExpirationDate": 1828951103.471,
 … (5 more lines)
 ```
 
@@ -317,9 +317,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.DeleteDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "docs-demo-example.com"
@@ -332,10 +332,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 54
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
-  "OperationId": "69f6dca3-19a7-4d37-8d4f-5d28708aa706"
+  "OperationId": "51ee6f90-3145-4c0e-baa2-af43dd47ea96"
 }
 ```
 
@@ -354,9 +354,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.AcceptDomainTransferFromAnotherAwsAccount
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -368,7 +368,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 142
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -387,9 +387,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.AssociateDelegationSignerToDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -401,7 +401,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 134
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -420,9 +420,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.CancelDomainTransferToAnotherAwsAccount
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -433,7 +433,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 140
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -452,9 +452,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.CheckDomainAvailability
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -465,7 +465,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -484,9 +484,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.CheckDomainTransferability
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -497,7 +497,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -516,9 +516,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.DeleteDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -529,7 +529,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -548,9 +548,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.DeleteTagsForDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -564,7 +564,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 120
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -583,9 +583,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.DisableDomainAutoRenew
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -596,7 +596,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -617,9 +617,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.DisableDomainTransferLock
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -630,7 +630,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -649,9 +649,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.DisassociateDelegationSignerFromDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 39
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -663,7 +663,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 139
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -682,9 +682,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.EnableDomainAutoRenew
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -695,7 +695,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -714,9 +714,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.EnableDomainTransferLock
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -727,7 +727,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 125
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -748,9 +748,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.GetContactReachabilityStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -759,7 +759,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 92
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -778,9 +778,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.GetDomainDetail
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -791,7 +791,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -810,9 +810,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.GetDomainPrices
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -823,7 +823,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 116
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -844,9 +844,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.GetDomainSuggestions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -859,7 +859,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -878,9 +878,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.GetOperationDetail
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "OperationId": "example"
@@ -891,7 +891,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 109
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -910,9 +910,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.ListDomains
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -921,7 +921,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 14
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "Domains": []
@@ -939,9 +939,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.ListOperations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -950,25 +950,25 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 418
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "Operations": [
     {
-      "OperationId": "e5ea2ef7-b746-40be-8f93-78e3fbe61d90",
+      "OperationId": "9c180a6c-25bd-4a25-908a-5e43b22d121a",
       "Status": "SUBMITTED",
       "Type": "REGISTER_DOMAIN",
-      "SubmittedDate": 1796313438.009,
+      "SubmittedDate": 1797415103.471,
       "DomainName": "docs-demo-example.com",
-      "LastUpdatedDate": 1796313438.009
+      "LastUpdatedDate": 1797415103.471
     },
     {
-      "OperationId": "69f6dca3-19a7-4d37-8d4f-5d28708aa706",
+      "OperationId": "51ee6f90-3145-4c0e-baa2-af43dd47ea96",
       "Status": "SUBMITTED",
       "Type": "DELETE_DOMAIN",
-      "SubmittedDate": 1796313438.016,
+      "SubmittedDate": 1797415103.497,
       "DomainName": "docs-demo-example.com",
-      "LastUpdatedDate": 1796313438.016
+      "LastUpdatedDate": 1797415103.497
     }
   ]
 }
@@ -987,9 +987,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.ListPrices
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -998,7 +998,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 6957
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "Prices": [
@@ -1036,9 +1036,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.ListTagsForDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -1049,7 +1049,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -1068,9 +1068,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.PushDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -1082,7 +1082,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 111
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1101,9 +1101,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.RegisterDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -1118,7 +1118,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -1137,9 +1137,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.RejectDomainTransferFromAnotherAwsAccount
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -1150,7 +1150,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 142
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1169,9 +1169,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.RenewDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -1183,7 +1183,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1202,9 +1202,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.ResendContactReachabilityEmail
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1213,7 +1213,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 131
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1232,9 +1232,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.ResendOperationAuthorization
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "OperationId": "example"
@@ -1245,7 +1245,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 129
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1264,9 +1264,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.RetrieveDomainAuthCode
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -1277,7 +1277,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 123
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1296,9 +1296,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.TransferDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -1312,7 +1312,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 115
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1331,9 +1331,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.TransferDomainToAnotherAwsAccount
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -1345,7 +1345,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 134
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1364,9 +1364,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.UpdateDomainContact
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -1377,7 +1377,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 120
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1396,9 +1396,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.UpdateDomainContactPrivacy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -1409,7 +1409,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 127
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1428,9 +1428,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.UpdateDomainNameservers
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example",
@@ -1446,7 +1446,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 124
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",
@@ -1467,9 +1467,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.UpdateTagsForDomain
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DomainName": "example"
@@ -1480,7 +1480,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "InvalidInput",
@@ -1499,9 +1499,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Domains_v20140515.ViewBilling
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155718Z
+X-Amz-Date: 20261216T095823Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53domains/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1510,7 +1510,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ro
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:18 GMT
+date: Wed, 16 Dec 2026 09:58:23 GMT
 
 {
   "__type": "NotImplemented",

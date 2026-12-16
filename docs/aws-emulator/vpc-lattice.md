@@ -9,7 +9,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `vpc-lattice`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `vpc-lattice`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListServices`:
 
@@ -35,9 +35,9 @@ A service network groups services that can reach each other.
 POST /servicenetworks HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "f3c5b99c-ce22-4f9e-9e81-8f51f99afb14",
@@ -52,12 +52,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 190
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
-  "id": "sn-0b492b2d7ba67f676",
+  "id": "sn-045c302ff85fcd6dc",
   "name": "docs-demo-net",
-  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetwork/sn-0b492b2d7ba67f676",
+  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetwork/sn-045c302ff85fcd6dc",
   "sharingConfig": {
     "enabled": true
   },
@@ -75,9 +75,9 @@ The service's DNS entry is the emulator's own address, `127.0.0.1:9297`, rather 
 POST /services HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "fbb979e1-eb95-4f2e-982f-d4cd17687603",
@@ -91,19 +91,20 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 ```http
 HTTP/1.1 201 Created
 content-type: application/json
-content-length: 282
-date: Thu, 03 Dec 2026 15:57:19 GMT
+content-length: 314
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
-  "id": "svc-0deb854c32182b309",
-  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:service/svc-0deb854c32182b309",
+  "id": "svc-0b0dcc703f7f35f62",
+  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:service/svc-0b0dcc703f7f35f62",
   "name": "docs-demo-svc",
   "status": "CREATE_IN_PROGRESS",
   "authType": "NONE",
   "idleTimeoutSeconds": 60,
+  "maxRequestDurationSeconds": 900,
   "dnsEntry": {
     "domainName": "127.0.0.1",
-    "hostedZoneId": "ZZKBBXU44SNJC9TFZ6UD"
+    "hostedZoneId": "Z6ELO0SD8EA1UZZE5QIJ"
   }
 }
 ```
@@ -118,14 +119,14 @@ Associating places the service in the network; the association starts in `CREATE
 POST /servicenetworkserviceassociations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 148
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "31c048b4-855e-4c9c-b3d1-8d676ad9af3b",
-  "serviceIdentifier": "svc-0deb854c32182b309",
-  "serviceNetworkIdentifier": "sn-0b492b2d7ba67f676"
+  "serviceIdentifier": "svc-0b0dcc703f7f35f62",
+  "serviceNetworkIdentifier": "sn-045c302ff85fcd6dc"
 }
 ```
 
@@ -135,16 +136,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 271
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
-  "id": "snsa-0e264e9c7ff851a65",
+  "id": "snsa-01776491d2009401c",
   "status": "CREATE_IN_PROGRESS",
-  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetworkserviceassociation/snsa-0e264e9c7ff851a65",
+  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetworkserviceassociation/snsa-01776491d2009401c",
   "createdBy": "000000000000",
   "dnsEntry": {
     "domainName": "127.0.0.1",
-    "hostedZoneId": "ZZKBBXU44SNJC9TFZ6UD"
+    "hostedZoneId": "Z6ELO0SD8EA1UZZE5QIJ"
   }
 }
 ```
@@ -156,10 +157,10 @@ The association and its status.
 **Request**
 
 ```http
-GET /servicenetworkserviceassociations?serviceNetworkIdentifier=sn-0b492b2d7ba67f676 HTTP/1.1
+GET /servicenetworkserviceassociations?serviceNetworkIdentifier=sn-045c302ff85fcd6dc HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -167,26 +168,26 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 659
-date: Thu, 03 Dec 2026 15:57:19 GMT
+content-length: 656
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "items": [
     {
-      "id": "snsa-0e264e9c7ff851a65",
+      "id": "snsa-01776491d2009401c",
       "status": "CREATE_IN_PROGRESS",
-      "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetworkserviceassociation/snsa-0e264e9c7ff851a65",
+      "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetworkserviceassociation/snsa-01776491d2009401c",
       "createdBy": "000000000000",
-      "createdAt": "2026-12-03T15:57:19.941604Z",
-      "serviceId": "svc-0deb854c32182b309",
+      "createdAt": "2026-12-16T09:58:36.177Z",
+      "serviceId": "svc-0b0dcc703f7f35f62",
       "serviceName": "docs-demo-svc",
-      "serviceArn": "arn:aws:vpc-lattice:us-east-1:000000000000:service/svc-0deb854c32182b309",
-      "serviceNetworkId": "sn-0b492b2d7ba67f676",
+      "serviceArn": "arn:aws:vpc-lattice:us-east-1:000000000000:service/svc-0b0dcc703f7f35f62",
+      "serviceNetworkId": "sn-045c302ff85fcd6dc",
       "serviceNetworkName": "docs-demo-net",
-      "serviceNetworkArn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetwork/sn-0b492b2d7ba67f676",
+      "serviceNetworkArn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetwork/sn-045c302ff85fcd6dc",
       "dnsEntry": {
         "domainName": "127.0.0.1",
-        "hostedZoneId": "ZZKBBXU44SNJC9TFZ6UD"
+        "hostedZoneId": "Z6ELO0SD8EA1UZZE5QIJ"
       }
     }
   ]
@@ -200,10 +201,10 @@ A service that is still associated cannot be deleted: 409 `ConflictException`.
 **Request**
 
 ```http
-DELETE /services/svc-0deb854c32182b309 HTTP/1.1
+DELETE /services/svc-0b0dcc703f7f35f62 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -213,12 +214,12 @@ HTTP/1.1 409 Conflict
 content-type: application/json
 x-amzn-errortype: ConflictException
 content-length: 179
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ConflictException",
-  "message": "Service svc-0deb854c32182b309 has one or more associated service networks.",
-  "resourceId": "svc-0deb854c32182b309",
+  "message": "Service svc-0b0dcc703f7f35f62 has one or more associated service networks.",
+  "resourceId": "svc-0b0dcc703f7f35f62",
   "resourceType": "SERVICE"
 }
 ```
@@ -230,10 +231,10 @@ Remove the association ...
 **Request**
 
 ```http
-DELETE /servicenetworkserviceassociations/snsa-0e264e9c7ff851a65 HTTP/1.1
+DELETE /servicenetworkserviceassociations/snsa-01776491d2009401c HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -242,12 +243,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 168
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
-  "id": "snsa-0e264e9c7ff851a65",
+  "id": "snsa-01776491d2009401c",
   "status": "DELETE_IN_PROGRESS",
-  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetworkserviceassociation/snsa-0e264e9c7ff851a65"
+  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetworkserviceassociation/snsa-01776491d2009401c"
 }
 ```
 
@@ -258,10 +259,10 @@ date: Thu, 03 Dec 2026 15:57:19 GMT
 **Request**
 
 ```http
-DELETE /services/svc-0deb854c32182b309 HTTP/1.1
+DELETE /services/svc-0b0dcc703f7f35f62 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -270,11 +271,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 164
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
-  "id": "svc-0deb854c32182b309",
-  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:service/svc-0deb854c32182b309",
+  "id": "svc-0b0dcc703f7f35f62",
+  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:service/svc-0b0dcc703f7f35f62",
   "name": "docs-demo-svc",
   "status": "DELETE_IN_PROGRESS"
 }
@@ -287,10 +288,10 @@ date: Thu, 03 Dec 2026 15:57:19 GMT
 **Request**
 
 ```http
-DELETE /servicenetworks/sn-0b492b2d7ba67f676 HTTP/1.1
+DELETE /servicenetworks/sn-045c302ff85fcd6dc HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -299,7 +300,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 HTTP/1.1 204 No Content
 content-type: application/json
 content-length: 2
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 ```
 
 ## Operations
@@ -316,9 +317,9 @@ Updates the listener rules in a batch.
 PATCH /services/example0000000000/listeners/example0000000000000/rules HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "rules": [
@@ -334,7 +335,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 874
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -352,9 +353,9 @@ Enables access logs to be sent to Amazon CloudWatch, Amazon S3, and Amazon Kines
 POST /accesslogsubscriptions HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 172
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "bd8fbd89-5d44-4754-bf22-70c8eaff07a7",
@@ -368,7 +369,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 387
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -386,9 +387,9 @@ Creates a listener for a service.
 POST /services/example0000000000/listeners HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 182
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -411,7 +412,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 581
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -431,9 +432,9 @@ Creates a resource configuration.
 POST /resourceconfigurations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -445,18 +446,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 ```http
 HTTP/1.1 201 Created
 content-type: application/json
-content-length: 289
-date: Thu, 03 Dec 2026 15:57:19 GMT
+content-length: 295
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
-  "id": "rcfg-0b9a1eb01b588eeeb",
+  "id": "rcfg-049aa3824a0d9e8f0",
   "name": "example",
-  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:resourceconfiguration/rcfg-0b9a1eb01b588eeeb",
+  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:resourceconfiguration/rcfg-049aa3824a0d9e8f0",
   "type": "GROUP",
   "protocol": "TCP",
   "status": "CREATE_IN_PROGRESS",
   "allowAssociationToShareableServiceNetwork": false,
-  "createdAt": 1796313439.9580524
+  "createdAt": "2026-12-16T09:58:36.226Z"
 }
 ```
 
@@ -472,9 +473,9 @@ A resource gateway is a point of ingress into the VPC where a resource resides.
 POST /resourcegateways HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "c7cb806d-2bf4-4c74-9c1d-850ef12233be",
@@ -486,12 +487,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 166
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "name": "example",
-  "id": "rgw-0a777bdd8e33921aa",
-  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:resourcegateway/rgw-0a777bdd8e33921aa",
+  "id": "rgw-0e19ecd0ff885f233",
+  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:resourcegateway/rgw-0e19ecd0ff885f233",
   "status": "CREATE_IN_PROGRESS"
 }
 ```
@@ -506,9 +507,9 @@ Creates a listener rule.
 POST /services/example0000000000/listeners/example0000000000000/rules HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 195
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -534,7 +535,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 845
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -552,9 +553,9 @@ Creates a service.
 POST /services HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "3d2ea71c-16d1-42aa-a381-10497ca20fa3",
@@ -565,19 +566,20 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 ```http
 HTTP/1.1 201 Created
 content-type: application/json
-content-length: 276
-date: Thu, 03 Dec 2026 15:57:19 GMT
+content-length: 308
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
-  "id": "svc-0bbc1b529a79a8faf",
-  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:service/svc-0bbc1b529a79a8faf",
+  "id": "svc-023d1cbc243555a07",
+  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:service/svc-023d1cbc243555a07",
   "name": "example",
   "status": "CREATE_IN_PROGRESS",
   "authType": "NONE",
   "idleTimeoutSeconds": 60,
+  "maxRequestDurationSeconds": 900,
   "dnsEntry": {
     "domainName": "127.0.0.1",
-    "hostedZoneId": "ZMTITD88CVTH6RCRGSK9"
+    "hostedZoneId": "ZOCKNJYHYFEYGEYF18HO"
   }
 }
 ```
@@ -592,9 +594,9 @@ Creates a service network.
 POST /servicenetworks HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "71a3ffb6-92b3-4eac-aa48-cfe7ba7ef630",
@@ -606,12 +608,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vp
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 184
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
-  "id": "sn-07a5512cc8e29c937",
+  "id": "sn-04126969c470e89f2",
   "name": "example",
-  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetwork/sn-07a5512cc8e29c937",
+  "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetwork/sn-04126969c470e89f2",
   "sharingConfig": {
     "enabled": true
   },
@@ -629,9 +631,9 @@ Associates the specified service network with the specified resource configurati
 POST /servicenetworkresourceassociations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 148
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "00cd4e92-d522-4dd3-a548-40ffbb399d3c",
@@ -645,7 +647,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 334
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -663,9 +665,9 @@ Associates the specified service with the specified service network.
 POST /servicenetworkserviceassociations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 131
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "f9d41755-b730-4642-903b-6725dd6d5058",
@@ -679,7 +681,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 533
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -697,9 +699,9 @@ Associates a VPC with a service network.
 POST /servicenetworkvpcassociations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 117
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "a2a0fa95-b8f8-43ae-b5cd-6612fdd64d66",
@@ -713,7 +715,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 221
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -731,9 +733,9 @@ Creates a target group.
 POST /targetgroups HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -747,7 +749,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 279
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -771,8 +773,8 @@ Deletes the specified access log subscription.
 ```http
 DELETE /accesslogsubscriptions/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -780,7 +782,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 329
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -797,8 +799,8 @@ Deletes the specified auth policy.
 ```http
 DELETE /authpolicy/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -806,7 +808,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 387
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -823,8 +825,8 @@ Deletes the specified domain verification.
 ```http
 DELETE /domainverifications/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -832,7 +834,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 327
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -849,8 +851,8 @@ Deletes the specified listener.
 ```http
 DELETE /services/example0000000000/listeners/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -858,7 +860,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 573
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -875,8 +877,8 @@ Deletes the specified resource configuration.
 ```http
 DELETE /resourceconfigurations/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -884,7 +886,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 334
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -901,8 +903,8 @@ Disassociates the resource configuration from the resource VPC endpoint.
 ```http
 DELETE /resourceendpointassociations/example00000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -910,7 +912,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 345
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -927,8 +929,8 @@ Deletes the specified resource gateway.
 ```http
 DELETE /resourcegateways/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -936,7 +938,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 317
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -953,8 +955,8 @@ Deletes the specified resource policy.
 ```http
 DELETE /resourcepolicy/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -962,7 +964,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 344
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -979,8 +981,8 @@ Deletes a listener rule.
 ```http
 DELETE /services/example0000000000/listeners/example0000000000000/rules/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -988,7 +990,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 859
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1005,8 +1007,8 @@ Deletes a service.
 ```http
 DELETE /services/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1014,7 +1016,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 301
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1031,8 +1033,8 @@ Deletes a service network.
 ```http
 DELETE /servicenetworks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1040,7 +1042,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 303
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1057,8 +1059,8 @@ Deletes the association between a service network and a resource configuration.
 ```http
 DELETE /servicenetworkresourceassociations/example000000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1066,7 +1068,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 360
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1083,8 +1085,8 @@ Deletes the association between a service and a service network.
 ```http
 DELETE /servicenetworkserviceassociations/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1092,7 +1094,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 353
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1109,8 +1111,8 @@ Disassociates the VPC from the service network.
 ```http
 DELETE /servicenetworkvpcassociations/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155719Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1118,7 +1120,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 345
-date: Thu, 03 Dec 2026 15:57:19 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1135,8 +1137,8 @@ Deletes a target group.
 ```http
 DELETE /targetgroups/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1144,7 +1146,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 307
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1162,9 +1164,9 @@ Deregisters the specified targets from the specified target group.
 POST /targetgroups/example0000000000/deregistertargets HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "targets": [
@@ -1180,7 +1182,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 307
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1197,8 +1199,8 @@ Retrieves information about the specified access log subscription.
 ```http
 GET /accesslogsubscriptions/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1206,7 +1208,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 329
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1223,8 +1225,8 @@ Retrieves information about the auth policy for the specified service or service
 ```http
 GET /authpolicy/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1232,7 +1234,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 387
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1249,8 +1251,8 @@ Retrieves information about a domain verification.ß
 ```http
 GET /domainverifications/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1258,7 +1260,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 327
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1275,8 +1277,8 @@ Retrieves information about the specified listener for the specified service.
 ```http
 GET /services/example0000000000/listeners/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1284,7 +1286,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 573
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1301,8 +1303,8 @@ Retrieves information about the specified resource configuration.
 ```http
 GET /resourceconfigurations/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1310,7 +1312,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 334
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1327,8 +1329,8 @@ Retrieves information about the specified resource gateway.
 ```http
 GET /resourcegateways/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1336,7 +1338,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 317
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1353,8 +1355,8 @@ Retrieves information about the specified resource policy.
 ```http
 GET /resourcepolicy/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1362,7 +1364,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 344
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1379,8 +1381,8 @@ Retrieves information about the specified listener rules.
 ```http
 GET /services/example0000000000/listeners/example0000000000000/rules/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1388,7 +1390,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 859
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1405,8 +1407,8 @@ Retrieves information about the specified service.
 ```http
 GET /services/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1414,7 +1416,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 301
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1431,8 +1433,8 @@ Retrieves information about the specified service network.
 ```http
 GET /servicenetworks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1440,7 +1442,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 303
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1457,8 +1459,8 @@ Retrieves information about the specified association between a service network 
 ```http
 GET /servicenetworkresourceassociations/example000000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1466,7 +1468,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 360
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1483,8 +1485,8 @@ Retrieves information about the specified association between a service network 
 ```http
 GET /servicenetworkserviceassociations/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1492,7 +1494,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 353
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1509,8 +1511,8 @@ Retrieves information about the specified association between a service network 
 ```http
 GET /servicenetworkvpcassociations/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1518,7 +1520,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 345
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1535,8 +1537,8 @@ Retrieves information about the specified target group.
 ```http
 GET /targetgroups/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1544,7 +1546,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 307
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1561,8 +1563,8 @@ Lists the access log subscriptions for the specified service network or service.
 ```http
 GET /accesslogsubscriptions?resourceIdentifier=example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1570,7 +1572,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 387
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1587,8 +1589,8 @@ Lists the domain verifications.
 ```http
 GET /domainverifications HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1596,7 +1598,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 124
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "NotImplemented",
@@ -1613,8 +1615,8 @@ Lists the listeners for the specified service.
 ```http
 GET /services/example0000000000/listeners HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1622,7 +1624,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 301
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1641,27 +1643,27 @@ Lists the resource configurations owned by or shared with this account.
 ```http
 GET /resourceconfigurations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 293
-date: Thu, 03 Dec 2026 15:57:20 GMT
+content-length: 305
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "items": [
     {
-      "id": "rcfg-0b9a1eb01b588eeeb",
+      "id": "rcfg-049aa3824a0d9e8f0",
       "name": "example",
-      "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:resourceconfiguration/rcfg-0b9a1eb01b588eeeb",
+      "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:resourceconfiguration/rcfg-049aa3824a0d9e8f0",
       "type": "GROUP",
       "status": "CREATE_IN_PROGRESS",
       "amazonManaged": false,
-      "createdAt": 1796313439.9580524,
-      "lastUpdatedAt": 1796313439.9580524
+      "createdAt": "2026-12-16T09:58:36.226Z",
+      "lastUpdatedAt": "2026-12-16T09:58:36.226Z"
     }
   ]
 }
@@ -1676,8 +1678,8 @@ Lists the associations for the specified VPC endpoint.
 ```http
 GET /resourceendpointassociations?resourceConfigurationIdentifier=example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1685,7 +1687,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 334
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1704,25 +1706,25 @@ Lists the resource gateways that you own or that were shared with you.
 ```http
 GET /resourcegateways HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 248
-date: Thu, 03 Dec 2026 15:57:20 GMT
+content-length: 260
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "items": [
     {
       "name": "example",
-      "id": "rgw-0a777bdd8e33921aa",
-      "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:resourcegateway/rgw-0a777bdd8e33921aa",
+      "id": "rgw-0e19ecd0ff885f233",
+      "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:resourcegateway/rgw-0e19ecd0ff885f233",
       "status": "CREATE_IN_PROGRESS",
-      "createdAt": 1796313439.9601078,
-      "lastUpdatedAt": 1796313439.9601078
+      "createdAt": "2026-12-16T09:58:36.232Z",
+      "lastUpdatedAt": "2026-12-16T09:58:36.232Z"
     }
   ]
 }
@@ -1737,8 +1739,8 @@ Lists the rules for the specified listener.
 ```http
 GET /services/example0000000000/listeners/example0000000000000/rules HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1746,7 +1748,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 573
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1765,15 +1767,15 @@ Lists the associations between a service network and a resource configuration.
 ```http
 GET /servicenetworkresourceassociations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 12
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "items": []
@@ -1789,8 +1791,8 @@ Lists the associations between a service network and a service.
 ```http
 GET /servicenetworkserviceassociations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1798,7 +1800,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 325
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1828,8 +1830,8 @@ Lists the associations between a service network and a VPC.
 ```http
 GET /servicenetworkvpcassociations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1837,7 +1839,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1861,8 +1863,8 @@ Lists the associations between a service network and a VPC endpoint.
 ```http
 GET /servicenetworkvpcendpointassociations?serviceNetworkIdentifier=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1870,7 +1872,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 303
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1889,27 +1891,28 @@ Lists the service networks owned by or shared with this account.
 ```http
 GET /servicenetworks HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 336
-date: Thu, 03 Dec 2026 15:57:20 GMT
+content-length: 346
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "items": [
     {
-      "id": "sn-07a5512cc8e29c937",
+      "id": "sn-04126969c470e89f2",
       "name": "example",
-      "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetwork/sn-07a5512cc8e29c937",
-      "createdAt": "2026-12-03T15:57:19.965508Z",
-      "lastUpdatedAt": "2026-12-03T15:57:19.965508Z",
+      "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:servicenetwork/sn-04126969c470e89f2",
+      "createdAt": "2026-12-16T09:58:36.247Z",
+      "lastUpdatedAt": "2026-12-16T09:58:36.247Z",
       "numberOfAssociatedVPCs": 0,
       "numberOfAssociatedServices": 0,
-      "numberOfAssociatedResourceConfigurations": 0
+      "numberOfAssociatedResourceConfigurations": 0,
+      "managed": false
     }
   ]
 }
@@ -1924,27 +1927,27 @@ Lists the services owned by the caller account or shared with the caller account
 ```http
 GET /services HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 332
-date: Thu, 03 Dec 2026 15:57:20 GMT
+content-length: 328
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "items": [
     {
-      "id": "svc-0bbc1b529a79a8faf",
+      "id": "svc-023d1cbc243555a07",
       "name": "example",
-      "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:service/svc-0bbc1b529a79a8faf",
-      "createdAt": "2026-12-03T15:57:19.96388Z",
-      "lastUpdatedAt": "2026-12-03T15:57:19.96388Z",
+      "arn": "arn:aws:vpc-lattice:us-east-1:000000000000:service/svc-023d1cbc243555a07",
+      "createdAt": "2026-12-16T09:58:36.242Z",
+      "lastUpdatedAt": "2026-12-16T09:58:36.242Z",
       "dnsEntry": {
         "domainName": "127.0.0.1",
-        "hostedZoneId": "ZMTITD88CVTH6RCRGSK9"
+        "hostedZoneId": "ZOCKNJYHYFEYGEYF18HO"
       },
       "status": "CREATE_IN_PROGRESS"
     }
@@ -1961,8 +1964,8 @@ Lists the tags for the specified resource.
 ```http
 GET /tags/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1970,7 +1973,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 276
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -1987,8 +1990,8 @@ Lists your target groups.
 ```http
 GET /targetgroups HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1996,7 +1999,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 117
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "NotImplemented",
@@ -2013,8 +2016,8 @@ Lists the targets for the target group.
 ```http
 POST /targetgroups/example0000000000/listtargets HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2022,7 +2025,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 307
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2040,9 +2043,9 @@ Creates or updates the auth policy.
 PUT /authpolicy/example0000000000 HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "policy": "example"
@@ -2054,7 +2057,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 387
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2072,9 +2075,9 @@ Attaches a resource-based permission policy to a service or service network.
 PUT /resourcepolicy/example0000000000000 HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "policy": "example"
@@ -2086,7 +2089,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 344
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2104,9 +2107,9 @@ Registers the targets with the target group.
 POST /targetgroups/example0000000000/registertargets HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "targets": [
@@ -2122,7 +2125,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 307
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2140,9 +2143,9 @@ Starts the domain verification process for a custom domain name.
 POST /domainverifications HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "3e5a001c-8cdd-4fa8-81d9-8114ff2c5d25",
@@ -2155,7 +2158,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 124
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "NotImplemented",
@@ -2173,9 +2176,9 @@ Adds the specified tags to the specified resource.
 POST /tags/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tags": {
@@ -2189,7 +2192,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 276
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2206,8 +2209,8 @@ Removes the specified tags from the specified resource.
 ```http
 DELETE /tags/example?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2215,7 +2218,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 276
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2233,9 +2236,9 @@ Updates the specified access log subscription.
 PATCH /accesslogsubscriptions/example0000000000 HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "destinationArn": "arn:aws:vpclattice:us-east-1:000000000000:example/example"
@@ -2247,7 +2250,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 329
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2265,9 +2268,9 @@ Updates the specified listener for the specified service.
 PATCH /services/example0000000000/listeners/example0000000000000 HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "defaultAction": {
@@ -2287,7 +2290,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 852
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2304,8 +2307,8 @@ Updates the specified resource configuration.
 ```http
 PATCH /resourceconfigurations/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2313,7 +2316,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 334
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2330,8 +2333,8 @@ Updates the specified resource gateway.
 ```http
 PATCH /resourcegateways/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2339,7 +2342,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 317
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2356,8 +2359,8 @@ Updates a specified rule for the listener.
 ```http
 PATCH /services/example0000000000/listeners/example0000000000000/rules/example0000000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2365,7 +2368,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 859
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2382,8 +2385,8 @@ Updates the specified service.
 ```http
 PATCH /services/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2391,7 +2394,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 301
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2409,9 +2412,9 @@ Updates the specified service network.
 PATCH /servicenetworks/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "authType": "NONE"
@@ -2423,7 +2426,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 303
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2440,8 +2443,8 @@ Updates the service network and VPC association.
 ```http
 PATCH /servicenetworkvpcassociations/example0000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095836Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2449,7 +2452,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 345
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",
@@ -2467,9 +2470,9 @@ Updates the specified target group.
 PATCH /targetgroups/example0000000000 HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155720Z
+X-Amz-Date: 20261216T095836Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/vpc-lattice/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "healthCheck": {}
@@ -2481,7 +2484,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 307
-date: Thu, 03 Dec 2026 15:57:20 GMT
+date: Wed, 16 Dec 2026 09:58:36 GMT
 
 {
   "__type": "ValidationException",

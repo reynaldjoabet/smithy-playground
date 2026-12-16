@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `lambda`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `lambda`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListFunctions`:
 
@@ -36,9 +36,9 @@ The execution role Lambda assumes to run the function.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170207Z
+X-Amz-Date: 20261216T095805Z
 Content-Length: 294
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateRole
 &Version=2010-05-08
@@ -51,17 +51,17 @@ Action=CreateRole
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 828
-date: Thu, 03 Dec 2026 17:02:07 GMT
+content-length: 829
+date: Wed, 16 Dec 2026 09:58:05 GMT
 
 <CreateRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateRoleResult>
     <Role xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
       <Path>/</Path>
       <RoleName>docs-demo-lambda</RoleName>
-      <RoleId>AROABGXEQES5NRCCJJWAN</RoleId>
+      <RoleId>AROAAAY76WG3FFZ2LJP6Z</RoleId>
       <Arn>arn:aws:iam::000000000000:role/docs-demo-lambda</Arn>
-      <CreateDate>2026-12-03T17:02:07.88Z</CreateDate>
+      <CreateDate>2026-12-16T09:58:05.969Z</CreateDate>
       <AssumeRolePolicyDocument>%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22lambda.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D</AssumeRolePolicyDocument>
       <MaxSessionDuration>3600</MaxSessionDuration>
       <Tags></Tags>
@@ -69,7 +69,7 @@ date: Thu, 03 Dec 2026 17:02:07 GMT
     </Role>
   </CreateRoleResult>
   <ResponseMetadata>
-    <RequestId>a795392b-4e63-4837-a71b-e1d5e0303f29</RequestId>
+    <RequestId>df8f34ea-d611-477c-afeb-a901cdaa08ae</RequestId>
   </ResponseMetadata>
 </CreateRoleResponse>
 ```
@@ -84,9 +84,9 @@ date: Thu, 03 Dec 2026 17:02:07 GMT
 POST /2015-03-31/functions HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170207Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 493
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "FunctionName": "docs-demo-hello",
@@ -111,9 +111,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 ```http
 HTTP/1.1 201 Created
 content-type: application/json
-x-amzn-requestid: aab14c69-5cf4-4987-9a59-27847096f3df
+x-amzn-requestid: 9f07d53d-e097-4f36-bd2a-ba2888262949
 content-length: 998
-date: Thu, 03 Dec 2026 17:02:07 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "FunctionName": "docs-demo-hello",
@@ -125,7 +125,7 @@ date: Thu, 03 Dec 2026 17:02:07 GMT
   "Description": "",
   "Timeout": 10,
   "MemorySize": 256,
-  "LastModified": "2026-12-03T17:02:07.903+0000",
+  "LastModified": "2026-12-16T09:58:06.171+0000",
   "CodeSha256": "0oNZ3Fy5ryRRRb+bplwSz/ECtV7F+HKGPt7wNPzBOvM=",
   "Version": "$LATEST",
   "Environment": {
@@ -136,7 +136,7 @@ date: Thu, 03 Dec 2026 17:02:07 GMT
   "TracingConfig": {
     "Mode": "PassThrough"
   },
-  "RevisionId": "332a577a-c07d-4e53-8d42-70cff4d3b659",
+  "RevisionId": "c4b2644c-a12d-45d5-ab3e-e782bf2d42c9",
   "State": "Pending",
   "StateReason": "The function is being created.",
   "StateReasonCode": "Creating",
@@ -170,8 +170,8 @@ The configuration, and a presigned link to the code.
 ```http
 GET /2015-03-31/functions/docs-demo-hello HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170207Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095806Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -179,9 +179,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: 0d4648fc-bd14-41b3-9b4d-8e56249ffbd8
+x-amzn-requestid: 02d1f619-1f7d-4d9e-9779-5553f553b97c
 content-length: 1455
-date: Thu, 03 Dec 2026 17:02:07 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "Configuration": {
@@ -194,7 +194,7 @@ date: Thu, 03 Dec 2026 17:02:07 GMT
     "Description": "",
     "Timeout": 10,
     "MemorySize": 256,
-    "LastModified": "2026-12-03T17:02:07.903+0000",
+    "LastModified": "2026-12-16T09:58:06.171+0000",
     "CodeSha256": "0oNZ3Fy5ryRRRb+bplwSz/ECtV7F+HKGPt7wNPzBOvM=",
     "Version": "$LATEST",
     "Environment": {
@@ -205,7 +205,7 @@ date: Thu, 03 Dec 2026 17:02:07 GMT
     "TracingConfig": {
       "Mode": "PassThrough"
     },
-    "RevisionId": "332a577a-c07d-4e53-8d42-70cff4d3b659",
+    "RevisionId": "c4b2644c-a12d-45d5-ab3e-e782bf2d42c9",
     "State": "Pending",
     "StateReason": "The function is being created.",
     "StateReasonCode": "Creating",
@@ -230,7 +230,7 @@ date: Thu, 03 Dec 2026 17:02:07 GMT
   },
   "Code": {
     "RepositoryType": "S3",
-    "Location": "https://127.0.0.1:9297/awslambda-us-east-1-tasks/snapshots/000000000000/docs-demo-hello-332a577a-c07d-4e53-8d42-70cff4d3b659?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=<access-key-id>%2F20261203%2Fus-east-1%2Flambda%2Faws4_request&X-Amz-Date=20261203T170207Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host&X-Amz-Signature=6aeb3010b508576e48fe1f4046d123d5e5bcd0740ea7ece054c28587c0b8eb4d"
+    "Location": "https://127.0.0.1:9297/awslambda-us-east-1-tasks/snapshots/000000000000/docs-demo-hello-c4b2644c-a12d-45d5-ab3e-e782bf2d42c9?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=<access-key-id>%2F20261216%2Fus-east-1%2Flambda%2Faws4_request&X-Amz-Date=20261216T095806Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host&X-Amz-Signature=d4f1bec6a1b8e23bf0f763e156c0516b8cdded177c6dca73fb8c1075c3f153da"
   }
 }
 ```
@@ -245,9 +245,9 @@ A synchronous call; the payload is the event.
 POST /2015-03-31/functions/docs-demo-hello/invocations HTTP/1.1
 Content-Type: application/octet-stream
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 15
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "docs"
@@ -260,9 +260,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 200 OK
 content-type: application/json
 x-amz-executed-version: $LATEST
-x-amzn-requestid: 9743b41e-17e9-468c-a1fd-a92fd98caf1a
+x-amzn-requestid: 7d70461f-9b54-47d8-ac46-b9edd84aff43
 content-length: 17
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "hello": "docs"
@@ -279,9 +279,9 @@ An immutable snapshot of the code and configuration.
 POST /2015-03-31/functions/docs-demo-hello/versions HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Description": "first release"
@@ -293,9 +293,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 ```http
 HTTP/1.1 201 Created
 content-type: application/json
-x-amzn-requestid: 717cb7c7-22f9-49a3-9560-c720bd8534f0
+x-amzn-requestid: 6942f3d6-b665-4626-9999-1389802b33f2
 content-length: 962
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "FunctionName": "docs-demo-hello",
@@ -307,7 +307,7 @@ date: Thu, 03 Dec 2026 17:02:08 GMT
   "Description": "first release",
   "Timeout": 10,
   "MemorySize": 256,
-  "LastModified": "2026-12-03T17:02:07.903+0000",
+  "LastModified": "2026-12-16T09:58:06.171+0000",
   "CodeSha256": "0oNZ3Fy5ryRRRb+bplwSz/ECtV7F+HKGPt7wNPzBOvM=",
   "Version": "1",
   "Environment": {
@@ -318,7 +318,7 @@ date: Thu, 03 Dec 2026 17:02:08 GMT
   "TracingConfig": {
     "Mode": "PassThrough"
   },
-  "RevisionId": "7b2ebf70-12a1-4a68-8cc2-1aad0209c2cb",
+  "RevisionId": "a768e48f-ac43-4f54-a754-49b282cd1540",
   "State": "Active",
   "LastUpdateStatus": "Successful",
   "PackageType": "Zip",
@@ -352,9 +352,9 @@ A stable name that points at a version, for callers and deployments.
 POST /2015-03-31/functions/docs-demo-hello/aliases HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Name": "live",
@@ -367,16 +367,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 ```http
 HTTP/1.1 201 Created
 content-type: application/json
-x-amzn-requestid: eee574f9-bc04-4f33-bf4f-0cfbdb85c9b0
+x-amzn-requestid: f59ad94e-7a6e-425e-abed-67e358f39178
 content-length: 187
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "AliasArn": "arn:aws:lambda:us-east-1:000000000000:function:docs-demo-hello:live",
   "Name": "live",
   "FunctionVersion": "1",
   "Description": "",
-  "RevisionId": "89fda536-1a5f-497c-8aa0-660696c32bd9"
+  "RevisionId": "0cbfb320-75c7-4fc6-acff-2ee67ca5893a"
 }
 ```
 
@@ -387,8 +387,8 @@ date: Thu, 03 Dec 2026 17:02:08 GMT
 ```http
 GET /2015-03-31/functions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095806Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -396,9 +396,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: 3bc0ca3e-cbf9-4e11-a2c1-12aa5225e1c0
+x-amzn-requestid: 988a96a0-9c23-483b-b610-71d4621560eb
 content-length: 774
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "Functions": [
@@ -412,7 +412,7 @@ date: Thu, 03 Dec 2026 17:02:08 GMT
       "Description": "",
       "Timeout": 10,
       "MemorySize": 256,
-      "LastModified": "2026-12-03T17:02:07.903+0000",
+      "LastModified": "2026-12-16T09:58:06.171+0000",
       "CodeSha256": "0oNZ3Fy5ryRRRb+bplwSz/ECtV7F+HKGPt7wNPzBOvM=",
       "Version": "$LATEST",
       "Environment": {
@@ -423,7 +423,7 @@ date: Thu, 03 Dec 2026 17:02:08 GMT
       "TracingConfig": {
         "Mode": "PassThrough"
       },
-      "RevisionId": "88d8941c-3399-42ca-ae5a-bf6842e053fa",
+      "RevisionId": "4812ddea-3ea5-4d1e-b1c0-e260595b6251",
       "PackageType": "Zip",
       "Architectures": [
         "x86_64"
@@ -453,8 +453,8 @@ Deletes every version and alias.
 ```http
 DELETE /2015-03-31/functions/docs-demo-hello HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095806Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -462,9 +462,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-x-amzn-requestid: 44835d63-bb64-4257-ac3e-22ba1187ee56
+x-amzn-requestid: e90889f7-e9f1-4afb-9b49-9db8842baf08
 content-length: 2
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 ```
 
 ### 9. AWS Identity and Access Management: DeleteRole
@@ -475,9 +475,9 @@ date: Thu, 03 Dec 2026 17:02:08 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteRole
 &Version=2010-05-08
@@ -490,12 +490,12 @@ Action=DeleteRole
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 224
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 <DeleteRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteRoleResult></DeleteRoleResult>
   <ResponseMetadata>
-    <RequestId>8414b3a3-e3ce-4174-b7a6-3b9b005cdcd7</RequestId>
+    <RequestId>a71b46f8-bf4b-4748-b16a-9a12a7882f96</RequestId>
   </ResponseMetadata>
 </DeleteRoleResponse>
 ```
@@ -514,9 +514,9 @@ Adds permissions to the resource-based policy of a version of an Lambda layer.
 POST /2018-10-31/layers/example/versions/1/policy HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "StatementId": "example",
@@ -529,9 +529,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 0f0f2695-8d05-471a-9ce8-a16ad1efc9d0
+x-amzn-requestid: e657bceb-97aa-44f8-9784-72263e4a4d5a
 content-length: 377
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ValidationException",
@@ -550,9 +550,9 @@ Grants a principal permission to use a function.
 POST /2015-03-31/functions/example/policy HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "StatementId": "example",
@@ -565,9 +565,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: a100d924-3fa2-476b-8d19-15a51ddae592
+x-amzn-requestid: 4a37a1a3-eabc-47bd-b8e3-8bb5f96a24bb
 content-length: 227
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ValidationException",
@@ -586,9 +586,9 @@ Saves the progress of a durable function execution during runtime.
 POST /2025-12-01/durable-executions/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample/checkpoint HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CheckpointToken": "example"
@@ -599,9 +599,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 6705fe3a-a906-436c-a80c-d3351ea6535e
+x-amzn-requestid: bf7dba61-6f8c-45d2-98da-37f4021c69f1
 content-length: 419
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ValidationException",
@@ -620,9 +620,9 @@ Creates an alias for a Lambda Event Function version.
 POST /2015-03-31/functions/example/aliases HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Name": "example",
@@ -634,9 +634,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: decea59e-4b37-4370-b7de-b9f2b7e6ff97
+x-amzn-requestid: 52ae6be2-dfc8-4e93-8e49-609a24ee688e
 content-length: 236
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ValidationException",
@@ -655,9 +655,9 @@ Creates a capacity provider that manages compute resources for Lambda Event Func
 POST /2025-11-30/capacity-providers HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 215
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CapacityProviderName": "example",
@@ -679,9 +679,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: d5e2b907-e743-4214-a0a6-569103b08d2f
+x-amzn-requestid: 762fc989-2f28-46db-be73-4d5663f4dd02
 content-length: 957
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ValidationException",
@@ -700,9 +700,9 @@ Creates a code signing configuration.
 POST /2020-04-22/code-signing-configs HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "AllowedPublishers": {
@@ -717,9 +717,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 597ea065-418c-43d8-be10-97321416ed3a
+x-amzn-requestid: 2e4c5791-613a-4948-b22b-6f97fd74234f
 content-length: 511
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ValidationException",
@@ -738,9 +738,9 @@ Creates a mapping between an event source and an Lambda Event Function.
 POST /2015-03-31/event-source-mappings HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "FunctionName": "example"
@@ -751,9 +751,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: InvalidParameterValueException
-x-amzn-requestid: ee7c3bf6-bf8b-4212-9ffd-18e8ffe0d224
+x-amzn-requestid: ef7a699e-5d3a-4c02-9744-1b05cc42a8f1
 content-length: 184
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "InvalidParameterValueException",
@@ -772,9 +772,9 @@ Creates a Lambda Event Function.
 POST /2015-03-31/functions HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "FunctionName": "example",
@@ -787,9 +787,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 8253593b-46cd-4abe-8801-b8fae34eb600
+x-amzn-requestid: 7fbe7989-3524-4ed7-b75f-a307c59a4794
 content-length: 255
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ValidationException",
@@ -808,9 +808,9 @@ Creates a Lambda function URL with the specified configuration parameters.
 POST /2021-10-31/functions/example/url HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095806Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "AuthType": "NONE"
@@ -821,9 +821,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 381724d0-01c3-42fb-b1d7-582cc0ce3c0a
+x-amzn-requestid: e4dc5ce2-017b-450a-b946-72032cd1e296
 content-length: 88
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -841,17 +841,17 @@ Deletes a Lambda Event Function alias.
 ```http
 DELETE /2015-03-31/functions/example/aliases/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095806Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 5db80ca2-a883-4c5b-870d-7888f8d8e842
+x-amzn-requestid: 50a0fa17-e7e7-42f4-b095-844e81e92682
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -869,17 +869,17 @@ Deletes a capacity provider.
 ```http
 DELETE /2025-11-30/capacity-providers/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095806Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: db33e262-d7c6-4903-bc43-51fac1aec155
+x-amzn-requestid: 6e018cf3-cbab-4c17-a3ab-9b274154a366
 content-length: 181
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -897,17 +897,17 @@ Deletes the code signing configuration.
 ```http
 DELETE /2020-04-22/code-signing-configs/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095806Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: b0673770-371a-457b-8dff-c5bd74574ac2
+x-amzn-requestid: a8704e7a-b28b-454e-95cc-e9350b480e1b
 content-length: 381
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ValidationException",
@@ -925,17 +925,17 @@ Deletes a completed Lambda durable execution and its data.
 ```http
 DELETE /2025-12-01/durable-executions/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095806Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: f42e58dc-6294-42d9-acf6-d7797e980a84
+x-amzn-requestid: 0e616c76-d266-4c92-b0e2-99aa824a7c1a
 content-length: 419
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ValidationException",
@@ -953,17 +953,17 @@ Deletes an event source mapping.
 ```http
 DELETE /2015-03-31/event-source-mappings/examplexxxxxxxxxxxxxxxxxxxxxxxxxxxxx HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095806Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 2611fd8d-119b-428e-9efb-e59417363151
+x-amzn-requestid: 3690820e-52e6-49d2-b938-c8eb952c09b3
 content-length: 107
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -981,17 +981,17 @@ Deletes a Lambda Event Function.
 ```http
 DELETE /2015-03-31/functions/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095806Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: fd0d9691-ddf9-4d7f-9b47-9aba67971956
+x-amzn-requestid: ca885ae2-6c82-46a8-939f-f9ec6ff5951d
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1009,17 +1009,17 @@ Removes the code signing configuration from the function.
 ```http
 DELETE /2020-06-30/functions/example/code-signing-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095806Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 5f1eeb02-99ed-41ce-a319-293e0faaa55d
+x-amzn-requestid: b8b50c1e-40b8-4a31-8fa0-051b7d682bb7
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1037,17 +1037,17 @@ Removes a concurrent execution limit from a Lambda Event Function.
 ```http
 DELETE /2017-10-31/functions/example/concurrency HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 798428a0-f9e3-4708-b655-a0e4af5ff7cf
+x-amzn-requestid: 5bf70ac0-04e7-46ff-9bf8-acde68dd9a1f
 content-length: 147
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1065,21 +1065,21 @@ Deletes the configuration for asynchronous invocation for a function, version, o
 ```http
 DELETE /2019-09-25/functions/example/event-invoke-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 33bd59d2-a40f-4a03-9239-295900de74ef
-content-length: 92
-date: Thu, 03 Dec 2026 17:02:08 GMT
+x-amzn-requestid: 3e91d5ee-5bcd-4f72-b43f-aaca5b0b0b2a
+content-length: 174
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "The function doesn't exist.",
+  "Message": "The function arn:aws:lambda:us-east-1:000000000000:function:example:$LATEST doesn't have an EventInvokeConfig",
   "Type": "User"
 }
 ```
@@ -1093,21 +1093,21 @@ Deletes a Lambda function URL.
 ```http
 DELETE /2021-10-31/functions/example/url HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: e0870c73-35cc-401c-aab6-51b1ac2afba7
-content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+x-amzn-requestid: 2d8df51b-b3cd-47de-afdd-d1fecbd0a378
+content-length: 107
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "Function not found: arn:aws:lambda:us-east-1:000000000000:function:example",
+  "Message": "The resource you requested does not exist.",
   "Type": "User"
 }
 ```
@@ -1121,15 +1121,15 @@ Deletes a version of an Lambda layer.
 ```http
 DELETE /2018-10-31/layers/example/versions/1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-x-amzn-requestid: 71fb4a27-905d-4bf7-b5c4-b7cdae810597
-date: Thu, 03 Dec 2026 17:02:08 GMT
+x-amzn-requestid: 50ee13d4-56a7-42fd-8a6a-87d2bb00b127
+date: Wed, 16 Dec 2026 09:58:07 GMT
 ```
 
 Accepted: the emulator answered `204 No Content` even with placeholder values.
@@ -1141,17 +1141,17 @@ Deletes the provisioned concurrency configuration for a function.
 ```http
 DELETE /2019-09-30/functions/example/provisioned-concurrency?Qualifier=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 3899a059-411e-4a50-9e51-692dab41ef51
+x-amzn-requestid: c726d7cf-4c9f-440a-9735-57416b48c4dd
 content-length: 147
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1169,17 +1169,17 @@ Deletes a resource-based policy from a Lambda resource.
 ```http
 DELETE /2026-07-09/resource-policy/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 1508c143-e11a-4c22-a36c-d73b8b9ca084
+x-amzn-requestid: 72619ef2-4c77-4a1c-ad8a-2c6d04affb8b
 content-length: 431
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -1197,16 +1197,16 @@ Retrieves details about your account's limits and usage in an Amazon Web Service
 ```http
 GET /2016-08-19/account-settings HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: b41fdae2-789e-49c9-9174-6e78c8d7d214
+x-amzn-requestid: b5b08b0b-f57c-4703-bd3a-d53b0fd5f6e0
 content-length: 261
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "AccountLimit": {
@@ -1233,17 +1233,17 @@ Returns details about a Lambda Event Function alias.
 ```http
 GET /2015-03-31/functions/example/aliases/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 07144dcc-5a19-428c-bd0a-1646ac4eda95
+x-amzn-requestid: 9501108d-fd93-4acb-9eec-dc53c643ae61
 content-length: 150
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1261,17 +1261,17 @@ Retrieves information about a specific capacity provider, including its configur
 ```http
 GET /2025-11-30/capacity-providers/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 2c1317b1-0350-4484-8a00-e95a52b5d2c9
+x-amzn-requestid: f4c10659-3f11-49a1-b932-3b69605d7558
 content-length: 237
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1289,17 +1289,17 @@ Returns information about the specified code signing configuration.
 ```http
 GET /2020-04-22/code-signing-configs/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 0ea5f957-303b-4c68-8a8f-4f71676f164f
+x-amzn-requestid: 4d55d978-d04e-4fec-808f-2b595c5cabd5
 content-length: 381
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -1317,17 +1317,17 @@ Retrieves detailed information about a specific durable execution, including its
 ```http
 GET /2025-12-01/durable-executions/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 721bd2e9-0ee8-45a6-8018-01bb454036a5
+x-amzn-requestid: 6c163195-f4e8-47df-9cb8-98cf039abf72
 content-length: 419
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -1345,17 +1345,17 @@ Retrieves the execution history for a durable execution, showing all the steps, 
 ```http
 GET /2025-12-01/durable-executions/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample/history HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 69b7613c-9fe7-4d52-9560-8859125b688f
+x-amzn-requestid: b929285f-b87e-4299-ad2a-6f942cdfbaf5
 content-length: 419
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -1373,17 +1373,17 @@ Retrieves the current execution state required for the replay process during dur
 ```http
 GET /2025-12-01/durable-executions/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample/state?CheckpointToken=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: ac9fc3ee-43e0-4e0b-a764-75ae1ed06483
+x-amzn-requestid: 1eabccb3-30c7-4ffe-9d3d-5aa0779d772f
 content-length: 419
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -1401,17 +1401,17 @@ Returns details about an event source mapping.
 ```http
 GET /2015-03-31/event-source-mappings/examplexxxxxxxxxxxxxxxxxxxxxxxxxxxxx HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 401bb69a-778b-4313-bcc3-6118c623a70f
+x-amzn-requestid: 13a4adcc-0765-4cd3-89d1-2ac10f0b2da9
 content-length: 107
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1429,17 +1429,17 @@ Returns information about a Lambda Event Function or function version, with a li
 ```http
 GET /2015-03-31/functions/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: e77b940c-167b-4248-9bc7-3fafb2dd4122
+x-amzn-requestid: f1183788-4cf1-4e69-a848-9a7a884cce52
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1457,17 +1457,17 @@ Returns the code signing configuration for the specified function.
 ```http
 GET /2020-06-30/functions/example/code-signing-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 5e621489-0044-4fd4-9e4a-7a1fccf647df
+x-amzn-requestid: 013ef998-a1b3-4c45-bf70-a9ab2562fa55
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1485,17 +1485,17 @@ Returns details about the reserved concurrency configuration for a function.
 ```http
 GET /2019-09-30/functions/example/concurrency HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 43c26c66-4a13-4a1e-bd94-3b5713542053
+x-amzn-requestid: b2a0945e-fe5b-4a7d-973d-8b506aac0d37
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1513,17 +1513,17 @@ Returns the version-specific settings of a Lambda Event Function or version.
 ```http
 GET /2015-03-31/functions/example/configuration HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: b6d1e9f3-c552-4ae4-9bef-217758579b87
+x-amzn-requestid: f93ac733-0083-40d0-b086-57d634fe0e1a
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1541,21 +1541,21 @@ Retrieves the configuration for asynchronous invocation for a function, version,
 ```http
 GET /2019-09-25/functions/example/event-invoke-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: c26d8f52-cc96-4946-83d8-3419e8be7fd8
-content-length: 92
-date: Thu, 03 Dec 2026 17:02:08 GMT
+x-amzn-requestid: fa104ca7-950e-47b8-8350-dc5abfce042b
+content-length: 174
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "The function doesn't exist.",
+  "Message": "The function arn:aws:lambda:us-east-1:000000000000:function:example:$LATEST doesn't have an EventInvokeConfig",
   "Type": "User"
 }
 ```
@@ -1569,17 +1569,17 @@ Returns your function's recursive loop detection configuration.
 ```http
 GET /2024-08-31/functions/example/recursion-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 22344ce0-86da-432a-a040-054832fd1452
+x-amzn-requestid: 7eecbf0e-abe9-4f82-a08e-b95da931186a
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1597,17 +1597,17 @@ Retrieves the scaling configuration for a Lambda Managed Instances function.
 ```http
 GET /2025-11-30/functions/example/function-scaling-config?Qualifier=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 5802eacb-93b6-4fe8-a6f5-887310c05b90
+x-amzn-requestid: c1d80f6c-b03f-42cc-a974-4a0f375b5992
 content-length: 227
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -1625,21 +1625,21 @@ Returns details about a Lambda function URL.
 ```http
 GET /2021-10-31/functions/example/url HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: b8f3e043-1c3c-4b2d-82ce-0ec3bb57d8f7
-content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+x-amzn-requestid: ceed9a35-01e8-49b9-ac4a-cdb6b1a8ff7c
+content-length: 107
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "Function not found: arn:aws:lambda:us-east-1:000000000000:function:example",
+  "Message": "The resource you requested does not exist.",
   "Type": "User"
 }
 ```
@@ -1653,17 +1653,17 @@ Returns information about a version of an Lambda layer, with a link to download 
 ```http
 GET /2018-10-31/layers/example/versions/1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 848bd579-7d68-4552-9044-cc2074c24f91
+x-amzn-requestid: 0858ae2e-3585-462c-8868-39e483ee2658
 content-length: 107
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1681,17 +1681,17 @@ Returns information about a version of an Lambda layer, with a link to download 
 ```http
 GET /2018-10-31/layers?find=LayerVersion&Arn=arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 62c4be4e-aeb1-4e8c-a98a-72ae8082863c
+x-amzn-requestid: ef374f4e-447a-4ab8-9e46-110c9c4473c9
 content-length: 412
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -1709,17 +1709,17 @@ Returns the permission policy for a version of an Lambda layer.
 ```http
 GET /2018-10-31/layers/example/versions/1/policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 5467b807-b11b-4b92-ba99-83533c868d0d
+x-amzn-requestid: 11d8dac7-6eb9-4c1e-be02-1ab90cbd4390
 content-length: 148
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1737,17 +1737,17 @@ Returns the resource-based IAM policy for a function, version, or alias.
 ```http
 GET /2015-03-31/functions/example/policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 9f208f49-e151-4658-bc5e-1af8a636d977
+x-amzn-requestid: f4ab4fef-72e0-4c65-948e-1daaf879ead6
 content-length: 107
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1765,17 +1765,17 @@ Retrieves the provisioned concurrency configuration for a function's alias or ve
 ```http
 GET /2019-09-30/functions/example/provisioned-concurrency?Qualifier=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 335e6659-ca66-4a07-9698-732d6f49cf72
+x-amzn-requestid: 419b99eb-9e40-4775-b2d8-e6134a38de68
 content-length: 147
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1793,17 +1793,17 @@ Retrieves the resource-based policy attached to a Lambda resource.
 ```http
 GET /2026-07-09/resource-policy/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 4c71432f-f65c-443a-946d-60e7d60f462f
+x-amzn-requestid: de61ecb9-a62e-4b88-8b7d-a8212498dc2d
 content-length: 431
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -1821,17 +1821,17 @@ Retrieves the runtime management configuration for a function's version.
 ```http
 GET /2021-07-20/functions/example/runtime-management-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 693774fd-f2ce-400f-a866-a4fb90a7dac0
+x-amzn-requestid: f5dddc3f-ea2f-4d4c-b5fa-90fdc70da8c7
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1849,17 +1849,17 @@ Invokes a Lambda Event Function.
 ```http
 POST /2015-03-31/functions/example/invocations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: f37352a4-4f28-45cf-9c28-1d8b22dd3695
+x-amzn-requestid: e15d0e07-df55-4e4c-aeae-5c342a43a897
 content-length: 147
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1878,29 +1878,29 @@ For asynchronous function invocation, use Invoke.
 POST /2014-11-13/functions/example/invoke-async HTTP/1.1
 Content-Type: application/octet-stream
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095807Z
 Content-Length: 7
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 example
 ```
 
 ```http
-HTTP/1.1 404 Not Found
+HTTP/1.1 400 Bad Request
 content-type: application/json
-x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 1da30476-b913-4717-bc45-4b631289bbce
-content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+x-amzn-errortype: InvalidRequestContentException
+x-amzn-requestid: 62352bc8-2477-4ebb-aee5-79a3dada91a7
+content-length: 362
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
-  "__type": "ResourceNotFoundException",
-  "Message": "Function not found: arn:aws:lambda:us-east-1:000000000000:function:example",
+  "__type": "InvalidRequestContentException",
+  "message": "Could not parse request body into json: Could not parse payload into json: Unrecognized token 'example': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]",
   "Type": "User"
 }
 ```
 
-`404` `ResourceNotFoundException`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
+`400` `InvalidRequestContentException`: the placeholder values failed the operation's input validation.
 
 ### InvokeWithResponseStream
 
@@ -1909,17 +1909,17 @@ Configure your Lambda Event Functions to stream response payloads back to client
 ```http
 POST /2021-11-15/functions/example/response-streaming-invocations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 330192d6-251f-4e88-a8a5-8924e6553b66
+x-amzn-requestid: af7d7c55-f2aa-44a2-9f77-d1d5278c811b
 content-length: 147
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1937,17 +1937,17 @@ Returns a list of aliases for a Lambda Event Function.
 ```http
 GET /2015-03-31/functions/example/aliases HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 722013a0-2a37-4608-abd6-dc396925509f
+x-amzn-requestid: 0a9862d9-9083-4508-817e-7ca95681464f
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1965,16 +1965,16 @@ Returns a list of capacity providers in your account.
 ```http
 GET /2025-11-30/capacity-providers HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: 8439885a-222e-4b16-9fc3-4963ecaf5576
+x-amzn-requestid: 8a59db99-42d7-4e9d-9165-6950e969969d
 content-length: 24
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "CapacityProviders": []
@@ -1990,16 +1990,16 @@ Returns a list of code signing configurations.
 ```http
 GET /2020-04-22/code-signing-configs HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: a0f0c2c0-511a-492e-8bb8-0fec49eef9f1
+x-amzn-requestid: 34258bb0-14f2-423b-86b5-70f1b19205bc
 content-length: 25
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "CodeSigningConfigs": []
@@ -2015,17 +2015,17 @@ Returns a list of durable executions for a specified Lambda function.
 ```http
 GET /2025-12-01/functions/example/durable-executions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 6883a2cc-2b88-4fc1-a5a6-e56f396d6aae
+x-amzn-requestid: 279b1ded-d1d5-4095-bc55-032e39a40d15
 content-length: 83
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2043,16 +2043,16 @@ Lists event source mappings.
 ```http
 GET /2015-03-31/event-source-mappings HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: 6da15503-83f3-4605-89b1-b5f4a2942862
+x-amzn-requestid: 89d90861-ca7f-447e-9664-f5855ce9e937
 content-length: 26
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "EventSourceMappings": []
@@ -2068,17 +2068,17 @@ Retrieves a list of configurations for asynchronous invocation for a Lambda Even
 ```http
 GET /2019-09-25/functions/example/event-invoke-config/list HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 950b0b37-6462-4709-8313-bf349eaee7b2
+x-amzn-requestid: c272a88b-fbcb-4e2e-a20d-939079629e10
 content-length: 92
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2096,17 +2096,17 @@ Returns a list of Lambda function URLs for the specified function.
 ```http
 GET /2021-10-31/functions/example/urls HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 92e6e8c9-dc9e-4bfc-bf66-79b9d719aa04
+x-amzn-requestid: 0798e7a3-fcf2-43a5-b79e-b33c576911bf
 content-length: 88
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2124,17 +2124,17 @@ Returns a list of function versions that are configured to use a specific capaci
 ```http
 GET /2025-11-30/capacity-providers/example/function-versions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 78d491ea-c706-4098-aa95-63621a9fa9b9
+x-amzn-requestid: 80d7bd1c-fe60-4bc0-82f4-76182ac5d60d
 content-length: 181
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2152,16 +2152,16 @@ Returns a list of Lambda Event Functions, with the version-specific configuratio
 ```http
 GET /2015-03-31/functions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: 84c76523-290e-49de-a598-22b52e5c9c32
+x-amzn-requestid: 10ddf4f1-26d9-4059-b960-ede4e061f6f7
 content-length: 16
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "Functions": []
@@ -2177,17 +2177,17 @@ List the functions that use the specified code signing configuration.
 ```http
 GET /2020-04-22/code-signing-configs/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample/functions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 46c7d0a5-3503-446f-b4b5-237257e1a00b
+x-amzn-requestid: 5f8d841a-3197-4815-a584-bd705bd6c52e
 content-length: 381
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2205,16 +2205,16 @@ Lists the versions of an Lambda layer.
 ```http
 GET /2018-10-31/layers/example/versions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: b0475d07-004b-44ba-97d6-bfefd0062b4b
+x-amzn-requestid: 5e688636-9483-4c72-87b3-b2d4fb7c5185
 content-length: 20
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "LayerVersions": []
@@ -2230,16 +2230,16 @@ Lists Lambda layers and shows information about the latest version of each.
 ```http
 GET /2018-10-31/layers HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: cbc65ae3-a91b-4c28-96b1-267f7a20c1ef
+x-amzn-requestid: a46c3953-2a3d-4da9-bf72-8e78caeaa406
 content-length: 13
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "Layers": []
@@ -2255,17 +2255,17 @@ Retrieves a list of provisioned concurrency configurations for a function.
 ```http
 GET /2019-09-30/functions/example/provisioned-concurrency?List=ALL HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 7a7cf45b-ee7b-4a03-a6c5-67c1cf7be1f9
+x-amzn-requestid: 71860704-2e17-4ce0-8d4f-f641bce0e434
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2283,17 +2283,17 @@ Returns a function, event source mapping, or code signing configuration's tags.
 ```http
 GET /2017-03-31/tags/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 5ae4330f-5b37-4466-9ab5-e6d81648051a
+x-amzn-requestid: f31944b2-b980-48fe-9d77-998d639f5d7b
 content-length: 556
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2311,17 +2311,17 @@ Returns a list of versions of a Lambda Event Function, with the version-specific
 ```http
 GET /2015-03-31/functions/example/versions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: f1b4bce9-3f60-4bd6-a299-fecb20e54dec
+x-amzn-requestid: 303d852f-8ca2-4b34-a4e2-36a66300ca75
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2339,17 +2339,17 @@ Pauses a running durable execution.
 ```http
 POST /2025-12-01/durable-executions/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample/pause HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: ae2e337f-9e7f-4dae-8668-7b694b37897f
+x-amzn-requestid: f2f7c0c5-bb25-4031-b3c0-be5e3f4555bc
 content-length: 419
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2368,9 +2368,9 @@ Creates an Lambda layer from a ZIP archive.
 POST /2018-10-31/layers/example/versions HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095807Z
 Content-Length: 14
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Content": {}
@@ -2381,9 +2381,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: InvalidParameterValueException
-x-amzn-requestid: 11b74425-0403-4ab5-b758-b1338029d4fa
+x-amzn-requestid: f07e42c6-b114-400c-b3c1-74f3b393459d
 content-length: 151
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "InvalidParameterValueException",
@@ -2401,17 +2401,17 @@ Creates a version from the current code and configuration of a Lambda Event Func
 ```http
 POST /2015-03-31/functions/example/versions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 80519533-e83a-4187-b676-0476d7ae5842
+x-amzn-requestid: d00720cd-4d3c-4ff7-b080-923b480e1271
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2430,9 +2430,9 @@ Update the code signing configuration for the function.
 PUT /2020-06-30/functions/example/code-signing-config HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095807Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CodeSigningConfigArn": "arn:aws:lambda:us-east-1:000000000000:example/example"
@@ -2443,9 +2443,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 595098ff-2ccc-492d-9c4f-35ba99b7583d
+x-amzn-requestid: 476caf9b-3bc4-4fa7-937e-c16d4ea3386b
 content-length: 381
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2464,9 +2464,9 @@ Sets the maximum number of simultaneous executions for a Lambda Event Function, 
 PUT /2017-10-31/functions/example/concurrency HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095807Z
 Content-Length: 34
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "ReservedConcurrentExecutions": 1
@@ -2477,9 +2477,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: d6d606fe-b7c5-4a98-86d3-d12e6de8f3a3
+x-amzn-requestid: 23dc35ea-6011-4ef0-a115-6eecc42728f6
 content-length: 147
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2497,17 +2497,17 @@ Configures options for asynchronous invocation on a function, version, or alias.
 ```http
 PUT /2019-09-25/functions/example/event-invoke-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: ddc633b1-3a27-4bbf-af56-1595d1cdafbf
+x-amzn-requestid: 7a62d953-1835-48cc-87fd-3436870ca537
 content-length: 92
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2526,9 +2526,9 @@ Sets the recursive loop detection configuration for a Lambda Event Function.
 PUT /2024-08-31/functions/example/recursion-config HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095807Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "RecursiveLoop": "Allow"
@@ -2539,13 +2539,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: a870f869-d94e-4912-b132-abe0319537c9
-content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+x-amzn-requestid: 1bd71c30-6aff-42b6-a411-dde9efa833c8
+content-length: 107
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "Function not found: arn:aws:lambda:us-east-1:000000000000:function:example",
+  "Message": "The resource you requested does not exist.",
   "Type": "User"
 }
 ```
@@ -2559,17 +2559,17 @@ Sets the scaling configuration for a Lambda Managed Instances function.
 ```http
 PUT /2025-11-30/functions/example/function-scaling-config?Qualifier=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 6a510282-4e52-44d4-bdcf-0454071284a8
+x-amzn-requestid: 41410f85-aeac-4e2b-803b-0739ea713be5
 content-length: 227
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2588,9 +2588,9 @@ Adds a provisioned concurrency configuration to a function's alias or version.
 PUT /2019-09-30/functions/example/provisioned-concurrency?Qualifier=example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095807Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "ProvisionedConcurrentExecutions": 1
@@ -2601,9 +2601,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 094085ac-1687-4ca9-a8fd-30fa0e3954a3
+x-amzn-requestid: 86f5981e-4c1b-4a79-a4ef-6470528ebcf4
 content-length: 147
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2622,9 +2622,9 @@ Adds a resource-based policy to a Lambda resource.
 PUT /2026-07-09/resource-policy/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095807Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Policy": "example"
@@ -2635,9 +2635,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 22d2f634-ea3c-47e9-92a5-acb2ff96c6be
+x-amzn-requestid: 9c64dc35-6fb2-46cd-b224-14314af4a986
 content-length: 431
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2656,9 +2656,9 @@ Sets the runtime management configuration for a function's version.
 PUT /2021-07-20/functions/example/runtime-management-config HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095807Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "UpdateRuntimeOn": "Auto"
@@ -2669,9 +2669,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 39f85e6b-e5e5-4fce-9bba-665528a2442d
+x-amzn-requestid: d6c2ecee-e60b-424c-9675-1592a7f92b32
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2689,17 +2689,17 @@ Removes a statement from the permissions policy for a version of an Lambda layer
 ```http
 DELETE /2018-10-31/layers/example/versions/1/policy/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 9bef4ad0-c887-4c60-aedf-02e25c2e233a
+x-amzn-requestid: 261b5d3e-b98a-4cb7-8107-46d3933d44b2
 content-length: 148
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2717,17 +2717,17 @@ Revokes function-use permission from an Amazon Web Services service or another A
 ```http
 DELETE /2015-03-31/functions/example/policy/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: c4c2d3bf-3534-4f25-9d52-aa21c13cfbd1
+x-amzn-requestid: d81e100e-a812-45aa-ac32-6ed4bb4e0fd9
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2745,17 +2745,17 @@ Resumes a paused durable execution.
 ```http
 POST /2025-12-01/durable-executions/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample/resume HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 92e54c79-11c0-4976-b02e-abd000c3894b
+x-amzn-requestid: 80b50245-f8dd-4d3a-b2ab-6495c5416d89
 content-length: 419
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2773,17 +2773,17 @@ Sends a failure response for a callback operation in a durable execution.
 ```http
 POST /2025-12-01/durable-execution-callbacks/example/fail HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: e455172c-5361-412c-ab5f-4c5f589eb5ad
+x-amzn-requestid: db219fe1-1150-4b0d-bfff-89e37594d1df
 content-length: 87
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2801,26 +2801,26 @@ Sends a heartbeat signal for a long-running callback operation to prevent timeou
 ```http
 POST /2025-12-01/durable-execution-callbacks/example/heartbeat HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
-HTTP/1.1 404 Not Found
+HTTP/1.1 400 Bad Request
 content-type: application/json
-x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 1626f439-d0dd-4793-86a5-b52c78c12a6f
-content-length: 92
-date: Thu, 03 Dec 2026 17:02:08 GMT
+x-amzn-errortype: InvalidParameterValueException
+x-amzn-requestid: 2e79b04c-7e5d-4737-a95c-937ac96a2796
+content-length: 89
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
-  "__type": "ResourceNotFoundException",
-  "Message": "Callback not found: example",
+  "__type": "InvalidParameterValueException",
+  "message": "Invalid callback id",
   "Type": "User"
 }
 ```
 
-`404` `ResourceNotFoundException`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
+`400` `InvalidParameterValueException`: the placeholder values failed the operation's input validation.
 
 ### SendDurableExecutionCallbackSuccess
 
@@ -2829,26 +2829,26 @@ Sends a successful completion response for a callback operation in a durable exe
 ```http
 POST /2025-12-01/durable-execution-callbacks/example/succeed HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
-HTTP/1.1 404 Not Found
+HTTP/1.1 400 Bad Request
 content-type: application/json
-x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: e5fed408-c595-45c9-8ff1-34317a3f277d
-content-length: 92
-date: Thu, 03 Dec 2026 17:02:08 GMT
+x-amzn-errortype: InvalidParameterValueException
+x-amzn-requestid: 3ca96db3-9b3d-40ec-957d-54740847f67c
+content-length: 89
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
-  "__type": "ResourceNotFoundException",
-  "Message": "Callback not found: example",
+  "__type": "InvalidParameterValueException",
+  "message": "Invalid callback id",
   "Type": "User"
 }
 ```
 
-`404` `ResourceNotFoundException`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
+`400` `InvalidParameterValueException`: the placeholder values failed the operation's input validation.
 
 ### StopDurableExecution
 
@@ -2857,17 +2857,17 @@ Stops a running or paused durable execution.
 ```http
 POST /2025-12-01/durable-executions/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample/stop HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: be1d9c2c-71d6-43ce-bc99-3909e33481c4
+x-amzn-requestid: 1d1e701b-6c1b-4946-aa1b-9ba626a40a6d
 content-length: 87
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2886,9 +2886,9 @@ Adds tags to a function, event source mapping, or code signing configuration.
 POST /2017-03-31/tags/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
+X-Amz-Date: 20261216T095807Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Tags": {
@@ -2901,9 +2901,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/la
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 70dfb115-e231-454e-9476-8c01faefef61
+x-amzn-requestid: 40637387-23d0-42ef-a7d8-5a0fa92f281c
 content-length: 556
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2921,17 +2921,17 @@ Removes tags from a function, event source mapping, or code signing configuratio
 ```http
 DELETE /2017-03-31/tags/example?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: d096a09d-3c13-432d-b263-1b81757f02b9
+x-amzn-requestid: 467f152c-c5e4-4e77-9512-19e19c0b31bb
 content-length: 556
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -2949,17 +2949,17 @@ Updates the configuration of a Lambda Event Function alias.
 ```http
 PUT /2015-03-31/functions/example/aliases/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: d0334d81-49f9-41c8-996e-941db36712e9
+x-amzn-requestid: 033883b2-9445-459d-9056-865594a1f017
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2977,17 +2977,17 @@ Updates the configuration of an existing capacity provider.
 ```http
 PUT /2025-11-30/capacity-providers/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: e7d5e810-fcbc-43da-b357-02317c5d73a9
+x-amzn-requestid: cc434c43-0d08-4ceb-a242-5f437f20f256
 content-length: 237
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3005,17 +3005,17 @@ Update the code signing configuration.
 ```http
 PUT /2020-04-22/code-signing-configs/arn%3Aaws%3Alambda%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 0a6f79c6-3036-403f-ae66-ed8ee045118d
+x-amzn-requestid: f82422e1-aacb-402f-a0c1-bb440b2f2fac
 content-length: 381
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ValidationException",
@@ -3033,17 +3033,17 @@ Updates an event source mapping.
 ```http
 PUT /2015-03-31/event-source-mappings/examplexxxxxxxxxxxxxxxxxxxxxxxxxxxxx HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 80a74c5f-c4a1-4c3c-9a27-e011b9f658b0
+x-amzn-requestid: 7e0a6790-070a-44ad-b4e7-2aba42e5a907
 content-length: 107
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3061,17 +3061,17 @@ Updates a Lambda Event Function's code.
 ```http
 PUT /2015-03-31/functions/example/code HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: d67f97cd-c9e7-4cd4-96ed-4570131f0a44
+x-amzn-requestid: 31669411-0ede-412c-b1c5-6d19e62de17f
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3089,17 +3089,17 @@ Modifies the version-specific settings of a Lambda Event Function.
 ```http
 PUT /2015-03-31/functions/example/configuration HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 9da1f6ae-65a6-43ed-b701-638ae6db847a
+x-amzn-requestid: 880db75e-2e3a-4794-9993-432c36cbc896
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3117,17 +3117,17 @@ Updates the configuration for asynchronous invocation for a function, version, o
 ```http
 POST /2019-09-25/functions/example/event-invoke-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: 9d22262d-76aa-4014-99a6-236fe96e50cd
+x-amzn-requestid: 4394539f-c01d-44f3-bca5-2eaa91d4ee3a
 content-length: 92
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3145,17 +3145,17 @@ Updates the configuration for a function URL of a Lambda Event Function.
 ```http
 PUT /2021-10-31/functions/example/url HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T170208Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095807Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/lambda/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
-x-amzn-requestid: c945b03a-e214-466c-948c-5e7aed185c42
+x-amzn-requestid: 939a727f-764d-4de4-be7b-d28d827f5dd9
 content-length: 139
-date: Thu, 03 Dec 2026 17:02:08 GMT
+date: Wed, 16 Dec 2026 09:58:07 GMT
 
 {
   "__type": "ResourceNotFoundException",

@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `network-security-manager`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `network-security-manager`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListPolicies`:
 
@@ -36,9 +36,9 @@ The rule the policy will reference.
 POST /rules HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 149
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "5d1c2b7e-8a3f-4e6d-9b0c-1f2e3d4c5b6a",
@@ -55,21 +55,21 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 421
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
-  "ruleId": "fe7a24fbb99fcffda7a0cf96519064b41",
-  "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/fe7a24fbb99fcffda7a0cf96519064b41",
+  "ruleId": "68d52f922e3d62e852d0c73f701760141",
+  "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/68d52f922e3d62e852d0c73f701760141",
   "ruleName": "docs-demo-rule",
   "firewallType": "WAF",
   "ruleType": "CONFIGURATION",
   "configuration": {},
   "status": "ACTIVE",
   "version": "1",
-  "updateToken": "6a73cb84-1642-49f0-a3a2-9143259a8b3e",
+  "updateToken": "39103811-5dbb-488d-9cea-5c7c6d8e6b3f",
   "isSnapshot": false,
   "hasPublishedVersion": true,
-  "updatedAt": "2026-12-03T15:57:15.209626Z"
+  "updatedAt": "2026-12-16T09:58:16.606321Z"
 }
 ```
 
@@ -83,9 +83,9 @@ Answers 201 with the policy's id and an `updateToken` that guards later writes. 
 POST /policies HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 497
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "0a527e29-3085-4c74-a8b9-b10f2ee7b4df",
@@ -95,7 +95,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
   "firewallType": "WAF",
   "associatedTemplateAndRuleList": [
     {
-      "ruleIdentifier": "arn:aws:network-security-manager:us-east-1:000000000000:rule/fe7a24fbb99fcffda7a0cf96519064b41"
+      "ruleIdentifier": "arn:aws:network-security-manager:us-east-1:000000000000:rule/68d52f922e3d62e852d0c73f701760141"
     }
   ],
   "policyConfiguration": {
@@ -115,22 +115,22 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 768
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
-  "policyId": "9d8e91897b4e09ab631203cbe9c029841",
-  "policyArn": "arn:aws:network-security-manager:us-east-1:000000000000:policy/9d8e91897b4e09ab631203cbe9c029841",
+  "policyId": "6b17b13a9d565e971b05f51e4608c5291",
+  "policyArn": "arn:aws:network-security-manager:us-east-1:000000000000:policy/6b17b13a9d565e971b05f51e4608c5291",
   "policyName": "docs-demo-waf",
   "policyDescription": "baseline WAF policy",
   "status": "ACTIVE",
   "priority": 10,
   "associatedTemplateAndRuleList": [
     {
-      "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/fe7a24fbb99fcffda7a0cf96519064b41"
+      "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/68d52f922e3d62e852d0c73f701760141"
     }
   ],
   "version": "1",
-  "updateToken": "8392ee35-1709-486f-88bc-fef4597fd5e6",
+  "updateToken": "75f6dd04-8d9b-48fb-9383-360c7086e3c7",
   "isSnapshot": false,
   "hasPublishedVersion": true,
   "firewallType": "WAF",
@@ -142,7 +142,7 @@ date: Thu, 03 Dec 2026 15:57:15 GMT
       "conflictResolution": "MERGE_WHERE_APPLICABLE"
     }
   },
-  "updatedAt": "2026-12-03T15:57:15.212301Z"
+  "updatedAt": "2026-12-16T09:58:16.615552Z"
 }
 ```
 
@@ -153,10 +153,10 @@ Reads the stored policy.
 **Request**
 
 ```http
-GET /policies/9d8e91897b4e09ab631203cbe9c029841 HTTP/1.1
+GET /policies/6b17b13a9d565e971b05f51e4608c5291 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -165,22 +165,22 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 768
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
-  "policyId": "9d8e91897b4e09ab631203cbe9c029841",
-  "policyArn": "arn:aws:network-security-manager:us-east-1:000000000000:policy/9d8e91897b4e09ab631203cbe9c029841",
+  "policyId": "6b17b13a9d565e971b05f51e4608c5291",
+  "policyArn": "arn:aws:network-security-manager:us-east-1:000000000000:policy/6b17b13a9d565e971b05f51e4608c5291",
   "policyName": "docs-demo-waf",
   "policyDescription": "baseline WAF policy",
   "status": "ACTIVE",
   "priority": 10,
   "associatedTemplateAndRuleList": [
     {
-      "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/fe7a24fbb99fcffda7a0cf96519064b41"
+      "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/68d52f922e3d62e852d0c73f701760141"
     }
   ],
   "version": "1",
-  "updateToken": "8392ee35-1709-486f-88bc-fef4597fd5e6",
+  "updateToken": "75f6dd04-8d9b-48fb-9383-360c7086e3c7",
   "isSnapshot": false,
   "hasPublishedVersion": true,
   "firewallType": "WAF",
@@ -192,7 +192,7 @@ date: Thu, 03 Dec 2026 15:57:15 GMT
       "conflictResolution": "MERGE_WHERE_APPLICABLE"
     }
   },
-  "updatedAt": "2026-12-03T15:57:15.212301Z"
+  "updatedAt": "2026-12-16T09:58:16.615552Z"
 }
 ```
 
@@ -203,15 +203,15 @@ PATCH with the current update token; a new token comes back.
 **Request**
 
 ```http
-PATCH /policies/9d8e91897b4e09ab631203cbe9c029841 HTTP/1.1
+PATCH /policies/6b17b13a9d565e971b05f51e4608c5291 HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 140
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
-  "updateToken": "8392ee35-1709-486f-88bc-fef4597fd5e6",
+  "updateToken": "75f6dd04-8d9b-48fb-9383-360c7086e3c7",
   "priority": 20,
   "isPublished": true,
   "clientToken": "127c12be-416a-45a5-b873-49c38df5ee50"
@@ -224,22 +224,22 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 768
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
-  "policyId": "9d8e91897b4e09ab631203cbe9c029841",
-  "policyArn": "arn:aws:network-security-manager:us-east-1:000000000000:policy/9d8e91897b4e09ab631203cbe9c029841",
+  "policyId": "6b17b13a9d565e971b05f51e4608c5291",
+  "policyArn": "arn:aws:network-security-manager:us-east-1:000000000000:policy/6b17b13a9d565e971b05f51e4608c5291",
   "policyName": "docs-demo-waf",
   "policyDescription": "baseline WAF policy",
   "status": "ACTIVE",
   "priority": 20,
   "associatedTemplateAndRuleList": [
     {
-      "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/fe7a24fbb99fcffda7a0cf96519064b41"
+      "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/68d52f922e3d62e852d0c73f701760141"
     }
   ],
   "version": "2",
-  "updateToken": "2957a9bc-7e01-4788-85b8-74d0b4028b99",
+  "updateToken": "2f3bd05e-4a5e-4282-98a0-39986594f24d",
   "isSnapshot": false,
   "hasPublishedVersion": true,
   "firewallType": "WAF",
@@ -251,7 +251,7 @@ date: Thu, 03 Dec 2026 15:57:15 GMT
       "conflictResolution": "MERGE_WHERE_APPLICABLE"
     }
   },
-  "updatedAt": "2026-12-03T15:57:15.215474Z"
+  "updatedAt": "2026-12-16T09:58:16.626904Z"
 }
 ```
 
@@ -262,15 +262,15 @@ Reusing the old token is refused: concurrent writers cannot overwrite each other
 **Request**
 
 ```http
-PATCH /policies/9d8e91897b4e09ab631203cbe9c029841 HTTP/1.1
+PATCH /policies/6b17b13a9d565e971b05f51e4608c5291 HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 140
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
-  "updateToken": "8392ee35-1709-486f-88bc-fef4597fd5e6",
+  "updateToken": "75f6dd04-8d9b-48fb-9383-360c7086e3c7",
   "priority": 30,
   "isPublished": true,
   "clientToken": "9c8b0b4e-3c72-494e-b13a-6c6b804fe66f"
@@ -284,12 +284,12 @@ HTTP/1.1 409 Conflict
 content-type: application/json
 x-amzn-errortype: ConflictException
 content-length: 177
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ConflictException",
   "message": "Invalid update token - entity was modified by another process",
-  "resourceId": "9d8e91897b4e09ab631203cbe9c029841",
+  "resourceId": "6b17b13a9d565e971b05f51e4608c5291",
   "resourceType": "Policy"
 }
 ```
@@ -303,8 +303,8 @@ Policies of the account.
 ```http
 GET /policies HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -313,20 +313,20 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 339
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "policies": [
     {
-      "policyId": "9d8e91897b4e09ab631203cbe9c029841",
-      "policyArn": "arn:aws:network-security-manager:us-east-1:000000000000:policy/9d8e91897b4e09ab631203cbe9c029841",
+      "policyId": "6b17b13a9d565e971b05f51e4608c5291",
+      "policyArn": "arn:aws:network-security-manager:us-east-1:000000000000:policy/6b17b13a9d565e971b05f51e4608c5291",
       "policyName": "docs-demo-waf",
       "status": "ACTIVE",
       "version": "2",
       "hasPublishedVersion": true,
       "firewallType": "WAF",
       "priority": 20,
-      "updatedAt": "2026-12-03T15:57:15.215474Z"
+      "updatedAt": "2026-12-16T09:58:16.626904Z"
     }
   ]
 }
@@ -339,10 +339,10 @@ Delete it.
 **Request**
 
 ```http
-DELETE /policies/9d8e91897b4e09ab631203cbe9c029841 HTTP/1.1
+DELETE /policies/6b17b13a9d565e971b05f51e4608c5291 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -350,7 +350,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 ```
 
 ### 8. GetPolicy
@@ -360,10 +360,10 @@ Now 404.
 **Request**
 
 ```http
-GET /policies/9d8e91897b4e09ab631203cbe9c029841 HTTP/1.1
+GET /policies/6b17b13a9d565e971b05f51e4608c5291 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -373,12 +373,12 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 175
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "message": "Policy not found: 9d8e91897b4e09ab631203cbe9c029841",
-  "resourceId": "9d8e91897b4e09ab631203cbe9c029841",
+  "message": "Policy not found: 6b17b13a9d565e971b05f51e4608c5291",
+  "resourceId": "6b17b13a9d565e971b05f51e4608c5291",
   "resourceType": "Policy"
 }
 ```
@@ -399,9 +399,9 @@ Creates a deployment.
 POST /deployments HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 256
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "4b150168-77dd-49f0-b381-c8905acbbe5d",
@@ -427,7 +427,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 383
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ValidationException",
@@ -452,9 +452,9 @@ Creates a snapshot of the current published version of the specified deployment.
 POST /deployments/example/snapshots HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "23270b5b-423a-405c-80ec-74de5852075f"
@@ -466,7 +466,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 125
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -484,9 +484,9 @@ Creates a policy.
 POST /policies HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 187
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "ed052113-5d86-499b-aa67-7acbd2b42eb1",
@@ -505,7 +505,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 379
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ValidationException",
@@ -532,9 +532,9 @@ Creates a snapshot of the current published version of the specified policy.
 POST /policies/example/snapshots HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "d48d9deb-5da8-4b59-aa59-34e6fc106f4e"
@@ -546,7 +546,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 123
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -568,9 +568,9 @@ Creates a rule.
 POST /rules HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 142
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "9e3e718e-e8b4-4bce-9248-0858b3580eef",
@@ -585,21 +585,21 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 414
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
-  "ruleId": "c2b9420285e4e49ee0b63a035fce77402",
-  "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/c2b9420285e4e49ee0b63a035fce77402",
+  "ruleId": "39b9b00b97ddad5c879ab70d83c0e1a22",
+  "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/39b9b00b97ddad5c879ab70d83c0e1a22",
   "ruleName": "example",
   "firewallType": "WAF",
   "ruleType": "CONFIGURATION",
   "configuration": {},
   "status": "ACTIVE",
   "version": "1",
-  "updateToken": "c7c9df75-8268-4b10-81e0-2af1c9823134",
+  "updateToken": "1a29036c-4f34-46e4-9188-c2e0f17de506",
   "isSnapshot": false,
   "hasPublishedVersion": true,
-  "updatedAt": "2026-12-03T15:57:15.231793Z"
+  "updatedAt": "2026-12-16T09:58:16.672646Z"
 }
 ```
 
@@ -615,9 +615,9 @@ Creates a snapshot of the current published version of the specified rule.
 POST /rules/example/snapshots HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "981dd5f2-1a1b-45eb-bc08-727f20346d8a"
@@ -629,7 +629,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 122
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ValidationException",
@@ -650,9 +650,9 @@ Creates a scope.
 POST /scopes HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 127
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "30393cbb-019e-48fc-a13b-ff43207a1401",
@@ -669,11 +669,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 402
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
-  "scopeId": "de06abaf1b5c753504cc3f1d716bc6341",
-  "scopeArn": "arn:aws:network-security-manager:us-east-1:000000000000:scope/de06abaf1b5c753504cc3f1d716bc6341",
+  "scopeId": "2c7d64c17b5472e0ae16de6e8ef094581",
+  "scopeArn": "arn:aws:network-security-manager:us-east-1:000000000000:scope/2c7d64c17b5472e0ae16de6e8ef094581",
   "scopeName": "example",
   "scopeConfiguration": {
     "resourceScopes": {
@@ -682,10 +682,10 @@ date: Thu, 03 Dec 2026 15:57:15 GMT
   },
   "status": "ACTIVE",
   "version": "1",
-  "updateToken": "5bb46889-d64a-4135-8656-566b474827cd",
+  "updateToken": "6523be65-635e-4323-ad39-b13457c530ce",
   "isSnapshot": false,
   "hasPublishedVersion": true,
-  "updatedAt": "2026-12-03T15:57:15.235013Z"
+  "updatedAt": "2026-12-16T09:58:16.687261Z"
 }
 ```
 
@@ -699,9 +699,9 @@ Creates a snapshot of the current published version of the specified scope.
 POST /scopes/example/snapshots HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "dd21483f-457a-45a6-942e-1bfe592b1be1"
@@ -713,7 +713,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 116
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -733,9 +733,9 @@ Creates a template.
 POST /templates HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 152
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "a698db72-af68-45ed-8df1-17dc2c15a847",
@@ -754,7 +754,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 373
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ValidationException",
@@ -779,9 +779,9 @@ Creates a snapshot of the current published version of the specified template.
 POST /templates/example/snapshots HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "bb2f9a0e-240d-4201-8615-7a609f2eb09c"
@@ -793,7 +793,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 123
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -810,8 +810,8 @@ Removes the specified AWS Network Security Manager administrator account.
 ```http
 DELETE /admin-account/100000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -819,7 +819,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 119
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -836,8 +836,8 @@ Deletes the specified deployment.
 ```http
 DELETE /deployments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -845,7 +845,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 117
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -862,14 +862,14 @@ Deletes the specified policy.
 ```http
 DELETE /policies/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 ```
 
 Accepted: the emulator answered `204 No Content` even with placeholder values. See [the walkthrough](#7-deletepolicy) for a successful call.
@@ -883,8 +883,8 @@ Deletes the specified rule.
 ```http
 DELETE /rules/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -892,7 +892,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 122
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ValidationException",
@@ -912,14 +912,14 @@ Deletes the specified scope.
 ```http
 DELETE /scopes/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 ```
 
 Accepted: the emulator answered `204 No Content` even with placeholder values.
@@ -933,14 +933,14 @@ Deletes the specified template.
 ```http
 DELETE /templates/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 ```
 
 Accepted: the emulator answered `204 No Content` even with placeholder values.
@@ -953,9 +953,9 @@ Generates a rule configuration from a natural-language description.
 POST /GenerateRuleConfiguration HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 125
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "prompt": "example",
@@ -970,7 +970,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 126
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -987,8 +987,8 @@ Retrieves the details of the specified AWS Network Security Manager administrato
 ```http
 GET /admin-account/100000000000 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -996,7 +996,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 117
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1015,8 +1015,8 @@ Retrieves the details of the specified deployment, including coverage informatio
 ```http
 GET /deployments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1024,7 +1024,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 139
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1043,8 +1043,8 @@ Retrieves the details of the specified policy.
 ```http
 GET /policies/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1052,7 +1052,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 123
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1073,8 +1073,8 @@ Retrieves the details of the specified rule.
 ```http
 GET /rules/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1082,7 +1082,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 122
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ValidationException",
@@ -1102,8 +1102,8 @@ Retrieves the details of the specified scope.
 ```http
 GET /scopes/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1111,7 +1111,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 121
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1132,8 +1132,8 @@ Retrieves the details of the specified template.
 ```http
 GET /templates/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1141,7 +1141,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 127
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1160,8 +1160,8 @@ Lists the AWS Network Security Manager administrator accounts in the organizatio
 ```http
 GET /admin-accounts HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1169,7 +1169,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 118
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1186,8 +1186,8 @@ Lists the aggregated synchronization statuses of resources across the deployment
 ```http
 GET /aggregate-sync-statuses HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1195,7 +1195,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 145
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1212,8 +1212,8 @@ Lists the snapshots of the specified deployment.
 ```http
 GET /deployments/example/snapshots HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1221,7 +1221,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 124
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1240,15 +1240,15 @@ Lists the deployments in the account.
 ```http
 GET /deployments HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 18
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "deployments": []
@@ -1264,15 +1264,15 @@ Lists the policies in the account.
 ```http
 GET /policies HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "policies": []
@@ -1288,8 +1288,8 @@ Lists the snapshots of the specified policy.
 ```http
 GET /policies/example/snapshots HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1297,7 +1297,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 120
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1314,8 +1314,8 @@ Lists the resources associated with the specified resource.
 ```http
 GET /resource-associations?resourceIdentifier=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1323,7 +1323,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 125
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1340,8 +1340,8 @@ Lists the synchronization statuses of the resources covered by the specified dep
 ```http
 GET /resource-sync-statuses?deploymentIdentifier=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1349,7 +1349,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 136
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1366,8 +1366,8 @@ Lists the snapshots of the specified rule.
 ```http
 GET /rules/example/snapshots HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1375,7 +1375,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 118
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1394,32 +1394,32 @@ Lists the rules in the account.
 ```http
 GET /rules HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 666
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "rules": [
     {
-      "ruleId": "c2b9420285e4e49ee0b63a035fce77402",
-      "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/c2b9420285e4e49ee0b63a035fce77402",
+      "ruleId": "39b9b00b97ddad5c879ab70d83c0e1a22",
+      "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/39b9b00b97ddad5c879ab70d83c0e1a22",
       "ruleName": "example",
       "firewallType": "WAF",
       "ruleType": "CONFIGURATION",
       "status": "ACTIVE",
       "version": "1",
       "hasPublishedVersion": true,
-      "updatedAt": "2026-12-03T15:57:15.231793Z"
+      "updatedAt": "2026-12-16T09:58:16.672646Z"
     },
     {
-      "ruleId": "fe7a24fbb99fcffda7a0cf96519064b41",
-      "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/fe7a24fbb99fcffda7a0cf96519064b41",
+      "ruleId": "68d52f922e3d62e852d0c73f701760141",
+      "ruleArn": "arn:aws:network-security-manager:us-east-1:000000000000:rule/68d52f922e3d62e852d0c73f701760141",
       "ruleName": "docs-demo-rule",
       "firewallType": "WAF",
       "ruleType": "CONFIGURATION",
@@ -1434,10 +1434,10 @@ Accepted: the emulator answered `200 OK` even with placeholder values.
 Lists the snapshots of the specified scope.
 
 ```http
-GET /scopes/example/snapshots HTTP/1.1
+GET /scopes/docs-demo-rule/snapshots HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1445,7 +1445,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 119
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1464,26 +1464,26 @@ Lists the scopes in the account.
 ```http
 GET /scopes HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 292
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "scopes": [
     {
-      "scopeId": "de06abaf1b5c753504cc3f1d716bc6341",
-      "scopeArn": "arn:aws:network-security-manager:us-east-1:000000000000:scope/de06abaf1b5c753504cc3f1d716bc6341",
+      "scopeId": "2c7d64c17b5472e0ae16de6e8ef094581",
+      "scopeArn": "arn:aws:network-security-manager:us-east-1:000000000000:scope/2c7d64c17b5472e0ae16de6e8ef094581",
       "scopeName": "example",
       "status": "ACTIVE",
       "version": "1",
       "hasPublishedVersion": true,
-      "updatedAt": "2026-12-03T15:57:15.235013Z"
+      "updatedAt": "2026-12-16T09:58:16.687261Z"
     }
   ]
 }
@@ -1496,10 +1496,10 @@ Accepted: the emulator answered `200 OK` even with placeholder values.
 Lists the tags associated with the specified resource.
 
 ```http
-GET /tags/arn%3Aaws%3Anetworksecuritymanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
+GET /tags/arn%3Aaws%3Anetworksecuritymanager%3Aus-east-1%3A000000000000%3Adocs-demo-rule%2Fdocs-demo-rule HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1507,7 +1507,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 120
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1522,10 +1522,10 @@ Not implemented in the emulator yet: it answers `501 NotImplemented` for every r
 Lists the snapshots of the specified template.
 
 ```http
-GET /templates/example/snapshots HTTP/1.1
+GET /templates/docs-demo-rule/snapshots HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1533,7 +1533,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 122
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1552,15 +1552,15 @@ Lists the templates in the account.
 ```http
 GET /templates HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 16
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "templates": []
@@ -1577,9 +1577,9 @@ Sets the AWS account that serves as an AWS Network Security Manager administrato
 PUT /admin-account HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
+X-Amz-Date: 20261216T095816Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "accountId": "100000000000",
@@ -1592,7 +1592,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 104
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1607,16 +1607,16 @@ Not implemented in the emulator yet: it answers `501 NotImplemented` for every r
 Adds or overwrites the specified tags on the given resource.
 
 ```http
-POST /tags/arn%3Aaws%3Anetworksecuritymanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
+POST /tags/arn%3Aaws%3Anetworksecuritymanager%3Aus-east-1%3A000000000000%3Adocs-demo-rule%2Fdocs-demo-rule HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Content-Length: 33
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tags": {
-    "key": "example"
+    "key": "docs-demo-rule"
   }
 }
 ```
@@ -1626,7 +1626,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 112
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1641,10 +1641,10 @@ Not implemented in the emulator yet: it answers `501 NotImplemented` for every r
 Removes the specified tags from the given resource.
 
 ```http
-DELETE /tags/arn%3Aaws%3Anetworksecuritymanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
+DELETE /tags/arn%3Aaws%3Anetworksecuritymanager%3Aus-east-1%3A000000000000%3Adocs-demo-rule%2Fdocs-demo-rule?tagKeys=docs-demo-rule HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1652,7 +1652,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 114
-date: Thu, 03 Dec 2026 15:57:15 GMT
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
@@ -1667,15 +1667,15 @@ Not implemented in the emulator yet: it answers `501 NotImplemented` for every r
 Updates the specified deployment.
 
 ```http
-PATCH /deployments/example HTTP/1.1
+PATCH /deployments/docs-demo-rule HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Content-Length: 127
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Content-Length: 134
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
-  "updateToken": "example00000000000000000000000000000",
+  "updateToken": "docs-demo-rule00000000000000000000000000000",
   "isPublished": false,
   "clientToken": "80bd55c5-185b-4b6a-98a7-4a1ae5508204"
 }
@@ -1685,12 +1685,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-content-length: 259
-date: Thu, 03 Dec 2026 15:57:15 GMT
+content-length: 416
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})"
+  "message": "2 validation errors detected: Value 'docs-demo-rule00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must have length less than or equal to 36; Value 'docs-demo-rule00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})"
 }
 ```
 
@@ -1701,15 +1701,15 @@ date: Thu, 03 Dec 2026 15:57:15 GMT
 Updates the specified policy.
 
 ```http
-PATCH /policies/example HTTP/1.1
+PATCH /policies/docs-demo-rule HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Content-Length: 127
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Content-Length: 134
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
-  "updateToken": "example00000000000000000000000000000",
+  "updateToken": "docs-demo-rule00000000000000000000000000000",
   "isPublished": false,
   "clientToken": "d84f4a77-44f3-4f6c-843e-6ed5729bba8a"
 }
@@ -1719,12 +1719,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-content-length: 259
-date: Thu, 03 Dec 2026 15:57:15 GMT
+content-length: 416
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})"
+  "message": "2 validation errors detected: Value 'docs-demo-rule00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must have length less than or equal to 36; Value 'docs-demo-rule00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})"
 }
 ```
 
@@ -1735,15 +1735,15 @@ date: Thu, 03 Dec 2026 15:57:15 GMT
 Updates the specified rule.
 
 ```http
-PATCH /rules/example HTTP/1.1
+PATCH /rules/docs-demo-rule HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Content-Length: 127
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Content-Length: 134
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
-  "updateToken": "example00000000000000000000000000000",
+  "updateToken": "docs-demo-rule00000000000000000000000000000",
   "isPublished": false,
   "clientToken": "8ae2d8aa-c584-4821-8372-2f071f8a977a"
 }
@@ -1753,12 +1753,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-content-length: 259
-date: Thu, 03 Dec 2026 15:57:15 GMT
+content-length: 416
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})"
+  "message": "2 validation errors detected: Value 'docs-demo-rule00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must have length less than or equal to 36; Value 'docs-demo-rule00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})"
 }
 ```
 
@@ -1769,15 +1769,15 @@ date: Thu, 03 Dec 2026 15:57:15 GMT
 Updates the specified scope.
 
 ```http
-PATCH /scopes/example HTTP/1.1
+PATCH /scopes/docs-demo-rule HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Content-Length: 127
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Content-Length: 134
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
-  "updateToken": "example00000000000000000000000000000",
+  "updateToken": "docs-demo-rule00000000000000000000000000000",
   "isPublished": false,
   "clientToken": "058794f5-4442-4d2b-94d2-96be960ee48d"
 }
@@ -1787,12 +1787,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
-content-length: 107
-date: Thu, 03 Dec 2026 15:57:15 GMT
+content-length: 114
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "NotImplemented",
-  "message": "operation PATCH /scopes/example is not implemented in this emulator"
+  "message": "operation PATCH /scopes/docs-demo-rule is not implemented in this emulator"
 }
 ```
 
@@ -1803,15 +1803,15 @@ Not implemented in the emulator yet: it answers `501 NotImplemented` for every r
 Updates the specified template.
 
 ```http
-PATCH /templates/example HTTP/1.1
+PATCH /templates/docs-demo-rule HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155715Z
-Content-Length: 127
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261216T095816Z
+Content-Length: 134
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-security-manager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
-  "updateToken": "example00000000000000000000000000000",
+  "updateToken": "docs-demo-rule00000000000000000000000000000",
   "isPublished": false,
   "clientToken": "3558ded9-9eed-4579-a304-fc64b37176cc"
 }
@@ -1821,12 +1821,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-content-length: 259
-date: Thu, 03 Dec 2026 15:57:15 GMT
+content-length: 416
+date: Wed, 16 Dec 2026 09:58:16 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})"
+  "message": "2 validation errors detected: Value 'docs-demo-rule00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must have length less than or equal to 36; Value 'docs-demo-rule00000000000000000000000000000' at 'updateToken' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})"
 }
 ```
 

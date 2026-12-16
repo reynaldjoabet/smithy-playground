@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `identitystore`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `identitystore`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListUsers`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListInstances
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -55,7 +55,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ss
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 622
-date: Thu, 03 Dec 2026 15:57:13 GMT
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "Instances": [
@@ -65,14 +65,14 @@ date: Thu, 03 Dec 2026 15:57:13 GMT
       "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2",
       "OwnerAccountId": "000000000000",
       "Name": "IdentityCenter",
-      "CreatedDate": 1796313433.6206634,
+      "CreatedDate": 1797415077.7886515,
       "Status": "ACTIVE",
       "PrimaryRegion": "us-east-1",
       "Regions": [
         {
           "RegionName": "us-east-1",
           "Status": "ACTIVE",
-          "AddedDate": 1796313433.6206634,
+          "AddedDate": 1797415077.7886515,
           "IsPrimaryRegion": true
         }
       ],
@@ -96,9 +96,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 199
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
@@ -124,12 +124,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 175
-date: Thu, 03 Dec 2026 15:57:13 GMT
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "UserId": "8b45eb3b-5bbe-49ae-8bd1-689490da0f1b",
-  "UserArn": "arn:aws:identitystore:::user/8b45eb3b-5bbe-49ae-8bd1-689490da0f1b",
+  "UserId": "723ac301-35f7-4832-a73c-5a2f1e3f72d3",
+  "UserArn": "arn:aws:identitystore:::user/723ac301-35f7-4832-a73c-5a2f1e3f72d3",
   "Revision": "1"
 }
 ```
@@ -145,9 +145,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
@@ -162,12 +162,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 178
-date: Thu, 03 Dec 2026 15:57:13 GMT
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "GroupId": "a876d257-1a10-4bea-a590-c3ecc15e29b7",
-  "GroupArn": "arn:aws:identitystore:::group/a876d257-1a10-4bea-a590-c3ecc15e29b7",
+  "GroupId": "4e0a3e04-b891-41b8-a737-32ab53a6fe47",
+  "GroupArn": "arn:aws:identitystore:::group/4e0a3e04-b891-41b8-a737-32ab53a6fe47",
   "Revision": "1"
 }
 ```
@@ -183,15 +183,15 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateGroupMembership
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 144
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "GroupId": "a876d257-1a10-4bea-a590-c3ecc15e29b7",
+  "GroupId": "4e0a3e04-b891-41b8-a737-32ab53a6fe47",
   "MemberId": {
-    "UserId": "8b45eb3b-5bbe-49ae-8bd1-689490da0f1b"
+    "UserId": "723ac301-35f7-4832-a73c-5a2f1e3f72d3"
   }
 }
 ```
@@ -202,12 +202,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 178
-date: Thu, 03 Dec 2026 15:57:13 GMT
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "MembershipId": "65204b54-53b8-4b40-8017-7ad640c80576",
-  "MembershipArn": "arn:aws:identitystore:::membership/65204b54-53b8-4b40-8017-7ad640c80576"
+  "MembershipId": "933a7835-18d7-49b9-9d03-ffc3bbca6af3",
+  "MembershipArn": "arn:aws:identitystore:::membership/933a7835-18d7-49b9-9d03-ffc3bbca6af3"
 }
 ```
 
@@ -222,13 +222,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListGroupMemberships
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "GroupId": "a876d257-1a10-4bea-a590-c3ecc15e29b7"
+  "GroupId": "4e0a3e04-b891-41b8-a737-32ab53a6fe47"
 }
 ```
 
@@ -237,21 +237,21 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 449
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 447
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "GroupMemberships": [
     {
       "IdentityStoreId": "d-9067f3a1c2",
-      "MembershipId": "65204b54-53b8-4b40-8017-7ad640c80576",
-      "MembershipArn": "arn:aws:identitystore:::membership/65204b54-53b8-4b40-8017-7ad640c80576",
-      "GroupId": "a876d257-1a10-4bea-a590-c3ecc15e29b7",
+      "MembershipId": "933a7835-18d7-49b9-9d03-ffc3bbca6af3",
+      "MembershipArn": "arn:aws:identitystore:::membership/933a7835-18d7-49b9-9d03-ffc3bbca6af3",
+      "GroupId": "4e0a3e04-b891-41b8-a737-32ab53a6fe47",
       "MemberId": {
-        "UserId": "8b45eb3b-5bbe-49ae-8bd1-689490da0f1b"
+        "UserId": "723ac301-35f7-4832-a73c-5a2f1e3f72d3"
       },
-      "CreatedAt": 1796313433.6270926,
-      "UpdatedAt": 1796313433.6270926,
+      "CreatedAt": 1797415077.8174205,
+      "UpdatedAt": 1797415077.8174205,
       "CreatedBy": "AIDAH5I7GEMO7ADXNFAZU",
       "UpdatedBy": "AIDAH5I7GEMO7ADXNFAZU"
     }
@@ -270,9 +270,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 128
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
@@ -291,12 +291,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 HTTP/1.1 409 Conflict
 content-type: application/x-amz-json-1.1
 content-length: 155
-date: Thu, 03 Dec 2026 15:57:13 GMT
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ConflictException",
   "Message": "Duplicate UserName",
-  "RequestId": "f2e40a68-e3b7-4e06-8432-2d42431ad222",
+  "RequestId": "651200c5-12aa-4b9d-ac95-74ebbecb8336",
   "Reason": "UNIQUENESS_CONSTRAINT_VIOLATION"
 }
 ```
@@ -312,13 +312,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteGroupMembership
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "MembershipId": "65204b54-53b8-4b40-8017-7ad640c80576"
+  "MembershipId": "933a7835-18d7-49b9-9d03-ffc3bbca6af3"
 }
 ```
 
@@ -328,7 +328,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 03 Dec 2026 15:57:13 GMT
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {}
 ```
@@ -344,13 +344,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "GroupId": "a876d257-1a10-4bea-a590-c3ecc15e29b7"
+  "GroupId": "4e0a3e04-b891-41b8-a737-32ab53a6fe47"
 }
 ```
 
@@ -360,7 +360,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 03 Dec 2026 15:57:13 GMT
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {}
 ```
@@ -376,13 +376,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "d-9067f3a1c2",
-  "UserId": "8b45eb3b-5bbe-49ae-8bd1-689490da0f1b"
+  "UserId": "723ac301-35f7-4832-a73c-5a2f1e3f72d3"
 }
 ```
 
@@ -392,7 +392,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Thu, 03 Dec 2026 15:57:13 GMT
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {}
 ```
@@ -412,9 +412,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -424,12 +424,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 332
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 383
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+  "RequestId": "cb4ea24c-75b7-4a7d-8e24-e5ce39e709da"
 }
 ```
 
@@ -444,9 +445,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateGroupMembership
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -460,12 +461,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 602
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 653
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "10c7c64e-2b76-4583-b6f8-a6f040d6d771"
 }
 ```
 
@@ -480,9 +482,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.CreateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -492,12 +494,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 332
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 383
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+  "RequestId": "d64c583f-6b0d-42bd-8ac1-48916dca6800"
 }
 ```
 
@@ -512,9 +515,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -525,12 +528,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 602
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 653
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "bdd79b84-d175-4a6e-a69d-99cf23c5f67e"
 }
 ```
 
@@ -545,9 +549,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteGroupMembership
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -558,12 +562,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 607
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 658
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'membershipId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'membershipId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "43005f64-abfd-426e-92b3-811fe46187be"
 }
 ```
 
@@ -578,9 +583,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DeleteUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -591,12 +596,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 601
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 652
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'userId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'userId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "9231b4bf-f1f0-45f0-a95d-551d6f75f4cf"
 }
 ```
 
@@ -611,9 +617,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DescribeGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -624,12 +630,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 602
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 653
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "404ca79b-9e39-407c-a11a-543a7e6a66b5"
 }
 ```
 
@@ -644,9 +651,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DescribeGroupMembership
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -657,12 +664,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 607
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 658
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'membershipId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'membershipId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "794317f1-0dd6-4b61-8cc5-7bfd77fde27e"
 }
 ```
 
@@ -677,9 +685,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DescribeIdentityStore
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -689,12 +697,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 332
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 383
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+  "RequestId": "6ac90060-58e1-4422-a80e-3187b903d5a0"
 }
 ```
 
@@ -709,9 +718,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.DescribeUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -722,12 +731,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 601
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 652
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'userId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'userId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "4cf92928-2188-4659-9c98-3e3a62d98d06"
 }
 ```
 
@@ -742,9 +752,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.GetGroupId
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -760,12 +770,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 332
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 383
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+  "RequestId": "5b852ddc-f1b3-45f4-b6b4-c77a0acef12b"
 }
 ```
 
@@ -780,9 +791,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.GetGroupMembershipId
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -796,12 +807,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 602
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 653
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "e29ccad9-3910-484b-bfaf-a54ee05dccf5"
 }
 ```
 
@@ -816,9 +828,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.GetUserId
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -834,12 +846,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 332
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 383
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+  "RequestId": "573ebdf2-7b87-40d6-9b27-046224a4c6c1"
 }
 ```
 
@@ -854,9 +867,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.IsMemberInGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -872,12 +885,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 767
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 818
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value '[example]' at 'groupIds' failed to satisfy constraint: Member must satisfy constraint: [Member must have length less than or equal to 100, Member must have length greater than or equal to 1, Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}, Member must not be null]"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value '[example]' at 'groupIds' failed to satisfy constraint: Member must satisfy constraint: [Member must have length less than or equal to 100, Member must have length greater than or equal to 1, Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}, Member must not be null]",
+  "RequestId": "6056fca5-e929-4ffc-aed0-f8e41555469d"
 }
 ```
 
@@ -892,9 +906,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListGroupMemberships
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -905,12 +919,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 602
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 653
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "a763e24d-11e5-4693-be4b-5c451f5389ec"
 }
 ```
 
@@ -925,9 +940,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListGroupMembershipsForMember
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -940,12 +955,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 332
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 383
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+  "RequestId": "5f197605-1745-49df-9f88-0a0de4bbf4e2"
 }
 ```
 
@@ -960,9 +976,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -972,12 +988,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 332
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 383
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+  "RequestId": "862c74b0-bdb3-44e4-9e63-19611335ae1b"
 }
 ```
 
@@ -994,9 +1011,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListIdentityStores
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1005,7 +1022,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 139
-date: Thu, 03 Dec 2026 15:57:13 GMT
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "IdentityStores": [
@@ -1028,9 +1045,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.ListUsers
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -1040,12 +1057,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 332
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 383
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+  "RequestId": "af860abd-12d4-4125-9123-72ad474fcceb"
 }
 ```
 
@@ -1060,9 +1078,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.UpdateGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 92
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -1078,12 +1096,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 602
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 653
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'groupId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "8f974755-f77e-450f-b7ac-9861ba210736"
 }
 ```
 
@@ -1098,9 +1117,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.UpdateIdentityStore
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example"
@@ -1110,12 +1129,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 332
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 383
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+  "message": "1 validation error detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+  "RequestId": "1e582c48-45cf-49fc-bd8b-92b93e45895f"
 }
 ```
 
@@ -1130,9 +1150,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSIdentityStore.UpdateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155713Z
+X-Amz-Date: 20261216T095757Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/identitystore/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityStoreId": "example",
@@ -1148,12 +1168,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/id
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 601
-date: Thu, 03 Dec 2026 15:57:13 GMT
+content-length: 652
+date: Wed, 16 Dec 2026 09:57:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'userId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+  "message": "2 validation errors detected: Value 'example' at 'identityStoreId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore::\\d{12}:identitystore/)?(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}); Value 'example' at 'userId' failed to satisfy constraint: Member must satisfy regular expression pattern: (arn:aws(-[a-z]{1,5}){0,3}:identitystore:::(user|group|membership)/)?([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}",
+  "RequestId": "1793bb85-b4bb-418d-bd83-42b7bf59ff04"
 }
 ```
 

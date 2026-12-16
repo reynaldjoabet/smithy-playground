@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-03 (emulator 1.0.1031). Requests are signed with SigV4 for Region `us-east-1` and signing name `autoscaling`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `autoscaling`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeAutoScalingGroups`:
 
@@ -39,9 +39,9 @@ Launch configurations are refused, as they are for new AWS accounts: Auto Scalin
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 140
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateLaunchConfiguration
 &Version=2011-01-01
@@ -55,9 +55,9 @@ Action=CreateLaunchConfiguration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 86f879b0-2c10-4e1c-bd71-6bcfd43b8c6f
+x-amzn-requestid: 53df8f7a-1ec8-4289-913e-fbfb135ef27f
 content-length: 395
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -65,7 +65,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>UnsupportedOperation</Code>
     <Message>The Launch Configuration creation operation is not available in your account. Use launch templates to create configuration templates for your Auto Scaling groups.</Message>
   </Error>
-  <RequestId>86f879b0-2c10-4e1c-bd71-6bcfd43b8c6f</RequestId>
+  <RequestId>53df8f7a-1ec8-4289-913e-fbfb135ef27f</RequestId>
 </ErrorResponse>
 ```
 
@@ -79,9 +79,9 @@ The launch template lives in EC2.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 217
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateLaunchTemplate
 &Version=2016-11-15
@@ -96,23 +96,22 @@ Action=CreateLaunchTemplate
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml;charset=UTF-8
-content-length: 625
-date: Thu, 03 Dec 2026 15:56:35 GMT
+content-length: 608
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <CreateLaunchTemplateResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
   <launchTemplate xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
-    <launchTemplateId>lt-000000000000000df</launchTemplateId>
+    <launchTemplateId>lt-00000000000000089</launchTemplateId>
     <launchTemplateName>docs-demo-lt</launchTemplateName>
-    <createTime>2026-12-03T15:56:35.839251Z</createTime>
+    <createTime>2026-12-16T09:56:36.238091Z</createTime>
     <createdBy>arn:aws:iam::000000000000:user/emulator</createdBy>
     <defaultVersionNumber>1</defaultVersionNumber>
     <latestVersionNumber>1</latestVersionNumber>
-    <tagSet></tagSet>
     <operator>
       <managed>false</managed>
     </operator>
   </launchTemplate>
-  <requestId>ca455ce9-0942-41cc-bf2c-1aabd90c8564</requestId>
+  <requestId>3bb26ac7-d291-4e85-8656-aff169c60967</requestId>
 </CreateLaunchTemplateResponse>
 ```
 
@@ -126,14 +125,14 @@ Subnets are passed as one comma-separated string; success is an empty result.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 277
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateAutoScalingGroup
 &Version=2011-01-01
 &AutoScalingGroupName=docs-demo-asg
-&LaunchTemplate.LaunchTemplateId=lt-000000000000000df
+&LaunchTemplate.LaunchTemplateId=lt-00000000000000089
 &LaunchTemplate.Version=%24Latest
 &MinSize=0
 &MaxSize=2
@@ -147,12 +146,12 @@ Action=CreateAutoScalingGroup
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 279
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <CreateAutoScalingGroupResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <CreateAutoScalingGroupResult></CreateAutoScalingGroupResult>
   <ResponseMetadata>
-    <RequestId>eb6b6a03-7f71-4060-85ec-cc08646d9a82</RequestId>
+    <RequestId>c38ad737-d122-497a-861c-ca2490fa4faa</RequestId>
   </ResponseMetadata>
 </CreateAutoScalingGroupResponse>
 ```
@@ -167,9 +166,9 @@ The group launches instances to reach the desired capacity.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetDesiredCapacity
 &Version=2011-01-01
@@ -183,12 +182,12 @@ Action=SetDesiredCapacity
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 263
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <SetDesiredCapacityResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <SetDesiredCapacityResult></SetDesiredCapacityResult>
   <ResponseMetadata>
-    <RequestId>1bd02af6-c1af-4686-899b-e0df0f761945</RequestId>
+    <RequestId>b9d56f1c-158d-4c17-99ff-55e7752c2cd6</RequestId>
   </ResponseMetadata>
 </SetDesiredCapacityResponse>
 ```
@@ -203,9 +202,9 @@ The group's sizes and the instances it holds.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAutoScalingGroups
 &Version=2011-01-01
@@ -218,7 +217,7 @@ Action=DescribeAutoScalingGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 2790
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeAutoScalingGroupsResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeAutoScalingGroupsResult>
@@ -227,7 +226,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
         <AutoScalingGroupName>docs-demo-asg</AutoScalingGroupName>
         <AutoScalingGroupARN>arn:aws:autoscaling:us-east-1:000000000000:autoScalingGroup:00000001-0000-4000-8000-000000000001:autoScalingGroupName/docs-demo-asg</AutoScalingGroupARN>
         <LaunchTemplate>
-          <LaunchTemplateId>lt-000000000000000df</LaunchTemplateId>
+          <LaunchTemplateId>lt-00000000000000089</LaunchTemplateId>
           <LaunchTemplateName>docs-demo-lt</LaunchTemplateName>
           <Version>$Latest</Version>
         </LaunchTemplate>
@@ -249,14 +248,14 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
         <HealthCheckGracePeriod>0</HealthCheckGracePeriod>
         <Instances>
           <member>
-            <InstanceId>i-0267c506f833f2691</InstanceId>
+            <InstanceId>i-01f8a646f4bd59cee</InstanceId>
             <InstanceType>t3.micro</InstanceType>
             <AvailabilityZone>us-east-1a</AvailabilityZone>
             <AvailabilityZoneId>use1-az1</AvailabilityZoneId>
             <LifecycleState>InService</LifecycleState>
             <HealthStatus>Healthy</HealthStatus>
             <LaunchTemplate>
-              <LaunchTemplateId>lt-000000000000000df</LaunchTemplateId>
+              <LaunchTemplateId>lt-00000000000000089</LaunchTemplateId>
               <LaunchTemplateName>docs-demo-lt</LaunchTemplateName>
               <Version>1</Version>
             </LaunchTemplate>
@@ -264,7 +263,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
             <ProtectedFromScaleIn>false</ProtectedFromScaleIn>
           </member>
         </Instances>
-        <CreatedTime>2026-12-03T15:56:35.842015Z</CreatedTime>
+        <CreatedTime>2026-12-16T09:56:36.263752Z</CreatedTime>
         <SuspendedProcesses></SuspendedProcesses>
         <VPCZoneIdentifier>subnet-00000000000000007,subnet-00000000000000009</VPCZoneIdentifier>
         <EnabledMetrics></EnabledMetrics>
@@ -293,9 +292,9 @@ A group that still has instances is refused unless the request forces it.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteAutoScalingGroup
 &Version=2011-01-01
@@ -307,9 +306,9 @@ Action=DeleteAutoScalingGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4b8d9b93-2d8d-4b61-9e6c-2134d0df5518
+x-amzn-requestid: 9642f6a0-e806-490f-8ab5-89ff31c18480
 content-length: 345
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -317,7 +316,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ResourceInUse</Code>
     <Message>You cannot delete an AutoScalingGroup while there are instances or pending Spot instance request(s) still in the group.</Message>
   </Error>
-  <RequestId>4b8d9b93-2d8d-4b61-9e6c-2134d0df5518</RequestId>
+  <RequestId>9642f6a0-e806-490f-8ab5-89ff31c18480</RequestId>
 </ErrorResponse>
 ```
 
@@ -331,9 +330,9 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 100
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteAutoScalingGroup
 &Version=2011-01-01
@@ -347,12 +346,12 @@ Action=DeleteAutoScalingGroup
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 279
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DeleteAutoScalingGroupResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DeleteAutoScalingGroupResult></DeleteAutoScalingGroupResult>
   <ResponseMetadata>
-    <RequestId>350194ea-5b98-4f82-a4c5-fd96fb694b56</RequestId>
+    <RequestId>0f7cd2fc-61be-408f-a8a2-38c8a50ed438</RequestId>
   </ResponseMetadata>
 </DeleteAutoScalingGroupResponse>
 ```
@@ -367,9 +366,9 @@ Poll until the group is gone.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAutoScalingGroups
 &Version=2011-01-01
@@ -382,7 +381,7 @@ Action=DescribeAutoScalingGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 2827
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeAutoScalingGroupsResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeAutoScalingGroupsResult>
@@ -391,7 +390,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
         <AutoScalingGroupName>docs-demo-asg</AutoScalingGroupName>
         <AutoScalingGroupARN>arn:aws:autoscaling:us-east-1:000000000000:autoScalingGroup:00000001-0000-4000-8000-000000000001:autoScalingGroupName/docs-demo-asg</AutoScalingGroupARN>
         <LaunchTemplate>
-          <LaunchTemplateId>lt-000000000000000df</LaunchTemplateId>
+          <LaunchTemplateId>lt-00000000000000089</LaunchTemplateId>
           <LaunchTemplateName>docs-demo-lt</LaunchTemplateName>
           <Version>$Latest</Version>
         </LaunchTemplate>
@@ -413,14 +412,14 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
         <HealthCheckGracePeriod>0</HealthCheckGracePeriod>
         <Instances>
           <member>
-            <InstanceId>i-0267c506f833f2691</InstanceId>
+            <InstanceId>i-01f8a646f4bd59cee</InstanceId>
             <InstanceType>t3.micro</InstanceType>
             <AvailabilityZone>us-east-1a</AvailabilityZone>
             <AvailabilityZoneId>use1-az1</AvailabilityZoneId>
             <LifecycleState>Terminating</LifecycleState>
             <HealthStatus>Healthy</HealthStatus>
             <LaunchTemplate>
-              <LaunchTemplateId>lt-000000000000000df</LaunchTemplateId>
+              <LaunchTemplateId>lt-00000000000000089</LaunchTemplateId>
               <LaunchTemplateName>docs-demo-lt</LaunchTemplateName>
               <Version>1</Version>
             </LaunchTemplate>
@@ -428,7 +427,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
             <ProtectedFromScaleIn>false</ProtectedFromScaleIn>
           </member>
         </Instances>
-        <CreatedTime>2026-12-03T15:56:35.842015Z</CreatedTime>
+        <CreatedTime>2026-12-16T09:56:36.263752Z</CreatedTime>
         <SuspendedProcesses></SuspendedProcesses>
         <VPCZoneIdentifier>subnet-00000000000000007,subnet-00000000000000009</VPCZoneIdentifier>
         <EnabledMetrics></EnabledMetrics>
@@ -457,13 +456,13 @@ Clean up the launch template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec2/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteLaunchTemplate
 &Version=2016-11-15
-&LaunchTemplateId=lt-000000000000000df
+&LaunchTemplateId=lt-00000000000000089
 ```
 
 **Response**
@@ -471,23 +470,22 @@ Action=DeleteLaunchTemplate
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml;charset=UTF-8
-content-length: 625
-date: Thu, 03 Dec 2026 15:56:35 GMT
+content-length: 608
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DeleteLaunchTemplateResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
   <launchTemplate xmlns="http://ec2.amazonaws.com/doc/2016-11-15">
-    <launchTemplateId>lt-000000000000000df</launchTemplateId>
+    <launchTemplateId>lt-00000000000000089</launchTemplateId>
     <launchTemplateName>docs-demo-lt</launchTemplateName>
-    <createTime>2026-12-03T15:56:35.839251Z</createTime>
+    <createTime>2026-12-16T09:56:36.238091Z</createTime>
     <createdBy>arn:aws:iam::000000000000:user/emulator</createdBy>
     <defaultVersionNumber>1</defaultVersionNumber>
     <latestVersionNumber>1</latestVersionNumber>
-    <tagSet></tagSet>
     <operator>
       <managed>false</managed>
     </operator>
   </launchTemplate>
-  <requestId>a3a18a76-8384-4261-8243-9a9ebe4e156b</requestId>
+  <requestId>8f13ce8b-ab31-419f-8bf3-84054b80ea56</requestId>
 </DeleteLaunchTemplateResponse>
 ```
 
@@ -507,9 +505,9 @@ Attaches one or more EC2 instances to the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AttachInstances
 &Version=2011-01-01
@@ -519,9 +517,9 @@ Action=AttachInstances
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 31260943-0ed7-47cf-b84b-419a41338fc4
+x-amzn-requestid: 66e9076d-5a6a-42cc-804c-c59f00a98778
 content-length: 297
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -529,7 +527,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - AutoScalingGroup: example not found</Message>
   </Error>
-  <RequestId>31260943-0ed7-47cf-b84b-419a41338fc4</RequestId>
+  <RequestId>66e9076d-5a6a-42cc-804c-c59f00a98778</RequestId>
 </ErrorResponse>
 ```
 
@@ -543,9 +541,9 @@ This API operation is superseded by AttachTrafficSources , which can attach mult
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 118
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AttachLoadBalancerTargetGroups
 &Version=2011-01-01
@@ -556,9 +554,9 @@ Action=AttachLoadBalancerTargetGroups
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2428c138-7224-43e3-acf2-fcd005c490c3
+x-amzn-requestid: e68069d4-5457-4c75-aab2-defb351581fc
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -566,7 +564,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>2428c138-7224-43e3-acf2-fcd005c490c3</RequestId>
+  <RequestId>e68069d4-5457-4c75-aab2-defb351581fc</RequestId>
 </ErrorResponse>
 ```
 
@@ -582,9 +580,9 @@ This API operation is superseded by AttachTrafficSources , which can attach mult
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 109
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AttachLoadBalancers
 &Version=2011-01-01
@@ -595,9 +593,9 @@ Action=AttachLoadBalancers
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ac049daf-984b-482b-ba9a-bf00be7b52d5
+x-amzn-requestid: 98dd61f1-3342-41c3-816e-e276f9d89fec
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -605,7 +603,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>ac049daf-984b-482b-ba9a-bf00be7b52d5</RequestId>
+  <RequestId>98dd61f1-3342-41c3-816e-e276f9d89fec</RequestId>
 </ErrorResponse>
 ```
 
@@ -621,9 +619,9 @@ Attaches one or more traffic sources to the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 118
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AttachTrafficSources
 &Version=2011-01-01
@@ -634,9 +632,9 @@ Action=AttachTrafficSources
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 37c96e2b-74d6-436e-9d8d-4d9ebb21fce4
+x-amzn-requestid: 7c1b3f5d-fc92-4ff4-aa71-7377e2dce606
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -644,7 +642,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>37c96e2b-74d6-436e-9d8d-4d9ebb21fce4</RequestId>
+  <RequestId>7c1b3f5d-fc92-4ff4-aa71-7377e2dce606</RequestId>
 </ErrorResponse>
 ```
 
@@ -660,9 +658,9 @@ Deletes one or more scheduled actions for the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=BatchDeleteScheduledAction
 &Version=2011-01-01
@@ -673,9 +671,9 @@ Action=BatchDeleteScheduledAction
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 59f622e5-b2b0-470e-8506-c7fb6a4094b6
+x-amzn-requestid: 1c6c9123-9707-4421-87e0-fcdb5e922c68
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -683,7 +681,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>59f622e5-b2b0-470e-8506-c7fb6a4094b6</RequestId>
+  <RequestId>1c6c9123-9707-4421-87e0-fcdb5e922c68</RequestId>
 </ErrorResponse>
 ```
 
@@ -699,9 +697,9 @@ Creates or updates one or more scheduled scaling actions for an Auto Scaling gro
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 154
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=BatchPutScheduledUpdateGroupAction
 &Version=2011-01-01
@@ -712,9 +710,9 @@ Action=BatchPutScheduledUpdateGroupAction
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6da4082e-6079-4903-8b55-b05e31ddeb20
+x-amzn-requestid: e849ad64-e7e2-4e3d-8001-96b39e2d9911
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -722,7 +720,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>6da4082e-6079-4903-8b55-b05e31ddeb20</RequestId>
+  <RequestId>e849ad64-e7e2-4e3d-8001-96b39e2d9911</RequestId>
 </ErrorResponse>
 ```
 
@@ -736,9 +734,9 @@ Cancels an instance refresh or rollback that is in progress.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CancelInstanceRefresh
 &Version=2011-01-01
@@ -748,9 +746,9 @@ Action=CancelInstanceRefresh
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 9446538d-94ad-4a79-ae57-2c468d5b74b7
+x-amzn-requestid: 1b0f52ec-a5e2-4eea-b38d-aae0bd52c11a
 content-length: 308
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -758,7 +756,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - Auto Scaling group with name example not found</Message>
   </Error>
-  <RequestId>9446538d-94ad-4a79-ae57-2c468d5b74b7</RequestId>
+  <RequestId>1b0f52ec-a5e2-4eea-b38d-aae0bd52c11a</RequestId>
 </ErrorResponse>
 ```
 
@@ -774,9 +772,9 @@ Completes the lifecycle action for the specified token or instance with the spec
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 134
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CompleteLifecycleAction
 &Version=2011-01-01
@@ -788,9 +786,9 @@ Action=CompleteLifecycleAction
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 5def86dd-57af-40c2-9605-7b48ef6e2b13
+x-amzn-requestid: 751e5751-854e-4123-87bb-c3a5ae807c22
 content-length: 295
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -798,7 +796,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>&apos;LifecycleActionResult&apos; must be one of: CONTINUE, ABANDON</Message>
   </Error>
-  <RequestId>5def86dd-57af-40c2-9605-7b48ef6e2b13</RequestId>
+  <RequestId>751e5751-854e-4123-87bb-c3a5ae807c22</RequestId>
 </ErrorResponse>
 ```
 
@@ -812,9 +810,9 @@ We strongly recommend using a launch template when calling this operation to ens
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateAutoScalingGroup
 &Version=2011-01-01
@@ -826,9 +824,9 @@ Action=CreateAutoScalingGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e841e7f0-5984-4e21-8e9d-179d50870ed3
+x-amzn-requestid: 144d4244-f0ea-4bb2-bfc7-e6814274c89c
 content-length: 349
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -836,7 +834,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>Valid requests must contain either LaunchTemplate, LaunchConfigurationName, InstanceId or MixedInstancesPolicy parameter.</Message>
   </Error>
-  <RequestId>e841e7f0-5984-4e21-8e9d-179d50870ed3</RequestId>
+  <RequestId>144d4244-f0ea-4bb2-bfc7-e6814274c89c</RequestId>
 </ErrorResponse>
 ```
 
@@ -850,9 +848,9 @@ Creates a launch configuration.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateLaunchConfiguration
 &Version=2011-01-01
@@ -862,9 +860,9 @@ Action=CreateLaunchConfiguration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 7298b6ae-34c3-4593-92fd-906d7dda5212
+x-amzn-requestid: 3dbf4cf8-dced-4c80-a072-b26330e41488
 content-length: 336
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -872,7 +870,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>Valid requests must contain either the InstanceID parameter or both the ImageId and InstanceType parameters.</Message>
   </Error>
-  <RequestId>7298b6ae-34c3-4593-92fd-906d7dda5212</RequestId>
+  <RequestId>3dbf4cf8-dced-4c80-a072-b26330e41488</RequestId>
 </ErrorResponse>
 ```
 
@@ -888,9 +886,9 @@ Creates or updates tags for the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateOrUpdateTags
 &Version=2011-01-01
@@ -900,9 +898,9 @@ Action=CreateOrUpdateTags
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: af90b97f-a3d5-47c8-bef8-02575d876218
+x-amzn-requestid: 03c80a21-a83a-4f1f-86a8-62d76a3b465d
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -910,7 +908,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>af90b97f-a3d5-47c8-bef8-02575d876218</RequestId>
+  <RequestId>03c80a21-a83a-4f1f-86a8-62d76a3b465d</RequestId>
 </ErrorResponse>
 ```
 
@@ -924,9 +922,9 @@ Deletes the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteAutoScalingGroup
 &Version=2011-01-01
@@ -936,9 +934,9 @@ Action=DeleteAutoScalingGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3a351781-a182-4fc7-b51e-0165510de6cf
+x-amzn-requestid: 000032d4-a575-47c2-9c43-65b099c18238
 content-length: 308
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -946,7 +944,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - AutoScalingGroup &apos;example&apos; not found</Message>
   </Error>
-  <RequestId>3a351781-a182-4fc7-b51e-0165510de6cf</RequestId>
+  <RequestId>000032d4-a575-47c2-9c43-65b099c18238</RequestId>
 </ErrorResponse>
 ```
 
@@ -960,9 +958,9 @@ Deletes the specified launch configuration.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteLaunchConfiguration
 &Version=2011-01-01
@@ -972,9 +970,9 @@ Action=DeleteLaunchConfiguration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1ce15228-42f7-4bd9-812f-2585344ab643
+x-amzn-requestid: 9bfa7ebf-b904-43fe-94f4-6877e5c4f22b
 content-length: 304
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -982,7 +980,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>Launch configuration name not found - Launch configuration example not found</Message>
   </Error>
-  <RequestId>1ce15228-42f7-4bd9-812f-2585344ab643</RequestId>
+  <RequestId>9bfa7ebf-b904-43fe-94f4-6877e5c4f22b</RequestId>
 </ErrorResponse>
 ```
 
@@ -996,9 +994,9 @@ Deletes the specified lifecycle hook.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 100
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteLifecycleHook
 &Version=2011-01-01
@@ -1009,9 +1007,9 @@ Action=DeleteLifecycleHook
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c14f3f46-c384-4c38-b156-762b12bd0b6d
+x-amzn-requestid: 3f3e32d8-1c01-4839-a69d-c0eb81d11be7
 content-length: 311
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -1019,7 +1017,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>No Lifecycle Hook found with name &apos;example&apos; for group &apos;example&apos;</Message>
   </Error>
-  <RequestId>c14f3f46-c384-4c38-b156-762b12bd0b6d</RequestId>
+  <RequestId>3f3e32d8-1c01-4839-a69d-c0eb81d11be7</RequestId>
 </ErrorResponse>
 ```
 
@@ -1033,9 +1031,9 @@ Deletes the specified notification.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 166
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteNotificationConfiguration
 &Version=2011-01-01
@@ -1046,9 +1044,9 @@ Action=DeleteNotificationConfiguration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1e03d19c-f325-424b-b87f-86317c921225
+x-amzn-requestid: e58b4cdf-e547-433d-a6ce-6f6b926e3992
 content-length: 269
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -1056,7 +1054,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - example</Message>
   </Error>
-  <RequestId>1e03d19c-f325-424b-b87f-86317c921225</RequestId>
+  <RequestId>e58b4cdf-e547-433d-a6ce-6f6b926e3992</RequestId>
 </ErrorResponse>
 ```
 
@@ -1072,9 +1070,9 @@ Deletes the specified scaling policy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeletePolicy
 &Version=2011-01-01
@@ -1084,9 +1082,9 @@ Action=DeletePolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 89cda00e-8685-4063-818d-491c3a609388
+x-amzn-requestid: a296e87e-8b9d-446d-9b24-ec592ee4e4d9
 content-length: 303
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -1094,7 +1092,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>The AutoScaling Group name is required when specifying a policy by its name</Message>
   </Error>
-  <RequestId>89cda00e-8685-4063-818d-491c3a609388</RequestId>
+  <RequestId>a296e87e-8b9d-446d-9b24-ec592ee4e4d9</RequestId>
 </ErrorResponse>
 ```
 
@@ -1110,9 +1108,9 @@ Deletes the specified scheduled action.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteScheduledAction
 &Version=2011-01-01
@@ -1123,9 +1121,9 @@ Action=DeleteScheduledAction
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6e78b3db-695e-466a-9537-42ba8d7c8de7
+x-amzn-requestid: bfb553ac-769d-4953-8fb4-7ff3aa8604c7
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -1133,7 +1131,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>6e78b3db-695e-466a-9537-42ba8d7c8de7</RequestId>
+  <RequestId>bfb553ac-769d-4953-8fb4-7ff3aa8604c7</RequestId>
 </ErrorResponse>
 ```
 
@@ -1149,9 +1147,9 @@ Deletes the specified tags.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteTags
 &Version=2011-01-01
@@ -1161,9 +1159,9 @@ Action=DeleteTags
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: adf229b2-b064-49db-9b44-82b3bb83a11a
+x-amzn-requestid: ff32433d-3df4-4491-82ae-51d3bd18a7ab
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -1171,7 +1169,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>adf229b2-b064-49db-9b44-82b3bb83a11a</RequestId>
+  <RequestId>ff32433d-3df4-4491-82ae-51d3bd18a7ab</RequestId>
 </ErrorResponse>
 ```
 
@@ -1187,9 +1185,9 @@ Deletes the warm pool for the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteWarmPool
 &Version=2011-01-01
@@ -1199,9 +1197,9 @@ Action=DeleteWarmPool
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ee008dc6-71a5-4afb-8629-6065ca51f975
+x-amzn-requestid: 6bc22456-c544-48c5-b02a-14b7ddacbcff
 content-length: 297
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -1209,7 +1207,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - No such Auto Scaling group: example</Message>
   </Error>
-  <RequestId>ee008dc6-71a5-4afb-8629-6065ca51f975</RequestId>
+  <RequestId>6bc22456-c544-48c5-b02a-14b7ddacbcff</RequestId>
 </ErrorResponse>
 ```
 
@@ -1223,9 +1221,9 @@ Describes the current Amazon EC2 Auto Scaling resource quotas for your account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAccountLimits
 &Version=2011-01-01
@@ -1235,7 +1233,7 @@ Action=DescribeAccountLimits
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 717
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeAccountLimitsResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeAccountLimitsResult>
@@ -1251,7 +1249,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     </ThrottlingLimits>
   </DescribeAccountLimitsResult>
   <ResponseMetadata>
-    <RequestId>485aa493-fbaa-43e1-a8e7-a451333ef0b3</RequestId>
+    <RequestId>a23b5364-25d8-423b-8f48-8a192929aff4</RequestId>
   </ResponseMetadata>
 </DescribeAccountLimitsResponse>
 ```
@@ -1266,9 +1264,9 @@ Describes the current Amazon EC2 Auto Scaling account settings for your account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAccountSettings
 &Version=2011-01-01
@@ -1277,9 +1275,9 @@ Action=DescribeAccountSettings
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: text/xml
-x-amzn-requestid: 012b76b6-e777-4e4d-b07c-a092c08293e7
+x-amzn-requestid: c85459fe-af7d-4eff-9a98-e02130a4591a
 content-length: 313
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -1287,7 +1285,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>NotImplemented</Code>
     <Message>operation DescribeAccountSettings is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>012b76b6-e777-4e4d-b07c-a092c08293e7</RequestId>
+  <RequestId>c85459fe-af7d-4eff-9a98-e02130a4591a</RequestId>
 </ErrorResponse>
 ```
 
@@ -1301,9 +1299,9 @@ Describes the available adjustment types for step scaling and simple scaling pol
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAdjustmentTypes
 &Version=2011-01-01
@@ -1313,7 +1311,7 @@ Action=DescribeAdjustmentTypes
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 577
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeAdjustmentTypesResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeAdjustmentTypesResult>
@@ -1330,7 +1328,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     </AdjustmentTypes>
   </DescribeAdjustmentTypesResult>
   <ResponseMetadata>
-    <RequestId>3da1afbc-d15a-4039-95b5-90ce4e4140dd</RequestId>
+    <RequestId>2a696e40-010b-4597-9529-4b0a8931d67c</RequestId>
   </ResponseMetadata>
 </DescribeAdjustmentTypesResponse>
 ```
@@ -1345,9 +1343,9 @@ Gets information about the Auto Scaling groups in the account and Region.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAutoScalingGroups
 &Version=2011-01-01
@@ -1357,7 +1355,7 @@ Action=DescribeAutoScalingGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 2827
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeAutoScalingGroupsResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeAutoScalingGroupsResult>
@@ -1366,7 +1364,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
         <AutoScalingGroupName>docs-demo-asg</AutoScalingGroupName>
         <AutoScalingGroupARN>arn:aws:autoscaling:us-east-1:000000000000:autoScalingGroup:00000001-0000-4000-8000-000000000001:autoScalingGroupName/docs-demo-asg</AutoScalingGroupARN>
         <LaunchTemplate>
-          <LaunchTemplateId>lt-000000000000000df</LaunchTemplateId>
+          <LaunchTemplateId>lt-00000000000000089</LaunchTemplateId>
           <LaunchTemplateName>docs-demo-lt</LaunchTemplateName>
           <Version>$Latest</Version>
         </LaunchTemplate>
@@ -1394,9 +1392,9 @@ Gets information about the Auto Scaling instances in the account and Region.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAutoScalingInstances
 &Version=2011-01-01
@@ -1406,13 +1404,13 @@ Action=DescribeAutoScalingInstances
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 990
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeAutoScalingInstancesResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeAutoScalingInstancesResult>
     <AutoScalingInstances>
       <member xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
-        <InstanceId>i-0267c506f833f2691</InstanceId>
+        <InstanceId>i-01f8a646f4bd59cee</InstanceId>
         <InstanceType>t3.micro</InstanceType>
         <AutoScalingGroupName>docs-demo-asg</AutoScalingGroupName>
         <AvailabilityZone>us-east-1a</AvailabilityZone>
@@ -1420,7 +1418,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
         <LifecycleState>Terminating</LifecycleState>
         <HealthStatus>HEALTHY</HealthStatus>
         <LaunchTemplate>
-          <LaunchTemplateId>lt-000000000000000df</LaunchTemplateId>
+          <LaunchTemplateId>lt-00000000000000089</LaunchTemplateId>
           <LaunchTemplateName>docs-demo-lt</LaunchTemplateName>
           <Version>1</Version>
         </LaunchTemplate>
@@ -1441,9 +1439,9 @@ Describes the notification types that are supported by Amazon EC2 Auto Scaling.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAutoScalingNotificationTypes
 &Version=2011-01-01
@@ -1453,7 +1451,7 @@ Action=DescribeAutoScalingNotificationTypes
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 770
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeAutoScalingNotificationTypesResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeAutoScalingNotificationTypesResult>
@@ -1468,7 +1466,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     </AutoScalingNotificationTypes>
   </DescribeAutoScalingNotificationTypesResult>
   <ResponseMetadata>
-    <RequestId>bebaafda-4599-496d-a86a-10833fc52cd1</RequestId>
+    <RequestId>5e72aa8c-e5b5-47a0-8693-c67def0e3b44</RequestId>
   </ResponseMetadata>
 </DescribeAutoScalingNotificationTypesResponse>
 ```
@@ -1483,9 +1481,9 @@ Gets information about the instance refreshes for the specified Auto Scaling gro
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeInstanceRefreshes
 &Version=2011-01-01
@@ -1495,9 +1493,9 @@ Action=DescribeInstanceRefreshes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3a67f2de-1da5-4424-a424-58a7ac883bb7
+x-amzn-requestid: 4eb047c5-c509-4165-97f4-2fc6447f060f
 content-length: 296
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -1505,7 +1503,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - AutoScalingGroup example not found</Message>
   </Error>
-  <RequestId>3a67f2de-1da5-4424-a424-58a7ac883bb7</RequestId>
+  <RequestId>4eb047c5-c509-4165-97f4-2fc6447f060f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1519,9 +1517,9 @@ Gets information about the launch configurations in the account and Region.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLaunchConfigurations
 &Version=2011-01-01
@@ -1531,14 +1529,14 @@ Action=DescribeLaunchConfigurations
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 348
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeLaunchConfigurationsResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeLaunchConfigurationsResult>
     <LaunchConfigurations></LaunchConfigurations>
   </DescribeLaunchConfigurationsResult>
   <ResponseMetadata>
-    <RequestId>ac9cec78-b4a9-4392-91d8-b25179e8912c</RequestId>
+    <RequestId>07a8d9b7-952e-45fa-b156-e02cfdd8f438</RequestId>
   </ResponseMetadata>
 </DescribeLaunchConfigurationsResponse>
 ```
@@ -1553,9 +1551,9 @@ Describes the available types of lifecycle hooks.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLifecycleHookTypes
 &Version=2011-01-01
@@ -1565,7 +1563,7 @@ Action=DescribeLifecycleHookTypes
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 440
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeLifecycleHookTypesResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeLifecycleHookTypesResult>
@@ -1575,7 +1573,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     </LifecycleHookTypes>
   </DescribeLifecycleHookTypesResult>
   <ResponseMetadata>
-    <RequestId>afbdad9c-66c0-40ae-b36c-275120082a32</RequestId>
+    <RequestId>ea9daaa8-7b58-4040-9006-46de4c5bd345</RequestId>
   </ResponseMetadata>
 </DescribeLifecycleHookTypesResponse>
 ```
@@ -1590,9 +1588,9 @@ Gets information about the lifecycle hooks for the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLifecycleHooks
 &Version=2011-01-01
@@ -1603,14 +1601,14 @@ Action=DescribeLifecycleHooks
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 312
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeLifecycleHooksResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeLifecycleHooksResult>
     <LifecycleHooks></LifecycleHooks>
   </DescribeLifecycleHooksResult>
   <ResponseMetadata>
-    <RequestId>00d586c2-5772-4d06-8ebb-39a28ab40ade</RequestId>
+    <RequestId>7ffc9f8d-241f-4fce-9c1f-55ea509965fb</RequestId>
   </ResponseMetadata>
 </DescribeLifecycleHooksResponse>
 ```
@@ -1625,9 +1623,9 @@ This API operation is superseded by DescribeTrafficSources , which can describe 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLoadBalancerTargetGroups
 &Version=2011-01-01
@@ -1637,9 +1635,9 @@ Action=DescribeLoadBalancerTargetGroups
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 332f89aa-223e-4a98-91d6-4cc42f9a6cc6
+x-amzn-requestid: 3b37e77c-578a-4d49-a809-efe8ff649e77
 content-length: 321
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -1647,7 +1645,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - Could not find Auto Scaling group named &apos;example&apos;</Message>
   </Error>
-  <RequestId>332f89aa-223e-4a98-91d6-4cc42f9a6cc6</RequestId>
+  <RequestId>3b37e77c-578a-4d49-a809-efe8ff649e77</RequestId>
 </ErrorResponse>
 ```
 
@@ -1663,9 +1661,9 @@ This API operation is superseded by DescribeTrafficSources , which can describe 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLoadBalancers
 &Version=2011-01-01
@@ -1675,9 +1673,9 @@ Action=DescribeLoadBalancers
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 75366f2e-2324-46f8-8c11-b91bb4545515
+x-amzn-requestid: cdda4310-0698-4a99-9461-bb76107e44ac
 content-length: 321
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -1685,7 +1683,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - Could not find Auto Scaling group named &apos;example&apos;</Message>
   </Error>
-  <RequestId>75366f2e-2324-46f8-8c11-b91bb4545515</RequestId>
+  <RequestId>cdda4310-0698-4a99-9461-bb76107e44ac</RequestId>
 </ErrorResponse>
 ```
 
@@ -1699,9 +1697,9 @@ Describes the available CloudWatch metrics for Amazon EC2 Auto Scaling.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeMetricCollectionTypes
 &Version=2011-01-01
@@ -1711,7 +1709,7 @@ Action=DescribeMetricCollectionTypes
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1894
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeMetricCollectionTypesResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeMetricCollectionTypesResult>
@@ -1746,9 +1744,9 @@ Gets information about the Amazon SNS notifications that are configured for one 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeNotificationConfigurations
 &Version=2011-01-01
@@ -1758,14 +1756,14 @@ Action=DescribeNotificationConfigurations
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 384
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeNotificationConfigurationsResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeNotificationConfigurationsResult>
     <NotificationConfigurations></NotificationConfigurations>
   </DescribeNotificationConfigurationsResult>
   <ResponseMetadata>
-    <RequestId>367ba977-b87d-4da4-8145-6dca9ce1309b</RequestId>
+    <RequestId>87f2e22b-7bf9-47cd-941e-21940723faf5</RequestId>
   </ResponseMetadata>
 </DescribeNotificationConfigurationsResponse>
 ```
@@ -1780,9 +1778,9 @@ Gets information about the scaling policies in the account and Region.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribePolicies
 &Version=2011-01-01
@@ -1792,14 +1790,14 @@ Action=DescribePolicies
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 290
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribePoliciesResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribePoliciesResult>
     <ScalingPolicies></ScalingPolicies>
   </DescribePoliciesResult>
   <ResponseMetadata>
-    <RequestId>48afba23-1a4c-4fad-8f7b-7eaa7197c394</RequestId>
+    <RequestId>3467c585-7ed0-4818-9a27-28f4b3682bbe</RequestId>
   </ResponseMetadata>
 </DescribePoliciesResponse>
 ```
@@ -1814,9 +1812,9 @@ Gets information about the scaling activities in the account and Region.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeScalingActivities
 &Version=2011-01-01
@@ -1825,8 +1823,8 @@ Action=DescribeScalingActivities
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 2031
-date: Thu, 03 Dec 2026 15:56:35 GMT
+content-length: 2033
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeScalingActivitiesResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeScalingActivitiesResult>
@@ -1835,9 +1833,9 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
         <ActivityId>00000002-0000-4000-8000-000000000002</ActivityId>
         <AutoScalingGroupName>docs-demo-asg</AutoScalingGroupName>
         <Description>Deleting the Auto Scaling group: docs-demo-asg</Description>
-        <Cause>At 2026-12-03T15:56:35Z a user request deleted the AutoScalingGroup, terminating 1 instance(s).</Cause>
-        <StartTime>2026-12-03T15:56:35.848059Z</StartTime>
-        <EndTime>2026-12-03T15:56:35.848059Z</EndTime>
+        <Cause>At 2026-12-16T09:56:36Z a user request deleted the AutoScalingGroup, terminating 1 instance(s).</Cause>
+        <StartTime>2026-12-16T09:56:36.310048Z</StartTime>
+        <EndTime>2026-12-16T09:56:36.310048Z</EndTime>
         <StatusCode>Successful</StatusCode>
         <Progress>100</Progress>
         <AutoScalingGroupARN>arn:aws:autoscaling:us-east-1:000000000000:autoScalingGroup:00000001-0000-4000-8000-000000000001:autoScalingGroupName/docs-demo-asg</AutoScalingGroupARN>
@@ -1845,9 +1843,9 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
       <member>
         <ActivityId>00000001-0000-4000-8000-000000000001</ActivityId>
         <AutoScalingGroupName>docs-demo-asg</AutoScalingGroupName>
-        <Description>Launching a new EC2 instance: i-0267c506f833f2691</Description>
-        <Cause>At 2026-12-03T15:56:35Z a user request explicitly set group desired capacity changing the desired capacity from 0 to 1.  At 2026-12-03T15:56:35Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 1.</Cause>
-        <StartTime>2026-12-03T15:56:35.84375Z</StartTime>
+        <Description>Launching a new EC2 instance: i-01f8a646f4bd59cee</Description>
+        <Cause>At 2026-12-16T09:56:36Z a user request explicitly set group desired capacity changing the desired capacity from 0 to 1.  At 2026-12-16T09:56:36Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 1.</Cause>
+        <StartTime>2026-12-16T09:56:36.272671Z</StartTime>
 … (12 more lines)
 ```
 
@@ -1861,9 +1859,9 @@ Describes the scaling process types for use with the ResumeProcesses and Suspend
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeScalingProcessTypes
 &Version=2011-01-01
@@ -1873,7 +1871,7 @@ Action=DescribeScalingProcessTypes
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 893
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeScalingProcessTypesResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeScalingProcessTypesResult>
@@ -1910,9 +1908,9 @@ Gets information about the scheduled actions that haven't run or that have not r
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeScheduledActions
 &Version=2011-01-01
@@ -1922,14 +1920,14 @@ Action=DescribeScheduledActions
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 346
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeScheduledActionsResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeScheduledActionsResult>
     <ScheduledUpdateGroupActions></ScheduledUpdateGroupActions>
   </DescribeScheduledActionsResult>
   <ResponseMetadata>
-    <RequestId>cdd675d6-8db2-4ce5-a7af-d98559d8e43d</RequestId>
+    <RequestId>e20e8a5b-1779-4f17-bf5d-6f76324febaf</RequestId>
   </ResponseMetadata>
 </DescribeScheduledActionsResponse>
 ```
@@ -1944,9 +1942,9 @@ Describes the specified tags.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeTags
 &Version=2011-01-01
@@ -1956,14 +1954,14 @@ Action=DescribeTags
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 252
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeTagsResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeTagsResult>
     <Tags></Tags>
   </DescribeTagsResult>
   <ResponseMetadata>
-    <RequestId>ee4bb80e-19a5-48fd-b1ba-7185d84852fa</RequestId>
+    <RequestId>2e2f1c16-cddd-48c5-a700-327cbd90d541</RequestId>
   </ResponseMetadata>
 </DescribeTagsResponse>
 ```
@@ -1978,9 +1976,9 @@ Describes the termination policies supported by Amazon EC2 Auto Scaling.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 56
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeTerminationPolicyTypes
 &Version=2011-01-01
@@ -1990,7 +1988,7 @@ Action=DescribeTerminationPolicyTypes
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 625
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <DescribeTerminationPolicyTypesResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <DescribeTerminationPolicyTypesResult>
@@ -2006,7 +2004,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     </TerminationPolicyTypes>
   </DescribeTerminationPolicyTypesResult>
   <ResponseMetadata>
-    <RequestId>52d43d36-894e-4f96-b670-d8b7c2a4eb8c</RequestId>
+    <RequestId>6e9ffed2-1a2f-47e4-b80a-6c702a941baf</RequestId>
   </ResponseMetadata>
 </DescribeTerminationPolicyTypesResponse>
 ```
@@ -2023,9 +2021,9 @@ Gets information about the traffic sources for the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeTrafficSources
 &Version=2011-01-01
@@ -2035,9 +2033,9 @@ Action=DescribeTrafficSources
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 36329144-9ffd-4b5e-9b44-2191dc4cf8e4
+x-amzn-requestid: 2c4da66f-1d2b-4b57-beb7-67ee283e22d5
 content-length: 321
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2045,7 +2043,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - Could not find Auto Scaling group named &apos;example&apos;</Message>
   </Error>
-  <RequestId>36329144-9ffd-4b5e-9b44-2191dc4cf8e4</RequestId>
+  <RequestId>2c4da66f-1d2b-4b57-beb7-67ee283e22d5</RequestId>
 </ErrorResponse>
 ```
 
@@ -2059,9 +2057,9 @@ Gets information about a warm pool and its instances.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeWarmPool
 &Version=2011-01-01
@@ -2071,9 +2069,9 @@ Action=DescribeWarmPool
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 33d221d4-06d5-485a-a0ae-e0d8f1b80a9f
+x-amzn-requestid: 9b192c0c-b3bc-4db1-9e09-492a7ea0488c
 content-length: 297
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2081,7 +2079,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - No such Auto Scaling group: example</Message>
   </Error>
-  <RequestId>33d221d4-06d5-485a-a0ae-e0d8f1b80a9f</RequestId>
+  <RequestId>9b192c0c-b3bc-4db1-9e09-492a7ea0488c</RequestId>
 </ErrorResponse>
 ```
 
@@ -2097,9 +2095,9 @@ Removes one or more instances from the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 107
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetachInstances
 &Version=2011-01-01
@@ -2110,9 +2108,9 @@ Action=DetachInstances
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: cb2e3429-f1b8-46b7-ada0-5184739ebc4f
+x-amzn-requestid: ab70ddb8-e2f0-40ac-bf87-4024f6056c9b
 content-length: 296
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2120,7 +2118,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - AutoScalingGroup example not found</Message>
   </Error>
-  <RequestId>cb2e3429-f1b8-46b7-ada0-5184739ebc4f</RequestId>
+  <RequestId>ab70ddb8-e2f0-40ac-bf87-4024f6056c9b</RequestId>
 </ErrorResponse>
 ```
 
@@ -2134,9 +2132,9 @@ This API operation is superseded by DetachTrafficSources , which can detach mult
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 118
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetachLoadBalancerTargetGroups
 &Version=2011-01-01
@@ -2147,9 +2145,9 @@ Action=DetachLoadBalancerTargetGroups
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3018c6e4-352a-41eb-b182-276eea320e86
+x-amzn-requestid: a30be01d-79b4-4946-8b2d-355cc3ea781d
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2157,7 +2155,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>3018c6e4-352a-41eb-b182-276eea320e86</RequestId>
+  <RequestId>a30be01d-79b4-4946-8b2d-355cc3ea781d</RequestId>
 </ErrorResponse>
 ```
 
@@ -2173,9 +2171,9 @@ This API operation is superseded by DetachTrafficSources , which can detach mult
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 109
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetachLoadBalancers
 &Version=2011-01-01
@@ -2186,9 +2184,9 @@ Action=DetachLoadBalancers
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 17708cd1-9834-4628-abaa-9f13b8b8e546
+x-amzn-requestid: 5a8d99be-19d4-462b-9777-debc259603e6
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2196,7 +2194,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>17708cd1-9834-4628-abaa-9f13b8b8e546</RequestId>
+  <RequestId>5a8d99be-19d4-462b-9777-debc259603e6</RequestId>
 </ErrorResponse>
 ```
 
@@ -2212,9 +2210,9 @@ Detaches one or more traffic sources from the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 118
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetachTrafficSources
 &Version=2011-01-01
@@ -2225,9 +2223,9 @@ Action=DetachTrafficSources
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 40acf21c-a004-4aa9-bfc4-6f675e6c623a
+x-amzn-requestid: 22e4286e-cd70-42c9-8981-c28c8cac2eb3
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2235,7 +2233,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>40acf21c-a004-4aa9-bfc4-6f675e6c623a</RequestId>
+  <RequestId>22e4286e-cd70-42c9-8981-c28c8cac2eb3</RequestId>
 </ErrorResponse>
 ```
 
@@ -2251,9 +2249,9 @@ Disables group metrics collection for the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DisableMetricsCollection
 &Version=2011-01-01
@@ -2263,9 +2261,9 @@ Action=DisableMetricsCollection
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1af8b771-5205-4d26-b52b-906e19e14346
+x-amzn-requestid: e8475d8c-772b-4cdb-b92f-f8f2c0407e01
 content-length: 251
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2273,7 +2271,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>Group example not found</Message>
   </Error>
-  <RequestId>1af8b771-5205-4d26-b52b-906e19e14346</RequestId>
+  <RequestId>e8475d8c-772b-4cdb-b92f-f8f2c0407e01</RequestId>
 </ErrorResponse>
 ```
 
@@ -2289,9 +2287,9 @@ Enables group metrics collection for the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=EnableMetricsCollection
 &Version=2011-01-01
@@ -2302,17 +2300,17 @@ Action=EnableMetricsCollection
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 5ba0daa3-7fd7-4572-9555-b99818c20178
-content-length: 251
-date: Thu, 03 Dec 2026 15:56:35 GMT
+x-amzn-requestid: ee0c15e7-a96f-418b-b20a-b1ad4d428be1
+content-length: 273
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
     <Type>Sender</Type>
     <Code>ValidationError</Code>
-    <Message>Group example not found</Message>
+    <Message>Valid metrics granularity type is: [1Minute].</Message>
   </Error>
-  <RequestId>5ba0daa3-7fd7-4572-9555-b99818c20178</RequestId>
+  <RequestId>ee0c15e7-a96f-418b-b20a-b1ad4d428be1</RequestId>
 </ErrorResponse>
 ```
 
@@ -2328,9 +2326,9 @@ Moves the specified instances into the standby state.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=EnterStandby
 &Version=2011-01-01
@@ -2341,9 +2339,9 @@ Action=EnterStandby
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c33e08fb-e2b6-4ad3-8161-695876bd0aa3
+x-amzn-requestid: 782d4dbb-4378-4131-84a0-5189877ade6e
 content-length: 296
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2351,7 +2349,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - AutoScalingGroup example not found</Message>
   </Error>
-  <RequestId>c33e08fb-e2b6-4ad3-8161-695876bd0aa3</RequestId>
+  <RequestId>782d4dbb-4378-4131-84a0-5189877ade6e</RequestId>
 </ErrorResponse>
 ```
 
@@ -2367,9 +2365,9 @@ Executes the specified policy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ExecutePolicy
 &Version=2011-01-01
@@ -2379,9 +2377,9 @@ Action=ExecutePolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 27b4ced8-4e71-418f-aa43-f8d4986efd41
+x-amzn-requestid: 44f6e97b-e859-4c68-997f-bff59e45ad4d
 content-length: 303
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2389,7 +2387,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>The AutoScaling Group name is required when specifying a policy by its name</Message>
   </Error>
-  <RequestId>27b4ced8-4e71-418f-aa43-f8d4986efd41</RequestId>
+  <RequestId>44f6e97b-e859-4c68-997f-bff59e45ad4d</RequestId>
 </ErrorResponse>
 ```
 
@@ -2405,9 +2403,9 @@ Moves the specified instances out of the standby state.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ExitStandby
 &Version=2011-01-01
@@ -2417,9 +2415,9 @@ Action=ExitStandby
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 828aad53-986e-47c6-9e3c-0a28111ad392
+x-amzn-requestid: 15761f78-71e3-4c0f-acce-94d51c9de0d9
 content-length: 296
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2427,7 +2425,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - AutoScalingGroup example not found</Message>
   </Error>
-  <RequestId>828aad53-986e-47c6-9e3c-0a28111ad392</RequestId>
+  <RequestId>15761f78-71e3-4c0f-acce-94d51c9de0d9</RequestId>
 </ErrorResponse>
 ```
 
@@ -2443,9 +2441,9 @@ Retrieves the forecast data for a predictive scaling policy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 170
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetPredictiveScalingForecast
 &Version=2011-01-01
@@ -2458,9 +2456,9 @@ Action=GetPredictiveScalingForecast
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 75197e7f-b908-4286-b796-636c671f7b6d
+x-amzn-requestid: bd72574b-9f14-44ef-926b-848095325597
 content-length: 252
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2468,7 +2466,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>Group example not found.</Message>
   </Error>
-  <RequestId>75197e7f-b908-4286-b796-636c671f7b6d</RequestId>
+  <RequestId>bd72574b-9f14-44ef-926b-848095325597</RequestId>
 </ErrorResponse>
 ```
 
@@ -2484,9 +2482,9 @@ Launches a specified number of instances in an Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 110
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=LaunchInstances
 &Version=2011-01-01
@@ -2498,9 +2496,9 @@ Action=LaunchInstances
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0cb6b635-6cf8-4080-bd28-a192c90209ba
+x-amzn-requestid: 29a7c701-1ee5-43eb-a666-a5f4dc63c6e1
 content-length: 292
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2508,7 +2506,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup not found - No such Auto Scaling group: example</Message>
   </Error>
-  <RequestId>0cb6b635-6cf8-4080-bd28-a192c90209ba</RequestId>
+  <RequestId>29a7c701-1ee5-43eb-a666-a5f4dc63c6e1</RequestId>
 </ErrorResponse>
 ```
 
@@ -2522,9 +2520,9 @@ Modifies an account setting for your account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutAccountSetting
 &Version=2011-01-01
@@ -2535,9 +2533,9 @@ Action=PutAccountSetting
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: text/xml
-x-amzn-requestid: c351db4a-a1a5-473f-84ed-c5b3cc6511dc
+x-amzn-requestid: 225ca9f1-3a5e-4bad-94b5-f6314f0c5481
 content-length: 307
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2545,7 +2543,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>NotImplemented</Code>
     <Message>operation PutAccountSetting is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>c351db4a-a1a5-473f-84ed-c5b3cc6511dc</RequestId>
+  <RequestId>225ca9f1-3a5e-4bad-94b5-f6314f0c5481</RequestId>
 </ErrorResponse>
 ```
 
@@ -2559,9 +2557,9 @@ Creates or updates a lifecycle hook for the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutLifecycleHook
 &Version=2011-01-01
@@ -2572,9 +2570,9 @@ Action=PutLifecycleHook
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: cf11e862-635f-4bdf-99bf-2cc4cc60bebf
+x-amzn-requestid: f92b5251-128f-482d-a41a-72a97b09e028
 content-length: 297
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2582,7 +2580,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - No such Auto Scaling group: example</Message>
   </Error>
-  <RequestId>cf11e862-635f-4bdf-99bf-2cc4cc60bebf</RequestId>
+  <RequestId>f92b5251-128f-482d-a41a-72a97b09e028</RequestId>
 </ErrorResponse>
 ```
 
@@ -2596,9 +2594,9 @@ Configures an Auto Scaling group to send notifications when specified events tak
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 198
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutNotificationConfiguration
 &Version=2011-01-01
@@ -2610,17 +2608,17 @@ Action=PutNotificationConfiguration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 082a78bc-bff9-4894-9108-ac1836eea57b
-content-length: 269
-date: Thu, 03 Dec 2026 15:56:35 GMT
+x-amzn-requestid: c89ad737-f8d3-458c-8509-487a3cd8ec14
+content-length: 304
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
     <Type>Sender</Type>
     <Code>ValidationError</Code>
-    <Message>AutoScalingGroup name not found - example</Message>
+    <Message>Invalid TopicARN: arn:aws:autoscaling:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>082a78bc-bff9-4894-9108-ac1836eea57b</RequestId>
+  <RequestId>c89ad737-f8d3-458c-8509-487a3cd8ec14</RequestId>
 </ErrorResponse>
 ```
 
@@ -2634,9 +2632,9 @@ Creates or updates a scaling policy for an Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutScalingPolicy
 &Version=2011-01-01
@@ -2647,9 +2645,9 @@ Action=PutScalingPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b7997e29-b382-4ed6-885f-9dc297b0ad7c
+x-amzn-requestid: 907b82fb-1694-4b44-a7bb-51c7749b0cfc
 content-length: 251
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2657,7 +2655,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>Group example not found</Message>
   </Error>
-  <RequestId>b7997e29-b382-4ed6-885f-9dc297b0ad7c</RequestId>
+  <RequestId>907b82fb-1694-4b44-a7bb-51c7749b0cfc</RequestId>
 </ErrorResponse>
 ```
 
@@ -2673,9 +2671,9 @@ Creates or updates a scheduled scaling action for an Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 112
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutScheduledUpdateGroupAction
 &Version=2011-01-01
@@ -2686,9 +2684,9 @@ Action=PutScheduledUpdateGroupAction
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a17da9dc-3310-445d-94fa-0d92a5f69f2c
+x-amzn-requestid: e2961968-00e8-4d67-84fd-3b517f694f5f
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2696,7 +2694,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>a17da9dc-3310-445d-94fa-0d92a5f69f2c</RequestId>
+  <RequestId>e2961968-00e8-4d67-84fd-3b517f694f5f</RequestId>
 </ErrorResponse>
 ```
 
@@ -2710,9 +2708,9 @@ Creates or updates a warm pool for the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutWarmPool
 &Version=2011-01-01
@@ -2722,9 +2720,9 @@ Action=PutWarmPool
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 66e9de3c-e7d2-47fe-9dcc-4c518226b56f
+x-amzn-requestid: c5869ebf-6cb6-4b54-80ec-4e814278d7ce
 content-length: 297
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2732,7 +2730,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - No such Auto Scaling group: example</Message>
   </Error>
-  <RequestId>66e9de3c-e7d2-47fe-9dcc-4c518226b56f</RequestId>
+  <RequestId>c5869ebf-6cb6-4b54-80ec-4e814278d7ce</RequestId>
 </ErrorResponse>
 ```
 
@@ -2748,9 +2746,9 @@ Records a heartbeat for the lifecycle action associated with the specified token
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 111
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RecordLifecycleActionHeartbeat
 &Version=2011-01-01
@@ -2761,9 +2759,9 @@ Action=RecordLifecycleActionHeartbeat
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3b6e7910-95d5-44de-9aa1-d403799fd31e
+x-amzn-requestid: 5c0c3905-9f57-40fd-a8da-161147a24a39
 content-length: 297
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2771,7 +2769,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>No Lifecycle Action found because no token or instance ID is provided</Message>
   </Error>
-  <RequestId>3b6e7910-95d5-44de-9aa1-d403799fd31e</RequestId>
+  <RequestId>5c0c3905-9f57-40fd-a8da-161147a24a39</RequestId>
 </ErrorResponse>
 ```
 
@@ -2787,9 +2785,9 @@ Resumes the specified suspended auto scaling processes, or all suspended process
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ResumeProcesses
 &Version=2011-01-01
@@ -2799,9 +2797,9 @@ Action=ResumeProcesses
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 407bc7a8-e908-4ab6-81ba-9ab067a9940b
+x-amzn-requestid: 87eddf5c-b542-4d5d-a5f7-343788be5bbc
 content-length: 284
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2809,7 +2807,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - no such group: example</Message>
   </Error>
-  <RequestId>407bc7a8-e908-4ab6-81ba-9ab067a9940b</RequestId>
+  <RequestId>87eddf5c-b542-4d5d-a5f7-343788be5bbc</RequestId>
 </ErrorResponse>
 ```
 
@@ -2823,9 +2821,9 @@ Cancels an instance refresh that is in progress and rolls back any changes that 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RollbackInstanceRefresh
 &Version=2011-01-01
@@ -2835,9 +2833,9 @@ Action=RollbackInstanceRefresh
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 784f13dd-7d65-45dd-affe-313f6d2fcd8d
+x-amzn-requestid: 96846525-d63c-4304-ac4d-4d78f03a4e5e
 content-length: 308
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2845,7 +2843,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - Auto Scaling group with name example not found</Message>
   </Error>
-  <RequestId>784f13dd-7d65-45dd-affe-313f6d2fcd8d</RequestId>
+  <RequestId>96846525-d63c-4304-ac4d-4d78f03a4e5e</RequestId>
 </ErrorResponse>
 ```
 
@@ -2859,9 +2857,9 @@ Sets the size of the specified Auto Scaling group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetDesiredCapacity
 &Version=2011-01-01
@@ -2872,9 +2870,9 @@ Action=SetDesiredCapacity
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 429c66e6-d880-4e02-ab90-dffe852f56a7
+x-amzn-requestid: 387de318-3951-44b4-bb2a-854156e20491
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2882,7 +2880,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>429c66e6-d880-4e02-ab90-dffe852f56a7</RequestId>
+  <RequestId>387de318-3951-44b4-bb2a-854156e20491</RequestId>
 </ErrorResponse>
 ```
 
@@ -2898,9 +2896,9 @@ Sets the health status of the specified instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetInstanceHealth
 &Version=2011-01-01
@@ -2911,9 +2909,9 @@ Action=SetInstanceHealth
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 845f5c6f-e994-4597-8336-74a2ce25c5c8
+x-amzn-requestid: 258c5fa0-d745-4cfb-9c86-c313f6ac0112
 content-length: 283
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2921,7 +2919,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>Valid instance health states are: [Healthy, Unhealthy].</Message>
   </Error>
-  <RequestId>845f5c6f-e994-4597-8336-74a2ce25c5c8</RequestId>
+  <RequestId>258c5fa0-d745-4cfb-9c86-c313f6ac0112</RequestId>
 </ErrorResponse>
 ```
 
@@ -2935,9 +2933,9 @@ Updates the instance protection settings of the specified instances.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 132
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetInstanceProtection
 &Version=2011-01-01
@@ -2949,9 +2947,9 @@ Action=SetInstanceProtection
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 38900e4b-81ef-49f0-ad4e-4dd225ecf86d
+x-amzn-requestid: 7f26e242-ad85-402f-b847-7fc6713ee5f0
 content-length: 296
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2959,7 +2957,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - AutoScalingGroup example not found</Message>
   </Error>
-  <RequestId>38900e4b-81ef-49f0-ad4e-4dd225ecf86d</RequestId>
+  <RequestId>7f26e242-ad85-402f-b847-7fc6713ee5f0</RequestId>
 </ErrorResponse>
 ```
 
@@ -2973,9 +2971,9 @@ Starts an instance refresh.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StartInstanceRefresh
 &Version=2011-01-01
@@ -2985,9 +2983,9 @@ Action=StartInstanceRefresh
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: dd062116-b7ec-43f5-aca5-fe714afe6fff
+x-amzn-requestid: cf8c9f82-7221-41f5-bc51-d0c7200402a7
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -2995,7 +2993,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>dd062116-b7ec-43f5-aca5-fe714afe6fff</RequestId>
+  <RequestId>cf8c9f82-7221-41f5-bc51-d0c7200402a7</RequestId>
 </ErrorResponse>
 ```
 
@@ -3011,9 +3009,9 @@ Suspends the specified auto scaling processes, or all processes, for the specifi
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SuspendProcesses
 &Version=2011-01-01
@@ -3023,9 +3021,9 @@ Action=SuspendProcesses
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2294392b-e70d-4ffb-8af9-b23f773348e3
+x-amzn-requestid: 76c547f6-a247-4e3f-bd7a-ea167650a114
 content-length: 284
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -3033,7 +3031,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - no such group: example</Message>
   </Error>
-  <RequestId>2294392b-e70d-4ffb-8af9-b23f773348e3</RequestId>
+  <RequestId>76c547f6-a247-4e3f-bd7a-ea167650a114</RequestId>
 </ErrorResponse>
 ```
 
@@ -3047,9 +3045,9 @@ Terminates the specified instance and optionally adjusts the desired group size.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TerminateInstanceInAutoScalingGroup
 &Version=2011-01-01
@@ -3059,9 +3057,9 @@ Action=TerminateInstanceInAutoScalingGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 91046005-f6c7-40d8-8068-31de21941566
+x-amzn-requestid: d63e99bf-bfe9-4ddb-afbf-2fca62c905c1
 content-length: 307
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -3069,7 +3067,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>Valid requests must contain either the InstanceId or the InstanceIds parameter.</Message>
   </Error>
-  <RequestId>91046005-f6c7-40d8-8068-31de21941566</RequestId>
+  <RequestId>d63e99bf-bfe9-4ddb-afbf-2fca62c905c1</RequestId>
 </ErrorResponse>
 ```
 
@@ -3083,9 +3081,9 @@ We strongly recommend that all Auto Scaling groups use launch templates to ensur
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261203T155635Z
+X-Amz-Date: 20261216T095636Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261203/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateAutoScalingGroup
 &Version=2011-01-01
@@ -3095,9 +3093,9 @@ Action=UpdateAutoScalingGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 74e16254-40fb-4405-89b0-41cfb795a19f
+x-amzn-requestid: dcf7a7db-3731-4ab1-ac3f-c3105273f602
 content-length: 266
-date: Thu, 03 Dec 2026 15:56:35 GMT
+date: Wed, 16 Dec 2026 09:56:36 GMT
 
 <ErrorResponse xmlns="http://autoscaling.amazonaws.com/doc/2011-01-01/">
   <Error>
@@ -3105,7 +3103,7 @@ date: Thu, 03 Dec 2026 15:56:35 GMT
     <Code>ValidationError</Code>
     <Message>AutoScalingGroup name not found - null</Message>
   </Error>
-  <RequestId>74e16254-40fb-4405-89b0-41cfb795a19f</RequestId>
+  <RequestId>dcf7a7db-3731-4ab1-ac3f-c3105273f602</RequestId>
 </ErrorResponse>
 ```
 
