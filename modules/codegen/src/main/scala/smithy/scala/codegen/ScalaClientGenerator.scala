@@ -80,7 +80,7 @@ enum Derivation(val struct: String, val union: String, val enumValues: String) d
 
 object Derivation {
 
-  def parse(name: String): Derivation = name.toLowerCase match {
+  def parse(name: String): Derivation = name.toLowerCase(java.util.Locale.ROOT) match {
     case "mirror" => Mirror
     case "hearth" => Hearth
     case other    =>
@@ -785,8 +785,8 @@ private final class Generator(
     // macOS file systems ignore case: keep `Foo.scala` and `FOO.scala` apart.
     val seen = scala.collection.mutable.Map.empty[String, Int]
     sources.map { (n, src) =>
-      val count = seen.getOrElse(n.toLowerCase, 0)
-      seen(n.toLowerCase) = count + 1
+      val count = seen.getOrElse(n.toLowerCase(java.util.Locale.ROOT), 0)
+      seen(n.toLowerCase(java.util.Locale.ROOT)) = count + 1
       val fileName = if (count == 0) n else s"${n}_$count"
       s"$dir/$fileName.scala" -> src
     }.toMap

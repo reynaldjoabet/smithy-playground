@@ -6,6 +6,7 @@ import java.net.http.HttpClient
 import java.net.http.HttpRequest as JRequest
 import java.net.http.HttpResponse as JResponse
 import java.time.Duration
+import java.util.Locale
 
 import scala.jdk.CollectionConverters.*
 
@@ -31,7 +32,7 @@ final class JavaHttpTransport(client: HttpClient, timeout: Duration) extends Htt
       .newBuilder(request.uri)
       .timeout(timeout)
       .method(request.method, JRequest.BodyPublishers.ofByteArray(request.body))
-    for (h <- request.headers.entries if !restricted.contains(h.name.toLowerCase))
+    for (h <- request.headers.entries if !restricted.contains(h.name.toLowerCase(Locale.ROOT)))
       builder.header(h.name, h.value): Unit
     val response =
       try client.send(builder.build(), JResponse.BodyHandlers.ofByteArray())

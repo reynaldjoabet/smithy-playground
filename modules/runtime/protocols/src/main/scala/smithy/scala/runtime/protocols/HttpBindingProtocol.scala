@@ -5,6 +5,7 @@ import java.net.URI
 import java.nio.charset.StandardCharsets.UTF_8
 import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
+import java.util.Locale
 
 import scala.collection.mutable.ArrayBuffer
 
@@ -213,9 +214,11 @@ abstract class HttpBindingProtocol(codec: TreeCodec) extends ClientProtocol {
     )
 
     // @httpPrefixHeaders never override a header a member binds by name.
-    val named = request.headers.map(_._1.toLowerCase).toSet
+    val named = request.headers.map(_._1.toLowerCase(Locale.ROOT)).toSet
     val all   =
-      request.headers ++ request.prefixHeaders.filterNot((n, _) => named.contains(n.toLowerCase))
+      request.headers ++ request.prefixHeaders.filterNot((n, _) =>
+        named.contains(n.toLowerCase(Locale.ROOT))
+      )
     var headers = Headers(all.toVector.map((n, v) => (name = n, value = v)))
 
     // The body: the payload member if there is one, else an object of the body members, if there are any. An unset
@@ -366,21 +369,16 @@ private final class RequestBindings(protocol: HttpBindingProtocol, codec: Codec)
 }
 
 /**
-  * Each member's binding, worked out from its traits once. Keyed by identity: schemas are built
-  * once per shape.
+  * Each member's binding, worked out from its traits once. Schemas are built once per shape and
+  * compare by identity. Reads take no lock: every member of every request looks here.
   */
 private final class BindingCache(of: Schema => Binding) {
 
-  private val cache = new java.util.IdentityHashMap[Schema, Binding]()
+  private val cache = new ConcurrentHashMap[Schema, Binding]()
 
-  def apply(member: Schema): Binding = cache.synchronized {
+  def apply(member: Schema): Binding = {
     val known = cache.get(member)
-    if (known ne null) known
-    else {
-      val b = of(member)
-      cache.put(member, b): Unit
-      b
-    }
+    if (known ne null) known else cache.computeIfAbsent(member, m => of(m))
   }
 
 }

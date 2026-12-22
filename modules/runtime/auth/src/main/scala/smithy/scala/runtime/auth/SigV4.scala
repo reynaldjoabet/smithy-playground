@@ -11,6 +11,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 import java.util.regex.Pattern
 import java.util.HexFormat
+import java.util.Locale
 
 import smithy.scala.runtime.http.*
 import javax.crypto.spec.SecretKeySpec
@@ -64,7 +65,7 @@ object SigV4 {
       credentials.sessionToken.fold(withDate)(t => withDate.withHeader("X-Amz-Security-Token", t))
 
     val headers = (("host" -> hostHeader(request.uri)) +: toSign.headers.entries
-      .map(h => h.name.toLowerCase -> collapseSpaces(h.value.trim))
+      .map(h => h.name.toLowerCase(Locale.ROOT) -> collapseSpaces(h.value.trim))
       .filterNot((k, _) => k == "host" || unsigned.contains(k)))
       .groupMap(_._1)(_._2)
       .toVector

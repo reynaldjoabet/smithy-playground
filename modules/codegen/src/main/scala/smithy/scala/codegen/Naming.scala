@@ -120,13 +120,14 @@ object Naming {
   def lowerCamel(name: String): String = {
     val run = name.takeWhile(c => c.isUpper || c.isDigit).length
     if (run == 0) name
-    else if (run == name.length) name.toLowerCase
-    else if (run == 1) name.substring(0, 1).toLowerCase + name.substring(1)
-    else name.substring(0, run - 1).toLowerCase + name.substring(run - 1)
+    else if (run == name.length) name.toLowerCase(java.util.Locale.ROOT)
+    else if (run == 1) name.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + name.substring(1)
+    else name.substring(0, run - 1).toLowerCase(java.util.Locale.ROOT) + name.substring(run - 1)
   }
 
   def upperCamel(name: String): String =
-    if (name.isEmpty) name else name.substring(0, 1).toUpperCase + name.substring(1)
+    if (name.isEmpty) name
+    else name.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + name.substring(1)
 
   /**
     * A field name for a structure member.

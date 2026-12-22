@@ -3,6 +3,7 @@ package auth
 
 import java.net.URI
 import java.time.Instant
+import java.util.Locale
 
 import smithy.scala.runtime.http.*
 
@@ -74,6 +75,31 @@ class SigV4Spec extends munit.FunSuite {
     assertEquals(signWith("  value1   value2\t\tvalue3  "), plain)
     assertEquals(signWith("value1 \n value2 value3"), plain)
     assertNotEquals(signWith("value1value2 value3"), plain)
+  }
+
+  test("header names are lower-cased the same way in every locale") {
+    def signed = SigV4
+      .sign(
+        HttpRequest(
+          "GET",
+          URI.create("https://example.amazonaws.com/"),
+          Headers("If-Match" -> "v"),
+          Array.emptyByteArray
+        ),
+        creds,
+        "us-east-1",
+        "service",
+        now
+      )
+      .headers
+      .get("Authorization")
+    val expected = signed
+    val before   = Locale.getDefault
+    // In Turkish, `I` lower-cases to a dotless i.
+    Locale.setDefault(Locale.forLanguageTag("tr-TR"))
+    try assertEquals(signed, expected)
+    finally Locale.setDefault(before)
+    assert(expected.exists(_.contains("SignedHeaders=host;if-match;x-amz-date")), s"$expected")
   }
 
   test("session token is added and signed") {
