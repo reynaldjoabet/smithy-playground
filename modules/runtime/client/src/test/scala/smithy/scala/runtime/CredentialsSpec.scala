@@ -329,6 +329,66 @@ class CredentialsSpec extends munit.FunSuite {
     ): Unit
   }
 
+  test("credential_process: the timeout holds while the output stays open, and kills what the command started") {
+    val marker = tempDir().resolve("finished")
+    val start  = System.nanoTime()
+    val e      = intercept[CredentialsException](
+      // Two commands, so the shell can't replace itself with sleep: sleep is its child.
+      CredentialsProvider.credentialProcess(
+        s"sleep 4; touch '$marker'",
+        timeout = Duration.ofMillis(300)
+      )
+    )
+    val took = Duration.ofNanos(System.nanoTime() - start)
+    assert(e.getMessage.contains("timed out after PT0.3S"), e.getMessage)
+    assert(took.compareTo(Duration.ofSeconds(3)) < 0, s"took $took")
+    Thread.sleep(4500 - took.toMillis)
+    assert(!Files.exists(marker), "the command went on after the timeout")
+  }
+
+  test("credential_process: a background child holding the output open can't outlast the timeout") {
+    val start = System.nanoTime()
+    val e     = intercept[CredentialsException](
+      CredentialsProvider.credentialProcess("sleep 4 &", timeout = Duration.ofMillis(300))
+    )
+    val took = Duration.ofNanos(System.nanoTime() - start)
+    assert(e.getMessage.contains("timed out"), e.getMessage)
+    assert(took.compareTo(Duration.ofSeconds(3)) < 0, s"took $took")
+  }
+
+  test("a malformed expiration is a CredentialsException that names its source") {
+    val e = intercept[CredentialsException](
+      CredentialsProvider.credentialProcess(
+        """echo '{"Version":1,"AccessKeyId":"AK","SecretAccessKey":"SK","Expiration":"soon"}'"""
+      )
+    )
+    assertEquals(
+      e.getMessage,
+      "profile [credential_process] credential_process: invalid expiration 'soon'"
+    )
+  }
+
+  test("STS target: an empty variable counts as unset, so the next one is used") {
+    withStub(_ => 200 -> stsResponse("AssumeRole", "ASIAROLE")) { sts =>
+      val dir = tempDir()
+      write(dir, ".aws/credentials", "[base]\naws_access_key_id = AK\naws_secret_access_key = SK\n")
+      write(
+        dir,
+        ".aws/config",
+        "[profile app]\nrole_arn = arn:aws:iam::1:role/app\nsource_profile = base\n"
+      )
+      val env = isolated(
+        dir,
+        "AWS_ENDPOINT_URL_STS" -> "",
+        "AWS_ENDPOINT_URL"     -> sts.url,
+        "AWS_REGION"           -> "",
+        "AWS_DEFAULT_REGION"   -> "eu-west-1"
+      )
+      CredentialsProvider.profile(Some("app"), env = env, transport = transport).resolve(): Unit
+      assert(sts.requests.head.headers("authorization").contains("/eu-west-1/sts/"))
+    }
+  }
+
   test("profile: the role's credentials are kept, so STS is called once for many calls") {
     withStub(_ => 200 -> stsResponse("AssumeRole", "ASIAROLE")) { sts =>
       val dir = tempDir()

@@ -8,7 +8,7 @@ import smithy.scala.runtime.auth.*
 import smithy.scala.runtime.http.*
 
 final case class ClientConfig(
-    region: String = sys.env.getOrElse("AWS_REGION", "us-east-1"),
+    region: String = sys.env.get("AWS_REGION").filter(_.nonEmpty).getOrElse("us-east-1"),
     endpoint: Option[URI] = None,
     credentials: CredentialsProvider = CredentialsProvider.Default,
     transport: HttpTransport = JavaHttpTransport.default,

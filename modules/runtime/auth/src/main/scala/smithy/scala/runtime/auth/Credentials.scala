@@ -9,10 +9,15 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.security.MessageDigest
+import java.time.format.DateTimeParseException
 import java.time.Duration
 import java.time.Instant
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 import java.util.HexFormat
+import java.util.Locale
 
 import scala.util.control.NoStackTrace
 
@@ -602,7 +607,7 @@ object CredentialsProvider {
         "accessToken",
         throw new CredentialsException(s"$cacheFile has no accessToken")
       )
-      if (cached.get("expiresAt").exists(e => !clock().isBefore(Instant.parse(e))))
+      if (cached.get("expiresAt").exists(e => !clock().isBefore(instant(e, cacheFile.toString))))
         throw new CredentialsException(
           s"profile [$name]: the SSO token has expired; run `aws sso login --profile $name`"
         )
@@ -627,7 +632,7 @@ object CredentialsProvider {
         c.getOrElse("accessKeyId", throw new CredentialsException("sso: no accessKeyId")),
         c.getOrElse("secretAccessKey", throw new CredentialsException("sso: no secretAccessKey")),
         c.get("sessionToken"),
-        c.get("expiration").map(ms => Instant.ofEpochMilli(ms.toLong))
+        c.get("expiration").map(epochMillis(_, "sso"))
       )
     }
 
@@ -639,7 +644,8 @@ object CredentialsProvider {
 
   /**
     * Runs `command` through the shell and reads the JSON it prints: `Version` 1, `AccessKeyId`,
-    * `SecretAccessKey`, and optional `SessionToken` and `Expiration`.
+    * `SecretAccessKey`, and optional `SessionToken` and `Expiration`. The command, and anything it
+    * started, is killed when it hasn't finished within `timeout`.
     */
   def credentialProcess(
       command: String,
@@ -647,25 +653,53 @@ object CredentialsProvider {
       timeout: Duration = Duration.ofMinutes(1)
   ): Credentials = {
     val shell =
-      if (sys.props("os.name").toLowerCase.contains("win")) List("cmd.exe", "/C", command)
+      if (sys.props("os.name").toLowerCase(Locale.ROOT).contains("win"))
+        List("cmd.exe", "/C", command)
       else List("sh", "-c", command)
-    val proc = new ProcessBuilder(shell*).redirectInput(ProcessBuilder.Redirect.INHERIT).start()
-    // Read both streams before waiting, so a chatty process can't fill a pipe and block.
-    val stderr = java.util.concurrent.CompletableFuture.supplyAsync(() =>
-      new String(proc.getErrorStream.readAllBytes(), UTF_8)
+    val proc     = new ProcessBuilder(shell*).redirectInput(ProcessBuilder.Redirect.INHERIT).start()
+    val deadline = System.nanoTime() + timeout.toNanos
+
+    def remaining: Long     = math.max(0L, deadline - System.nanoTime())
+    def timedOut(): Nothing = throw new CredentialsException(
+      s"profile [$profileName]: credential_process timed out after $timeout"
     )
-    val stdout = proc.getInputStream.readAllBytes()
-    if (!proc.waitFor(timeout.toMillis, TimeUnit.MILLISECONDS)) {
-      proc.destroyForcibly(): Unit
-      throw new CredentialsException(
-        s"profile [$profileName]: credential_process timed out after $timeout"
+
+    // Both streams are read on their own threads while this one waits: a chatty process can't fill a
+    // pipe and block, and one that keeps its output open can't outlast the timeout.
+    def read(stream: java.io.InputStream): CompletableFuture[Array[Byte]] =
+      CompletableFuture.supplyAsync(
+        () => stream.readAllBytes(),
+        r => {
+          val t = new Thread(r, "smithy-credential-process")
+          t.setDaemon(true)
+          t.start()
+        }
       )
-    }
+    def output(bytes: CompletableFuture[Array[Byte]]): Array[Byte] =
+      try bytes.get(remaining, TimeUnit.NANOSECONDS)
+      catch {
+        case _: TimeoutException   => timedOut()
+        case e: ExecutionException =>
+          throw new CredentialsException(
+            s"profile [$profileName]: cannot read credential_process's output: ${e.getCause}",
+            e.getCause
+          )
+      }
+
+    val stdout = read(proc.getInputStream)
+    val stderr = read(proc.getErrorStream)
+    try if (!proc.waitFor(remaining, TimeUnit.NANOSECONDS)) timedOut()
+    finally
+      if (proc.isAlive) {
+        // The shell's children too: they hold the same pipes.
+        proc.descendants().forEach(p => p.destroyForcibly(): Unit)
+        proc.destroyForcibly(): Unit
+      }
     if (proc.exitValue() != 0)
       throw new CredentialsException(
-        s"profile [$profileName]: credential_process exited with ${proc.exitValue()}: ${stderr.join().trim}"
+        s"profile [$profileName]: credential_process exited with ${proc.exitValue()}: ${new String(output(stderr), UTF_8).trim}"
       )
-    val fields = Json.flat(stdout)
+    val fields = Json.flat(output(stdout))
     if (!fields.get("Version").contains("1"))
       throw new CredentialsException(
         s"profile [$profileName]: credential_process printed Version ${fields.getOrElse("Version", "(none)")}, not 1"
@@ -696,8 +730,28 @@ object CredentialsProvider {
         throw new CredentialsException(s"$source: the response has no SecretAccessKey")
       ),
       f.get(token),
-      f.get("Expiration").map(Instant.parse)
+      f.get("Expiration").map(instant(_, source))
     )
+
+  /**
+    * An ISO-8601 time from a credential document.
+    */
+  private def instant(text: String, source: String): Instant =
+    try Instant.parse(text)
+    catch {
+      case e: DateTimeParseException =>
+        throw new CredentialsException(s"$source: invalid expiration '$text'", e)
+    }
+
+  /**
+    * A time in milliseconds since the epoch, as IAM Identity Center sends it.
+    */
+  private def epochMillis(text: String, source: String): Instant =
+    try Instant.ofEpochMilli(text.toLong)
+    catch {
+      case e: NumberFormatException =>
+        throw new CredentialsException(s"$source: invalid expiration '$text'", e)
+    }
 
   private def sendOrFail(
       transport: HttpTransport,
@@ -734,14 +788,14 @@ object CredentialsProvider {
       def apply(env: Map[String, String], profileRegion: Option[String]): Target = {
         val region = env
           .get("AWS_REGION")
-          .orElse(env.get("AWS_DEFAULT_REGION"))
           .filter(_.nonEmpty)
+          .orElse(env.get("AWS_DEFAULT_REGION").filter(_.nonEmpty))
           .orElse(profileRegion)
           .getOrElse("us-east-1")
         val endpoint = env
           .get("AWS_ENDPOINT_URL_STS")
-          .orElse(env.get("AWS_ENDPOINT_URL"))
           .filter(_.nonEmpty)
+          .orElse(env.get("AWS_ENDPOINT_URL").filter(_.nonEmpty))
           .getOrElse(s"https://sts.$region.amazonaws.com")
         Target(region, URI.create(endpoint.stripSuffix("/") + "/"))
       }
@@ -845,7 +899,7 @@ object CredentialsProvider {
         text("AccessKeyId"),
         text("SecretAccessKey"),
         Some(text("SessionToken")),
-        Some(Instant.parse(text("Expiration")))
+        Some(instant(text("Expiration"), s"sts $action"))
       )
     }
 
