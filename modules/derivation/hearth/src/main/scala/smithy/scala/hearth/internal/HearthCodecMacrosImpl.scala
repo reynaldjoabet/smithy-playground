@@ -1,6 +1,10 @@
 package smithy.scala.hearth
 package internal
 
+import java.util.concurrent.TimeUnit
+
+import scala.concurrent.duration.FiniteDuration
+
 import smithy.scala.runtime.*
 import hearth.fp.effect.*
 import hearth.fp.instances.*
@@ -29,7 +33,7 @@ import hearth.MacroCommons
   * It is the alternative to the runtime's own `Mirror`-based `ShapeCodec.struct` /
   * `ShapeCodec.union`; the generator picks one with its `derivation` setting.
   */
-private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions =>
+private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommons & StdExtensions =>
 
   // ------------------------------------------------------------------------------------------------ errors
 
@@ -108,12 +112,15 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
     val Members: Type[IndexedSeq[Schema]]              = Type.of[IndexedSeq[Schema]]
     val Unit: Type[Unit]                               = Type.of[Unit]
     val Boolean: Type[Boolean]                         = Type.of[Boolean]
+    val Int: Type[Int]                                 = Type.of[Int]
     val String: Type[String]                           = Type.of[String]
     val Codec: Type.Ctor1[ShapeCodec]                  = Type.Ctor1.of[ShapeCodec]
     val SchemaCodec: Type.Ctor1[SchemaCodec]           = Type.Ctor1.of[SchemaCodec]
     val SimpleCodec: Type.Ctor1[SimpleCodec]           = Type.Ctor1.of[SimpleCodec]
     val Option: Type.Ctor1[Option]                     = Type.Ctor1.of[Option]
     val List: Type.Ctor1[List]                         = Type.Ctor1.of[List]
+    val AnyArray: Type[Array[Any]]                     = Type.of[Array[Any]]
+    val BooleanArray: Type[Array[Boolean]]             = Type.of[Array[Boolean]]
     val LogDerivation: Type[HearthCodec.LogDerivation] = Type.of[HearthCodec.LogDerivation]
 
   }
@@ -171,16 +178,16 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
             import child.Underlying as C
             Expr.singletonOf[C].map(_.upcast[E])
           }
-          MIO.pure(singletons.foldRight(Expr.quote(List.empty[E])) { (head, tail) =>
-            Expr.quote(Expr.splice(head) :: Expr.splice(tail))
-          })
+          MIO.pure(listOf(singletons))
       }
     }
   }
 
   private def run[A: Type, Out: Type](macroName: String)(derive: => MIO[Expr[Out]]): Expr[Out] = {
-    val log = shouldLogDerivation
-    Log
+    implicit val LogT: Type[HearthCodec.LogDerivation] = Types.LogDerivation
+    val imported                                       = Expr.summonImplicit[HearthCodec.LogDerivation].toOption
+    val log                                            = imported.isDefined || logConfigured
+    val derived                                        = Log
       .namedScope(
         s"$macroName[${Type.prettyPrint[A]}] at ${Environment.currentPosition.prettyPrint}"
       )(derive)
@@ -188,8 +195,7 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
         macroName,
         infoRendering = if (log) RenderFrom(Log.Level.Info) else DontRender,
         errorRendering = if (log) RenderFrom(Log.Level.Info) else DontRender,
-        timeout = scala.concurrent.duration
-          .FiniteDuration(timeoutSeconds.toLong, java.util.concurrent.TimeUnit.SECONDS)
+        timeout = timeout
       ) { (logs, errors) =>
         val rendered = errors.toVector.map(_.getMessage).distinct.mkString("\n")
         val hint     = "See how it was derived with: import smithy.scala.hearth.debug.logDerivation, " +
@@ -198,6 +204,13 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
           s"$macroName failed for ${Type.plainPrint[A]}:\n$rendered\nDerivation log:\n$logs\n$hint"
         else s"$macroName failed for ${Type.plainPrint[A]}:\n$rendered\n$hint"
       }
+    // The generated code mentions the marker, or -Wunused reports the import that only the macro reads.
+    imported.fold(derived) { marker =>
+      Expr.quote {
+        val _ = Expr.splice(marker)
+        Expr.splice(derived)
+      }
+    }
   }
 
   /**
@@ -216,26 +229,29 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
     * for every expansion, or `logDerivation=File.scala:12` (or `File.scala:12:5`) for the one
     * expansion at that position.
     */
-  private def shouldLogDerivation: Boolean = {
-    implicit val LogT: Type[HearthCodec.LogDerivation] = Types.LogDerivation
-    def imported                                       = Expr.summonImplicit[HearthCodec.LogDerivation].isDefined
-    def configured                                     = setting("logDerivation").exists { value =>
-      value.asBoolean.getOrElse(value.asString.exists(Environment.isExpandedAt))
-    }
-    imported || configured
+  private def logConfigured: Boolean = setting("logDerivation").exists { value =>
+    value.asBoolean.getOrElse(value.asString.exists(Environment.isExpandedAt))
   }
 
   /**
-    * `timeout=<seconds>`: how long one expansion may take. Big services on a loaded CI machine need
-    * more than 30 s.
+    * `timeout=<seconds>`, or a duration such as `90s` or `2 minutes`: how long one expansion may
+    * take. Big services on a loaded CI machine need more than 30 s.
     */
-  private def timeoutSeconds: Int = setting("timeout") match {
-    case None        => 30
-    case Some(value) =>
-      value.asInt.orElse(value.asString.flatMap(_.toIntOption)).filter(_ > 0).getOrElse {
-        Environment.reportWarn(s"smithy.scala.hearth.timeout: expected a positive number of seconds, got $value; using 30")
-        30
-      }
+  private def timeout: FiniteDuration = {
+    def seconds(n: Int) = FiniteDuration(n.toLong, TimeUnit.SECONDS)
+    setting("timeout").fold(seconds(30)) { value =>
+      value.asInt
+        .orElse(value.asString.flatMap(_.toIntOption))
+        .map(seconds)
+        .orElse(value.asFiniteDuration)
+        .filter(_.toNanos > 0)
+        .getOrElse {
+          Environment.reportWarn(
+            s"smithy.scala.hearth.timeout: expected a positive number of seconds or a duration such as 90s, got $value; using 30s"
+          )
+          seconds(30)
+        }
+    }
   }
 
   private var extensionsLoaded = false
@@ -297,7 +313,9 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
       val codec  = Type.plainPrint[ShapeCodec[B]]
       def why    = result.reason.getOrElse("the compiler gave no reason")
       if (result.isEmpty && result.isCandidateMacroFailure)
-        MIO.fail(DerivationError.ProvidedCodecFailed(codec, why))
+        MIO.fail(
+          DerivationError.ProvidedCodecFailed(codec, result.candidateMacroFailure.getOrElse(why))
+        )
       else
         result.fold(
           instance =>
@@ -637,18 +655,22 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
       r: Expr[ShapeReader],
       s: Expr[Schema]
   ): Either[String, Expr[B]] = {
-    implicit val ListB: Type[List[B]] = Types.List[B]
+    implicit val StringT: Type[String] = Types.String
     javaEnumConstants[B].map { constants =>
-      val all = constants.foldRight(Expr.quote(List.empty[B])) { case ((_, constant), tail) =>
-        Expr.quote(Expr.splice(constant) :: Expr.splice(tail))
-      }
-      Expr.quote(
-        smithy.scala.hearth.HearthCodec.javaEnumConstant(
-          Expr.splice(all),
-          Expr.splice(r).readString(Expr.splice(s)),
-          Expr.splice(s)
+      val known = Expr(constants.map(_._1).mkString(", "))
+      Expr.quote {
+        val name = Expr.splice(r).readString(Expr.splice(s))
+        Expr.splice(
+          matchOnLiteral[String, B](
+            Expr.quote(name),
+            constants.map { case (constant, value) => Expr(constant) -> value },
+            Expr.quote(
+              smithy.scala.hearth.HearthCodec
+                .unknownEnumConstant(name, Expr.splice(known), Expr.splice(s))
+            )
+          )
         )
-      )
+      }
     }
   }
 
@@ -988,11 +1010,7 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
             Right(Expr.quote {
               Expr.splice(w).writeStruct(Expr.splice(s)) { sw =>
                 val ms = Expr.splice(s).members
-                Expr.splice(statements.foldLeft(Expr.quote(())) { (acc, statement) =>
-                  Expr.quote {
-                    Expr.splice(acc); Expr.splice(statement(Expr.quote(sw), Expr.quote(ms)))
-                  }
-                })
+                Expr.splice(inOrder(statements.map(_(Expr.quote(sw), Expr.quote(ms)))))
               }
             })
           }
@@ -1034,6 +1052,19 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
       case _ =>
         writer[F](shared).map(write => (sw, ms) => write(sw, member(ms), value))
     }
+  }
+
+  /**
+    * Runs the code of the member being read, by its index; an unknown index does nothing.
+    */
+  private def matchOnMember(member: Expr[Schema], code: List[(Int, Expr[Unit])]): Expr[Unit] = {
+    implicit val UnitT: Type[Unit] = Types.Unit
+    implicit val IntT: Type[Int]   = Types.Int
+    matchOnLiteral[Int, Unit](
+      Expr.quote(Expr.splice(member).memberIndex),
+      code.map { case (index, assign) => Expr(index) -> assign },
+      Expr.quote(())
+    )
   }
 
   /**
@@ -1083,31 +1114,80 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
             }
           }
           .flatMap { fields =>
-            // var value_i: F_i; var seen_i = false, then one readStruct that assigns them, then the constructor call
-            // with `if (seen_i) value_i else <missing>` for each field.
-            def slot[F](f: FieldRead[F]): ValDefs[FieldSlot] = {
+            // Somewhere to keep each value until all are read, then one readStruct that fills them, then the
+            // constructor call with `if (seen_i) value_i else <missing>` for each field.
+            def slotOf[F](
+                f: FieldRead[F],
+                value: Expr[F],
+                seen: Expr[Boolean],
+                set: Expr[F] => Expr[Unit]
+            ): FieldSlot = {
+              implicit val FieldT: Type[F] = f.tpe
+              val member                   = Expr.quote(Expr.splice(s).members(Expr.splice(Expr(f.index))))
+              FieldSlot(
+                f.param.name,
+                (m, mr) => set(f.read(mr, m)),
+                Expr
+                  .quote(
+                    if (Expr.splice(seen)) Expr.splice(value) else Expr.splice(f.missing(member))
+                  )
+                  .as_??
+              )
+            }
+            // var value_i: F_i; var seen_i = false
+            def inVars[F](f: FieldRead[F]): ValDefs[FieldSlot] = {
               implicit val FieldT: Type[F] = f.tpe
               ValDefs.directStyle.scoped { runSafe =>
                 val (value, setValue) =
                   runSafe(ValDefs.createVar[F](Expr.quote(null.asInstanceOf[F])))
                 val (seen, setSeen) = runSafe(ValDefs.createVar[Boolean](Expr.quote(false)))
-                val member          = Expr.quote(Expr.splice(s).members(Expr.splice(Expr(f.index))))
-                FieldSlot(
-                  f.param.name,
-                  (m, mr) =>
+                slotOf[F](
+                  f,
+                  value,
+                  seen,
+                  read =>
                     Expr.quote {
-                      Expr.splice(setValue(f.read(mr, m))); Expr.splice(setSeen(Expr.quote(true)))
-                    },
-                  Expr
-                    .quote(
-                      if (Expr.splice(seen)) Expr.splice(value) else Expr.splice(f.missing(member))
-                    )
-                    .as_??
+                      Expr.splice(setValue(read)); Expr.splice(setSeen(Expr.quote(true)))
+                    }
                 )
               }
             }
+            // values(i) and seen(i). The callback captures every var, two for each field, and a JVM method takes at
+            // most 255 parameters: a wide structure can't use them.
+            def inArrays: ValDefs[List[FieldSlot]] = {
+              implicit val ValuesT: Type[Array[Any]]   = Types.AnyArray
+              implicit val SeenT: Type[Array[Boolean]] = Types.BooleanArray
+              val size                                 = Expr(fields.size)
+              ValDefs.directStyle.scoped { runSafe =>
+                val values =
+                  runSafe(
+                    ValDefs.createVal[Array[Any]](Expr.quote(new Array[Any](Expr.splice(size))))
+                  )
+                val seen = runSafe(
+                  ValDefs
+                    .createVal[Array[Boolean]](Expr.quote(new Array[Boolean](Expr.splice(size))))
+                )
+                def slot[F](f: FieldRead[F]): FieldSlot = {
+                  implicit val FieldT: Type[F] = f.tpe
+                  val index                    = Expr(f.index)
+                  slotOf[F](
+                    f,
+                    Expr.quote(Expr.splice(values).apply(Expr.splice(index)).asInstanceOf[F]),
+                    Expr.quote(Expr.splice(seen).apply(Expr.splice(index))),
+                    read =>
+                      Expr.quote {
+                        Expr.splice(values).update(Expr.splice(index), Expr.splice(read))
+                        Expr.splice(seen).update(Expr.splice(index), true)
+                      }
+                  )
+                }
+                fields.map(f => slot(f))
+              }
+            }
+            val allSlots =
+              if (fields.size <= ChunkSize) fields.traverse(f => inVars(f)) else inArrays
             MIO.scoped { runSafe =>
-              Right(fields.traverse(f => slot(f)).use { slots =>
+              Right(allSlots.use { slots =>
                 val byName    = slots.map(slot => slot.name -> slot).toMap
                 val construct =
                   runSafe(caseClass.parConstruct[MIO](param => MIO.pure(byName(param.name).arg)))
@@ -1115,13 +1195,12 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
                       runSafe(MIO.fail(DerivationError.NotConstructible(Type.plainPrint[B])))
                     )
                 def assignments(m: Expr[Schema], mr: Expr[ShapeReader]): Expr[Unit] =
-                  slots.zipWithIndex.foldRight(Expr.quote(())) { case ((slot, index), orElse) =>
-                    Expr.quote {
-                      if (Expr.splice(m).memberIndex == Expr.splice(Expr(index)))
-                        Expr.splice(slot.assign(m, mr))
-                      else Expr.splice(orElse)
+                  matchOnMember(
+                    m,
+                    slots.zipWithIndex.map { case (slot, index) =>
+                      index -> slot.assign(m, mr)
                     }
-                  }
+                  )
                 Expr.quote {
                   Expr.splice(r).readStruct(Expr.splice(s)) { (m, mr) =>
                     if (!mr.isNull) Expr.splice(assignments(Expr.quote(m), Expr.quote(mr)))
@@ -1332,14 +1411,15 @@ private[hearth] trait HearthCodecMacrosImpl { this: MacroCommons & StdExtensions
                   }
                   .use { case (result, setResult, seen, setSeen, name, setName) =>
                     def assignments(m: Expr[Schema], mr: Expr[ShapeReader]): Expr[Unit] =
-                      builders.foldRight(Expr.quote(())) { case ((index, build), orElse) =>
-                        Expr.quote {
-                          if (Expr.splice(m).memberIndex == Expr.splice(Expr(index))) {
+                      matchOnMember(
+                        m,
+                        builders.map { case (index, build) =>
+                          index -> Expr.quote {
                             Expr.splice(setResult(runSafe(build(mr, m))))
                             Expr.splice(setSeen(Expr.quote(true)))
-                          } else Expr.splice(orElse)
+                          }
                         }
-                      }
+                      )
                     Expr.quote {
                       Expr
                         .splice(r)

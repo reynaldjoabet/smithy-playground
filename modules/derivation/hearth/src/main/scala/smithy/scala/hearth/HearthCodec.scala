@@ -56,14 +56,12 @@ object HearthCodec {
     throw new SerializationException(s"Invalid value for ${member.id}: $message")
 
   /**
-    * A Java enum constant by name, among `constants` (all of the enum's, from the derivation).
+    * A name that isn't one of a Java enum's constants; `known` lists them.
     */
-  def javaEnumConstant[E](constants: List[E], name: String, member: Schema): E =
-    constants.find(_.asInstanceOf[java.lang.Enum[?]].name == name).getOrElse {
-      throw new SerializationException(
-        s"Invalid value for ${member.id}: $name is not one of ${constants.map(_.asInstanceOf[java.lang.Enum[?]].name).mkString(", ")}"
-      )
-    }
+  def unknownEnumConstant(name: String, known: String, member: Schema): Nothing =
+    throw new SerializationException(
+      s"Invalid value for ${member.id}: $name is not one of $known"
+    )
 
   def unknownUnionMember(union: Schema): Nothing =
     throw new SerializationException(s"Cannot serialize an unknown member of ${union.id}")

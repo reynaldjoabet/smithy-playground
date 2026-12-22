@@ -32,7 +32,7 @@ val zioBlocksVersion = "0.0.56"
 
 // Kindlings (https://github.com/kubuszok/kindlings): type class derivations built on Hearth. Its Iron and cats
 // integrations are on hearth's test classpath.
-val kindlingsVersion = "0.4.1"
+val kindlingsVersion = "0.4.2"
 
 // The root holds the examples: generated clients (regenerate with scripts/generate-scala-clients.sh) whose codecs are
 // derived with Hearth (the generator's default), and tests that run them against a local HTTP server. Mirror-derived
@@ -165,7 +165,7 @@ lazy val client = module("client", "modules/runtime/client", "client")
 
 // The codec derivation generated code uses by default, built on Hearth (https://github.com/kubuszok/hearth).
 // The runtime's own Mirror derivation stays available with the generator's --derivation=mirror.
-val hearthVersion = "0.4.6"
+val hearthVersion = "0.4.7"
 
 lazy val hearth = module("hearth", "modules/derivation/hearth", "hearth")
   .dependsOn(runtimeCore, codecJson % Test)
