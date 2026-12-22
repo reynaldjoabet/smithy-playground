@@ -1,6 +1,9 @@
 package smithy.scala.runtime
 package auth
 
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.io.InputStream
 import java.net.InetAddress
 import java.net.URI
 import java.net.URLEncoder
@@ -12,13 +15,11 @@ import java.security.MessageDigest
 import java.time.format.DateTimeParseException
 import java.time.Duration
 import java.time.Instant
-import java.util.concurrent.CompletableFuture
-import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.TimeoutException
 import java.util.HexFormat
 import java.util.Locale
 
+import scala.annotation.tailrec
 import scala.util.control.NoStackTrace
 
 import smithy.scala.runtime.http.*
@@ -643,9 +644,15 @@ object CredentialsProvider {
   // ---------------------------------------------------------------------------------------------
 
   /**
+    * How often a running command's output is taken. Its exit is noticed at once.
+    */
+  private val PollInterval = Duration.ofMillis(10)
+
+  /**
     * Runs `command` through the shell and reads the JSON it prints: `Version` 1, `AccessKeyId`,
     * `SecretAccessKey`, and optional `SessionToken` and `Expiration`. The command, and anything it
-    * started, is killed when it hasn't finished within `timeout`.
+    * started, is killed when it hasn't finished within `timeout`. A background process it leaves
+    * behind when it exits is neither waited for nor killed.
     */
   def credentialProcess(
       command: String,
@@ -659,47 +666,47 @@ object CredentialsProvider {
     val proc     = new ProcessBuilder(shell*).redirectInput(ProcessBuilder.Redirect.INHERIT).start()
     val deadline = System.nanoTime() + timeout.toNanos
 
-    def remaining: Long     = math.max(0L, deadline - System.nanoTime())
-    def timedOut(): Nothing = throw new CredentialsException(
-      s"profile [$profileName]: credential_process timed out after $timeout"
-    )
+    val stdout = new ByteArrayOutputStream()
+    val stderr = new ByteArrayOutputStream()
 
-    // Both streams are read on their own threads while this one waits: a chatty process can't fill a
-    // pipe and block, and one that keeps its output open can't outlast the timeout.
-    def read(stream: java.io.InputStream): CompletableFuture[Array[Byte]] =
-      CompletableFuture.supplyAsync(
-        () => stream.readAllBytes(),
-        r => {
-          val t = new Thread(r, "smithy-credential-process")
-          t.setDaemon(true)
-          t.start()
-        }
-      )
-    def output(bytes: CompletableFuture[Array[Byte]]): Array[Byte] =
-      try bytes.get(remaining, TimeUnit.NANOSECONDS)
-      catch {
-        case _: TimeoutException   => timedOut()
-        case e: ExecutionException =>
+    // Takes what is there and never waits for more. A read that waits for the end of the output would also wait for
+    // a background process the command left behind, which holds the same pipe.
+    def take(from: InputStream, to: ByteArrayOutputStream): Unit =
+      to.write(from.readNBytes(from.available()))
+
+    // Taking the output while waiting keeps a chatty process from filling a pipe and blocking.
+    @tailrec
+    def finish(): Unit = {
+      val left   = math.max(0L, deadline - System.nanoTime())
+      val exited = proc.waitFor(math.min(left, PollInterval.toNanos), TimeUnit.NANOSECONDS)
+      take(proc.getInputStream, stdout)
+      take(proc.getErrorStream, stderr)
+      if (!exited) {
+        if (left == 0L)
           throw new CredentialsException(
-            s"profile [$profileName]: cannot read credential_process's output: ${e.getCause}",
-            e.getCause
+            s"profile [$profileName]: credential_process timed out after $timeout"
           )
+        finish()
       }
+    }
 
-    val stdout = read(proc.getInputStream)
-    val stderr = read(proc.getErrorStream)
-    try if (!proc.waitFor(remaining, TimeUnit.NANOSECONDS)) timedOut()
-    finally
+    try finish()
+    catch {
+      case e: IOException =>
+        throw new CredentialsException(
+          s"profile [$profileName]: cannot read credential_process's output: $e",
+          e
+        )
+    } finally
       if (proc.isAlive) {
-        // The shell's children too: they hold the same pipes.
         proc.descendants().forEach(p => p.destroyForcibly(): Unit)
         proc.destroyForcibly(): Unit
       }
     if (proc.exitValue() != 0)
       throw new CredentialsException(
-        s"profile [$profileName]: credential_process exited with ${proc.exitValue()}: ${new String(output(stderr), UTF_8).trim}"
+        s"profile [$profileName]: credential_process exited with ${proc.exitValue()}: ${stderr.toString(UTF_8).trim}"
       )
-    val fields = Json.flat(output(stdout))
+    val fields = Json.flat(stdout.toByteArray)
     if (!fields.get("Version").contains("1"))
       throw new CredentialsException(
         s"profile [$profileName]: credential_process printed Version ${fields.getOrElse("Version", "(none)")}, not 1"

@@ -346,14 +346,26 @@ class CredentialsSpec extends munit.FunSuite {
     assert(!Files.exists(marker), "the command went on after the timeout")
   }
 
-  test("credential_process: a background child holding the output open can't outlast the timeout") {
+  test("credential_process: a background child holding the output open is not waited for") {
+    // Many times: whether a read that waits for the end of the output returns here is a race.
     val start = System.nanoTime()
-    val e     = intercept[CredentialsException](
-      CredentialsProvider.credentialProcess("sleep 4 &", timeout = Duration.ofMillis(300))
-    )
+    for (_ <- 1 to 20)
+      assertEquals(
+        CredentialsProvider.credentialProcess(
+          """sleep 5 & echo '{"Version":1,"AccessKeyId":"AK","SecretAccessKey":"SK"}'"""
+        ),
+        Credentials("AK", "SK")
+      )
     val took = Duration.ofNanos(System.nanoTime() - start)
-    assert(e.getMessage.contains("timed out"), e.getMessage)
-    assert(took.compareTo(Duration.ofSeconds(3)) < 0, s"took $took")
+    assert(took.compareTo(Duration.ofSeconds(5)) < 0, s"took $took")
+  }
+
+  test("credential_process: output larger than a pipe holds, on both streams, is read whole") {
+    val filler = "head -c 300000 /dev/zero | tr '\\0' x"
+    val c      = CredentialsProvider.credentialProcess(
+      s"""$filler >&2; printf '{"Version":1,"AccessKeyId":"AK","SecretAccessKey":"'; $filler; printf '"}'"""
+    )
+    assertEquals(c.secretAccessKey, "x" * 300000)
   }
 
   test("a malformed expiration is a CredentialsException that names its source") {
