@@ -44,7 +44,7 @@ final case class RetryStrategy(
 
 object RetryStrategy {
 
-  val RetryableStatus: Set[Int] = Set(500, 502, 503, 504)
+  val RetryableStatus: Set[Int] = Set(429, 500, 502, 503, 504)
 
   val ThrottlingCodes: Set[String] = Set(
     "Throttling",
