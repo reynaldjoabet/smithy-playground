@@ -330,20 +330,23 @@ class CredentialsSpec extends munit.FunSuite {
   }
 
   test("credential_process: the timeout holds while the output stays open, and kills what the command started") {
-    val marker = tempDir().resolve("finished")
-    val start  = System.nanoTime()
-    val e      = intercept[CredentialsException](
-      // Two commands, so the shell can't replace itself with sleep: sleep is its child.
-      CredentialsProvider.credentialProcess(
-        s"sleep 4; touch '$marker'",
-        timeout = Duration.ofMillis(300)
+    val dir = tempDir()
+    // Many times: a shell whose child is killed before it is may go on with its next command.
+    for (i <- 1 to 20) {
+      val start = System.nanoTime()
+      val e     = intercept[CredentialsException](
+        CredentialsProvider.credentialProcess(
+          s"(sleep 2; touch '$dir/child-$i'); touch '$dir/shell-$i'",
+          timeout = Duration.ofMillis(100)
+        )
       )
-    )
-    val took = Duration.ofNanos(System.nanoTime() - start)
-    assert(e.getMessage.contains("timed out after PT0.3S"), e.getMessage)
-    assert(took.compareTo(Duration.ofSeconds(3)) < 0, s"took $took")
-    Thread.sleep(4500 - took.toMillis)
-    assert(!Files.exists(marker), "the command went on after the timeout")
+      val took = Duration.ofNanos(System.nanoTime() - start)
+      assert(e.getMessage.contains("timed out after PT0.1S"), e.getMessage)
+      assert(took.compareTo(Duration.ofMillis(1500)) < 0, s"took $took")
+    }
+    // Real processes, so real time: longer than the last one's sleep.
+    Thread.sleep(2500)
+    assertEquals(dir.toFile.list().toList, Nil, "commands went on after the timeout")
   }
 
   test("credential_process: a background child holding the output open is not waited for") {

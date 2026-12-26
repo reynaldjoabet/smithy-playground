@@ -697,11 +697,7 @@ object CredentialsProvider {
           s"profile [$profileName]: cannot read credential_process's output: $e",
           e
         )
-    } finally
-      if (proc.isAlive) {
-        proc.descendants().forEach(p => p.destroyForcibly(): Unit)
-        proc.destroyForcibly(): Unit
-      }
+    } finally if (proc.isAlive) killTree(proc.toHandle)
     if (proc.exitValue() != 0)
       throw new CredentialsException(
         s"profile [$profileName]: credential_process exited with ${proc.exitValue()}: ${stderr.toString(UTF_8).trim}"
@@ -712,6 +708,17 @@ object CredentialsProvider {
         s"profile [$profileName]: credential_process printed Version ${fields.getOrElse("Version", "(none)")}, not 1"
       )
     fromJson(fields, s"profile [$profileName] credential_process", token = "SessionToken")
+  }
+
+  /**
+    * Kills a process, then what it started. In the other order a shell sees its command end, and
+    * goes on with the next one before it is killed itself.
+    */
+  private def killTree(process: ProcessHandle): Unit = {
+    // Listed first: once their parent is gone, nothing says whose children they were.
+    val children = process.children().toList
+    process.destroyForcibly(): Unit
+    children.forEach(killTree(_))
   }
 
   // ---------------------------------------------------------------------------------------------
