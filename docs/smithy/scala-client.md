@@ -82,7 +82,7 @@ scripts/generate-scala-clients.sh
 
 The script runs `sbt --client "codegen/runMain smithy.scala.codegen.Main <model> <service id> <package> <output dir>"` once per service. The CLI stages new sources and replaces each file atomically. It removes stale files only when their first line identifies the same service and generator. A conflicting handwritten file stops generation before any replacements. Leave generated headers intact and keep handwritten code in separate files.
 
-Run `sbt "scalafmtAll"` after generation. CI regenerates the clients and checks for changed, missing and untracked sources after formatting.
+Run `sbt "scalafmtAll"` after generation.
 
 ## Each layer, and where it lives
 
