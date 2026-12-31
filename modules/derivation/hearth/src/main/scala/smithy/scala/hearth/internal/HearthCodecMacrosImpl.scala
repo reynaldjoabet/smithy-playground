@@ -113,6 +113,7 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
     val Unit: Type[Unit]                               = Type.of[Unit]
     val Boolean: Type[Boolean]                         = Type.of[Boolean]
     val Int: Type[Int]                                 = Type.of[Int]
+    val Long: Type[Long]                               = Type.of[Long]
     val String: Type[String]                           = Type.of[String]
     val Codec: Type.Ctor1[ShapeCodec]                  = Type.Ctor1.of[ShapeCodec]
     val SchemaCodec: Type.Ctor1[SchemaCodec]           = Type.Ctor1.of[SchemaCodec]
@@ -120,7 +121,7 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
     val Option: Type.Ctor1[Option]                     = Type.Ctor1.of[Option]
     val List: Type.Ctor1[List]                         = Type.Ctor1.of[List]
     val AnyArray: Type[Array[Any]]                     = Type.of[Array[Any]]
-    val BooleanArray: Type[Array[Boolean]]             = Type.of[Array[Boolean]]
+    val LongArray: Type[Array[Long]]                   = Type.of[Array[Long]]
     val LogDerivation: Type[HearthCodec.LogDerivation] = Type.of[HearthCodec.LogDerivation]
 
   }
@@ -151,14 +152,26 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
         absent        <- absentOf[A]
         cache         <- shared.cache.get
       } yield cache.toValDefs.use { _ =>
-        Expr.quote {
-          smithy.scala.hearth.HearthCodec.instance[A](
-            Expr.splice(schema),
-            (w: ShapeWriter, s: Schema, v: A) =>
-              Expr.splice(write(Expr.quote(w), Expr.quote(s), Expr.quote(v))),
-            (r: ShapeReader, s: Schema) => Expr.splice(read(Expr.quote(r), Expr.quote(s))),
-            Expr.splice(absent)
-          )
+        absent match {
+          case None =>
+            Expr.quote {
+              smithy.scala.hearth.HearthCodec.instance[A](
+                Expr.splice(schema),
+                (w: ShapeWriter, s: Schema, v: A) =>
+                  Expr.splice(write(Expr.quote(w), Expr.quote(s), Expr.quote(v))),
+                (r: ShapeReader, s: Schema) => Expr.splice(read(Expr.quote(r), Expr.quote(s)))
+              )
+            }
+          case Some(value) =>
+            Expr.quote {
+              smithy.scala.hearth.HearthCodec.instance[A](
+                Expr.splice(schema),
+                (w: ShapeWriter, s: Schema, v: A) =>
+                  Expr.splice(write(Expr.quote(w), Expr.quote(s), Expr.quote(v))),
+                (r: ShapeReader, s: Schema) => Expr.splice(read(Expr.quote(r), Expr.quote(s))),
+                Some(Expr.splice(value))
+              )
+            }
         }
       }
     }
@@ -477,27 +490,61 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
   // ------------------------------------------------------------------------------------------------ helper defs
 
   /**
-    * `write_B(w, s, v)`: derived once per type, declared before its body so that recursion finds
-    * it.
+    * Reasons recorded when none of the inlined leaf rules (`opaqueSimple`, `provided`, `simple`)
+    * matched a type, so unsupported-type errors still list every rule tried.
+    */
+  private val leafRuleReasons: List[String] = List(
+    "not an opaque type over a Smithy simple type: not one, or its codec isn't the runtime's",
+    "not a provided ShapeCodec: none in implicit scope",
+    "not a Smithy simple type: not one of them"
+  )
+
+  /**
+    * `write_B(w, s, v)`: trivial leaf types (simple types, runtime-inlined opaque simples, and
+    * already-cached provided codecs) are emitted directly at the call site without an extra helper
+    * `def`. Every other type gets one helper `def`, forward-declared before its body so recursion
+    * finds it.
     */
   private def writer[B: Type](shared: Shared): MIO[WriteCall[B]] = {
     implicit val WriterT: Type[ShapeWriter] = Types.Writer
     implicit val SchemaT: Type[Schema]      = Types.Schema
     implicit val UnitT: Type[Unit]          = Types.Unit
-    shared.cache.get3Ary[ShapeWriter, Schema, B, Unit]("write").flatMap {
-      case Some(call) => Log.info(s"Reusing write_${Type.shortName[B]}") >> MIO.pure(call)
-      case None       =>
-        val builder =
-          ValDefBuilder.ofDef3[ShapeWriter, Schema, B, Unit](s"write_${Type.shortName[B]}")
-        for {
-          _ <- shared.cache.forwardDeclare("write", builder)
-          _ <- MIO.scoped { runSafe =>
-                 runSafe(shared.cache.buildCachedWith("write", builder) { case (_, (w, s, v)) =>
-                   runSafe(deriveWrite[B](shared, w, s, v))
-                 })
-               }
-          call <- shared.cache.get3Ary[ShapeWriter, Schema, B, Unit]("write")
-        } yield call.get
+    val tpe                                 = Type.plainPrint[B]
+    opaqueSimple[B] match {
+      case Some(s) =>
+        Log.info(s"$tpe: handled as an opaque type over a Smithy simple type") >> MIO.pure(s.write)
+      case None =>
+        provided[B](shared).flatMap {
+          case Some(codec) =>
+            Log.info(s"$tpe: handled as a provided ShapeCodec") >>
+              MIO.pure((w, s, v) =>
+                Expr.quote(Expr.splice(codec).write(Expr.splice(w), Expr.splice(s), Expr.splice(v)))
+              )
+          case None =>
+            simple[B] match {
+              case Some(s) =>
+                Log.info(s"$tpe: handled as a Smithy simple type") >> MIO.pure(s.write)
+              case None =>
+                shared.cache.get3Ary[ShapeWriter, Schema, B, Unit]("write").flatMap {
+                  case Some(call) =>
+                    Log.info(s"Reusing write_${Type.shortName[B]}") >> MIO.pure(call)
+                  case None =>
+                    val builder = ValDefBuilder
+                      .ofDef3[ShapeWriter, Schema, B, Unit](s"write_${Type.shortName[B]}")
+                    for {
+                      _ <- shared.cache.forwardDeclare("write", builder)
+                      _ <- MIO.scoped { runSafe =>
+                             runSafe(
+                               shared.cache.buildCachedWith("write", builder) {
+                                 case (_, (w, s, v)) => runSafe(deriveWrite[B](shared, w, s, v))
+                               }
+                             )
+                           }
+                      call <- shared.cache.get3Ary[ShapeWriter, Schema, B, Unit]("write")
+                    } yield call.get
+                }
+            }
+        }
     }
   }
 
@@ -507,21 +554,56 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
   private def reader[B: Type](shared: Shared): MIO[ReadCall[B]] = {
     implicit val ReaderT: Type[ShapeReader] = Types.Reader
     implicit val SchemaT: Type[Schema]      = Types.Schema
-    shared.cache.get2Ary[ShapeReader, Schema, B]("read").flatMap {
-      case Some(call) => Log.info(s"Reusing read_${Type.shortName[B]}") >> MIO.pure(call)
-      case None       =>
-        val builder = ValDefBuilder.ofDef2[ShapeReader, Schema, B](s"read_${Type.shortName[B]}")
-        for {
-          _ <- shared.cache.forwardDeclare("read", builder)
-          _ <- MIO.scoped { runSafe =>
-                 runSafe(shared.cache.buildCachedWith("read", builder) { case (_, (r, s)) =>
-                   runSafe(deriveRead[B](shared, r, s))
-                 })
-               }
-          call <- shared.cache.get2Ary[ShapeReader, Schema, B]("read")
-        } yield call.get
+    val tpe                                 = Type.plainPrint[B]
+    opaqueSimple[B] match {
+      case Some(s) =>
+        Log.info(s"$tpe: handled as an opaque type over a Smithy simple type") >> MIO.pure(s.read)
+      case None =>
+        provided[B](shared).flatMap {
+          case Some(codec) =>
+            Log.info(s"$tpe: handled as a provided ShapeCodec") >>
+              MIO.pure((r, s) =>
+                Expr.quote(Expr.splice(codec).read(Expr.splice(r), Expr.splice(s)))
+              )
+          case None =>
+            simple[B] match {
+              case Some(s) =>
+                Log.info(s"$tpe: handled as a Smithy simple type") >> MIO.pure(s.read)
+              case None =>
+                shared.cache.get2Ary[ShapeReader, Schema, B]("read").flatMap {
+                  case Some(call) =>
+                    Log.info(s"Reusing read_${Type.shortName[B]}") >> MIO.pure(call)
+                  case None =>
+                    val builder =
+                      ValDefBuilder.ofDef2[ShapeReader, Schema, B](s"read_${Type.shortName[B]}")
+                    for {
+                      _ <- shared.cache.forwardDeclare("read", builder)
+                      _ <- MIO.scoped { runSafe =>
+                             runSafe(
+                               shared.cache.buildCachedWith("read", builder) { case (_, (r, s)) =>
+                                 runSafe(deriveRead[B](shared, r, s))
+                               }
+                             )
+                           }
+                      call <- shared.cache.get2Ary[ShapeReader, Schema, B]("read")
+                    } yield call.get
+                }
+            }
+        }
     }
   }
+
+  /**
+    * Reads a value known to be non-null (inside `if (!r.isNull)`): an `Option[Item]` reads `Item`
+    * and wraps it directly, avoiding a redundant `r.isNull` check and `read_Option` helper `def`.
+    */
+  private def nonNullReader[B: Type](shared: Shared): MIO[ReadCall[B]] =
+    Type[B] match {
+      case IsOption(isOption) =>
+        import isOption.Underlying as Item
+        reader[Item](shared).map(readItem => (r, s) => isOption.value.of(readItem(r, s)))
+      case _ => reader[B](shared)
+    }
 
   // ------------------------------------------------------------------------------------------------ rules
 
@@ -531,9 +613,13 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
     * Rules in priority order: the first that applies wins; if none does, every rule's reason is
     * reported.
     */
-  private def firstRule[T](tpe: String, rules: List[(String, () => Attempt[T])]): MIO[T] = {
+  private def firstRule[T](
+      tpe: String,
+      rules: List[(String, () => Attempt[T])],
+      priorReasons: List[String] = Nil
+  ): MIO[T] = {
     def loop(rest: List[(String, () => Attempt[T])], reasons: List[String]): MIO[T] = rest match {
-      case Nil                  => MIO.fail(DerivationError.UnsupportedType(tpe, reasons.reverse))
+      case Nil => MIO.fail(DerivationError.UnsupportedType(tpe, priorReasons ++ reasons.reverse))
       case (name, rule) :: tail =>
         rule().flatMap {
           case Right(result) => Log.info(s"$tpe: handled as $name") >> MIO.pure(result)
@@ -551,32 +637,17 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
       v: Expr[B]
   ): MIO[Expr[Unit]] =
     Log.namedScope(s"write ${Type.prettyPrint[B]}") {
-      implicit val UnitT: Type[Unit] = Types.Unit
       firstRule[Expr[Unit]](
         Type.plainPrint[B],
         List(
-          "an opaque type over a Smithy simple type" -> (() =>
-            MIO.pure(
-              opaqueSimple[B]
-                .toRight("not one, or its codec isn't the runtime's")
-                .map(_.write(w, s, v))
-            )
-          ),
-          "a provided ShapeCodec" -> (() =>
-            provided[B](shared).map(_.toRight("none in implicit scope").map { codec =>
-              Expr.quote(Expr.splice(codec).write(Expr.splice(w), Expr.splice(s), Expr.splice(v)))
-            })
-          ),
-          "a Smithy simple type" -> (() =>
-            MIO.pure(simple[B].toRight("not one of them").map(_.write(w, s, v)))
-          ),
           "a Java enum"     -> (() => MIO.pure(writeJavaEnum[B](w, s, v))),
           "an Option"       -> (() => writeOption[B](shared, w, s, v)),
           "a list or a map" -> (() => writeCollection[B](shared, w, s, v)),
           "a value type"    -> (() => writeValueType[B](shared, w, s, v)),
           "a structure"     -> (() => writeStructure[B](shared, w, s, v)),
           "a union"         -> (() => writeUnion[B](shared, w, s, v))
-        )
+        ),
+        priorReasons = leafRuleReasons
       )
     }
 
@@ -589,26 +660,14 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
       firstRule[Expr[B]](
         Type.plainPrint[B],
         List(
-          "an opaque type over a Smithy simple type" -> (() =>
-            MIO.pure(
-              opaqueSimple[B].toRight("not one, or its codec isn't the runtime's").map(_.read(r, s))
-            )
-          ),
-          "a provided ShapeCodec" -> (() =>
-            provided[B](shared).map(_.toRight("none in implicit scope").map { codec =>
-              Expr.quote(Expr.splice(codec).read(Expr.splice(r), Expr.splice(s)))
-            })
-          ),
-          "a Smithy simple type" -> (() =>
-            MIO.pure(simple[B].toRight("not one of them").map(_.read(r, s)))
-          ),
           "a Java enum"     -> (() => MIO.pure(readJavaEnum[B](r, s))),
           "an Option"       -> (() => readOption[B](shared, r, s)),
           "a list or a map" -> (() => readCollection[B](shared, r, s)),
           "a value type"    -> (() => readValueType[B](shared, r, s)),
           "a structure"     -> (() => readStructure[B](shared, r, s)),
           "a union"         -> (() => readUnion[B](shared, r, s))
-        )
+        ),
+        priorReasons = leafRuleReasons
       )
     }
 
@@ -909,41 +968,67 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
                     DerivationError.UnsupportedMapKey(Type.plainPrint[B], Type.plainPrint[Key])
                   )
                 else
-                  reader[Value](shared).map { read =>
+                  nonNullReader[Value](shared).map { read =>
                     def entry(k: Expr[String], value: Expr[Value]): Expr[Item] =
                       isMap.pair(k.asInstanceOf[Expr[Key]], value)
-                    Right(Expr.quote {
-                      val b = Expr.splice(factory).newBuilder
-                      val m = Expr.splice(s).members(1)
-                      Expr.splice(r).readMap(Expr.splice(s)) { (k, vr) =>
-                        if (!vr.isNull)
-                          b.addOne(
-                            Expr.splice(entry(Expr.quote(k), read(Expr.quote(vr), Expr.quote(m))))
-                          ): Unit
-                        else
-                          Expr.splice(nullElement[Value].fold(Expr.quote(())) { none =>
-                            Expr.quote(b.addOne(Expr.splice(entry(Expr.quote(k), none))): Unit)
-                          })
-                      }
-                      Expr.splice(finish(Expr.quote(b)))
+                    Right(nullElement[Value] match {
+                      case Some(none) =>
+                        Expr.quote {
+                          val b = Expr.splice(factory).newBuilder
+                          val m = Expr.splice(s).members(1)
+                          Expr.splice(r).readMap(Expr.splice(s)) { (k, vr) =>
+                            if (!vr.isNull)
+                              b.addOne(
+                                Expr
+                                  .splice(entry(Expr.quote(k), read(Expr.quote(vr), Expr.quote(m))))
+                              ): Unit
+                            else
+                              b.addOne(Expr.splice(entry(Expr.quote(k), none))): Unit
+                          }
+                          Expr.splice(finish(Expr.quote(b)))
+                        }
+                      case None =>
+                        Expr.quote {
+                          val b = Expr.splice(factory).newBuilder
+                          val m = Expr.splice(s).members(1)
+                          Expr.splice(r).readMap(Expr.splice(s)) { (k, vr) =>
+                            if (!vr.isNull) {
+                              b.addOne(
+                                Expr
+                                  .splice(entry(Expr.quote(k), read(Expr.quote(vr), Expr.quote(m))))
+                              ): Unit
+                            }
+                          }
+                          Expr.splice(finish(Expr.quote(b)))
+                        }
                     })
                   }
               case None =>
-                reader[Item](shared).map { read =>
-                  Right(Expr.quote {
-                    val b = Expr.splice(factory).newBuilder
-                    val m = Expr.splice(s).members(0)
-                    Expr.splice(r).readList(Expr.splice(s)) { er =>
-                      if (!er.isNull)
-                        b.addOne(Expr.splice(read(Expr.quote(er), Expr.quote(m)))): Unit
-                      else
-                        Expr.splice(
-                          nullElement[Item].fold(Expr.quote(()))(none =>
-                            Expr.quote(b.addOne(Expr.splice(none)): Unit)
-                          )
-                        )
-                    }
-                    Expr.splice(finish(Expr.quote(b)))
+                nonNullReader[Item](shared).map { read =>
+                  Right(nullElement[Item] match {
+                    case Some(none) =>
+                      Expr.quote {
+                        val b = Expr.splice(factory).newBuilder
+                        val m = Expr.splice(s).members(0)
+                        Expr.splice(r).readList(Expr.splice(s)) { er =>
+                          if (!er.isNull)
+                            b.addOne(Expr.splice(read(Expr.quote(er), Expr.quote(m)))): Unit
+                          else
+                            b.addOne(Expr.splice(none)): Unit
+                        }
+                        Expr.splice(finish(Expr.quote(b)))
+                      }
+                    case None =>
+                      Expr.quote {
+                        val b = Expr.splice(factory).newBuilder
+                        val m = Expr.splice(s).members(0)
+                        Expr.splice(r).readList(Expr.splice(s)) { er =>
+                          if (!er.isNull) {
+                            b.addOne(Expr.splice(read(Expr.quote(er), Expr.quote(m)))): Unit
+                          }
+                        }
+                        Expr.splice(finish(Expr.quote(b)))
+                      }
                   })
                 }
             }
@@ -991,15 +1076,33 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
   ): Attempt[Expr[Unit]] = {
     implicit val UnitT: Type[Unit]                  = Types.Unit
     implicit val MembersT: Type[IndexedSeq[Schema]] = Types.Members
-    CaseClass.parse[B].toEither match {
-      case Left(reason)                                  => MIO.pure(Left(reason))
-      case Right(_) if Type.isObject[B] || Type.isVal[B] => MIO.pure(Left("a singleton"))
-      case Right(caseClass)                              =>
+    val fieldsResult: Either[String, List[(String, Expr_??)]] =
+      CaseClass.parse[B].toEither match {
+        case Right(_) if Type.isObject[B] || Type.isVal[B] => Left("a singleton")
+        case Right(caseClass)                              => Right(caseClass.caseFieldValuesAt(v).toList)
+        case Left(reason)                                  =>
+          NamedTuple.parse[B].toEither match {
+            case Left(_)   => Left(reason)
+            case Right(nt) =>
+              Right(nt.fields.zipWithIndex.map { case ((name, fieldTpe), index) =>
+                import fieldTpe.Underlying as F
+                name -> Expr
+                  .quote(
+                    Expr
+                      .splice(v)
+                      .asInstanceOf[Product]
+                      .productElement(Expr.splice(Expr(index)))
+                      .asInstanceOf[F]
+                  )
+                  .as_??
+              })
+          }
+      }
+    fieldsResult match {
+      case Left(reason)  => MIO.pure(Left(reason))
+      case Right(fields) =>
         // One statement per field, in member order; fields are derived in parallel so every failure is reported.
-        caseClass
-          .caseFieldValuesAt(v)
-          .toList
-          .zipWithIndex
+        fields.zipWithIndex
           .parTraverse { case ((name, field), index) =>
             import field.{Underlying as F, value as fieldValue}
             Log.namedScope(s"field $name: ${Type.prettyPrint[F]}")(
@@ -1007,12 +1110,17 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
             )
           }
           .map { statements =>
-            Right(Expr.quote {
-              Expr.splice(w).writeStruct(Expr.splice(s)) { sw =>
-                val ms = Expr.splice(s).members
-                Expr.splice(inOrder(statements.map(_(Expr.quote(sw), Expr.quote(ms)))))
-              }
-            })
+            Right(
+              if (statements.isEmpty)
+                Expr.quote(Expr.splice(w).writeStruct(Expr.splice(s))(_ => ()))
+              else
+                Expr.quote {
+                  Expr.splice(w).writeStruct(Expr.splice(s)) { sw =>
+                    val ms = Expr.splice(s).members
+                    Expr.splice(inOrder(statements.map(_(Expr.quote(sw), Expr.quote(ms)))))
+                  }
+                }
+            )
           }
     }
   }
@@ -1037,13 +1145,11 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
           val ifEmpty =
             if (Type[Item] <:< Types.String)
               Expr.quote {
-                if (Expr.splice(member(ms)).hasTrait(smithy.scala.runtime.Traits.IdempotencyToken))
+                val m = Expr.splice(member(ms))
+                if (m.hasTrait(smithy.scala.runtime.Traits.IdempotencyToken))
                   Expr
                     .splice(sw)
-                    .writeString(
-                      Expr.splice(member(ms)),
-                      smithy.scala.hearth.HearthCodec.idempotencyToken()
-                    )
+                    .writeString(m, smithy.scala.hearth.HearthCodec.idempotencyToken())
               }
             else Expr.quote(())
           isOption.value
@@ -1068,13 +1174,32 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
   }
 
   /**
-    * One field of a structure being read: its reader, and its value when the input leaves it out.
+    * How a structure field handles being absent from the input.
+    */
+  private enum Missing[F] {
+
+    /**
+      * A pure, cheap constant (`None`, `0`, `""`, `null` for Java boxes): initialize the field
+      * variable directly and skip `seen` tracking altogether.
+      */
+    case Direct(init: Expr[F], isNullInit: Boolean = false)
+
+    /**
+      * Needs a `seen` bit so the fallback (default value, collection builder, `codec.absent`, or
+      * `HearthCodec.missing`) runs only when the member is actually absent.
+      */
+    case Deferred(fallback: Expr[Schema] => Expr[F])
+
+  }
+
+  /**
+    * One field of a structure being read: its reader, and how it behaves when absent.
     */
   private final class FieldRead[F](
       val param: Parameter,
       val index: Int,
       val read: ReadCall[F],
-      val missing: Expr[Schema] => Expr[F]
+      val missing: Missing[F]
   )(using
       val tpe: Type[F]
   )
@@ -1094,136 +1219,233 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
       r: Expr[ShapeReader],
       s: Expr[Schema]
   ): Attempt[Expr[B]] = {
-    implicit val SchemaT: Type[Schema]   = Types.Schema
-    implicit val BooleanT: Type[Boolean] = Types.Boolean
-    implicit val UnitT: Type[Unit]       = Types.Unit
-    CaseClass.parse[B].toEither match {
-      case Left(reason)                                  => MIO.pure(Left(reason))
-      case Right(_) if Type.isObject[B] || Type.isVal[B] => MIO.pure(Left("a singleton"))
-      case Right(caseClass)                              =>
-        val params =
-          caseClass.primaryConstructor.totalParameters.flatten.toList.map(_._2).zipWithIndex
-        params
-          .parTraverse { case (param, index) =>
-            import param.tpe.Underlying as F
-            Log.namedScope(s"field ${param.name}: ${Type.prettyPrint[F]}") {
-              for {
-                read    <- reader[F](shared)
-                missing <- missingValue[F](shared, param)
-              } yield new FieldRead[F](param, index, read, missing): FieldRead[?]
-            }
-          }
-          .flatMap { fields =>
-            // Somewhere to keep each value until all are read, then one readStruct that fills them, then the
-            // constructor call with `if (seen_i) value_i else <missing>` for each field.
-            def slotOf[F](
-                f: FieldRead[F],
-                value: Expr[F],
-                seen: Expr[Boolean],
-                set: Expr[F] => Expr[Unit]
-            ): FieldSlot = {
-              implicit val FieldT: Type[F] = f.tpe
-              val member                   = Expr.quote(Expr.splice(s).members(Expr.splice(Expr(f.index))))
-              FieldSlot(
-                f.param.name,
-                (m, mr) => set(f.read(mr, m)),
-                Expr
-                  .quote(
-                    if (Expr.splice(seen)) Expr.splice(value) else Expr.splice(f.missing(member))
-                  )
-                  .as_??
-              )
-            }
-            // var value_i: F_i; var seen_i = false
-            def inVars[F](f: FieldRead[F]): ValDefs[FieldSlot] = {
-              implicit val FieldT: Type[F] = f.tpe
-              ValDefs.directStyle.scoped { runSafe =>
-                val (value, setValue) =
-                  runSafe(ValDefs.createVar[F](Expr.quote(null.asInstanceOf[F])))
-                val (seen, setSeen) = runSafe(ValDefs.createVar[Boolean](Expr.quote(false)))
-                slotOf[F](
-                  f,
-                  value,
-                  seen,
-                  read =>
-                    Expr.quote {
-                      Expr.splice(setValue(read)); Expr.splice(setSeen(Expr.quote(true)))
-                    }
+    implicit val SchemaT: Type[Schema] = Types.Schema
+    implicit val LongT: Type[Long]     = Types.Long
+    implicit val UnitT: Type[Unit]     = Types.Unit
+    val parsed: Either[String, (List[(Parameter, Int)], (Parameter => MIO[Expr_??]) => MIO[Option[Expr[B]]])] =
+      CaseClass.parse[B].toEither match {
+        case Right(_) if Type.isObject[B] || Type.isVal[B] => Left("a singleton")
+        case Right(caseClass)                              =>
+          Right(
+            (
+              caseClass.primaryConstructor.totalParameters.flatten.toList.map(_._2).zipWithIndex,
+              makeArg => caseClass.parConstruct[MIO](makeArg)
+            )
+          )
+        case Left(reason) =>
+          NamedTuple.parse[B].toEither match {
+            case Left(_)   => Left(reason)
+            case Right(nt) =>
+              Right(
+                (
+                  nt.primaryConstructor.totalParameters.flatten.toList.map(_._2).zipWithIndex,
+                  makeArg =>
+                    nt.construct[MIO](
+                      new CaseClass.ConstructField[MIO] {
+                        def apply(param: Parameter): MIO[Expr[param.tpe.Underlying]] =
+                          makeArg(param).map(_.value.asInstanceOf[Expr[param.tpe.Underlying]])
+                      }
+                    )
                 )
+              )
+          }
+      }
+    parsed match {
+      case Left(reason)              => MIO.pure(Left(reason))
+      case Right((params, buildObj)) =>
+        if (params.isEmpty)
+          MIO.scoped { runSafe =>
+            val construct = runSafe(
+              buildObj(_ => MIO.fail(DerivationError.NotConstructible(Type.plainPrint[B])))
+            ).getOrElse(runSafe(MIO.fail(DerivationError.NotConstructible(Type.plainPrint[B]))))
+            Right(Expr.quote {
+              Expr.splice(r).readStruct(Expr.splice(s))((_, _) => ())
+              Expr.splice(construct)
+            })
+          }
+        else
+          params
+            .parTraverse { case (param, index) =>
+              import param.tpe.Underlying as F
+              Log.namedScope(s"field ${param.name}: ${Type.prettyPrint[F]}") {
+                for {
+                  read    <- nonNullReader[F](shared)
+                  missing <- missingValue[F](shared, param)
+                } yield new FieldRead[F](param, index, read, missing): FieldRead[?]
               }
             }
-            // values(i) and seen(i). The callback captures every var, two for each field, and a JVM method takes at
-            // most 255 parameters: a wide structure can't use them.
-            def inArrays: ValDefs[List[FieldSlot]] = {
-              implicit val ValuesT: Type[Array[Any]]   = Types.AnyArray
-              implicit val SeenT: Type[Array[Boolean]] = Types.BooleanArray
-              val size                                 = Expr(fields.size)
-              ValDefs.directStyle.scoped { runSafe =>
-                val values =
-                  runSafe(
-                    ValDefs.createVal[Array[Any]](Expr.quote(new Array[Any](Expr.splice(size))))
-                  )
-                val seen = runSafe(
-                  ValDefs
-                    .createVal[Array[Boolean]](Expr.quote(new Array[Boolean](Expr.splice(size))))
-                )
+            .flatMap { fields =>
+              // Only fields with `Missing.Deferred` need a `seen` bit; assign them contiguous bit indices.
+              val deferredBits: Map[Int, Int] = fields
+                .collect {
+                  case f if f.missing.isInstanceOf[Missing.Deferred[?]] => f.index
+                }
+                .zipWithIndex
+                .toMap
+
+              // For <= 64 fields: one typed `var` per field, plus at most ONE `var seenMask: Long = 0L`
+              // shared across all `Deferred` fields (instead of one boxed `BooleanRef` per field).
+              def inVars: ValDefs[List[FieldSlot]] = ValDefs.directStyle.scoped { runSafe =>
+                val seenMaskOpt: Option[(Expr[Long], Expr[Long] => Expr[Unit])] =
+                  if (deferredBits.isEmpty) None
+                  else Some(runSafe(ValDefs.createVar[Long](Expr.quote(0L))))
+
                 def slot[F](f: FieldRead[F]): FieldSlot = {
                   implicit val FieldT: Type[F] = f.tpe
-                  val index                    = Expr(f.index)
-                  slotOf[F](
-                    f,
-                    Expr.quote(Expr.splice(values).apply(Expr.splice(index)).asInstanceOf[F]),
-                    Expr.quote(Expr.splice(seen).apply(Expr.splice(index))),
-                    read =>
-                      Expr.quote {
-                        Expr.splice(values).update(Expr.splice(index), Expr.splice(read))
-                        Expr.splice(seen).update(Expr.splice(index), true)
-                      }
-                  )
+                  f.missing match {
+                    case Missing.Direct(init, _) =>
+                      val (value, setValue) = runSafe(ValDefs.createVar[F](init))
+                      FieldSlot(f.param.name, (m, mr) => setValue(f.read(mr, m)), value.as_??)
+                    case Missing.Deferred(fallback) =>
+                      val (value, setValue) =
+                        runSafe(ValDefs.createVar[F](Expr.quote(null.asInstanceOf[F])))
+                      val (seenMask, setSeenMask) = seenMaskOpt.get
+                      val mask                    = Expr(1L << deferredBits(f.index))
+                      val member = Expr.quote(Expr.splice(s).members(Expr.splice(Expr(f.index))))
+                      FieldSlot(
+                        f.param.name,
+                        (m, mr) =>
+                          Expr.quote {
+                            Expr.splice(setValue(f.read(mr, m)))
+                            Expr.splice(
+                              setSeenMask(Expr.quote(Expr.splice(seenMask) | Expr.splice(mask)))
+                            )
+                          },
+                        Expr
+                          .quote(
+                            if ((Expr.splice(seenMask) & Expr.splice(mask)) != 0L)
+                              Expr.splice(value)
+                            else Expr.splice(fallback(member))
+                          )
+                          .as_??
+                      )
+                  }
                 }
                 fields.map(f => slot(f))
               }
-            }
-            val allSlots =
-              if (fields.size <= ChunkSize) fields.traverse(f => inVars(f)) else inArrays
-            MIO.scoped { runSafe =>
-              Right(allSlots.use { slots =>
-                val byName    = slots.map(slot => slot.name -> slot).toMap
-                val construct =
-                  runSafe(caseClass.parConstruct[MIO](param => MIO.pure(byName(param.name).arg)))
-                    .getOrElse(
-                      runSafe(MIO.fail(DerivationError.NotConstructible(Type.plainPrint[B])))
-                    )
-                def assignments(m: Expr[Schema], mr: Expr[ShapeReader]): Expr[Unit] =
-                  matchOnMember(
-                    m,
-                    slots.zipWithIndex.map { case (slot, index) =>
-                      index -> slot.assign(m, mr)
-                    }
+
+              // For > 64 fields: `values: Array[Any]` and, when needed, a compact `seen: Array[Long]`
+              // bitset (1 bit per Deferred field). Capturing per-field vars would exceed JVM's 255-param
+              // method limit on the readStruct lambda.
+              def inArrays: ValDefs[List[FieldSlot]] = {
+                implicit val ValuesT: Type[Array[Any]] = Types.AnyArray
+                implicit val SeenT: Type[Array[Long]]  = Types.LongArray
+                val size                               = Expr(fields.size)
+                ValDefs.directStyle.scoped { runSafe =>
+                  val values = runSafe(
+                    ValDefs.createVal[Array[Any]](Expr.quote(new Array[Any](Expr.splice(size))))
                   )
-                Expr.quote {
-                  Expr.splice(r).readStruct(Expr.splice(s)) { (m, mr) =>
-                    if (!mr.isNull) Expr.splice(assignments(Expr.quote(m), Expr.quote(mr)))
+                  val seenOpt: Option[Expr[Array[Long]]] =
+                    if (deferredBits.isEmpty) None
+                    else {
+                      val words = Expr((deferredBits.size + 63) >>> 6)
+                      Some(
+                        runSafe(
+                          ValDefs.createVal[Array[Long]](
+                            Expr.quote(new Array[Long](Expr.splice(words)))
+                          )
+                        )
+                      )
+                    }
+
+                  def slot[F](f: FieldRead[F]): FieldSlot = {
+                    implicit val FieldT: Type[F] = f.tpe
+                    val index                    = Expr(f.index)
+                    f.missing match {
+                      case Missing.Direct(init, isNullInit) =>
+                        val arg =
+                          if (isNullInit)
+                            Expr.quote(Expr.splice(values).apply(Expr.splice(index)).asInstanceOf[F])
+                          else
+                            Expr.quote {
+                              val v = Expr.splice(values).apply(Expr.splice(index))
+                              if (v.asInstanceOf[AnyRef] ne null) v.asInstanceOf[F]
+                              else Expr.splice(init)
+                            }
+                        FieldSlot(
+                          f.param.name,
+                          (m, mr) =>
+                            Expr.quote(
+                              Expr.splice(values).update(Expr.splice(index), Expr.splice(f.read(mr, m)))
+                            ),
+                          arg.as_??
+                        )
+                      case Missing.Deferred(fallback) =>
+                        val seen   = seenOpt.get
+                        val bit    = deferredBits(f.index)
+                        val word   = Expr(bit >>> 6)
+                        val mask   = Expr(1L << (bit & 63))
+                        val member = Expr.quote(Expr.splice(s).members(Expr.splice(index)))
+                        FieldSlot(
+                          f.param.name,
+                          (m, mr) =>
+                            Expr.quote {
+                              Expr
+                                .splice(values)
+                                .update(Expr.splice(index), Expr.splice(f.read(mr, m)))
+                              Expr
+                                .splice(seen)
+                                .update(
+                                  Expr.splice(word),
+                                  Expr.splice(seen).apply(Expr.splice(word)) | Expr.splice(mask)
+                                )
+                            },
+                          Expr
+                            .quote(
+                              if (
+                                (Expr.splice(seen).apply(Expr.splice(word)) & Expr.splice(mask)) !=
+                                  0L
+                              )
+                                Expr.splice(values).apply(Expr.splice(index)).asInstanceOf[F]
+                              else Expr.splice(fallback(member))
+                            )
+                            .as_??
+                        )
+                    }
                   }
-                  Expr.splice(construct)
+                  fields.map(f => slot(f))
                 }
-              })
+              }
+
+              val allSlots = if (fields.size <= ChunkSize) inVars else inArrays
+              MIO.scoped { runSafe =>
+                Right(allSlots.use { slots =>
+                  val byName    = slots.map(slot => slot.name -> slot).toMap
+                  val construct =
+                    runSafe(buildObj(param => MIO.pure(byName(param.name).arg)))
+                      .getOrElse(
+                        runSafe(MIO.fail(DerivationError.NotConstructible(Type.plainPrint[B])))
+                      )
+                  def assignments(m: Expr[Schema], mr: Expr[ShapeReader]): Expr[Unit] =
+                    matchOnMember(
+                      m,
+                      slots.zipWithIndex.map { case (slot, index) =>
+                        index -> slot.assign(m, mr)
+                      }
+                    )
+                  Expr.quote {
+                    Expr.splice(r).readStruct(Expr.splice(s)) { (m, mr) =>
+                      if (!mr.isNull) Expr.splice(assignments(Expr.quote(m), Expr.quote(mr)))
+                    }
+                    Expr.splice(construct)
+                  }
+                })
+              }
             }
-          }
     }
   }
 
   /**
     * A member the input leaves out: its default value; `null` for a Java boxed primitive; `None`
-    * for an Option; an empty collection; a simple type's zero (Smithy's error correction); a
-    * provided codec's own `absent`; else a SerializationException naming it. A value type such as
-    * `RoomName(value: String)` gets no zero: wrapping `""` could break its invariant, and a smart
-    * constructor could reject it.
+    * for an Option; an empty collection; a simple type's (or inlined opaque simple's) zero
+    * (Smithy's error correction); a provided codec's own `absent`; else a SerializationException
+    * naming it. A value type such as `RoomName(value: String)` gets no zero: wrapping `""` could
+    * break its invariant, and a smart constructor could reject it.
     */
   private def missingValue[F: Type](
       shared: Shared,
       param: Parameter
-  ): MIO[Expr[Schema] => Expr[F]] = {
+  ): MIO[Missing[F]] = {
     val default: Option[Expr[F]] =
       if (!param.hasDefault) None
       else
@@ -1245,13 +1467,14 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
     def fail(member: Expr[Schema]): Expr[F] =
       Expr.quote(smithy.scala.hearth.HearthCodec.missing(Expr.splice(member)))
     default match {
-      case Some(d) => MIO.pure(_ => d)
+      case Some(d) => MIO.pure(Missing.Deferred(_ => d))
       case None    =>
-        (Type[F], simple[F]) match {
+        (Type[F], opaqueSimple[F].orElse(simple[F])) match {
           // A structure reads a null member as absent (Smithy's rule), so a boxed primitive's null comes back here.
-          case _ if isJavaBoxed[F]             => MIO.pure(_ => Expr.quote(null.asInstanceOf[F]))
-          case (IsOption(isOption), _)         => MIO.pure(_ => isOption.value.empty)
-          case (_, Some(simpleType))           => MIO.pure(_ => simpleType.zero)
+          case _ if isJavaBoxed[F] =>
+            MIO.pure(Missing.Direct(Expr.quote(null.asInstanceOf[F]), isNullInit = true))
+          case (IsOption(isOption), _)         => MIO.pure(Missing.Direct(isOption.value.empty))
+          case (_, Some(simpleType))           => MIO.pure(Missing.Direct(simpleType.zero))
           case (IsCollection(isCollection), _) =>
             import isCollection.Underlying as Item
             import isCollection.value.CtorResult
@@ -1259,14 +1482,16 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
             // An empty collection, when the type can be empty; a NonEmptyList can't, so it's reported missing.
             isCollection.value.build match {
               case CtorLikeOf.PlainValue(ctor, _) =>
-                MIO.pure(_ => ctor(Expr.quote(Expr.splice(factory).newBuilder)))
-              case _ => MIO.pure(fail)
+                MIO.pure(Missing.Deferred(_ => ctor(Expr.quote(Expr.splice(factory).newBuilder))))
+              case _ => MIO.pure(Missing.Deferred(fail))
             }
           case _ =>
             provided[F](shared).map {
               case Some(codec) =>
-                member => Expr.quote(Expr.splice(codec).absent.getOrElse(Expr.splice(fail(member))))
-              case None => fail
+                Missing.Deferred(member =>
+                  Expr.quote(Expr.splice(codec).absent.getOrElse(Expr.splice(fail(member))))
+                )
+              case None => Missing.Deferred(fail)
             }
         }
     }
@@ -1295,8 +1520,10 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
   ): Attempt[Expr[Unit]] = {
     implicit val UnitT: Type[Unit]     = Types.Unit
     implicit val SchemaT: Type[Schema] = Types.Schema
-    (unionCases[B], Enum.parse[B].toEither) match {
-      case (Right(cases), Right(enumm)) =>
+    Enum.parse[B].toEither match {
+      case Left(reason) => MIO.pure(Left(reason))
+      case Right(enumm) =>
+        val cases = enumm.directChildren.toList
         enumm
           .parMatchOn[MIO, Unit](v) { matched =>
             import matched.{Underlying as C, value as caseValue}
@@ -1328,8 +1555,6 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
               }
           }
           .map(_.toRight("an enum without cases"))
-      case (Left(reason), _) => MIO.pure(Left(reason))
-      case (_, Left(reason)) => MIO.pure(Left(reason))
     }
   }
 
@@ -1338,10 +1563,9 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
       r: Expr[ShapeReader],
       s: Expr[Schema]
   ): Attempt[Expr[B]] = {
-    implicit val UnitT: Type[Unit]       = Types.Unit
-    implicit val BooleanT: Type[Boolean] = Types.Boolean
-    implicit val StringT: Type[String]   = Types.String
-    implicit val SchemaT: Type[Schema]   = Types.Schema
+    implicit val UnitT: Type[Unit]     = Types.Unit
+    implicit val StringT: Type[String] = Types.String
+    implicit val SchemaT: Type[Schema] = Types.Schema
     unionCases[B] match {
       case Left(reason) => MIO.pure(Left(reason))
       case Right(cases) =>
@@ -1382,58 +1606,73 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
           }
           .flatMap { builders =>
             MIO.scoped { runSafe =>
-              def unknownValue(name: Expr[String]): Expr[B] = unknown match {
+              Right(unknown match {
                 case Some((_, child)) =>
                   import child.Underlying as C
-                  CaseClass
-                    .parse[C]
-                    .toOption
-                    .flatMap(cc => runSafe(cc.parConstruct[MIO](_ => MIO.pure(name.as_??))))
-                    .map(_.upcast[B])
-                    .getOrElse(
-                      runSafe(
-                        MIO.fail(
-                          DerivationError
-                            .UnsupportedUnionCase(Type.plainPrint[B], UnknownMemberCase)
+                  def unknownValue(name: Expr[String]): Expr[B] =
+                    CaseClass
+                      .parse[C]
+                      .toOption
+                      .flatMap(cc => runSafe(cc.parConstruct[MIO](_ => MIO.pure(name.as_??))))
+                      .map(_.upcast[B])
+                      .getOrElse(
+                        runSafe(
+                          MIO.fail(
+                            DerivationError
+                              .UnsupportedUnionCase(Type.plainPrint[B], UnknownMemberCase)
+                          )
                         )
                       )
-                    )
-                case None => Expr.quote(smithy.scala.hearth.HearthCodec.missing(Expr.splice(s)))
-              }
-              Right(
-                ValDefs.directStyle
-                  .scoped { runVals =>
-                    val (result, setResult) =
-                      runVals(ValDefs.createVar[B](Expr.quote(null.asInstanceOf[B])))
-                    val (seen, setSeen) = runVals(ValDefs.createVar[Boolean](Expr.quote(false)))
-                    val (name, setName) = runVals(ValDefs.createVar[String](Expr.quote("")))
-                    (result, setResult, seen, setSeen, name, setName)
-                  }
-                  .use { case (result, setResult, seen, setSeen, name, setName) =>
-                    def assignments(m: Expr[Schema], mr: Expr[ShapeReader]): Expr[Unit] =
-                      matchOnMember(
-                        m,
-                        builders.map { case (index, build) =>
-                          index -> Expr.quote {
-                            Expr.splice(setResult(runSafe(build(mr, m))))
-                            Expr.splice(setSeen(Expr.quote(true)))
+                  ValDefs.directStyle
+                    .scoped { runVals =>
+                      val (result, setResult) =
+                        runVals(ValDefs.createVar[B](Expr.quote(null.asInstanceOf[B])))
+                      val (name, setName) = runVals(ValDefs.createVar[String](Expr.quote("")))
+                      (result, setResult, name, setName)
+                    }
+                    .use { case (result, setResult, name, setName) =>
+                      def assignments(m: Expr[Schema], mr: Expr[ShapeReader]): Expr[Unit] =
+                        matchOnMember(
+                          m,
+                          builders.map { case (index, build) =>
+                            index -> setResult(runSafe(build(mr, m)))
                           }
-                        }
-                      )
-                    Expr.quote {
-                      Expr
-                        .splice(r)
-                        .readStruct(
-                          Expr.splice(s),
-                          (n: String) => Expr.splice(setName(Expr.quote(n)))
-                        ) { (m, mr) =>
+                        )
+                      Expr.quote {
+                        Expr
+                          .splice(r)
+                          .readStruct(
+                            Expr.splice(s),
+                            (n: String) => Expr.splice(setName(Expr.quote(n)))
+                          ) { (m, mr) =>
+                            if (!mr.isNull) Expr.splice(assignments(Expr.quote(m), Expr.quote(mr)))
+                          }
+                        if (Expr.splice(result).asInstanceOf[AnyRef] ne null) Expr.splice(result)
+                        else Expr.splice(unknownValue(name))
+                      }
+                    }
+                case None =>
+                  ValDefs.directStyle
+                    .scoped { runVals =>
+                      runVals(ValDefs.createVar[B](Expr.quote(null.asInstanceOf[B])))
+                    }
+                    .use { case (result, setResult) =>
+                      def assignments(m: Expr[Schema], mr: Expr[ShapeReader]): Expr[Unit] =
+                        matchOnMember(
+                          m,
+                          builders.map { case (index, build) =>
+                            index -> setResult(runSafe(build(mr, m)))
+                          }
+                        )
+                      Expr.quote {
+                        Expr.splice(r).readStruct(Expr.splice(s)) { (m, mr) =>
                           if (!mr.isNull) Expr.splice(assignments(Expr.quote(m), Expr.quote(mr)))
                         }
-                      if (Expr.splice(seen)) Expr.splice(result)
-                      else Expr.splice(unknownValue(name))
+                        if (Expr.splice(result).asInstanceOf[AnyRef] ne null) Expr.splice(result)
+                        else smithy.scala.hearth.HearthCodec.missing(Expr.splice(s))
+                      }
                     }
-                  }
-              )
+              })
             }
           }
     }
@@ -1443,28 +1682,22 @@ private[hearth] trait HearthCodecMacrosImpl extends FlatCode { this: MacroCommon
     * What a codec says for a missing required member of its type: a union's unknown case, else
     * nothing.
     */
-  private def absentOf[A: Type]: MIO[Expr[Option[A]]] = {
-    implicit val OptionA: Type[Option[A]] = Types.Option[A]
-    implicit val StringT: Type[String]    = Types.String
-    val unknown                           = for {
+  private def absentOf[A: Type]: MIO[Option[Expr[A]]] = {
+    implicit val StringT: Type[String] = Types.String
+    val unknown                        = for {
       cases      <- unionCases[A].toOption
       (_, child) <- cases.find(_._1 == UnknownMemberCase)
-    } yield {
-      import child.Underlying as C
-      CaseClass.parse[C].toOption.flatMap { cc =>
-        cc.parConstruct[MIO](_ => MIO.pure(Expr("").as_??))
-          .unsafe
-          .runSync
-          ._2
-          .toOption
-          .flatten
-          .map(_.upcast[A])
-      }
+    } yield child
+    unknown match {
+      case None        => MIO.pure(None)
+      case Some(child) =>
+        import child.Underlying as C
+        CaseClass.parse[C].toOption match {
+          case None     => MIO.pure(None)
+          case Some(cc) =>
+            cc.parConstruct[MIO](_ => MIO.pure(Expr("").as_??)).map(_.map(_.upcast[A]))
+        }
     }
-    MIO.pure(unknown.flatten match {
-      case Some(value) => Expr.quote(Some(Expr.splice(value)))
-      case None        => Expr.quote(None)
-    })
   }
 
 }

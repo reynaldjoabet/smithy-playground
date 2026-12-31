@@ -39,6 +39,15 @@ object HearthCodec {
   def instance[A](
       schema: Schema,
       writeFn: (ShapeWriter, Schema, A) => Unit,
+      readFn: (ShapeReader, Schema) => A
+  ): SchemaCodec[A] = new DerivedCodecNoAbsent[A](schema, writeFn, readFn)
+
+  /**
+    * Derived codecs with a custom `absent` value (such as unions with `UnknownMember`).
+    */
+  def instance[A](
+      schema: Schema,
+      writeFn: (ShapeWriter, Schema, A) => Unit,
       readFn: (ShapeReader, Schema) => A,
       absent: => Option[A]
   ): SchemaCodec[A] = new DerivedCodec[A](schema, writeFn, readFn, () => absent)
@@ -71,6 +80,17 @@ object HearthCodec {
     * retries reuse it.
     */
   def idempotencyToken(): String = UUID.randomUUID().toString
+
+}
+
+private final class DerivedCodecNoAbsent[A](
+    val schema: Schema,
+    writeFn: (ShapeWriter, Schema, A) => Unit,
+    readFn: (ShapeReader, Schema) => A
+) extends SchemaCodec[A] {
+
+  def write(writer: ShapeWriter, s: Schema, value: A): Unit = writeFn(writer, s, value)
+  def read(reader: ShapeReader, s: Schema): A               = readFn(reader, s)
 
 }
 

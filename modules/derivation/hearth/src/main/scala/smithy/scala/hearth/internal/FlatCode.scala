@@ -46,12 +46,25 @@ private[hearth] trait FlatCode { this: MacroCommons =>
     }
 
   /**
-    * The statements one after the other.
+    * The statements one after the other, without appending a trailing `()` on the last chunk.
     */
   protected def inOrder(statements: List[Expr[Unit]]): Expr[Unit] = {
     implicit val UnitT: Type[Unit] = Type.of[Unit]
-    chunked[Expr[Unit], Unit](statements, Expr.quote(())) { (chunk, next) =>
-      balanced((chunk :+ next).toVector)
+    if (statements.isEmpty) Expr.quote(())
+    else if (statements.size <= ChunkSize) balanced(statements.toVector)
+    else {
+      val (cache, first) =
+        statements.grouped(ChunkSize).toList.zipWithIndex.foldRight(
+          (ValDefsCache.empty, Option.empty[Expr[Unit]])
+        ) { case ((chunk, index), (defs, next)) =>
+          val key   = s"chunk$index"
+          val body  = balanced((chunk ++ next).toVector)
+          val built = ValDefBuilder
+            .ofDef0[Unit](FreshName.FromPrefix("chunk"))
+            .buildCachedWith(defs, key)(_ => body)
+          (built, Some(built.get0Ary[Unit](key).getOrElse(body)))
+        }
+      cache.toValDefs.use(_ => first.get)
     }
   }
 

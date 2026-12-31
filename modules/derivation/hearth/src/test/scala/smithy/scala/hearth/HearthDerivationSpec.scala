@@ -113,6 +113,50 @@ class HearthDerivationSpec extends munit.FunSuite {
     assertEquals(read[Labelled]("""{"shout":"A"}"""), Labelled(Tag(""), Shout("a"), None))
   }
 
+  test("an empty case class writes as {} and reads back") {
+    assertEquals(write(Empty()), "{}")
+    assertEquals(read[Empty]("{}"), Empty())
+    assertEquals(read[Empty]("""{"ignored":1}"""), Empty())
+  }
+
+  test("Scala 3 named tuples (including single-field and computed NamedTuple.From) derive as structures") {
+    val pair: EndpointTuple = (host = "localhost", port = 8080)
+    assertEquals(write(pair)(using endpointTupleCodec), """{"host":"localhost","port":8080}""")
+    assertEquals(
+      read[EndpointTuple](write(pair)(using endpointTupleCodec))(using endpointTupleCodec),
+      pair
+    )
+
+    val single: SingleNamedTuple = (only = "hi")
+    assertEquals(write(single)(using singleNamedTupleCodec), """{"only":"hi"}""")
+    assertEquals(
+      read[SingleNamedTuple](write(single)(using singleNamedTupleCodec))(using
+        singleNamedTupleCodec
+      ),
+      single
+    )
+
+    val computed: ComputedEndpoint = (host = "example.com", port = 443)
+    assertEquals(
+      write(computed)(using computedEndpointCodec),
+      """{"host":"example.com","port":443}"""
+    )
+    assertEquals(
+      read[ComputedEndpoint](write(computed)(using computedEndpointCodec))(using
+        computedEndpointCodec
+      ),
+      computed
+    )
+  }
+
+  test("a union without UnknownMember reads known cases and fails on empty/unknown input") {
+    assertEquals(write[StrictChoice](StrictChoice.Num(42)), """{"num":42}""")
+    assertEquals(read[StrictChoice]("""{"num":42}"""), StrictChoice.Num(42))
+    assertEquals(write[StrictChoice](StrictChoice.Flag), """{"flag":{}}""")
+    assertEquals(read[StrictChoice]("""{"flag":{}}"""), StrictChoice.Flag)
+    intercept[SerializationException](read[StrictChoice]("""{"other":1}"""))
+  }
+
 }
 
 object HearthDerivationSpec {
@@ -306,6 +350,53 @@ object HearthDerivationSpec {
     )
 
     given codec: SchemaCodec[Labelled] = HearthCodec.derived[Labelled](schema)
+
+  }
+
+  final case class Empty()
+  object Empty {
+    lazy val schema: Schema         = Schema.aggregate(ShapeId("test", "Empty"), ShapeType.Structure)()
+    given codec: SchemaCodec[Empty] = HearthCodec.derived[Empty](schema)
+  }
+
+  final case class Endpoint(host: String, port: Int)
+
+  type EndpointTuple    = (host: String, port: Int)
+  type SingleNamedTuple = (only: String)
+  type ComputedEndpoint = NamedTuple.From[Endpoint]
+
+  private lazy val endpointSchema: Schema =
+    Schema.aggregate(ShapeId("test", "Endpoint"), ShapeType.Structure)(
+      MemberDef("host", () => Prelude.String),
+      MemberDef("port", () => Prelude.Integer)
+    )
+
+  val endpointTupleCodec: SchemaCodec[EndpointTuple] =
+    HearthCodec.derived[EndpointTuple](endpointSchema)
+
+  val singleNamedTupleCodec: SchemaCodec[SingleNamedTuple] =
+    HearthCodec.derived[SingleNamedTuple](
+      Schema.aggregate(ShapeId("test", "SingleNamedTuple"), ShapeType.Structure)(
+        MemberDef("only", () => Prelude.String)
+      )
+    )
+
+  val computedEndpointCodec: SchemaCodec[ComputedEndpoint] =
+    HearthCodec.derived[ComputedEndpoint](endpointSchema)
+
+  enum StrictChoice derives CanEqual {
+    case Num(value: Int)
+    case Flag
+  }
+
+  object StrictChoice {
+
+    lazy val schema: Schema = Schema.aggregate(ShapeId("test", "StrictChoice"), ShapeType.Union)(
+      MemberDef("num", () => Prelude.Integer),
+      MemberDef("flag", () => Prelude.Unit)
+    )
+
+    given codec: SchemaCodec[StrictChoice] = HearthCodec.derived[StrictChoice](schema)
 
   }
 
