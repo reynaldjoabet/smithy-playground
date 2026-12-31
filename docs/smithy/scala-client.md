@@ -2,6 +2,12 @@
 
 This playground includes a small Smithy client generator for Scala 3, built the way the earlier pages describe: generated code holds only shapes and schemas, and a hand-written runtime holds the codec, the protocols, auth, the transport and the retry pipeline. It's a teaching implementation, not a production SDK; [what it leaves out](#what-it-leaves-out) is listed at the end.
 
+## Proposed Scala architecture
+
+![Smithy model analysis feeds schema export and Scala client and server generation. Both runtimes share protocols and codecs built on Schema and ShapeCodec.](images/scala-architecture.svg)
+
+The client generator uses an intermediate representation for services, operations and pagination. Schema exporters currently read the Smithy model directly. The shared intermediate representation for exporters, Scala server generator and server runtime are proposed extensions.
+
 ## The modules
 
 The code is split the way smithy-java and smithy-kotlin split theirs: a small core with no dependencies, one module per concern above it, and each format codec on its own, so a client pulls in only the formats its protocol needs. Every module is its own sbt project and artifact (`smithy-scala-<name>`).

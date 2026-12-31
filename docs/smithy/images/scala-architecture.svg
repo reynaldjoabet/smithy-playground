@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2346 2152" role="img" aria-labelledby="title">
+  <title id="title">Proposed Smithy Scala architecture</title>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="10" refX="8" refY="8" orient="auto">
+      <path d="M1 1 L8 8 L15 1" stroke="#929292" stroke-width="2" fill="none"/>
+    </marker>
+    <style>
+      rect { fill: #0e283f; stroke: #293947; stroke-width: 2 }
+      text { font: bold 28px Arial, sans-serif; fill: #80c2ff; text-anchor: middle }
+    </style>
+  </defs>
+  <path fill="#121314" d="M0 0H2346V2152H0Z"/>
+  <g fill="none" stroke="#929292" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M1477 136 V200"/>
+    <path d="M1477 336 V400"/>
+    <path d="M1345 536 V563 Q1345 576 1332 576 H592 Q579 576 579 589 V640"/>
+    <path d="M1477 536 V603 Q1477 616 1464 616 H1091 Q1078 616 1078 629 V644"/>
+    <path d="M1610 536 V640"/>
+    <path d="M1078 776 V840"/>
+    <path d="M1610 776 V840"/>
+    <path d="M1078 976 V1040"/>
+    <path d="M1610 976 V1040"/>
+    <path d="M975 1176 V1203 Q975 1216 962 1216 H200 Q187 1216 187 1229 V1280"/>
+    <path d="M1044 1176 V1243 Q1044 1256 1031 1256 H659 Q646 1256 646 1269 V1284"/>
+    <path d="M1112 1176 V1280"/>
+    <path d="M1181 1176 V1203 Q1181 1216 1194 1216 H1493 Q1506 1216 1506 1229 V1280"/>
+    <path d="M1610 1176 V1280"/>
+    <path d="M1465 1416 V1443 Q1465 1456 1452 1456 H565 Q552 1456 552 1469 V1560"/>
+    <path d="M1527 1416 V1483 Q1527 1496 1514 1496 H940 Q927 1496 927 1509 V1560"/>
+    <path d="M1589 1416 V1523 Q1589 1536 1576 1536 H1315 Q1302 1536 1302 1549 V1564"/>
+    <path d="M1651 1416 V1560"/>
+    <path d="M552 1696 V1763 Q552 1776 565 1776 H1175 Q1188 1776 1188 1789 V1804"/>
+    <path d="M927 1696 V1723 Q927 1736 940 1736 H1232 Q1245 1736 1245 1749 V1800"/>
+    <path d="M1302 1696 V1800"/>
+    <path d="M1651 1696 V1723 Q1651 1736 1638 1736 H1372 Q1359 1736 1359 1749 V1800"/>
+    <path d="M1274 1936 V1963 Q1274 1976 1287 1976 H1552 Q1565 1976 1565 1989 V2004"/>
+    <path d="M1687 1936 V2000"/>
+    <path d="M2144 1936 V1963 Q2144 1976 2131 1976 H1822 Q1809 1976 1809 1989 V2004"/>
+  </g>
+  <g transform="translate(1477 76)">
+    <rect x="-164" y="-60" width="328" height="120" rx="32"/>
+    <text y="10">Smithy Model</text>
+  </g>
+  <g transform="translate(1477 276)">
+    <rect x="-174" y="-60" width="348" height="120" rx="32"/>
+    <text y="10">Model Analysis</text>
+  </g>
+  <g transform="translate(1477 476)">
+    <rect x="-265" y="-60" width="530" height="120" rx="32"/>
+    <text y="10">Intermediate Representation</text>
+  </g>
+  <g transform="translate(579 716)">
+    <rect x="-196" y="-60" width="392" height="120" rx="32"/>
+    <text y="10">Schema Exporters</text>
+  </g>
+  <g transform="translate(1078 716)">
+    <rect x="-223.5" y="-60" width="447" height="120" rx="32"/>
+    <text y="10">Scala Client Generator</text>
+  </g>
+  <g transform="translate(1610 716)">
+    <rect x="-228.5" y="-60" width="457" height="120" rx="32"/>
+    <text y="10">Scala Server Generator</text>
+  </g>
+  <g transform="translate(1078 916)">
+    <rect x="-193.5" y="-60" width="387" height="120" rx="32"/>
+    <text y="10">Generated Clients</text>
+  </g>
+  <g transform="translate(1610 916)">
+    <rect x="-198.5" y="-60" width="397" height="120" rx="32"/>
+    <text y="10">Generated Servers</text>
+  </g>
+  <g transform="translate(1078 1116)">
+    <rect x="-171" y="-60" width="342" height="120" rx="32"/>
+    <text y="10">Client Runtime</text>
+  </g>
+  <g transform="translate(1610 1116)">
+    <rect x="-176" y="-60" width="352" height="120" rx="32"/>
+    <text y="10">Server Runtime</text>
+  </g>
+  <g transform="translate(187 1356)">
+    <rect x="-171" y="-60" width="342" height="120" rx="32"/>
+    <text y="10">Authentication</text>
+  </g>
+  <g transform="translate(646 1356)">
+    <rect x="-207.5" y="-60" width="415" height="120" rx="32"/>
+    <text y="10">Endpoint Resolution</text>
+  </g>
+  <g transform="translate(1112 1356)">
+    <rect x="-179.5" y="-60" width="359" height="120" rx="32"/>
+    <text y="10">HTTP Transport</text>
+  </g>
+  <g transform="translate(1558 1356)">
+    <rect x="-155.5" y="-60" width="311" height="120" rx="32"/>
+    <text y="10">Protocol API</text>
+  </g>
+  <g transform="translate(552 1636)">
+    <rect x="-150" y="-60" width="300" height="120" rx="32"/>
+    <text y="10">REST JSON</text>
+  </g>
+  <g transform="translate(927 1636)">
+    <rect x="-146" y="-60" width="292" height="120" rx="32"/>
+    <text y="10">AWS JSON</text>
+  </g>
+  <g transform="translate(1302 1636)">
+    <rect x="-149" y="-60" width="298" height="120" rx="32"/>
+    <text y="10">AWS Query</text>
+  </g>
+  <g transform="translate(1651 1636)">
+    <rect x="-120.5" y="-60" width="241" height="120" rx="32"/>
+    <text y="10">RPC v2</text>
+  </g>
+  <g transform="translate(1274 1876)">
+    <rect x="-142" y="-60" width="284" height="120" rx="32"/>
+    <text y="10">Codec API</text>
+  </g>
+  <g transform="translate(1687 1876)">
+    <rect x="-191" y="-60" width="382" height="120" rx="32"/>
+    <text y="10">Hearth Derivation</text>
+  </g>
+  <g transform="translate(2144 1876)">
+    <rect x="-186" y="-60" width="372" height="120" rx="32"/>
+    <text y="10">Mirror Derivation</text>
+  </g>
+  <g transform="translate(1687 2076)">
+    <rect x="-244.5" y="-60" width="489" height="120" rx="32"/>
+    <text y="10">Schema and ShapeCodec</text>
+  </g>
+</svg>
