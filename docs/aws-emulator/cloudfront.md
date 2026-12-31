@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `cloudfront`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `cloudfront`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListDistributions`:
 
@@ -36,9 +36,9 @@ The origin is the load balancer; the cache policy is AWS's managed `CachingOptim
 POST /2020-05-31/distribution HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095639Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 751
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <DistributionConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>docs-demo-1</CallerReference>
@@ -72,19 +72,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 201 Created
 content-type: application/xml
-location: https://127.0.0.1:9297/2020-05-31/distribution/ECPJE9T04F1WK1
-etag: ESDZ5X66LUA5T2
-x-amzn-requestid: bee56022-d8c2-412f-b069-dd19c67e9ef7
+location: https://127.0.0.1:9297/2020-05-31/distribution/E2M2AQGDEDUBH0
+etag: EBCZZ0ITGBX1S1
+x-amzn-requestid: a08142aa-45fe-4115-a262-41d8162e8f79
 content-length: 3385
-date: Wed, 16 Dec 2026 09:56:39 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <Distribution xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>ECPJE9T04F1WK1</Id>
-  <ARN>arn:aws:cloudfront::000000000000:distribution/ECPJE9T04F1WK1</ARN>
+  <Id>E2M2AQGDEDUBH0</Id>
+  <ARN>arn:aws:cloudfront::000000000000:distribution/E2M2AQGDEDUBH0</ARN>
   <Status>InProgress</Status>
-  <LastModifiedTime>2026-12-16T09:56:39.467Z</LastModifiedTime>
+  <LastModifiedTime>2026-12-31T20:13:55.152Z</LastModifiedTime>
   <InProgressInvalidationBatches>0</InProgressInvalidationBatches>
-  <DomainName>127.0.0.1:46837</DomainName>
+  <DomainName>127.0.0.1:41691</DomainName>
   <ActiveTrustedSigners>
     <Enabled>false</Enabled>
     <Quantity>0</Quantity>
@@ -146,10 +146,10 @@ date: Wed, 16 Dec 2026 09:56:39 GMT
 **Request**
 
 ```http
-GET /2020-05-31/distribution/ECPJE9T04F1WK1 HTTP/1.1
+GET /2020-05-31/distribution/E2M2AQGDEDUBH0 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095639Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -157,18 +157,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-etag: ESDZ5X66LUA5T2
-x-amzn-requestid: eee73148-4833-4817-a5a1-76ac6cb99288
+etag: EBCZZ0ITGBX1S1
+x-amzn-requestid: 1e02dff9-d3e6-4095-b4d1-555ca21512ef
 content-length: 3385
-date: Wed, 16 Dec 2026 09:56:39 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <Distribution xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>ECPJE9T04F1WK1</Id>
-  <ARN>arn:aws:cloudfront::000000000000:distribution/ECPJE9T04F1WK1</ARN>
+  <Id>E2M2AQGDEDUBH0</Id>
+  <ARN>arn:aws:cloudfront::000000000000:distribution/E2M2AQGDEDUBH0</ARN>
   <Status>InProgress</Status>
-  <LastModifiedTime>2026-12-16T09:56:39.467Z</LastModifiedTime>
+  <LastModifiedTime>2026-12-31T20:13:55.152Z</LastModifiedTime>
   <InProgressInvalidationBatches>0</InProgressInvalidationBatches>
-  <DomainName>127.0.0.1:46837</DomainName>
+  <DomainName>127.0.0.1:41691</DomainName>
   <ActiveTrustedSigners>
     <Enabled>false</Enabled>
     <Quantity>0</Quantity>
@@ -232,12 +232,12 @@ Removes cached copies of the paths before they expire.
 **Request**
 
 ```http
-POST /2020-05-31/distribution/ECPJE9T04F1WK1/invalidation HTTP/1.1
+POST /2020-05-31/distribution/E2M2AQGDEDUBH0/invalidation HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095639Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 221
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <InvalidationBatch xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Paths>
@@ -255,15 +255,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 201 Created
 content-type: application/xml
-location: https://127.0.0.1:9297/2020-05-31/distribution/ECPJE9T04F1WK1/invalidation/I6C7UJCZV0A02R3MUBS2BTSG72
-x-amzn-requestid: a4ce539e-83a9-45ec-b57b-afd04fb53363
+location: https://127.0.0.1:9297/2020-05-31/distribution/E2M2AQGDEDUBH0/invalidation/IHCEIU4AP6P9OZBP29JYB9UGLR
+x-amzn-requestid: de37e3b9-9cf7-4145-be52-3e67278b06c9
 content-length: 361
-date: Wed, 16 Dec 2026 09:56:39 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <Invalidation xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>I6C7UJCZV0A02R3MUBS2BTSG72</Id>
+  <Id>IHCEIU4AP6P9OZBP29JYB9UGLR</Id>
   <Status>InProgress</Status>
-  <CreateTime>2026-12-16T09:56:39.486Z</CreateTime>
+  <CreateTime>2026-12-31T20:13:55.202Z</CreateTime>
   <InvalidationBatch>
     <Paths>
       <Quantity>1</Quantity>
@@ -283,10 +283,10 @@ The config to change, with its current `ETag`.
 **Request**
 
 ```http
-GET /2020-05-31/distribution/ECPJE9T04F1WK1/config HTTP/1.1
+GET /2020-05-31/distribution/E2M2AQGDEDUBH0/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095639Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -294,10 +294,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-etag: ESDZ5X66LUA5T2
-x-amzn-requestid: 42f5cffa-b6ba-40dc-9114-305ba67d685a
+etag: EBCZZ0ITGBX1S1
+x-amzn-requestid: 57d77dcb-7826-4bef-a429-e48d74221b31
 content-length: 2884
-date: Wed, 16 Dec 2026 09:56:39 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <DistributionConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>docs-demo-1</CallerReference>
@@ -369,13 +369,13 @@ The whole config again, with `Enabled` false. An update must also give `SmoothSt
 **Request**
 
 ```http
-PUT /2020-05-31/distribution/ECPJE9T04F1WK1/config HTTP/1.1
+PUT /2020-05-31/distribution/E2M2AQGDEDUBH0/config HTTP/1.1
 Content-Type: application/xml
-If-Match: ESDZ5X66LUA5T2
+If-Match: EBCZZ0ITGBX1S1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095639Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 818
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
 
 <DistributionConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>docs-demo-1</CallerReference>
@@ -411,18 +411,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-etag: EE0XEHGT9W1LV3
-x-amzn-requestid: 4f88cda8-ac39-489d-9a97-66bc30de531d
+etag: ETH8BXKYJJS232
+x-amzn-requestid: 45d86ed9-d0a1-477c-ae2e-a69d52ff0438
 content-length: 3386
-date: Wed, 16 Dec 2026 09:56:39 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <Distribution xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>ECPJE9T04F1WK1</Id>
-  <ARN>arn:aws:cloudfront::000000000000:distribution/ECPJE9T04F1WK1</ARN>
+  <Id>E2M2AQGDEDUBH0</Id>
+  <ARN>arn:aws:cloudfront::000000000000:distribution/E2M2AQGDEDUBH0</ARN>
   <Status>InProgress</Status>
-  <LastModifiedTime>2026-12-16T09:56:39.494Z</LastModifiedTime>
+  <LastModifiedTime>2026-12-31T20:13:55.208Z</LastModifiedTime>
   <InProgressInvalidationBatches>1</InProgressInvalidationBatches>
-  <DomainName>127.0.0.1:46837</DomainName>
+  <DomainName>127.0.0.1:41691</DomainName>
   <ActiveTrustedSigners>
     <Enabled>false</Enabled>
     <Quantity>0</Quantity>
@@ -484,11 +484,11 @@ date: Wed, 16 Dec 2026 09:56:39 GMT
 **Request**
 
 ```http
-DELETE /2020-05-31/distribution/ECPJE9T04F1WK1 HTTP/1.1
-If-Match: EE0XEHGT9W1LV3
+DELETE /2020-05-31/distribution/E2M2AQGDEDUBH0 HTTP/1.1
+If-Match: ETH8BXKYJJS232
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -496,45 +496,47 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 204 No Content
 content-type: application/xml
-x-amzn-requestid: a652b96b-c575-43a8-b302-22cc82c7162d
-date: Wed, 16 Dec 2026 09:56:40 GMT
+x-amzn-requestid: 74443cec-8413-4fb4-8f99-79c3ede2ea65
+date: Thu, 31 Dec 2026 20:13:55 GMT
 ```
 
 ## Operations
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 167 operations, 39 accepted the placeholder call, 9 answer `501 NotImplemented`, and the rest refused it with a modelled error.
+Of 167 operations, 39 accepted the placeholder call, 7 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.1528* answered `501` in 1.0.1285.
 
 ### AssociateAlias
 
 The AssociateAlias API operation only supports standard distributions.
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 PUT /2020-05-31/distribution/example/associate-alias?Alias=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: d737588a-56c3-4981-a8a4-a3102bdf18ea
-content-length: 303
-date: Wed, 16 Dec 2026 09:56:40 GMT
+x-amzn-requestid: 38ed3ccc-227e-40be-a113-0341350bded1
+content-length: 268
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
-    <Type>Receiver</Type>
-    <Code>NotImplemented</Code>
-    <Message>operation AssociateAlias is scaffolded but not implemented in this emulator</Message>
+    <Type>Sender</Type>
+    <Code>NoSuchDistribution</Code>
+    <Message>TargetDistributionId format is invalid</Message>
   </Error>
-  <RequestId>d737588a-56c3-4981-a8a4-a3102bdf18ea</RequestId>
+  <RequestId>38ed3ccc-227e-40be-a113-0341350bded1</RequestId>
 </ErrorResponse>
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`404` `NoSuchDistribution`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### AssociateDistributionTenantWebACL
 
@@ -544,9 +546,9 @@ Associates the WAF web ACL with a distribution tenant.
 PUT /2020-05-31/distribution-tenant/example/associate-web-acl HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 221
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <AssociateDistributionTenantWebACLRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <WebACLArn>arn:aws:cloudfront:us-east-1:000000000000:example/example</WebACLArn>
@@ -556,9 +558,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: a4140f54-92a0-4bf5-b118-48baca98e510
+x-amzn-requestid: 3b0c79f9-60fb-47ef-a8cb-fa36db7173cb
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -566,7 +568,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>a4140f54-92a0-4bf5-b118-48baca98e510</RequestId>
+  <RequestId>3b0c79f9-60fb-47ef-a8cb-fa36db7173cb</RequestId>
 </ErrorResponse>
 ```
 
@@ -580,9 +582,9 @@ Associates the WAF web ACL with a distribution.
 PUT /2020-05-31/distribution/example/associate-web-acl HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 209
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <AssociateDistributionWebACLRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <WebACLArn>arn:aws:cloudfront:us-east-1:000000000000:example/example</WebACLArn>
@@ -592,9 +594,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 808b77fa-05b0-4eca-9b31-d1aafd4cb0e8
+x-amzn-requestid: b01be7d5-99de-4568-92b4-dd52a984da46
 content-length: 268
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -602,7 +604,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>The specified distribution does not exist.</Message>
   </Error>
-  <RequestId>808b77fa-05b0-4eca-9b31-d1aafd4cb0e8</RequestId>
+  <RequestId>b01be7d5-99de-4568-92b4-dd52a984da46</RequestId>
 </ErrorResponse>
 ```
 
@@ -616,9 +618,9 @@ Creates a staging distribution using the configuration of the provided primary d
 POST /2020-05-31/distribution/example/copy HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 149
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CopyDistributionRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -628,9 +630,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: eeafabb6-6455-40d6-8a9c-2be867c308c7
+x-amzn-requestid: 58aadb1f-8a92-494a-9f68-fd555843a26f
 content-length: 269
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -638,7 +640,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>PrimaryDistributionId format is invalid</Message>
   </Error>
-  <RequestId>eeafabb6-6455-40d6-8a9c-2be867c308c7</RequestId>
+  <RequestId>58aadb1f-8a92-494a-9f68-fd555843a26f</RequestId>
 </ErrorResponse>
 ```
 
@@ -652,9 +654,9 @@ Creates an Anycast static IP list.
 POST /2020-05-31/anycast-ip-list HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 153
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CreateAnycastIpListRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -665,9 +667,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 1c956435-7952-48b4-ad4c-db305fa878d5
+x-amzn-requestid: 9e0a030e-443d-4572-b9b9-ac8bd2be2abc
 content-length: 342
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -675,7 +677,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>The parameter Quantity Invalid quantity provided. The quantity of IPs in an AnycastIpList should be either 3 or 21.</Message>
   </Error>
-  <RequestId>1c956435-7952-48b4-ad4c-db305fa878d5</RequestId>
+  <RequestId>9e0a030e-443d-4572-b9b9-ac8bd2be2abc</RequestId>
 </ErrorResponse>
 ```
 
@@ -689,9 +691,9 @@ Creates a cache policy.
 POST /2020-05-31/cache-policy HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 133
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CachePolicyConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -702,15 +704,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 201 Created
 content-type: application/xml
-location: https://127.0.0.1:9297/2020-05-31/cache-policy/ff757437-4d4a-4406-adc9-4985d830c4fe
-etag: E9M1Z7EJ1ME0K1
-x-amzn-requestid: 65ac19ea-15be-4c0b-8860-4ff40b170679
+location: https://127.0.0.1:9297/2020-05-31/cache-policy/51e679bd-7d11-4b7d-ac98-58ff5bc14953
+etag: E8NNM8HK4S6JC3
+x-amzn-requestid: dc4e9083-d30f-4311-be9c-5c30bea805ff
 content-length: 321
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <CachePolicy xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>ff757437-4d4a-4406-adc9-4985d830c4fe</Id>
-  <LastModifiedTime>2026-12-16T09:56:40.029Z</LastModifiedTime>
+  <Id>51e679bd-7d11-4b7d-ac98-58ff5bc14953</Id>
+  <LastModifiedTime>2026-12-31T20:13:55.741Z</LastModifiedTime>
   <CachePolicyConfig>
     <Name>example</Name>
     <DefaultTTL>86400</DefaultTTL>
@@ -730,9 +732,9 @@ Creates a new origin access identity.
 POST /2020-05-31/origin-access-identity/cloudfront HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 201
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CloudFrontOriginAccessIdentityConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -743,15 +745,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 201 Created
 content-type: application/xml
-location: https://127.0.0.1:9297/2020-05-31/origin-access-identity/cloudfront/E2YC543TLTBMJ3
-etag: E93SBTC0KB0MU0
-x-amzn-requestid: c7ea8c6f-0372-4ff4-ae20-6df9f50ac8ff
-content-length: 392
-date: Wed, 16 Dec 2026 09:56:40 GMT
+location: https://127.0.0.1:9297/2020-05-31/origin-access-identity/cloudfront/E7922771LTS6P2
+etag: EKPUBBET9FFR42
+x-amzn-requestid: 35667339-b9b6-48ca-abfe-aed364a1bda6
+content-length: 424
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <CloudFrontOriginAccessIdentity xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>E2YC543TLTBMJ3</Id>
-  <S3CanonicalUserId>911d41dc2d6d295606b2a3fe6aea51de3ffecd7abe0529cf7dbde2126a7c7b81</S3CanonicalUserId>
+  <Id>E7922771LTS6P2</Id>
+  <S3CanonicalUserId>4a58b37e011692b8b6ef2010f752770e056a8d9db804e49534f3ec3b24aaacb9610f32913a61fb6e0d4180a4832df254</S3CanonicalUserId>
   <CloudFrontOriginAccessIdentityConfig>
     <CallerReference>example</CallerReference>
     <Comment>example</Comment>
@@ -769,9 +771,9 @@ Creates a connection function.
 POST /2020-05-31/connection-function HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 319
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CreateConnectionFunctionRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -786,24 +788,24 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 201 Created
 content-type: application/xml
-location: https://127.0.0.1:9297/2020-05-31/connection-function/arn:aws:cloudfront::000000000000:connection-function/cf_TkJQjbUHMKEB1JfN2e32dXPVaiu
-etag: EFPUXK7YCA69M0
-x-amzn-requestid: f183a675-32be-4f7b-9968-1841f08c88a0
-content-length: 579
-date: Wed, 16 Dec 2026 09:56:40 GMT
+location: https://127.0.0.1:9297/2020-05-31/connection-function/arn:aws:cloudfront::000000000000:connection-function/cf_Lu2ZSL6BLs9ocUdhihigD6j4Ndg
+etag: E24MJK2OJS8053
+x-amzn-requestid: d0e69b46-a06e-4071-87ec-ba5a2569ba8d
+content-length: 581
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ConnectionFunctionSummary xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
-  <Id>cf_TkJQjbUHMKEB1JfN2e32dXPVaiu</Id>
+  <Id>cf_Lu2ZSL6BLs9ocUdhihigD6j4Ndg</Id>
   <ConnectionFunctionConfig>
     <Comment>example</Comment>
     <Runtime>cloudfront-js-1.0</Runtime>
   </ConnectionFunctionConfig>
-  <ConnectionFunctionArn>arn:aws:cloudfront::000000000000:connection-function/cf_TkJQjbUHMKEB1JfN2e32dXPVaiu</ConnectionFunctionArn>
+  <ConnectionFunctionArn>arn:aws:cloudfront::000000000000:connection-function/cf_Lu2ZSL6BLs9ocUdhihigD6j4Ndg</ConnectionFunctionArn>
   <Status>UNPUBLISHED</Status>
   <Stage>DEVELOPMENT</Stage>
-  <CreatedTime>2026-12-16T09:56:40.04Z</CreatedTime>
-  <LastModifiedTime>2026-12-16T09:56:40.04Z</LastModifiedTime>
+  <CreatedTime>2026-12-31T20:13:55.748Z</CreatedTime>
+  <LastModifiedTime>2026-12-31T20:13:55.748Z</LastModifiedTime>
 </ConnectionFunctionSummary>
 ```
 
@@ -817,9 +819,9 @@ Creates a connection group.
 POST /2020-05-31/connection-group HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CreateConnectionGroupRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -829,22 +831,22 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 201 Created
 content-type: application/xml
-etag: EIJEHSR3P65YI0
-x-amzn-requestid: 61232a9e-fea2-4271-b41c-b62da6671718
+etag: E5LJMSPHN1S7C2
+x-amzn-requestid: aa282cf8-0cc9-4bed-ba99-054e62195b28
 content-length: 540
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ConnectionGroup xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>cg_PUx03BibdQTeG8ClK38dBn9y4mq</Id>
+  <Id>cg_XrsGjLUj5j4vmTNKTMDWEOrgLlF</Id>
   <Name>example</Name>
-  <Arn>arn:aws:cloudfront::000000000000:connection-group/cg_PUx03BibdQTeG8ClK38dBn9y4mq</Arn>
-  <CreatedTime>2026-12-16T09:56:40.042Z</CreatedTime>
-  <LastModifiedTime>2026-12-16T09:56:40.042Z</LastModifiedTime>
+  <Arn>arn:aws:cloudfront::000000000000:connection-group/cg_XrsGjLUj5j4vmTNKTMDWEOrgLlF</Arn>
+  <CreatedTime>2026-12-31T20:13:55.751Z</CreatedTime>
+  <LastModifiedTime>2026-12-31T20:13:55.751Z</LastModifiedTime>
   <Tags>
     <Items></Items>
   </Tags>
   <Ipv6Enabled>true</Ipv6Enabled>
-  <RoutingEndpoint>127.0.0.1:33489</RoutingEndpoint>
+  <RoutingEndpoint>127.0.0.1:33581</RoutingEndpoint>
   <Status>InProgress</Status>
   <Enabled>true</Enabled>
   <IsDefault>false</IsDefault>
@@ -861,9 +863,9 @@ Creates a continuous deployment policy that distributes traffic for a custom dom
 POST /2020-05-31/continuous-deployment-policy HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 230
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <ContinuousDeploymentPolicyConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <StagingDistributionDnsNames>
@@ -876,9 +878,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: a535859c-8da1-44bb-8980-d256532d27cd
+x-amzn-requestid: bf4d8c98-20c0-4ea8-b2da-95f375f1fefa
 content-length: 340
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -886,7 +888,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InconsistentQuantities</Code>
     <Message>The specified quantity of StagingDistributionDnsNames (1) does not match the actual quantity supplied (0).</Message>
   </Error>
-  <RequestId>a535859c-8da1-44bb-8980-d256532d27cd</RequestId>
+  <RequestId>bf4d8c98-20c0-4ea8-b2da-95f375f1fefa</RequestId>
 </ErrorResponse>
 ```
 
@@ -900,9 +902,9 @@ Creates a CloudFront distribution.
 POST /2020-05-31/distribution HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 449
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <DistributionConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -927,9 +929,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 4e5f9159-1c9f-4788-bf0d-d38b59a46f7f
+x-amzn-requestid: 4f10e44a-47fa-4a6e-ab17-2b1db7fd4176
 content-length: 260
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -937,7 +939,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>The parameter MinTTL is required.</Message>
   </Error>
-  <RequestId>4e5f9159-1c9f-4788-bf0d-d38b59a46f7f</RequestId>
+  <RequestId>4f10e44a-47fa-4a6e-ab17-2b1db7fd4176</RequestId>
 </ErrorResponse>
 ```
 
@@ -951,9 +953,9 @@ Creates a distribution tenant.
 POST /2020-05-31/distribution-tenant HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 243
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CreateDistributionTenantRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <DistributionId>example</DistributionId>
@@ -969,9 +971,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 8e787659-2656-42e7-bb47-c2912fa77344
+x-amzn-requestid: 1450ac2c-f497-4dc6-9c19-a733fed795e2
 content-length: 306
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -979,7 +981,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>An argument is invalid: the domain example is a single label, not a domain name</Message>
   </Error>
-  <RequestId>8e787659-2656-42e7-bb47-c2912fa77344</RequestId>
+  <RequestId>1450ac2c-f497-4dc6-9c19-a733fed795e2</RequestId>
 </ErrorResponse>
 ```
 
@@ -993,9 +995,9 @@ Create a new distribution with tags.
 POST /2020-05-31/distribution?WithTags HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 519
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <DistributionConfigWithTags xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <DistributionConfig>
@@ -1023,9 +1025,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: efbcd047-0f57-48c4-9055-7b0781ed82f6
+x-amzn-requestid: 2378be99-f849-4051-be12-5dfeae3d0648
 content-length: 260
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1033,7 +1035,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>The parameter MinTTL is required.</Message>
   </Error>
-  <RequestId>efbcd047-0f57-48c4-9055-7b0781ed82f6</RequestId>
+  <RequestId>2378be99-f849-4051-be12-5dfeae3d0648</RequestId>
 </ErrorResponse>
 ```
 
@@ -1047,9 +1049,9 @@ Create a new field-level encryption configuration.
 POST /2020-05-31/field-level-encryption HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 155
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <FieldLevelEncryptionConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -1059,9 +1061,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 9caaa9c6-9606-4487-bbd9-5575dba69ae8
+x-amzn-requestid: 251b52a4-ecf6-4bc1-9b4f-c3f57de491b2
 content-length: 405
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1069,7 +1071,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>QueryArgProfileEmpty</Code>
     <Message>The query arg profile in field level encryption config cannot be empty when content type profile is empty or when no default profile id is given in any content type profile.</Message>
   </Error>
-  <RequestId>9caaa9c6-9606-4487-bbd9-5575dba69ae8</RequestId>
+  <RequestId>251b52a4-ecf6-4bc1-9b4f-c3f57de491b2</RequestId>
 </ErrorResponse>
 ```
 
@@ -1083,9 +1085,9 @@ Create a field-level encryption profile.
 POST /2020-05-31/field-level-encryption-profile HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 252
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <FieldLevelEncryptionProfileConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -1099,9 +1101,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 096c31b9-f632-4d3b-b949-321c37abebc1
+x-amzn-requestid: cbb6b403-0afe-43c4-8add-7d4f66aa9b90
 content-length: 329
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1109,7 +1111,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InconsistentQuantities</Code>
     <Message>The specified quantity of EncryptionEntity (1) does not match the actual quantity supplied (0).</Message>
   </Error>
-  <RequestId>096c31b9-f632-4d3b-b949-321c37abebc1</RequestId>
+  <RequestId>cbb6b403-0afe-43c4-8add-7d4f66aa9b90</RequestId>
 </ErrorResponse>
 ```
 
@@ -1123,9 +1125,9 @@ Creates a CloudFront function.
 POST /2020-05-31/function HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 259
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CreateFunctionRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -1141,10 +1143,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 HTTP/1.1 201 Created
 content-type: application/xml
 location: https://127.0.0.1:9297/2020-05-31/function/arn:aws:cloudfront::000000000000:function/example
-etag: EKZM54ZHR832P2
-x-amzn-requestid: 5386241f-ed26-491b-9f9d-5def2ef4f49a
-content-length: 483
-date: Wed, 16 Dec 2026 09:56:40 GMT
+etag: EVHNM1MVPIHNF2
+x-amzn-requestid: 455c18b6-453d-4aaf-911a-a88b14e23fe6
+content-length: 485
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <FunctionSummary xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -1156,8 +1158,8 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
   <FunctionMetadata>
     <FunctionARN>arn:aws:cloudfront::000000000000:function/example</FunctionARN>
     <Stage>DEVELOPMENT</Stage>
-    <CreatedTime>2026-12-16T09:56:40.06Z</CreatedTime>
-    <LastModifiedTime>2026-12-16T09:56:40.06Z</LastModifiedTime>
+    <CreatedTime>2026-12-31T20:13:55.772Z</CreatedTime>
+    <LastModifiedTime>2026-12-31T20:13:55.772Z</LastModifiedTime>
   </FunctionMetadata>
 </FunctionSummary>
 ```
@@ -1172,9 +1174,9 @@ Create a new invalidation.
 POST /2020-05-31/distribution/example/invalidation HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 174
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <InvalidationBatch xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Paths>
@@ -1187,9 +1189,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 216ac806-830e-49b2-87ba-6e809a3c0f9d
+x-amzn-requestid: 33f1632b-9209-4bed-af18-656a2a6bc4bb
 content-length: 318
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1197,7 +1199,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InconsistentQuantities</Code>
     <Message>The specified quantity of Paths (1) does not match the actual quantity supplied (0).</Message>
   </Error>
-  <RequestId>216ac806-830e-49b2-87ba-6e809a3c0f9d</RequestId>
+  <RequestId>33f1632b-9209-4bed-af18-656a2a6bc4bb</RequestId>
 </ErrorResponse>
 ```
 
@@ -1211,9 +1213,9 @@ Creates an invalidation for a distribution tenant.
 POST /2020-05-31/distribution-tenant/example/invalidation HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 174
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <InvalidationBatch xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Paths>
@@ -1226,9 +1228,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 2cfe65d3-7c9b-4bd7-939e-8f7cc9be9ed4
+x-amzn-requestid: 3f5b40e8-80d7-426c-93ea-e1c940353729
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1236,7 +1238,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>2cfe65d3-7c9b-4bd7-939e-8f7cc9be9ed4</RequestId>
+  <RequestId>3f5b40e8-80d7-426c-93ea-e1c940353729</RequestId>
 </ErrorResponse>
 ```
 
@@ -1250,9 +1252,9 @@ Creates a key group that you can use with CloudFront signed URLs and signed cook
 POST /2020-05-31/key-group HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 154
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <KeyGroupConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -1265,9 +1267,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: faf3cfdd-7f8d-4817-8779-7a9a02ea912c
+x-amzn-requestid: a81a03ac-3ef4-4910-be01-123eecae299e
 content-length: 291
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1275,7 +1277,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>The specified CloudFront public key does not exist in key group.</Message>
   </Error>
-  <RequestId>faf3cfdd-7f8d-4817-8779-7a9a02ea912c</RequestId>
+  <RequestId>a81a03ac-3ef4-4910-be01-123eecae299e</RequestId>
 </ErrorResponse>
 ```
 
@@ -1289,9 +1291,9 @@ Specifies the key value store resource to add to your account.
 POST /2020-05-31/key-value-store HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 133
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CreateKeyValueStoreRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -1301,19 +1303,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 201 Created
 content-type: application/xml
-etag: EBOA1I3N31HI61
-location: https://127.0.0.1:9297/2020-05-31/key-value-store/arn:aws:cloudfront::000000000000:key-value-store/fa810428-d28d-4334-8bdb-e37a54db9ae8
-x-amzn-requestid: e51d608c-92d8-4d27-8298-cf05e662b01c
+etag: ER63DU45IAN0C0
+location: https://127.0.0.1:9297/2020-05-31/key-value-store/arn:aws:cloudfront::000000000000:key-value-store/66b52156-f97a-4b41-86ba-36f2e57aae38
+x-amzn-requestid: 335dea80-5537-489b-9767-394c1e26010b
 content-length: 357
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <KeyValueStore xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
-  <Id>fa810428-d28d-4334-8bdb-e37a54db9ae8</Id>
+  <Id>66b52156-f97a-4b41-86ba-36f2e57aae38</Id>
   <Comment></Comment>
-  <ARN>arn:aws:cloudfront::000000000000:key-value-store/fa810428-d28d-4334-8bdb-e37a54db9ae8</ARN>
+  <ARN>arn:aws:cloudfront::000000000000:key-value-store/66b52156-f97a-4b41-86ba-36f2e57aae38</ARN>
   <Status>PROVISIONING</Status>
-  <LastModifiedTime>2026-12-16T09:56:40.067Z</LastModifiedTime>
+  <LastModifiedTime>2026-12-31T20:13:55.784Z</LastModifiedTime>
 </KeyValueStore>
 ```
 
@@ -1327,9 +1329,9 @@ Enables or disables additional Amazon CloudWatch metrics for the specified Cloud
 POST /2020-05-31/distributions/example/monitoring-subscription HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 105
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <MonitoringSubscription xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/"></MonitoringSubscription>
 ```
@@ -1337,9 +1339,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: c86010e8-54c5-444c-9105-1521c4ead31c
+x-amzn-requestid: 4fb4e84e-d94f-43fa-aa48-93001334a4a6
 content-length: 262
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1347,7 +1349,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>DistributionId format is invalid</Message>
   </Error>
-  <RequestId>c86010e8-54c5-444c-9105-1521c4ead31c</RequestId>
+  <RequestId>4fb4e84e-d94f-43fa-aa48-93001334a4a6</RequestId>
 </ErrorResponse>
 ```
 
@@ -1361,9 +1363,9 @@ Creates a new origin access control in CloudFront.
 POST /2020-05-31/origin-access-control HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 276
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <OriginAccessControlConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -1376,14 +1378,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 201 Created
 content-type: application/xml
-location: https://127.0.0.1:9297/2020-05-31/origin-access-control/EGDL3PRUXEB2P2
-etag: EZJ62ISU02CDM1
-x-amzn-requestid: 695d1abd-8260-4cf1-8b7b-b51e77beaa08
+location: https://127.0.0.1:9297/2020-05-31/origin-access-control/EUK6JVB21ELIT2
+etag: E7BFFDJIK69FR3
+x-amzn-requestid: 191fcb94-422d-4e82-8ed2-556106af328f
 content-length: 342
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <OriginAccessControl xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>EGDL3PRUXEB2P2</Id>
+  <Id>EUK6JVB21ELIT2</Id>
   <OriginAccessControlConfig>
     <Name>example</Name>
     <SigningProtocol>sigv4</SigningProtocol>
@@ -1403,9 +1405,9 @@ Creates an origin request policy.
 POST /2020-05-31/origin-request-policy HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 355
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <OriginRequestPolicyConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -1424,15 +1426,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 201 Created
 content-type: application/xml
-location: https://127.0.0.1:9297/2020-05-31/origin-request-policy/b6c2d4f2-5925-4b3e-8e74-a7f1b6070e6c
-etag: EX0BJF0T8U0CQ0
-x-amzn-requestid: b1ba6019-428c-4a0b-aaf5-a919c8a6e787
+location: https://127.0.0.1:9297/2020-05-31/origin-request-policy/79dd9fd0-1fa6-45f3-9392-c16f64afd483
+etag: EMB6PPNOLMNM62
+x-amzn-requestid: 0c6add46-0395-4e67-9531-0d92d153a8b8
 content-length: 504
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <OriginRequestPolicy xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>b6c2d4f2-5925-4b3e-8e74-a7f1b6070e6c</Id>
-  <LastModifiedTime>2026-12-16T09:56:40.074Z</LastModifiedTime>
+  <Id>79dd9fd0-1fa6-45f3-9392-c16f64afd483</Id>
+  <LastModifiedTime>2026-12-31T20:13:55.793Z</LastModifiedTime>
   <OriginRequestPolicyConfig>
     <Name>example</Name>
     <HeadersConfig>
@@ -1458,9 +1460,9 @@ Uploads a public key to CloudFront that you can use with signed URLs and signed 
 POST /2020-05-31/public-key HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 185
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <PublicKeyConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -1472,9 +1474,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 5c8337f1-c03e-48b0-8515-2b4adde5172f
+x-amzn-requestid: fec9f46c-67a9-46fe-a26b-af4f61f8ff25
 content-length: 292
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1482,7 +1484,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Your request contains empty/invalid/out of limits RSA Encoded Key</Message>
   </Error>
-  <RequestId>5c8337f1-c03e-48b0-8515-2b4adde5172f</RequestId>
+  <RequestId>fec9f46c-67a9-46fe-a26b-af4f61f8ff25</RequestId>
 </ErrorResponse>
 ```
 
@@ -1496,9 +1498,9 @@ Creates a real-time log configuration.
 POST /2020-05-31/realtime-log-config HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 282
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CreateRealtimeLogConfigRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <EndPoints>
@@ -1517,17 +1519,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 9ad97977-7c6a-4ae1-9b82-61c26c81ae70
-content-length: 328
-date: Wed, 16 Dec 2026 09:56:40 GMT
+x-amzn-requestid: bae65773-9962-4c2a-b913-387646985de5
+content-length: 289
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
     <Type>Sender</Type>
     <Code>InvalidArgument</Code>
-    <Message>An argument is invalid: the only valid EndPoint StreamType is Kinesis but the request submits example</Message>
+    <Message>The parameter EndPoint example is not a supported stream type.</Message>
   </Error>
-  <RequestId>9ad97977-7c6a-4ae1-9b82-61c26c81ae70</RequestId>
+  <RequestId>bae65773-9962-4c2a-b913-387646985de5</RequestId>
 </ErrorResponse>
 ```
 
@@ -1541,9 +1543,9 @@ Creates a response headers policy.
 POST /2020-05-31/response-headers-policy HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 135
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <ResponseHeadersPolicyConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -1553,15 +1555,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 201 Created
 content-type: application/xml
-location: https://127.0.0.1:9297/2020-05-31/response-headers-policy/a947f2c5-9a23-4990-9fe8-65bf446ea038
-etag: EER12WSPN2XC03
-x-amzn-requestid: 9cce8446-8adb-40ed-afc0-a26454e932bb
+location: https://127.0.0.1:9297/2020-05-31/response-headers-policy/b1ac6095-e854-45a2-9739-1a1f150e6095
+etag: EJVTXTUVXNPNA1
+x-amzn-requestid: ac5351d8-2d6c-4cf3-95d7-f2d86a86d02a
 content-length: 288
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ResponseHeadersPolicy xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>a947f2c5-9a23-4990-9fe8-65bf446ea038</Id>
-  <LastModifiedTime>2026-12-16T09:56:40.079Z</LastModifiedTime>
+  <Id>b1ac6095-e854-45a2-9739-1a1f150e6095</Id>
+  <LastModifiedTime>2026-12-31T20:13:55.801Z</LastModifiedTime>
   <ResponseHeadersPolicyConfig>
     <Name>example</Name>
   </ResponseHeadersPolicyConfig>
@@ -1578,9 +1580,9 @@ This API is deprecated.
 POST /2020-05-31/streaming-distribution HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 391
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <StreamingDistributionConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -1600,9 +1602,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: bd2044ae-9525-4be9-83f7-86e19660335f
+x-amzn-requestid: a90d4af9-0e57-4fcc-8ec6-cb6195838dbf
 content-length: 314
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1610,7 +1612,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InconsistentQuantities</Code>
     <Message>The value of Quantity and the size of Items don&apos;t match for TrustedSigners.</Message>
   </Error>
-  <RequestId>bd2044ae-9525-4be9-83f7-86e19660335f</RequestId>
+  <RequestId>a90d4af9-0e57-4fcc-8ec6-cb6195838dbf</RequestId>
 </ErrorResponse>
 ```
 
@@ -1624,9 +1626,9 @@ This API is deprecated.
 POST /2020-05-31/streaming-distribution?WithTags HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 479
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <StreamingDistributionConfigWithTags xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <StreamingDistributionConfig>
@@ -1649,9 +1651,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: application/xml
-x-amzn-requestid: b242118d-aacd-4bc2-90e9-77ff21cee5b6
+x-amzn-requestid: 6005a2ba-fd0d-4ee1-9b20-2451e6543d31
 content-length: 324
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1659,7 +1661,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NotImplemented</Code>
     <Message>operation CreateStreamingDistributionWithTags is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>b242118d-aacd-4bc2-90e9-77ff21cee5b6</RequestId>
+  <RequestId>6005a2ba-fd0d-4ee1-9b20-2451e6543d31</RequestId>
 </ErrorResponse>
 ```
 
@@ -1673,9 +1675,9 @@ Creates a trust store.
 POST /2020-05-31/trust-store HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 315
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CreateTrustStoreRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -1693,7 +1695,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/xml
 content-length: 475
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
@@ -1702,7 +1704,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>MalformedXML</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;caCertificatesBundleSource.caCertificatesBundleS3Location.region&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: ([a-z]+-){2,3}\d+</Message>
   </Error>
-  <RequestId>e0546c81-fe62-44a1-a19b-292bcf50a141</RequestId>
+  <RequestId>dc7f444d-31e2-4fa8-aa51-d2567ad8a2fb</RequestId>
 </ErrorResponse>
 ```
 
@@ -1716,9 +1718,9 @@ Create an Amazon CloudFront VPC origin.
 POST /2020-05-31/vpc-origin HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 344
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CreateVpcOriginRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <VpcOriginEndpointConfig>
@@ -1734,9 +1736,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 63408bb4-ef95-4c9f-9a8e-408a02c5d4d2
+x-amzn-requestid: 28b83a7c-ab32-4b11-b9eb-19fb54262f6c
 content-length: 284
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1744,7 +1746,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>The parameter VpcOriginEndpointConfig Arn Invalid Format.</Message>
   </Error>
-  <RequestId>63408bb4-ef95-4c9f-9a8e-408a02c5d4d2</RequestId>
+  <RequestId>28b83a7c-ab32-4b11-b9eb-19fb54262f6c</RequestId>
 </ErrorResponse>
 ```
 
@@ -1758,16 +1760,16 @@ Deletes an Anycast static IP list.
 DELETE /2020-05-31/anycast-ip-list/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: application/xml
-x-amzn-requestid: a1cdd38e-4640-455c-ab39-9227f94beaa9
+x-amzn-requestid: 3dc406b3-1788-4ae1-8b88-7cdbbe187c4f
 content-length: 308
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1775,7 +1777,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NotImplemented</Code>
     <Message>operation DeleteAnycastIpList is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>a1cdd38e-4640-455c-ab39-9227f94beaa9</RequestId>
+  <RequestId>3dc406b3-1788-4ae1-8b88-7cdbbe187c4f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1788,16 +1790,16 @@ Deletes a cache policy.
 ```http
 DELETE /2020-05-31/cache-policy/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 77d9e5e7-78f6-42cc-bd7d-6a5a1658c542
+x-amzn-requestid: fddbb832-4de0-4040-bb11-b6cb8f5284a8
 content-length: 271
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1805,7 +1807,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchCachePolicy</Code>
     <Message>The specified cache policy does not exist.</Message>
   </Error>
-  <RequestId>77d9e5e7-78f6-42cc-bd7d-6a5a1658c542</RequestId>
+  <RequestId>fddbb832-4de0-4040-bb11-b6cb8f5284a8</RequestId>
 </ErrorResponse>
 ```
 
@@ -1818,16 +1820,16 @@ Delete an origin access identity.
 ```http
 DELETE /2020-05-31/origin-access-identity/cloudfront/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 9f8965cb-a2a1-4f7a-a7af-692b98cf25b6
+x-amzn-requestid: 0bb2b75d-c903-417f-a51b-4777408e1bc9
 content-length: 311
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1835,7 +1837,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchCloudFrontOriginAccessIdentity</Code>
     <Message>The specified CloudFront origin access identity does not exist.</Message>
   </Error>
-  <RequestId>9f8965cb-a2a1-4f7a-a7af-692b98cf25b6</RequestId>
+  <RequestId>0bb2b75d-c903-417f-a51b-4777408e1bc9</RequestId>
 </ErrorResponse>
 ```
 
@@ -1849,16 +1851,16 @@ Deletes a connection function.
 DELETE /2020-05-31/connection-function/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: d54798ed-ceb0-45aa-943b-46761625fc40
+x-amzn-requestid: f9d648b0-a210-4ade-97bd-ea71576f37a8
 content-length: 265
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1866,7 +1868,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Invalid parameter received. identifier</Message>
   </Error>
-  <RequestId>d54798ed-ceb0-45aa-943b-46761625fc40</RequestId>
+  <RequestId>f9d648b0-a210-4ade-97bd-ea71576f37a8</RequestId>
 </ErrorResponse>
 ```
 
@@ -1880,16 +1882,16 @@ Deletes a connection group.
 DELETE /2020-05-31/connection-group/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 63533349-f651-41d5-bb27-d1a9d452d5ec
+x-amzn-requestid: 1234082b-8b7d-440c-b0f0-a521d66e7d8f
 content-length: 272
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1897,7 +1899,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>The specified connection group does not exist.</Message>
   </Error>
-  <RequestId>63533349-f651-41d5-bb27-d1a9d452d5ec</RequestId>
+  <RequestId>1234082b-8b7d-440c-b0f0-a521d66e7d8f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1910,16 +1912,16 @@ Deletes a continuous deployment policy.
 ```http
 DELETE /2020-05-31/continuous-deployment-policy/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 3fab8de6-92db-4881-ba26-d11c3fc6a56f
+x-amzn-requestid: b68beebe-945a-4b4b-a904-d6abd27ed5fc
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1927,7 +1929,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>3fab8de6-92db-4881-ba26-d11c3fc6a56f</RequestId>
+  <RequestId>b68beebe-945a-4b4b-a904-d6abd27ed5fc</RequestId>
 </ErrorResponse>
 ```
 
@@ -1940,16 +1942,16 @@ Delete a distribution.
 ```http
 DELETE /2020-05-31/distribution/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 0fd6326b-c810-4886-829a-fd66cd0dead7
+x-amzn-requestid: 7d085d73-8908-40dd-a9d7-0338deacab16
 content-length: 250
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1957,7 +1959,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>0fd6326b-c810-4886-829a-fd66cd0dead7</RequestId>
+  <RequestId>7d085d73-8908-40dd-a9d7-0338deacab16</RequestId>
 </ErrorResponse>
 ```
 
@@ -1971,16 +1973,16 @@ Deletes a distribution tenant.
 DELETE /2020-05-31/distribution-tenant/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 0ed49337-1589-4ee2-9ebd-2efc6660f05c
+x-amzn-requestid: ba7f9bad-01f6-4b4a-8920-062b310212dc
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -1988,7 +1990,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>0ed49337-1589-4ee2-9ebd-2efc6660f05c</RequestId>
+  <RequestId>ba7f9bad-01f6-4b4a-8920-062b310212dc</RequestId>
 </ErrorResponse>
 ```
 
@@ -2001,16 +2003,16 @@ Remove a field-level encryption configuration.
 ```http
 DELETE /2020-05-31/field-level-encryption/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: ae10c530-b820-413b-9539-57bc07ad5c0c
+x-amzn-requestid: ee05e243-2b1c-46bd-8a69-bc1358abc544
 content-length: 303
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2018,7 +2020,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchFieldLevelEncryptionConfig</Code>
     <Message>The specified field level encryption config does not exist.</Message>
   </Error>
-  <RequestId>ae10c530-b820-413b-9539-57bc07ad5c0c</RequestId>
+  <RequestId>ee05e243-2b1c-46bd-8a69-bc1358abc544</RequestId>
 </ErrorResponse>
 ```
 
@@ -2031,16 +2033,16 @@ Remove a field-level encryption profile.
 ```http
 DELETE /2020-05-31/field-level-encryption-profile/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: b5acad71-19ab-488a-8bb4-2f3348c514e4
+x-amzn-requestid: 95f530cd-f7f8-4427-accc-7db69274e54b
 content-length: 305
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2048,7 +2050,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchFieldLevelEncryptionProfile</Code>
     <Message>The specified field level encryption profile does not exist.</Message>
   </Error>
-  <RequestId>b5acad71-19ab-488a-8bb4-2f3348c514e4</RequestId>
+  <RequestId>95f530cd-f7f8-4427-accc-7db69274e54b</RequestId>
 </ErrorResponse>
 ```
 
@@ -2062,16 +2064,16 @@ Deletes a CloudFront function.
 DELETE /2020-05-31/function/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: f2b67ab8-beda-4d11-b09c-54587ad52c54
+x-amzn-requestid: 1b059e8e-9127-498f-b17e-5cdaa943cc05
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2079,7 +2081,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>f2b67ab8-beda-4d11-b09c-54587ad52c54</RequestId>
+  <RequestId>1b059e8e-9127-498f-b17e-5cdaa943cc05</RequestId>
 </ErrorResponse>
 ```
 
@@ -2092,16 +2094,16 @@ Deletes a key group.
 ```http
 DELETE /2020-05-31/key-group/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 3f722102-29a1-4ff4-bed8-e3c23cc08ac6
+x-amzn-requestid: 2c2413a4-acc3-47e3-adb9-2cf3d0cc8e47
 content-length: 265
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2109,7 +2111,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchResource</Code>
     <Message>The specified key group does not exist.</Message>
   </Error>
-  <RequestId>3f722102-29a1-4ff4-bed8-e3c23cc08ac6</RequestId>
+  <RequestId>2c2413a4-acc3-47e3-adb9-2cf3d0cc8e47</RequestId>
 </ErrorResponse>
 ```
 
@@ -2123,16 +2125,16 @@ Specifies the key value store to delete.
 DELETE /2020-05-31/key-value-store/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 8deb72f5-cddb-4179-b639-b4bb5202daf1
+x-amzn-requestid: f1551089-d698-45b1-b33b-d5f4158e043d
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2140,7 +2142,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>8deb72f5-cddb-4179-b639-b4bb5202daf1</RequestId>
+  <RequestId>f1551089-d698-45b1-b33b-d5f4158e043d</RequestId>
 </ErrorResponse>
 ```
 
@@ -2153,16 +2155,16 @@ Disables additional CloudWatch metrics for the specified CloudFront distribution
 ```http
 DELETE /2020-05-31/distributions/example/monitoring-subscription HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 4924bd3a-a7e6-4ab7-93a6-f3d438865ae1
+x-amzn-requestid: 75e33bda-5534-4d06-ba23-2d333e375f87
 content-length: 262
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2170,7 +2172,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>DistributionId format is invalid</Message>
   </Error>
-  <RequestId>4924bd3a-a7e6-4ab7-93a6-f3d438865ae1</RequestId>
+  <RequestId>75e33bda-5534-4d06-ba23-2d333e375f87</RequestId>
 </ErrorResponse>
 ```
 
@@ -2183,16 +2185,16 @@ Deletes a CloudFront origin access control.
 ```http
 DELETE /2020-05-31/origin-access-control/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: fbe3d6ab-eb71-43f5-b700-0ad4aa7e44b5
+x-amzn-requestid: 3e646733-5bed-44f7-aae8-ddc976521d6e
 content-length: 257
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2200,7 +2202,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchOriginAccessControl</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>fbe3d6ab-eb71-43f5-b700-0ad4aa7e44b5</RequestId>
+  <RequestId>3e646733-5bed-44f7-aae8-ddc976521d6e</RequestId>
 </ErrorResponse>
 ```
 
@@ -2213,16 +2215,16 @@ Deletes an origin request policy.
 ```http
 DELETE /2020-05-31/origin-request-policy/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: ad117a06-37e1-4b7c-9351-daf6490137fe
+x-amzn-requestid: 1302d7ef-8337-4f8c-9d74-50c90db697c7
 content-length: 288
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2230,7 +2232,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchOriginRequestPolicy</Code>
     <Message>The specified origin request policy does not exist.</Message>
   </Error>
-  <RequestId>ad117a06-37e1-4b7c-9351-daf6490137fe</RequestId>
+  <RequestId>1302d7ef-8337-4f8c-9d74-50c90db697c7</RequestId>
 </ErrorResponse>
 ```
 
@@ -2243,16 +2245,16 @@ Remove a public key you previously added to CloudFront.
 ```http
 DELETE /2020-05-31/public-key/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: ef951f8c-cc41-454c-b35e-3e968a733628
+x-amzn-requestid: 77aaa736-867d-4d3c-9288-2f961f37fa01
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2260,7 +2262,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>ef951f8c-cc41-454c-b35e-3e968a733628</RequestId>
+  <RequestId>77aaa736-867d-4d3c-9288-2f961f37fa01</RequestId>
 </ErrorResponse>
 ```
 
@@ -2273,16 +2275,16 @@ Deletes a real-time log configuration.
 ```http
 POST /2020-05-31/delete-realtime-log-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 8c7449e4-75f7-4a0e-a16d-5001fd318cd7
+x-amzn-requestid: 5c4b8ff6-d785-43f2-b63d-88f7fff2e7c4
 content-length: 267
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2290,7 +2292,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>The parameter Name/ARN must be provided.</Message>
   </Error>
-  <RequestId>8c7449e4-75f7-4a0e-a16d-5001fd318cd7</RequestId>
+  <RequestId>5c4b8ff6-d785-43f2-b63d-88f7fff2e7c4</RequestId>
 </ErrorResponse>
 ```
 
@@ -2304,9 +2306,9 @@ Deletes the resource policy attached to the CloudFront resource.
 POST /2020-05-31/delete-resource-policy HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 199
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <DeleteResourcePolicyRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <ResourceArn>arn:aws:cloudfront:us-east-1:000000000000:example/example</ResourceArn>
@@ -2316,9 +2318,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 72dbd583-08a9-4233-a68c-d630eea849c5
+x-amzn-requestid: af8fcf33-3c37-4544-b91a-e6c4d194a787
 content-length: 308
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2326,7 +2328,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>The specified resource type isn&apos;t valid. Specify a VPC origin and try again.</Message>
   </Error>
-  <RequestId>72dbd583-08a9-4233-a68c-d630eea849c5</RequestId>
+  <RequestId>af8fcf33-3c37-4544-b91a-e6c4d194a787</RequestId>
 </ErrorResponse>
 ```
 
@@ -2339,16 +2341,16 @@ Deletes a response headers policy.
 ```http
 DELETE /2020-05-31/response-headers-policy/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 8f9856ee-14e8-4b3f-9cb3-d4f5f6049615
+x-amzn-requestid: 65d64b7c-82b8-462b-bf54-61bdc41f8bc3
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2356,7 +2358,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>8f9856ee-14e8-4b3f-9cb3-d4f5f6049615</RequestId>
+  <RequestId>65d64b7c-82b8-462b-bf54-61bdc41f8bc3</RequestId>
 </ErrorResponse>
 ```
 
@@ -2369,16 +2371,16 @@ Delete a streaming distribution.
 ```http
 DELETE /2020-05-31/streaming-distribution/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: application/xml
-x-amzn-requestid: e70c9906-68dc-4d86-a13a-bda5bdb4901c
+x-amzn-requestid: 3cbe964b-6ee6-482e-914d-a281ad148c7a
 content-length: 316
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2386,7 +2388,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NotImplemented</Code>
     <Message>operation DeleteStreamingDistribution is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>e70c9906-68dc-4d86-a13a-bda5bdb4901c</RequestId>
+  <RequestId>3cbe964b-6ee6-482e-914d-a281ad148c7a</RequestId>
 </ErrorResponse>
 ```
 
@@ -2400,16 +2402,16 @@ Deletes a trust store.
 DELETE /2020-05-31/trust-store/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 03c36297-d3c4-4c91-adb4-b407de90f05f
+x-amzn-requestid: 4af4cef5-7a28-405d-a088-1054c8ebd5e5
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2417,7 +2419,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>03c36297-d3c4-4c91-adb4-b407de90f05f</RequestId>
+  <RequestId>4af4cef5-7a28-405d-a088-1054c8ebd5e5</RequestId>
 </ErrorResponse>
 ```
 
@@ -2431,16 +2433,16 @@ Delete an Amazon CloudFront VPC origin.
 DELETE /2020-05-31/vpc-origin/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 161c48d1-2cab-4d4c-98da-13f7203fa6dd
+x-amzn-requestid: 629ca97b-19d8-4932-8fe1-1384b7b51cc6
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2448,7 +2450,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>161c48d1-2cab-4d4c-98da-13f7203fa6dd</RequestId>
+  <RequestId>629ca97b-19d8-4932-8fe1-1384b7b51cc6</RequestId>
 </ErrorResponse>
 ```
 
@@ -2461,30 +2463,30 @@ Describes a connection function.
 ```http
 GET /2020-05-31/connection-function/example/describe HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-etag: EFPUXK7YCA69M0
-x-amzn-requestid: 8e806e99-4a5c-496d-af10-b57151a1c7fb
-content-length: 579
-date: Wed, 16 Dec 2026 09:56:40 GMT
+etag: E24MJK2OJS8053
+x-amzn-requestid: d9ff3fa1-a4a9-412b-b049-75ba7ac7abcc
+content-length: 581
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ConnectionFunctionSummary xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
-  <Id>cf_TkJQjbUHMKEB1JfN2e32dXPVaiu</Id>
+  <Id>cf_Lu2ZSL6BLs9ocUdhihigD6j4Ndg</Id>
   <ConnectionFunctionConfig>
     <Comment>example</Comment>
     <Runtime>cloudfront-js-1.0</Runtime>
   </ConnectionFunctionConfig>
-  <ConnectionFunctionArn>arn:aws:cloudfront::000000000000:connection-function/cf_TkJQjbUHMKEB1JfN2e32dXPVaiu</ConnectionFunctionArn>
+  <ConnectionFunctionArn>arn:aws:cloudfront::000000000000:connection-function/cf_Lu2ZSL6BLs9ocUdhihigD6j4Ndg</ConnectionFunctionArn>
   <Status>UNPUBLISHED</Status>
   <Stage>DEVELOPMENT</Stage>
-  <CreatedTime>2026-12-16T09:56:40.04Z</CreatedTime>
-  <LastModifiedTime>2026-12-16T09:56:40.04Z</LastModifiedTime>
+  <CreatedTime>2026-12-31T20:13:55.748Z</CreatedTime>
+  <LastModifiedTime>2026-12-31T20:13:55.748Z</LastModifiedTime>
 </ConnectionFunctionSummary>
 ```
 
@@ -2497,17 +2499,17 @@ Gets configuration information and metadata about a CloudFront function, but not
 ```http
 GET /2020-05-31/function/example/describe HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-etag: EKZM54ZHR832P2
-x-amzn-requestid: 4f7dee84-40c3-401a-82c7-da469f61cd7f
-content-length: 483
-date: Wed, 16 Dec 2026 09:56:40 GMT
+etag: EVHNM1MVPIHNF2
+x-amzn-requestid: 79fefd01-c9ce-4515-9e34-c3b5041efe71
+content-length: 485
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <FunctionSummary xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -2519,8 +2521,8 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
   <FunctionMetadata>
     <FunctionARN>arn:aws:cloudfront::000000000000:function/example</FunctionARN>
     <Stage>DEVELOPMENT</Stage>
-    <CreatedTime>2026-12-16T09:56:40.06Z</CreatedTime>
-    <LastModifiedTime>2026-12-16T09:56:40.06Z</LastModifiedTime>
+    <CreatedTime>2026-12-31T20:13:55.772Z</CreatedTime>
+    <LastModifiedTime>2026-12-31T20:13:55.772Z</LastModifiedTime>
   </FunctionMetadata>
 </FunctionSummary>
 ```
@@ -2534,25 +2536,25 @@ Specifies the key value store and its configuration.
 ```http
 GET /2020-05-31/key-value-store/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-etag: EBOA1I3N31HI61
-x-amzn-requestid: a71652ab-bb9a-46a9-9f09-b369c8c3e5fb
+etag: ER63DU45IAN0C0
+x-amzn-requestid: 447e84dd-b1fc-4031-83cc-484f2d57a80e
 content-length: 357
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <KeyValueStore xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
-  <Id>fa810428-d28d-4334-8bdb-e37a54db9ae8</Id>
+  <Id>66b52156-f97a-4b41-86ba-36f2e57aae38</Id>
   <Comment></Comment>
-  <ARN>arn:aws:cloudfront::000000000000:key-value-store/fa810428-d28d-4334-8bdb-e37a54db9ae8</ARN>
+  <ARN>arn:aws:cloudfront::000000000000:key-value-store/66b52156-f97a-4b41-86ba-36f2e57aae38</ARN>
   <Status>PROVISIONING</Status>
-  <LastModifiedTime>2026-12-16T09:56:40.067Z</LastModifiedTime>
+  <LastModifiedTime>2026-12-31T20:13:55.784Z</LastModifiedTime>
 </KeyValueStore>
 ```
 
@@ -2565,16 +2567,16 @@ Disassociates a distribution tenant from the WAF web ACL.
 ```http
 PUT /2020-05-31/distribution-tenant/example/disassociate-web-acl HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: d797f136-c009-4854-a2da-0ad4373629e4
+x-amzn-requestid: 91116077-07bf-4674-8770-e9a0c2949c68
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2582,7 +2584,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>d797f136-c009-4854-a2da-0ad4373629e4</RequestId>
+  <RequestId>91116077-07bf-4674-8770-e9a0c2949c68</RequestId>
 </ErrorResponse>
 ```
 
@@ -2595,16 +2597,16 @@ Disassociates a distribution from the WAF web ACL.
 ```http
 PUT /2020-05-31/distribution/example/disassociate-web-acl HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: f0f870b8-7749-4b5c-a78c-3ee79826a90a
+x-amzn-requestid: b980d335-099a-4f6c-86c6-89bb99cfbb5b
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2612,7 +2614,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>f0f870b8-7749-4b5c-a78c-3ee79826a90a</RequestId>
+  <RequestId>b980d335-099a-4f6c-86c6-89bb99cfbb5b</RequestId>
 </ErrorResponse>
 ```
 
@@ -2625,16 +2627,16 @@ Gets an Anycast static IP list.
 ```http
 GET /2020-05-31/anycast-ip-list/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: d35363ae-9cb8-488c-86bb-648bdf0995dd
+x-amzn-requestid: 6c8e0b3d-2990-4bbc-9356-92b1a33365c8
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2642,7 +2644,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>d35363ae-9cb8-488c-86bb-648bdf0995dd</RequestId>
+  <RequestId>6c8e0b3d-2990-4bbc-9356-92b1a33365c8</RequestId>
 </ErrorResponse>
 ```
 
@@ -2655,16 +2657,16 @@ Gets a cache policy, including the following metadata: The policy's identifier.
 ```http
 GET /2020-05-31/cache-policy/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 5273e6b9-2143-47cf-a7e5-f225a2abc8bd
+x-amzn-requestid: c995c845-5a87-47a5-8e92-1317be7f809c
 content-length: 271
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2672,7 +2674,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchCachePolicy</Code>
     <Message>The specified cache policy does not exist.</Message>
   </Error>
-  <RequestId>5273e6b9-2143-47cf-a7e5-f225a2abc8bd</RequestId>
+  <RequestId>c995c845-5a87-47a5-8e92-1317be7f809c</RequestId>
 </ErrorResponse>
 ```
 
@@ -2685,16 +2687,16 @@ Gets a cache policy configuration.
 ```http
 GET /2020-05-31/cache-policy/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 583cebdb-e2c7-4165-b43f-f70190b780e6
+x-amzn-requestid: 14bea6fc-9dff-4071-a7b1-cb07305cf9c4
 content-length: 271
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2702,7 +2704,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchCachePolicy</Code>
     <Message>The specified cache policy does not exist.</Message>
   </Error>
-  <RequestId>583cebdb-e2c7-4165-b43f-f70190b780e6</RequestId>
+  <RequestId>14bea6fc-9dff-4071-a7b1-cb07305cf9c4</RequestId>
 </ErrorResponse>
 ```
 
@@ -2715,16 +2717,16 @@ Get the information about an origin access identity.
 ```http
 GET /2020-05-31/origin-access-identity/cloudfront/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 25c8a9b1-0e9b-4036-bd3b-bcd94ea9886a
+x-amzn-requestid: d5a7bfa2-9a32-4a68-855c-89764dea1a8e
 content-length: 311
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2732,7 +2734,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchCloudFrontOriginAccessIdentity</Code>
     <Message>The specified CloudFront origin access identity does not exist.</Message>
   </Error>
-  <RequestId>25c8a9b1-0e9b-4036-bd3b-bcd94ea9886a</RequestId>
+  <RequestId>d5a7bfa2-9a32-4a68-855c-89764dea1a8e</RequestId>
 </ErrorResponse>
 ```
 
@@ -2745,16 +2747,16 @@ Get the configuration information about an origin access identity.
 ```http
 GET /2020-05-31/origin-access-identity/cloudfront/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: ed926ef4-1307-4f77-8b44-eba121401a39
+x-amzn-requestid: aaa2efc1-97d4-42e2-aaf2-35b69394644d
 content-length: 311
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2762,7 +2764,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchCloudFrontOriginAccessIdentity</Code>
     <Message>The specified CloudFront origin access identity does not exist.</Message>
   </Error>
-  <RequestId>ed926ef4-1307-4f77-8b44-eba121401a39</RequestId>
+  <RequestId>aaa2efc1-97d4-42e2-aaf2-35b69394644d</RequestId>
 </ErrorResponse>
 ```
 
@@ -2775,17 +2777,17 @@ Gets a connection function.
 ```http
 GET /2020-05-31/connection-function/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/octet-stream
-etag: EFPUXK7YCA69M0
-x-amzn-requestid: 16449c99-beed-474a-a966-0b2045bdf4f8
+etag: E24MJK2OJS8053
+x-amzn-requestid: f6185e7a-5fe1-4103-89c3-c755fd3ded37
 content-length: 7
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 example
 ```
@@ -2799,29 +2801,29 @@ Gets information about a connection group.
 ```http
 GET /2020-05-31/connection-group/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-etag: EIJEHSR3P65YI0
-x-amzn-requestid: f1c360cf-a206-440b-97d4-4af65fbb30e3
+etag: E5LJMSPHN1S7C2
+x-amzn-requestid: c22a5a1b-360a-41d7-8e0e-ea877da4653b
 content-length: 540
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ConnectionGroup xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
-  <Id>cg_PUx03BibdQTeG8ClK38dBn9y4mq</Id>
+  <Id>cg_XrsGjLUj5j4vmTNKTMDWEOrgLlF</Id>
   <Name>example</Name>
-  <Arn>arn:aws:cloudfront::000000000000:connection-group/cg_PUx03BibdQTeG8ClK38dBn9y4mq</Arn>
-  <CreatedTime>2026-12-16T09:56:40.042Z</CreatedTime>
-  <LastModifiedTime>2026-12-16T09:56:40.042Z</LastModifiedTime>
+  <Arn>arn:aws:cloudfront::000000000000:connection-group/cg_XrsGjLUj5j4vmTNKTMDWEOrgLlF</Arn>
+  <CreatedTime>2026-12-31T20:13:55.751Z</CreatedTime>
+  <LastModifiedTime>2026-12-31T20:13:55.751Z</LastModifiedTime>
   <Tags>
     <Items></Items>
   </Tags>
   <Ipv6Enabled>true</Ipv6Enabled>
-  <RoutingEndpoint>127.0.0.1:33489</RoutingEndpoint>
+  <RoutingEndpoint>127.0.0.1:33581</RoutingEndpoint>
   <Status>InProgress</Status>
   <Enabled>true</Enabled>
   <IsDefault>false</IsDefault>
@@ -2837,16 +2839,16 @@ Gets information about a connection group by using the endpoint that you specify
 ```http
 GET /2020-05-31/connection-group?RoutingEndpoint=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: f86686c5-a17a-4216-9e22-f93c7d4b0eb3
+x-amzn-requestid: b9168e59-0b1c-40a0-b8b6-f8f3d2aab35c
 content-length: 272
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2854,7 +2856,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>The specified connection group does not exist.</Message>
   </Error>
-  <RequestId>f86686c5-a17a-4216-9e22-f93c7d4b0eb3</RequestId>
+  <RequestId>b9168e59-0b1c-40a0-b8b6-f8f3d2aab35c</RequestId>
 </ErrorResponse>
 ```
 
@@ -2867,16 +2869,16 @@ Gets a continuous deployment policy, including metadata (the policy's identifier
 ```http
 GET /2020-05-31/continuous-deployment-policy/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: cfd10a38-10f8-4fe4-8cf8-b5ee05762b06
+x-amzn-requestid: f63da4c3-a591-40a9-9b93-6867f72803f1
 content-length: 302
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2884,7 +2886,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchContinuousDeploymentPolicy</Code>
     <Message>The specified continuous deployment policy does not exist.</Message>
   </Error>
-  <RequestId>cfd10a38-10f8-4fe4-8cf8-b5ee05762b06</RequestId>
+  <RequestId>f63da4c3-a591-40a9-9b93-6867f72803f1</RequestId>
 </ErrorResponse>
 ```
 
@@ -2897,16 +2899,16 @@ Gets configuration information about a continuous deployment policy.
 ```http
 GET /2020-05-31/continuous-deployment-policy/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 3a8d4daa-fa6e-417a-a123-2f7e03f90450
+x-amzn-requestid: 6e2f4c62-40f6-42b0-875c-3c0ab1f44aec
 content-length: 302
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2914,7 +2916,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchContinuousDeploymentPolicy</Code>
     <Message>The specified continuous deployment policy does not exist.</Message>
   </Error>
-  <RequestId>3a8d4daa-fa6e-417a-a123-2f7e03f90450</RequestId>
+  <RequestId>6e2f4c62-40f6-42b0-875c-3c0ab1f44aec</RequestId>
 </ErrorResponse>
 ```
 
@@ -2927,16 +2929,16 @@ Get the information about a distribution.
 ```http
 GET /2020-05-31/distribution/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: f1af2794-8191-45fb-b457-877613599d5c
+x-amzn-requestid: b0ffe8b0-2523-48ba-a758-7054689c81a3
 content-length: 250
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2944,7 +2946,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>f1af2794-8191-45fb-b457-877613599d5c</RequestId>
+  <RequestId>b0ffe8b0-2523-48ba-a758-7054689c81a3</RequestId>
 </ErrorResponse>
 ```
 
@@ -2957,16 +2959,16 @@ Get the configuration information about a distribution.
 ```http
 GET /2020-05-31/distribution/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: fb87633c-3ed5-4a51-a268-ff345966819e
+x-amzn-requestid: 5fbe5700-276c-4d95-bba0-13c68b14ceeb
 content-length: 250
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -2974,7 +2976,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>fb87633c-3ed5-4a51-a268-ff345966819e</RequestId>
+  <RequestId>5fbe5700-276c-4d95-bba0-13c68b14ceeb</RequestId>
 </ErrorResponse>
 ```
 
@@ -2987,16 +2989,16 @@ Gets information about a distribution tenant.
 ```http
 GET /2020-05-31/distribution-tenant/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 8b7702fa-d134-4996-a560-d759d290cdd7
+x-amzn-requestid: b80d0d5c-de45-45fe-88cc-b8d9aa0e1791
 content-length: 279
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3004,7 +3006,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>The specified distribution tenant doesn&apos;t exist.</Message>
   </Error>
-  <RequestId>8b7702fa-d134-4996-a560-d759d290cdd7</RequestId>
+  <RequestId>b80d0d5c-de45-45fe-88cc-b8d9aa0e1791</RequestId>
 </ErrorResponse>
 ```
 
@@ -3017,16 +3019,16 @@ Gets information about a distribution tenant by the associated domain.
 ```http
 GET /2020-05-31/distribution-tenant?domain=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: bbdb6bde-6037-475b-ae85-9efee2e488d4
+x-amzn-requestid: 6fe13bc1-ddec-48b6-baf5-6e3e1e803071
 content-length: 279
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3034,7 +3036,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>The specified distribution tenant doesn&apos;t exist.</Message>
   </Error>
-  <RequestId>bbdb6bde-6037-475b-ae85-9efee2e488d4</RequestId>
+  <RequestId>6fe13bc1-ddec-48b6-baf5-6e3e1e803071</RequestId>
 </ErrorResponse>
 ```
 
@@ -3047,16 +3049,16 @@ Get the field-level encryption configuration information.
 ```http
 GET /2020-05-31/field-level-encryption/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 8901ea53-4c76-48c6-af91-a1d43e701aee
+x-amzn-requestid: 8fafd089-8a95-45b2-975b-b1e0ac8484b5
 content-length: 303
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3064,7 +3066,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchFieldLevelEncryptionConfig</Code>
     <Message>The specified field level encryption config does not exist.</Message>
   </Error>
-  <RequestId>8901ea53-4c76-48c6-af91-a1d43e701aee</RequestId>
+  <RequestId>8fafd089-8a95-45b2-975b-b1e0ac8484b5</RequestId>
 </ErrorResponse>
 ```
 
@@ -3077,16 +3079,16 @@ Get the field-level encryption configuration information.
 ```http
 GET /2020-05-31/field-level-encryption/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: eaa7c0c6-0fff-499f-9eab-3f760c908e65
+x-amzn-requestid: b47d688a-c06f-4e7b-a9d5-0a43e745f188
 content-length: 303
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3094,7 +3096,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchFieldLevelEncryptionConfig</Code>
     <Message>The specified field level encryption config does not exist.</Message>
   </Error>
-  <RequestId>eaa7c0c6-0fff-499f-9eab-3f760c908e65</RequestId>
+  <RequestId>b47d688a-c06f-4e7b-a9d5-0a43e745f188</RequestId>
 </ErrorResponse>
 ```
 
@@ -3107,16 +3109,16 @@ Get the field-level encryption profile information.
 ```http
 GET /2020-05-31/field-level-encryption-profile/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: f0a89027-5765-47c2-81dc-8e88bbe6457d
+x-amzn-requestid: 3f5c87d5-e290-4f25-b9d4-78408b3b9ea1
 content-length: 305
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3124,7 +3126,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchFieldLevelEncryptionProfile</Code>
     <Message>The specified field level encryption profile does not exist.</Message>
   </Error>
-  <RequestId>f0a89027-5765-47c2-81dc-8e88bbe6457d</RequestId>
+  <RequestId>3f5c87d5-e290-4f25-b9d4-78408b3b9ea1</RequestId>
 </ErrorResponse>
 ```
 
@@ -3137,16 +3139,16 @@ Get the field-level encryption profile configuration information.
 ```http
 GET /2020-05-31/field-level-encryption-profile/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: f4f484e3-59e9-466d-a204-6f723789c210
+x-amzn-requestid: 724c6351-939d-416b-9e68-d2b5311db2b2
 content-length: 305
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3154,7 +3156,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchFieldLevelEncryptionProfile</Code>
     <Message>The specified field level encryption profile does not exist.</Message>
   </Error>
-  <RequestId>f4f484e3-59e9-466d-a204-6f723789c210</RequestId>
+  <RequestId>724c6351-939d-416b-9e68-d2b5311db2b2</RequestId>
 </ErrorResponse>
 ```
 
@@ -3167,17 +3169,17 @@ Gets the code of a CloudFront function.
 ```http
 GET /2020-05-31/function/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/octet-stream
-etag: EKZM54ZHR832P2
-x-amzn-requestid: 4e907665-2753-48dd-9356-862a3fc77087
+etag: EVHNM1MVPIHNF2
+x-amzn-requestid: 7fd99dd9-1e02-45af-a112-2e09413c3f84
 content-length: 7
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 example
 ```
@@ -3191,16 +3193,16 @@ Get the information about an invalidation.
 ```http
 GET /2020-05-31/distribution/example/invalidation/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 3e72aeb5-0d44-49d8-b896-0badc8079734
+x-amzn-requestid: a26bf4a4-bcde-4cf5-87f0-4bf2242f6974
 content-length: 262
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3208,7 +3210,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>DistributionId format is invalid</Message>
   </Error>
-  <RequestId>3e72aeb5-0d44-49d8-b896-0badc8079734</RequestId>
+  <RequestId>a26bf4a4-bcde-4cf5-87f0-4bf2242f6974</RequestId>
 </ErrorResponse>
 ```
 
@@ -3221,16 +3223,16 @@ Gets information about a specific invalidation for a distribution tenant.
 ```http
 GET /2020-05-31/distribution-tenant/example/invalidation/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 6754d813-b245-4984-ba58-63ad9708e05b
+x-amzn-requestid: b59ee9b2-aecb-48aa-853d-9c0a155e26ce
 content-length: 264
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3238,7 +3240,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>DistributionTenantId format is invalid</Message>
   </Error>
-  <RequestId>6754d813-b245-4984-ba58-63ad9708e05b</RequestId>
+  <RequestId>b59ee9b2-aecb-48aa-853d-9c0a155e26ce</RequestId>
 </ErrorResponse>
 ```
 
@@ -3251,16 +3253,16 @@ Gets a key group, including the date and time when the key group was last modifi
 ```http
 GET /2020-05-31/key-group/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: a03a47c5-493f-440e-9a4d-cdac708d8b92
+x-amzn-requestid: 63d7e78a-7ebf-4348-9bd2-5a871e9079af
 content-length: 246
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3268,7 +3270,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchResource</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>a03a47c5-493f-440e-9a4d-cdac708d8b92</RequestId>
+  <RequestId>63d7e78a-7ebf-4348-9bd2-5a871e9079af</RequestId>
 </ErrorResponse>
 ```
 
@@ -3281,16 +3283,16 @@ Gets a key group configuration.
 ```http
 GET /2020-05-31/key-group/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: f27c865c-3e59-457d-8eea-052fe0e92e20
+x-amzn-requestid: fbf41ae1-3378-470d-aa81-61f19bdb290e
 content-length: 265
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3298,7 +3300,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchResource</Code>
     <Message>The specified key group does not exist.</Message>
   </Error>
-  <RequestId>f27c865c-3e59-457d-8eea-052fe0e92e20</RequestId>
+  <RequestId>fbf41ae1-3378-470d-aa81-61f19bdb290e</RequestId>
 </ErrorResponse>
 ```
 
@@ -3311,16 +3313,16 @@ Gets details about the CloudFront managed ACM certificate.
 ```http
 GET /2020-05-31/managed-certificate/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: e6392c84-9337-4074-b64d-b9026df6ea30
+x-amzn-requestid: de58166b-1634-4df2-9d96-6e3f8a145966
 content-length: 279
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3328,7 +3330,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>The specified distribution tenant doesn&apos;t exist.</Message>
   </Error>
-  <RequestId>e6392c84-9337-4074-b64d-b9026df6ea30</RequestId>
+  <RequestId>de58166b-1634-4df2-9d96-6e3f8a145966</RequestId>
 </ErrorResponse>
 ```
 
@@ -3341,16 +3343,16 @@ Gets information about whether additional CloudWatch metrics are enabled for the
 ```http
 GET /2020-05-31/distributions/example/monitoring-subscription HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 7ce3c32e-493c-482d-91de-e4cbaa4a842a
+x-amzn-requestid: 1862e293-2cc5-4cb2-9d97-11786d0a4bab
 content-length: 262
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3358,7 +3360,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>DistributionId format is invalid</Message>
   </Error>
-  <RequestId>7ce3c32e-493c-482d-91de-e4cbaa4a842a</RequestId>
+  <RequestId>1862e293-2cc5-4cb2-9d97-11786d0a4bab</RequestId>
 </ErrorResponse>
 ```
 
@@ -3371,16 +3373,16 @@ Gets a CloudFront origin access control, including its unique identifier.
 ```http
 GET /2020-05-31/origin-access-control/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: f96facd6-acda-4af3-b603-5afd0d3ae615
+x-amzn-requestid: eac6a184-f50a-4140-8a24-a3b7b9ff6a1c
 content-length: 257
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3388,7 +3390,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchOriginAccessControl</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>f96facd6-acda-4af3-b603-5afd0d3ae615</RequestId>
+  <RequestId>eac6a184-f50a-4140-8a24-a3b7b9ff6a1c</RequestId>
 </ErrorResponse>
 ```
 
@@ -3401,16 +3403,16 @@ Gets a CloudFront origin access control configuration.
 ```http
 GET /2020-05-31/origin-access-control/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: a38aaaf4-d904-4016-81d2-ad3ba292c3d0
+x-amzn-requestid: d9ed07c4-946d-4044-ac54-b543e266a76b
 content-length: 288
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3418,7 +3420,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchOriginAccessControl</Code>
     <Message>The specified origin access control does not exist.</Message>
   </Error>
-  <RequestId>a38aaaf4-d904-4016-81d2-ad3ba292c3d0</RequestId>
+  <RequestId>d9ed07c4-946d-4044-ac54-b543e266a76b</RequestId>
 </ErrorResponse>
 ```
 
@@ -3431,16 +3433,16 @@ Gets an origin request policy, including the following metadata: The policy's id
 ```http
 GET /2020-05-31/origin-request-policy/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 5824de86-5e35-4be9-9227-cdd23592322b
+x-amzn-requestid: bf1b360c-ce37-4ad1-b359-259e95ff0183
 content-length: 288
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3448,7 +3450,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchOriginRequestPolicy</Code>
     <Message>The specified origin request policy does not exist.</Message>
   </Error>
-  <RequestId>5824de86-5e35-4be9-9227-cdd23592322b</RequestId>
+  <RequestId>bf1b360c-ce37-4ad1-b359-259e95ff0183</RequestId>
 </ErrorResponse>
 ```
 
@@ -3461,16 +3463,16 @@ Gets an origin request policy configuration.
 ```http
 GET /2020-05-31/origin-request-policy/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 6de9c0e0-a7c2-4966-8656-d4b5a6a0c313
+x-amzn-requestid: e63456c6-b83e-42ab-9517-b3c179882412
 content-length: 288
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3478,7 +3480,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchOriginRequestPolicy</Code>
     <Message>The specified origin request policy does not exist.</Message>
   </Error>
-  <RequestId>6de9c0e0-a7c2-4966-8656-d4b5a6a0c313</RequestId>
+  <RequestId>e63456c6-b83e-42ab-9517-b3c179882412</RequestId>
 </ErrorResponse>
 ```
 
@@ -3491,16 +3493,16 @@ Gets a public key.
 ```http
 GET /2020-05-31/public-key/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: d8699d00-a59d-40f8-b4ce-05e8d7ba47df
+x-amzn-requestid: dd4d3343-f4c4-4efa-bc75-a6287b93113a
 content-length: 278
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3508,7 +3510,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchPublicKey</Code>
     <Message>The specified CloudFront public key does not exist.</Message>
   </Error>
-  <RequestId>d8699d00-a59d-40f8-b4ce-05e8d7ba47df</RequestId>
+  <RequestId>dd4d3343-f4c4-4efa-bc75-a6287b93113a</RequestId>
 </ErrorResponse>
 ```
 
@@ -3521,16 +3523,16 @@ Gets a public key configuration.
 ```http
 GET /2020-05-31/public-key/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 899ba84f-6bc5-4052-8cf4-f99eb411a02c
+x-amzn-requestid: ac33eed5-2adc-4c7e-ad5d-b7617f7e4d87
 content-length: 278
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3538,7 +3540,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchPublicKey</Code>
     <Message>The specified CloudFront public key does not exist.</Message>
   </Error>
-  <RequestId>899ba84f-6bc5-4052-8cf4-f99eb411a02c</RequestId>
+  <RequestId>ac33eed5-2adc-4c7e-ad5d-b7617f7e4d87</RequestId>
 </ErrorResponse>
 ```
 
@@ -3551,16 +3553,16 @@ Gets a real-time log configuration.
 ```http
 POST /2020-05-31/get-realtime-log-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 500dc2fc-359e-4d35-a3b1-ac9d3df713c3
+x-amzn-requestid: 212c9170-c72e-4793-b984-1fda7ff3cc2b
 content-length: 267
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3568,7 +3570,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>The parameter Name/ARN must be provided.</Message>
   </Error>
-  <RequestId>500dc2fc-359e-4d35-a3b1-ac9d3df713c3</RequestId>
+  <RequestId>212c9170-c72e-4793-b984-1fda7ff3cc2b</RequestId>
 </ErrorResponse>
 ```
 
@@ -3582,9 +3584,9 @@ Retrieves the resource policy for the specified CloudFront resource that you own
 POST /2020-05-31/get-resource-policy HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201355Z
 Content-Length: 193
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <GetResourcePolicyRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <ResourceArn>arn:aws:cloudfront:us-east-1:000000000000:example/example</ResourceArn>
@@ -3594,9 +3596,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 87de121d-99a8-4b45-b8d3-2d30b7bc00ea
+x-amzn-requestid: d3b38ed1-70dc-4b75-9af5-c7f1e7eaff6d
 content-length: 300
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3604,7 +3606,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>The ResourceArn parameter is required. Specify a valid ARN and try again.</Message>
   </Error>
-  <RequestId>87de121d-99a8-4b45-b8d3-2d30b7bc00ea</RequestId>
+  <RequestId>d3b38ed1-70dc-4b75-9af5-c7f1e7eaff6d</RequestId>
 </ErrorResponse>
 ```
 
@@ -3617,16 +3619,16 @@ Gets a response headers policy, including metadata (the policy's identifier and 
 ```http
 GET /2020-05-31/response-headers-policy/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 943f10e9-785d-4f97-bed3-18596317a31c
+x-amzn-requestid: fd2c935a-0d6b-4d1c-8041-6a94bcf42da5
 content-length: 259
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3634,7 +3636,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchResponseHeadersPolicy</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>943f10e9-785d-4f97-bed3-18596317a31c</RequestId>
+  <RequestId>fd2c935a-0d6b-4d1c-8041-6a94bcf42da5</RequestId>
 </ErrorResponse>
 ```
 
@@ -3647,16 +3649,16 @@ Gets a response headers policy configuration.
 ```http
 GET /2020-05-31/response-headers-policy/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: ac902bec-e2cf-4348-b26e-3bebc666a3a2
+x-amzn-requestid: 6a9122bd-0ddb-494b-99a1-708415405a76
 content-length: 259
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3664,7 +3666,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchResponseHeadersPolicy</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>ac902bec-e2cf-4348-b26e-3bebc666a3a2</RequestId>
+  <RequestId>6a9122bd-0ddb-494b-99a1-708415405a76</RequestId>
 </ErrorResponse>
 ```
 
@@ -3677,16 +3679,16 @@ Gets information about a specified RTMP distribution, including the distribution
 ```http
 GET /2020-05-31/streaming-distribution/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 37f72170-a2ea-48a3-bf55-85d6d2c7b11a
+x-amzn-requestid: 8b3255b1-58df-4d09-aa7c-b0b566ad409b
 content-length: 291
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3694,7 +3696,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchStreamingDistribution</Code>
     <Message>The specified streaming distribution does not exist.</Message>
   </Error>
-  <RequestId>37f72170-a2ea-48a3-bf55-85d6d2c7b11a</RequestId>
+  <RequestId>8b3255b1-58df-4d09-aa7c-b0b566ad409b</RequestId>
 </ErrorResponse>
 ```
 
@@ -3707,16 +3709,16 @@ Get the configuration information about a streaming distribution.
 ```http
 GET /2020-05-31/streaming-distribution/example/config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: application/xml
-x-amzn-requestid: 89cec0fa-9933-4e1d-96ea-6945f39e0779
+x-amzn-requestid: dba77305-7a9b-490f-9c04-781317d460df
 content-length: 319
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3724,7 +3726,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NotImplemented</Code>
     <Message>operation GetStreamingDistributionConfig is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>89cec0fa-9933-4e1d-96ea-6945f39e0779</RequestId>
+  <RequestId>dba77305-7a9b-490f-9c04-781317d460df</RequestId>
 </ErrorResponse>
 ```
 
@@ -3737,16 +3739,16 @@ Gets a trust store.
 ```http
 GET /2020-05-31/trust-store/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 93c4b607-9b17-4b43-b6a1-e85f8c40271a
+x-amzn-requestid: a7b9210b-76f7-4464-9a83-c1f92b807831
 content-length: 267
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3754,7 +3756,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>The specified trust store does not exist.</Message>
   </Error>
-  <RequestId>93c4b607-9b17-4b43-b6a1-e85f8c40271a</RequestId>
+  <RequestId>a7b9210b-76f7-4464-9a83-c1f92b807831</RequestId>
 </ErrorResponse>
 ```
 
@@ -3767,16 +3769,16 @@ Get the details of an Amazon CloudFront VPC origin.
 ```http
 GET /2020-05-31/vpc-origin/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: a7d7854b-6a89-4d76-9a17-a92c2e3d3777
+x-amzn-requestid: bbfdaa73-9f0e-4bc9-942f-aa3dcce7c349
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -3784,7 +3786,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>a7d7854b-6a89-4d76-9a17-a92c2e3d3777</RequestId>
+  <RequestId>bbfdaa73-9f0e-4bc9-942f-aa3dcce7c349</RequestId>
 </ErrorResponse>
 ```
 
@@ -3797,16 +3799,16 @@ Lists your Anycast static IP lists.
 ```http
 GET /2020-05-31/anycast-ip-list HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 66bd07cf-cd40-443a-82a8-1542a73fb6ef
+x-amzn-requestid: a7e76c49-a27c-48f6-8653-946624322ee2
 content-length: 217
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <AnycastIpListCollection xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Items></Items>
@@ -3826,16 +3828,16 @@ Gets a list of cache policies.
 ```http
 GET /2020-05-31/cache-policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 49d4c3b0-55f6-4dc1-ac9e-b06784eb1686
-content-length: 15677
-date: Wed, 16 Dec 2026 09:56:40 GMT
+x-amzn-requestid: 10c69f75-848e-469d-aa7d-b372438fcf02
+content-length: 15341
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <CachePolicyList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>100</MaxItems>
@@ -3869,16 +3871,16 @@ Lists origin access identities.
 ```http
 GET /2020-05-31/origin-access-identity/cloudfront HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 9172495a-ccd5-4bf9-a3cd-21cc266672ac
-content-length: 470
-date: Wed, 16 Dec 2026 09:56:40 GMT
+x-amzn-requestid: 3592ee6a-d1df-45d1-b689-fe2ae67f143e
+content-length: 502
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <CloudFrontOriginAccessIdentityList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Marker></Marker>
@@ -3887,8 +3889,8 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
   <Quantity>1</Quantity>
   <Items>
     <CloudFrontOriginAccessIdentitySummary>
-      <Id>E2YC543TLTBMJ3</Id>
-      <S3CanonicalUserId>911d41dc2d6d295606b2a3fe6aea51de3ffecd7abe0529cf7dbde2126a7c7b81</S3CanonicalUserId>
+      <Id>E7922771LTS6P2</Id>
+      <S3CanonicalUserId>4a58b37e011692b8b6ef2010f752770e056a8d9db804e49534f3ec3b24aaacb9610f32913a61fb6e0d4180a4832df254</S3CanonicalUserId>
       <Comment>example</Comment>
     </CloudFrontOriginAccessIdentitySummary>
   </Items>
@@ -3901,31 +3903,33 @@ Accepted: the emulator answered `200 OK` even with placeholder values.
 
 The ListConflictingAliases API operation only supports standard distributions.
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 GET /2020-05-31/conflicting-alias?DistributionId=example&Alias=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 47af500b-71b9-4119-8c41-85f1caf97ee5
-content-length: 311
-date: Wed, 16 Dec 2026 09:56:40 GMT
+x-amzn-requestid: a487336c-f47d-4f4d-898b-55fd697fd061
+content-length: 262
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
-    <Type>Receiver</Type>
-    <Code>NotImplemented</Code>
-    <Message>operation ListConflictingAliases is scaffolded but not implemented in this emulator</Message>
+    <Type>Sender</Type>
+    <Code>NoSuchDistribution</Code>
+    <Message>DistributionId format is invalid</Message>
   </Error>
-  <RequestId>47af500b-71b9-4119-8c41-85f1caf97ee5</RequestId>
+  <RequestId>a487336c-f47d-4f4d-898b-55fd697fd061</RequestId>
 </ErrorResponse>
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`404` `NoSuchDistribution`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### ListConnectionFunctions
 
@@ -3934,31 +3938,31 @@ Lists connection functions.
 ```http
 POST /2020-05-31/connection-functions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 9e8a5e0c-feaa-416c-8e22-a5bae03f00e9
-content-length: 685
-date: Wed, 16 Dec 2026 09:56:40 GMT
+x-amzn-requestid: e30cbe32-c0d9-49a9-87bf-18ed3cb95f23
+content-length: 687
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ListConnectionFunctionsResult xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <ConnectionFunctions>
     <ConnectionFunctionSummary>
       <Name>example</Name>
-      <Id>cf_TkJQjbUHMKEB1JfN2e32dXPVaiu</Id>
+      <Id>cf_Lu2ZSL6BLs9ocUdhihigD6j4Ndg</Id>
       <ConnectionFunctionConfig>
         <Comment>example</Comment>
         <Runtime>cloudfront-js-1.0</Runtime>
       </ConnectionFunctionConfig>
-      <ConnectionFunctionArn>arn:aws:cloudfront::000000000000:connection-function/cf_TkJQjbUHMKEB1JfN2e32dXPVaiu</ConnectionFunctionArn>
+      <ConnectionFunctionArn>arn:aws:cloudfront::000000000000:connection-function/cf_Lu2ZSL6BLs9ocUdhihigD6j4Ndg</ConnectionFunctionArn>
       <Status>UNPUBLISHED</Status>
       <Stage>DEVELOPMENT</Stage>
-      <CreatedTime>2026-12-16T09:56:40.04Z</CreatedTime>
-      <LastModifiedTime>2026-12-16T09:56:40.04Z</LastModifiedTime>
+      <CreatedTime>2026-12-31T20:13:55.748Z</CreatedTime>
+      <LastModifiedTime>2026-12-31T20:13:55.748Z</LastModifiedTime>
     </ConnectionFunctionSummary>
   </ConnectionFunctions>
 </ListConnectionFunctionsResult>
@@ -3973,27 +3977,27 @@ Lists the connection groups in your Amazon Web Services account.
 ```http
 POST /2020-05-31/connection-groups HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 66379196-9ba4-4b74-a2b1-96751def0608
+x-amzn-requestid: 48564c06-2eee-4afa-9845-fc46fa35be2e
 content-length: 616
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ListConnectionGroupsResult xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <ConnectionGroups>
     <ConnectionGroupSummary>
-      <Id>cg_PUx03BibdQTeG8ClK38dBn9y4mq</Id>
+      <Id>cg_XrsGjLUj5j4vmTNKTMDWEOrgLlF</Id>
       <Name>example</Name>
-      <Arn>arn:aws:cloudfront::000000000000:connection-group/cg_PUx03BibdQTeG8ClK38dBn9y4mq</Arn>
-      <RoutingEndpoint>127.0.0.1:33489</RoutingEndpoint>
-      <CreatedTime>2026-12-16T09:56:40.042Z</CreatedTime>
-      <LastModifiedTime>2026-12-16T09:56:40.042Z</LastModifiedTime>
-      <ETag>EIJEHSR3P65YI0</ETag>
+      <Arn>arn:aws:cloudfront::000000000000:connection-group/cg_XrsGjLUj5j4vmTNKTMDWEOrgLlF</Arn>
+      <RoutingEndpoint>127.0.0.1:33581</RoutingEndpoint>
+      <CreatedTime>2026-12-31T20:13:55.751Z</CreatedTime>
+      <LastModifiedTime>2026-12-31T20:13:55.751Z</LastModifiedTime>
+      <ETag>E5LJMSPHN1S7C2</ETag>
       <Enabled>true</Enabled>
       <Status>InProgress</Status>
       <IsDefault>false</IsDefault>
@@ -4011,16 +4015,16 @@ Gets a list of the continuous deployment policies in your Amazon Web Services ac
 ```http
 GET /2020-05-31/continuous-deployment-policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 5ba70a39-3c0a-45ba-8d46-9d83982198cf
+x-amzn-requestid: de8de58c-9123-48f7-87d5-098d790c13ab
 content-length: 167
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ContinuousDeploymentPolicyList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>100</MaxItems>
@@ -4037,16 +4041,16 @@ Lists the distribution tenants in your Amazon Web Services account.
 ```http
 POST /2020-05-31/distribution-tenants HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: f93dd9fb-8197-4905-8bd8-3ac5c0324795
+x-amzn-requestid: 82b2fc4e-e53d-4a34-87c9-54cda80afbaf
 content-length: 168
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ListDistributionTenantsResult xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <DistributionTenantList></DistributionTenantList>
@@ -4062,16 +4066,16 @@ Lists distribution tenants by the customization that you specify.
 ```http
 POST /2020-05-31/distribution-tenants-by-customization HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 64164831-2880-43db-9852-28b08371aa4d
+x-amzn-requestid: 3cd52b49-2542-4f1f-a67e-cac7bbe57ade
 content-length: 272
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4079,7 +4083,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Exactly one customization filter must be set.</Message>
   </Error>
-  <RequestId>64164831-2880-43db-9852-28b08371aa4d</RequestId>
+  <RequestId>3cd52b49-2542-4f1f-a67e-cac7bbe57ade</RequestId>
 </ErrorResponse>
 ```
 
@@ -4092,16 +4096,16 @@ List CloudFront distributions.
 ```http
 GET /2020-05-31/distribution HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 7ad17fc3-fa2f-4935-905d-71f56c498794
+x-amzn-requestid: fb3ab0f4-105a-4389-9388-2321083cf6a6
 content-length: 188
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <DistributionList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Marker></Marker>
@@ -4120,16 +4124,16 @@ Lists the distributions in your account that are associated with the specified A
 ```http
 GET /2020-05-31/distributionsByAnycastIpListId/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201355Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: application/xml
-x-amzn-requestid: 95155cfa-0649-4caf-a071-452cddb31787
+x-amzn-requestid: 29c977bd-b287-4cbf-8cdf-003c6aadc211
 content-length: 323
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4137,7 +4141,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NotImplemented</Code>
     <Message>operation ListDistributionsByAnycastIpListId is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>95155cfa-0649-4caf-a071-452cddb31787</RequestId>
+  <RequestId>29c977bd-b287-4cbf-8cdf-003c6aadc211</RequestId>
 </ErrorResponse>
 ```
 
@@ -4150,16 +4154,16 @@ Gets a list of distribution IDs for distributions that have a cache behavior tha
 ```http
 GET /2020-05-31/distributionsByCachePolicyId/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 78c944fd-00e8-4a46-8f4e-c5ed60569262
+x-amzn-requestid: 0fd82443-739c-477c-891e-31f2db983d62
 content-length: 271
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4167,7 +4171,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchCachePolicy</Code>
     <Message>The specified cache policy does not exist.</Message>
   </Error>
-  <RequestId>78c944fd-00e8-4a46-8f4e-c5ed60569262</RequestId>
+  <RequestId>0fd82443-739c-477c-891e-31f2db983d62</RequestId>
 </ErrorResponse>
 ```
 
@@ -4180,16 +4184,16 @@ Lists distributions by connection function.
 ```http
 GET /2020-05-31/distributionsByConnectionFunction?ConnectionFunctionIdentifier=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: cb76b56c-6b10-488e-a89e-7dcffbee749d
+x-amzn-requestid: 0b627b04-92e3-403f-aea7-af74fd9cbd3a
 content-length: 188
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:55 GMT
 
 <DistributionList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Marker></Marker>
@@ -4208,16 +4212,16 @@ Lists the distributions by the connection mode that you specify.
 ```http
 GET /2020-05-31/distributionsByConnectionMode/direct HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 2405ad46-c14e-4f25-a616-16702a4be629
+x-amzn-requestid: 7953f6ec-6fcb-4aee-83fd-a7525c3e7d83
 content-length: 188
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <DistributionList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Marker></Marker>
@@ -4236,16 +4240,16 @@ Gets a list of distribution IDs for distributions that have a cache behavior tha
 ```http
 GET /2020-05-31/distributionsByKeyGroupId/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 4d781fc2-9292-4743-931f-58c0a12b2d3a
+x-amzn-requestid: 7a672d2c-1a2b-428b-bae2-d93fd0682341
 content-length: 265
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4253,7 +4257,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchResource</Code>
     <Message>The specified key group does not exist.</Message>
   </Error>
-  <RequestId>4d781fc2-9292-4743-931f-58c0a12b2d3a</RequestId>
+  <RequestId>7a672d2c-1a2b-428b-bae2-d93fd0682341</RequestId>
 </ErrorResponse>
 ```
 
@@ -4266,16 +4270,16 @@ Gets a list of distribution IDs for distributions that have a cache behavior tha
 ```http
 GET /2020-05-31/distributionsByOriginRequestPolicyId/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 6fc10701-7831-43c4-b36c-ee2af797092f
+x-amzn-requestid: b8af8b4c-53ff-423a-b5b7-8ab397e40d5d
 content-length: 288
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4283,7 +4287,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchOriginRequestPolicy</Code>
     <Message>The specified origin request policy does not exist.</Message>
   </Error>
-  <RequestId>6fc10701-7831-43c4-b36c-ee2af797092f</RequestId>
+  <RequestId>b8af8b4c-53ff-423a-b5b7-8ab397e40d5d</RequestId>
 </ErrorResponse>
 ```
 
@@ -4296,16 +4300,16 @@ Lists the CloudFront distributions that are associated with the specified resour
 ```http
 GET /2020-05-31/distributionsByOwnedResource/arn%3Aaws%3Acloudfront%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 2cbf6b23-2f2e-43b8-806b-2ddb52ca7d01
+x-amzn-requestid: 1bb417cc-1c5c-49c6-8020-023c089ec052
 content-length: 336
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4313,7 +4317,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Resource has invalid syntax: invalid resource type: arn:aws:cloudfront:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>2cbf6b23-2f2e-43b8-806b-2ddb52ca7d01</RequestId>
+  <RequestId>1bb417cc-1c5c-49c6-8020-023c089ec052</RequestId>
 </ErrorResponse>
 ```
 
@@ -4326,16 +4330,16 @@ Gets a list of distributions that have a cache behavior that's associated with t
 ```http
 POST /2020-05-31/distributionsByRealtimeLogConfig HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 860fad93-ca94-4655-ae48-e415da696801
+x-amzn-requestid: f2fc2d38-94b6-4ce4-91f7-bf20503869dc
 content-length: 256
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4343,7 +4347,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Name or ARN must be provided.</Message>
   </Error>
-  <RequestId>860fad93-ca94-4655-ae48-e415da696801</RequestId>
+  <RequestId>f2fc2d38-94b6-4ce4-91f7-bf20503869dc</RequestId>
 </ErrorResponse>
 ```
 
@@ -4356,16 +4360,16 @@ Gets a list of distribution IDs for distributions that have a cache behavior tha
 ```http
 GET /2020-05-31/distributionsByResponseHeadersPolicyId/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 42ed7757-c631-4037-a754-96559f7ab085
+x-amzn-requestid: 3d77b9c0-589b-4ea2-9eb9-88037025dd42
 content-length: 292
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4373,7 +4377,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchResponseHeadersPolicy</Code>
     <Message>The specified response headers policy does not exist.</Message>
   </Error>
-  <RequestId>42ed7757-c631-4037-a754-96559f7ab085</RequestId>
+  <RequestId>3d77b9c0-589b-4ea2-9eb9-88037025dd42</RequestId>
 </ErrorResponse>
 ```
 
@@ -4386,16 +4390,16 @@ Lists distributions by trust store.
 ```http
 GET /2020-05-31/distributionsByTrustStore?TrustStoreIdentifier=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: d367a37a-b8cb-49ab-8001-cfc66c5e2f27
+x-amzn-requestid: 08b16f29-2506-4579-b1a5-3527ad23c197
 content-length: 267
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4403,7 +4407,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>The specified trust store does not exist.</Message>
   </Error>
-  <RequestId>d367a37a-b8cb-49ab-8001-cfc66c5e2f27</RequestId>
+  <RequestId>08b16f29-2506-4579-b1a5-3527ad23c197</RequestId>
 </ErrorResponse>
 ```
 
@@ -4416,16 +4420,16 @@ List CloudFront distributions by their VPC origin ID.
 ```http
 GET /2020-05-31/distributionsByVpcOriginId/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 5cd38f5c-f2e7-4af1-adb1-ca94d5570043
+x-amzn-requestid: b299f2e1-f5b1-4494-b0d9-6e7739a59ac0
 content-length: 256
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4433,7 +4437,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>VpcOriginId format is invalid</Message>
   </Error>
-  <RequestId>5cd38f5c-f2e7-4af1-adb1-ca94d5570043</RequestId>
+  <RequestId>b299f2e1-f5b1-4494-b0d9-6e7739a59ac0</RequestId>
 </ErrorResponse>
 ```
 
@@ -4446,16 +4450,16 @@ List the distributions that are associated with a specified WAF web ACL.
 ```http
 GET /2020-05-31/distributionsByWebACLId/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: f4bf40e1-3390-4076-bf71-3acc990598b0
+x-amzn-requestid: 7dfaa59d-b07e-43b6-8e29-daa81deeea6c
 content-length: 188
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <DistributionList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Marker></Marker>
@@ -4475,9 +4479,9 @@ We recommend that you use the ListDomainConflicts API operation to check for dom
 POST /2020-05-31/domain-conflicts HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 204
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <ListDomainConflictsRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Domain>example</Domain>
@@ -4488,9 +4492,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: b874e119-877b-4355-a07d-56dcf83cbeac
+x-amzn-requestid: b80030ef-e240-4fc6-9924-c2a50fef4ebd
 content-length: 352
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4498,7 +4502,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>DomainControlValidationResource must specify either DistributionId or DistributionTenantId, but not both in the same request.</Message>
   </Error>
-  <RequestId>b874e119-877b-4355-a07d-56dcf83cbeac</RequestId>
+  <RequestId>b80030ef-e240-4fc6-9924-c2a50fef4ebd</RequestId>
 </ErrorResponse>
 ```
 
@@ -4511,16 +4515,16 @@ List all field-level encryption configurations that have been created in CloudFr
 ```http
 GET /2020-05-31/field-level-encryption HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 8c8874af-6006-47f3-b1d7-db56a5c187a3
+x-amzn-requestid: 368e22d9-2a25-44c1-9621-545f869fdddb
 content-length: 155
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <FieldLevelEncryptionList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>100</MaxItems>
@@ -4537,16 +4541,16 @@ Request a list of field-level encryption profiles that have been created in Clou
 ```http
 GET /2020-05-31/field-level-encryption-profile HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: ddf5ee17-9c8e-4105-9575-5ebcf023b93e
+x-amzn-requestid: 87779dbc-3e61-49d0-967c-b2e8d0393bff
 content-length: 169
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <FieldLevelEncryptionProfileList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>100</MaxItems>
@@ -4563,16 +4567,16 @@ Gets a list of all CloudFront functions in your Amazon Web Services account.
 ```http
 GET /2020-05-31/function HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: e90aa31f-1c74-46ae-a914-651c1ae7423b
-content-length: 573
-date: Wed, 16 Dec 2026 09:56:40 GMT
+x-amzn-requestid: 3e953acc-bc50-43f8-9076-fbf2cfa7ede5
+content-length: 575
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <FunctionList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>100</MaxItems>
@@ -4588,8 +4592,8 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
       <FunctionMetadata>
         <FunctionARN>arn:aws:cloudfront::000000000000:function/example</FunctionARN>
         <Stage>DEVELOPMENT</Stage>
-        <CreatedTime>2026-12-16T09:56:40.06Z</CreatedTime>
-        <LastModifiedTime>2026-12-16T09:56:40.06Z</LastModifiedTime>
+        <CreatedTime>2026-12-31T20:13:55.772Z</CreatedTime>
+        <LastModifiedTime>2026-12-31T20:13:55.772Z</LastModifiedTime>
       </FunctionMetadata>
     </FunctionSummary>
   </Items>
@@ -4605,16 +4609,16 @@ Lists invalidation batches.
 ```http
 GET /2020-05-31/distribution/example/invalidation HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 31ac7867-f1cb-470a-94c0-fe06046a5272
+x-amzn-requestid: 53c182bf-1844-468e-9ba9-e0d7e442040d
 content-length: 262
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4622,7 +4626,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>DistributionId format is invalid</Message>
   </Error>
-  <RequestId>31ac7867-f1cb-470a-94c0-fe06046a5272</RequestId>
+  <RequestId>53c182bf-1844-468e-9ba9-e0d7e442040d</RequestId>
 </ErrorResponse>
 ```
 
@@ -4635,16 +4639,16 @@ Lists the invalidations for a distribution tenant.
 ```http
 GET /2020-05-31/distribution-tenant/example/invalidation HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 3a0630a5-aa1e-4574-9963-2c2c5a4f1978
+x-amzn-requestid: d0b019af-c6d1-4118-bd4b-6bf4cdd285ab
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -4652,7 +4656,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>3a0630a5-aa1e-4574-9963-2c2c5a4f1978</RequestId>
+  <RequestId>d0b019af-c6d1-4118-bd4b-6bf4cdd285ab</RequestId>
 </ErrorResponse>
 ```
 
@@ -4665,16 +4669,16 @@ Gets a list of key groups.
 ```http
 GET /2020-05-31/key-group HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 5b7f09a5-2cf5-4824-bcff-47d8652ce4a2
+x-amzn-requestid: d5090276-5fb5-4a7b-a99e-c7250ba18fe0
 content-length: 131
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <KeyGroupList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>100</MaxItems>
@@ -4691,16 +4695,16 @@ Specifies the key value stores to list.
 ```http
 GET /2020-05-31/key-value-store HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: b12b07b6-572e-4217-a8b0-0d062f796c58
+x-amzn-requestid: 64973206-7411-414f-b7a0-62f4a05e80dc
 content-length: 457
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <KeyValueStoreList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>100</MaxItems>
@@ -4708,11 +4712,11 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
   <Items>
     <KeyValueStore>
       <Name>example</Name>
-      <Id>fa810428-d28d-4334-8bdb-e37a54db9ae8</Id>
+      <Id>66b52156-f97a-4b41-86ba-36f2e57aae38</Id>
       <Comment></Comment>
-      <ARN>arn:aws:cloudfront::000000000000:key-value-store/fa810428-d28d-4334-8bdb-e37a54db9ae8</ARN>
+      <ARN>arn:aws:cloudfront::000000000000:key-value-store/66b52156-f97a-4b41-86ba-36f2e57aae38</ARN>
       <Status>PROVISIONING</Status>
-      <LastModifiedTime>2026-12-16T09:56:40.067Z</LastModifiedTime>
+      <LastModifiedTime>2026-12-31T20:13:55.784Z</LastModifiedTime>
     </KeyValueStore>
   </Items>
 </KeyValueStoreList>
@@ -4727,16 +4731,16 @@ Gets the list of CloudFront origin access controls (OACs) in this Amazon Web Ser
 ```http
 GET /2020-05-31/origin-access-control HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: d7cddc48-6a4e-4656-8515-4d19cae1285f
+x-amzn-requestid: 47081280-1602-43b5-bd64-5d25297c0e3c
 content-length: 489
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <OriginAccessControlList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Marker></Marker>
@@ -4745,7 +4749,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
   <Quantity>1</Quantity>
   <Items>
     <OriginAccessControlSummary>
-      <Id>EGDL3PRUXEB2P2</Id>
+      <Id>EUK6JVB21ELIT2</Id>
       <Description></Description>
       <Name>example</Name>
       <SigningProtocol>sigv4</SigningProtocol>
@@ -4765,16 +4769,16 @@ Gets a list of origin request policies.
 ```http
 GET /2020-05-31/origin-request-policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 6540e1b3-9453-4163-961e-8dd58085996b
-content-length: 6733
-date: Wed, 16 Dec 2026 09:56:40 GMT
+x-amzn-requestid: 5b3ad6ef-2218-4742-ac09-4d56c9fef0ed
+content-length: 6602
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <OriginRequestPolicyList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>100</MaxItems>
@@ -4808,16 +4812,16 @@ List all public keys that have been added to CloudFront for this account.
 ```http
 GET /2020-05-31/public-key HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: d24c9426-f6b9-497e-97ae-18c89f67163c
+x-amzn-requestid: dd22dc7e-c68e-496e-adce-bbbfe5d32bd3
 content-length: 133
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <PublicKeyList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>100</MaxItems>
@@ -4834,16 +4838,16 @@ Gets a list of real-time log configurations.
 ```http
 GET /2020-05-31/realtime-log-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: a0e94b9b-c3e9-4f2f-9140-f0e5eca772d7
+x-amzn-requestid: fadc0a39-71cb-4edf-9f42-3261c568b0e8
 content-length: 185
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <RealtimeLogConfigs xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>150</MaxItems>
@@ -4862,16 +4866,16 @@ Gets a list of response headers policies.
 ```http
 GET /2020-05-31/response-headers-policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 8eaf490a-9a90-43c4-8530-e12fc829cd63
-content-length: 7159
-date: Wed, 16 Dec 2026 09:56:40 GMT
+x-amzn-requestid: 44b17f17-74f2-49fd-8d48-ccaa9e500a61
+content-length: 7162
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ResponseHeadersPolicyList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <MaxItems>100</MaxItems>
@@ -4905,16 +4909,16 @@ List streaming distributions.
 ```http
 GET /2020-05-31/streaming-distribution HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 14f2a4c1-767c-4b52-940e-53de1ed0ac9e
+x-amzn-requestid: 5ab90b22-c04a-4bd3-8634-23e9c9662323
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <StreamingDistributionList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Marker></Marker>
@@ -4933,15 +4937,15 @@ List tags for a CloudFront resource.
 ```http
 GET /2020-05-31/tagging?Resource=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
 content-length: 443
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
@@ -4950,7 +4954,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>MalformedXML</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;resource&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:</Message>
   </Error>
-  <RequestId>0e26112a-695e-431d-8d16-9420943632c1</RequestId>
+  <RequestId>476a1083-9caf-4c98-9bdd-0034247d44a5</RequestId>
 </ErrorResponse>
 ```
 
@@ -4963,16 +4967,16 @@ Lists trust stores.
 ```http
 POST /2020-05-31/trust-stores HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 0edcfc95-a95a-42a5-8d2d-f515336f48ef
+x-amzn-requestid: 52df9504-a59a-4b5d-8e07-85e931146938
 content-length: 136
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ListTrustStoresResult xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <TrustStoreList></TrustStoreList>
@@ -4988,16 +4992,16 @@ List the CloudFront VPC origins in your account.
 ```http
 GET /2020-05-31/vpc-origin HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/xml
-x-amzn-requestid: 9eacc41b-c7e7-43b3-8b00-3ef652b1d8ba
+x-amzn-requestid: c505d019-9b5d-434f-9d9f-65db540fecda
 content-length: 182
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <VpcOriginList xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Marker></Marker>
@@ -5017,16 +5021,16 @@ Publishes a connection function.
 POST /2020-05-31/connection-function/example/publish HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: f60cfd29-169d-4693-9f5f-485902b55f75
+x-amzn-requestid: 799223fe-b2df-4873-9e11-72b25e312363
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5034,7 +5038,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>f60cfd29-169d-4693-9f5f-485902b55f75</RequestId>
+  <RequestId>799223fe-b2df-4873-9e11-72b25e312363</RequestId>
 </ErrorResponse>
 ```
 
@@ -5048,16 +5052,16 @@ Publishes a CloudFront function by copying the function code from the DEVELOPMEN
 POST /2020-05-31/function/example/publish HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 272df040-071e-4371-b14c-8653179f42da
+x-amzn-requestid: 5df6b0b6-a4ee-4661-ab92-7eafeddf4b9a
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5065,7 +5069,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>272df040-071e-4371-b14c-8653179f42da</RequestId>
+  <RequestId>5df6b0b6-a4ee-4661-ab92-7eafeddf4b9a</RequestId>
 </ErrorResponse>
 ```
 
@@ -5079,9 +5083,9 @@ Creates a resource control policy for a given CloudFront resource.
 POST /2020-05-31/put-resource-policy HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 233
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <PutResourcePolicyRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <ResourceArn>arn:aws:cloudfront:us-east-1:000000000000:example/example</ResourceArn>
@@ -5092,9 +5096,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 15302a5e-82cc-49c7-9831-af9da5bad166
+x-amzn-requestid: b53a26ba-b06f-4bd4-bd9e-9801fd3b9cf5
 content-length: 308
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5102,7 +5106,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>The specified resource type isn&apos;t valid. Specify a VPC origin and try again.</Message>
   </Error>
-  <RequestId>15302a5e-82cc-49c7-9831-af9da5bad166</RequestId>
+  <RequestId>b53a26ba-b06f-4bd4-bd9e-9801fd3b9cf5</RequestId>
 </ErrorResponse>
 ```
 
@@ -5116,9 +5120,9 @@ Add tags to a CloudFront resource.
 POST /2020-05-31/tagging?Operation=Tag&Resource=example HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <Tags xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/"></Tags>
 ```
@@ -5127,7 +5131,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/xml
 content-length: 443
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
@@ -5136,7 +5140,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>MalformedXML</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;resource&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:</Message>
   </Error>
-  <RequestId>334fc90b-d245-49ef-b644-a1866b0e4b3e</RequestId>
+  <RequestId>d30c316f-d55b-4f61-bac2-fae28323e2a1</RequestId>
 </ErrorResponse>
 ```
 
@@ -5151,9 +5155,9 @@ POST /2020-05-31/connection-function/example/test HTTP/1.1
 Content-Type: application/xml
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 168
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
 
 <TestConnectionFunctionRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <ConnectionObject>ZXhhbXBsZQ==</ConnectionObject>
@@ -5163,9 +5167,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 367b0512-bcbb-4677-8e5d-f762893d2b6c
+x-amzn-requestid: c51b9c74-0dc0-4ff0-b3de-f5aae7dbe19b
 content-length: 265
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5173,7 +5177,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Invalid parameter received. identifier</Message>
   </Error>
-  <RequestId>367b0512-bcbb-4677-8e5d-f762893d2b6c</RequestId>
+  <RequestId>c51b9c74-0dc0-4ff0-b3de-f5aae7dbe19b</RequestId>
 </ErrorResponse>
 ```
 
@@ -5188,9 +5192,9 @@ POST /2020-05-31/function/example/test HTTP/1.1
 Content-Type: application/xml
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 138
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
 
 <TestFunctionRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <EventObject>ZXhhbXBsZQ==</EventObject>
@@ -5200,9 +5204,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 9796719b-8296-403d-8108-8920110292d8
+x-amzn-requestid: b2dbe63e-65af-470e-8a77-7504e2b224fc
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5210,7 +5214,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>9796719b-8296-403d-8108-8920110292d8</RequestId>
+  <RequestId>b2dbe63e-65af-470e-8a77-7504e2b224fc</RequestId>
 </ErrorResponse>
 ```
 
@@ -5224,9 +5228,9 @@ Remove tags from a CloudFront resource.
 POST /2020-05-31/tagging?Operation=Untag&Resource=example HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <TagKeys xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/"></TagKeys>
 ```
@@ -5235,7 +5239,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 HTTP/1.1 400 Bad Request
 content-type: application/xml
 content-length: 443
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
@@ -5244,7 +5248,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>MalformedXML</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;resource&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:</Message>
   </Error>
-  <RequestId>d39a8a02-3964-4ab2-bb02-16fcd1ac91de</RequestId>
+  <RequestId>9a456816-fcd1-476f-9fe3-0cffb6440eb7</RequestId>
 </ErrorResponse>
 ```
 
@@ -5258,16 +5262,16 @@ Updates an Anycast static IP list.
 PUT /2020-05-31/anycast-ip-list/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 41cafb91-0bf2-468b-b482-5c54863711b9
+x-amzn-requestid: fae7e6ef-35b9-4139-a095-9c6fccd271bc
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5275,7 +5279,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>41cafb91-0bf2-468b-b482-5c54863711b9</RequestId>
+  <RequestId>fae7e6ef-35b9-4139-a095-9c6fccd271bc</RequestId>
 </ErrorResponse>
 ```
 
@@ -5289,9 +5293,9 @@ Updates a cache policy configuration.
 PUT /2020-05-31/cache-policy/example HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 133
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CachePolicyConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -5302,9 +5306,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 79638757-e17b-4d8c-bb51-3056aea5249f
+x-amzn-requestid: b5cb5746-522e-4b65-b475-ab1d16f2bcc9
 content-length: 271
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5312,7 +5316,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchCachePolicy</Code>
     <Message>The specified cache policy does not exist.</Message>
   </Error>
-  <RequestId>79638757-e17b-4d8c-bb51-3056aea5249f</RequestId>
+  <RequestId>b5cb5746-522e-4b65-b475-ab1d16f2bcc9</RequestId>
 </ErrorResponse>
 ```
 
@@ -5326,9 +5330,9 @@ Update an origin access identity.
 PUT /2020-05-31/origin-access-identity/cloudfront/example/config HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 201
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <CloudFrontOriginAccessIdentityConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -5339,9 +5343,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 2a2ee9dc-78cc-4fe8-9dfd-cbb23203c6c7
+x-amzn-requestid: 1db15214-fee1-4cf2-bcaa-13c9699621d5
 content-length: 311
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5349,7 +5353,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchCloudFrontOriginAccessIdentity</Code>
     <Message>The specified CloudFront origin access identity does not exist.</Message>
   </Error>
-  <RequestId>2a2ee9dc-78cc-4fe8-9dfd-cbb23203c6c7</RequestId>
+  <RequestId>1db15214-fee1-4cf2-bcaa-13c9699621d5</RequestId>
 </ErrorResponse>
 ```
 
@@ -5364,9 +5368,9 @@ PUT /2020-05-31/connection-function/example HTTP/1.1
 Content-Type: application/xml
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 299
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
 
 <UpdateConnectionFunctionRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <ConnectionFunctionConfig>
@@ -5380,9 +5384,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 11cf49f2-799b-4e0f-89ad-637a1dcdc632
+x-amzn-requestid: 73d55082-43be-49e2-b5fd-a5bda84d3fdf
 content-length: 265
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5390,7 +5394,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Invalid parameter received. identifier</Message>
   </Error>
-  <RequestId>11cf49f2-799b-4e0f-89ad-637a1dcdc632</RequestId>
+  <RequestId>73d55082-43be-49e2-b5fd-a5bda84d3fdf</RequestId>
 </ErrorResponse>
 ```
 
@@ -5404,16 +5408,16 @@ Updates a connection group.
 PUT /2020-05-31/connection-group/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 6c2aa606-df74-4542-a40a-9521c07e4096
+x-amzn-requestid: 0cc25a76-73b1-49d5-933c-3e2f1a0a0230
 content-length: 272
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5421,7 +5425,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>The specified connection group does not exist.</Message>
   </Error>
-  <RequestId>6c2aa606-df74-4542-a40a-9521c07e4096</RequestId>
+  <RequestId>0cc25a76-73b1-49d5-933c-3e2f1a0a0230</RequestId>
 </ErrorResponse>
 ```
 
@@ -5435,9 +5439,9 @@ Updates a continuous deployment policy.
 PUT /2020-05-31/continuous-deployment-policy/example HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 230
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <ContinuousDeploymentPolicyConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <StagingDistributionDnsNames>
@@ -5450,9 +5454,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 4835df42-432e-421d-80a9-5abf9bae4462
+x-amzn-requestid: d7c26baf-7448-41c5-9539-2d67660bcf84
 content-length: 302
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5460,7 +5464,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchContinuousDeploymentPolicy</Code>
     <Message>The specified continuous deployment policy does not exist.</Message>
   </Error>
-  <RequestId>4835df42-432e-421d-80a9-5abf9bae4462</RequestId>
+  <RequestId>d7c26baf-7448-41c5-9539-2d67660bcf84</RequestId>
 </ErrorResponse>
 ```
 
@@ -5474,9 +5478,9 @@ Updates the configuration for a CloudFront distribution.
 PUT /2020-05-31/distribution/example/config HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 449
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <DistributionConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -5501,9 +5505,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 0b470e5a-c80e-485a-b44e-00fd98202372
+x-amzn-requestid: 33c51867-31e3-4b49-a5fd-8bb98ab92ce3
 content-length: 250
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5511,7 +5515,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>0b470e5a-c80e-485a-b44e-00fd98202372</RequestId>
+  <RequestId>33c51867-31e3-4b49-a5fd-8bb98ab92ce3</RequestId>
 </ErrorResponse>
 ```
 
@@ -5525,16 +5529,16 @@ Updates a distribution tenant.
 PUT /2020-05-31/distribution-tenant/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 1f05f057-34ed-4ab0-856d-5cdb30835cd0
+x-amzn-requestid: d7ffbd76-f856-4075-a62d-6256236281cf
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5542,7 +5546,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>1f05f057-34ed-4ab0-856d-5cdb30835cd0</RequestId>
+  <RequestId>d7ffbd76-f856-4075-a62d-6256236281cf</RequestId>
 </ErrorResponse>
 ```
 
@@ -5555,16 +5559,16 @@ Copies the staging distribution's configuration to its corresponding primary dis
 ```http
 PUT /2020-05-31/distribution/example/promote-staging-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 4c2f4cd9-84a6-47db-888c-19802c808150
+x-amzn-requestid: 51fb01f3-cfb7-4bdb-9f68-b61db82b8bf3
 content-length: 250
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5572,7 +5576,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchDistribution</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>4c2f4cd9-84a6-47db-888c-19802c808150</RequestId>
+  <RequestId>51fb01f3-cfb7-4bdb-9f68-b61db82b8bf3</RequestId>
 </ErrorResponse>
 ```
 
@@ -5586,9 +5590,9 @@ We recommend that you use the UpdateDomainAssociation API operation to move a do
 POST /2020-05-31/domain-association HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 178
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <UpdateDomainAssociationRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Domain>example</Domain>
@@ -5599,9 +5603,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: application/xml
-x-amzn-requestid: f7023045-e6cb-42a1-a2cf-f102a58e6f9e
+x-amzn-requestid: 631b46e7-a537-4cb8-9553-d769f8f115ff
 content-length: 312
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5609,7 +5613,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NotImplemented</Code>
     <Message>operation UpdateDomainAssociation is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>f7023045-e6cb-42a1-a2cf-f102a58e6f9e</RequestId>
+  <RequestId>631b46e7-a537-4cb8-9553-d769f8f115ff</RequestId>
 </ErrorResponse>
 ```
 
@@ -5623,9 +5627,9 @@ Update a field-level encryption configuration.
 PUT /2020-05-31/field-level-encryption/example/config HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 155
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <FieldLevelEncryptionConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -5635,9 +5639,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: b28f3f77-8407-4b83-aff8-1440f6526f13
+x-amzn-requestid: a9fb8775-a311-4753-8bf7-d2af387a97fa
 content-length: 303
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5645,7 +5649,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchFieldLevelEncryptionConfig</Code>
     <Message>The specified field level encryption config does not exist.</Message>
   </Error>
-  <RequestId>b28f3f77-8407-4b83-aff8-1440f6526f13</RequestId>
+  <RequestId>a9fb8775-a311-4753-8bf7-d2af387a97fa</RequestId>
 </ErrorResponse>
 ```
 
@@ -5659,9 +5663,9 @@ Update a field-level encryption profile.
 PUT /2020-05-31/field-level-encryption-profile/example/config HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 252
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <FieldLevelEncryptionProfileConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -5675,9 +5679,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 3aff2ce3-27b6-4f03-93f6-1415f93e6e73
+x-amzn-requestid: 2a1cd40a-3aa1-47e1-8d8b-e89d8a0b804d
 content-length: 305
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5685,7 +5689,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchFieldLevelEncryptionProfile</Code>
     <Message>The specified field level encryption profile does not exist.</Message>
   </Error>
-  <RequestId>3aff2ce3-27b6-4f03-93f6-1415f93e6e73</RequestId>
+  <RequestId>2a1cd40a-3aa1-47e1-8d8b-e89d8a0b804d</RequestId>
 </ErrorResponse>
 ```
 
@@ -5700,9 +5704,9 @@ PUT /2020-05-31/function/example HTTP/1.1
 Content-Type: application/xml
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 239
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
 
 <UpdateFunctionRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <FunctionConfig>
@@ -5716,9 +5720,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: bf51d29d-63b2-4022-b894-0e8e78657f3e
+x-amzn-requestid: ec976fda-b7ba-4370-b0e2-707dde2e20f5
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5726,7 +5730,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>bf51d29d-63b2-4022-b894-0e8e78657f3e</RequestId>
+  <RequestId>ec976fda-b7ba-4370-b0e2-707dde2e20f5</RequestId>
 </ErrorResponse>
 ```
 
@@ -5740,9 +5744,9 @@ Updates a key group.
 PUT /2020-05-31/key-group/example HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 154
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <KeyGroupConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -5755,9 +5759,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: 107849c8-5047-48e9-8c79-d3a0f7af7cfb
+x-amzn-requestid: d9aaba59-3315-4c52-8261-fc55b537861c
 content-length: 265
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5765,7 +5769,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchResource</Code>
     <Message>The specified key group does not exist.</Message>
   </Error>
-  <RequestId>107849c8-5047-48e9-8c79-d3a0f7af7cfb</RequestId>
+  <RequestId>d9aaba59-3315-4c52-8261-fc55b537861c</RequestId>
 </ErrorResponse>
 ```
 
@@ -5780,9 +5784,9 @@ PUT /2020-05-31/key-value-store/example HTTP/1.1
 Content-Type: application/xml
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 139
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
 
 <UpdateKeyValueStoreRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Comment>example</Comment>
@@ -5792,9 +5796,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: e3f7c679-0060-45f8-a848-bad4df151468
+x-amzn-requestid: fd2f3198-c3f1-4139-9066-a4c35c12c0b3
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5802,7 +5806,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>e3f7c679-0060-45f8-a848-bad4df151468</RequestId>
+  <RequestId>fd2f3198-c3f1-4139-9066-a4c35c12c0b3</RequestId>
 </ErrorResponse>
 ```
 
@@ -5816,9 +5820,9 @@ Updates a CloudFront origin access control.
 PUT /2020-05-31/origin-access-control/example/config HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 276
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <OriginAccessControlConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -5831,9 +5835,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: bef1f925-4145-4b6e-87f4-4c2a828c7bcb
+x-amzn-requestid: c36c8aa1-6223-49ba-8f87-0ef8487cfd86
 content-length: 257
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5841,7 +5845,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchOriginAccessControl</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>bef1f925-4145-4b6e-87f4-4c2a828c7bcb</RequestId>
+  <RequestId>c36c8aa1-6223-49ba-8f87-0ef8487cfd86</RequestId>
 </ErrorResponse>
 ```
 
@@ -5855,9 +5859,9 @@ Updates an origin request policy configuration.
 PUT /2020-05-31/origin-request-policy/example HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 355
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <OriginRequestPolicyConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -5876,9 +5880,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: c270d1f7-8711-4bc8-9977-c0ab21012ca6
+x-amzn-requestid: 9723a75b-3f36-4084-8c05-a499548e75cb
 content-length: 288
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5886,7 +5890,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NoSuchOriginRequestPolicy</Code>
     <Message>The specified origin request policy does not exist.</Message>
   </Error>
-  <RequestId>c270d1f7-8711-4bc8-9977-c0ab21012ca6</RequestId>
+  <RequestId>9723a75b-3f36-4084-8c05-a499548e75cb</RequestId>
 </ErrorResponse>
 ```
 
@@ -5900,9 +5904,9 @@ Update public key information.
 PUT /2020-05-31/public-key/example/config HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 185
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <PublicKeyConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -5914,9 +5918,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 2a6214ac-7d09-4bf2-ac0b-20e32ff3b77a
+x-amzn-requestid: 1d23f284-5e24-42d6-81cc-e720bd58c371
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5924,7 +5928,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>2a6214ac-7d09-4bf2-ac0b-20e32ff3b77a</RequestId>
+  <RequestId>1d23f284-5e24-42d6-81cc-e720bd58c371</RequestId>
 </ErrorResponse>
 ```
 
@@ -5937,16 +5941,16 @@ Updates a real-time log configuration.
 ```http
 PUT /2020-05-31/realtime-log-config HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: fcbf57ca-ff50-4c4e-94b7-2a416a33aa67
+x-amzn-requestid: 9d0e1bfc-c5e7-456a-997d-94233380f7b1
 content-length: 263
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5954,7 +5958,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Invalid parameter received. Name/ARN</Message>
   </Error>
-  <RequestId>fcbf57ca-ff50-4c4e-94b7-2a416a33aa67</RequestId>
+  <RequestId>9d0e1bfc-c5e7-456a-997d-94233380f7b1</RequestId>
 </ErrorResponse>
 ```
 
@@ -5968,9 +5972,9 @@ Updates a response headers policy.
 PUT /2020-05-31/response-headers-policy/example HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 135
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <ResponseHeadersPolicyConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -5980,9 +5984,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 0a08ef1f-e41a-4075-a3e6-d71ae1f85ce8
+x-amzn-requestid: 159931cc-3565-4f07-88e0-5ae7e59aff24
 content-length: 295
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -5990,7 +5994,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidIfMatchVersion</Code>
     <Message>The If-Match version is missing or not valid for the resource.</Message>
   </Error>
-  <RequestId>0a08ef1f-e41a-4075-a3e6-d71ae1f85ce8</RequestId>
+  <RequestId>159931cc-3565-4f07-88e0-5ae7e59aff24</RequestId>
 </ErrorResponse>
 ```
 
@@ -6004,9 +6008,9 @@ Update a streaming distribution.
 PUT /2020-05-31/streaming-distribution/example/config HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 391
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <StreamingDistributionConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <CallerReference>example</CallerReference>
@@ -6026,9 +6030,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: application/xml
-x-amzn-requestid: b5aefbfc-0675-4e15-a802-d71080ceb85f
+x-amzn-requestid: 4e9c3154-fd3a-4e0a-b83b-50c15c5905bc
 content-length: 316
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -6036,7 +6040,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>NotImplemented</Code>
     <Message>operation UpdateStreamingDistribution is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>b5aefbfc-0675-4e15-a802-d71080ceb85f</RequestId>
+  <RequestId>4e9c3154-fd3a-4e0a-b83b-50c15c5905bc</RequestId>
 </ErrorResponse>
 ```
 
@@ -6050,16 +6054,16 @@ Updates a trust store.
 PUT /2020-05-31/trust-store/example HTTP/1.1
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201356Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=host;if-match;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 7edabca3-8a87-422e-847f-d22ad9f64610
+x-amzn-requestid: 4ba6c40b-66b1-473a-b204-f179301ceffd
 content-length: 314
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
@@ -6068,7 +6072,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>ValidationException</Code>
     <Message>union &apos;CaCertificatesBundleSource&apos; had no member set</Message>
   </Error>
-  <RequestId>7edabca3-8a87-422e-847f-d22ad9f64610</RequestId>
+  <RequestId>4ba6c40b-66b1-473a-b204-f179301ceffd</RequestId>
 </ErrorResponse>
 ```
 
@@ -6083,9 +6087,9 @@ PUT /2020-05-31/vpc-origin/example HTTP/1.1
 Content-Type: application/xml
 If-Match: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 295
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;if-match;x-amz-date, Signature=<signature>
 
 <VpcOriginEndpointConfig xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Name>example</Name>
@@ -6099,9 +6103,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/xml
-x-amzn-requestid: 7a3adb4f-e714-41cc-b13e-662fb55c8874
+x-amzn-requestid: 856600b7-fcea-43b5-b780-8945f30f0e5d
 content-length: 247
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -6109,7 +6113,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>InvalidArgument</Code>
     <Message>Id format is invalid</Message>
   </Error>
-  <RequestId>7a3adb4f-e714-41cc-b13e-662fb55c8874</RequestId>
+  <RequestId>856600b7-fcea-43b5-b780-8945f30f0e5d</RequestId>
 </ErrorResponse>
 ```
 
@@ -6123,9 +6127,9 @@ Verify the DNS configuration for your domain names.
 POST /2020-05-31/verify-dns-configuration HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095640Z
+X-Amz-Date: 20261231T201356Z
 Content-Length: 151
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cloudfront/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <VerifyDnsConfigurationRequest xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Identifier>example</Identifier>
@@ -6135,9 +6139,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cl
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/xml
-x-amzn-requestid: b6072e69-0843-4a9e-8c78-d2c3bfa36bdd
+x-amzn-requestid: 96157a3b-b7ae-4f0f-a8de-a497966e06ee
 content-length: 279
-date: Wed, 16 Dec 2026 09:56:40 GMT
+date: Thu, 31 Dec 2026 20:13:56 GMT
 
 <ErrorResponse xmlns="http://cloudfront.amazonaws.com/doc/2020-05-31/">
   <Error>
@@ -6145,7 +6149,7 @@ date: Wed, 16 Dec 2026 09:56:40 GMT
     <Code>EntityNotFound</Code>
     <Message>The specified distribution tenant doesn&apos;t exist.</Message>
   </Error>
-  <RequestId>b6072e69-0843-4a9e-8c78-d2c3bfa36bdd</RequestId>
+  <RequestId>96157a3b-b7ae-4f0f-a8de-a497966e06ee</RequestId>
 </ErrorResponse>
 ```
 

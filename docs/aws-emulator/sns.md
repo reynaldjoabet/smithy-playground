@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `sns`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `sns`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListTopics`:
 
@@ -40,9 +40,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.CreateQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueName": "order-events"
@@ -54,9 +54,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 45e4e039-1624-4405-927a-d81f12d953e2
+x-amzn-requestid: f1dd475e-2bb9-4fce-849f-58b37212c763
 content-length: 63
-date: Wed, 16 Dec 2026 09:58:32 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/order-events"
@@ -74,9 +74,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.GetQueueAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/order-events",
@@ -91,9 +91,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 70d01cf6-0aa1-4b8e-996f-19fec3cd9ff4
+x-amzn-requestid: d83d440c-f474-412e-8144-c365c39b9de0
 content-length: 77
-date: Wed, 16 Dec 2026 09:58:32 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "Attributes": {
@@ -112,9 +112,9 @@ The topic's ARN is the handle every later call uses.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateTopic
 &Version=2010-03-31
@@ -127,14 +127,14 @@ Action=CreateTopic
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 295
-date: Wed, 16 Dec 2026 09:58:32 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <CreateTopicResponse xmlns="http://sns.amazonaws.com/doc/2010-03-31/">
   <CreateTopicResult>
     <TopicArn>arn:aws:sns:us-east-1:000000000000:order-events</TopicArn>
   </CreateTopicResult>
   <ResponseMetadata>
-    <RequestId>66fd94b3-fba6-471a-b97f-1e4266a9a1fc</RequestId>
+    <RequestId>2a2e3cc0-6dd1-4760-a442-04f82ec2073a</RequestId>
   </ResponseMetadata>
 </CreateTopicResponse>
 ```
@@ -150,9 +150,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.SetQueueAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 420
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/order-events",
@@ -167,9 +167,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: d90c036f-dd88-48f4-a4ff-f7b762933be1
+x-amzn-requestid: dc64c4ee-93fb-4357-96a0-b1951d0e33ef
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:32 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {}
 ```
@@ -184,9 +184,9 @@ An SQS subscription is confirmed immediately, so the response returns a real sub
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 209
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=Subscribe
 &Version=2010-03-31
@@ -202,14 +202,14 @@ Action=Subscribe
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 338
-date: Wed, 16 Dec 2026 09:58:32 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <SubscribeResponse xmlns="http://sns.amazonaws.com/doc/2010-03-31/">
   <SubscribeResult>
-    <SubscriptionArn>arn:aws:sns:us-east-1:000000000000:order-events:8dd9f9d1-5b3d-4f1b-ad56-b6b5171393fc</SubscriptionArn>
+    <SubscriptionArn>arn:aws:sns:us-east-1:000000000000:order-events:6b85cfe9-d3cc-4914-95a4-f943b8de3d08</SubscriptionArn>
   </SubscribeResult>
   <ResponseMetadata>
-    <RequestId>58f9e78a-eb7b-42f5-b1e0-384060b66420</RequestId>
+    <RequestId>bd320d22-882c-40a1-abc4-8c77104f96a9</RequestId>
   </ResponseMetadata>
 </SubscribeResponse>
 ```
@@ -224,9 +224,9 @@ Publishing returns a message id; delivery to each subscriber happens after the c
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 187
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=Publish
 &Version=2010-03-31
@@ -241,14 +241,14 @@ Action=Publish
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 270
-date: Wed, 16 Dec 2026 09:58:32 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <PublishResponse xmlns="http://sns.amazonaws.com/doc/2010-03-31/">
   <PublishResult>
-    <MessageId>63aa9411-3f4c-4e62-be00-5724198fe6e9</MessageId>
+    <MessageId>e472320e-92b2-45b2-a997-de43df938e41</MessageId>
   </PublishResult>
   <ResponseMetadata>
-    <RequestId>6f774871-f791-4f81-82b6-e8e94e4e0b35</RequestId>
+    <RequestId>72d3834e-1e12-46d6-917d-9c4dfd5ee863</RequestId>
   </ResponseMetadata>
 </PublishResponse>
 ```
@@ -264,9 +264,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.ReceiveMessage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/order-events",
@@ -279,17 +279,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: b7148e03-3227-4a76-96df-bef272f668ca
+x-amzn-requestid: 896757ee-ff62-49f1-b249-87e44da09259
 content-length: 1318
-date: Wed, 16 Dec 2026 09:58:32 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "Messages": [
     {
-      "MessageId": "8274cdad-5e09-42e5-b986-f972d0c19b66",
-      "ReceiptHandle": "MTMzMjMyMzEtYWZhMi00OThhLWE2MDMtMGMzOGY4YjRlNDEwIDg4MTI5ZGQ5LWZiNDAtNGU2Ny1hNTg0LTM4ZGU0ODJlOGViYSBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm9yZGVyLWV2ZW50cw==",
-      "MD5OfBody": "5dd3955de8d57977987e2ae625d5594b",
-      "Body": "{\n  \"Type\" : \"Notification\",\n  \"MessageId\" : \"63aa9411-3f4c-4e62-be00-5724198fe6e9\",\n  \"TopicArn\" : \"arn:aws:sns:us-east-1:000000000000:order-events\",\n  \"Subject\" : \"order\",\n  \"Message\" : \"{\\\"orderId\\\": 42, \\\"status\\\": \\\"shipped\\\"}\",\n  \"Timestamp\" : \"2026-12-16T09:58:32.278Z\",\n  \"SignatureVersion\" : \"1\",\n  \"Signature\" : \"mpVlGLzzO9FJxGLpSzw1zn1qkTpDo/hLiwayi/AFbKcsPqpFxV8YnTr0IJIMKnzi6YO73sC6S3oGbvqzA2olFhbR5DmlHfPOATNDAlvUCrPXfFxbxprk643rARmYtly10ZOunixoEQ7KHWKR8BH9nlxdMV09ZLXAc03BANQd3AzbA6Cc7v03cHvp2uPmiCuwMMygsZ1pU0rKZPH3qSwZpbNosDW72oVs6crS70aI9QIw1YGQtE/ld4rXKj0TTHAAkRjj09PHgn7CtGH3iNVnbt2LzAFXfNiuzUzCyD5sK7hb/p7kqSHb+pmLr2i1RecTQ4Zfv1hBx8z640kNR6sTgA==\",\n  \"SigningCertURL\" : \"https://127.0.0.1:9297/SimpleNotificationService-6b6f9caa9c6d1833a479099a7faf68b0.pem\",\n  \"UnsubscribeURL\" : \"https://127.0.0.1:9297/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:000000000000:order-events:8dd9f9d1-5b3d-4f1b-ad56-b6b5171393fc\"\n}"
+      "MessageId": "40a3504a-64bc-4822-b77a-f6f4e65762d5",
+      "ReceiptHandle": "MzYzZTU3OWItNmQ1MS00MjA0LWFhYmItZTI3MjVkMDk5MjI4IDY3ZjhlZjdhLTNmMDUtNGY3YS1hZTQwLTAxZjcyNDhiN2I1YSBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm9yZGVyLWV2ZW50cw==",
+      "MD5OfBody": "f62100186e3641f5a069679336dd732b",
+      "Body": "{\n  \"Type\" : \"Notification\",\n  \"MessageId\" : \"e472320e-92b2-45b2-a997-de43df938e41\",\n  \"TopicArn\" : \"arn:aws:sns:us-east-1:000000000000:order-events\",\n  \"Subject\" : \"order\",\n  \"Message\" : \"{\\\"orderId\\\": 42, \\\"status\\\": \\\"shipped\\\"}\",\n  \"Timestamp\" : \"2026-12-31T20:14:59.429Z\",\n  \"SignatureVersion\" : \"1\",\n  \"Signature\" : \"otxpFnUZ5uS4PHcmz2xYlvLEM/5FT3xJJg1bgJgF6GJ1zuEdgofiSyBajecsBgGpM8iGhAi/ecN3o6UV5UnFxnsxHHzZ2pyAFPs6ywoNoLvXHDvLFXjTKDPXCskW/CkjEf5A9xbgPA3tsM0VBzKyO1lxG2RzWI9G6/p9rnXmu162QIaVYeftL7nqEfn/AY18YrbnzsMRwbH2FPf0WWdMQa8Ibpt/owRt2cc4ZKprVgInNKyNBnJudlwkK52ftGbFP+IflQOn4suR9kJe2gO79RnfdCLRjRavgcOdwt4Akc1h87hkHRSk/Y+ebb3CjIRR4Gt8da3SMxkpd1dE7WZR3A==\",\n  \"SigningCertURL\" : \"https://127.0.0.1:9297/SimpleNotificationService-7ad9e2e23c44a302a7dc4757ad319826.pem\",\n  \"UnsubscribeURL\" : \"https://127.0.0.1:9297/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:000000000000:order-events:6b85cfe9-d3cc-4914-95a4-f943b8de3d08\"\n}"
     }
   ]
 }
@@ -305,9 +305,9 @@ Removes the subscription.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 150
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=Unsubscribe
 &Version=2010-03-31
@@ -320,12 +320,12 @@ Action=Unsubscribe
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 227
-date: Wed, 16 Dec 2026 09:58:32 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <UnsubscribeResponse xmlns="http://sns.amazonaws.com/doc/2010-03-31/">
   <UnsubscribeResult></UnsubscribeResult>
   <ResponseMetadata>
-    <RequestId>14f665a7-262c-4789-b46f-06e0e83aedca</RequestId>
+    <RequestId>37e214d4-9ef0-4e03-86eb-38701d9941d0</RequestId>
   </ResponseMetadata>
 </UnsubscribeResponse>
 ```
@@ -340,9 +340,9 @@ Deletes the topic.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteTopic
 &Version=2010-03-31
@@ -355,12 +355,12 @@ Action=DeleteTopic
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 227
-date: Wed, 16 Dec 2026 09:58:32 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <DeleteTopicResponse xmlns="http://sns.amazonaws.com/doc/2010-03-31/">
   <DeleteTopicResult></DeleteTopicResult>
   <ResponseMetadata>
-    <RequestId>bf674534-2856-4ad1-9390-d78287258c4c</RequestId>
+    <RequestId>f56fb82e-bb71-4019-be79-c7ebc81236b5</RequestId>
   </ResponseMetadata>
 </DeleteTopicResponse>
 ```
@@ -376,9 +376,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.DeleteQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/order-events"
@@ -390,9 +390,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: b686d69b-8f21-4186-a2d6-16bd903cd2a9
+x-amzn-requestid: 5126e95d-4a74-47da-9c91-47d210d6d14a
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:32 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {}
 ```
@@ -411,9 +411,9 @@ Adds a statement to a topic's access control policy, granting access for the spe
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 188
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AddPermission
 &Version=2010-03-31
@@ -426,18 +426,18 @@ Action=AddPermission
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a4646dcd-e47e-4c87-a78d-0499caa066b1
-content-length: 224
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 7490feec-d9a6-4cdf-8619-6e7a86c8c88f
+content-length: 261
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: AddPermission&#xA;</Message>
+    <Message>Could not find operation AddPermission&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>a4646dcd-e47e-4c87-a78d-0499caa066b1</RequestId>
+  <RequestId>7490feec-d9a6-4cdf-8619-6e7a86c8c88f</RequestId>
 </ErrorResponse>
 ```
 
@@ -451,9 +451,9 @@ Accepts a phone number and indicates whether the phone holder has opted out of r
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CheckIfPhoneNumberIsOptedOut
 &Version=2010-03-31
@@ -463,18 +463,18 @@ Action=CheckIfPhoneNumberIsOptedOut
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 720032dc-f25a-402c-b00b-d0a42f1da164
-content-length: 239
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 580bd465-d2b6-4a86-8b5e-2633698e22c6
+content-length: 276
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: CheckIfPhoneNumberIsOptedOut&#xA;</Message>
+    <Message>Could not find operation CheckIfPhoneNumberIsOptedOut&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>720032dc-f25a-402c-b00b-d0a42f1da164</RequestId>
+  <RequestId>580bd465-d2b6-4a86-8b5e-2633698e22c6</RequestId>
 </ErrorResponse>
 ```
 
@@ -488,9 +488,9 @@ Verifies an endpoint owner's intent to receive messages by validating the token 
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 143
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ConfirmSubscription
 &Version=2010-03-31
@@ -501,18 +501,18 @@ Action=ConfirmSubscription
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 5329251a-d355-4878-96fb-d8645ee00717
-content-length: 230
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: f5e884e1-e255-43a3-8bfe-c1e845d4ccd7
+content-length: 267
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ConfirmSubscription&#xA;</Message>
+    <Message>Could not find operation ConfirmSubscription&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>5329251a-d355-4878-96fb-d8645ee00717</RequestId>
+  <RequestId>f5e884e1-e255-43a3-8bfe-c1e845d4ccd7</RequestId>
 </ErrorResponse>
 ```
 
@@ -526,9 +526,9 @@ Creates a platform application object for one of the supported push notification
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 146
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreatePlatformApplication
 &Version=2010-03-31
@@ -541,18 +541,18 @@ Action=CreatePlatformApplication
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: f1a3cc2f-dc43-413c-bfde-9f333cfd508c
-content-length: 236
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: a63d10fe-a7df-4182-b307-8d147ac238ce
+content-length: 273
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: CreatePlatformApplication&#xA;</Message>
+    <Message>Could not find operation CreatePlatformApplication&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>f1a3cc2f-dc43-413c-bfde-9f333cfd508c</RequestId>
+  <RequestId>a63d10fe-a7df-4182-b307-8d147ac238ce</RequestId>
 </ErrorResponse>
 ```
 
@@ -566,9 +566,9 @@ Creates an endpoint for a device and mobile app on one of the supported push not
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 160
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreatePlatformEndpoint
 &Version=2010-03-31
@@ -579,18 +579,18 @@ Action=CreatePlatformEndpoint
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: fbe6e4a5-c74e-43a8-8b44-ae0df100000b
-content-length: 233
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 427a5368-aac9-4eda-abbb-05bebb76fa73
+content-length: 270
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: CreatePlatformEndpoint&#xA;</Message>
+    <Message>Could not find operation CreatePlatformEndpoint&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>fbe6e4a5-c74e-43a8-8b44-ae0df100000b</RequestId>
+  <RequestId>427a5368-aac9-4eda-abbb-05bebb76fa73</RequestId>
 </ErrorResponse>
 ```
 
@@ -604,9 +604,9 @@ Adds a destination phone number to an Amazon Web Services account in the SMS san
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateSMSSandboxPhoneNumber
 &Version=2010-03-31
@@ -616,18 +616,18 @@ Action=CreateSMSSandboxPhoneNumber
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a2f2774f-3c33-4087-a1be-79ebbb49b0f1
-content-length: 238
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 63207fb2-652d-4814-971e-7afe17802944
+content-length: 275
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: CreateSMSSandboxPhoneNumber&#xA;</Message>
+    <Message>Could not find operation CreateSMSSandboxPhoneNumber&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>a2f2774f-3c33-4087-a1be-79ebbb49b0f1</RequestId>
+  <RequestId>63207fb2-652d-4814-971e-7afe17802944</RequestId>
 </ErrorResponse>
 ```
 
@@ -641,9 +641,9 @@ Creates a topic to which notifications can be published.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateTopic
 &Version=2010-03-31
@@ -653,18 +653,18 @@ Action=CreateTopic
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0dd6e78f-7fcf-49b3-9c9b-fa52ac98d135
-content-length: 222
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 7a1f2ce0-8561-4127-b719-b1bce66a0808
+content-length: 259
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: CreateTopic&#xA;</Message>
+    <Message>Could not find operation CreateTopic&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>0dd6e78f-7fcf-49b3-9c9b-fa52ac98d135</RequestId>
+  <RequestId>7a1f2ce0-8561-4127-b719-b1bce66a0808</RequestId>
 </ErrorResponse>
 ```
 
@@ -678,9 +678,9 @@ Deletes the endpoint for a device and mobile app from Amazon SNS.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 117
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteEndpoint
 &Version=2010-03-31
@@ -690,18 +690,18 @@ Action=DeleteEndpoint
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b0d7c050-6384-4321-a492-a26bd8f92742
-content-length: 225
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 85b9167a-9ff8-4fa9-bd74-204977f45895
+content-length: 262
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: DeleteEndpoint&#xA;</Message>
+    <Message>Could not find operation DeleteEndpoint&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>b0d7c050-6384-4321-a492-a26bd8f92742</RequestId>
+  <RequestId>85b9167a-9ff8-4fa9-bd74-204977f45895</RequestId>
 </ErrorResponse>
 ```
 
@@ -715,9 +715,9 @@ Deletes a platform application object for one of the supported push notification
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 139
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeletePlatformApplication
 &Version=2010-03-31
@@ -727,18 +727,18 @@ Action=DeletePlatformApplication
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 55c7d532-50cb-4dc2-8761-d4659e4cea43
-content-length: 236
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: b9ba15cc-830d-458e-89e9-e139708ec9ec
+content-length: 273
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: DeletePlatformApplication&#xA;</Message>
+    <Message>Could not find operation DeletePlatformApplication&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>55c7d532-50cb-4dc2-8761-d4659e4cea43</RequestId>
+  <RequestId>b9ba15cc-830d-458e-89e9-e139708ec9ec</RequestId>
 </ErrorResponse>
 ```
 
@@ -752,9 +752,9 @@ Deletes an Amazon Web Services account's verified or pending phone number from t
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteSMSSandboxPhoneNumber
 &Version=2010-03-31
@@ -764,18 +764,18 @@ Action=DeleteSMSSandboxPhoneNumber
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 9f383da3-41a4-4e49-89d1-81b3fcb498de
-content-length: 238
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 01a07e57-2895-43d2-8e52-9668b623da13
+content-length: 275
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: DeleteSMSSandboxPhoneNumber&#xA;</Message>
+    <Message>Could not find operation DeleteSMSSandboxPhoneNumber&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>9f383da3-41a4-4e49-89d1-81b3fcb498de</RequestId>
+  <RequestId>01a07e57-2895-43d2-8e52-9668b623da13</RequestId>
 </ErrorResponse>
 ```
 
@@ -789,9 +789,9 @@ Deletes a topic and all its subscriptions.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 111
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteTopic
 &Version=2010-03-31
@@ -801,18 +801,18 @@ Action=DeleteTopic
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b1116f4e-2963-43b3-bd5b-443c3e8e40fc
-content-length: 222
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 0f45ee6a-4fd4-4b82-bf83-0f29a728b3d5
+content-length: 259
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: DeleteTopic&#xA;</Message>
+    <Message>Could not find operation DeleteTopic&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>b1116f4e-2963-43b3-bd5b-443c3e8e40fc</RequestId>
+  <RequestId>0f45ee6a-4fd4-4b82-bf83-0f29a728b3d5</RequestId>
 </ErrorResponse>
 ```
 
@@ -826,9 +826,9 @@ Amazon SNS message data protection is no longer available to new customers.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 126
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetDataProtectionPolicy
 &Version=2010-03-31
@@ -838,18 +838,18 @@ Action=GetDataProtectionPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0f03eb60-b127-4515-8ef3-7e566e3d5abe
-content-length: 234
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 9507b0f3-bded-4ab0-a924-79dcdb3d727a
+content-length: 271
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: GetDataProtectionPolicy&#xA;</Message>
+    <Message>Could not find operation GetDataProtectionPolicy&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>0f03eb60-b127-4515-8ef3-7e566e3d5abe</RequestId>
+  <RequestId>9507b0f3-bded-4ab0-a924-79dcdb3d727a</RequestId>
 </ErrorResponse>
 ```
 
@@ -863,9 +863,9 @@ Retrieves the endpoint attributes for a device on one of the supported push noti
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 124
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetEndpointAttributes
 &Version=2010-03-31
@@ -875,18 +875,18 @@ Action=GetEndpointAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: abbe9d61-78ce-4a56-9061-0ff4fa525918
-content-length: 232
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: a820fad1-a36a-4d5a-a6df-f399973099cb
+content-length: 269
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: GetEndpointAttributes&#xA;</Message>
+    <Message>Could not find operation GetEndpointAttributes&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>abbe9d61-78ce-4a56-9061-0ff4fa525918</RequestId>
+  <RequestId>a820fad1-a36a-4d5a-a6df-f399973099cb</RequestId>
 </ErrorResponse>
 ```
 
@@ -900,9 +900,9 @@ Retrieves the attributes of the platform application object for the supported pu
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 146
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetPlatformApplicationAttributes
 &Version=2010-03-31
@@ -912,18 +912,18 @@ Action=GetPlatformApplicationAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6f79d395-4f88-4efb-8f50-4438e0d89e04
-content-length: 243
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: cb244530-8a14-40ad-8868-189e82d38bcd
+content-length: 280
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: GetPlatformApplicationAttributes&#xA;</Message>
+    <Message>Could not find operation GetPlatformApplicationAttributes&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>6f79d395-4f88-4efb-8f50-4438e0d89e04</RequestId>
+  <RequestId>cb244530-8a14-40ad-8868-189e82d38bcd</RequestId>
 </ErrorResponse>
 ```
 
@@ -937,9 +937,9 @@ Returns the settings for sending SMS messages from your Amazon Web Services acco
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetSMSAttributes
 &Version=2010-03-31
@@ -948,18 +948,18 @@ Action=GetSMSAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 59f1452e-e124-46ca-80fb-d6742eadc729
-content-length: 227
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 9e19f9cb-daf8-4360-9dfb-cea4c362aeef
+content-length: 259
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: GetSMSAttributes&#xA;</Message>
+    <Message>Could not find operation GetSMSAttributes&#xA; for version 2010-03-31</Message>
   </Error>
-  <RequestId>59f1452e-e124-46ca-80fb-d6742eadc729</RequestId>
+  <RequestId>9e19f9cb-daf8-4360-9dfb-cea4c362aeef</RequestId>
 </ErrorResponse>
 ```
 
@@ -973,9 +973,9 @@ Retrieves the SMS sandbox status for the calling Amazon Web Services account in 
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetSMSSandboxAccountStatus
 &Version=2010-03-31
@@ -984,18 +984,18 @@ Action=GetSMSSandboxAccountStatus
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 55fbfecc-7fc0-4bf8-9d04-485030a13da3
-content-length: 237
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 187469e4-2177-4fa7-a262-9b41b28c3f47
+content-length: 269
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: GetSMSSandboxAccountStatus&#xA;</Message>
+    <Message>Could not find operation GetSMSSandboxAccountStatus&#xA; for version 2010-03-31</Message>
   </Error>
-  <RequestId>55fbfecc-7fc0-4bf8-9d04-485030a13da3</RequestId>
+  <RequestId>187469e4-2177-4fa7-a262-9b41b28c3f47</RequestId>
 </ErrorResponse>
 ```
 
@@ -1009,9 +1009,9 @@ Returns all of the properties of a subscription.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 132
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetSubscriptionAttributes
 &Version=2010-03-31
@@ -1021,18 +1021,18 @@ Action=GetSubscriptionAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b78c5f9c-acfe-4bc8-9991-85ce255db8ce
-content-length: 236
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 2568dab2-9b05-4bf7-8413-bea86f025a55
+content-length: 273
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: GetSubscriptionAttributes&#xA;</Message>
+    <Message>Could not find operation GetSubscriptionAttributes&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>b78c5f9c-acfe-4bc8-9991-85ce255db8ce</RequestId>
+  <RequestId>2568dab2-9b05-4bf7-8413-bea86f025a55</RequestId>
 </ErrorResponse>
 ```
 
@@ -1046,9 +1046,9 @@ Returns all of the properties of a topic.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 118
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=GetTopicAttributes
 &Version=2010-03-31
@@ -1058,18 +1058,18 @@ Action=GetTopicAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4aaa4845-c23b-481b-81e1-d63569576445
-content-length: 229
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: b3c36e61-b45d-4c82-a124-55b0a599fd6f
+content-length: 266
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: GetTopicAttributes&#xA;</Message>
+    <Message>Could not find operation GetTopicAttributes&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>4aaa4845-c23b-481b-81e1-d63569576445</RequestId>
+  <RequestId>b3c36e61-b45d-4c82-a124-55b0a599fd6f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1083,9 +1083,9 @@ Lists the endpoints and endpoint attributes for devices in a supported push noti
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 148
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListEndpointsByPlatformApplication
 &Version=2010-03-31
@@ -1095,18 +1095,18 @@ Action=ListEndpointsByPlatformApplication
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2cd2da18-cce1-47d7-b188-84ca2ab9a432
-content-length: 245
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 61d8a219-b47a-46d6-ad80-c23774029727
+content-length: 282
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListEndpointsByPlatformApplication&#xA;</Message>
+    <Message>Could not find operation ListEndpointsByPlatformApplication&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>2cd2da18-cce1-47d7-b188-84ca2ab9a432</RequestId>
+  <RequestId>61d8a219-b47a-46d6-ad80-c23774029727</RequestId>
 </ErrorResponse>
 ```
 
@@ -1120,9 +1120,9 @@ Lists the calling Amazon Web Services account's dedicated origination numbers an
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListOriginationNumbers
 &Version=2010-03-31
@@ -1131,18 +1131,18 @@ Action=ListOriginationNumbers
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 22b03d20-1316-40bd-847e-e078510dbfb6
-content-length: 233
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 1be5c22b-a120-47e8-9db4-ead6856d6e08
+content-length: 265
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListOriginationNumbers&#xA;</Message>
+    <Message>Could not find operation ListOriginationNumbers&#xA; for version 2010-03-31</Message>
   </Error>
-  <RequestId>22b03d20-1316-40bd-847e-e078510dbfb6</RequestId>
+  <RequestId>1be5c22b-a120-47e8-9db4-ead6856d6e08</RequestId>
 </ErrorResponse>
 ```
 
@@ -1156,9 +1156,9 @@ Returns a list of phone numbers that are opted out, meaning you cannot send SMS 
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListPhoneNumbersOptedOut
 &Version=2010-03-31
@@ -1167,18 +1167,18 @@ Action=ListPhoneNumbersOptedOut
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 89eecc29-9ad8-4802-9878-c897ee30eb19
-content-length: 235
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: f3d6daaf-7904-41a7-ba7a-37f00600f9d4
+content-length: 267
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListPhoneNumbersOptedOut&#xA;</Message>
+    <Message>Could not find operation ListPhoneNumbersOptedOut&#xA; for version 2010-03-31</Message>
   </Error>
-  <RequestId>89eecc29-9ad8-4802-9878-c897ee30eb19</RequestId>
+  <RequestId>f3d6daaf-7904-41a7-ba7a-37f00600f9d4</RequestId>
 </ErrorResponse>
 ```
 
@@ -1192,9 +1192,9 @@ Lists the platform application objects for the supported push notification servi
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListPlatformApplications
 &Version=2010-03-31
@@ -1203,18 +1203,18 @@ Action=ListPlatformApplications
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2713531c-a364-496f-a66c-f0070fa2c5d5
-content-length: 235
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: a2680b18-d65c-491b-99c6-75273d343644
+content-length: 267
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListPlatformApplications&#xA;</Message>
+    <Message>Could not find operation ListPlatformApplications&#xA; for version 2010-03-31</Message>
   </Error>
-  <RequestId>2713531c-a364-496f-a66c-f0070fa2c5d5</RequestId>
+  <RequestId>a2680b18-d65c-491b-99c6-75273d343644</RequestId>
 </ErrorResponse>
 ```
 
@@ -1228,9 +1228,9 @@ Lists the calling Amazon Web Services account's current verified and pending des
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListSMSSandboxPhoneNumbers
 &Version=2010-03-31
@@ -1239,18 +1239,18 @@ Action=ListSMSSandboxPhoneNumbers
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ef07a287-56a1-4b3a-b816-94b1cad63658
-content-length: 237
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 7512717e-b69e-43bf-9bfd-45896c92ae74
+content-length: 269
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListSMSSandboxPhoneNumbers&#xA;</Message>
+    <Message>Could not find operation ListSMSSandboxPhoneNumbers&#xA; for version 2010-03-31</Message>
   </Error>
-  <RequestId>ef07a287-56a1-4b3a-b816-94b1cad63658</RequestId>
+  <RequestId>7512717e-b69e-43bf-9bfd-45896c92ae74</RequestId>
 </ErrorResponse>
 ```
 
@@ -1264,9 +1264,9 @@ Returns a list of the requester's subscriptions.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListSubscriptions
 &Version=2010-03-31
@@ -1275,18 +1275,18 @@ Action=ListSubscriptions
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: f69b3dde-0f0b-41b6-8015-361919d8f46a
-content-length: 228
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: b16262ec-2b62-4d52-a3d2-aafeda9811d7
+content-length: 260
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListSubscriptions&#xA;</Message>
+    <Message>Could not find operation ListSubscriptions&#xA; for version 2010-03-31</Message>
   </Error>
-  <RequestId>f69b3dde-0f0b-41b6-8015-361919d8f46a</RequestId>
+  <RequestId>b16262ec-2b62-4d52-a3d2-aafeda9811d7</RequestId>
 </ErrorResponse>
 ```
 
@@ -1300,9 +1300,9 @@ Returns a list of the subscriptions to a specific topic.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 124
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListSubscriptionsByTopic
 &Version=2010-03-31
@@ -1312,18 +1312,18 @@ Action=ListSubscriptionsByTopic
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c7ad2602-32fc-474f-8a30-d6d6ab020c4d
-content-length: 235
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: f11a5b7a-04a3-43af-972b-8cd65feb7890
+content-length: 272
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListSubscriptionsByTopic&#xA;</Message>
+    <Message>Could not find operation ListSubscriptionsByTopic&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>c7ad2602-32fc-474f-8a30-d6d6ab020c4d</RequestId>
+  <RequestId>f11a5b7a-04a3-43af-972b-8cd65feb7890</RequestId>
 </ErrorResponse>
 ```
 
@@ -1337,9 +1337,9 @@ List all tags added to the specified Amazon SNS topic.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 122
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListTagsForResource
 &Version=2010-03-31
@@ -1349,18 +1349,18 @@ Action=ListTagsForResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: eedddb1e-f0be-4c8c-8c8a-450baa3d8bee
-content-length: 230
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: df401a00-2753-45f3-9d74-eed7b7080c42
+content-length: 267
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListTagsForResource&#xA;</Message>
+    <Message>Could not find operation ListTagsForResource&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>eedddb1e-f0be-4c8c-8c8a-450baa3d8bee</RequestId>
+  <RequestId>df401a00-2753-45f3-9d74-eed7b7080c42</RequestId>
 </ErrorResponse>
 ```
 
@@ -1374,9 +1374,9 @@ Returns a list of the requester's topics.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListTopics
 &Version=2010-03-31
@@ -1385,18 +1385,18 @@ Action=ListTopics
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 84fb41da-1d98-4abe-8e4e-7f3206bd6dae
-content-length: 221
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: ee45a0ba-91d6-4104-affe-82796ddd8597
+content-length: 253
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: ListTopics&#xA;</Message>
+    <Message>Could not find operation ListTopics&#xA; for version 2010-03-31</Message>
   </Error>
-  <RequestId>84fb41da-1d98-4abe-8e4e-7f3206bd6dae</RequestId>
+  <RequestId>ee45a0ba-91d6-4104-affe-82796ddd8597</RequestId>
 </ErrorResponse>
 ```
 
@@ -1410,9 +1410,9 @@ Use this request to opt in a phone number that is opted out, which enables you t
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=OptInPhoneNumber
 &Version=2010-03-31
@@ -1422,18 +1422,18 @@ Action=OptInPhoneNumber
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 556c4a67-cd47-416d-b4bd-0d6e83af29f2
-content-length: 227
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 96bdba41-7e86-46c4-8dba-85fef880d902
+content-length: 264
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: OptInPhoneNumber&#xA;</Message>
+    <Message>Could not find operation OptInPhoneNumber&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>556c4a67-cd47-416d-b4bd-0d6e83af29f2</RequestId>
+  <RequestId>96bdba41-7e86-46c4-8dba-85fef880d902</RequestId>
 </ErrorResponse>
 ```
 
@@ -1447,9 +1447,9 @@ Sends a message to an Amazon SNS topic, a text message (SMS message) directly to
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=Publish
 &Version=2010-03-31
@@ -1459,18 +1459,18 @@ Action=Publish
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 365e3526-20f8-4fe1-95f4-a366d88141fb
-content-length: 218
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: c98a54d2-3bcb-4d80-ace4-b8b05de27a27
+content-length: 255
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: Publish&#xA;</Message>
+    <Message>Could not find operation Publish&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>365e3526-20f8-4fe1-95f4-a366d88141fb</RequestId>
+  <RequestId>c98a54d2-3bcb-4d80-ace4-b8b05de27a27</RequestId>
 </ErrorResponse>
 ```
 
@@ -1484,9 +1484,9 @@ Publishes up to 10 messages to the specified topic in a single batch.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 213
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PublishBatch
 &Version=2010-03-31
@@ -1498,18 +1498,18 @@ Action=PublishBatch
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 5a2d2712-567d-498f-950e-f4480af0e18a
-content-length: 223
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 74c5e5b9-afdc-4e28-ae05-a0b3d81dc099
+content-length: 260
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: PublishBatch&#xA;</Message>
+    <Message>Could not find operation PublishBatch&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>5a2d2712-567d-498f-950e-f4480af0e18a</RequestId>
+  <RequestId>74c5e5b9-afdc-4e28-ae05-a0b3d81dc099</RequestId>
 </ErrorResponse>
 ```
 
@@ -1523,9 +1523,9 @@ Amazon SNS message data protection is no longer available to new customers.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 156
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PutDataProtectionPolicy
 &Version=2010-03-31
@@ -1536,18 +1536,18 @@ Action=PutDataProtectionPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ab136602-bcae-41b6-8b98-fb10e4f0c32a
-content-length: 234
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 4503b911-5516-4982-bd10-fd6ed0c1a4e3
+content-length: 271
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: PutDataProtectionPolicy&#xA;</Message>
+    <Message>Could not find operation PutDataProtectionPolicy&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>ab136602-bcae-41b6-8b98-fb10e4f0c32a</RequestId>
+  <RequestId>4503b911-5516-4982-bd10-fd6ed0c1a4e3</RequestId>
 </ErrorResponse>
 ```
 
@@ -1561,9 +1561,9 @@ Removes a statement from a topic's access control policy.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 131
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemovePermission
 &Version=2010-03-31
@@ -1574,18 +1574,18 @@ Action=RemovePermission
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 27707066-8035-4c19-aeb3-4d13ac05ad73
-content-length: 227
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: fcac9d87-285d-4af6-83aa-639af6ae9b4b
+content-length: 264
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: RemovePermission&#xA;</Message>
+    <Message>Could not find operation RemovePermission&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>27707066-8035-4c19-aeb3-4d13ac05ad73</RequestId>
+  <RequestId>fcac9d87-285d-4af6-83aa-639af6ae9b4b</RequestId>
 </ErrorResponse>
 ```
 
@@ -1599,9 +1599,9 @@ Sets the attributes for an endpoint for a device on one of the supported push no
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 186
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetEndpointAttributes
 &Version=2010-03-31
@@ -1613,18 +1613,18 @@ Action=SetEndpointAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ff74c888-d153-4444-9093-4361a6c917d4
-content-length: 232
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 16ba7ab0-4839-4b87-aade-a2639f254aa8
+content-length: 269
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: SetEndpointAttributes&#xA;</Message>
+    <Message>Could not find operation SetEndpointAttributes&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>ff74c888-d153-4444-9093-4361a6c917d4</RequestId>
+  <RequestId>16ba7ab0-4839-4b87-aade-a2639f254aa8</RequestId>
 </ErrorResponse>
 ```
 
@@ -1638,9 +1638,9 @@ Sets the attributes of the platform application object for the supported push no
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 208
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetPlatformApplicationAttributes
 &Version=2010-03-31
@@ -1652,18 +1652,18 @@ Action=SetPlatformApplicationAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ed852dd8-e5cf-401c-a85e-ccdc339bdb72
-content-length: 243
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: cad2bb6c-12b3-4bfb-a47b-3d43a8f2f53d
+content-length: 280
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: SetPlatformApplicationAttributes&#xA;</Message>
+    <Message>Could not find operation SetPlatformApplicationAttributes&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>ed852dd8-e5cf-401c-a85e-ccdc339bdb72</RequestId>
+  <RequestId>cad2bb6c-12b3-4bfb-a47b-3d43a8f2f53d</RequestId>
 </ErrorResponse>
 ```
 
@@ -1677,9 +1677,9 @@ Use this request to set the default settings for sending SMS messages and receiv
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 105
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetSMSAttributes
 &Version=2010-03-31
@@ -1690,18 +1690,18 @@ Action=SetSMSAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c30ef10f-025a-4af8-84a1-e7cb304c585a
-content-length: 227
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: e1827b5c-6dfc-4b96-bee7-5b5611eed309
+content-length: 264
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: SetSMSAttributes&#xA;</Message>
+    <Message>Could not find operation SetSMSAttributes&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>c30ef10f-025a-4af8-84a1-e7cb304c585a</RequestId>
+  <RequestId>e1827b5c-6dfc-4b96-bee7-5b5611eed309</RequestId>
 </ErrorResponse>
 ```
 
@@ -1715,9 +1715,9 @@ Allows a subscription owner to set an attribute of the subscription to a new val
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 155
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetSubscriptionAttributes
 &Version=2010-03-31
@@ -1728,18 +1728,18 @@ Action=SetSubscriptionAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 080102ea-676a-4223-9d5b-34e2b78e9810
-content-length: 236
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 6b74a5ab-e3ea-4c3d-b473-2b9a34a0367b
+content-length: 273
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: SetSubscriptionAttributes&#xA;</Message>
+    <Message>Could not find operation SetSubscriptionAttributes&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>080102ea-676a-4223-9d5b-34e2b78e9810</RequestId>
+  <RequestId>6b74a5ab-e3ea-4c3d-b473-2b9a34a0367b</RequestId>
 </ErrorResponse>
 ```
 
@@ -1753,9 +1753,9 @@ Allows a topic owner to set an attribute of the topic to a new value.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 141
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetTopicAttributes
 &Version=2010-03-31
@@ -1766,18 +1766,18 @@ Action=SetTopicAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2d28bb73-613b-4f26-9a1c-dcc088db864b
-content-length: 229
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: e54591f0-b2f6-4f6e-a066-177ac8622c4b
+content-length: 266
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: SetTopicAttributes&#xA;</Message>
+    <Message>Could not find operation SetTopicAttributes&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>2d28bb73-613b-4f26-9a1c-dcc088db864b</RequestId>
+  <RequestId>e54591f0-b2f6-4f6e-a066-177ac8622c4b</RequestId>
 </ErrorResponse>
 ```
 
@@ -1791,9 +1791,9 @@ Subscribes an endpoint to an Amazon SNS topic.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 127
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=Subscribe
 &Version=2010-03-31
@@ -1804,18 +1804,18 @@ Action=Subscribe
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4a96bec6-8625-485b-b92b-fdc6bace405b
-content-length: 220
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 480098ab-fb7e-48e4-a4bd-b2f7a1c27acb
+content-length: 257
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: Subscribe&#xA;</Message>
+    <Message>Could not find operation Subscribe&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>4a96bec6-8625-485b-b92b-fdc6bace405b</RequestId>
+  <RequestId>480098ab-fb7e-48e4-a4bd-b2f7a1c27acb</RequestId>
 </ErrorResponse>
 ```
 
@@ -1829,9 +1829,9 @@ Add tags to the specified Amazon SNS topic.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 170
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TagResource
 &Version=2010-03-31
@@ -1843,18 +1843,18 @@ Action=TagResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 267666f3-a1d8-4b89-9dcd-3f6657907362
-content-length: 222
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: a90de83b-5659-4002-a275-50e27e239da9
+content-length: 259
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: TagResource&#xA;</Message>
+    <Message>Could not find operation TagResource&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>267666f3-a1d8-4b89-9dcd-3f6657907362</RequestId>
+  <RequestId>a90de83b-5659-4002-a275-50e27e239da9</RequestId>
 </ErrorResponse>
 ```
 
@@ -1868,9 +1868,9 @@ Deletes a subscription.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 118
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=Unsubscribe
 &Version=2010-03-31
@@ -1880,18 +1880,18 @@ Action=Unsubscribe
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4553a552-63e7-445b-ab09-f4b4e022d288
-content-length: 222
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 3b8f9b3f-04f0-4f11-bb0e-897939686284
+content-length: 259
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: Unsubscribe&#xA;</Message>
+    <Message>Could not find operation Unsubscribe&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>4553a552-63e7-445b-ab09-f4b4e022d288</RequestId>
+  <RequestId>3b8f9b3f-04f0-4f11-bb0e-897939686284</RequestId>
 </ErrorResponse>
 ```
 
@@ -1905,9 +1905,9 @@ Remove tags from the specified Amazon SNS topic.
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 142
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UntagResource
 &Version=2010-03-31
@@ -1918,18 +1918,18 @@ Action=UntagResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4fa85bfd-1d6a-4029-bbd7-418a19851871
-content-length: 224
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 0ee2feec-391e-4400-89ce-06dd7b3889db
+content-length: 261
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: UntagResource&#xA;</Message>
+    <Message>Could not find operation UntagResource&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>4fa85bfd-1d6a-4029-bbd7-418a19851871</RequestId>
+  <RequestId>0ee2feec-391e-4400-89ce-06dd7b3889db</RequestId>
 </ErrorResponse>
 ```
 
@@ -1943,9 +1943,9 @@ Verifies a destination phone number with a one-time password (OTP) for the calli
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095832Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 92
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sns/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=VerifySMSSandboxPhoneNumber
 &Version=2010-03-31
@@ -1956,18 +1956,18 @@ Action=VerifySMSSandboxPhoneNumber
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2ff5a91e-ef0f-49a9-a7ac-f50db37c6541
-content-length: 238
-date: Wed, 16 Dec 2026 09:58:32 GMT
+x-amzn-requestid: 8a870e7e-ea06-49b8-8940-d82636a2c338
+content-length: 275
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
   <Error>
     <Type>Sender</Type>
     <Code>InvalidAction</Code>
-    <Message>unknown action: VerifySMSSandboxPhoneNumber&#xA;</Message>
+    <Message>Could not find operation VerifySMSSandboxPhoneNumber&#xA; for version 2010-03-31&#xA;</Message>
   </Error>
-  <RequestId>2ff5a91e-ef0f-49a9-a7ac-f50db37c6541</RequestId>
+  <RequestId>8a870e7e-ea06-49b8-8940-d82636a2c338</RequestId>
 </ErrorResponse>
 ```
 

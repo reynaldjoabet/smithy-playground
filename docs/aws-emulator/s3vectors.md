@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `s3vectors`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `s3vectors`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListVectorBuckets`:
 
@@ -36,9 +36,9 @@ Create a vector bucket and a three-dimensional index, store embeddings with meta
 POST /CreateVectorBucket HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vectorBucketName": "docs-demo-vectors"
@@ -51,7 +51,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 87
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "vectorBucketArn": "arn:aws:s3vectors:us-east-1:000000000000:bucket/docs-demo-vectors"
@@ -68,9 +68,9 @@ Real embeddings have hundreds of dimensions; three keep the page short.
 POST /CreateIndex HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 124
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vectorBucketName": "docs-demo-vectors",
@@ -87,7 +87,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 95
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "indexArn": "arn:aws:s3vectors:us-east-1:000000000000:bucket/docs-demo-vectors/index/articles"
@@ -104,9 +104,9 @@ Each vector has a key, its numbers and metadata to filter on.
 POST /PutVectors HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 327
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vectorBucketName": "docs-demo-vectors",
@@ -161,7 +161,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {}
 ```
@@ -176,9 +176,9 @@ The two vectors closest to the query, with their distances.
 POST /QueryVectors HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 156
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vectorBucketName": "docs-demo-vectors",
@@ -202,7 +202,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 206
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "vectors": [
@@ -233,9 +233,9 @@ date: Wed, 16 Dec 2026 09:58:31 GMT
 POST /GetVectors HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 123
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vectorBucketName": "docs-demo-vectors",
@@ -254,7 +254,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 127
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "vectors": [
@@ -283,9 +283,9 @@ date: Wed, 16 Dec 2026 09:58:31 GMT
 POST /DeleteVectors HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 107
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vectorBucketName": "docs-demo-vectors",
@@ -304,7 +304,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {}
 ```
@@ -317,9 +317,9 @@ date: Wed, 16 Dec 2026 09:58:31 GMT
 POST /DeleteIndex HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vectorBucketName": "docs-demo-vectors",
@@ -333,7 +333,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {}
 ```
@@ -346,9 +346,9 @@ date: Wed, 16 Dec 2026 09:58:31 GMT
 POST /DeleteVectorBucket HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vectorBucketName": "docs-demo-vectors"
@@ -361,7 +361,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {}
 ```
@@ -380,9 +380,9 @@ Creates a vector index within a vector bucket.
 POST /CreateIndex HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "indexName": "example",
@@ -397,7 +397,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -415,9 +415,9 @@ Creates a vector bucket in the Amazon Web Services Region that you want your buc
 POST /CreateVectorBucket HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vectorBucketName": "example"
@@ -428,7 +428,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 77
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "vectorBucketArn": "arn:aws:s3vectors:us-east-1:000000000000:bucket/example"
@@ -444,8 +444,8 @@ Deletes a vector index.
 ```http
 POST /DeleteIndex HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -453,7 +453,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -470,8 +470,8 @@ Deletes a vector bucket.
 ```http
 POST /DeleteVectorBucket HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -479,7 +479,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -496,8 +496,8 @@ Deletes a vector bucket policy.
 ```http
 POST /DeleteVectorBucketPolicy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -505,7 +505,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -523,9 +523,9 @@ Deletes one or more vectors in a vector index.
 POST /DeleteVectors HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "keys": [
@@ -539,7 +539,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -556,8 +556,8 @@ Returns vector index attributes.
 ```http
 POST /GetIndex HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -565,7 +565,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -582,8 +582,8 @@ Returns vector bucket attributes.
 ```http
 POST /GetVectorBucket HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -591,7 +591,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -608,8 +608,8 @@ Gets details about a vector bucket policy.
 ```http
 POST /GetVectorBucketPolicy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -617,7 +617,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -635,9 +635,9 @@ Returns vector attributes.
 POST /GetVectors HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "keys": [
@@ -651,7 +651,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -668,8 +668,8 @@ Returns a list of all the vector indexes within the specified vector bucket.
 ```http
 POST /ListIndexes HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -677,7 +677,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -694,8 +694,8 @@ Lists all of the tags applied to a specified Amazon S3 Vectors resource.
 ```http
 GET /tags/arn%3Aaws%3As3vectors%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -703,7 +703,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 291
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -726,22 +726,22 @@ Returns a list of all the vector buckets that are owned by the authenticated sen
 ```http
 POST /ListVectorBuckets HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 162
-date: Wed, 16 Dec 2026 09:58:31 GMT
+content-length: 152
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "vectorBuckets": [
     {
       "vectorBucketName": "example",
       "vectorBucketArn": "arn:aws:s3vectors:us-east-1:000000000000:bucket/example",
-      "creationTime": 1797415111.6400838
+      "creationTime": 1798748099
     }
   ]
 }
@@ -756,8 +756,8 @@ List vectors in the specified vector index.
 ```http
 POST /ListVectors HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -765,7 +765,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -783,9 +783,9 @@ Updates the default index mode for a vector bucket.
 POST /PutVectorBucketDefaultIndexMode HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "defaultIndexMode": "CLASSIC"
@@ -797,7 +797,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -815,9 +815,9 @@ Creates a bucket policy for a vector bucket.
 POST /PutVectorBucketPolicy HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "policy": "example"
@@ -829,7 +829,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -847,9 +847,9 @@ Adds one or more vectors to a vector index.
 POST /PutVectors HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "vectors": [
@@ -870,7 +870,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -888,9 +888,9 @@ Returns matching vector keys from a vector index ranked by vector similarity, fu
 POST /QueryVectors HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 10
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "topK": 1
@@ -902,7 +902,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -920,9 +920,9 @@ Applies one or more user-defined tags to an Amazon S3 Vectors resource or update
 POST /tags/arn%3Aaws%3As3vectors%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tags": {
@@ -936,7 +936,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 291
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -959,8 +959,8 @@ Removes the specified user-defined tags from an Amazon S3 Vectors resource.
 ```http
 DELETE /tags/arn%3Aaws%3As3vectors%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -968,7 +968,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 291
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -992,9 +992,9 @@ Updates the mode for an existing vector index.
 POST /UpdateIndexMode HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "indexMode": "CLASSIC"
@@ -1006,7 +1006,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1023,8 +1023,8 @@ Adds or deletes text search configurations on a vector index.
 ```http
 POST /UpdateMetadataConfiguration HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201459Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3vectors/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1032,7 +1032,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",

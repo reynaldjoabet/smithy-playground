@@ -144,8 +144,10 @@ Walkthrough steps reuse ids that earlier steps returned. The script learns how e
 ```sh
 docker restart <container>                                # start from an empty emulator
 scripts/recapture-emulator-docs.py                        # report what differs, without writing
-scripts/recapture-emulator-docs.py --write --emulator-version 1.0.1031
+scripts/recapture-emulator-docs.py --write --emulator-version 1.0.1528
 ```
+
+The ids of the default VPC and its subnets change between emulator versions. The script looks them up at the start and replaces the ones it knows from earlier versions; when it prints `new default network`, add that line to `DEFAULT_NETWORKS`.
 
 The report lists every exchange whose status or error code differs from the page:
 

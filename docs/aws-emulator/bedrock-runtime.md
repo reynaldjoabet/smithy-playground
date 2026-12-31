@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `bedrock`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `bedrock`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListAsyncInvokes`:
 
@@ -36,9 +36,9 @@ Messages, a system prompt and inference settings, the same for every model.
 POST /model/us.amazon.nova-micro-v1%3A0/converse HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095636Z
+X-Amz-Date: 20261231T201353Z
 Content-Length: 193
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "system": [
@@ -68,13 +68,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/be
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: 2202b66d-7775-4821-b894-7c77741767c8
-content-length: 357
-date: Wed, 16 Dec 2026 09:56:36 GMT
+x-amzn-requestid: b5de59a3-e5cc-4e20-80a9-dc51e6f43881
+content-length: 466
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "metrics": {
-    "latencyMs": 185
+    "latencyMs": 59
   },
   "output": {
     "message": {
@@ -91,7 +91,11 @@ date: Wed, 16 Dec 2026 09:56:36 GMT
     "inputTokens": 15,
     "outputTokens": 39,
     "totalTokens": 54,
-    "serverToolUsage": {}
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0,
+    "serverToolUsage": {},
+    "cacheReadInputTokenCount": 0,
+    "cacheWriteInputTokenCount": 0
   }
 }
 ```
@@ -107,9 +111,9 @@ POST /model/us.amazon.nova-micro-v1%3A0/invoke HTTP/1.1
 Content-Type: application/json
 Accept: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095636Z
+X-Amz-Date: 20261231T201353Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=accept;content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=accept;content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "messages": [
@@ -134,9 +138,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/be
 HTTP/1.1 200 OK
 content-type: application/json
 x-amzn-bedrock-performanceconfig-latency: standard
-x-amzn-requestid: d8c7dc36-216f-49e8-8d16-c7d60b9930ee
-content-length: 250
-date: Wed, 16 Dec 2026 09:56:36 GMT
+x-amzn-requestid: 46af069e-4869-4ab4-b9e9-5eaa02612cff
+content-length: 294
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "output": {
@@ -144,16 +148,16 @@ date: Wed, 16 Dec 2026 09:56:36 GMT
       "role": "assistant",
       "content": [
         {
-          "text": "No language model runs in this emulator."
+          "text": "No language model runs in this emulator. amazon.nova-micro-v1:0 generated no text"
         }
       ]
     }
   },
-  "stopReason": "end_turn",
+  "stopReason": "max_tokens",
   "usage": {
     "inputTokens": 3,
-    "outputTokens": 8,
-    "totalTokens": 11,
+    "outputTokens": 20,
+    "totalTokens": 23,
     "cacheReadInputTokenCount": 0,
     "cacheWriteInputTokenCount": 0
   }
@@ -170,9 +174,9 @@ What a prompt would cost, without running the model. Only some models count toke
 POST /model/anthropic.claude-sonnet-4-5-20250929-v1%3A0/count-tokens HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095636Z
+X-Amz-Date: 20261231T201353Z
 Content-Length: 110
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "input": {
@@ -197,9 +201,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/be
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: 565ecd3f-3195-4348-a0a9-b13e538b3dc4
+x-amzn-requestid: b029145c-11e3-4e58-b185-faf8e353ef21
 content-length: 17
-date: Wed, 16 Dec 2026 09:56:36 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "inputTokens": 9
@@ -220,9 +224,9 @@ The action to apply a guardrail.
 POST /guardrail/example/version/example/apply HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095636Z
+X-Amz-Date: 20261231T201353Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "source": "INPUT",
@@ -240,9 +244,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/be
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 32e595ec-513d-4619-89bc-b06eefc5c1a7
+x-amzn-requestid: b80869cb-afe1-414f-9cbd-3d5d2ee3d534
 content-length: 100
-date: Wed, 16 Dec 2026 09:56:36 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "__type": "ValidationException",
@@ -259,17 +263,17 @@ Sends messages to the specified Amazon Bedrock model.
 ```http
 POST /model/example/converse HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095636Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201353Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 0f3ffd41-ab3d-4634-961c-4878d7a7d06f
+x-amzn-requestid: d1fcdfed-2b5f-4542-83df-d0bbc291f114
 content-length: 86
-date: Wed, 16 Dec 2026 09:56:36 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "__type": "ValidationException",
@@ -286,17 +290,17 @@ Sends messages to the specified Amazon Bedrock model and returns the response in
 ```http
 POST /model/example/converse-stream HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095637Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201353Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 4943ee1f-5b5f-43db-b35f-86461073cb33
+x-amzn-requestid: 8e052c49-b66b-4b29-b625-846546f7977f
 content-length: 86
-date: Wed, 16 Dec 2026 09:56:37 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "__type": "ValidationException",
@@ -314,9 +318,9 @@ Returns the token count for a given inference request.
 POST /model/example/count-tokens HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095637Z
+X-Amz-Date: 20261231T201353Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "input": {
@@ -331,9 +335,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/be
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 33d4b079-f0dd-42c3-a8f3-a349607935cb
+x-amzn-requestid: 06d00763-691e-4488-91bd-f56daec8bbfa
 content-length: 86
-date: Wed, 16 Dec 2026 09:56:37 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "__type": "ValidationException",
@@ -350,17 +354,17 @@ Retrieve information about an asynchronous invocation.
 ```http
 GET /async-invoke/arn%3Aaws%3Abedrock-runtime%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095637Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201353Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: d0e7bfb6-25a1-4a28-8ac0-9cc71d07885b
+x-amzn-requestid: fcc3e22a-4948-4f71-bb31-e4532bbc5baf
 content-length: 87
-date: Wed, 16 Dec 2026 09:56:37 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "__type": "ValidationException",
@@ -378,9 +382,9 @@ Evaluates messages against inline guardrail checks.
 POST /guardrail-checks/invoke HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095637Z
+X-Amz-Date: 20261231T201353Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "messages": [
@@ -401,9 +405,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/be
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 0ee1b79a-519b-4ccc-af6e-2dba21df3f9a
+x-amzn-requestid: 4f15c703-37f7-466b-9669-9104f08b3492
 content-length: 87
-date: Wed, 16 Dec 2026 09:56:37 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "__type": "ValidationException",
@@ -420,17 +424,17 @@ Invokes the specified Amazon Bedrock model to run inference using the prompt and
 ```http
 POST /model/example/invoke HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095637Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201353Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: c7063dbb-9103-43be-bc9d-6bc5223cf98e
+x-amzn-requestid: 95e67902-88eb-42dc-bc99-a885b5f3fbca
 content-length: 86
-date: Wed, 16 Dec 2026 09:56:37 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "__type": "ValidationException",
@@ -450,9 +454,9 @@ Invoke the specified Amazon Bedrock model to run inference using the bidirection
 POST /model/example/invoke-with-bidirectional-stream HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095637Z
+X-Amz-Date: 20261231T201353Z
 Content-Length: 12
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "chunk": {}
@@ -463,9 +467,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/be
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: a9194ecc-0ffb-4fef-9984-222e3e6edeb3
+x-amzn-requestid: d4022948-266b-4948-b9f8-f98c4696dc4f
 content-length: 86
-date: Wed, 16 Dec 2026 09:56:37 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "__type": "ValidationException",
@@ -482,17 +486,17 @@ Invoke the specified Amazon Bedrock model to run inference using the prompt and 
 ```http
 POST /model/example/invoke-with-response-stream HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095637Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201353Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: b5466c15-6841-434d-a054-3a45f53ba284
+x-amzn-requestid: eeeb17fe-9b01-4eef-90d3-d0dcc01f1b67
 content-length: 86
-date: Wed, 16 Dec 2026 09:56:37 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "__type": "ValidationException",
@@ -509,16 +513,16 @@ Lists asynchronous invocations.
 ```http
 GET /async-invoke HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095637Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201353Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-x-amzn-requestid: bd720269-9fa4-49ba-98e9-8ff672e1b829
+x-amzn-requestid: 5b931dbd-b5b4-46e0-aa28-b9d7b7947ace
 content-length: 27
-date: Wed, 16 Dec 2026 09:56:37 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "asyncInvokeSummaries": []
@@ -535,9 +539,9 @@ Starts an asynchronous invocation.
 POST /async-invoke HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095637Z
+X-Amz-Date: 20261231T201353Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/bedrock/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "modelId": "example",
@@ -554,9 +558,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/be
 HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
-x-amzn-requestid: 0461f198-483f-4f24-b0fc-772aa278dadf
+x-amzn-requestid: c16bbd77-d38f-4f91-bd1c-ba3a0e4dfffb
 content-length: 262
-date: Wed, 16 Dec 2026 09:56:37 GMT
+date: Thu, 31 Dec 2026 20:13:53 GMT
 
 {
   "__type": "ValidationException",

@@ -53,6 +53,16 @@ DEMO_PASSWORD = "Docs-Demo-Passw0rd!"
 # Security Manager "resourcesCleanUp": false -> true; the pages now contain the new values.
 OVERRIDES: dict[str, list[tuple[str, str]]] = {}
 
+# The default VPC and its subnets (us-east-1a to us-east-1f), whose ids change between emulator versions. Walkthroughs use
+# them without calling an operation that returns them, so the script can't learn them from a response: it looks up the
+# present ids and replaces the ones of each version below.
+DEFAULT_NETWORKS = [
+    ["vpc-00000000000000001", "subnet-00000000000000007", "subnet-00000000000000009", "subnet-0000000000000000b",
+     "subnet-0000000000000000d", "subnet-0000000000000000f", "subnet-00000000000000011"],         # until 1.0.1285
+    ["vpc-0000002cf1a8dcdaf", "subnet-0000002cf1aed32e1", "subnet-0000002cf1b098ac3", "subnet-0000002cf1b293d09",
+     "subnet-0000002cf1b4bdb7b", "subnet-0000002cf1b6c4d19", "subnet-0000002cf1b8a1255"],         # 1.0.1528
+]
+
 # Redacted secrets that must differ between walkthrough steps: (page, step heading) -> {field: value}.
 # The page shows them as <redacted>, so the script has to supply a value that makes the step behave as
 # documented: a temporary password, the permanent one, and a deliberately wrong one.
@@ -367,8 +377,24 @@ def xml_to_obj(e):
 
 # ------------------------------------------------------------------------------------------------ replay
 
+def default_network():
+    """The ids of the default VPC and its subnets on the running emulator, in the order of DEFAULT_NETWORKS."""
+    conn = http.client.HTTPSConnection(HOST, PORT, context=CTX, timeout=30)
+    body = b"Action=DescribeSubnets&Version=2016-11-15&Filter.1.Name=default-for-az&Filter.1.Value.1=true"
+    headers = sign("POST", "/", [("Content-Type", "application/x-www-form-urlencoded; charset=utf-8")], body, "ec2",
+                   datetime.datetime.now(datetime.timezone.utc))
+    xml = send(conn, "POST", "/", headers, body)["body"].decode()
+    conn.close()
+    subnets = sorted(zip(re.findall(r"<availabilityZone>([^<]+)", xml), re.findall(r"<subnetId>([^<]+)", xml)))
+    network = [re.search(r"<vpcId>([^<]+)", xml).group(1)] + [subnet for _, subnet in subnets]
+    if network not in DEFAULT_NETWORKS: print(f"new default network, add it to DEFAULT_NETWORKS: {network}")
+    return network
+
+
 def run_page(page):
     st = State()
+    present = default_network()
+    st.ids = {old: new for network in DEFAULT_NETWORKS for old, new in zip(network, present) if old != new}
     conn = http.client.HTTPSConnection(HOST, PORT, context=CTX, timeout=30)
     name = page["path"].name
     default_ct = next((v for e in page["exchanges"] if e["section"] == "walkthrough"

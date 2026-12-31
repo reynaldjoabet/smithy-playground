@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `cassandra`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `cassandra`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListKeyspaces`:
 
@@ -39,9 +39,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.CreateKeyspace
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095803Z
+X-Amz-Date: 20261231T201444Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "docs_demo",
@@ -60,7 +60,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 79
-date: Wed, 16 Dec 2026 09:58:03 GMT
+date: Thu, 31 Dec 2026 20:14:44 GMT
 
 {
   "resourceArn": "arn:aws:cassandra:us-east-1:000000000000:/keyspace/docs_demo/"
@@ -78,9 +78,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.CreateTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095803Z
+X-Amz-Date: 20261231T201444Z
 Content-Length: 345
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "docs_demo",
@@ -124,7 +124,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 91
-date: Wed, 16 Dec 2026 09:58:03 GMT
+date: Thu, 31 Dec 2026 20:14:44 GMT
 
 {
   "resourceArn": "arn:aws:cassandra:us-east-1:000000000000:/keyspace/docs_demo/table/events"
@@ -140,9 +140,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.GetTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095803Z
+X-Amz-Date: 20261231T201444Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "docs_demo",
@@ -156,13 +156,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 853
-date: Wed, 16 Dec 2026 09:58:03 GMT
+date: Thu, 31 Dec 2026 20:14:44 GMT
 
 {
   "keyspaceName": "docs_demo",
   "tableName": "events",
   "resourceArn": "arn:aws:cassandra:us-east-1:000000000000:/keyspace/docs_demo/table/events",
-  "creationTimestamp": 1797415083.5041416,
+  "creationTimestamp": 1798748084.4977915,
   "status": "CREATING",
   "schemaDefinition": {
     "allColumns": [
@@ -194,7 +194,7 @@ date: Wed, 16 Dec 2026 09:58:03 GMT
   },
   "capacitySpecification": {
     "throughputMode": "PAY_PER_REQUEST",
-    "lastUpdateToPayPerRequestTimestamp": 1797415083.5041416
+    "lastUpdateToPayPerRequestTimestamp": 1798748084.4977915
   },
   "encryptionSpecification": {
     "type": "AWS_OWNED_KMS_KEY"
@@ -226,9 +226,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.UpdateTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "docs_demo",
@@ -248,7 +248,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 91
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "resourceArn": "arn:aws:cassandra:us-east-1:000000000000:/keyspace/docs_demo/table/events"
@@ -264,9 +264,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.ListTables
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "docs_demo"
@@ -279,7 +279,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 152
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "tables": [
@@ -301,9 +301,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.DeleteTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "docs_demo",
@@ -317,7 +317,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {}
 ```
@@ -331,9 +331,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.DeleteKeyspace
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "docs_demo"
@@ -346,7 +346,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {}
 ```
@@ -366,9 +366,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.CreateKeyspace
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example"
@@ -379,7 +379,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 77
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "resourceArn": "arn:aws:cassandra:us-east-1:000000000000:/keyspace/example/"
@@ -397,9 +397,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.CreateTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 157
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example",
@@ -424,7 +424,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 165
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -444,9 +444,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.CreateType
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example",
@@ -464,7 +464,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 165
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -484,9 +484,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.DeleteKeyspace
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example"
@@ -497,7 +497,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ConflictException",
@@ -516,9 +516,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.DeleteTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example",
@@ -530,7 +530,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 166
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -550,9 +550,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.DeleteType
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example",
@@ -564,7 +564,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 165
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -584,9 +584,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.GetKeyspace
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example"
@@ -597,7 +597,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 140
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "keyspaceName": "example",
@@ -617,9 +617,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.GetTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example",
@@ -631,7 +631,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 166
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -651,9 +651,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.GetTableAutoScalingSettings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example",
@@ -665,7 +665,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 166
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -685,9 +685,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.GetType
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example",
@@ -699,7 +699,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 165
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -719,9 +719,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.ListKeyspaces
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -730,7 +730,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 927
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "keyspaces": [
@@ -766,9 +766,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.ListTables
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example"
@@ -779,7 +779,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 13
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "tables": []
@@ -797,9 +797,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:cassandra:us-east-1:000000000000:example/example"
@@ -810,7 +810,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 206
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -830,9 +830,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.ListTypes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example"
@@ -843,7 +843,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 12
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "types": []
@@ -861,9 +861,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.RestoreTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "sourceKeyspaceName": "example",
@@ -877,7 +877,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 166
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -897,9 +897,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:cassandra:us-east-1:000000000000:example/example",
@@ -916,7 +916,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 206
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -936,9 +936,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:cassandra:us-east-1:000000000000:example/example",
@@ -955,7 +955,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 206
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -975,9 +975,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.UpdateKeyspace
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example",
@@ -991,7 +991,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 201
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
@@ -1010,9 +1010,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: KeyspacesService.UpdateTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cassandra/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "keyspaceName": "example",
@@ -1024,7 +1024,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ca
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 318
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",

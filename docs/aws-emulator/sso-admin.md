@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `sso`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `sso`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListInstances`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListInstances
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -54,8 +54,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 622
-date: Wed, 16 Dec 2026 09:58:33 GMT
+content-length: 612
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "Instances": [
@@ -65,14 +65,14 @@ date: Wed, 16 Dec 2026 09:58:33 GMT
       "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2",
       "OwnerAccountId": "000000000000",
       "Name": "IdentityCenter",
-      "CreatedDate": 1797415077.7886515,
+      "CreatedDate": 1798748076.452,
       "Status": "ACTIVE",
       "PrimaryRegion": "us-east-1",
       "Regions": [
         {
           "RegionName": "us-east-1",
           "Status": "ACTIVE",
-          "AddedDate": 1797415077.7886515,
+          "AddedDate": 1798748076.452,
           "IsPrimaryRegion": true
         }
       ],
@@ -96,9 +96,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeInstance
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "arn:aws:sso:::instance/ssoins-7223b1d1ac5e1f0e"
@@ -110,8 +110,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 1020
-date: Wed, 16 Dec 2026 09:58:33 GMT
+content-length: 1052
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "InstanceArn": "arn:aws:sso:::instance/ssoins-7223b1d1ac5e1f0e",
@@ -119,14 +119,14 @@ date: Wed, 16 Dec 2026 09:58:33 GMT
   "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2",
   "OwnerAccountId": "000000000000",
   "Name": "IdentityCenter",
-  "CreatedDate": 1797415077.7886515,
+  "CreatedDate": 1798748076.452,
   "Status": "ACTIVE",
   "PrimaryRegion": "us-east-1",
   "Regions": [
     {
       "RegionName": "us-east-1",
       "Status": "ACTIVE",
-      "AddedDate": 1797415077.7886515,
+      "AddedDate": 1798748076.452,
       "IsPrimaryRegion": true
     }
   ],
@@ -141,21 +141,22 @@ date: Wed, 16 Dec 2026 09:58:33 GMT
     "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2",
     "OwnerAccountId": "000000000000",
     "Name": "IdentityCenter",
-    "CreatedDate": 1797415077.7886515,
+    "CreatedDate": 1798748076.452,
     "Status": "ACTIVE",
     "PrimaryRegion": "us-east-1",
     "Regions": [
       {
         "RegionName": "us-east-1",
         "Status": "ACTIVE",
-        "AddedDate": 1797415077.7886515,
+        "AddedDate": 1798748076.452,
         "IsPrimaryRegion": true
       }
     ],
     "State": {
       "Name": "ACTIVE"
     }
-  }
+  },
+  "SimplifiedTrustedIdentityPropagationEnabled": false
 }
 ```
 
@@ -170,9 +171,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.CreatePermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "DocsDemoReadOnly",
@@ -187,7 +188,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 122
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -206,9 +207,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.CreateApplication
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 256
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "arn:aws:sso:::instance/ssoins-7223b1d1ac5e1f0e",
@@ -226,10 +227,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 250
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
-  "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-53efeb861252304d",
+  "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-26fc56f7fd6fb635",
   "InstanceArn": "arn:aws:sso:::instance/ssoins-7223b1d1ac5e1f0e",
   "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2"
 }
@@ -246,12 +247,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeApplication
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 103
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-53efeb861252304d"
+  "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-26fc56f7fd6fb635"
 }
 ```
 
@@ -260,11 +261,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 527
-date: Wed, 16 Dec 2026 09:58:33 GMT
+content-length: 1134
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
-  "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-53efeb861252304d",
+  "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-26fc56f7fd6fb635",
   "ApplicationProviderArn": "arn:aws:sso::aws:applicationProvider/custom",
   "Name": "docs-demo-app",
   "ApplicationAccount": "000000000000",
@@ -272,11 +273,31 @@ date: Wed, 16 Dec 2026 09:58:33 GMT
   "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2",
   "Status": "ENABLED",
   "PortalOptions": {
-    "Visibility": "ENABLED"
+    "Visibility": "ENABLED",
+    "Visible": true
   },
   "Description": "docs demo",
-  "CreatedDate": 1797415113.061216,
-  "CreatedFrom": "us-east-1"
+  "CreatedDate": 1798748099.892,
+  "CreatedFrom": "us-east-1",
+  "Application": {
+    "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-26fc56f7fd6fb635",
+    "ApplicationProviderArn": "arn:aws:sso::aws:applicationProvider/custom",
+    "Name": "docs-demo-app",
+    "ApplicationAccount": "000000000000",
+    "InstanceArn": "arn:aws:sso:::instance/ssoins-7223b1d1ac5e1f0e",
+    "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2",
+    "Status": "ENABLED",
+    "PortalOptions": {
+      "Visibility": "ENABLED",
+      "Visible": true
+    },
+    "Description": "docs demo",
+    "CreatedDate": 1798748099.892,
+    "CreatedFrom": "us-east-1",
+    "AssignmentConfig": {
+      "AssignmentRequired": true
+    }
+  }
 }
 ```
 
@@ -291,9 +312,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListApplications
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "arn:aws:sso:::instance/ssoins-7223b1d1ac5e1f0e"
@@ -305,13 +326,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 546
-date: Wed, 16 Dec 2026 09:58:33 GMT
+content-length: 602
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "Applications": [
     {
-      "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-53efeb861252304d",
+      "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-26fc56f7fd6fb635",
       "ApplicationProviderArn": "arn:aws:sso::aws:applicationProvider/custom",
       "Name": "docs-demo-app",
       "ApplicationAccount": "000000000000",
@@ -319,11 +340,15 @@ date: Wed, 16 Dec 2026 09:58:33 GMT
       "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2",
       "Status": "ENABLED",
       "PortalOptions": {
-        "Visibility": "ENABLED"
+        "Visibility": "ENABLED",
+        "Visible": true
       },
       "Description": "docs demo",
-      "CreatedDate": 1797415113.061216,
-      "CreatedFrom": "us-east-1"
+      "CreatedDate": 1798748099.892,
+      "CreatedFrom": "us-east-1",
+      "AssignmentConfig": {
+        "AssignmentRequired": true
+      }
     }
   ]
 }
@@ -340,12 +365,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteApplication
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 103
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-53efeb861252304d"
+  "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-26fc56f7fd6fb635"
 }
 ```
 
@@ -355,7 +380,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {}
 ```
@@ -371,12 +396,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeApplication
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 103
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-53efeb861252304d"
+  "ApplicationArn": "arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-26fc56f7fd6fb635"
 }
 ```
 
@@ -386,11 +411,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 172
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "No resource found for application arn: arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-53efeb861252304d"
+  "Message": "No resource found for application arn: arn:aws:sso::000000000000:application/ssoins-7223b1d1ac5e1f0e/apl-26fc56f7fd6fb635"
 }
 ```
 
@@ -409,9 +434,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.AddRegion
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -423,11 +448,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 345
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'regionName' failed to satisfy constraint: Member must satisfy regular expression pattern: ([a-z]+-){2,3}\\d; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'regionName' failed to satisfy constraint: Member must satisfy regular expression pattern: ([a-z]+-){2,3}\\d"
 }
 ```
 
@@ -442,9 +467,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.AttachCustomerManagedPolicyReferenceToPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 112
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -459,11 +484,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -478,9 +503,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.AttachManagedPolicyToPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -493,11 +518,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 639
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'managedPolicyArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:iam::aws:policy((/[A-Za-z0-9\\.,\\+@=_-]+)*)/([A-Za-z0-9\\.,\\+=@_-]+); Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'managedPolicyArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:iam::aws:policy((/[A-Za-z0-9\\.,\\+@=_-]+)*)/([A-Za-z0-9\\.,\\+=@_-]+)"
 }
 ```
 
@@ -512,9 +537,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.CreateAccountAssignment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 160
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -530,11 +555,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 629
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
 }
 ```
 
@@ -549,9 +574,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.CreateApplication
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 136
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -565,11 +590,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 409
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'applicationProviderArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso::aws:applicationProvider/[a-zA-Z0-9-/]+; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'applicationProviderArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso::aws:applicationProvider/[a-zA-Z0-9-/]+"
 }
 ```
 
@@ -584,9 +609,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.CreateApplicationAssignment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -599,11 +624,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 453
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}; Value of input 'applicationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}"
+  "Message": "Value of input 'applicationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}; Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
 }
 ```
 
@@ -618,9 +643,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.CreateInstance
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClientToken": "c7c5b6c9-c81e-4f9e-8669-bacd6e8f2117"
@@ -631,7 +656,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 239
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ServiceQuotaExceededException",
@@ -650,9 +675,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.CreateInstanceAccessControlAttributeConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 153
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -675,7 +700,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -694,9 +719,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.CreatePermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -708,7 +733,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -727,9 +752,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.CreateTrustedTokenIssuer
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 329
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -751,11 +776,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 445
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'trustedTokenIssuerConfiguration.oidcJwtConfiguration.issuerUrl' failed to satisfy constraint: Member must satisfy regular expression pattern: https?:\\/\\/[-a-zA-Z0-9+&@\\/%=~_|!:,.;]*[-a-zA-Z0-9+&@\\/%=~_|]; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'trustedTokenIssuerConfiguration.oidcJwtConfiguration.issuerUrl' failed to satisfy constraint: Member must satisfy regular expression pattern: https?:\\/\\/[-a-zA-Z0-9+&@\\/%=~_|!:,.;]*[-a-zA-Z0-9+&@\\/%=~_|]"
 }
 ```
 
@@ -770,9 +795,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteAccountAssignment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 160
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -788,11 +813,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 629
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
 }
 ```
 
@@ -807,9 +832,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteApplication
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000"
@@ -820,7 +845,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -839,9 +864,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteApplicationAccessScope
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -853,7 +878,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -872,9 +897,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteApplicationAssignment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -887,11 +912,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 453
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}; Value of input 'applicationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}"
+  "Message": "Value of input 'applicationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}; Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
 }
 ```
 
@@ -906,9 +931,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteApplicationAuthenticationMethod
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -920,7 +945,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -939,9 +964,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteApplicationGrant
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -953,7 +978,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -972,9 +997,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteInlinePolicyFromPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -986,11 +1011,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -1005,9 +1030,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteInstance
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -1018,7 +1043,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1037,9 +1062,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteInstanceAccessControlAttributeConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -1050,7 +1075,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1069,9 +1094,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeletePermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1083,11 +1108,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -1102,9 +1127,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeletePermissionsBoundaryFromPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1116,11 +1141,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -1135,9 +1160,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DeleteTrustedTokenIssuer
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TrustedTokenIssuerArn": "example000"
@@ -1148,7 +1173,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 312
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1167,9 +1192,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeAccountAssignmentCreationStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1181,11 +1206,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 424
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'accountAssignmentCreationRequestId' failed to satisfy constraint: Member must satisfy regular expression pattern: \\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'accountAssignmentCreationRequestId' failed to satisfy constraint: Member must satisfy regular expression pattern: \\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b"
 }
 ```
 
@@ -1200,9 +1225,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeAccountAssignmentDeletionStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1214,11 +1239,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 424
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'accountAssignmentDeletionRequestId' failed to satisfy constraint: Member must satisfy regular expression pattern: \\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'accountAssignmentDeletionRequestId' failed to satisfy constraint: Member must satisfy regular expression pattern: \\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b"
 }
 ```
 
@@ -1233,9 +1258,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeApplication
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000"
@@ -1246,7 +1271,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1265,9 +1290,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeApplicationAssignment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 78
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -1280,11 +1305,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 453
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}; Value of input 'applicationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}"
+  "Message": "Value of input 'applicationArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}; Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
 }
 ```
 
@@ -1299,9 +1324,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeApplicationProvider
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 39
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationProviderArn": "example000"
@@ -1312,7 +1337,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 232
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1331,9 +1356,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeInstance
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -1344,7 +1369,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1363,9 +1388,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeInstanceAccessControlAttributeConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -1376,7 +1401,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1395,9 +1420,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribePermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1409,11 +1434,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -1428,9 +1453,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribePermissionSetProvisioningStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 101
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1442,11 +1467,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 421
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'provisionPermissionSetRequestId' failed to satisfy constraint: Member must satisfy regular expression pattern: \\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'provisionPermissionSetRequestId' failed to satisfy constraint: Member must satisfy regular expression pattern: \\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b"
 }
 ```
 
@@ -1461,9 +1486,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeRegion
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1475,11 +1500,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 345
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'regionName' failed to satisfy constraint: Member must satisfy regular expression pattern: ([a-z]+-){2,3}\\d; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'regionName' failed to satisfy constraint: Member must satisfy regular expression pattern: ([a-z]+-){2,3}\\d"
 }
 ```
 
@@ -1494,9 +1519,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DescribeTrustedTokenIssuer
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TrustedTokenIssuerArn": "example000"
@@ -1507,7 +1532,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 312
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1526,9 +1551,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DetachCustomerManagedPolicyReferenceFromPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 112
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1543,11 +1568,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -1562,9 +1587,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.DetachManagedPolicyFromPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1577,11 +1602,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 639
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'managedPolicyArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:iam::aws:policy((/[A-Za-z0-9\\.,\\+@=_-]+)*)/([A-Za-z0-9\\.,\\+=@_-]+); Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'managedPolicyArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:iam::aws:policy((/[A-Za-z0-9\\.,\\+@=_-]+)*)/([A-Za-z0-9\\.,\\+=@_-]+)"
 }
 ```
 
@@ -1596,9 +1621,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.GetApplicationAccessScope
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -1610,7 +1635,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1629,9 +1654,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.GetApplicationAssignmentConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000"
@@ -1642,7 +1667,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1661,9 +1686,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.GetApplicationAuthenticationMethod
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -1675,7 +1700,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1694,9 +1719,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.GetApplicationGrant
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -1708,7 +1733,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1727,9 +1752,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.GetApplicationSessionConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000"
@@ -1740,7 +1765,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1759,9 +1784,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.GetInlinePolicyForPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1773,11 +1798,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -1792,9 +1817,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.GetPermissionsBoundaryForPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1806,11 +1831,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -1825,9 +1850,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListAccountAssignmentCreationStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -1838,7 +1863,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1857,9 +1882,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListAccountAssignmentDeletionStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201459Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -1870,7 +1895,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1889,9 +1914,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListAccountAssignments
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1904,11 +1929,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:14:59 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -1923,9 +1948,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListAccountAssignmentsForPrincipal
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1938,11 +1963,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 420
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
 }
 ```
 
@@ -1957,9 +1982,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListAccountsForProvisionedPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -1971,11 +1996,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -1990,9 +2015,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListApplicationAccessScopes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000"
@@ -2003,7 +2028,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2022,9 +2047,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListApplicationAssignments
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000"
@@ -2035,7 +2060,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2054,9 +2079,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListApplicationAssignmentsForPrincipal
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -2069,11 +2094,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 420
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'principalId' failed to satisfy constraint: Member must satisfy regular expression pattern: ([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
 }
 ```
 
@@ -2088,9 +2113,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListApplicationAuthenticationMethods
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000"
@@ -2101,7 +2126,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2120,9 +2145,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListApplicationGrants
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000"
@@ -2133,7 +2158,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2152,9 +2177,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListApplicationProviders
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2162,8 +2187,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 20811
-date: Wed, 16 Dec 2026 09:58:33 GMT
+content-length: 30373
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "ApplicationProviders": [
@@ -2181,11 +2206,11 @@ date: Wed, 16 Dec 2026 09:58:33 GMT
       "FederationProtocol": "SAML",
       "DisplayData": {
         "DisplayName": "Duo Network Gateway",
+        "IconUrl": "https://static.global.sso.amazonaws.com/app-d26e3c96d66ddb5c/icons/default.png",
         "Description": "Duo Network Gateway Application"
       }
     },
-    {
-… (830 more lines)
+… (949 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -2199,9 +2224,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListApplications
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -2212,7 +2237,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2231,9 +2256,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListCustomerManagedPolicyReferencesInPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -2245,11 +2270,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -2264,9 +2289,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListInstances
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2274,8 +2299,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 622
-date: Wed, 16 Dec 2026 09:58:33 GMT
+content-length: 612
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "Instances": [
@@ -2285,14 +2310,14 @@ date: Wed, 16 Dec 2026 09:58:33 GMT
       "IdentityStoreArn": "arn:aws:identitystore::000000000000:identitystore/d-9067f3a1c2",
       "OwnerAccountId": "000000000000",
       "Name": "IdentityCenter",
-      "CreatedDate": 1797415077.7886515,
+      "CreatedDate": 1798748076.452,
       "Status": "ACTIVE",
       "PrimaryRegion": "us-east-1",
       "Regions": [
         {
           "RegionName": "us-east-1",
           "Status": "ACTIVE",
-          "AddedDate": 1797415077.7886515,
+          "AddedDate": 1798748076.452,
           "IsPrimaryRegion": true
         }
       ],
@@ -2311,9 +2336,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListManagedPoliciesInPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -2325,11 +2350,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -2344,9 +2369,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListPermissionSetProvisioningStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -2357,7 +2382,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2376,9 +2401,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListPermissionSets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -2389,7 +2414,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2408,9 +2433,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListPermissionSetsProvisionedToAccount
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -2422,7 +2447,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2441,9 +2466,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListRegions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -2454,7 +2479,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2473,9 +2498,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "example000"
@@ -2486,7 +2511,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 483
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2505,9 +2530,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ListTrustedTokenIssuers
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -2518,7 +2543,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2537,9 +2562,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.ProvisionPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -2552,11 +2577,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -2571,9 +2596,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.PutApplicationAccessScope
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Scope": "example",
@@ -2585,7 +2610,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2604,9 +2629,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.PutApplicationAssignmentConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -2618,7 +2643,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2637,9 +2662,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.PutApplicationAuthenticationMethod
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 114
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -2656,7 +2681,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2675,9 +2700,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.PutApplicationGrant
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000",
@@ -2692,7 +2717,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2711,9 +2736,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.PutApplicationSessionConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000"
@@ -2724,7 +2749,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2743,9 +2768,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.PutInlinePolicyToPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 85
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -2758,11 +2783,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -2777,9 +2802,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.PutPermissionsBoundaryToPermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 85
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -2792,11 +2817,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -2811,9 +2836,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.RemoveRegion
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -2825,11 +2850,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 345
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'regionName' failed to satisfy constraint: Member must satisfy regular expression pattern: ([a-z]+-){2,3}\\d; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'regionName' failed to satisfy constraint: Member must satisfy regular expression pattern: ([a-z]+-){2,3}\\d"
 }
 ```
 
@@ -2844,9 +2869,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "example000",
@@ -2863,7 +2888,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 483
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2882,9 +2907,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "example000",
@@ -2898,7 +2923,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 483
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2917,9 +2942,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.UpdateApplication
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ApplicationArn": "example000"
@@ -2930,7 +2955,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2949,9 +2974,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.UpdateInstance
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000"
@@ -2962,7 +2987,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -2981,9 +3006,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.UpdateInstanceAccessControlAttributeConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 153
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -3006,7 +3031,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 220
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
@@ -3025,9 +3050,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.UpdatePermissionSet
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceArn": "example000",
@@ -3039,11 +3064,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 429
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}; Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+  "Message": "Value of input 'instanceArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}; Value of input 'permissionSetArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws(-[a-z]{1,5}){0,3}:sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
 }
 ```
 
@@ -3058,9 +3083,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SWBExternalService.UpdateTrustedTokenIssuer
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095833Z
+X-Amz-Date: 20261231T201500Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sso/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TrustedTokenIssuerArn": "example000"
@@ -3071,7 +3096,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ss
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 312
-date: Wed, 16 Dec 2026 09:58:33 GMT
+date: Thu, 31 Dec 2026 20:15:00 GMT
 
 {
   "__type": "ValidationException",

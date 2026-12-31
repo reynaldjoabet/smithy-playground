@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `dsql`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `dsql`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListClusters`:
 
@@ -36,9 +36,9 @@ A single-Region cluster. Deletion protection is on unless you turn it off.
 POST /cluster HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095656Z
+X-Amz-Date: 20261231T201408Z
 Content-Length: 89
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "deletionProtectionEnabled": true,
@@ -55,13 +55,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ds
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 385
-date: Wed, 16 Dec 2026 09:56:56 GMT
+date: Thu, 31 Dec 2026 20:14:08 GMT
 
 {
-  "identifier": "01m9z4h6ean9sm1jjdgwjkscw1",
-  "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01m9z4h6ean9sm1jjdgwjkscw1",
+  "identifier": "01mb6vt3b6g3tjyjcx2r7xhsj3",
+  "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01mb6vt3b6g3tjyjcx2r7xhsj3",
   "status": "CREATING",
-  "creationTime": 1797415016.9051933,
+  "creationTime": 1798748048.742191,
   "encryptionDetails": {
     "encryptionType": "AWS_OWNED_KMS_KEY",
     "encryptionStatus": "ENABLED"
@@ -80,10 +80,10 @@ date: Wed, 16 Dec 2026 09:56:56 GMT
 **Request**
 
 ```http
-GET /cluster/01m9z4h6ean9sm1jjdgwjkscw1 HTTP/1.1
+GET /cluster/01mb6vt3b6g3tjyjcx2r7xhsj3 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095656Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201408Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -92,13 +92,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ds
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 412
-date: Wed, 16 Dec 2026 09:56:56 GMT
+date: Thu, 31 Dec 2026 20:14:08 GMT
 
 {
-  "identifier": "01m9z4h6ean9sm1jjdgwjkscw1",
-  "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01m9z4h6ean9sm1jjdgwjkscw1",
+  "identifier": "01mb6vt3b6g3tjyjcx2r7xhsj3",
+  "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01mb6vt3b6g3tjyjcx2r7xhsj3",
   "status": "CREATING",
-  "creationTime": 1797415016.9051933,
+  "creationTime": 1798748048.742191,
   "deletionProtectionEnabled": true,
   "tags": {
     "app": "docs-demo"
@@ -122,10 +122,10 @@ The PrivateLink service to create an interface endpoint for.
 **Request**
 
 ```http
-GET /clusters/01m9z4h6ean9sm1jjdgwjkscw1/vpc-endpoint-service-name HTTP/1.1
+GET /clusters/01mb6vt3b6g3tjyjcx2r7xhsj3/vpc-endpoint-service-name HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095656Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201408Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -134,11 +134,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ds
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 131
-date: Wed, 16 Dec 2026 09:56:56 GMT
+date: Thu, 31 Dec 2026 20:14:08 GMT
 
 {
-  "serviceName": "com.amazonaws.us-east-1.dsql-as3s",
-  "clusterVpcEndpoint": "01m9z4h6ean9sm1jjdgwjkscw1.dsql-as3s.us-east-1.localhost"
+  "serviceName": "com.amazonaws.us-east-1.dsql-kpxm",
+  "clusterVpcEndpoint": "01mb6vt3b6g3tjyjcx2r7xhsj3.dsql-kpxm.us-east-1.localhost"
 }
 ```
 
@@ -149,8 +149,8 @@ date: Wed, 16 Dec 2026 09:56:56 GMT
 ```http
 GET /cluster HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095656Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201408Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -159,13 +159,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ds
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 137
-date: Wed, 16 Dec 2026 09:56:56 GMT
+date: Thu, 31 Dec 2026 20:14:08 GMT
 
 {
   "clusters": [
     {
-      "identifier": "01m9z4h6ean9sm1jjdgwjkscw1",
-      "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01m9z4h6ean9sm1jjdgwjkscw1"
+      "identifier": "01mb6vt3b6g3tjyjcx2r7xhsj3",
+      "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01mb6vt3b6g3tjyjcx2r7xhsj3"
     }
   ]
 }
@@ -178,10 +178,10 @@ Refused while deletion protection is on.
 **Request**
 
 ```http
-DELETE /cluster/01m9z4h6ean9sm1jjdgwjkscw1 HTTP/1.1
+DELETE /cluster/01mb6vt3b6g3tjyjcx2r7xhsj3 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095656Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201408Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -191,7 +191,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 190
-date: Wed, 16 Dec 2026 09:56:56 GMT
+date: Thu, 31 Dec 2026 20:14:08 GMT
 
 {
   "__type": "ValidationException",
@@ -205,12 +205,12 @@ date: Wed, 16 Dec 2026 09:56:56 GMT
 **Request**
 
 ```http
-POST /cluster/01m9z4h6ean9sm1jjdgwjkscw1 HTTP/1.1
+POST /cluster/01mb6vt3b6g3tjyjcx2r7xhsj3 HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095657Z
+X-Amz-Date: 20261231T201409Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "deletionProtectionEnabled": false
@@ -223,13 +223,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ds
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 178
-date: Wed, 16 Dec 2026 09:56:57 GMT
+date: Thu, 31 Dec 2026 20:14:09 GMT
 
 {
-  "identifier": "01m9z4h6ean9sm1jjdgwjkscw1",
-  "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01m9z4h6ean9sm1jjdgwjkscw1",
+  "identifier": "01mb6vt3b6g3tjyjcx2r7xhsj3",
+  "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01mb6vt3b6g3tjyjcx2r7xhsj3",
   "status": "UPDATING",
-  "creationTime": 1797415016.9051933
+  "creationTime": 1798748048.742191
 }
 ```
 
@@ -238,10 +238,10 @@ date: Wed, 16 Dec 2026 09:56:57 GMT
 **Request**
 
 ```http
-DELETE /cluster/01m9z4h6ean9sm1jjdgwjkscw1 HTTP/1.1
+DELETE /cluster/01mb6vt3b6g3tjyjcx2r7xhsj3 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095658Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -250,13 +250,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ds
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 178
-date: Wed, 16 Dec 2026 09:56:58 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
-  "identifier": "01m9z4h6ean9sm1jjdgwjkscw1",
-  "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01m9z4h6ean9sm1jjdgwjkscw1",
+  "identifier": "01mb6vt3b6g3tjyjcx2r7xhsj3",
+  "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01mb6vt3b6g3tjyjcx2r7xhsj3",
   "status": "DELETING",
-  "creationTime": 1797415016.9051933
+  "creationTime": 1798748048.742191
 }
 ```
 
@@ -273,21 +273,21 @@ The CreateCluster API allows you to create both single-Region clusters and multi
 ```http
 POST /cluster HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 385
-date: Wed, 16 Dec 2026 09:56:59 GMT
+content-length: 384
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
-  "identifier": "01m9z4h8fttkygatwftzwjh5cz",
-  "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01m9z4h8fttkygatwftzwjh5cz",
+  "identifier": "01mb6vt5d49r62rkb1xvrzcxxt",
+  "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01mb6vt5d49r62rkb1xvrzcxxt",
   "status": "CREATING",
-  "creationTime": 1797415019.002547,
+  "creationTime": 1798748050.8527322,
   "encryptionDetails": {
     "encryptionType": "AWS_OWNED_KMS_KEY",
     "encryptionStatus": "ENABLED"
@@ -311,9 +311,9 @@ Creates a new change data capture (CDC) stream for a cluster.
 POST /stream/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
+X-Amz-Date: 20261231T201410Z
 Content-Length: 203
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "targetDefinition": {
@@ -332,7 +332,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 1075
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",
@@ -364,8 +364,8 @@ Deletes a cluster in Amazon Aurora DSQL.
 ```http
 DELETE /cluster/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -373,7 +373,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 328
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",
@@ -397,8 +397,8 @@ Deletes the resource-based policy attached to a cluster.
 ```http
 DELETE /cluster/example/policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -406,7 +406,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 328
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",
@@ -430,8 +430,8 @@ Deletes a stream from a cluster.
 ```http
 DELETE /stream/example/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -439,7 +439,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 564
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",
@@ -467,8 +467,8 @@ Retrieves information about a cluster.
 ```http
 GET /cluster/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -476,7 +476,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 328
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",
@@ -500,8 +500,8 @@ Retrieves the resource-based policy document attached to a cluster.
 ```http
 GET /cluster/example/policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -509,7 +509,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 328
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",
@@ -533,8 +533,8 @@ Retrieves information about a stream.
 ```http
 GET /stream/example/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -542,7 +542,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 564
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",
@@ -570,8 +570,8 @@ Retrieves the VPC endpoint service name.
 ```http
 GET /clusters/example/vpc-endpoint-service-name HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -579,7 +579,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 328
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",
@@ -603,25 +603,25 @@ Retrieves information about a list of clusters.
 ```http
 GET /cluster HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 260
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "clusters": [
     {
-      "identifier": "01m9z4h6ean9sm1jjdgwjkscw1",
-      "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01m9z4h6ean9sm1jjdgwjkscw1"
+      "identifier": "01mb6vt3b6g3tjyjcx2r7xhsj3",
+      "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01mb6vt3b6g3tjyjcx2r7xhsj3"
     },
     {
-      "identifier": "01m9z4h8fttkygatwftzwjh5cz",
-      "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01m9z4h8fttkygatwftzwjh5cz"
+      "identifier": "01mb6vt5d49r62rkb1xvrzcxxt",
+      "arn": "arn:aws:dsql:us-east-1:000000000000:cluster/01mb6vt5d49r62rkb1xvrzcxxt"
     }
   ]
 }
@@ -636,8 +636,8 @@ Retrieves information about a list of streams for a cluster.
 ```http
 GET /stream/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -645,7 +645,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 342
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",
@@ -669,8 +669,8 @@ Lists all of the tags for a resource.
 ```http
 GET /tags/arn%3Aaws%3Adsql%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -678,7 +678,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "NotFoundException",
@@ -696,9 +696,9 @@ Attaches a resource-based policy to a cluster.
 POST /cluster/example/policy HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
+X-Amz-Date: 20261231T201410Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "policy": "example"
@@ -710,7 +710,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 328
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",
@@ -735,9 +735,9 @@ Tags a resource with a map of key and value pairs.
 POST /tags/arn%3Aaws%3Adsql%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
+X-Amz-Date: 20261231T201410Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tags": {
@@ -751,7 +751,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "NotFoundException",
@@ -768,8 +768,8 @@ Removes a tag from a resource.
 ```http
 DELETE /tags/arn%3Aaws%3Adsql%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -777,7 +777,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "NotFoundException",
@@ -794,8 +794,8 @@ The UpdateCluster API allows you to modify both single-Region and multi-Region c
 ```http
 POST /cluster/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201410Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dsql/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -803,7 +803,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 328
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "__type": "ValidationException",

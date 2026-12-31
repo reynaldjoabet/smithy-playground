@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListHostedZones`:
 
@@ -36,9 +36,9 @@ Answers 201 with the zone, its change status and its four name servers.
 POST /2013-04-01/hostedzone HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 216
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateHostedZoneRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -52,13 +52,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 201 Created
 content-type: text/xml
-location: https://127.0.0.1:9297/2013-04-01/hostedzone/ZBQX595PTPQASIQ
-content-length: 1446
-date: Wed, 16 Dec 2026 09:58:23 GMT
+location: https://localhost:9297/2013-04-01/hostedzone/ZV3AYFOKERMWYJ
+x-amzn-requestid: 0bd9f312-0481-449e-bba0-227ccb9ab687
+content-length: 1506
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <CreateHostedZoneResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <HostedZone>
-    <Id>/hostedzone/ZBQX595PTPQASIQ</Id>
+    <Id>/hostedzone/ZV3AYFOKERMWYJ</Id>
     <Name>docs-demo.example.com.</Name>
     <CallerReference>docs-demo-2026-11-16</CallerReference>
     <Config>
@@ -67,6 +68,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     </Config>
     <ResourceRecordSetCount>2</ResourceRecordSetCount>
     <Features>
+      <AcceleratedRecoveryStatus>DISABLED</AcceleratedRecoveryStatus>
       <ChangeHistory>
         <Status>DISABLED</Status>
       </ChangeHistory>
@@ -77,11 +79,11 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
         </ChangeGuardrail>
         <ChangeGuardrail>
           <Name>NS_DELEGATION_AUTHORITY_CHECK</Name>
-          <Status>DISABLED</Status>
+          <Status>ENABLED</Status>
         </ChangeGuardrail>
         <ChangeGuardrail>
           <Name>NS_FORMAT_CHECK</Name>
-          <Status>DISABLED</Status>
+          <Status>ENABLED</Status>
         </ChangeGuardrail>
         <ChangeGuardrail>
           <Name>ALIAS_TARGET_CHECK</Name>
@@ -99,16 +101,16 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     </Features>
   </HostedZone>
   <ChangeInfo>
-    <Id>/change/CJ1CGKEMU70WBZW</Id>
+    <Id>/change/C1E3E8G9VJOP6E</Id>
     <Status>PENDING</Status>
-    <SubmittedAt>2026-12-16T09:58:23.835Z</SubmittedAt>
+    <SubmittedAt>2026-12-31T20:14:55.766Z</SubmittedAt>
   </ChangeInfo>
   <DelegationSet>
     <NameServers>
-      <NameServer>ns-914.awsdns-38.com</NameServer>
-      <NameServer>ns-1212.awsdns-50.net</NameServer>
-      <NameServer>ns-829.awsdns-10.org</NameServer>
-      <NameServer>ns-1854.awsdns-35.co.uk</NameServer>
+      <NameServer>ns-2009.awsdns-23.com</NameServer>
+      <NameServer>ns-655.awsdns-43.net</NameServer>
+      <NameServer>ns-1247.awsdns-39.org</NameServer>
+      <NameServer>ns-1365.awsdns-30.co.uk</NameServer>
     </NameServers>
   </DelegationSet>
 </CreateHostedZoneResponse>
@@ -121,12 +123,12 @@ Record changes are sent as a batch in an XML body; the response is a change id i
 **Request**
 
 ```http
-POST /2013-04-01/hostedzone/ZBQX595PTPQASIQ/rrset HTTP/1.1
+POST /2013-04-01/hostedzone/ZV3AYFOKERMWYJ/rrset HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 427
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <ChangeResourceRecordSetsRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -155,14 +157,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 255
-date: Wed, 16 Dec 2026 09:58:23 GMT
+x-amzn-requestid: ffe963ef-ec93-42bf-b5c2-b1fa4a9dce7b
+content-length: 253
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ChangeResourceRecordSetsResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <ChangeInfo>
-    <Id>/change/CPDV0PLMV1XLQ95</Id>
+    <Id>/change/CNSYNAZKQ3TOJ7</Id>
     <Status>PENDING</Status>
-    <SubmittedAt>2026-12-16T09:58:23.844Z</SubmittedAt>
+    <SubmittedAt>2026-12-31T20:14:55.81Z</SubmittedAt>
   </ChangeInfo>
 </ChangeResourceRecordSetsResponse>
 ```
@@ -176,10 +179,10 @@ Poll the change until it reports `INSYNC`, meaning it has reached every Route 53
 **Request**
 
 ```http
-GET /2013-04-01/change/CPDV0PLMV1XLQ95 HTTP/1.1
+GET /2013-04-01/change/CNSYNAZKQ3TOJ7 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -187,14 +190,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 225
-date: Wed, 16 Dec 2026 09:58:23 GMT
+x-amzn-requestid: abd95971-28df-40cb-b163-3d17837762cc
+content-length: 222
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <GetChangeResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <ChangeInfo>
-    <Id>/change/CPDV0PLMV1XLQ95</Id>
-    <Status>PENDING</Status>
-    <SubmittedAt>2026-12-16T09:58:23.844Z</SubmittedAt>
+    <Id>/change/CNSYNAZKQ3TOJ7</Id>
+    <Status>INSYNC</Status>
+    <SubmittedAt>2026-12-31T20:14:55.81Z</SubmittedAt>
   </ChangeInfo>
 </GetChangeResponse>
 ```
@@ -206,10 +210,10 @@ The zone holds the SOA and NS records Route 53 created plus the new A record.
 **Request**
 
 ```http
-GET /2013-04-01/hostedzone/ZBQX595PTPQASIQ/rrset HTTP/1.1
+GET /2013-04-01/hostedzone/ZV3AYFOKERMWYJ/rrset HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -217,8 +221,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1099
-date: Wed, 16 Dec 2026 09:58:23 GMT
+x-amzn-requestid: 42e7fe80-76e6-46c6-86aa-e690cce8001d
+content-length: 1101
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ListResourceRecordSetsResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <ResourceRecordSets>
@@ -228,16 +233,16 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
       <TTL>172800</TTL>
       <ResourceRecords>
         <ResourceRecord>
-          <Value>ns-914.awsdns-38.com.</Value>
+          <Value>ns-2009.awsdns-23.com.</Value>
         </ResourceRecord>
         <ResourceRecord>
-          <Value>ns-1212.awsdns-50.net.</Value>
+          <Value>ns-655.awsdns-43.net.</Value>
         </ResourceRecord>
         <ResourceRecord>
-          <Value>ns-829.awsdns-10.org.</Value>
+          <Value>ns-1247.awsdns-39.org.</Value>
         </ResourceRecord>
         <ResourceRecord>
-          <Value>ns-1854.awsdns-35.co.uk.</Value>
+          <Value>ns-1365.awsdns-30.co.uk.</Value>
         </ResourceRecord>
       </ResourceRecords>
     </ResourceRecordSet>
@@ -247,7 +252,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
       <TTL>900</TTL>
       <ResourceRecords>
         <ResourceRecord>
-          <Value>ns-914.awsdns-38.com. awsdns-hostmaster.amazon.com. 1 7200 900 1209600 86400</Value>
+          <Value>ns-2009.awsdns-23.com. awsdns-hostmaster.amazon.com. 1 7200 900 1209600 86400</Value>
         </ResourceRecord>
       </ResourceRecords>
     </ResourceRecordSet>
@@ -274,10 +279,10 @@ A zone that still holds records of its own is refused with `HostedZoneNotEmpty`.
 **Request**
 
 ```http
-DELETE /2013-04-01/hostedzone/ZBQX595PTPQASIQ HTTP/1.1
+DELETE /2013-04-01/hostedzone/ZV3AYFOKERMWYJ HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -285,8 +290,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: ba181bff-5dc0-4f82-8002-7346748ad10f
 content-length: 397
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -294,7 +300,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>HostedZoneNotEmpty</Code>
     <Message>The specified hosted zone contains resource record sets other than the default SOA and NS records and so cannot be deleted. Delete all non-default records and try again.</Message>
   </Error>
-  <RequestId>f37da12c-4958-522b-2ee8-16ff9c6d119c</RequestId>
+  <RequestId>ba181bff-5dc0-4f82-8002-7346748ad10f</RequestId>
 </ErrorResponse>
 ```
 
@@ -305,12 +311,12 @@ Delete the A record (the exact record must be repeated) ...
 **Request**
 
 ```http
-POST /2013-04-01/hostedzone/ZBQX595PTPQASIQ/rrset HTTP/1.1
+POST /2013-04-01/hostedzone/ZV3AYFOKERMWYJ/rrset HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 427
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <ChangeResourceRecordSetsRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -339,14 +345,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 255
-date: Wed, 16 Dec 2026 09:58:23 GMT
+x-amzn-requestid: 5ef76546-e544-422b-9d3e-38913bcb9a54
+content-length: 254
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ChangeResourceRecordSetsResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <ChangeInfo>
-    <Id>/change/CKXHFVBU3WRS72Z</Id>
+    <Id>/change/COW3R8B5YCF0PJ</Id>
     <Status>PENDING</Status>
-    <SubmittedAt>2026-12-16T09:58:23.874Z</SubmittedAt>
+    <SubmittedAt>2026-12-31T20:14:55.821Z</SubmittedAt>
   </ChangeInfo>
 </ChangeResourceRecordSetsResponse>
 ```
@@ -358,10 +365,10 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
 **Request**
 
 ```http
-DELETE /2013-04-01/hostedzone/ZBQX595PTPQASIQ HTTP/1.1
+DELETE /2013-04-01/hostedzone/ZV3AYFOKERMWYJ HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -369,14 +376,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 239
-date: Wed, 16 Dec 2026 09:58:23 GMT
+x-amzn-requestid: 142a6445-9ecf-452c-91be-2cea6eb712f8
+content-length: 238
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <DeleteHostedZoneResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <ChangeInfo>
-    <Id>/change/C0VZ58SF6QGPCZ8</Id>
+    <Id>/change/C303O47EXQX243</Id>
     <Status>PENDING</Status>
-    <SubmittedAt>2026-12-16T09:58:23.883Z</SubmittedAt>
+    <SubmittedAt>2026-12-31T20:14:55.823Z</SubmittedAt>
   </ChangeInfo>
 </DeleteHostedZoneResponse>
 ```
@@ -396,15 +404,16 @@ Activates a key-signing key (KSK) so that it can be used for signing by DNSSEC.
 ```http
 POST /2013-04-01/keysigningkey/example/example/activate HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: a371f94b-97a1-4b1b-84c7-324bfd2883aa
 content-length: 266
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -412,7 +421,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>NoSuchKeySigningKey</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>7211e05e-87f7-b625-4738-54595e6bace0</RequestId>
+  <RequestId>a371f94b-97a1-4b1b-84c7-324bfd2883aa</RequestId>
 </ErrorResponse>
 ```
 
@@ -426,9 +435,9 @@ Associates an Amazon VPC with a private hosted zone.
 POST /2013-04-01/hostedzone/example/associatevpc HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 153
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <AssociateVPCWithHostedZoneRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -439,8 +448,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: eb2c37f6-5105-4a8e-9477-b04ba1e45192
 content-length: 279
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -448,7 +458,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>InvalidVPCId</Code>
     <Message>Invalid VPC ID: &quot;&quot; is not a valid Amazon VPC ID</Message>
   </Error>
-  <RequestId>9a09ce62-d1c3-7bad-8628-346f10704a24</RequestId>
+  <RequestId>eb2c37f6-5105-4a8e-9477-b04ba1e45192</RequestId>
 </ErrorResponse>
 ```
 
@@ -462,9 +472,9 @@ Creates, changes, or deletes CIDR blocks within a collection.
 POST /2013-04-01/cidrcollection/example HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 268
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <ChangeCidrCollectionRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -483,8 +493,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: ecc151e3-4930-4dd3-a9cb-386aac62fe45
 content-length: 437
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -493,7 +504,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>InvalidInput</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;id&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: [0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}</Message>
   </Error>
-  <RequestId>0cf7ee50-6ef3-6340-d533-f20f7c0ce5ca</RequestId>
+  <RequestId>ecc151e3-4930-4dd3-a9cb-386aac62fe45</RequestId>
 </ErrorResponse>
 ```
 
@@ -507,9 +518,9 @@ Creates, changes, or deletes a resource record set, which contains authoritative
 POST /2013-04-01/hostedzone/example/rrset HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 304
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <ChangeResourceRecordSetsRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -530,8 +541,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 06396902-b8a1-49bf-9f8b-c57674aae304
 content-length: 431
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -539,7 +551,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>InvalidInput</Code>
     <Message>Invalid request: Expected exactly one of [AliasTarget, all of [TTL, and ResourceRecords], or TrafficPolicyInstanceId], but found none in Change with [Action=CREATE, Name=example., Type=SOA, SetIdentifier=null]</Message>
   </Error>
-  <RequestId>7d56959b-0fd3-c8f6-2b1a-05d549c5df4c</RequestId>
+  <RequestId>06396902-b8a1-49bf-9f8b-c57674aae304</RequestId>
 </ErrorResponse>
 ```
 
@@ -552,15 +564,16 @@ Adds, edits, or deletes tags for a health check or a hosted zone.
 ```http
 POST /2013-04-01/tags/healthcheck/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 8334a880-a7b2-47ff-a2d1-179e5bf118cb
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -568,7 +581,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>NoSuchHealthCheck</Code>
     <Message>A health check with id example does not exist.</Message>
   </Error>
-  <RequestId>fd6a0814-907c-3af3-024d-da50a1048b08</RequestId>
+  <RequestId>8334a880-a7b2-47ff-a2d1-179e5bf118cb</RequestId>
 </ErrorResponse>
 ```
 
@@ -582,9 +595,9 @@ Creates a CIDR collection in the current Amazon Web Services account.
 POST /2013-04-01/cidrcollection HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 197
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateCidrCollectionRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -596,14 +609,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 201 Created
 content-type: text/xml
-location: https://127.0.0.1:9297/2013-04-01/cidrcollection/447c046f-1aca-da94-cc88-5ecef9596a21
+location: https://localhost:9297/2013-04-01/cidrcollection/06c6fa8c-d292-3d5a-441a-1e3937530fa0
+x-amzn-requestid: 9cf2cfb6-446c-4bcb-adbe-694f48fbdbfe
 content-length: 305
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <CreateCidrCollectionResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Collection>
-    <Arn>arn:aws:route53:::cidrcollection/447c046f-1aca-da94-cc88-5ecef9596a21</Arn>
-    <Id>447c046f-1aca-da94-cc88-5ecef9596a21</Id>
+    <Arn>arn:aws:route53:::cidrcollection/06c6fa8c-d292-3d5a-441a-1e3937530fa0</Arn>
+    <Id>06c6fa8c-d292-3d5a-441a-1e3937530fa0</Id>
     <Name>example</Name>
     <Version>1</Version>
   </Collection>
@@ -620,9 +634,9 @@ Creates a new health check.
 POST /2013-04-01/healthcheck HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 227
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateHealthCheckRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -636,8 +650,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: aa7bdda2-0cfa-49ab-a246-a2b874ef5c59
 content-length: 345
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -645,7 +660,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>InvalidInput</Code>
     <Message>Invalid request: a HTTP health check must specify HealthCheckConfig.IPAddress or HealthCheckConfig.FullyQualifiedDomainName</Message>
   </Error>
-  <RequestId>e32c5a5e-46e4-d7d7-c1ad-cbec59e7d801</RequestId>
+  <RequestId>aa7bdda2-0cfa-49ab-a246-a2b874ef5c59</RequestId>
 </ErrorResponse>
 ```
 
@@ -659,9 +674,9 @@ Creates a new public or private hosted zone.
 POST /2013-04-01/hostedzone HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 189
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateHostedZoneRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -673,8 +688,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 02adba3e-24c0-4d03-8fb8-97fa7d70eafc
 content-length: 254
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -682,7 +698,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>InvalidDomainName</Code>
     <Message>example is reserved by AWS!</Message>
   </Error>
-  <RequestId>7dcd5325-dd22-9501-27c7-d48ceec5fe8c</RequestId>
+  <RequestId>02adba3e-24c0-4d03-8fb8-97fa7d70eafc</RequestId>
 </ErrorResponse>
 ```
 
@@ -696,9 +712,9 @@ Creates a new key-signing key (KSK) associated with a hosted zone.
 POST /2013-04-01/keysigningkey HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 360
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateKeySigningKeyRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -713,16 +729,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-content-length: 333
-date: Wed, 16 Dec 2026 09:58:23 GMT
+x-amzn-requestid: 7945ff68-de43-4c46-b391-3a5a436aeaae
+content-length: 341
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
     <Type>Sender</Type>
     <Code>InvalidKeySigningKeyStatus</Code>
-    <Message>The key-signing key (KSK) status isn&apos;t valid or another KSK has the status INTERNAL_FAILURE.</Message>
+    <Message>Key Signing Key cannot be created with status: &apos;example&apos;. Please use either ACTIVE or INACTIVE.</Message>
   </Error>
-  <RequestId>b39ad95d-1bdf-1aa2-5a39-cd1ef5be8679</RequestId>
+  <RequestId>7945ff68-de43-4c46-b391-3a5a436aeaae</RequestId>
 </ErrorResponse>
 ```
 
@@ -738,9 +755,9 @@ Creates a configuration for DNS query logging.
 POST /2013-04-01/queryloggingconfig HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 288
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateQueryLoggingConfigRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -752,8 +769,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 18be08b5-cb97-46b8-980e-6356cef16c5e
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -761,7 +779,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>04d3df49-5e5d-9ecc-994c-07d6253a614a</RequestId>
+  <RequestId>18be08b5-cb97-46b8-980e-6356cef16c5e</RequestId>
 </ErrorResponse>
 ```
 
@@ -775,9 +793,9 @@ Creates a delegation set (a group of four name servers) that can be reused by mu
 POST /2013-04-01/delegationset HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 191
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateReusableDelegationSetRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -788,19 +806,20 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 201 Created
 content-type: text/xml
-location: https://127.0.0.1:9297/2013-04-01/delegationset/NEXDLFKWBL7IUVC
-content-length: 452
-date: Wed, 16 Dec 2026 09:58:23 GMT
+location: https://localhost:9297/2013-04-01/delegationset/NNPXRF2H4JWGRS
+x-amzn-requestid: 62559362-7535-4de6-b2e3-f19a5d69eba3
+content-length: 450
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <CreateReusableDelegationSetResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <DelegationSet>
-    <Id>/delegationset/NEXDLFKWBL7IUVC</Id>
+    <Id>/delegationset/NNPXRF2H4JWGRS</Id>
     <CallerReference>example</CallerReference>
     <NameServers>
-      <NameServer>ns-182.awsdns-20.com</NameServer>
-      <NameServer>ns-1683.awsdns-31.net</NameServer>
-      <NameServer>ns-390.awsdns-38.org</NameServer>
-      <NameServer>ns-1165.awsdns-21.co.uk</NameServer>
+      <NameServer>ns-448.awsdns-60.com</NameServer>
+      <NameServer>ns-946.awsdns-54.net</NameServer>
+      <NameServer>ns-312.awsdns-53.org</NameServer>
+      <NameServer>ns-1796.awsdns-61.co.uk</NameServer>
     </NameServers>
   </DelegationSet>
 </CreateReusableDelegationSetResponse>
@@ -816,9 +835,9 @@ Creates a traffic policy, which you use to create multiple DNS resource record s
 POST /2013-04-01/trafficpolicy HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 181
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateTrafficPolicyRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -830,8 +849,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 04a095f9-2491-4dd6-887a-5c8b43e04bfb
 content-length: 297
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -839,7 +859,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>InvalidTrafficPolicyDocument</Code>
     <Message>The traffic policy document must be declared as valid JSON.</Message>
   </Error>
-  <RequestId>7cd20bcb-63c7-66ac-b76b-762c8a50b0ae</RequestId>
+  <RequestId>04a095f9-2491-4dd6-887a-5c8b43e04bfb</RequestId>
 </ErrorResponse>
 ```
 
@@ -853,9 +873,9 @@ Creates resource record sets in a specified hosted zone based on the settings in
 POST /2013-04-01/trafficpolicyinstance HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 305
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateTrafficPolicyInstanceRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -870,8 +890,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: bc102ed1-c0c2-43f5-8b6b-63d9e4e9d2ac
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -879,7 +900,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>39758380-c5c8-2f30-840c-088397816461</RequestId>
+  <RequestId>bc102ed1-c0c2-43f5-8b6b-63d9e4e9d2ac</RequestId>
 </ErrorResponse>
 ```
 
@@ -893,9 +914,9 @@ Creates a new version of an existing traffic policy.
 POST /2013-04-01/trafficpolicy/example HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 175
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateTrafficPolicyVersionRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -906,8 +927,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: ee53803c-71d7-47cf-af45-aec05959d7b5
 content-length: 297
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -915,7 +937,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>InvalidTrafficPolicyDocument</Code>
     <Message>The traffic policy document must be declared as valid JSON.</Message>
   </Error>
-  <RequestId>4ea6fa83-7277-1f91-4aaf-80221bd95815</RequestId>
+  <RequestId>ee53803c-71d7-47cf-af45-aec05959d7b5</RequestId>
 </ErrorResponse>
 ```
 
@@ -929,9 +951,9 @@ Authorizes the Amazon Web Services account that created a specified VPC to submi
 POST /2013-04-01/hostedzone/example/authorizevpcassociation HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 167
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <CreateVPCAssociationAuthorizationRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -942,8 +964,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: c685220c-9492-4f22-b8a2-ede0d884bd4e
 content-length: 279
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -951,7 +974,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>InvalidVPCId</Code>
     <Message>Invalid VPC ID: &quot;&quot; is not a valid Amazon VPC ID</Message>
   </Error>
-  <RequestId>e0c1df9d-c1c6-86a1-fae2-f3435163abe3</RequestId>
+  <RequestId>c685220c-9492-4f22-b8a2-ede0d884bd4e</RequestId>
 </ErrorResponse>
 ```
 
@@ -964,15 +987,16 @@ Deactivates a key-signing key (KSK) so that it will not be used for signing by D
 ```http
 POST /2013-04-01/keysigningkey/example/example/deactivate HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: b842198d-cba7-42bd-9df6-f491d76d225b
 content-length: 266
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -980,7 +1004,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>NoSuchKeySigningKey</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>6c156e62-a7c1-4ea6-c40c-efe0e59aef2b</RequestId>
+  <RequestId>b842198d-cba7-42bd-9df6-f491d76d225b</RequestId>
 </ErrorResponse>
 ```
 
@@ -993,15 +1017,16 @@ Deletes a CIDR collection in the current Amazon Web Services account.
 ```http
 DELETE /2013-04-01/cidrcollection/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095823Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 5e7f086f-a17a-4289-8394-956e3108ac1e
 content-length: 437
-date: Wed, 16 Dec 2026 09:58:23 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -1010,7 +1035,7 @@ date: Wed, 16 Dec 2026 09:58:23 GMT
     <Code>InvalidInput</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;id&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: [0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}</Message>
   </Error>
-  <RequestId>339b5b91-88f2-4bcc-5cb1-78a9a1328303</RequestId>
+  <RequestId>5e7f086f-a17a-4289-8394-956e3108ac1e</RequestId>
 </ErrorResponse>
 ```
 
@@ -1023,15 +1048,16 @@ Deletes a health check.
 ```http
 DELETE /2013-04-01/healthcheck/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 0ad15175-20f5-4a83-ad2f-c050fdfa77ab
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1039,7 +1065,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHealthCheck</Code>
     <Message>A health check with id example does not exist.</Message>
   </Error>
-  <RequestId>d5e5637c-4272-b508-7601-8f6aa54729c5</RequestId>
+  <RequestId>0ad15175-20f5-4a83-ad2f-c050fdfa77ab</RequestId>
 </ErrorResponse>
 ```
 
@@ -1052,15 +1078,16 @@ Deletes a hosted zone.
 ```http
 DELETE /2013-04-01/hostedzone/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: e7370e03-51d2-455e-88d0-11a33b289d56
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1068,7 +1095,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>0377234b-3366-d538-742f-8dd05a538d5f</RequestId>
+  <RequestId>e7370e03-51d2-455e-88d0-11a33b289d56</RequestId>
 </ErrorResponse>
 ```
 
@@ -1081,15 +1108,16 @@ Deletes a key-signing key (KSK).
 ```http
 DELETE /2013-04-01/keysigningkey/example/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: affdf67b-c3a5-4820-990d-094cd46a67a6
 content-length: 266
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1097,7 +1125,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchKeySigningKey</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>2e0914da-40ea-1892-65cd-14dee9cbdaa6</RequestId>
+  <RequestId>affdf67b-c3a5-4820-990d-094cd46a67a6</RequestId>
 </ErrorResponse>
 ```
 
@@ -1112,15 +1140,16 @@ Deletes a configuration for DNS query logging.
 ```http
 DELETE /2013-04-01/queryloggingconfig/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 2676c3a1-0b51-418d-b846-cd25357d023f
 content-length: 281
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1128,7 +1157,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchQueryLoggingConfig</Code>
     <Message>The query logging configuration does not exist.</Message>
   </Error>
-  <RequestId>64088728-01fc-8633-3248-2b9849a60452</RequestId>
+  <RequestId>2676c3a1-0b51-418d-b846-cd25357d023f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1141,15 +1170,16 @@ Deletes a reusable delegation set.
 ```http
 DELETE /2013-04-01/delegationset/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 0584fce8-0877-4e60-a5f2-aae67083af05
 content-length: 236
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1157,7 +1187,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchDelegationSet</Code>
     <Message>example</Message>
   </Error>
-  <RequestId>fbc0a8a9-bb7d-9b7b-240a-e4393d7c4b8b</RequestId>
+  <RequestId>0584fce8-0877-4e60-a5f2-aae67083af05</RequestId>
 </ErrorResponse>
 ```
 
@@ -1170,22 +1200,23 @@ Deletes a traffic policy.
 ```http
 DELETE /2013-04-01/trafficpolicy/example/1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 6ea351ba-2652-4d55-a651-4bfa8d6510a4
 content-length: 210
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
     <Type>Sender</Type>
     <Code>NoSuchTrafficPolicy</Code>
   </Error>
-  <RequestId>15d5bf9b-da23-b018-35ab-902667a1c22d</RequestId>
+  <RequestId>6ea351ba-2652-4d55-a651-4bfa8d6510a4</RequestId>
 </ErrorResponse>
 ```
 
@@ -1198,22 +1229,23 @@ Deletes a traffic policy instance and all of the resource record sets that Amazo
 ```http
 DELETE /2013-04-01/trafficpolicyinstance/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: eaae7cad-f2b7-414a-a094-28a557d9ba66
 content-length: 218
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
     <Type>Sender</Type>
     <Code>NoSuchTrafficPolicyInstance</Code>
   </Error>
-  <RequestId>7cde2c89-8d60-8a0c-a90a-79b387f62aa9</RequestId>
+  <RequestId>eaae7cad-f2b7-414a-a094-28a557d9ba66</RequestId>
 </ErrorResponse>
 ```
 
@@ -1227,9 +1259,9 @@ Removes authorization to submit an AssociateVPCWithHostedZone request to associa
 POST /2013-04-01/hostedzone/example/deauthorizevpcassociation HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 167
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <DeleteVPCAssociationAuthorizationRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -1240,8 +1272,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 0b254e5c-64b2-4ab5-807b-e1ffc27dd8c6
 content-length: 279
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1249,7 +1282,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>InvalidVPCId</Code>
     <Message>Invalid VPC ID: &quot;&quot; is not a valid Amazon VPC ID</Message>
   </Error>
-  <RequestId>51828cba-ebb8-cb77-6332-957578cfa258</RequestId>
+  <RequestId>0b254e5c-64b2-4ab5-807b-e1ffc27dd8c6</RequestId>
 </ErrorResponse>
 ```
 
@@ -1262,15 +1295,16 @@ Disables DNSSEC signing in a specific hosted zone.
 ```http
 POST /2013-04-01/hostedzone/example/disable-dnssec HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 6c88633b-9810-4b4b-a62f-8142effc0588
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1278,7 +1312,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>261d2abc-617d-9da0-a311-c60f8fd1da31</RequestId>
+  <RequestId>6c88633b-9810-4b4b-a62f-8142effc0588</RequestId>
 </ErrorResponse>
 ```
 
@@ -1292,9 +1326,9 @@ Disassociates an Amazon Virtual Private Cloud (Amazon VPC) from an Amazon Route 
 POST /2013-04-01/hostedzone/example/disassociatevpc HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 159
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <DisassociateVPCFromHostedZoneRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -1305,8 +1339,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 39cf9d07-7620-40b9-a366-7fbe44ec40a0
 content-length: 279
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1314,7 +1349,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>InvalidVPCId</Code>
     <Message>Invalid VPC ID: &quot;&quot; is not a valid Amazon VPC ID</Message>
   </Error>
-  <RequestId>57f5e206-aaf5-6437-5efc-16467e251d9f</RequestId>
+  <RequestId>39cf9d07-7620-40b9-a366-7fbe44ec40a0</RequestId>
 </ErrorResponse>
 ```
 
@@ -1327,15 +1362,16 @@ Enables DNSSEC signing in a specific hosted zone.
 ```http
 POST /2013-04-01/hostedzone/example/enable-dnssec HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 21968edb-a3b7-44a1-a862-732fd92b8a64
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1343,7 +1379,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>47306b50-8886-0aaa-a014-a87a9e32b0bf</RequestId>
+  <RequestId>21968edb-a3b7-44a1-a862-732fd92b8a64</RequestId>
 </ErrorResponse>
 ```
 
@@ -1356,15 +1392,16 @@ Gets the specified limit for the current account, for example, the maximum numbe
 ```http
 GET /2013-04-01/accountlimit/MAX_HEALTH_CHECKS_BY_OWNER HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: dfacb51d-1a80-4cc8-a4b7-a978dcc00e2a
 content-length: 193
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <GetAccountLimitResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Limit>
@@ -1384,15 +1421,16 @@ Returns the current status of a change batch request.
 ```http
 GET /2013-04-01/change/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 1d1ee5b4-fe57-45e9-af7c-bb5a408ef988
 content-length: 262
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1400,7 +1438,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchChange</Code>
     <Message>Could not find resource with ID: example</Message>
   </Error>
-  <RequestId>53f6e964-829d-eddd-9ed4-80b80e446768</RequestId>
+  <RequestId>1d1ee5b4-fe57-45e9-af7c-bb5a408ef988</RequestId>
 </ErrorResponse>
 ```
 
@@ -1413,15 +1451,16 @@ Route 53 does not perform authorization for this API because it retrieves inform
 ```http
 GET /2013-04-01/checkeripranges HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: eb3f4353-7b37-4769-b099-9546ead302b6
 content-length: 1169
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <GetCheckerIpRangesResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <CheckerIpRanges>
@@ -1455,15 +1494,16 @@ Returns information about DNSSEC for a specific hosted zone, including the key-s
 ```http
 GET /2013-04-01/hostedzone/example/dnssec HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 51abb107-1b47-4ad1-8d93-8a07d2e45bf3
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1471,7 +1511,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>1a96a6de-5a72-ba0e-7851-4a0c371a50d8</RequestId>
+  <RequestId>51abb107-1b47-4ad1-8d93-8a07d2e45bf3</RequestId>
 </ErrorResponse>
 ```
 
@@ -1484,15 +1524,16 @@ Gets information about whether a specified geographic location is supported for 
 ```http
 GET /2013-04-01/geolocation HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 4e5c2e3a-33e9-46d9-822c-89db40dbf6d2
 content-length: 364
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1500,7 +1541,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>InvalidInput</Code>
     <Message>a geolocation is asked about by continentcode, by countrycode, or by countrycode and subdivisioncode together; this request names none of them</Message>
   </Error>
-  <RequestId>f3005168-3b34-cbb0-e9e8-aa5fe6c5286a</RequestId>
+  <RequestId>4e5c2e3a-33e9-46d9-822c-89db40dbf6d2</RequestId>
 </ErrorResponse>
 ```
 
@@ -1513,15 +1554,16 @@ Gets information about a specified health check.
 ```http
 GET /2013-04-01/healthcheck/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 0fe04dd9-564d-4dba-8dc5-3ca6cd1cd01e
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1529,7 +1571,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHealthCheck</Code>
     <Message>A health check with id example does not exist.</Message>
   </Error>
-  <RequestId>658e635f-335e-6c8b-18de-1ef772c27d4c</RequestId>
+  <RequestId>0fe04dd9-564d-4dba-8dc5-3ca6cd1cd01e</RequestId>
 </ErrorResponse>
 ```
 
@@ -1542,15 +1584,16 @@ Retrieves the number of health checks that are associated with the current Amazo
 ```http
 GET /2013-04-01/healthcheckcount HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: 8d40a8c2-671d-4730-b77b-49434b8e6ff4
 content-length: 151
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <GetHealthCheckCountResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <HealthCheckCount>0</HealthCheckCount>
@@ -1566,15 +1609,16 @@ Gets the reason that a specified health check failed most recently.
 ```http
 GET /2013-04-01/healthcheck/example/lastfailurereason HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: de6cc9f5-3a61-4a67-9149-dfa2597b2590
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1582,7 +1626,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHealthCheck</Code>
     <Message>A health check with id example does not exist.</Message>
   </Error>
-  <RequestId>711d79a0-6aec-f0e7-ab49-4d077e24074f</RequestId>
+  <RequestId>de6cc9f5-3a61-4a67-9149-dfa2597b2590</RequestId>
 </ErrorResponse>
 ```
 
@@ -1595,15 +1639,16 @@ Gets status of a specified health check.
 ```http
 GET /2013-04-01/healthcheck/example/status HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 630a5eec-2121-405c-a13c-6d522522a4a5
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1611,7 +1656,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHealthCheck</Code>
     <Message>A health check with id example does not exist.</Message>
   </Error>
-  <RequestId>46791841-741e-8596-a550-c1e259d90855</RequestId>
+  <RequestId>630a5eec-2121-405c-a13c-6d522522a4a5</RequestId>
 </ErrorResponse>
 ```
 
@@ -1624,15 +1669,16 @@ Gets information about a specified hosted zone including the four name servers a
 ```http
 GET /2013-04-01/hostedzone/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 045201d7-6f3d-41ed-bc8d-4a176e8e5e3c
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1640,7 +1686,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>ffc594e1-ac4e-fc98-45b8-6cee7a14a1b2</RequestId>
+  <RequestId>045201d7-6f3d-41ed-bc8d-4a176e8e5e3c</RequestId>
 </ErrorResponse>
 ```
 
@@ -1653,15 +1699,16 @@ Retrieves the number of hosted zones that are associated with the current Amazon
 ```http
 GET /2013-04-01/hostedzonecount HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: 5541cd62-a001-4a79-9897-eb713d905d90
 content-length: 147
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <GetHostedZoneCountResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <HostedZoneCount>0</HostedZoneCount>
@@ -1677,15 +1724,16 @@ Gets the specified limit for a specified hosted zone, for example, the maximum n
 ```http
 GET /2013-04-01/hostedzonelimit/example/MAX_RRSETS_BY_ZONE HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: ac87aad0-97c2-4c91-99dd-f9d3d682267e
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1693,7 +1741,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>604afa4e-cbfb-5c1a-38bc-a93f1fb16081</RequestId>
+  <RequestId>ac87aad0-97c2-4c91-99dd-f9d3d682267e</RequestId>
 </ErrorResponse>
 ```
 
@@ -1708,15 +1756,16 @@ Gets information about a specified configuration for DNS query logging.
 ```http
 GET /2013-04-01/queryloggingconfig/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: dfb09806-c153-4b24-b3f7-9d8fc93d8e80
 content-length: 281
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1724,7 +1773,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchQueryLoggingConfig</Code>
     <Message>The query logging configuration does not exist.</Message>
   </Error>
-  <RequestId>ce095051-5de4-73e4-4df1-7fab4af14a55</RequestId>
+  <RequestId>dfb09806-c153-4b24-b3f7-9d8fc93d8e80</RequestId>
 </ErrorResponse>
 ```
 
@@ -1737,15 +1786,16 @@ Retrieves information about a specified reusable delegation set, including the f
 ```http
 GET /2013-04-01/delegationset/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 8ffd9fc1-3dd6-4b9a-8fa7-f69fdfb688a8
 content-length: 236
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1753,7 +1803,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchDelegationSet</Code>
     <Message>example</Message>
   </Error>
-  <RequestId>90cbf01c-67cb-5aec-b714-4e7f05cf5e2b</RequestId>
+  <RequestId>8ffd9fc1-3dd6-4b9a-8fa7-f69fdfb688a8</RequestId>
 </ErrorResponse>
 ```
 
@@ -1766,15 +1816,16 @@ Gets the maximum number of hosted zones that you can associate with the specifie
 ```http
 GET /2013-04-01/reusabledelegationsetlimit/example/MAX_ZONES_BY_REUSABLE_DELEGATION_SET HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 16db1f36-d7e3-4547-8df2-5d6a32c5a1e8
 content-length: 236
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -1782,7 +1833,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchDelegationSet</Code>
     <Message>example</Message>
   </Error>
-  <RequestId>07dd5135-cdad-18c7-d71d-1ca6a281bb89</RequestId>
+  <RequestId>16db1f36-d7e3-4547-8df2-5d6a32c5a1e8</RequestId>
 </ErrorResponse>
 ```
 
@@ -1795,22 +1846,23 @@ Gets information about a specific traffic policy version.
 ```http
 GET /2013-04-01/trafficpolicy/example/1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 1d8edd3c-8d6c-44cf-b81b-2caf2f539e10
 content-length: 210
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
     <Type>Sender</Type>
     <Code>NoSuchTrafficPolicy</Code>
   </Error>
-  <RequestId>23fd7471-3a33-f9bd-60d9-6c018b75860a</RequestId>
+  <RequestId>1d8edd3c-8d6c-44cf-b81b-2caf2f539e10</RequestId>
 </ErrorResponse>
 ```
 
@@ -1823,22 +1875,23 @@ Gets information about a specified traffic policy instance.
 ```http
 GET /2013-04-01/trafficpolicyinstance/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: c35504a8-a7b7-425b-ba43-9de4e4a4b43a
 content-length: 218
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
     <Type>Sender</Type>
     <Code>NoSuchTrafficPolicyInstance</Code>
   </Error>
-  <RequestId>35ea1d9a-afe1-c0e7-6257-c29098775abd</RequestId>
+  <RequestId>c35504a8-a7b7-425b-ba43-9de4e4a4b43a</RequestId>
 </ErrorResponse>
 ```
 
@@ -1851,15 +1904,16 @@ Gets the number of traffic policy instances that are associated with the current
 ```http
 GET /2013-04-01/trafficpolicyinstancecount HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: 106f2878-5e1c-4dc6-8889-65f6de4882bd
 content-length: 191
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <GetTrafficPolicyInstanceCountResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <TrafficPolicyInstanceCount>0</TrafficPolicyInstanceCount>
@@ -1875,15 +1929,16 @@ Returns a paginated list of location objects and their CIDR blocks.
 ```http
 GET /2013-04-01/cidrcollection/example/cidrblocks HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 2734557c-9d66-46f9-b99b-aacbf07e88d7
 content-length: 437
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -1892,7 +1947,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>InvalidInput</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;id&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: [0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}</Message>
   </Error>
-  <RequestId>da561bf5-6785-caf0-97ef-c334a830b33f</RequestId>
+  <RequestId>2734557c-9d66-46f9-b99b-aacbf07e88d7</RequestId>
 </ErrorResponse>
 ```
 
@@ -1905,21 +1960,22 @@ Returns a paginated list of CIDR collections in the Amazon Web Services account 
 ```http
 GET /2013-04-01/cidrcollection HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: 3e737c5c-9ba1-4836-b903-3bb144330449
 content-length: 330
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ListCidrCollectionsResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <CidrCollections>
     <member>
-      <Arn>arn:aws:route53:::cidrcollection/447c046f-1aca-da94-cc88-5ecef9596a21</Arn>
-      <Id>447c046f-1aca-da94-cc88-5ecef9596a21</Id>
+      <Arn>arn:aws:route53:::cidrcollection/06c6fa8c-d292-3d5a-441a-1e3937530fa0</Arn>
+      <Id>06c6fa8c-d292-3d5a-441a-1e3937530fa0</Id>
       <Name>example</Name>
       <Version>1</Version>
     </member>
@@ -1936,15 +1992,16 @@ Returns a paginated list of CIDR locations for the given collection (metadata on
 ```http
 GET /2013-04-01/cidrcollection/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
+x-amzn-requestid: 6155f839-4933-4434-8124-46500f9d1935
 content-length: 437
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -1953,7 +2010,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>InvalidInput</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;id&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: [0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}</Message>
   </Error>
-  <RequestId>6d1adf2a-4eac-4662-248b-9934cc6d5fa6</RequestId>
+  <RequestId>6155f839-4933-4434-8124-46500f9d1935</RequestId>
 </ErrorResponse>
 ```
 
@@ -1966,15 +2023,16 @@ Retrieves a list of supported geographic locations.
 ```http
 GET /2013-04-01/geolocations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: c9a6c4a2-24c1-453d-ab12-6e0d4a8bb051
 content-length: 42276
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ListGeoLocationsResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <GeoLocationDetailsList>
@@ -2008,15 +2066,16 @@ Retrieve a list of the health checks that are associated with the current Amazon
 ```http
 GET /2013-04-01/healthcheck HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: 22b5910d-a07a-45f8-97fb-5b811bdc3efb
 content-length: 209
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ListHealthChecksResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <HealthChecks></HealthChecks>
@@ -2035,15 +2094,16 @@ Retrieves a list of the public and private hosted zones that are associated with
 ```http
 GET /2013-04-01/hostedzone HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: 5e8a0555-7fd4-41e6-b198-cc9a10ecd83c
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ListHostedZonesResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <HostedZones></HostedZones>
@@ -2062,15 +2122,16 @@ Retrieves a list of your hosted zones in lexicographic order.
 ```http
 GET /2013-04-01/hostedzonesbyname HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: 62984eff-bca6-45ba-8e32-0978d5f89c7e
 content-length: 200
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ListHostedZonesByNameResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <HostedZones></HostedZones>
@@ -2088,15 +2149,16 @@ Lists all the private hosted zones that a specified VPC is associated with, rega
 ```http
 GET /2013-04-01/hostedzonesbyvpc?vpcid=example&vpcregion=us-east-1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 403 Forbidden
 content-type: text/xml
+x-amzn-requestid: bab96f27-04aa-4fc2-bf52-55cfe6e9e710
 content-length: 297
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -2104,7 +2166,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>AccessDenied</Code>
     <Message>The VPC: example in region us-east-1 that you provided is not owned by you.</Message>
   </Error>
-  <RequestId>540c944e-e2e4-c9b3-b54f-b80d349d9b83</RequestId>
+  <RequestId>bab96f27-04aa-4fc2-bf52-55cfe6e9e710</RequestId>
 </ErrorResponse>
 ```
 
@@ -2119,15 +2181,16 @@ Lists the configurations for DNS query logging that are associated with the curr
 ```http
 GET /2013-04-01/queryloggingconfig HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: 4e4641c4-5b52-4d24-ab2a-18b7f649ac42
 content-length: 164
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ListQueryLoggingConfigsResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <QueryLoggingConfigs></QueryLoggingConfigs>
@@ -2143,15 +2206,16 @@ Lists the resource record sets in a specified hosted zone.
 ```http
 GET /2013-04-01/hostedzone/example/rrset HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: d492344a-f863-4ee2-b21c-8a46746d5def
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -2159,7 +2223,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>1312afaf-2b8a-1cb2-caad-41ef3df7cc90</RequestId>
+  <RequestId>d492344a-f863-4ee2-b21c-8a46746d5def</RequestId>
 </ErrorResponse>
 ```
 
@@ -2172,26 +2236,27 @@ Retrieves a list of the reusable delegation sets that are associated with the cu
 ```http
 GET /2013-04-01/delegationset HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 556
-date: Wed, 16 Dec 2026 09:58:24 GMT
+x-amzn-requestid: 3b43d79f-a92c-480d-bf9f-62cd5fba7e0a
+content-length: 554
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ListReusableDelegationSetsResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <DelegationSets>
     <DelegationSet>
-      <Id>/delegationset/NEXDLFKWBL7IUVC</Id>
+      <Id>/delegationset/NNPXRF2H4JWGRS</Id>
       <CallerReference>example</CallerReference>
       <NameServers>
-        <NameServer>ns-182.awsdns-20.com</NameServer>
-        <NameServer>ns-1683.awsdns-31.net</NameServer>
-        <NameServer>ns-390.awsdns-38.org</NameServer>
-        <NameServer>ns-1165.awsdns-21.co.uk</NameServer>
+        <NameServer>ns-448.awsdns-60.com</NameServer>
+        <NameServer>ns-946.awsdns-54.net</NameServer>
+        <NameServer>ns-312.awsdns-53.org</NameServer>
+        <NameServer>ns-1796.awsdns-61.co.uk</NameServer>
       </NameServers>
     </DelegationSet>
   </DelegationSets>
@@ -2210,15 +2275,16 @@ Lists tags for one health check or hosted zone.
 ```http
 GET /2013-04-01/tags/healthcheck/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: fbe25033-43a8-4d04-bfe8-4863e0031f67
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -2226,7 +2292,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHealthCheck</Code>
     <Message>A health check with id example does not exist.</Message>
   </Error>
-  <RequestId>77448e81-6b56-de9d-4ac0-40cacf8b40bc</RequestId>
+  <RequestId>fbe25033-43a8-4d04-bfe8-4863e0031f67</RequestId>
 </ErrorResponse>
 ```
 
@@ -2240,9 +2306,9 @@ Lists tags for up to 10 health checks or hosted zones.
 POST /2013-04-01/tags/healthcheck HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 194
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <ListTagsForResourcesRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -2255,8 +2321,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 544e4ab4-e675-4dcd-a554-21a0f45c30eb
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -2264,7 +2331,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHealthCheck</Code>
     <Message>A health check with id example does not exist.</Message>
   </Error>
-  <RequestId>e599464c-92ee-33c5-697d-917ab2fb7a21</RequestId>
+  <RequestId>544e4ab4-e675-4dcd-a554-21a0f45c30eb</RequestId>
 </ErrorResponse>
 ```
 
@@ -2277,15 +2344,16 @@ Gets information about the latest version for every traffic policy that is assoc
 ```http
 GET /2013-04-01/trafficpolicies HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: 7d815a3c-9b53-4fd5-9a78-f841e639d385
 content-length: 265
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ListTrafficPoliciesResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <TrafficPolicySummaries></TrafficPolicySummaries>
@@ -2304,15 +2372,16 @@ Gets information about the traffic policy instances that you created by using th
 ```http
 GET /2013-04-01/trafficpolicyinstances HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
+x-amzn-requestid: af9211c3-66b4-4f1f-ac18-805f36c13811
 content-length: 232
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ListTrafficPolicyInstancesResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <TrafficPolicyInstances></TrafficPolicyInstances>
@@ -2332,15 +2401,16 @@ Gets information about the traffic policy instances that you created in a specif
 ```http
 GET /2013-04-01/trafficpolicyinstances/hostedzone?id=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 4277fce2-8233-4d3b-a1ba-c4eed5dd738c
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -2348,7 +2418,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>e5eaedd1-df4c-fe1a-0b32-77fbafaa17f5</RequestId>
+  <RequestId>4277fce2-8233-4d3b-a1ba-c4eed5dd738c</RequestId>
 </ErrorResponse>
 ```
 
@@ -2363,22 +2433,23 @@ Gets information about the traffic policy instances that you created by using a 
 ```http
 GET /2013-04-01/trafficpolicyinstances/trafficpolicy?id=example&version=1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: e2448be1-dc03-45c8-8d95-66e8fd51ee45
 content-length: 210
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
     <Type>Sender</Type>
     <Code>NoSuchTrafficPolicy</Code>
   </Error>
-  <RequestId>08cb0a2f-8f43-1bf9-4341-44cb1405fc50</RequestId>
+  <RequestId>e2448be1-dc03-45c8-8d95-66e8fd51ee45</RequestId>
 </ErrorResponse>
 ```
 
@@ -2391,22 +2462,23 @@ Gets information about all of the versions for a specified traffic policy.
 ```http
 GET /2013-04-01/trafficpolicies/example/versions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: ee7f01eb-89ac-4fc1-b266-bcd8bca040ef
 content-length: 210
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
     <Type>Sender</Type>
     <Code>NoSuchTrafficPolicy</Code>
   </Error>
-  <RequestId>f2c4b7f5-5c13-398a-d420-51033528b889</RequestId>
+  <RequestId>ee7f01eb-89ac-4fc1-b266-bcd8bca040ef</RequestId>
 </ErrorResponse>
 ```
 
@@ -2419,15 +2491,16 @@ Gets a list of the VPCs that were created by other accounts and that can be asso
 ```http
 GET /2013-04-01/hostedzone/example/authorizevpcassociation HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: e05701ad-3320-4d25-b527-aedb585fbee4
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -2435,7 +2508,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>b12eb552-1c6f-eea6-934c-5bebd2524c71</RequestId>
+  <RequestId>e05701ad-3320-4d25-b527-aedb585fbee4</RequestId>
 </ErrorResponse>
 ```
 
@@ -2448,15 +2521,16 @@ Gets the value that Amazon Route 53 returns in response to a DNS request for a s
 ```http
 GET /2013-04-01/testdnsanswer?hostedzoneid=example&recordname=example&recordtype=SOA HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 67580fa6-fa47-48ba-b7ff-28582cef33b6
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -2464,7 +2538,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>313805ed-9e5e-d63f-0574-fc55aabdb53a</RequestId>
+  <RequestId>67580fa6-fa47-48ba-b7ff-28582cef33b6</RequestId>
 </ErrorResponse>
 ```
 
@@ -2477,15 +2551,16 @@ Updates an existing health check.
 ```http
 POST /2013-04-01/healthcheck/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 4d909e76-4576-41f0-ba7d-7950192e146a
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -2493,7 +2568,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHealthCheck</Code>
     <Message>A health check with id example does not exist.</Message>
   </Error>
-  <RequestId>ccb70b42-996d-83f1-e815-fdb5f487b67f</RequestId>
+  <RequestId>4d909e76-4576-41f0-ba7d-7950192e146a</RequestId>
 </ErrorResponse>
 ```
 
@@ -2506,15 +2581,16 @@ Updates the comment for a specified hosted zone.
 ```http
 POST /2013-04-01/hostedzone/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 760ad15f-9178-42e4-b2d3-b0babe169358
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -2522,7 +2598,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>d3f5deaf-a02a-f305-62ba-773fc40bfc28</RequestId>
+  <RequestId>760ad15f-9178-42e4-b2d3-b0babe169358</RequestId>
 </ErrorResponse>
 ```
 
@@ -2535,15 +2611,16 @@ Updates the features configuration for a hosted zone.
 ```http
 POST /2013-04-01/hostedzone/example/features HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201455Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: c2b55f13-8658-479b-8a6a-c2bba2c3e44f
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
@@ -2551,7 +2628,7 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
     <Code>NoSuchHostedZone</Code>
     <Message>No hosted zone found with ID: example</Message>
   </Error>
-  <RequestId>1f3c92ad-df0f-df34-2d73-fc1453ccf216</RequestId>
+  <RequestId>c2b55f13-8658-479b-8a6a-c2bba2c3e44f</RequestId>
 </ErrorResponse>
 ```
 
@@ -2565,9 +2642,9 @@ Updates the comment for a specified traffic policy version.
 POST /2013-04-01/trafficpolicy/example/1 HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 173
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <UpdateTrafficPolicyCommentRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -2578,15 +2655,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 169ae7c9-4d86-4cc0-a378-e39dd110a6d7
 content-length: 210
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
     <Type>Sender</Type>
     <Code>NoSuchTrafficPolicy</Code>
   </Error>
-  <RequestId>4903b1fc-5184-83c1-c9d4-a78d28b2df47</RequestId>
+  <RequestId>169ae7c9-4d86-4cc0-a378-e39dd110a6d7</RequestId>
 </ErrorResponse>
 ```
 
@@ -2602,9 +2680,9 @@ After you submit a UpdateTrafficPolicyInstance request, there's a brief delay wh
 POST /2013-04-01/trafficpolicyinstance/example HTTP/1.1
 Content-Type: application/xml
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 249
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 <?xml version="1.0" ?>
 <UpdateTrafficPolicyInstanceRequest xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
@@ -2617,15 +2695,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
+x-amzn-requestid: 6759a4ad-535f-490e-8689-2aeecdce9c3e
 content-length: 218
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 <ErrorResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/">
   <Error>
     <Type>Sender</Type>
     <Code>NoSuchTrafficPolicyInstance</Code>
   </Error>
-  <RequestId>e579ce50-86fc-3583-3659-e7fdf5fcbd40</RequestId>
+  <RequestId>6759a4ad-535f-490e-8689-2aeecdce9c3e</RequestId>
 </ErrorResponse>
 ```
 

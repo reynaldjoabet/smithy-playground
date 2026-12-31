@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `application-autoscaling`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `application-autoscaling`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeScalableTargets`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.CreateTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095631Z
+X-Amz-Date: 20261231T201348Z
 Content-Length: 253
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AttributeDefinitions": [
@@ -73,10 +73,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: YNRDG3SHRTAGC4ZJJTY44MQP9ZL765AN3BLYYJZ1NL18IECR0NV4
-x-amz-crc32: 1875869576
+x-amzn-requestid: WLGVGRH94X2PPI94S5XT4RBUNP8C24VGN3X448YEN0LNCZEE1Y34
+x-amz-crc32: 1465797940
 content-length: 675
-date: Wed, 16 Dec 2026 09:56:31 GMT
+date: Thu, 31 Dec 2026 20:13:48 GMT
 
 {
   "TableDescription": {
@@ -94,7 +94,7 @@ date: Wed, 16 Dec 2026 09:56:31 GMT
       }
     ],
     "TableStatus": "CREATING",
-    "CreationDateTime": 1797414991.181,
+    "CreationDateTime": 1798748028.125,
     "ProvisionedThroughput": {
       "NumberOfDecreasesToday": 0,
       "ReadCapacityUnits": 5,
@@ -103,7 +103,7 @@ date: Wed, 16 Dec 2026 09:56:31 GMT
     "TableSizeBytes": 0,
     "ItemCount": 0,
     "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-scaled",
-    "TableId": "5a3bb842-4663-434f-a281-5dc6054846c9",
+    "TableId": "a913c62d-072b-4962-a152-e9195f6e68cb",
     "TableThroughputModeSummary": {
       "TableThroughputMode": "PROVISIONED"
     },
@@ -128,9 +128,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095631Z
+X-Amz-Date: 20261231T201348Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "docs-demo-scaled"
@@ -142,10 +142,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 0H523LD0R6SZCYUR9AOXA45RRHI0Y77395P6HF1YA590AZ6G2TSK
-x-amz-crc32: 663917951
+x-amzn-requestid: PD31U36N0W9R37XVJDMJFQ6P1URD12X5PQHQ2ULN5TNN5WOZCL2X
+x-amz-crc32: 520333251
 content-length: 662
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "Table": {
@@ -163,7 +163,7 @@ date: Wed, 16 Dec 2026 09:56:33 GMT
       }
     ],
     "TableStatus": "ACTIVE",
-    "CreationDateTime": 1797414991.181,
+    "CreationDateTime": 1798748028.125,
     "ProvisionedThroughput": {
       "NumberOfDecreasesToday": 0,
       "ReadCapacityUnits": 5,
@@ -172,7 +172,7 @@ date: Wed, 16 Dec 2026 09:56:33 GMT
     "TableSizeBytes": 0,
     "ItemCount": 0,
     "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-scaled",
-    "TableId": "5a3bb842-4663-434f-a281-5dc6054846c9",
+    "TableId": "a913c62d-072b-4962-a152-e9195f6e68cb",
     "TableThroughputModeSummary": {
       "TableThroughputMode": "PROVISIONED"
     },
@@ -197,9 +197,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AnyScaleFrontendService.RegisterScalableTarget
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 157
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "dynamodb",
@@ -216,10 +216,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 131
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
-  "ScalableTargetARN": "arn:aws:application-autoscaling:us-east-1:000000000000:scalable-target/a553dbac6403e06d77010a7b08f9f710f443"
+  "ScalableTargetARN": "arn:aws:application-autoscaling:us-east-1:000000000000:scalable-target/f4ed3afb6bd55775ccd866d640b806f2feb2"
 }
 ```
 
@@ -234,9 +234,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AnyScaleFrontendService.PutScalingPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 347
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "PolicyName": "docs-demo-reads",
@@ -259,7 +259,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 1228
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "PolicyARN": "arn:aws:autoscaling:us-east-1:000000000000:scalingPolicy:fb01e57c-a9bc-a3b2-2afb-f5125641478e:resource/dynamodb/table/docs-demo-scaled:policyName/docs-demo-reads",
@@ -295,9 +295,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AnyScaleFrontendService.DescribeScalingPolicies
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "dynamodb",
@@ -310,8 +310,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 1632
-date: Wed, 16 Dec 2026 09:56:33 GMT
+content-length: 1626
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "ScalingPolicies": [
@@ -346,7 +346,7 @@ date: Wed, 16 Dec 2026 09:56:33 GMT
           "AlarmARN": "arn:aws:cloudwatch:us-east-1:000000000000:alarm:TargetTracking-table/docs-demo-scaled-ProvisionedCapacityLow-876e0ffe-987a-f8c4-56b3-5aeb1abd6c87"
         }
       ],
-      "CreationTime": 1797414993.2312007
+      "CreationTime": 1798748030.141
     }
   ]
 }
@@ -363,9 +363,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AnyScaleFrontendService.DeleteScalingPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 155
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "PolicyName": "docs-demo-reads",
@@ -381,7 +381,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {}
 ```
@@ -397,9 +397,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AnyScaleFrontendService.DeregisterScalableTarget
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 124
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "dynamodb",
@@ -414,7 +414,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {}
 ```
@@ -430,9 +430,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AnyScaleFrontendService.DeregisterScalableTarget
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 124
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "dynamodb",
@@ -447,7 +447,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 196
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ObjectNotFoundException",
@@ -466,9 +466,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "docs-demo-scaled"
@@ -480,10 +480,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 2298W8YUQVZFWTVNRACHVGCEVYB1KC1I0G8M9NV3XFLNQ4G6YUEV
-x-amz-crc32: 663917951
+x-amzn-requestid: 4PRUHR7O7NU0CRJMA0YQW7LORYRMNK1X2TS432J5I3GEMB22RU6K
+x-amz-crc32: 520333251
 content-length: 662
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "Table": {
@@ -501,7 +501,7 @@ date: Wed, 16 Dec 2026 09:56:33 GMT
       }
     ],
     "TableStatus": "ACTIVE",
-    "CreationDateTime": 1797414991.181,
+    "CreationDateTime": 1798748028.125,
     "ProvisionedThroughput": {
       "NumberOfDecreasesToday": 0,
       "ReadCapacityUnits": 5,
@@ -510,7 +510,7 @@ date: Wed, 16 Dec 2026 09:56:33 GMT
     "TableSizeBytes": 0,
     "ItemCount": 0,
     "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-scaled",
-    "TableId": "5a3bb842-4663-434f-a281-5dc6054846c9",
+    "TableId": "a913c62d-072b-4962-a152-e9195f6e68cb",
     "TableThroughputModeSummary": {
       "TableThroughputMode": "PROVISIONED"
     },
@@ -535,9 +535,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DeleteTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "docs-demo-scaled"
@@ -549,10 +549,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: UT3WUTZJ4SY9KXA6KW7BYI44SXSJ7ZJGHOF5Y6WQCVVZDU8LU1D5
-x-amz-crc32: 1014787139
+x-amzn-requestid: FT1SH56FXZUT6QBIY1QJBBCQ7AN9T87UFHOZ1U8ZRRZL3VYXKV0A
+x-amz-crc32: 82665215
 content-length: 675
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "TableDescription": {
@@ -570,7 +570,7 @@ date: Wed, 16 Dec 2026 09:56:33 GMT
       }
     ],
     "TableStatus": "DELETING",
-    "CreationDateTime": 1797414991.181,
+    "CreationDateTime": 1798748028.125,
     "ProvisionedThroughput": {
       "NumberOfDecreasesToday": 0,
       "ReadCapacityUnits": 5,
@@ -579,7 +579,7 @@ date: Wed, 16 Dec 2026 09:56:33 GMT
     "TableSizeBytes": 0,
     "ItemCount": 0,
     "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-scaled",
-    "TableId": "5a3bb842-4663-434f-a281-5dc6054846c9",
+    "TableId": "a913c62d-072b-4962-a152-e9195f6e68cb",
     "TableThroughputModeSummary": {
       "TableThroughputMode": "PROVISIONED"
     },
@@ -608,9 +608,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.DeleteScalingPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "PolicyName": "example",
@@ -624,7 +624,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 189
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ObjectNotFoundException",
@@ -643,9 +643,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.DeleteScheduledAction
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 128
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "ecs",
@@ -659,7 +659,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 173
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ObjectNotFoundException",
@@ -678,9 +678,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.DeregisterScalableTarget
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "ecs",
@@ -693,7 +693,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 168
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ObjectNotFoundException",
@@ -712,9 +712,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.DescribeScalableTargets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "ecs"
@@ -725,7 +725,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 22
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "ScalableTargets": []
@@ -743,9 +743,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.DescribeScalingActivities
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "ecs"
@@ -756,7 +756,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 24
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "ScalingActivities": []
@@ -774,9 +774,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.DescribeScalingPolicies
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "ecs"
@@ -787,7 +787,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 22
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "ScalingPolicies": []
@@ -805,9 +805,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.DescribeScheduledActions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "ecs"
@@ -818,7 +818,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 23
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "ScheduledActions": []
@@ -836,9 +836,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.GetPredictiveScalingForecast
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 187
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "ecs",
@@ -854,7 +854,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 83
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ValidationException",
@@ -873,9 +873,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "example"
@@ -885,12 +885,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 257
-date: Wed, 16 Dec 2026 09:56:33 GMT
+content-length: 482
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'resourceARN' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:.+:application-autoscaling:.+:[0-9]+:scalable-target\\/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'example' at 'resourceARN' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:.+:application-autoscaling:.+:[0-9]+:scalable-target\\/[a-zA-Z0-9-]+",
+  "Message": "1 validation error detected: Value 'example' at 'resourceARN' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:.+:application-autoscaling:.+:[0-9]+:scalable-target\\/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -905,9 +906,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.PutScalingPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "PolicyName": "example",
@@ -921,7 +922,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 173
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ObjectNotFoundException",
@@ -940,9 +941,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.PutScheduledAction
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 128
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "ecs",
@@ -956,7 +957,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 111
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ValidationException",
@@ -975,9 +976,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.RegisterScalableTarget
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ServiceNamespace": "ecs",
@@ -990,7 +991,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 111
-date: Wed, 16 Dec 2026 09:56:33 GMT
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ValidationException",
@@ -1009,9 +1010,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "example",
@@ -1024,12 +1025,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 257
-date: Wed, 16 Dec 2026 09:56:33 GMT
+content-length: 482
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'resourceARN' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:.+:application-autoscaling:.+:[0-9]+:scalable-target\\/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'example' at 'resourceARN' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:.+:application-autoscaling:.+:[0-9]+:scalable-target\\/[a-zA-Z0-9-]+",
+  "Message": "1 validation error detected: Value 'example' at 'resourceARN' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:.+:application-autoscaling:.+:[0-9]+:scalable-target\\/[a-zA-Z0-9-]+"
 }
 ```
 
@@ -1044,9 +1046,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AnyScaleFrontendService.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095633Z
+X-Amz-Date: 20261231T201350Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/application-autoscaling/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "example",
@@ -1059,12 +1061,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 257
-date: Wed, 16 Dec 2026 09:56:33 GMT
+content-length: 482
+date: Thu, 31 Dec 2026 20:13:50 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'resourceARN' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:.+:application-autoscaling:.+:[0-9]+:scalable-target\\/[a-zA-Z0-9-]+"
+  "message": "1 validation error detected: Value 'example' at 'resourceARN' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:.+:application-autoscaling:.+:[0-9]+:scalable-target\\/[a-zA-Z0-9-]+",
+  "Message": "1 validation error detected: Value 'example' at 'resourceARN' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:.+:application-autoscaling:.+:[0-9]+:scalable-target\\/[a-zA-Z0-9-]+"
 }
 ```
 

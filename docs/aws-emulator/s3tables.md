@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `s3tables`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `s3tables`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListTableBuckets`:
 
@@ -36,9 +36,9 @@ A bucket that holds only tables.
 PUT /buckets HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 27
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "docs-demo-tables"
@@ -51,7 +51,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 73
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "arn": "arn:aws:s3tables:us-east-1:000000000000:bucket/docs-demo-tables"
@@ -68,9 +68,9 @@ Like a database: a group of tables.
 PUT /namespaces/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Abucket%2Fdocs-demo-tables HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "namespace": [
@@ -85,7 +85,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 106
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "tableBucketARN": "arn:aws:s3tables:us-east-1:000000000000:bucket/docs-demo-tables",
@@ -103,9 +103,9 @@ date: Wed, 16 Dec 2026 09:58:30 GMT
 PUT /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Abucket%2Fdocs-demo-tables/sales HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 217
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "orders",
@@ -140,11 +140,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 159
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
-  "tableARN": "arn:aws:s3tables:us-east-1:000000000000:bucket/docs-demo-tables/table/a55262eb-4159-48c0-a3ec-7b98b7b9d8bc",
-  "versionToken": "f91a54639852ba5e5822"
+  "tableARN": "arn:aws:s3tables:us-east-1:000000000000:bucket/docs-demo-tables/table/6f4e1297-f374-48ac-8864-165d08b14bb9",
+  "versionToken": "6fb6d03e49492946f17f"
 }
 ```
 
@@ -155,8 +155,8 @@ date: Wed, 16 Dec 2026 09:58:30 GMT
 ```http
 GET /get-table?tableBucketARN=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Abucket%2Fdocs-demo-tables&namespace=sales&name=orders HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -165,25 +165,25 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 699
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "name": "orders",
   "type": "customer",
-  "tableARN": "arn:aws:s3tables:us-east-1:000000000000:bucket/docs-demo-tables/table/a55262eb-4159-48c0-a3ec-7b98b7b9d8bc",
+  "tableARN": "arn:aws:s3tables:us-east-1:000000000000:bucket/docs-demo-tables/table/6f4e1297-f374-48ac-8864-165d08b14bb9",
   "namespace": [
     "sales"
   ],
-  "namespaceId": "071ac352-8a59-4489-bedc-6070679d6d66",
-  "versionToken": "f91a54639852ba5e5822",
-  "metadataLocation": "s3://a55262eb-4159-48c0-a3ec-7b98b7b9d8bc--table-s3/metadata/00000-822a0725-d554-45bf-aed6-9a1892e13648.metadata.json",
-  "warehouseLocation": "s3://a55262eb-4159-48c0-a3ec-7b98b7b9d8bc--table-s3",
-  "createdAt": "2026-12-16T09:58:30.983787Z",
+  "namespaceId": "8b4237ff-b73e-46b1-9762-38ed585f19fe",
+  "versionToken": "6fb6d03e49492946f17f",
+  "metadataLocation": "s3://6f4e1297-f374-48ac-8864-165d08b14bb9--table-s3/metadata/00000-ba698ccb-52e0-40e7-8920-8ed32a4ce2c3.metadata.json",
+  "warehouseLocation": "s3://6f4e1297-f374-48ac-8864-165d08b14bb9--table-s3",
+  "createdAt": "2026-12-31T20:14:58.799833Z",
   "createdBy": "000000000000",
-  "modifiedAt": "2026-12-16T09:58:30.983787Z",
+  "modifiedAt": "2026-12-31T20:14:58.799833Z",
   "ownerAccountId": "000000000000",
   "format": "ICEBERG",
-  "tableBucketId": "d8ca3772-694c-4db0-8e01-d9797f85cfce"
+  "tableBucketId": "6aaf1b10-6218-439c-9599-2de9b19afeb7"
 }
 ```
 
@@ -196,8 +196,8 @@ Query engines such as Athena or Spark read the table from here.
 ```http
 GET /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Abucket%2Fdocs-demo-tables/sales/orders/metadata-location HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -206,12 +206,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
-  "versionToken": "f91a54639852ba5e5822",
-  "metadataLocation": "s3://a55262eb-4159-48c0-a3ec-7b98b7b9d8bc--table-s3/metadata/00000-822a0725-d554-45bf-aed6-9a1892e13648.metadata.json",
-  "warehouseLocation": "s3://a55262eb-4159-48c0-a3ec-7b98b7b9d8bc--table-s3"
+  "versionToken": "6fb6d03e49492946f17f",
+  "metadataLocation": "s3://6f4e1297-f374-48ac-8864-165d08b14bb9--table-s3/metadata/00000-ba698ccb-52e0-40e7-8920-8ed32a4ce2c3.metadata.json",
+  "warehouseLocation": "s3://6f4e1297-f374-48ac-8864-165d08b14bb9--table-s3"
 }
 ```
 
@@ -222,8 +222,8 @@ date: Wed, 16 Dec 2026 09:58:30 GMT
 ```http
 GET /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Abucket%2Fdocs-demo-tables HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -232,7 +232,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 275
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "tables": [
@@ -242,9 +242,9 @@ date: Wed, 16 Dec 2026 09:58:31 GMT
       ],
       "name": "orders",
       "type": "customer",
-      "tableARN": "arn:aws:s3tables:us-east-1:000000000000:bucket/docs-demo-tables/table/a55262eb-4159-48c0-a3ec-7b98b7b9d8bc",
-      "createdAt": "2026-12-16T09:58:30.983787Z",
-      "modifiedAt": "2026-12-16T09:58:30.983787Z"
+      "tableARN": "arn:aws:s3tables:us-east-1:000000000000:bucket/docs-demo-tables/table/6f4e1297-f374-48ac-8864-165d08b14bb9",
+      "createdAt": "2026-12-31T20:14:58.799833Z",
+      "modifiedAt": "2026-12-31T20:14:58.799833Z"
     }
   ]
 }
@@ -257,8 +257,8 @@ date: Wed, 16 Dec 2026 09:58:31 GMT
 ```http
 DELETE /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Abucket%2Fdocs-demo-tables/sales/orders HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -266,7 +266,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 ```
 
 ### 8. DeleteNamespace
@@ -276,8 +276,8 @@ date: Wed, 16 Dec 2026 09:58:31 GMT
 ```http
 DELETE /namespaces/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Abucket%2Fdocs-demo-tables/sales HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -285,7 +285,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 ```
 
 ### 9. DeleteTableBucket
@@ -295,8 +295,8 @@ date: Wed, 16 Dec 2026 09:58:31 GMT
 ```http
 DELETE /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Abucket%2Fdocs-demo-tables HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -304,14 +304,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 ```
 
 ## Operations
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 64 operations, 6 accepted the placeholder call, 0 answer `501 NotImplemented`, and the rest refused it with a modelled error.
+Of 64 operations, 5 accepted the placeholder call, 0 answer `501 NotImplemented`, and the rest refused it with a modelled error.
 
 ### CompleteTableMigration
 
@@ -320,8 +320,8 @@ Completes the migration of a table.
 ```http
 POST /complete-table-migration?tableARN=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -329,7 +329,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -347,9 +347,9 @@ Creates a namespace.
 PUT /namespaces/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "namespace": [
@@ -363,7 +363,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -381,9 +381,9 @@ Creates a new table associated with the given namespace in a table bucket.
 PUT /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -396,7 +396,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -414,9 +414,9 @@ Creates a table bucket.
 PUT /buckets HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example"
@@ -427,7 +427,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 64
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "arn": "arn:aws:s3tables:us-east-1:000000000000:bucket/example"
@@ -443,8 +443,8 @@ Deletes a namespace.
 ```http
 DELETE /namespaces/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -452,7 +452,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -469,18 +469,24 @@ Deletes an Amazon S3 Storage Lens for Tables configuration.
 ```http
 DELETE /storagelens/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 404 Not Found
 content-type: application/json
-content-length: 0
-date: Wed, 16 Dec 2026 09:58:31 GMT
+x-amzn-errortype: NotFoundException
+content-length: 99
+date: Thu, 31 Dec 2026 20:14:58 GMT
+
+{
+  "__type": "NotFoundException",
+  "message": "The specified Storage Lens configuration does not exist."
+}
 ```
 
-Accepted: the emulator answered `200 OK` even with placeholder values.
+`404` `NotFoundException`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### DeleteTable
 
@@ -489,8 +495,8 @@ Deletes a table.
 ```http
 DELETE /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -498,7 +504,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -515,8 +521,8 @@ Deletes a table bucket.
 ```http
 DELETE /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -524,7 +530,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -541,8 +547,8 @@ Deletes the encryption configuration for a table bucket.
 ```http
 DELETE /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/encryption HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -550,7 +556,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -567,8 +573,8 @@ Deletes the metrics configuration for a table bucket.
 ```http
 DELETE /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/metrics HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -576,7 +582,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -593,8 +599,8 @@ Deletes a table bucket policy.
 ```http
 DELETE /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -602,7 +608,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -619,8 +625,8 @@ Deletes the replication configuration for a table bucket.
 ```http
 DELETE /table-bucket-replication?tableBucketARN=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -628,7 +634,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -645,8 +651,8 @@ Deletes a table policy.
 ```http
 DELETE /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -654,7 +660,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -671,8 +677,8 @@ Deletes the replication configuration for a specific table.
 ```http
 DELETE /table-replication?tableArn=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample&versionToken=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -680,7 +686,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -697,8 +703,8 @@ Disassociates a replica table from replication, making it a standalone writable 
 ```http
 PUT /table-replication/disassociate?tableArn=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -706,7 +712,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -723,8 +729,8 @@ Gets the current state of a table's channel in Amazon S3 Tables.
 ```http
 GET /tables/channel?tableArn=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -732,7 +738,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -749,8 +755,8 @@ Gets details about a namespace.
 ```http
 GET /namespaces/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -758,7 +764,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -775,8 +781,8 @@ Gets an Amazon S3 Storage Lens for Tables configuration.
 ```http
 GET /storagelens/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -784,11 +790,11 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 99
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "NotFoundException",
-  "message": "The specified storage lens configuration does not exist."
+  "message": "The specified Storage Lens configuration does not exist."
 }
 ```
 
@@ -801,8 +807,8 @@ Gets details about a table.
 ```http
 GET /get-table HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -810,7 +816,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 156
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -827,8 +833,8 @@ Gets details on a table bucket.
 ```http
 GET /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -836,7 +842,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -853,8 +859,8 @@ Gets the encryption configuration for a table bucket.
 ```http
 GET /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/encryption HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -862,7 +868,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -879,8 +885,8 @@ Gets the server access logging configuration for a table bucket.
 ```http
 GET /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/logging HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -888,7 +894,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -905,8 +911,8 @@ Gets details about a maintenance configuration for a given table bucket.
 ```http
 GET /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/maintenance HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -914,7 +920,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -931,8 +937,8 @@ Gets the metrics configuration for a table bucket.
 ```http
 GET /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/metrics HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -940,7 +946,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -957,8 +963,8 @@ Gets details about a table bucket policy.
 ```http
 GET /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -966,7 +972,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -983,8 +989,8 @@ Retrieves the replication configuration for a table bucket.This operation return
 ```http
 GET /table-bucket-replication?tableBucketARN=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -992,7 +998,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1009,8 +1015,8 @@ Retrieves the storage class configuration for a specific table.
 ```http
 GET /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/storage-class HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1018,7 +1024,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1035,8 +1041,8 @@ Gets the encryption configuration for a table.
 ```http
 GET /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/encryption HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1044,7 +1050,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1061,8 +1067,8 @@ Gets details about the maintenance configuration of a table.
 ```http
 GET /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/maintenance HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1070,7 +1076,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1087,8 +1093,8 @@ Gets the status of a maintenance job for a table.
 ```http
 GET /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/maintenance-job-status HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1096,7 +1102,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1113,8 +1119,8 @@ Gets the location of the table metadata.
 ```http
 GET /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/metadata-location HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1122,7 +1128,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1139,8 +1145,8 @@ Gets the details of a migration, including its state, the reason it failed, its 
 ```http
 GET /get-table-migration HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1148,7 +1154,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 115
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1165,8 +1171,8 @@ Gets details about a table policy.
 ```http
 GET /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1174,7 +1180,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1191,8 +1197,8 @@ Retrieves the expiration configuration settings for records in a table, and the 
 ```http
 GET /table-record-expiration?tableArn=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1200,7 +1206,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -1217,8 +1223,8 @@ Retrieves the status, metrics, and details of the latest record expiration job f
 ```http
 GET /table-record-expiration-job-status?tableArn=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1226,7 +1232,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -1243,8 +1249,8 @@ Retrieves the replication configuration for a specific table.
 ```http
 GET /table-replication?tableArn=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1252,7 +1258,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -1269,8 +1275,8 @@ Retrieves the replication status for a table, including the status of replicatio
 ```http
 GET /replication-status?tableArn=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1278,7 +1284,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -1295,8 +1301,8 @@ Retrieves the storage class configuration for a specific table.
 ```http
 GET /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/storage-class HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1304,7 +1310,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1321,8 +1327,8 @@ Lists the namespaces within a table bucket.
 ```http
 GET /namespaces/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1330,7 +1336,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1347,15 +1353,15 @@ Lists the Amazon S3 Storage Lens for Tables configurations in your account whose
 ```http
 GET /storagelens HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 32
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "storageLensConfigurations": []
@@ -1371,15 +1377,15 @@ Lists table buckets for your account.
 ```http
 GET /buckets HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 247
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "tableBuckets": [
@@ -1387,8 +1393,8 @@ date: Wed, 16 Dec 2026 09:58:31 GMT
       "arn": "arn:aws:s3tables:us-east-1:000000000000:bucket/example",
       "name": "example",
       "ownerAccountId": "000000000000",
-      "createdAt": "2026-12-16T09:58:31.027988Z",
-      "tableBucketId": "1c306d83-d649-4ff5-9d43-6244963a4a2f",
+      "createdAt": "2026-12-31T20:14:58.813644Z",
+      "tableBucketId": "9e63b3c2-dfbe-441d-8b23-926df404971c",
       "type": "customer"
     }
   ]
@@ -1404,15 +1410,15 @@ Lists the migrations whose destination is in a table bucket, a namespace or a ta
 ```http
 GET /list-table-migrations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 17
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "migrations": []
@@ -1428,8 +1434,8 @@ List tables in the given table bucket.
 ```http
 GET /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1437,7 +1443,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1454,8 +1460,8 @@ Lists all of the tags applied to a specified Amazon S3 Tables resource.
 ```http
 GET /tag/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1463,7 +1469,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 84
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1482,9 +1488,9 @@ POST /tables/rows?tableArn=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexa
 Content-Type: application/octet-stream
 x-amz-payload-format: JSON
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 7
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-payload-format, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-payload-format, Signature=<signature>
 
 example
 ```
@@ -1494,7 +1500,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -1512,9 +1518,9 @@ Creates a new Amazon S3 Storage Lens for Tables configuration, or replaces an ex
 PUT /storagelens/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 111
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "storageLensConfiguration": {
@@ -1531,7 +1537,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 70
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "arn": "arn:aws:s3tables:us-east-1:000000000000:storage-lens/example"
@@ -1548,9 +1554,9 @@ Sets the encryption configuration for a table bucket.
 PUT /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/encryption HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "encryptionConfiguration": {
@@ -1564,7 +1570,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1582,9 +1588,9 @@ Sets, updates, or removes the server access logging configuration for a table bu
 PUT /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/logging HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tableBucketLoggingStatus": {}
@@ -1596,7 +1602,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1614,9 +1620,9 @@ Creates a new maintenance configuration or replaces an existing maintenance conf
 PUT /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/maintenance/icebergUnreferencedFileRemoval HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 12
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "value": {}
@@ -1628,7 +1634,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1645,8 +1651,8 @@ Sets the metrics configuration for a table bucket.
 ```http
 PUT /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/metrics HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1654,7 +1660,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1672,9 +1678,9 @@ Creates a new table bucket policy or replaces an existing table bucket policy fo
 PUT /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/policy HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourcePolicy": "example"
@@ -1686,7 +1692,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1704,9 +1710,9 @@ Creates or updates the replication configuration for a table bucket.
 PUT /table-bucket-replication?tableBucketARN=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 166
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "configuration": {
@@ -1729,7 +1735,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1747,9 +1753,9 @@ Sets or updates the storage class configuration for a table bucket.
 PUT /buckets/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/storage-class HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "storageClassConfiguration": {
@@ -1763,7 +1769,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1781,9 +1787,9 @@ Creates a new maintenance configuration or replaces an existing maintenance conf
 PUT /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/maintenance/icebergCompaction HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 12
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "value": {}
@@ -1795,7 +1801,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1813,9 +1819,9 @@ Creates a new table policy or replaces an existing table policy for a table.
 PUT /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/policy HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourcePolicy": "example"
@@ -1827,7 +1833,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1845,9 +1851,9 @@ Creates or updates the expiration configuration settings for records in a table,
 PUT /table-record-expiration?tableArn=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 12
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "value": {}
@@ -1859,7 +1865,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 273
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -1877,9 +1883,9 @@ Creates or updates the replication configuration for a specific table.
 PUT /table-replication?tableArn=arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 166
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "configuration": {
@@ -1902,7 +1908,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 655
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -1919,8 +1925,8 @@ Renames a table or a namespace.
 ```http
 PUT /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/rename HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1928,7 +1934,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -1946,9 +1952,9 @@ Starts migrating an Amazon Web Services Glue Data Catalog table into a new table
 POST /start-table-migration HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 367
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "roleARN": "arn:aws:s3tables:us-east-1:000000000000:example/example",
@@ -1976,7 +1982,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 576
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -1994,9 +2000,9 @@ Migrates the changes in the source table since the previous start or sync, such 
 POST /sync-table-migration HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 182
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "roleARN": "arn:aws:s3tables:us-east-1:000000000000:example/example",
@@ -2012,7 +2018,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 580
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -2030,9 +2036,9 @@ Applies one or more user-defined tags to an Amazon S3 Tables resource or updates
 POST /tag/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tags": {
@@ -2046,7 +2052,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 84
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -2063,8 +2069,8 @@ Removes the specified user-defined tags from an Amazon S3 Tables resource.
 ```http
 DELETE /tag/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2072,7 +2078,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 84
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -2090,9 +2096,9 @@ Updates the metadata location for a table.
 PUT /tables/arn%3Aaws%3As3tables%3Aus-east-1%3A000000000000%3Aexample%2Fexample/example/example/metadata-location HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "versionToken": "example",
@@ -2105,7 +2111,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 89
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",
@@ -2123,9 +2129,9 @@ Requests a state change for a migration.
 POST /update-table-migration HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095831Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 27
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3tables/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "requestedState": "queued"
@@ -2137,7 +2143,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: BadRequestException
 content-length: 115
-date: Wed, 16 Dec 2026 09:58:31 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "BadRequestException",

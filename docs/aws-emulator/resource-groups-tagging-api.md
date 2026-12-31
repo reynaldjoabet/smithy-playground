@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `tagging`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `tagging`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `GetTagKeys`:
 
@@ -39,9 +39,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.CreateQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueName": "docs-demo-tagged"
@@ -53,9 +53,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 82d9e260-575c-42df-b4b6-b0c50e29c5d5
+x-amzn-requestid: fa3a718d-6a49-4954-a2f1-0d45164b7fc1
 content-length: 67
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/docs-demo-tagged"
@@ -73,9 +73,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.GetQueueAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/docs-demo-tagged",
@@ -90,9 +90,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 942438a0-0789-45bf-9d57-4c46a7451456
+x-amzn-requestid: 9ecc3c15-df0a-4316-bbae-321ffc836eae
 content-length: 81
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "Attributes": {
@@ -112,9 +112,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.TagResources
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 120
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARNList": [
@@ -133,7 +133,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 25
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "FailedResourcesMap": {}
@@ -151,9 +151,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.GetResources
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TagFilters": [
@@ -173,7 +173,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 196
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "PaginationToken": "",
@@ -204,9 +204,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.GetTagValues
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 14
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Key": "team"
@@ -219,7 +219,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 47
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "PaginationToken": "",
@@ -238,9 +238,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.UntagResources
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARNList": [
@@ -258,7 +258,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 25
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "FailedResourcesMap": {}
@@ -274,9 +274,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.DeleteQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/docs-demo-tagged"
@@ -288,9 +288,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 64c2bcf7-9c2f-4693-bb24-21a1599be8a3
+x-amzn-requestid: 65469e03-ce18-4894-85ac-a65442a0247a
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {}
 ```
@@ -310,9 +310,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.DescribeReportCreation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -321,7 +321,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 123
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "__type": "NotImplemented",
@@ -340,9 +340,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.GetComplianceSummary
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -351,7 +351,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 121
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "__type": "NotImplemented",
@@ -370,9 +370,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.GetResources
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -380,14 +380,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 455
-date: Wed, 16 Dec 2026 09:58:22 GMT
+content-length: 1126
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "PaginationToken": "",
   "ResourceTagMappingList": [
     {
-      "ResourceARN": "arn:aws:ec2:us-east-1:000000000000:instance/i-01f8a646f4bd59cee",
+      "ResourceARN": "arn:aws:ec2:us-east-1:000000000000:instance/i-01ee634e8350c7614",
       "Tags": [
         {
           "Key": "aws:autoscaling:groupName",
@@ -395,7 +395,7 @@ date: Wed, 16 Dec 2026 09:58:22 GMT
         },
         {
           "Key": "aws:ec2launchtemplate:id",
-          "Value": "lt-00000000000000089"
+          "Value": "lt-0000002cf322a8c52"
         },
         {
           "Key": "aws:ec2launchtemplate:version",
@@ -403,7 +403,7 @@ date: Wed, 16 Dec 2026 09:58:22 GMT
         }
       ]
     },
-… (11 more lines)
+… (52 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -417,9 +417,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.GetTagKeys
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -427,16 +427,21 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 127
-date: Wed, 16 Dec 2026 09:58:22 GMT
+content-length: 268
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "PaginationToken": "",
   "TagKeys": [
+    "Name",
     "app",
     "aws:autoscaling:groupName",
+    "aws:cloudformation:logical-id",
+    "aws:cloudformation:stack-name",
     "aws:ec2launchtemplate:id",
-    "aws:ec2launchtemplate:version"
+    "aws:ec2launchtemplate:version",
+    "elasticbeanstalk:environment-id",
+    "elasticbeanstalk:environment-name"
   ]
 }
 ```
@@ -452,9 +457,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.GetTagValues
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 17
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Key": "example"
@@ -465,7 +470,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 37
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "PaginationToken": "",
@@ -484,9 +489,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.ListRequiredTags
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -495,7 +500,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 117
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "__type": "NotImplemented",
@@ -514,9 +519,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.StartReportCreation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "S3Bucket": "example"
@@ -527,7 +532,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 120
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "__type": "NotImplemented",
@@ -546,9 +551,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.TagResources
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARNList": [
@@ -564,7 +569,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 98
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -583,9 +588,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: ResourceGroupsTaggingAPI_20170126.UntagResources
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095822Z
+X-Amz-Date: 20261231T201455Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/tagging/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARNList": [
@@ -601,7 +606,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ta
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 98
-date: Wed, 16 Dec 2026 09:58:22 GMT
+date: Thu, 31 Dec 2026 20:14:55 GMT
 
 {
   "__type": "InvalidParameterException",

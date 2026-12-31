@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `networkmanager`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `networkmanager`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeGlobalNetworks`:
 
@@ -36,9 +36,9 @@ The global network is the container for everything else.
 POST /global-networks HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 27
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Description": "docs demo"
@@ -51,14 +51,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 255
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "GlobalNetwork": {
     "GlobalNetworkId": "global-network-00000000000000001",
     "GlobalNetworkArn": "arn:aws:networkmanager::000000000000:global-network/global-network-00000000000000001",
     "Description": "docs demo",
-    "CreatedAt": 1797415095,
+    "CreatedAt": 1798748091,
     "State": "PENDING",
     "Tags": []
   }
@@ -75,9 +75,9 @@ A site is a physical location.
 POST /global-networks/global-network-00000000000000001/sites HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 108
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Description": "Seattle office",
@@ -95,7 +95,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 365
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "Site": {
@@ -108,7 +108,7 @@ date: Wed, 16 Dec 2026 09:58:15 GMT
       "Latitude": "47.6",
       "Longitude": "-122.3"
     },
-    "CreatedAt": 1797415095,
+    "CreatedAt": 1798748091,
     "State": "PENDING",
     "Tags": []
   }
@@ -125,9 +125,9 @@ A device lives at a site.
 POST /global-networks/global-network-00000000000000001/devices HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Description": "edge router",
@@ -143,7 +143,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 367
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "Device": {
@@ -154,7 +154,7 @@ date: Wed, 16 Dec 2026 09:58:15 GMT
     "Type": "router",
     "Vendor": "example",
     "SiteId": "site-00000000000000002",
-    "CreatedAt": 1797415095,
+    "CreatedAt": 1798748091,
     "State": "PENDING",
     "Tags": []
   }
@@ -171,9 +171,9 @@ A link is a site's connection to the internet.
 POST /global-networks/global-network-00000000000000001/links HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 139
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Description": "ISP uplink",
@@ -192,7 +192,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 396
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "Link": {
@@ -206,7 +206,7 @@ date: Wed, 16 Dec 2026 09:58:15 GMT
       "DownloadSpeed": 500
     },
     "Provider": "example-isp",
-    "CreatedAt": 1797415095,
+    "CreatedAt": 1798748091,
     "State": "PENDING",
     "Tags": []
   }
@@ -222,8 +222,8 @@ Devices of the global network.
 ```http
 GET /global-networks/global-network-00000000000000001/devices HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -232,7 +232,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 370
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "Devices": [
@@ -244,7 +244,7 @@ date: Wed, 16 Dec 2026 09:58:15 GMT
       "Type": "router",
       "Vendor": "example",
       "SiteId": "site-00000000000000002",
-      "CreatedAt": 1797415095,
+      "CreatedAt": 1798748091,
       "State": "PENDING",
       "Tags": []
     }
@@ -261,8 +261,8 @@ A site that still has a device and a link associated with it is refused with a `
 ```http
 DELETE /global-networks/global-network-00000000000000001/sites/site-00000000000000002 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -272,7 +272,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 144
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -290,8 +290,8 @@ Remove the link ...
 ```http
 DELETE /global-networks/global-network-00000000000000001/links/link-00000000000000004 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -300,7 +300,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 397
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "Link": {
@@ -314,7 +314,7 @@ date: Wed, 16 Dec 2026 09:58:15 GMT
       "DownloadSpeed": 500
     },
     "Provider": "example-isp",
-    "CreatedAt": 1797415095,
+    "CreatedAt": 1798748091,
     "State": "DELETING",
     "Tags": []
   }
@@ -330,8 +330,8 @@ date: Wed, 16 Dec 2026 09:58:15 GMT
 ```http
 DELETE /global-networks/global-network-00000000000000001/devices/device-00000000000000003 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -340,7 +340,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 368
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "Device": {
@@ -351,7 +351,7 @@ date: Wed, 16 Dec 2026 09:58:15 GMT
     "Type": "router",
     "Vendor": "example",
     "SiteId": "site-00000000000000002",
-    "CreatedAt": 1797415095,
+    "CreatedAt": 1798748091,
     "State": "DELETING",
     "Tags": []
   }
@@ -367,8 +367,8 @@ date: Wed, 16 Dec 2026 09:58:15 GMT
 ```http
 DELETE /global-networks/global-network-00000000000000001/sites/site-00000000000000002 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -377,7 +377,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 366
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "Site": {
@@ -390,7 +390,7 @@ date: Wed, 16 Dec 2026 09:58:15 GMT
       "Latitude": "47.6",
       "Longitude": "-122.3"
     },
-    "CreatedAt": 1797415095,
+    "CreatedAt": 1798748091,
     "State": "DELETING",
     "Tags": []
   }
@@ -406,8 +406,8 @@ date: Wed, 16 Dec 2026 09:58:15 GMT
 ```http
 DELETE /global-networks/global-network-00000000000000001 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -416,14 +416,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 256
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "GlobalNetwork": {
     "GlobalNetworkId": "global-network-00000000000000001",
     "GlobalNetworkArn": "arn:aws:networkmanager::000000000000:global-network/global-network-00000000000000001",
     "Description": "docs demo",
-    "CreatedAt": 1797415095,
+    "CreatedAt": 1798748091,
     "State": "DELETING",
     "Tags": []
   }
@@ -443,8 +443,8 @@ Accepts a core network attachment request.
 ```http
 POST /attachments/example/accept HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -452,11 +452,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -470,9 +470,9 @@ Associates a core network Connect peer with a device and optionally, with a link
 POST /global-networks/example/connect-peer-associations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "ConnectPeerId": "example",
@@ -485,11 +485,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'connectPeerId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^connect-peer-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'connectPeerId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^connect-peer-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -503,9 +503,9 @@ Associates a customer gateway with a device and optionally, with a link.
 POST /global-networks/example/customer-gateway-associations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 107
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CustomerGatewayArn": "arn:aws:networkmanager:us-east-1:000000000000:example/example",
@@ -518,7 +518,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 270
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -543,9 +543,9 @@ Associates a link to a device.
 POST /global-networks/example/link-associations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "DeviceId": "example",
@@ -558,7 +558,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 179
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -583,9 +583,9 @@ Associates a transit gateway Connect peer with a device, and optionally, with a 
 POST /global-networks/example/transit-gateway-connect-peer-associations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 117
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "TransitGatewayConnectPeerArn": "arn:aws:networkmanager:us-east-1:000000000000:example/example",
@@ -598,7 +598,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 270
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -623,9 +623,9 @@ Creates a core network Connect attachment from a specified core network attachme
 POST /connect-attachments HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 152
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CoreNetworkId": "example",
@@ -641,11 +641,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 351
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'transportAttachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "2 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'transportAttachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -659,9 +659,9 @@ Creates a core network Connect peer for a specified core network connect attachm
 POST /connect-peers HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 110
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "ConnectAttachmentId": "example",
@@ -675,11 +675,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 212
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'connectAttachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'connectAttachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -693,9 +693,9 @@ Creates a connection between two devices.
 POST /global-networks/example/connections HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "DeviceId": "example",
@@ -708,7 +708,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 179
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -733,9 +733,9 @@ Creates a core network as part of your global network, and optionally, with a co
 POST /core-networks HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "GlobalNetworkId": "example",
@@ -748,7 +748,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 179
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -773,9 +773,9 @@ Creates an association between a core network and a prefix list for routing cont
 POST /prefix-list HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 188
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CoreNetworkId": "example",
@@ -790,11 +790,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -807,8 +807,8 @@ Creates a new device in a global network.
 ```http
 POST /global-networks/example/devices HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -816,7 +816,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 179
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -841,9 +841,9 @@ Creates an Amazon Web Services Direct Connect gateway attachment
 POST /direct-connect-gateway-attachments HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 144
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CoreNetworkId": "example",
@@ -860,11 +860,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 421
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'directConnectGatewayArn' failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:[^:]{1,63}:directconnect::[^:]{0,63}:dx-gateway\\/[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$"
+  "Message": "2 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'directConnectGatewayArn' failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:[^:]{1,63}:directconnect::[^:]{0,63}:dx-gateway\\/[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$"
 }
 ```
 
@@ -877,21 +877,21 @@ Creates a new, empty global network.
 ```http
 POST /global-networks HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 229
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "GlobalNetwork": {
     "GlobalNetworkId": "global-network-00000000000000005",
     "GlobalNetworkArn": "arn:aws:networkmanager::000000000000:global-network/global-network-00000000000000005",
-    "CreatedAt": 1797415095,
+    "CreatedAt": 1798748091,
     "State": "PENDING",
     "Tags": []
   }
@@ -908,9 +908,9 @@ Creates a new link for a specified site.
 POST /global-networks/example/links HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 35
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Bandwidth": {},
@@ -923,7 +923,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 150
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -947,8 +947,8 @@ Creates a new site in a global network.
 ```http
 POST /global-networks/example/sites HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -956,7 +956,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 179
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -981,9 +981,9 @@ Creates an Amazon Web Services site-to-site VPN attachment on an edge location o
 POST /site-to-site-vpn-attachments HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 109
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CoreNetworkId": "example",
@@ -997,11 +997,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 395
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'vpnConnectionArn' failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:[^:]{1,63}:ec2:[^:]{0,63}:[^:]{0,63}:vpn-connection\\/vpn-[0-9a-f]{8,17}$"
+  "Message": "2 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'vpnConnectionArn' failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:[^:]{1,63}:ec2:[^:]{0,63}:[^:]{0,63}:vpn-connection\\/vpn-[0-9a-f]{8,17}$"
 }
 ```
 
@@ -1015,9 +1015,9 @@ Creates a transit gateway peering connection.
 POST /transit-gateway-peerings HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 164
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CoreNetworkId": "example",
@@ -1031,11 +1031,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1049,9 +1049,9 @@ Creates a transit gateway route table attachment.
 POST /transit-gateway-route-table-attachments HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 170
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "PeeringId": "example",
@@ -1065,11 +1065,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 199
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'peeringId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^peering-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'peeringId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^peering-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1083,9 +1083,9 @@ Creates a VPC attachment on an edge location of a core network.
 POST /vpc-attachments HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 124
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CoreNetworkId": "example",
@@ -1102,11 +1102,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 561
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "3 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'vpcArn' failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:[^:]{1,63}:ec2:[^:]{0,63}:[^:]{0,63}:vpc\\/vpc-[0-9a-f]{8,17}$; Value at 'subnetArns.1.member' failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:[^:]{1,63}:ec2:[^:]{0,63}:[^:]{0,63}:subnet\\/subnet-[0-9a-f]{8,17}$|^$"
+  "Message": "3 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'vpcArn' failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:[^:]{1,63}:ec2:[^:]{0,63}:[^:]{0,63}:vpc\\/vpc-[0-9a-f]{8,17}$; Value at 'subnetArns.1.member' failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:[^:]{1,63}:ec2:[^:]{0,63}:[^:]{0,63}:subnet\\/subnet-[0-9a-f]{8,17}$|^$"
 }
 ```
 
@@ -1119,8 +1119,8 @@ Deletes an attachment.
 ```http
 DELETE /attachments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1128,11 +1128,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1145,8 +1145,8 @@ Deletes a Connect peer.
 ```http
 DELETE /connect-peers/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1154,11 +1154,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'connectPeerId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^connect-peer-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'connectPeerId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^connect-peer-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1171,8 +1171,8 @@ Deletes the specified connection in your global network.
 ```http
 DELETE /global-networks/example/connections/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1180,7 +1180,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1199,8 +1199,8 @@ Deletes a core network along with all core network policies.
 ```http
 DELETE /core-networks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1208,11 +1208,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1225,8 +1225,8 @@ Deletes a policy version from a core network.
 ```http
 DELETE /core-networks/example/core-network-policy-versions/1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1234,11 +1234,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1251,8 +1251,8 @@ Deletes an association between a core network and a prefix list.
 ```http
 DELETE /prefix-list/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample/core-network/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1260,11 +1260,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1277,8 +1277,8 @@ Deletes an existing device.
 ```http
 DELETE /global-networks/example/devices/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1286,7 +1286,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1305,8 +1305,8 @@ Deletes an existing global network.
 ```http
 DELETE /global-networks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1314,7 +1314,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1333,8 +1333,8 @@ Deletes an existing link.
 ```http
 DELETE /global-networks/example/links/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1342,7 +1342,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1361,8 +1361,8 @@ Deletes an existing peering connection.
 ```http
 DELETE /peerings/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1370,11 +1370,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 199
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'peeringId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^peering-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'peeringId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^peering-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1387,15 +1387,15 @@ Deletes a resource policy for the specified resource.
 ```http
 DELETE /resource-policy/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {}
 ```
@@ -1409,8 +1409,8 @@ Deletes an existing site.
 ```http
 DELETE /global-networks/example/sites/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1418,7 +1418,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1437,31 +1437,24 @@ Deregisters a transit gateway from your global network.
 ```http
 DELETE /global-networks/example/transit-gateway-registrations/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
-HTTP/1.1 400 Bad Request
+HTTP/1.1 403 Forbidden
 content-type: application/json
-x-amzn-errortype: ValidationException
-content-length: 233
-date: Wed, 16 Dec 2026 09:58:15 GMT
+x-amzn-errortype: AccessDeniedException
+content-length: 286
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
-  "__type": "ValidationException",
-  "Message": "must name a transit gateway and the Region it is in",
-  "Reason": "FieldValidationFailed",
-  "Fields": [
-    {
-      "Name": "transitGatewayArn",
-      "Message": "must name a transit gateway and the Region it is in"
-    }
-  ]
+  "__type": "AccessDeniedException",
+  "Message": "User: arn:aws:iam::000000000000:user/emulator is not authorized to perform: networkmanager:DeregisterTransitGateway on resource: arn:aws:networkmanager:us-east-1:000000000000:example/example with an explicit deny in a resource-based policy"
 }
 ```
 
-`400` `ValidationException`: the placeholder values failed the operation's input validation.
+`403` `AccessDeniedException`: the request was refused by authorization.
 
 ### DescribeGlobalNetworks
 
@@ -1470,22 +1463,22 @@ Describes one or more global networks.
 ```http
 GET /global-networks HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 232
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "GlobalNetworks": [
     {
       "GlobalNetworkId": "global-network-00000000000000005",
       "GlobalNetworkArn": "arn:aws:networkmanager::000000000000:global-network/global-network-00000000000000005",
-      "CreatedAt": 1797415095,
+      "CreatedAt": 1798748091,
       "State": "PENDING",
       "Tags": []
     }
@@ -1502,8 +1495,8 @@ Disassociates a core network Connect peer from a device and a link.
 ```http
 DELETE /global-networks/example/connect-peer-associations/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1511,11 +1504,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'connectPeerId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^connect-peer-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'connectPeerId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^connect-peer-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1528,8 +1521,8 @@ Disassociates a customer gateway from a device and a link.
 ```http
 DELETE /global-networks/example/customer-gateway-associations/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1537,7 +1530,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 270
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -1561,8 +1554,8 @@ Disassociates an existing device from a link.
 ```http
 DELETE /global-networks/example/link-associations?deviceId=example&linkId=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1570,7 +1563,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1589,8 +1582,8 @@ Disassociates a transit gateway Connect peer from a device and link.
 ```http
 DELETE /global-networks/example/transit-gateway-connect-peer-associations/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1598,7 +1591,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 270
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -1622,8 +1615,8 @@ Executes a change set on your core network.
 ```http
 POST /core-networks/example/core-network-change-sets/1/execute HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1631,11 +1624,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1648,8 +1641,8 @@ Returns information about a core network Connect attachment.
 ```http
 GET /connect-attachments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1657,11 +1650,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1674,8 +1667,8 @@ Returns information about a core network Connect peer.
 ```http
 GET /connect-peers/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1683,11 +1676,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'connectPeerId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^connect-peer-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'connectPeerId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^connect-peer-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1700,8 +1693,8 @@ Returns information about a core network Connect peer associations.
 ```http
 GET /global-networks/example/connect-peer-associations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1709,7 +1702,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1728,8 +1721,8 @@ Gets information about one or more of your connections in a global network.
 ```http
 GET /global-networks/example/connections HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1737,7 +1730,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1756,8 +1749,8 @@ Returns information about the LIVE policy for a core network.
 ```http
 GET /core-networks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1765,11 +1758,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1782,8 +1775,8 @@ Returns information about a core network change event.
 ```http
 GET /core-networks/example/core-network-change-events/1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1791,11 +1784,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1808,8 +1801,8 @@ Returns a change set between the LIVE core network policy and a submitted policy
 ```http
 GET /core-networks/example/core-network-change-sets/1 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1817,11 +1810,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1834,8 +1827,8 @@ Returns details about a core network policy.
 ```http
 GET /core-networks/example/core-network-policy HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1843,11 +1836,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1860,8 +1853,8 @@ Gets the association information for customer gateways that are associated with 
 ```http
 GET /global-networks/example/customer-gateway-associations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1869,7 +1862,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1888,8 +1881,8 @@ Gets information about one or more of your devices in a global network.
 ```http
 GET /global-networks/example/devices HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1897,7 +1890,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1916,8 +1909,8 @@ Returns information about a specific Amazon Web Services Direct Connect gateway 
 ```http
 GET /direct-connect-gateway-attachments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1925,11 +1918,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -1942,8 +1935,8 @@ Gets the link associations for a device or a link.
 ```http
 GET /global-networks/example/link-associations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1951,7 +1944,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 282
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -1979,8 +1972,8 @@ Gets information about one or more links in a specified global network.
 ```http
 GET /global-networks/example/links HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1988,7 +1981,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2007,8 +2000,8 @@ Gets the count of network resources, by resource type, for the specified global 
 ```http
 GET /global-networks/example/network-resource-count HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2016,7 +2009,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 179
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -2040,8 +2033,8 @@ Gets the network resource relationships for the specified global network.
 ```http
 GET /global-networks/example/network-resource-relationships HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2049,7 +2042,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2068,8 +2061,8 @@ Describes the network resources for the specified global network.
 ```http
 GET /global-networks/example/network-resources HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2077,7 +2070,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2097,9 +2090,9 @@ Gets the network routes of the specified global network.
 POST /global-networks/example/network-routes HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 27
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "RouteTableIdentifier": {}
@@ -2111,7 +2104,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2130,8 +2123,8 @@ Gets the network telemetry of the specified global network.
 ```http
 GET /global-networks/example/network-telemetry HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2139,7 +2132,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2158,15 +2151,15 @@ Returns information about a resource policy.
 ```http
 GET /resource-policy/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {}
 ```
@@ -2180,8 +2173,8 @@ Gets information about the specified route analysis.
 ```http
 GET /global-networks/example/route-analyses/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2189,7 +2182,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2208,8 +2201,8 @@ Returns information about a site-to-site VPN attachment.
 ```http
 GET /site-to-site-vpn-attachments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201451Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2217,11 +2210,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2234,8 +2227,8 @@ Gets information about one or more of your sites in a global network.
 ```http
 GET /global-networks/example/sites HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2243,7 +2236,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2262,8 +2255,8 @@ Gets information about one or more of your transit gateway Connect peer associat
 ```http
 GET /global-networks/example/transit-gateway-connect-peer-associations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2271,7 +2264,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2290,8 +2283,8 @@ Returns information about a transit gateway peer.
 ```http
 GET /transit-gateway-peerings/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2299,11 +2292,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 199
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'peeringId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^peering-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'peeringId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^peering-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2316,8 +2309,8 @@ Gets information about the transit gateway registrations in a specified global n
 ```http
 GET /global-networks/example/transit-gateway-registrations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2325,7 +2318,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2344,8 +2337,8 @@ Returns information about a transit gateway route table attachment.
 ```http
 GET /transit-gateway-route-table-attachments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2353,11 +2346,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2370,8 +2363,8 @@ Returns information about a VPC attachment.
 ```http
 GET /vpc-attachments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2379,11 +2372,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2396,8 +2389,8 @@ Lists the routing policy associations for attachments in a core network.
 ```http
 GET /routing-policy-label/core-network/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2405,11 +2398,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2422,15 +2415,15 @@ Returns a list of core network attachments.
 ```http
 GET /attachments HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 18
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "Attachments": []
@@ -2446,15 +2439,15 @@ Returns a list of core network Connect peers.
 ```http
 GET /connect-peers HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 19
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "ConnectPeers": []
@@ -2470,8 +2463,8 @@ Returns a list of core network policy versions.
 ```http
 GET /core-networks/example/core-network-policy-versions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2479,11 +2472,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2496,8 +2489,8 @@ Lists the prefix list associations for a core network.
 ```http
 GET /prefix-list/core-network/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2505,11 +2498,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2523,9 +2516,9 @@ Lists routing information for a core network, including routes and their attribu
 POST /core-networks/example/core-network-routing-information HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "SegmentName": "example",
@@ -2538,11 +2531,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2555,8 +2548,8 @@ Returns a list of owned and shared core networks.
 ```http
 GET /core-networks HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2564,7 +2557,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 117
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "NotImplemented",
@@ -2581,15 +2574,15 @@ Gets the status of the Service Linked Role (SLR) deployment for the accounts in 
 ```http
 GET /organizations/service-access HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {}
 ```
@@ -2603,15 +2596,15 @@ Lists the peerings for a core network.
 ```http
 GET /peerings HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "Peerings": []
@@ -2627,8 +2620,8 @@ Lists the tags for a specified resource.
 ```http
 GET /tags/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2636,7 +2629,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 118
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2656,9 +2649,9 @@ Applies a routing policy label to an attachment for traffic routing decisions.
 POST /routing-policy-label HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 136
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "CoreNetworkId": "example",
@@ -2673,11 +2666,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 342
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "2 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2691,9 +2684,9 @@ Creates a new, immutable version of a core network policy.
 POST /core-networks/example/core-network-policy HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "PolicyDocument": "example",
@@ -2706,11 +2699,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2724,9 +2717,9 @@ Creates or updates a resource policy.
 POST /resource-policy/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "PolicyDocument": "example"
@@ -2738,7 +2731,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 163
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
@@ -2763,9 +2756,9 @@ Registers a transit gateway in your global network.
 POST /global-networks/example/transit-gateway-registrations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 85
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "TransitGatewayArn": "arn:aws:networkmanager:us-east-1:000000000000:example/example"
@@ -2773,26 +2766,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 ```
 
 ```http
-HTTP/1.1 400 Bad Request
+HTTP/1.1 403 Forbidden
 content-type: application/json
-x-amzn-errortype: ValidationException
-content-length: 233
-date: Wed, 16 Dec 2026 09:58:15 GMT
+x-amzn-errortype: AccessDeniedException
+content-length: 284
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
-  "__type": "ValidationException",
-  "Message": "must name a transit gateway and the Region it is in",
-  "Reason": "FieldValidationFailed",
-  "Fields": [
-    {
-      "Name": "transitGatewayArn",
-      "Message": "must name a transit gateway and the Region it is in"
-    }
-  ]
+  "__type": "AccessDeniedException",
+  "Message": "User: arn:aws:iam::000000000000:user/emulator is not authorized to perform: networkmanager:RegisterTransitGateway on resource: arn:aws:networkmanager:us-east-1:000000000000:example/example with an explicit deny in a resource-based policy"
 }
 ```
 
-`400` `ValidationException`: the placeholder values failed the operation's input validation.
+`403` `AccessDeniedException`: the request was refused by authorization.
 
 ### RejectAttachment
 
@@ -2801,8 +2787,8 @@ Rejects a core network attachment request.
 ```http
 POST /attachments/example/reject HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2810,11 +2796,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2827,8 +2813,8 @@ Removes a routing policy label from an attachment.
 ```http
 DELETE /routing-policy-label/core-network/example/attachment/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2836,11 +2822,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 342
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "2 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "2 validation errors detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$; Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2853,8 +2839,8 @@ Restores a previous policy version as a new, immutable version of a core network
 ```http
 POST /core-networks/example/core-network-policy-versions/1/restore HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -2862,11 +2848,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -2880,9 +2866,9 @@ Enables the Network Manager service for an Amazon Web Services Organization.
 POST /organizations/service-access HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Action": "example"
@@ -2894,7 +2880,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 194
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
@@ -2919,9 +2905,9 @@ Starts analyzing the routing path between the specified source and destination.
 POST /global-networks/example/route-analyses HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Source": {},
@@ -2934,7 +2920,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 179
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
@@ -2959,9 +2945,9 @@ Tags a specified resource.
 POST /tags/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 13
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Tags": [
@@ -2975,7 +2961,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 172
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
@@ -2999,8 +2985,8 @@ Removes tags from a specified resource.
 ```http
 DELETE /tags/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3008,7 +2994,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 118
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3027,8 +3013,8 @@ Updates the information for an existing connection.
 ```http
 PATCH /global-networks/example/connections/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3036,7 +3022,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3055,8 +3041,8 @@ Updates the description of a core network.
 ```http
 PATCH /core-networks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095815Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3064,11 +3050,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 208
-date: Wed, 16 Dec 2026 09:58:15 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'coreNetworkId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^core-network-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -3081,8 +3067,8 @@ Updates the details for an existing device.
 ```http
 PATCH /global-networks/example/devices/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095816Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3090,7 +3076,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:16 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3109,8 +3095,8 @@ Updates the edge locations associated with an Amazon Web Services Direct Connect
 ```http
 PATCH /direct-connect-gateway-attachments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095816Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3118,11 +3104,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:16 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 
@@ -3135,8 +3121,8 @@ Updates an existing global network.
 ```http
 PATCH /global-networks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095816Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3144,7 +3130,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:16 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3163,8 +3149,8 @@ Updates the details for an existing link.
 ```http
 PATCH /global-networks/example/links/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095816Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3172,7 +3158,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:16 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3192,9 +3178,9 @@ Updates the resource metadata for the specified global network.
 PATCH /global-networks/example/network-resources/arn%3Aaws%3Anetworkmanager%3Aus-east-1%3A000000000000%3Aexample%2Fexample/metadata HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095816Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Metadata": {
@@ -3208,7 +3194,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:16 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3227,8 +3213,8 @@ Updates the information for an existing site.
 ```http
 PATCH /global-networks/example/sites/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095816Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3236,7 +3222,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:16 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -3255,8 +3241,8 @@ Updates a VPC attachment.
 ```http
 PATCH /vpc-attachments/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095816Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201452Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/networkmanager/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -3264,11 +3250,11 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 205
-date: Wed, 16 Dec 2026 09:58:16 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
+  "Message": "1 validation error detected: Value at 'attachmentId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^attachment-([0-9a-f]{8,17})$"
 }
 ```
 

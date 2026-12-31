@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `dynamodb`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `dynamodb`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListStreams`:
 
@@ -41,9 +41,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.CreateTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095659Z
+X-Amz-Date: 20261231T201410Z
 Content-Length: 279
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "docs-demo-orders",
@@ -72,10 +72,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: WDCENKOE9HVDGGD1GN60UCXLD9WXSOYHX3662U6O78APP5U8M3O8
-x-amz-crc32: 2258261949
+x-amzn-requestid: VDUWPEAA44KNOFBG6R8J1DUH7RNZGTCF7YHCR1DKX7YBYPURJNLF
+x-amz-crc32: 3769403543
 content-length: 1096
-date: Wed, 16 Dec 2026 09:56:59 GMT
+date: Thu, 31 Dec 2026 20:14:10 GMT
 
 {
   "TableDescription": {
@@ -93,7 +93,7 @@ date: Wed, 16 Dec 2026 09:56:59 GMT
       }
     ],
     "TableStatus": "CREATING",
-    "CreationDateTime": 1797415019.153,
+    "CreationDateTime": 1798748050.954,
     "ProvisionedThroughput": {
       "NumberOfDecreasesToday": 0,
       "ReadCapacityUnits": 0,
@@ -102,21 +102,21 @@ date: Wed, 16 Dec 2026 09:56:59 GMT
     "TableSizeBytes": 0,
     "ItemCount": 0,
     "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders",
-    "TableId": "00d2cb8b-935a-4668-8e97-057f89e770e1",
+    "TableId": "b0a09e35-daad-4636-8cc8-11c639a02770",
     "BillingModeSummary": {
       "BillingMode": "PAY_PER_REQUEST",
-      "LastUpdateToPayPerRequestDateTime": 1797415019.153
+      "LastUpdateToPayPerRequestDateTime": 1798748050.954
     },
     "TableThroughputModeSummary": {
       "TableThroughputMode": "PAY_PER_REQUEST",
-      "LastUpdateToPayPerRequestDateTime": 1797415019.153
+      "LastUpdateToPayPerRequestDateTime": 1798748050.954
     },
     "StreamSpecification": {
       "StreamEnabled": true,
       "StreamViewType": "NEW_AND_OLD_IMAGES"
     },
-    "LatestStreamLabel": "2026-12-16T09:56:59.153",
-    "LatestStreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-16T09:56:59.153",
+    "LatestStreamLabel": "2026-12-31T20:14:10.954",
+    "LatestStreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-31T20:14:10.954",
     "DeletionProtectionEnabled": false,
     "WarmThroughput": {
       "ReadUnitsPerSecond": 12000,
@@ -138,9 +138,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.PutItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "docs-demo-orders",
@@ -160,10 +160,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: EKZJJUTFWP6IM44U18UE8RZTFM5WMIXULYG0RRSN5KPRJJ5J5FLN
+x-amzn-requestid: IV4WW0H073H7S4BOWD8ALQS61FN9LJ8UDPBPAIFOZTUB060G9LG0
 x-amz-crc32: 2745614147
 content-length: 2
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {}
 ```
@@ -179,9 +179,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 186
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "docs-demo-orders",
@@ -207,10 +207,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 38GFCNXJ3N9CE4HO3U9GYDP477WYMUVB5J3ESI43DCY23SWM3C0Q
+x-amzn-requestid: Q3KVV59KVL9D5TOEXDADSWDPRHB1N2BIIY2SVTSIBBU2F1N21WDX
 x-amz-crc32: 2745614147
 content-length: 2
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {}
 ```
@@ -226,9 +226,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDBStreams_20120810.ListStreams
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "docs-demo-orders"
@@ -241,14 +241,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 194
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {
   "Streams": [
     {
-      "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-16T09:56:59.153",
+      "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-31T20:14:10.954",
       "TableName": "docs-demo-orders",
-      "StreamLabel": "2026-12-16T09:56:59.153"
+      "StreamLabel": "2026-12-31T20:14:10.954"
     }
   ]
 }
@@ -265,12 +265,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDBStreams_20120810.DescribeStream
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 109
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-16T09:56:59.153"
+  "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-31T20:14:10.954"
 }
 ```
 
@@ -280,15 +280,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 501
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {
   "StreamDescription": {
-    "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-16T09:56:59.153",
-    "StreamLabel": "2026-12-16T09:56:59.153",
+    "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-31T20:14:10.954",
+    "StreamLabel": "2026-12-31T20:14:10.954",
     "StreamStatus": "ENABLED",
     "StreamViewType": "NEW_AND_OLD_IMAGES",
-    "CreationRequestDateTime": 1797415019.153,
+    "CreationRequestDateTime": 1798748050.954,
     "TableName": "docs-demo-orders",
     "KeySchema": [
       {
@@ -298,7 +298,7 @@ date: Wed, 16 Dec 2026 09:57:01 GMT
     ],
     "Shards": [
       {
-        "ShardId": "shardId-00000001797415019153-cfe551dd",
+        "ShardId": "shardId-00000001798748050954-472f6258",
         "SequenceNumberRange": {
           "StartingSequenceNumber": "100000000001000000000"
         }
@@ -319,13 +319,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDBStreams_20120810.GetShardIterator
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 194
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-16T09:56:59.153",
-  "ShardId": "shardId-00000001797415019153-cfe551dd",
+  "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-31T20:14:10.954",
+  "ShardId": "shardId-00000001798748050954-472f6258",
   "ShardIteratorType": "TRIM_HORIZON"
 }
 ```
@@ -336,10 +336,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 1064
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {
-  "ShardIterator": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-16T09:56:59.153|1|AAAAAAAAAAHAArzpW305C0eW4g3Krsr5kq3GSbsJj5o328OwL9ERK6qUcFRL/OZt6OnMkiofZkcvtWmUZ3GIt5T/22w9ksgITmEyB9+0EPcXgYc7ig1bBIwixMwC9r4MecJzp9JLAi5tJ5e+Tq6atNcKKsdyMm/U07eRll/sg+zO5JFzHkynYnIQE1JUNVsuwYsdMQbSAR+uA78lPJk+/OWvcU2QBBWY5NMlAFKWgcito/O60t7SC+iu+pmdINYRnPmK62SHoJATSi09vxevKDE7tyD9eUCO3TXU+MAYi8Bf7st0rRnNq0r7L44PiFJyxm9144zzmH+qwN1EVdFzomFJqbecuKkmVVs84LAzdI4oYxmj1o1LNVnQfEe5mWlfQnNTtn+9aVzUuFlPRsAXFoiDWTap+KhmGrx2UZgvMUkerLcVRskkt6/aA9cFA0hCOGCYlm1ZxmVLECJQaXv8PbP8dxmLA5v/7u1ugrzzO4F8K9yin13LTe6Ip73huhac7MwlDrfg+1CQK9FPGlB5J7n7479mWHbckjoEz0mAtgRmi3I4mgW6rCLgtHXtM04iRUv6ycJiksoBlrKKFk2byemYjX+nRGfhaBfo8WW8wnCLMKcPbOhagFPysHD4FkHHDnJl4lx6zQ/eq2MTgaPLxrmLmzO6r0/MiQb/15ifNYw0RaKP/xgGtF3/4t722utMhYK3YvzsQjLcwSExxhfVHYvibScCtXpAHA80KAp5HZSGh4PsUerNIFnev8ojqo8Xq8AbhnKcrGfBEkP11THg4YURV+X+4Mro+Anhr/ZLOciMmRvNJ4gK+ohOs1lIwwdV1KC86M8W3pQz4Lv/tMaPyjWtCwsW4obc7/ZdcWwI3qAOenBC3gEiurz7JTbZS7cMGJnO8+C539leDMkOgVQXoKpefqDn08w4KL2BqBe90yRf6C5A+U1M"
+  "ShardIterator": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-31T20:14:10.954|1|AAAAAAAAAAHAAry54z8zILVvpP/YN51uxGGAO4xnrohooEJHyofNydvDSV3EWPfEcbcw4o31u/4gUJa6CzyQ9FTo8YcRqVM/XWN/kpFewdn4cJwkWRtDWdPpst2NT6D+xlfANvCzoiqzw0mynBgpn9U8IAMQVldJkvxAnnevk5hkP2W/Tb2ye46I0S267p1thNEsSHK67MEv3APsknwJ5dABJPIv35N+UamHXIeTKnrOM0swAPT8kOy/uYavL4/p3cy0+4ndZcMJ9J5j8v9A5bL9gUzWCsnqN0ENPKPiUT/DgTY2zQJgxhn8P+uMCD3ODm/z+ob/i/Vetvmif+lDo3zZ8zlQhIDHzJ4jM/8ZmMxKTjIvLRlVzkraYHIIcP026y/h0Qww/WjrI1ElVfET+NWtOQ8SqN80Shu3BilObFzdi8KEYyz5eKddxEEheMVYS1hsGviutoZEi+sV5gudKMmyox8XDH9/iOAjRtZZIQ+i6ZkAViSpRNBSiOQ37KGkIzu/roatDOuaZ4YhAkb7asAur5afIPGAZsepnY8QC7siClMowbDJJuxVcHF7ixe/hyXe+HLUc+avUQ/DKCVk08mEPcaSYHl4Bcm9EEC7wkb98SH0efsAR2gkRHTQ8U2n0mR9Q7nuxkaYC5MWDiNtKJSWlATZ8MGZas+rx7MNmicehebLTyNdZBVCt5l2nydEUdHG/diQKi0dzniWy8aIN2PxlMc1tsHfMaHZpwBbnGedhuyGBFqLO9raoFCgH9WtFEnD3Ry5nT2+egcHNlgxpBwv2K1J0Du59bnG/PVsX3tr16g9067r3+YRV2YRj/PIRioLqjWc0QYz4nlP/nlhRRUf9l5zIrT0cn+PUqXxFEry8MLDKxJhOq+knEbyisxQRaQEW7rJN9kH9l53hC904gFQ9p8WcqN7QWsg3yCac/AjOH4UTbSe"
 }
 ```
 
@@ -354,12 +354,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDBStreams_20120810.GetRecords
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 1064
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "ShardIterator": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-16T09:56:59.153|1|AAAAAAAAAAHAArzpW305C0eW4g3Krsr5kq3GSbsJj5o328OwL9ERK6qUcFRL/OZt6OnMkiofZkcvtWmUZ3GIt5T/22w9ksgITmEyB9+0EPcXgYc7ig1bBIwixMwC9r4MecJzp9JLAi5tJ5e+Tq6atNcKKsdyMm/U07eRll/sg+zO5JFzHkynYnIQE1JUNVsuwYsdMQbSAR+uA78lPJk+/OWvcU2QBBWY5NMlAFKWgcito/O60t7SC+iu+pmdINYRnPmK62SHoJATSi09vxevKDE7tyD9eUCO3TXU+MAYi8Bf7st0rRnNq0r7L44PiFJyxm9144zzmH+qwN1EVdFzomFJqbecuKkmVVs84LAzdI4oYxmj1o1LNVnQfEe5mWlfQnNTtn+9aVzUuFlPRsAXFoiDWTap+KhmGrx2UZgvMUkerLcVRskkt6/aA9cFA0hCOGCYlm1ZxmVLECJQaXv8PbP8dxmLA5v/7u1ugrzzO4F8K9yin13LTe6Ip73huhac7MwlDrfg+1CQK9FPGlB5J7n7479mWHbckjoEz0mAtgRmi3I4mgW6rCLgtHXtM04iRUv6ycJiksoBlrKKFk2byemYjX+nRGfhaBfo8WW8wnCLMKcPbOhagFPysHD4FkHHDnJl4lx6zQ/eq2MTgaPLxrmLmzO6r0/MiQb/15ifNYw0RaKP/xgGtF3/4t722utMhYK3YvzsQjLcwSExxhfVHYvibScCtXpAHA80KAp5HZSGh4PsUerNIFnev8ojqo8Xq8AbhnKcrGfBEkP11THg4YURV+X+4Mro+Anhr/ZLOciMmRvNJ4gK+ohOs1lIwwdV1KC86M8W3pQz4Lv/tMaPyjWtCwsW4obc7/ZdcWwI3qAOenBC3gEiurz7JTbZS7cMGJnO8+C539leDMkOgVQXoKpefqDn08w4KL2BqBe90yRf6C5A+U1M"
+  "ShardIterator": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-31T20:14:10.954|1|AAAAAAAAAAHAAry54z8zILVvpP/YN51uxGGAO4xnrohooEJHyofNydvDSV3EWPfEcbcw4o31u/4gUJa6CzyQ9FTo8YcRqVM/XWN/kpFewdn4cJwkWRtDWdPpst2NT6D+xlfANvCzoiqzw0mynBgpn9U8IAMQVldJkvxAnnevk5hkP2W/Tb2ye46I0S267p1thNEsSHK67MEv3APsknwJ5dABJPIv35N+UamHXIeTKnrOM0swAPT8kOy/uYavL4/p3cy0+4ndZcMJ9J5j8v9A5bL9gUzWCsnqN0ENPKPiUT/DgTY2zQJgxhn8P+uMCD3ODm/z+ob/i/Vetvmif+lDo3zZ8zlQhIDHzJ4jM/8ZmMxKTjIvLRlVzkraYHIIcP026y/h0Qww/WjrI1ElVfET+NWtOQ8SqN80Shu3BilObFzdi8KEYyz5eKddxEEheMVYS1hsGviutoZEi+sV5gudKMmyox8XDH9/iOAjRtZZIQ+i6ZkAViSpRNBSiOQ37KGkIzu/roatDOuaZ4YhAkb7asAur5afIPGAZsepnY8QC7siClMowbDJJuxVcHF7ixe/hyXe+HLUc+avUQ/DKCVk08mEPcaSYHl4Bcm9EEC7wkb98SH0efsAR2gkRHTQ8U2n0mR9Q7nuxkaYC5MWDiNtKJSWlATZ8MGZas+rx7MNmicehebLTyNdZBVCt5l2nydEUdHG/diQKi0dzniWy8aIN2PxlMc1tsHfMaHZpwBbnGedhuyGBFqLO9raoFCgH9WtFEnD3Ry5nT2+egcHNlgxpBwv2K1J0Du59bnG/PVsX3tr16g9067r3+YRV2YRj/PIRioLqjWc0QYz4nlP/nlhRRUf9l5zIrT0cn+PUqXxFEry8MLDKxJhOq+knEbyisxQRaQEW7rJN9kH9l53hC904gFQ9p8WcqN7QWsg3yCac/AjOH4UTbSe"
 }
 ```
 
@@ -369,29 +369,29 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 1891
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {
   "Records": [
     {
-      "eventID": "a344f588deed826c817b885447196adc",
+      "eventID": "fbf673e8c24fac9b54f798f494eea988",
       "eventName": "INSERT",
       "eventVersion": "1.1",
       "eventSource": "aws:dynamodb",
       "awsRegion": "us-east-1",
       "dynamodb": {
-        "ApproximateCreationDateTime": 1797415021,
+        "ApproximateCreationDateTime": 1798748053,
         "Keys": {
           "orderId": {
             "S": "o-1"
           }
         },
         "NewImage": {
-          "status": {
-            "S": "NEW"
-          },
           "orderId": {
             "S": "o-1"
+          },
+          "status": {
+            "S": "NEW"
           }
         },
         "SequenceNumber": "100000000001000000001",
@@ -400,24 +400,24 @@ date: Wed, 16 Dec 2026 09:57:01 GMT
       }
     },
     {
-      "eventID": "fb94da6c912960ad6cd777ff2a0e0f38",
+      "eventID": "eea85d6be4f9bfdd0edb3a9baa899ddf",
       "eventName": "MODIFY",
       "eventVersion": "1.1",
       "eventSource": "aws:dynamodb",
       "awsRegion": "us-east-1",
       "dynamodb": {
-        "ApproximateCreationDateTime": 1797415021,
+        "ApproximateCreationDateTime": 1798748053,
         "Keys": {
           "orderId": {
             "S": "o-1"
           }
         },
         "NewImage": {
-          "status": {
-            "S": "PAID"
-          },
           "orderId": {
             "S": "o-1"
+          },
+          "status": {
+            "S": "PAID"
           }
         },
         "OldImage": {
@@ -443,9 +443,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DeleteTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "docs-demo-orders"
@@ -457,10 +457,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: FH0IK9AK6S3VBRK77HDA2UT2IJYTJOR560212Z4GPRE1AH34SDQB
-x-amz-crc32: 3007542250
+x-amzn-requestid: 1MOPBQAS6FDS1OLZYEXJJ4RECLKQG9U5N530RPT1SCR4NAJPMJLO
+x-amz-crc32: 3581258944
 content-length: 1096
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {
   "TableDescription": {
@@ -478,7 +478,7 @@ date: Wed, 16 Dec 2026 09:57:01 GMT
       }
     ],
     "TableStatus": "DELETING",
-    "CreationDateTime": 1797415019.153,
+    "CreationDateTime": 1798748050.954,
     "ProvisionedThroughput": {
       "NumberOfDecreasesToday": 0,
       "ReadCapacityUnits": 0,
@@ -487,21 +487,21 @@ date: Wed, 16 Dec 2026 09:57:01 GMT
     "TableSizeBytes": 0,
     "ItemCount": 0,
     "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders",
-    "TableId": "00d2cb8b-935a-4668-8e97-057f89e770e1",
+    "TableId": "b0a09e35-daad-4636-8cc8-11c639a02770",
     "BillingModeSummary": {
       "BillingMode": "PAY_PER_REQUEST",
-      "LastUpdateToPayPerRequestDateTime": 1797415019.153
+      "LastUpdateToPayPerRequestDateTime": 1798748050.954
     },
     "TableThroughputModeSummary": {
       "TableThroughputMode": "PAY_PER_REQUEST",
-      "LastUpdateToPayPerRequestDateTime": 1797415019.153
+      "LastUpdateToPayPerRequestDateTime": 1798748050.954
     },
     "StreamSpecification": {
       "StreamEnabled": true,
       "StreamViewType": "NEW_AND_OLD_IMAGES"
     },
-    "LatestStreamLabel": "2026-12-16T09:56:59.153",
-    "LatestStreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-16T09:56:59.153",
+    "LatestStreamLabel": "2026-12-31T20:14:10.954",
+    "LatestStreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-31T20:14:10.954",
     "DeletionProtectionEnabled": false,
     "WarmThroughput": {
       "ReadUnitsPerSecond": 12000,
@@ -527,9 +527,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDBStreams_20120810.DescribeStream
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example"
@@ -540,7 +540,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 62
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {
   "__type": "ValidationException",
@@ -559,9 +559,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDBStreams_20120810.GetRecords
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 27
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ShardIterator": "example"
@@ -572,7 +572,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 66
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {
   "__type": "ValidationException",
@@ -591,9 +591,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDBStreams_20120810.GetShardIterator
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 147
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example",
@@ -606,7 +606,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 62
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {
   "__type": "ValidationException",
@@ -625,9 +625,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDBStreams_20120810.ListStreams
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -636,14 +636,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 194
-date: Wed, 16 Dec 2026 09:57:01 GMT
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {
   "Streams": [
     {
-      "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-16T09:56:59.153",
+      "StreamArn": "arn:aws:dynamodb:us-east-1:000000000000:table/docs-demo-orders/stream/2026-12-31T20:14:10.954",
       "TableName": "docs-demo-orders",
-      "StreamLabel": "2026-12-16T09:56:59.153"
+      "StreamLabel": "2026-12-31T20:14:10.954"
     }
   ]
 }

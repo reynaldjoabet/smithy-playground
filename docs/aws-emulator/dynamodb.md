@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `dynamodb`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `dynamodb`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListTables`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.CreateTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 286
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AttributeDefinitions": [
@@ -77,10 +77,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: IRR59KKGYH6RXSX6QMMFA6R2GCG7UXINL5Y2NOX225MI31AU218Y
-x-amz-crc32: 890152433
-content-length: 930
-date: Wed, 16 Dec 2026 09:57:01 GMT
+x-amzn-requestid: VSFLQL1DQPIM87VR74N8Q65Z14NEZQP5YINIZKMK3IR9F0UAQNWP
+x-amz-crc32: 339720724
+content-length: 933
+date: Thu, 31 Dec 2026 20:14:13 GMT
 
 {
   "TableDescription": {
@@ -106,7 +106,7 @@ date: Wed, 16 Dec 2026 09:57:01 GMT
       }
     ],
     "TableStatus": "CREATING",
-    "CreationDateTime": 1797415021.43,
+    "CreationDateTime": 1798748053.202,
     "ProvisionedThroughput": {
       "NumberOfDecreasesToday": 0,
       "ReadCapacityUnits": 0,
@@ -115,14 +115,14 @@ date: Wed, 16 Dec 2026 09:57:01 GMT
     "TableSizeBytes": 0,
     "ItemCount": 0,
     "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/Orders",
-    "TableId": "a72d2e47-0fde-411d-93c0-81663bf4bc7f",
+    "TableId": "f99697a5-fc06-4df0-ae09-382689c03e3a",
     "BillingModeSummary": {
       "BillingMode": "PAY_PER_REQUEST",
-      "LastUpdateToPayPerRequestDateTime": 1797415021.43
+      "LastUpdateToPayPerRequestDateTime": 1798748053.202
     },
     "TableThroughputModeSummary": {
       "TableThroughputMode": "PAY_PER_REQUEST",
-      "LastUpdateToPayPerRequestDateTime": 1797415021.43
+      "LastUpdateToPayPerRequestDateTime": 1798748053.202
     },
     "DeletionProtectionEnabled": false,
     "WarmThroughput": {
@@ -145,9 +145,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095701Z
+X-Amz-Date: 20261231T201413Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "Orders"
@@ -159,10 +159,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: OAVJP9HN5V6NVMKF39ZQY6MHWMHG1IDLE6HNHTPYQI8U1LLF9R2E
-x-amz-crc32: 1447058726
-content-length: 917
-date: Wed, 16 Dec 2026 09:57:03 GMT
+x-amzn-requestid: NV8C4H32F2B1RKCH1S56ZR61MF7IK8686OG9Y05B1T4ITY0SIR91
+x-amz-crc32: 3522731744
+content-length: 920
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "Table": {
@@ -188,7 +188,7 @@ date: Wed, 16 Dec 2026 09:57:03 GMT
       }
     ],
     "TableStatus": "ACTIVE",
-    "CreationDateTime": 1797415021.43,
+    "CreationDateTime": 1798748053.202,
     "ProvisionedThroughput": {
       "NumberOfDecreasesToday": 0,
       "ReadCapacityUnits": 0,
@@ -197,14 +197,14 @@ date: Wed, 16 Dec 2026 09:57:03 GMT
     "TableSizeBytes": 0,
     "ItemCount": 0,
     "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/Orders",
-    "TableId": "a72d2e47-0fde-411d-93c0-81663bf4bc7f",
+    "TableId": "f99697a5-fc06-4df0-ae09-382689c03e3a",
     "BillingModeSummary": {
       "BillingMode": "PAY_PER_REQUEST",
-      "LastUpdateToPayPerRequestDateTime": 1797415021.43
+      "LastUpdateToPayPerRequestDateTime": 1798748053.202
     },
     "TableThroughputModeSummary": {
       "TableThroughputMode": "PAY_PER_REQUEST",
-      "LastUpdateToPayPerRequestDateTime": 1797415021.43
+      "LastUpdateToPayPerRequestDateTime": 1798748053.202
     },
     "DeletionProtectionEnabled": false,
     "WarmThroughput": {
@@ -227,9 +227,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.PutItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 121
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "Orders",
@@ -255,10 +255,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: AU3YVKY3HUMYBS7GTWVEL0EGZ2RJ7JPQST4WB6XREGBWEV6QCZFQ
+x-amzn-requestid: HIY05YNZT8KQHQAPITXCQD754KF41SWI7ZA96234BOVWQB28SX5Q
 x-amz-crc32: 2745614147
 content-length: 2
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {}
 ```
@@ -274,9 +274,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.GetItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "Orders",
@@ -297,24 +297,24 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 504GKBSL21EIX1WQ9WD8ALCRPW4RW3FBRK26AF6134JOEMCFDA1W
-x-amz-crc32: 2739397207
+x-amzn-requestid: ON465Q8SHFMLU0UQNQTUBS7AGQOJ68Z93SGEKQT7SL8EL3TBTA96
+x-amz-crc32: 80314722
 content-length: 99
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "Item": {
+    "OrderId": {
+      "S": "o-1"
+    },
     "Status": {
       "S": "NEW"
-    },
-    "Total": {
-      "N": "42.5"
     },
     "CustomerId": {
       "S": "c-1"
     },
-    "OrderId": {
-      "S": "o-1"
+    "Total": {
+      "N": "42.5"
     }
   }
 }
@@ -331,9 +331,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 229
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "Orders",
@@ -363,24 +363,24 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: SLUW2RNE7Z0PZ4EQQVHZZCSX8O4T833G4K3FJECCNRZY26A5PJBR
-x-amz-crc32: 1571112686
+x-amzn-requestid: L3LHCGLYNP6AIADNH5Z0XHFKCD1M49X38OSEMS6WE1V44706K1UM
+x-amz-crc32: 2958391383
 content-length: 109
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "Attributes": {
+    "OrderId": {
+      "S": "o-1"
+    },
     "Status": {
       "S": "SHIPPED"
-    },
-    "Total": {
-      "N": "42.5"
     },
     "CustomerId": {
       "S": "c-1"
     },
-    "OrderId": {
-      "S": "o-1"
+    "Total": {
+      "N": "42.5"
     }
   }
 }
@@ -397,9 +397,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.Query
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 112
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "Orders",
@@ -417,25 +417,25 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: PEGQZ73LKIKAP84E85Q9X91V845KIGYANALSLEDRC7F4IDQKKE1X
-x-amz-crc32: 784150954
+x-amzn-requestid: 4RM3E7M4US8TZBZD24QUG6DIP59Z674HYYQOYKF5CUBCAQMF50HQ
+x-amz-crc32: 779306788
 content-length: 133
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "Items": [
     {
+      "OrderId": {
+        "S": "o-1"
+      },
       "Status": {
         "S": "SHIPPED"
-      },
-      "Total": {
-        "N": "42.5"
       },
       "CustomerId": {
         "S": "c-1"
       },
-      "OrderId": {
-        "S": "o-1"
+      "Total": {
+        "N": "42.5"
       }
     }
   ],
@@ -455,9 +455,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.PutItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 132
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "Orders",
@@ -478,10 +478,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: LH2VC9YLOPCJB37BAHD4J0KIP26TIU833LUBD6LZNAT5JYH6V80E
+x-amzn-requestid: Y6HYFPMI9KYOQWMTYX5RHCHT632UT5A2O2ZLNRMPVIRIJHTP4KJ4
 x-amz-crc32: 396270901
 content-length: 120
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ConditionalCheckFailedException",
@@ -500,9 +500,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DeleteTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "Orders"
@@ -514,10 +514,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: JNMM1TCJ9XDTJOIFISGN3X27ISFJ0A1DODAM7810KPUMWYKQJVNY
-x-amz-crc32: 2729059071
-content-length: 930
-date: Wed, 16 Dec 2026 09:57:03 GMT
+x-amzn-requestid: KU9ZT2Z07X1SAS41822S5AQWONQ9ON17HNOPBVDYUZHFE9N1LKHV
+x-amz-crc32: 3151560436
+content-length: 933
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "TableDescription": {
@@ -543,7 +543,7 @@ date: Wed, 16 Dec 2026 09:57:03 GMT
       }
     ],
     "TableStatus": "DELETING",
-    "CreationDateTime": 1797415021.43,
+    "CreationDateTime": 1798748053.202,
     "ProvisionedThroughput": {
       "NumberOfDecreasesToday": 0,
       "ReadCapacityUnits": 0,
@@ -552,14 +552,14 @@ date: Wed, 16 Dec 2026 09:57:03 GMT
     "TableSizeBytes": 0,
     "ItemCount": 0,
     "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/Orders",
-    "TableId": "a72d2e47-0fde-411d-93c0-81663bf4bc7f",
+    "TableId": "f99697a5-fc06-4df0-ae09-382689c03e3a",
     "BillingModeSummary": {
       "BillingMode": "PAY_PER_REQUEST",
-      "LastUpdateToPayPerRequestDateTime": 1797415021.43
+      "LastUpdateToPayPerRequestDateTime": 1798748053.202
     },
     "TableThroughputModeSummary": {
       "TableThroughputMode": "PAY_PER_REQUEST",
-      "LastUpdateToPayPerRequestDateTime": 1797415021.43
+      "LastUpdateToPayPerRequestDateTime": 1798748053.202
     },
     "DeletionProtectionEnabled": false,
     "WarmThroughput": {
@@ -586,9 +586,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.BatchExecuteStatement
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Statements": [
@@ -602,10 +602,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: CXY88VTIA427HNG9M1HTU9CBIVKS2U1GTTZ7VIAYC3UGCCXMRK53
+x-amzn-requestid: P6RB9046E0ID2EEO65F4VF5Z0PIOSAQ77MOVVCYOCB2M5NR32EKZ
 x-amz-crc32: 2050133913
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "Responses": [
@@ -630,9 +630,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.BatchGetItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RequestItems": {
@@ -652,10 +652,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: QHEXATAR571B3P5HT31VXF52KLTKT5SWWIRRM9XMNF5OZLO7HFIB
+x-amzn-requestid: RJE0ZS8YLGNCQJ231SRCLSC14SA2SU9JOFHS2WZ8N4L684NGXQXP
 x-amz-crc32: 3737639027
 content-length: 112
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -674,9 +674,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.BatchWriteItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RequestItems": {
@@ -690,10 +690,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: F3JIHLHN3VN6TTRGQ9CEG3XC49ZYH2ZZYPDBI5ZWZO8MXCW811NP
+x-amzn-requestid: XEE4RGSA3EGXK37C1ECKNT5R3CLIUB4RVR8PKDPG855CIAQ1HFFJ
 x-amz-crc32: 3101795386
 content-length: 179
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -712,9 +712,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.CreateBackup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -725,10 +725,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: ZRQMZ1ZGY0OLMVG8044DUEO9SGOXBZJDT6P744LWC5I6DKFH3BP3
+x-amzn-requestid: UBMJ6EMR7H5UYXFGE432QGLEDWIQLYGMIBGD3U5Y2NC6OUSTKJKR
 x-amz-crc32: 79288739
 content-length: 105
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#TableNotFoundException",
@@ -747,9 +747,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.CreateGlobalTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "GlobalTableName": "example",
@@ -762,10 +762,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 1SFOAMWS0ZXUW9CT9I291Y7XFJP6J84C05XV258XZN4E5Q5CMVYI
+x-amzn-requestid: NXS0Q2G9CGCDL1FSDSG3ZCVJ6YBI9FFA4RHRXOT0NUGZYO5NY0MA
 x-amz-crc32: 3046658788
 content-length: 275
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -784,9 +784,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.CreateTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -796,10 +796,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: MO27N5JBWS77JA2X2J5QE9RXDSWVG4V28J69D1N1KLN736S0PZ2W
+x-amzn-requestid: D4USP7M2FMMIBJWHA2TRJW00DFZHSVSTC3PJHSSQEBVQCWNOH87L
 x-amz-crc32: 4251507980
 content-length: 209
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -818,9 +818,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DeleteBackup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "BackupArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example"
@@ -830,10 +830,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: LPMTDWQVU1GM7ZRFSFKTH2CZT3ZZZCN74R4VY3IU7VXKX6QE8C7T
+x-amzn-requestid: NZK1IT0I328XMU00HB9GBKKE2LV8F1C4FO8IJG45VKR93OGDJR3P
 x-amz-crc32: 2621702438
 content-length: 89
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -852,9 +852,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DeleteItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -869,10 +869,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: VF2IQSJNXIIVX77HMINWYB716CFTLFBVDIRKBSISFV0STJ4IQRW3
+x-amzn-requestid: DPD4ZF23CT28L0OQNGZ2JZL3MQSSW5S13DAO9WOSQYGWRC1QWHB7
 x-amz-crc32: 3737639027
 content-length: 112
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -891,9 +891,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DeleteResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example"
@@ -903,10 +903,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: M5FXU1WKL89GYILP2WSFYTVLLNQVKDZ745K7WQNP3VRZTPP7MV3G
+x-amzn-requestid: GK3UALAYLQDUH6ZEJPHO1AQP8PUPXK5ME9SDVK2YNHCM47AHGK5G
 x-amz-crc32: 1287011363
 content-length: 214
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -925,9 +925,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DeleteTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -937,10 +937,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: DGZKUMH5YO7UWYNP25TOFSBAE3K7G894W62LWK0P7ESQLMNZ8KLK
+x-amzn-requestid: IJ03CGK7HDJKWFAP16BM0EKPTOZ6FRTNMUBYOX0XIY4R0MPNX159
 x-amz-crc32: 203954860
 content-length: 138
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -959,9 +959,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeBackup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "BackupArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example"
@@ -971,10 +971,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: ZR26IORLWTR7Y0FPY2J0X4IGO47P99B28ALATXDMGH9A6GRM26AS
+x-amzn-requestid: 9H8AIIV96FDNQXU81Z2KC1CBL99ABV6NU3INFQMWA50MHVOSOTNZ
 x-amz-crc32: 2621702438
 content-length: 89
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -993,9 +993,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeContinuousBackups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -1005,10 +1005,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: GSEZJTDYJ1D2P9BTEC53PQJRPH0TXVIVS9Y9WUUWFH7R0L906TBA
+x-amzn-requestid: DE36P56JP31L9EPLPEVR51XREHSIV80BBBKLRLGU3OL0UHO5Z9OG
 x-amz-crc32: 79288739
 content-length: 105
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#TableNotFoundException",
@@ -1027,9 +1027,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeContributorInsights
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -1039,10 +1039,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: JCZSKLE2JJS6PQ54V28BBWHBR8Z1RI82WZHU1GP89YLSKBPWHR4T
+x-amzn-requestid: VL2QF48EW00RR5SIY2NCG43SSLTN40Y13023ULGA9HX45XUZ1PRX
 x-amz-crc32: 203954860
 content-length: 138
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -1061,9 +1061,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeEndpoints
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1071,10 +1071,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: VQD17B87DHQZYM69NZ0MOQAXQP2KRH44OWLPLI8RXHL9BIHRSX98
+x-amzn-requestid: CSC6WOK5A49I53401CSBSPNO47KYACV4I5KUZGHIXBKIHWRYQUAL
 x-amz-crc32: 338333978
 content-length: 72
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "Endpoints": [
@@ -1097,9 +1097,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeExport
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ExportArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example"
@@ -1109,10 +1109,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 7T5CUVT9MLZGLGWZKPVZAO5CLHCG66WYLNJ801IIGLZHN0OTMBOT
+x-amzn-requestid: EDOMY4O4Z0X6J567E858AS39APW9042CU0IYSIAYG8A4HXJ0U9V3
 x-amz-crc32: 1385714698
 content-length: 89
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1131,9 +1131,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeGlobalTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "GlobalTableName": "example"
@@ -1143,10 +1143,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: U77AO85AETRTKE34TG30YAAORAC052TD0HCS0KV5374DN2D1ACL6
+x-amzn-requestid: V29QEU3TG7ZQSXZYTYSAZNV7L9VODHY9P15WUDBAJYW976BKP90U
 x-amz-crc32: 1707832236
 content-length: 160
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#GlobalTableNotFoundException",
@@ -1165,9 +1165,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeGlobalTableSettings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "GlobalTableName": "example"
@@ -1177,10 +1177,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: O77YLNE8L6VA8KRXGW90E3UFJZEVA0FDTANQ0GTYI0YZQAMSRO0Z
+x-amzn-requestid: NHRIGQMOPEDFZREN6EYQYDQEMQGVE3JFVXRC0CXD49B6FL7P17U7
 x-amz-crc32: 2610105866
 content-length: 136
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#GlobalTableNotFoundException",
@@ -1199,9 +1199,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeImport
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ImportArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example"
@@ -1211,10 +1211,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: M76U65ZFL0BXXL42EJOY24O3QOCFWSR4F5PZRML1N1Y872SV4072
+x-amzn-requestid: R0YWHPIGWPRLYMDGGDKD4JHLU73PGZIWQST9QR1DPI2H7YT9BGET
 x-amz-crc32: 2285072642
 content-length: 89
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1233,9 +1233,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeKinesisStreamingDestination
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -1245,10 +1245,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: SH560APA2CFI59WECBYQ9S4V1RSC5098GE5C3H94HBZGH98CSWBU
+x-amzn-requestid: 6468HM7TNX4QR5FKJBXYSODBLLD9ADX7TOEXJ4367UOK3DY9C4S3
 x-amz-crc32: 203954860
 content-length: 138
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -1267,9 +1267,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeLimits
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1277,10 +1277,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 1QT63Z2KBP7D3NVGU80GI63WJJ4M9GYQO98H1QQNJEV4MFLSZXEH
+x-amzn-requestid: NO9ZZ3B4L3F5KQMNCSKCURD4ROA05NVY1APM07VV1WBMUAHWGIB5
 x-amz-crc32: 3062975651
 content-length: 143
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "AccountMaxReadCapacityUnits": 80000,
@@ -1301,9 +1301,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -1313,10 +1313,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: LEARG1OZDFQE9H5RNRJ1I3CKCVABE3NH5W2OUKXT4EBB5AMWQRTT
+x-amzn-requestid: HUGQTQBBG5JWTW3G73DT0FOIR7PIKOKT3B2ESGFGAKW9AQE4AEIA
 x-amz-crc32: 203954860
 content-length: 138
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -1335,9 +1335,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeTableReplicaAutoScaling
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -1347,10 +1347,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: CYNHFLYRXDOX9BF9XHLOWRO4055W3KQV6U1GXPWAFJQ8BVUV8RHJ
+x-amzn-requestid: XGA9XX5YJMYQAFNSNNGDW51O7J4J6YF3TEMW2E41H4N0EH8BQEW2
 x-amz-crc32: 312258189
 content-length: 133
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -1369,9 +1369,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DescribeTimeToLive
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -1381,10 +1381,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: P0RRDZBR3GV2Q5MR8IWR2R8HQEA621UPBKXTDU6F3HB0DW3SD7YZ
+x-amzn-requestid: 2PYCQVJ91INZVSMHEM0K73VXID1JX1IMHYQBK5LRZ9EHMT6Y83Q9
 x-amz-crc32: 203954860
 content-length: 138
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -1403,9 +1403,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.DisableKinesisStreamingDestination
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -1416,10 +1416,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: XMZ00DRV1B9FBSJIW32G092YHGE46B5RLFFM9225EQMFYNNMEKOH
+x-amzn-requestid: J0J65J2WCYVL48G1TQ7WP4OG6HUFLFNWYZS8KH308UMHBGU7SIF6
 x-amz-crc32: 203954860
 content-length: 138
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -1438,9 +1438,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.EnableKinesisStreamingDestination
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -1451,10 +1451,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: YTMMTQE53DOHHBI6VD8TV08JGRYINV77M4WDUXD80FLYKX953KY8
+x-amzn-requestid: 43809LR5BNLQK750ZH9OA10WB6AENJFCBBODJ09UJECE76KIKICC
 x-amz-crc32: 203954860
 content-length: 138
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -1473,9 +1473,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ExecuteStatement
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Statement": "example"
@@ -1485,10 +1485,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: HQNNGHL3332T2ENYERMAJOHT5UXT3RGMVLC5GHZ62BH931L6EHDL
+x-amzn-requestid: ZRDHKYTZDHFTJVGYL31AC40M1CZPPCZM55LFWXV2IJ8R1HOGZWRK
 x-amz-crc32: 4234718714
 content-length: 147
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1507,9 +1507,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ExecuteTransaction
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 108
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TransactStatements": [
@@ -1524,10 +1524,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 4E06YH3BUZK0K5RBSSWXRI3OZFB9BYHUIW3Q3UMJ5T424AEWY4PK
+x-amzn-requestid: WRA1FLMPFGJIY7CSLGB25UDKMWPLJEGUU6L9TO4S9F9U9LTA0BIA
 x-amz-crc32: 3727717423
 content-length: 191
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1546,9 +1546,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ExportTableToPointInTime
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 144
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example",
@@ -1560,10 +1560,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: BDG015PD84YVPWTSJJ6I85E962ALR10RHQHVHNRM53GHUKXAEOTQ
+x-amzn-requestid: AGGED97MQ3S1RE3XF7HJK3CGSX7PCKA70010OV02AS1D6AWYRXY4
 x-amz-crc32: 3710824205
 content-length: 106
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1582,9 +1582,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.GetItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -1599,10 +1599,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 3FXZKE7J2QG8ZX4RLTEC0T6BK3R3ETOEG760LA4GNTP9PALA8ZUZ
+x-amzn-requestid: 3Q8TRGO0ET2VDCD9FOOP9U051UE1HUZKZ5R3QSBM59HCDIWWTBRM
 x-amz-crc32: 3737639027
 content-length: 112
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -1621,9 +1621,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.GetResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example"
@@ -1633,10 +1633,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: AOI4T9A9WX7IOSJ3B0RJPOLYH0K9X38YIHOAK9LGVL5ULQOVH4H4
+x-amzn-requestid: Z27EX2B2U9SMRMFSAOKLOM8HBLCPK606I27AQN49WYA0VNVWJQ1J
 x-amz-crc32: 1287011363
 content-length: 214
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1655,9 +1655,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ImportTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 306
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClientToken": "091dc31e-9ae9-4182-9fbb-a9f9933d37bd",
@@ -1686,10 +1686,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: V4PK54WWM0Y2KSSSYX13YVWSAM8O58ZVJAZET40S9KL3FJVBY3WD
+x-amzn-requestid: DBFN8SCLOHS8OJHUS11RE15092BU2BHRD8R1XEYAGCC6SXL7QG7U
 x-amz-crc32: 4251507980
 content-length: 209
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1708,9 +1708,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ListBackups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1718,10 +1718,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 2T7S0RL28AE35ALDY1THYE9H4PWCW2Q52BP1POHSTHPHXK0F1I6X
+x-amzn-requestid: IYL3W8GTFZ4L6GSJOMK3E25TBVYXQWIQ1OZ785BZC809UKL6Z0EL
 x-amz-crc32: 1411314939
 content-length: 22
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "BackupSummaries": []
@@ -1741,9 +1741,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ListBulkOperations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1751,10 +1751,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: VVZ54HPALLZNG1P9X3ZP9CH3E3TVAZ18MD2YVOUJ2KB5K6HSUJRU
+x-amzn-requestid: XH3RAZRP0B4643KJSDN3HHFO1BT16MMALL4LDA0HSFGWZ4MHKKLT
 x-amz-crc32: 3356066316
 content-length: 32
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "BulkOperationsSummaryList": []
@@ -1772,9 +1772,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ListContributorInsights
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1782,10 +1782,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: QX7ZCDVUELOH3VF0VZGJUG70TM93PVVFLEOATF2SKPS2IU234BVT
+x-amzn-requestid: DRN9Q6TV66UH7GWZKOSENBL1J5BS4A4ET3EURCZD1GREXF4JCTZX
 x-amz-crc32: 2686160312
 content-length: 35
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "ContributorInsightsSummaries": []
@@ -1803,9 +1803,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ListExports
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1813,10 +1813,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: UYR4JWQP279U1X5A9AZWYDJ3YLYZ8AVWJ5EP7W9D9UK6N8ZYONJN
+x-amzn-requestid: 3ATFOO25OWC5CUWAC3I94T2MBM4OEPZJE9H3K25YRWWLI96A8WVO
 x-amz-crc32: 3102986012
 content-length: 22
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "ExportSummaries": []
@@ -1834,9 +1834,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ListGlobalTables
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1844,10 +1844,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: HGQRFFV2CG8J9ESF7KZ5D8FPFMP8NNC2HSRJ8SQY74WE2QSA2S3A
+x-amzn-requestid: WY6P2POH0Z5X5AC2FXXHXEK9C17L8LZSROBXLCXBNRI8I5HXWML4
 x-amz-crc32: 72925925
 content-length: 19
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "GlobalTables": []
@@ -1865,9 +1865,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ListImports
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1875,10 +1875,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: WDGFOD38DRS7LPRTW590762GKUELH2MDISZUEUMW9BIQ9HXNRIIG
+x-amzn-requestid: LAN9AS3BTRJIO5BS84TKFPAZ5V7X5TKIM1WAEDATVZRN73RZJGQS
 x-amz-crc32: 2490712219
 content-length: 24
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "ImportSummaryList": []
@@ -1896,9 +1896,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ListTables
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1906,10 +1906,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: IHRDYOXQSQ2GMH5LPH6R7ZCA6AAMR5L618UP5ENSFZK2N0Z2B9CR
+x-amzn-requestid: MQEARRM0LIJWMKLS19IMUFFHO1UG0GWQEGKSYCU05T9BPNOGQI5V
 x-amz-crc32: 1848568431
 content-length: 25
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "TableNames": [
@@ -1929,9 +1929,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.ListTagsOfResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example"
@@ -1941,10 +1941,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: KPEPLRNSKP4Q0QFAJI5K9VOPYMSW87RJLRWDZ9CQA0UOQ8JS1DCZ
+x-amzn-requestid: XHE0CYMGHVTLU1MQOXVN94SEIJS7F8I4ODC2S3C86T67K3Q2J1KS
 x-amz-crc32: 1287011363
 content-length: 214
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1963,9 +1963,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.PutItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -1980,10 +1980,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: GGKTMPI4JL8VXT1XZ1XMU7FOJUAMNTS0LUER5063Z03X4KLNTJLJ
+x-amzn-requestid: 15XE7GTENMZLWW68R63IZUJI1VVUWY04525Q4IKDYLH9QWR7QSV0
 x-amz-crc32: 3737639027
 content-length: 112
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -2002,9 +2002,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.PutResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 92
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example",
@@ -2015,10 +2015,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 0R1WSPYFKO97XHABURDVRE38D0E8ALRCG0O660H8WIISLKIFI6UQ
+x-amzn-requestid: N3VK8OWXTLA0ODRQH95C1V9BLOZJ4C0VAAVR1Q0PACDRRTNJ09NA
 x-amz-crc32: 1287011363
 content-length: 214
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2037,9 +2037,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.Query
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -2049,10 +2049,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 1WPV8OMF9XNW4UAFQA7KH7M6XAOXZOFWOK4W324O1TF12X1R2NE9
+x-amzn-requestid: 9U0KOST7ULREIH8X830QG4NGM82D1QKIWYXIBUQQJB1VK7K7VAT7
 x-amz-crc32: 2570445832
 content-length: 165
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2071,9 +2071,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.RestoreTableFromBackup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TargetTableName": "example",
@@ -2084,10 +2084,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: S9TKP9YJLNOP8Z1CVNFK2X290TUUTSUNZLHKJ8DLJYJ26DGWRYV4
+x-amzn-requestid: NGAF7MSX5EGEF3LZ0KHD2YQGEJHYDAV0G06THKZKG15QHO7CZVAQ
 x-amz-crc32: 2621702438
 content-length: 89
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2106,9 +2106,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.RestoreTableToPointInTime
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TargetTableName": "example"
@@ -2118,10 +2118,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: UG1ANWZLTBGMBOKXQHWKIF3AEZGZZYGJ5YWXGA5OF2O845S5TYU9
+x-amzn-requestid: VVW6TRSFLX7AUJ1EA92FLQC2MS8ZILAQMVDONMPV5NZVJCY5WAG3
 x-amz-crc32: 2258547525
 content-length: 172
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2140,9 +2140,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.Scan
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -2152,10 +2152,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 3QYUBCPF0G5FP6NPB09MIDU72M3L9W2H9YSXC8X1OHELC7QSPE13
+x-amzn-requestid: AMRMTACOE2VZ3ZAFY267E4U2TO6QJCNB77MOVQ2FZBRMTLQ6BR4U
 x-amz-crc32: 3737639027
 content-length: 112
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -2174,9 +2174,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.SearchVectors
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -2193,10 +2193,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: DIKLMYNWUVBT4BIYKFAVDNZ55HJ6IS8CAIF4HV05R4Q6OJB645FN
+x-amzn-requestid: 8N58FDMJBRLCZSEWC6AV669DA4X21EL2DITJP96598ZJ7EARC88P
 x-amz-crc32: 1514290548
 content-length: 190
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2217,9 +2217,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.StartBulkPutItems
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 122
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -2233,10 +2233,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: EOIP2W0DH5SMFW3TUXIYKEXZMFSJ4AXYASTHM3ANW21CMC0YYTD2
+x-amzn-requestid: 9D7D5WQ98BS445VO1H3V59492ORI2191I83XAU1X3QINLRIM66ZF
 x-amz-crc32: 34597615
 content-length: 296
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2255,9 +2255,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 118
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example",
@@ -2273,10 +2273,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: UFDVQMG5Q1K4JMEPG0O7TJU60D29X2636D2SH1KAN5EPXVDEFXW1
+x-amzn-requestid: G2FGOVG8XG0YXIJ7FL1MCYMATUPOA9BCD3U3RY99CECPFDJ5JI7D
 x-amz-crc32: 1287011363
 content-length: 214
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2295,9 +2295,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.TransactGetItems
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TransactItems": [
@@ -2318,10 +2318,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: DVGFVW326YPFQJJF9JQB88A7N8SXRTSZ1W684VVO2SYE1WY76C9C
+x-amzn-requestid: 05OKVPEQK4OIKJKGYR3KGYIKNR9A06F0XOG70P7IG8QEKK2LUB55
 x-amz-crc32: 3737639027
 content-length: 112
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -2340,9 +2340,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.TransactWriteItems
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TransactItems": [
@@ -2355,10 +2355,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 4H0FKWNB549L609XMTJQPVT4VJ6FR7U3L2BLNYTTWEINP823M4UG
+x-amzn-requestid: UJ26USS0PIEXS2F4JU0WUFVKLILMSOQQNOA2Q5SLPFM4JNI8538U
 x-amz-crc32: 3962908076
 content-length: 235
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2377,9 +2377,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:dynamodb:us-east-1:000000000000:example/example",
@@ -2392,10 +2392,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 7FK2QFOLKVZBQZYO7JW8QCZFGEORZWYRJ62EPBK6V1XOH91FJ8TY
+x-amzn-requestid: RNNIX5F28H9LUF192ESQLBYTTV2L1SMEF9NBTRIJOF03NX4YKC1Y
 x-amz-crc32: 1287011363
 content-length: 214
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2414,9 +2414,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateContinuousBackups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -2429,10 +2429,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: PJS1U2PW71J85H0CN4LONAHXYUTTTPP9I0GM39TAJ70AOIZB59ST
+x-amzn-requestid: SZ869GXQ9GJBJQYZEP4OZCIAHFR1BIIJ8K2NYX8IAKNXCBMWB4SR
 x-amz-crc32: 79288739
 content-length: 105
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#TableNotFoundException",
@@ -2451,9 +2451,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateContributorInsights
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -2464,10 +2464,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: GWZW734V31Q24YUDDL7BCH5TPJ077XGB71N4R7YXER2KK7OG11SK
+x-amzn-requestid: SD0PA40YQEJHYQWCC7E8TL4RM5NTF58MVALNHDM1HSSJOUJBZPI1
 x-amz-crc32: 203954860
 content-length: 138
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -2486,9 +2486,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateGlobalTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "GlobalTableName": "example",
@@ -2501,10 +2501,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 5PJ8N726UA74GE5LGIDA8P2H8WLNM7IIT8JAOJB5DBFO62LX60MK
+x-amzn-requestid: X9IPG9G9BFFVLODW6UXJGZQV251SJFM0IIFWCDEHKWEMKSUBG74L
 x-amz-crc32: 1707832236
 content-length: 160
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#GlobalTableNotFoundException",
@@ -2523,9 +2523,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateGlobalTableSettings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "GlobalTableName": "example"
@@ -2535,10 +2535,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: MEO92C77V0X6QOBFIJI256RUN4NKSBS8H1BX3B5W5YIPSJGF322E
+x-amzn-requestid: 6B02MC6836C7F2AC9A69WCR6LGN107Z7R4ZLATGE0EFUAFB67DL1
 x-amz-crc32: 2610105866
 content-length: 136
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#GlobalTableNotFoundException",
@@ -2557,9 +2557,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateItem
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -2574,10 +2574,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 6U01K3SUVQV0LL214KESM5SCQVR238X1C7V0VVOTLBBB04ST074I
+x-amzn-requestid: 51L7ONXVH279MFRZ0PTI59WYB5HXX4WC0FVN2CR749SLPVIU61U3
 x-amz-crc32: 3737639027
 content-length: 112
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -2596,9 +2596,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateKinesisStreamingDestination
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -2609,10 +2609,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: LGN3NL34CJPJR6R6SE68PTP49J3Y3CZRE9MIPVN9NSRASSHI2KZ8
+x-amzn-requestid: SH7C62ASMMAUUACFXDVZOXKVKYR73GCUPRJLE9K6J8G5SK1RW4G0
 x-amz-crc32: 203954860
 content-length: 138
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -2631,9 +2631,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateTable
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -2643,10 +2643,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: WLSD1MTTBUUGECH6CM0NSVMW5J4AA2PG48YX5ZELZAT5P97RNEBT
+x-amzn-requestid: XFMZRUSRH1PT2Y0PKUK3NC99KO4UJOH7NWUELA7RAPVDEXHV6U13
 x-amz-crc32: 1658647735
 content-length: 367
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2665,9 +2665,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateTableReplicaAutoScaling
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example"
@@ -2677,10 +2677,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 25GI8DZX5QFTBAE6YLMGSLCJKP2AOCTC32WAYRY8HQV1RNXXLM49
+x-amzn-requestid: DL82ZRPSN635QC5QRH19G8WCURO1W3D71T3VKMDIN165UEGAEZNM
 x-amz-crc32: 312258189
 content-length: 133
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",
@@ -2699,9 +2699,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: DynamoDB_20120810.UpdateTimeToLive
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095703Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dynamodb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TableName": "example",
@@ -2715,10 +2715,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 2XXLEKYDUNVD8YUV9SJ9MN1YC9J770OJVZREP7C1WCIM51SLISS1
+x-amzn-requestid: AVZEWK25M8ORBAWXOW9O1NW7M73IDX11R3CPFPLTGJJ934EQW5ZA
 x-amz-crc32: 203954860
 content-length: 138
-date: Wed, 16 Dec 2026 09:57:03 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "com.amazonaws.dynamodb.v20120810#ResourceNotFoundException",

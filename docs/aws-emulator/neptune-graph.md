@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `neptune-graph`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `neptune-graph`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListGraphs`:
 
@@ -36,9 +36,9 @@ Memory is set in m-NCUs (16 is the smallest); there is no instance to pick.
 POST /graphs HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095809Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 146
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "graphName": "docs-demo",
@@ -57,15 +57,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 ```http
 HTTP/1.1 201 Created
 content-type: application/json
-content-length: 403
-date: Wed, 16 Dec 2026 09:58:09 GMT
+content-length: 404
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "id": "g-54t2qk16z6",
   "name": "docs-demo",
   "arn": "arn:aws:neptune-graph:us-east-1:000000000000:graph/g-54t2qk16z6",
   "status": "CREATING",
-  "createTime": 1797415089.0950541,
+  "createTime": 1798748087.9136767,
   "provisionedMemory": 16,
   "computeConfiguration": {
     "provisionedGraph": {
@@ -87,8 +87,8 @@ date: Wed, 16 Dec 2026 09:58:09 GMT
 ```http
 GET /graphs/g-54t2qk16z6 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095809Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201447Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -96,15 +96,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 403
-date: Wed, 16 Dec 2026 09:58:09 GMT
+content-length: 404
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "id": "g-54t2qk16z6",
   "name": "docs-demo",
   "arn": "arn:aws:neptune-graph:us-east-1:000000000000:graph/g-54t2qk16z6",
   "status": "CREATING",
-  "createTime": 1797415089.0950541,
+  "createTime": 1798748087.9136767,
   "provisionedMemory": 16,
   "computeConfiguration": {
     "provisionedGraph": {
@@ -128,9 +128,9 @@ POST /queries HTTP/1.1
 Content-Type: application/json
 graphIdentifier: g-54t2qk16z6
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095809Z
+X-Amz-Date: 20261231T201448Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;graphidentifier;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;graphidentifier;host;x-amz-date, Signature=<signature>
 
 {
   "language": "OPEN_CYPHER",
@@ -144,7 +144,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/octet-stream
 content-length: 25
-date: Wed, 16 Dec 2026 09:58:09 GMT
+date: Thu, 31 Dec 2026 20:14:48 GMT
 
 {
   "results": [
@@ -163,9 +163,9 @@ date: Wed, 16 Dec 2026 09:58:09 GMT
 POST /snapshots HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095809Z
+X-Amz-Date: 20261231T201448Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "graphIdentifier": "g-54t2qk16z6",
@@ -179,14 +179,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 221
-date: Wed, 16 Dec 2026 09:58:09 GMT
+date: Thu, 31 Dec 2026 20:14:48 GMT
 
 {
   "id": "gs-54t2qk16z6",
   "name": "docs-demo-snap",
   "arn": "arn:aws:neptune-graph:us-east-1:000000000000:graph-snapshot/gs-54t2qk16z6",
   "sourceGraphId": "g-54t2qk16z6",
-  "snapshotCreateTime": 1797415089.6501217,
+  "snapshotCreateTime": 1798748088.4829514,
   "status": "CREATING"
 }
 ```
@@ -198,8 +198,8 @@ date: Wed, 16 Dec 2026 09:58:09 GMT
 ```http
 GET /snapshots/gs-54t2qk16z6 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095809Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201448Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -208,14 +208,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 221
-date: Wed, 16 Dec 2026 09:58:09 GMT
+date: Thu, 31 Dec 2026 20:14:48 GMT
 
 {
   "id": "gs-54t2qk16z6",
   "name": "docs-demo-snap",
   "arn": "arn:aws:neptune-graph:us-east-1:000000000000:graph-snapshot/gs-54t2qk16z6",
   "sourceGraphId": "g-54t2qk16z6",
-  "snapshotCreateTime": 1797415089.6501217,
+  "snapshotCreateTime": 1798748088.4829514,
   "status": "CREATING"
 }
 ```
@@ -227,8 +227,8 @@ date: Wed, 16 Dec 2026 09:58:09 GMT
 ```http
 DELETE /snapshots/gs-54t2qk16z6 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201448Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -237,14 +237,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 221
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:48 GMT
 
 {
   "id": "gs-54t2qk16z6",
   "name": "docs-demo-snap",
   "arn": "arn:aws:neptune-graph:us-east-1:000000000000:graph-snapshot/gs-54t2qk16z6",
   "sourceGraphId": "g-54t2qk16z6",
-  "snapshotCreateTime": 1797415089.6501217,
+  "snapshotCreateTime": 1798748088.4829514,
   "status": "DELETING"
 }
 ```
@@ -256,8 +256,8 @@ date: Wed, 16 Dec 2026 09:58:10 GMT
 ```http
 DELETE /graphs/g-54t2qk16z6?skipSnapshot=true HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201448Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -265,15 +265,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 403
-date: Wed, 16 Dec 2026 09:58:10 GMT
+content-length: 404
+date: Thu, 31 Dec 2026 20:14:48 GMT
 
 {
   "id": "g-54t2qk16z6",
   "name": "docs-demo",
   "arn": "arn:aws:neptune-graph:us-east-1:000000000000:graph/g-54t2qk16z6",
   "status": "DELETING",
-  "createTime": 1797415089.0950541,
+  "createTime": 1798748087.9136767,
   "provisionedMemory": 16,
   "computeConfiguration": {
     "provisionedGraph": {
@@ -301,8 +301,8 @@ Cancel the specified export task.
 ```http
 DELETE /exporttasks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -310,7 +310,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 234
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -328,8 +328,8 @@ Deletes the specified import task.
 ```http
 DELETE /importtasks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -337,7 +337,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 234
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -356,8 +356,8 @@ Cancels a specified query.
 DELETE /queries/example HTTP/1.1
 graphIdentifier: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=graphidentifier;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=graphidentifier;host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -365,7 +365,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -384,9 +384,9 @@ Creates a new Neptune Analytics graph.
 POST /graphs HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
+X-Amz-Date: 20261231T201449Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "graphName": "example"
@@ -398,7 +398,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -417,9 +417,9 @@ Creates a snapshot of the specific graph.
 POST /snapshots HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
+X-Amz-Date: 20261231T201449Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "graphIdentifier": "example",
@@ -432,7 +432,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -451,9 +451,9 @@ Creates a new Neptune Analytics graph and imports data into it, either from Amaz
 POST /importtasks HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
+X-Amz-Date: 20261231T201449Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "graphName": "example",
@@ -467,7 +467,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 127
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -484,8 +484,8 @@ Create a private graph endpoint to allow private access to the graph from within
 ```http
 POST /graphs/example/endpoints/ HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -493,7 +493,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -511,8 +511,8 @@ Deletes the specified graph.
 ```http
 DELETE /graphs/example?skipSnapshot=false HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -520,7 +520,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -538,8 +538,8 @@ Deletes the specified graph snapshot.
 ```http
 DELETE /snapshots/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -547,7 +547,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 239
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -565,8 +565,8 @@ Deletes a private graph endpoint.
 ```http
 DELETE /graphs/example/endpoints/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -574,7 +574,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 356
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -594,9 +594,9 @@ POST /queries HTTP/1.1
 Content-Type: application/json
 graphIdentifier: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
+X-Amz-Date: 20261231T201449Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;graphidentifier;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;graphidentifier;host;x-amz-date, Signature=<signature>
 
 {
   "query": "example",
@@ -609,7 +609,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -627,8 +627,8 @@ Retrieves a specified export task.
 ```http
 GET /exporttasks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -636,7 +636,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 234
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -654,8 +654,8 @@ Gets information about a specified graph.
 ```http
 GET /graphs/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -663,7 +663,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -681,8 +681,8 @@ Retrieves a specified graph snapshot.
 ```http
 GET /snapshots/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -690,7 +690,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 239
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -709,8 +709,8 @@ Gets a graph summary for a property graph.
 GET /summary HTTP/1.1
 graphIdentifier: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=graphidentifier;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=graphidentifier;host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -718,7 +718,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -736,8 +736,8 @@ Retrieves a specified import task.
 ```http
 GET /importtasks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -745,7 +745,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 234
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -763,8 +763,8 @@ Retrieves information about a specified private endpoint.
 ```http
 GET /graphs/example/endpoints/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -772,7 +772,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 356
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -791,8 +791,8 @@ Retrieves the status of a specified query.
 GET /queries/example HTTP/1.1
 graphIdentifier: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=graphidentifier;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=graphidentifier;host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -800,7 +800,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -818,15 +818,15 @@ Retrieves a list of export tasks.
 ```http
 GET /exporttasks HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 12
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "tasks": []
@@ -842,15 +842,15 @@ Lists available snapshots of a specified Neptune Analytics graph.
 ```http
 GET /snapshots HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 242
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "graphSnapshots": [
@@ -859,7 +859,7 @@ date: Wed, 16 Dec 2026 09:58:10 GMT
       "name": "docs-demo-snap",
       "arn": "arn:aws:neptune-graph:us-east-1:000000000000:graph-snapshot/gs-54t2qk16z6",
       "sourceGraphId": "g-54t2qk16z6",
-      "snapshotCreateTime": 1797415089.6501217,
+      "snapshotCreateTime": 1798748088.4829514,
       "status": "DELETING"
     }
   ]
@@ -875,15 +875,15 @@ Lists available Neptune Analytics graphs.
 ```http
 GET /graphs HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 361
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "graphs": [
@@ -916,15 +916,15 @@ Lists import tasks.
 ```http
 GET /importtasks HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 12
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "tasks": []
@@ -940,8 +940,8 @@ Lists private endpoints for a specified Neptune Analytics graph.
 ```http
 GET /graphs/example/endpoints/ HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -949,7 +949,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -968,8 +968,8 @@ Lists active openCypher queries.
 GET /queries?maxResults=1 HTTP/1.1
 graphIdentifier: example
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=graphidentifier;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=graphidentifier;host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -977,7 +977,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -995,8 +995,8 @@ Lists tags associated with a specified resource.
 ```http
 GET /tags/arn%3Aaws%3Aneptune-graph%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1004,7 +1004,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 177
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1022,9 +1022,9 @@ Empties the data from a specified Neptune Analytics graph.
 PUT /graphs/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
+X-Amz-Date: 20261231T201449Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "skipSnapshot": false
@@ -1036,7 +1036,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -1055,9 +1055,9 @@ Restores a graph from a snapshot.
 POST /snapshots/example/restore HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
+X-Amz-Date: 20261231T201449Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "graphName": "example"
@@ -1069,7 +1069,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 239
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -1088,9 +1088,9 @@ Export data from an existing Neptune Analytics graph to Amazon S3.
 POST /exporttasks HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
+X-Amz-Date: 20261231T201449Z
 Content-Length: 174
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "graphIdentifier": "example",
@@ -1106,7 +1106,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 127
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -1123,8 +1123,8 @@ Starts the specific graph.
 ```http
 POST /graphs/example/start HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1132,7 +1132,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -1151,9 +1151,9 @@ Import data into existing Neptune Analytics graph from Amazon Simple Storage Ser
 POST /graphs/example/importtasks HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
+X-Amz-Date: 20261231T201449Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "source": "example",
@@ -1166,7 +1166,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 127
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -1183,8 +1183,8 @@ Stops the specific graph.
 ```http
 POST /graphs/example/stop HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1192,7 +1192,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",
@@ -1211,9 +1211,9 @@ Adds tags to the specified resource.
 POST /tags/arn%3Aaws%3Aneptune-graph%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
+X-Amz-Date: 20261231T201449Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tags": {
@@ -1227,7 +1227,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 177
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1244,8 +1244,8 @@ Removes the specified tags from the specified resource.
 ```http
 DELETE /tags/arn%3Aaws%3Aneptune-graph%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1253,7 +1253,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 177
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1270,8 +1270,8 @@ Updates the configuration of a specified Neptune Analytics graph
 ```http
 PATCH /graphs/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095810Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201449Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/neptune-graph/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1279,7 +1279,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:10 GMT
+date: Thu, 31 Dec 2026 20:14:49 GMT
 
 {
   "__type": "ValidationException",

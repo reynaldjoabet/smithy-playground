@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `events`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `events`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListEventBuses`:
 
@@ -39,9 +39,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.CreateEventBus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo"
@@ -53,9 +53,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f4a0a9cc-15e4-46fb-aaca-aec09fccfeab
+x-amzn-requestid: eb442dca-a769-4362-9c84-2de0e774f78c
 content-length: 75
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "EventBusArn": "arn:aws:events:us-east-1:000000000000:event-bus/docs-demo"
@@ -71,9 +71,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.CreateQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueName": "docs-demo-events"
@@ -85,9 +85,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 7e2914ed-fc3d-40a1-90c2-da18f8e95fcf
+x-amzn-requestid: a6dd30bb-3cc3-4646-aff2-fbdc9b749d12
 content-length: 67
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/docs-demo-events"
@@ -103,9 +103,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.GetQueueAttributes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/docs-demo-events",
@@ -120,9 +120,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: edb3cc26-917c-40c2-bdc0-7461879691fa
+x-amzn-requestid: af031e74-d438-43df-be24-e45a80a9833b
 content-length: 81
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "Attributes": {
@@ -142,9 +142,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.PutRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "order-placed",
@@ -158,9 +158,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: bba4944b-4408-417f-9e3e-dac06b2c6ce6
+x-amzn-requestid: a89b0ae3-56cf-4c13-a14f-083873125c08
 content-length: 79
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "RuleArn": "arn:aws:events:us-east-1:000000000000:rule/docs-demo/order-placed"
@@ -176,9 +176,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.PutTargets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Rule": "order-placed",
@@ -197,9 +197,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 43369181-8295-409c-acb8-b7006a761209
+x-amzn-requestid: 224a54c9-e767-491f-a761-a71479870760
 content-length: 41
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "FailedEntryCount": 0,
@@ -218,9 +218,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.PutEvents
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 148
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Entries": [
@@ -239,15 +239,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c72151c4-9e99-497d-b0cc-2aed3c48858d
+x-amzn-requestid: 7e93e0a6-2e90-4e84-a1a8-476189526d45
 content-length: 85
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "FailedEntryCount": 0,
   "Entries": [
     {
-      "EventId": "18f1b36b-bdb5-1790-0000-00000000000c"
+      "EventId": "18f66fcf-5be2-a347-0000-00000000000b"
     }
   ]
 }
@@ -264,9 +264,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.TestEventPattern
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 333
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "EventPattern": "{\"source\":[\"docs.demo.orders\"],\"detail-type\":[\"OrderPlaced\"]}",
@@ -279,9 +279,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 1ac554fa-00a5-467a-8220-becc0e3d20d2
+x-amzn-requestid: 13d27cb5-a2cd-482b-9529-112e76016e06
 content-length: 15
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "Result": true
@@ -299,9 +299,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.TestEventPattern
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 334
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "EventPattern": "{\"source\":[\"docs.demo.orders\"],\"detail-type\":[\"OrderPlaced\"]}",
@@ -314,9 +314,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 0d76c20c-670f-425d-b6ff-c92f56b53def
+x-amzn-requestid: 1aaf89cd-788c-4ed4-9456-ae11cd74255f
 content-length: 16
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "Result": false
@@ -332,9 +332,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.RemoveTargets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Rule": "order-placed",
@@ -350,9 +350,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 710b2307-85eb-4ff5-815d-27de696bc92e
+x-amzn-requestid: f4a4315e-3f6a-4647-900f-ba41fde1c700
 content-length: 41
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "FailedEntryCount": 0,
@@ -369,9 +369,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DeleteRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "order-placed",
@@ -384,9 +384,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 69705efa-bbaf-4947-b5ff-fbfbe002229a
+x-amzn-requestid: 24421b6d-6fab-4fbf-ba67-96285ac43e98
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {}
 ```
@@ -400,9 +400,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DeleteEventBus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo"
@@ -414,9 +414,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 42bb386f-c6e7-4d11-8fee-b32e7fb67b81
+x-amzn-requestid: 32888a63-c0e0-4dd2-97d7-2cf2669b03a4
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {}
 ```
@@ -430,9 +430,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: AmazonSQS.DeleteQueue
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/sqs/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "QueueUrl": "https://127.0.0.1:9297/000000000000/docs-demo-events"
@@ -444,9 +444,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/sq
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 7b015c10-664a-4143-a588-c0b8c71f13f7
+x-amzn-requestid: e0c69c5f-f564-4909-9264-186b24af1917
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {}
 ```
@@ -466,9 +466,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ActivateEventSource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -478,9 +478,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 93c4fb50-5aea-4cd0-9d25-4b1a5d98b2fe
+x-amzn-requestid: dd2b4bf7-2098-41d3-a517-2cd877b23547
 content-length: 217
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -499,9 +499,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.CancelReplay
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ReplayName": "example"
@@ -511,9 +511,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 91d5703a-e09e-40d4-a45c-afc0c9264572
+x-amzn-requestid: c625e206-e69b-4a77-99b8-8357944cfa87
 content-length: 81
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -532,9 +532,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.CreateApiDestination
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 141
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -547,13 +547,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d5bd4ffb-16c3-447b-aed3-803e054e80f7
-content-length: 340
-date: Wed, 16 Dec 2026 09:56:41 GMT
+x-amzn-requestid: 0a51fe81-01d8-4b4d-ad37-b341526496b6
+content-length: 342
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'arn:aws:events:us-east-1:000000000000:example/example' at 'connectionArn' failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+"
+  "message": "1 validation error detected: Value 'arn:aws:events:us-east-1:000000000000:example/example' at 'connectionArn' failed to satisfy constraint: Member must satisfy regular expression pattern: ^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$"
 }
 ```
 
@@ -568,9 +568,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.CreateArchive
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ArchiveName": "example",
@@ -581,9 +581,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 31574eae-df01-4913-badd-d6641daa0c7d
+x-amzn-requestid: 45009eb1-1ede-4b79-b7fc-5286ba748980
 content-length: 122
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -602,9 +602,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.CreateConnection
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -616,9 +616,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c725e41e-ff49-4b30-ae3e-9d5e84aaf5b5
+x-amzn-requestid: e6cbca26-09b8-4041-abd8-359f3a06bd6c
 content-length: 201
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -637,9 +637,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.CreateEventBus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -649,9 +649,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: bc9c2c0f-a83a-4d6d-8fa5-2d207f4e17e8
+x-amzn-requestid: b8b50aeb-cc42-4f00-83ef-6de3f8cd5a27
 content-length: 73
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "EventBusArn": "arn:aws:events:us-east-1:000000000000:event-bus/example"
@@ -669,9 +669,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.CreatePartnerEventSource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -682,9 +682,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 0cef50cf-650c-447f-89c6-296892da0b50
+x-amzn-requestid: 9a504219-f754-40f0-b7b1-2869bed39fb5
 content-length: 339
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -703,9 +703,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DeactivateEventSource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -715,9 +715,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 0b83909c-2fe9-4647-be5a-db838471d7a8
+x-amzn-requestid: 9beeac70-c789-4230-bb2d-66aca93b5aeb
 content-length: 217
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -736,9 +736,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DeauthorizeConnection
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -748,9 +748,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 0ef591e9-2118-45c6-b7bc-f46bdbde305d
+x-amzn-requestid: 4570963a-569b-469e-9ab4-5c4b92879a42
 content-length: 128
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -769,9 +769,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DeleteApiDestination
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -781,9 +781,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7700c318-d37e-4a9d-9122-5b92f1c66814
+x-amzn-requestid: d08c07db-e6f3-464f-a3c4-e24febd3d29d
 content-length: 136
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -802,9 +802,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DeleteArchive
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ArchiveName": "example"
@@ -814,9 +814,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: b44b1e0a-4f86-4efd-be32-13ffc6f63533
+x-amzn-requestid: f66c81b4-2045-40dc-9baa-cbd46b3c7ed1
 content-length: 82
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -835,9 +835,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DeleteConnection
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -847,9 +847,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: b23f6591-67aa-49a2-b6f5-a3887d373f9b
+x-amzn-requestid: 44ea9ee4-8e43-4f66-89cb-6b7d28bae52d
 content-length: 123
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -868,9 +868,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DeleteEventBus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -880,9 +880,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: be2bb9d0-bf29-448f-bec2-c35ae3aaa6e9
+x-amzn-requestid: a2e1589b-8a7d-49f0-a4e5-9a853559379c
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {}
 ```
@@ -898,9 +898,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DeletePartnerEventSource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -911,9 +911,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 106e4978-2fa6-4fc7-be13-b1221f7496a5
+x-amzn-requestid: 16c861a0-5755-4494-95b8-6b534a5d8da4
 content-length: 339
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -932,9 +932,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DeleteRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -944,9 +944,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f15dfa07-35e4-4791-a9ea-c129e957f0de
+x-amzn-requestid: d5f8c2bb-298a-489c-b8d4-11590078fabd
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {}
 ```
@@ -962,9 +962,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DescribeApiDestination
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -974,9 +974,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 079d6d91-b632-4346-9777-507bed896b75
+x-amzn-requestid: 29d0e8aa-7a6e-454f-973b-46a68cc8b51a
 content-length: 138
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -995,9 +995,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DescribeArchive
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ArchiveName": "example"
@@ -1007,9 +1007,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d288f61c-b306-4ee4-9a60-63d6f8028541
+x-amzn-requestid: e8cb3402-9983-40cb-bc05-b22ecf1c0804
 content-length: 82
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1028,9 +1028,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DescribeConnection
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -1040,9 +1040,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f98116c6-84c9-40cb-9d51-50e23863c477
+x-amzn-requestid: 0273bc7f-c175-4705-a274-ed08934712d2
 content-length: 125
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1061,9 +1061,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DescribeEventBus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1071,9 +1071,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 6ba8d9fd-bc5c-47ce-9b6a-2b82e32714cb
+x-amzn-requestid: a51c5915-25af-4b6b-89c7-dd2d0e26d713
 content-length: 82
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "Name": "default",
@@ -1092,9 +1092,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DescribeEventSource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -1104,9 +1104,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 211a5a02-143f-4da9-b5f0-6965e11d3d0b
+x-amzn-requestid: 1219a205-2446-4df0-b041-7942049a80b2
 content-length: 217
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1125,9 +1125,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DescribePartnerEventSource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -1137,9 +1137,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f1243fac-6654-4262-9f3f-2146eb947ae8
+x-amzn-requestid: adeedb82-e358-44e3-94a7-bd56660ec679
 content-length: 217
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1158,9 +1158,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DescribeReplay
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ReplayName": "example"
@@ -1170,9 +1170,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 42696c85-e6f7-4fdf-aaba-61536857d56e
+x-amzn-requestid: 0eb41c08-8761-4314-98b8-7e5e7ee5a0f9
 content-length: 81
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1191,9 +1191,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DescribeRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -1203,9 +1203,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ae120d58-707d-4046-9666-ed0c7774c727
+x-amzn-requestid: 5efd0556-694b-473a-8a53-179189c609d0
 content-length: 99
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1224,9 +1224,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.DisableRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -1236,9 +1236,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 896949a1-96a2-48a0-9d21-9c53b3b2f2fc
+x-amzn-requestid: f5b57b94-ef88-4acb-a55e-b98ca8764f18
 content-length: 99
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1257,9 +1257,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.EnableRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -1269,9 +1269,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3a043e32-c163-4048-9e3d-b707e056db09
+x-amzn-requestid: f36a0c0e-bc75-4f81-b968-b5f5a2cf243b
 content-length: 99
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1290,9 +1290,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListApiDestinations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1300,9 +1300,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 33663394-d970-4736-bcd9-f904a11ba9de
+x-amzn-requestid: 90cf3d1b-82c6-41fc-8647-a42b9b0ec692
 content-length: 22
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "ApiDestinations": []
@@ -1320,9 +1320,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListArchives
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1330,9 +1330,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4748f916-a4ca-4013-b1d4-7cf7f06dddb5
+x-amzn-requestid: 6b6b0d4f-d784-437b-8546-e36f8d375526
 content-length: 15
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "Archives": []
@@ -1350,9 +1350,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListConnections
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1360,9 +1360,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3d5324b9-5be7-47b5-ba32-2e6a74c58bad
+x-amzn-requestid: f574e229-16f0-414f-baff-76b8d2e3fcf3
 content-length: 18
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "Connections": []
@@ -1380,9 +1380,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListEventBuses
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1390,9 +1390,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3fdc4fd9-8a7a-47c2-a8f2-ed9879785c4d
+x-amzn-requestid: b0c747da-6954-4830-89ac-eb430473a63e
 content-length: 99
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "EventBuses": [
@@ -1415,9 +1415,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListEventSources
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1425,9 +1425,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: dd556d3c-b379-4fe8-a4e3-8b4e814a1f79
+x-amzn-requestid: 799d1114-13c3-4b48-86b6-0139bed51994
 content-length: 19
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "EventSources": []
@@ -1445,9 +1445,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListPartnerEventSourceAccounts
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "EventSourceName": "example"
@@ -1457,9 +1457,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: b936aff0-3260-476e-bba0-8cbd06c58923
+x-amzn-requestid: 51c28f3e-50df-4bcd-bcdc-7056a115558c
 content-length: 228
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1478,9 +1478,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListPartnerEventSources
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "NamePrefix": "example"
@@ -1490,9 +1490,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ed0a8cca-0fc7-4d65-a9c1-cd0ef223ca9f
+x-amzn-requestid: a9d830a4-3e67-40e4-bd1c-33c035fbccae
 content-length: 238
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1511,9 +1511,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListReplays
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1521,9 +1521,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d11f5329-f740-45cc-b40e-172cf4f4c53b
+x-amzn-requestid: 78a22e98-7591-4f58-9c5e-ac94b20d1ff5
 content-length: 14
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "Replays": []
@@ -1541,9 +1541,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListRuleNamesByTarget
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TargetArn": "arn:aws:events:us-east-1:000000000000:example/example"
@@ -1553,9 +1553,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 12ea13cd-c246-4d74-8bdd-0d6ecad9d908
+x-amzn-requestid: a278d24c-dcdf-4c0a-9ca2-3ddaac9738d5
 content-length: 16
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "RuleNames": []
@@ -1573,9 +1573,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1583,9 +1583,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3a47435e-77e9-4d34-8975-18679a7dd3bf
+x-amzn-requestid: cd828cd6-681c-4abc-b867-9821d34d9086
 content-length: 12
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "Rules": []
@@ -1603,9 +1603,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "arn:aws:events:us-east-1:000000000000:example/example"
@@ -1615,9 +1615,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7ae082d7-f12c-4758-90e7-742edcdb6bc2
+x-amzn-requestid: 1bfb6a0b-fa6c-477c-b99d-d925ae77390e
 content-length: 198
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1636,9 +1636,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.ListTargetsByRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Rule": "example"
@@ -1648,9 +1648,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: af2709c9-2948-458a-858f-557dd70477e9
+x-amzn-requestid: e5ee1c44-ea95-493d-9e8a-3ab084ab407f
 content-length: 99
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1669,9 +1669,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.PutEvents
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 16
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Entries": [
@@ -1683,16 +1683,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: dcbd3b20-fa5a-49a5-a6cb-4505868bb597
+x-amzn-requestid: e68a9a25-bc54-4440-a8a5-ee3107fb2f2a
 content-length: 153
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "FailedEntryCount": 1,
   "Entries": [
     {
       "ErrorCode": "InvalidArgument",
-      "ErrorMessage": "Parameter Detail is not valid. Reason: Detail is a required argument."
+      "ErrorMessage": "Parameter Source is not valid. Reason: Source is a required argument."
     }
   ]
 }
@@ -1709,9 +1709,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.PutPartnerEvents
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 16
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Entries": [
@@ -1723,16 +1723,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5ebeeb3f-a9da-4bb4-a92a-8de1a11dbd98
+x-amzn-requestid: 222cf045-aeed-44f5-853b-637e4eea7529
 content-length: 153
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "FailedEntryCount": 1,
   "Entries": [
     {
       "ErrorCode": "InvalidArgument",
-      "ErrorMessage": "Parameter Detail is not valid. Reason: Detail is a required argument."
+      "ErrorMessage": "Parameter Source is not valid. Reason: Source is a required argument."
     }
   ]
 }
@@ -1749,9 +1749,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.PutPermission
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1759,9 +1759,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 1a41f6f2-3a78-47d0-aeb3-50f4a2d20d75
+x-amzn-requestid: 811db6d0-3c16-4e4f-8437-4c93ff9dc706
 content-length: 83
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1780,9 +1780,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.PutRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -1792,9 +1792,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 6cdc64b8-ca69-4e36-a90c-a3928ffb64ab
+x-amzn-requestid: d4d6e5cb-67e8-4715-82b0-4a6d91e19e65
 content-length: 111
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1813,9 +1813,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.PutTargets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 109
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Rule": "example",
@@ -1831,9 +1831,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 9542a865-db62-4d9b-937b-490757670581
+x-amzn-requestid: 463df210-f610-473c-a2cd-307d076905c3
 content-length: 99
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1852,9 +1852,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.RemovePermission
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1862,9 +1862,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 388c3827-53b2-4c92-b79d-60b65ed20f0c
+x-amzn-requestid: 2fe8e8ba-75fb-4833-8b68-5d5438407750
 content-length: 88
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1883,9 +1883,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.RemoveTargets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 36
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Rule": "example",
@@ -1898,9 +1898,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 9a22a963-51d9-4385-9ac9-8a5332ba9a9f
+x-amzn-requestid: 96704286-8b20-4ec2-b8ab-82b028a353ca
 content-length: 99
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1919,9 +1919,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.StartReplay
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 229
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ReplayName": "example",
@@ -1937,9 +1937,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 68a9979c-65ee-4ffd-a829-4d0715e50f9b
+x-amzn-requestid: 7bed513a-25ec-4272-937d-ff9a72d4f5e5
 content-length: 133
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1958,9 +1958,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 116
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "arn:aws:events:us-east-1:000000000000:example/example",
@@ -1976,9 +1976,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5879701d-c1e0-4838-bc26-ec813fb2938c
+x-amzn-requestid: c1888b4d-b678-4a8c-a61e-48a05aae6632
 content-length: 198
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1997,9 +1997,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.TestEventPattern
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "EventPattern": "example",
@@ -2010,9 +2010,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 23ba5a64-f716-4f97-9c4b-1fafd3cc535f
+x-amzn-requestid: 74b7d1ee-bf52-4fb5-a99e-e7fa35442a9c
 content-length: 260
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "InvalidEventPatternException",
@@ -2031,9 +2031,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "arn:aws:events:us-east-1:000000000000:example/example",
@@ -2046,9 +2046,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ad3c4413-e3f3-4c02-9957-03ed0b98006b
+x-amzn-requestid: 2786c9bb-052d-4e61-a4e1-4467a4d89f5a
 content-length: 198
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ValidationException",
@@ -2067,9 +2067,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.UpdateApiDestination
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -2079,9 +2079,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 93803ec3-aa15-4756-970e-a77519ef2264
+x-amzn-requestid: a9dae8a3-e909-4339-bed2-4ccd304e1f71
 content-length: 136
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2100,9 +2100,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.UpdateArchive
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ArchiveName": "example"
@@ -2112,9 +2112,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ea124f4a-0d1b-4755-94a6-6dca7bd70420
+x-amzn-requestid: b26e248c-e164-4a7b-8fee-a55e2b281036
 content-length: 82
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2133,9 +2133,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEvents.UpdateConnection
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095641Z
+X-Amz-Date: 20261231T201357Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/events/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -2145,9 +2145,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ev
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 63415eec-7c6c-4407-94b6-78930440f10b
+x-amzn-requestid: f6d6a635-1af4-4a96-b918-232e66574ead
 content-length: 123
-date: Wed, 16 Dec 2026 09:56:41 GMT
+date: Thu, 31 Dec 2026 20:13:57 GMT
 
 {
   "__type": "ResourceNotFoundException",

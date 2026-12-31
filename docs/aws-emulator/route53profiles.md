@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53profiles`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53profiles`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListProfiles`:
 
@@ -34,9 +34,9 @@ Create a Route 53 profile, a bundle of DNS settings to share across VPCs and acc
 POST /profile HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Name": "docs-demo",
@@ -56,19 +56,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 340
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "Profile": {
-    "Id": "rp-23e88bb100000001",
-    "Arn": "arn:aws:route53profiles:us-east-1:000000000000:profile/rp-23e88bb100000001",
+    "Id": "rp-3d5e315d00000001",
+    "Arn": "arn:aws:route53profiles:us-east-1:000000000000:profile/rp-3d5e315d00000001",
     "Name": "docs-demo",
     "OwnerId": "000000000000",
     "Status": "COMPLETE",
     "StatusMessage": "Created Profile",
     "ShareStatus": "NOT_SHARED",
-    "CreationTime": 1797415106.417,
-    "ModificationTime": 1797415106.417,
+    "CreationTime": 1798748097.189,
+    "ModificationTime": 1798748097.189,
     "ClientToken": "docs-demo-1"
   }
 }
@@ -79,10 +79,10 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
 **Request**
 
 ```http
-GET /profile/rp-23e88bb100000001 HTTP/1.1
+GET /profile/rp-3d5e315d00000001 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -91,19 +91,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 340
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "Profile": {
-    "Id": "rp-23e88bb100000001",
-    "Arn": "arn:aws:route53profiles:us-east-1:000000000000:profile/rp-23e88bb100000001",
+    "Id": "rp-3d5e315d00000001",
+    "Arn": "arn:aws:route53profiles:us-east-1:000000000000:profile/rp-3d5e315d00000001",
     "Name": "docs-demo",
     "OwnerId": "000000000000",
     "Status": "COMPLETE",
     "StatusMessage": "Created Profile",
     "ShareStatus": "NOT_SHARED",
-    "CreationTime": 1797415106.417,
-    "ModificationTime": 1797415106.417,
+    "CreationTime": 1798748097.189,
+    "ModificationTime": 1798748097.189,
     "ClientToken": "docs-demo-1"
   }
 }
@@ -119,14 +119,14 @@ A VPC has at most one profile.
 POST /profileassociation HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Name": "docs-demo-vpc",
-  "ProfileId": "rp-23e88bb100000001",
-  "ResourceId": "vpc-00000000000000001"
+  "ProfileId": "rp-3d5e315d00000001",
+  "ResourceId": "vpc-0000002cf1a8dcdaf"
 }
 ```
 
@@ -136,19 +136,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 321
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "ProfileAssociation": {
-    "Id": "rpassoc-23e88bb100000002",
+    "Id": "rpassoc-3d5e315d00000002",
     "Name": "docs-demo-vpc",
     "OwnerId": "000000000000",
-    "ProfileId": "rp-23e88bb100000001",
-    "ResourceId": "vpc-00000000000000001",
+    "ProfileId": "rp-3d5e315d00000001",
+    "ResourceId": "vpc-0000002cf1a8dcdaf",
     "Status": "COMPLETE",
     "StatusMessage": "Creating Profile Association",
-    "CreationTime": 1797415106.434,
-    "ModificationTime": 1797415106.434,
+    "CreationTime": 1798748097.234,
+    "ModificationTime": 1798748097.234,
     "Priority": 100
   }
 }
@@ -159,10 +159,10 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
 **Request**
 
 ```http
-GET /profileassociations?profileId=rp-23e88bb100000001 HTTP/1.1
+GET /profileassociations?profileId=rp-3d5e315d00000001 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -171,20 +171,20 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 323
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "ProfileAssociations": [
     {
-      "Id": "rpassoc-23e88bb100000002",
+      "Id": "rpassoc-3d5e315d00000002",
       "Name": "docs-demo-vpc",
       "OwnerId": "000000000000",
-      "ProfileId": "rp-23e88bb100000001",
-      "ResourceId": "vpc-00000000000000001",
+      "ProfileId": "rp-3d5e315d00000001",
+      "ResourceId": "vpc-0000002cf1a8dcdaf",
       "Status": "COMPLETE",
       "StatusMessage": "Created Profile Association",
-      "CreationTime": 1797415106.434,
-      "ModificationTime": 1797415106.434,
+      "CreationTime": 1798748097.234,
+      "ModificationTime": 1798748097.234,
       "Priority": 100
     }
   ]
@@ -196,10 +196,10 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
 **Request**
 
 ```http
-DELETE /profileassociation/Profileid/rp-23e88bb100000001/resourceid/vpc-00000000000000001 HTTP/1.1
+DELETE /profileassociation/Profileid/rp-3d5e315d00000001/resourceid/vpc-0000002cf1a8dcdaf HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -208,19 +208,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 321
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "ProfileAssociation": {
-    "Id": "rpassoc-23e88bb100000002",
+    "Id": "rpassoc-3d5e315d00000002",
     "Name": "docs-demo-vpc",
     "OwnerId": "000000000000",
-    "ProfileId": "rp-23e88bb100000001",
-    "ResourceId": "vpc-00000000000000001",
+    "ProfileId": "rp-3d5e315d00000001",
+    "ResourceId": "vpc-0000002cf1a8dcdaf",
     "Status": "DELETING",
     "StatusMessage": "Deleting Profile Association",
-    "CreationTime": 1797415106.434,
-    "ModificationTime": 1797415106.445,
+    "CreationTime": 1798748097.234,
+    "ModificationTime": 1798748097.238,
     "Priority": 100
   }
 }
@@ -231,10 +231,10 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
 **Request**
 
 ```http
-DELETE /profile/rp-23e88bb100000001 HTTP/1.1
+DELETE /profile/rp-3d5e315d00000001 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -243,19 +243,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 341
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "Profile": {
-    "Id": "rp-23e88bb100000001",
-    "Arn": "arn:aws:route53profiles:us-east-1:000000000000:profile/rp-23e88bb100000001",
+    "Id": "rp-3d5e315d00000001",
+    "Arn": "arn:aws:route53profiles:us-east-1:000000000000:profile/rp-3d5e315d00000001",
     "Name": "docs-demo",
     "OwnerId": "000000000000",
     "Status": "DELETING",
     "StatusMessage": "Deleting Profile",
     "ShareStatus": "NOT_SHARED",
-    "CreationTime": 1797415106.417,
-    "ModificationTime": 1797415106.453,
+    "CreationTime": 1798748097.189,
+    "ModificationTime": 1798748097.239,
     "ClientToken": "docs-demo-1"
   }
 }
@@ -275,9 +275,9 @@ Associates a Route 53 Profiles profile with a VPC.
 POST /profileassociation HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "ProfileId": "example",
@@ -291,7 +291,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 134
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -310,9 +310,9 @@ Associates a DNS resource configuration to a Route 53 Profile.
 POST /profileresourceassociation HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "ProfileId": "example",
@@ -326,7 +326,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 134
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -345,9 +345,9 @@ Creates an empty Route 53 Profile.
 POST /profile HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Name": "example",
@@ -359,19 +359,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 334
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "Profile": {
-    "Id": "rp-23e88bb100000003",
-    "Arn": "arn:aws:route53profiles:us-east-1:000000000000:profile/rp-23e88bb100000003",
+    "Id": "rp-3d5e315d00000003",
+    "Arn": "arn:aws:route53profiles:us-east-1:000000000000:profile/rp-3d5e315d00000003",
     "Name": "example",
     "OwnerId": "000000000000",
     "Status": "COMPLETE",
     "StatusMessage": "Created Profile",
     "ShareStatus": "NOT_SHARED",
-    "CreationTime": 1797415106.466,
-    "ModificationTime": 1797415106.466,
+    "CreationTime": 1798748097.245,
+    "ModificationTime": 1798748097.245,
     "ClientToken": "example"
   }
 }
@@ -386,8 +386,8 @@ Deletes the specified Route 53 Profile.
 ```http
 DELETE /profile/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -395,7 +395,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 134
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -413,8 +413,8 @@ Dissociates a specified Route 53 Profile from the specified VPC.
 ```http
 DELETE /profileassociation/Profileid/example/resourceid/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -422,7 +422,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 170
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -440,8 +440,8 @@ Dissoaciated a specified resource, from the Route 53 Profile.
 ```http
 DELETE /profileresourceassociation/profileid/example/resourcearn/arn%3Aaws%3Aroute53profiles%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -449,7 +449,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 225
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -467,8 +467,8 @@ Returns information about a specified Route 53 Profile, such as whether whether 
 ```http
 GET /profile/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -476,7 +476,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 134
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -494,8 +494,8 @@ Retrieves a Route 53 Profile association for a VPC.
 ```http
 GET /profileassociation/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -503,7 +503,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 146
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -521,8 +521,8 @@ Returns information about a specified Route 53 Profile resource association.
 ```http
 GET /profileresourceassociation/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -530,7 +530,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 164
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -547,15 +547,15 @@ Lists all the VPCs that the specified Route 53 Profile is associated with.
 ```http
 GET /profileassociations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 26
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "ProfileAssociations": []
@@ -571,8 +571,8 @@ Lists all the resource associations for the specified Route 53 Profile.
 ```http
 GET /profileresourceassociations/profileid/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -580,7 +580,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 134
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -598,21 +598,21 @@ Lists all the Route 53 Profiles associated with your Amazon Web Services account
 ```http
 GET /profiles HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 178
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "ProfileSummaries": [
     {
-      "Id": "rp-23e88bb100000003",
-      "Arn": "arn:aws:route53profiles:us-east-1:000000000000:profile/rp-23e88bb100000003",
+      "Id": "rp-3d5e315d00000003",
+      "Arn": "arn:aws:route53profiles:us-east-1:000000000000:profile/rp-3d5e315d00000003",
       "Name": "example",
       "ShareStatus": "NOT_SHARED"
     }
@@ -629,8 +629,8 @@ Lists the tags that you associated with the specified resource.
 ```http
 GET /tags/arn%3Aaws%3Aroute53profiles%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -638,7 +638,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 183
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -656,9 +656,9 @@ Adds one or more tags to a specified resource.
 POST /tags/arn%3Aaws%3Aroute53profiles%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "Tags": {
@@ -672,7 +672,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 183
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -689,8 +689,8 @@ Removes one or more tags from a specified resource.
 ```http
 DELETE /tags/arn%3Aaws%3Aroute53profiles%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -698,7 +698,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 183
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -715,8 +715,8 @@ Updates the name or priority of the specified Route 53 Profile association with 
 ```http
 PATCH /profileassociation/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -724,7 +724,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 146
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -742,8 +742,8 @@ Updates the specified Route 53 Profile resourse association.
 ```http
 PATCH /profileresourceassociation/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53profiles/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -751,7 +751,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 164
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",

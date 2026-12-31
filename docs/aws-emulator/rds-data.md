@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `rds-data`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `rds-data`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ExecuteStatement`:
 
@@ -39,9 +39,9 @@ Run SQL over HTTPS with the Data API: create an Aurora PostgreSQL cluster with t
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 213
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBCluster
 &Version=2014-10-31
@@ -58,8 +58,8 @@ Action=CreateDBCluster
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 3409
-date: Wed, 16 Dec 2026 09:58:17 GMT
+content-length: 3372
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 <CreateDBClusterResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <CreateDBClusterResult>
@@ -76,13 +76,13 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <DBClusterParameterGroup>default.aurora-postgresql17</DBClusterParameterGroup>
       <DBSubnetGroup>default</DBSubnetGroup>
       <Status>creating</Status>
-      <Endpoint>127.0.0.1</Endpoint>
-      <ReaderEndpoint>127.0.0.1:43979</ReaderEndpoint>
+      <Endpoint>127.0.0.1:32967</Endpoint>
+      <ReaderEndpoint>127.0.0.1:35255</ReaderEndpoint>
       <CustomEndpoints></CustomEndpoints>
       <MultiAZ>false</MultiAZ>
       <Engine>aurora-postgresql</Engine>
       <EngineVersion>17.9</EngineVersion>
-      <Port>33773</Port>
+      <Port>5432</Port>
       <MasterUsername>docsadmin</MasterUsername>
       <DBClusterOptionGroupMemberships></DBClusterOptionGroupMemberships>
       <PreferredBackupWindow>07:00-07:30</PreferredBackupWindow>
@@ -99,11 +99,11 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <HostedZoneId>Z2R2ITUGPM61AM</HostedZoneId>
       <StorageEncrypted>false</StorageEncrypted>
       <StorageEncryptionType>sse-rds</StorageEncryptionType>
-      <DbClusterResourceId>cluster-C8KUTA86QRVFECKCXC6IWZUKSJ</DbClusterResourceId>
+      <DbClusterResourceId>cluster-MAQH4RDDM4WQ7LDQUUJSSYWYX4</DbClusterResourceId>
       <DBClusterArn>arn:aws:rds:us-east-1:000000000000:cluster:docs-demo-data-api</DBClusterArn>
       <AssociatedRoles></AssociatedRoles>
       <IAMDatabaseAuthenticationEnabled>false</IAMDatabaseAuthenticationEnabled>
-      <ClusterCreateTime>2026-12-16T09:58:17.160045Z</ClusterCreateTime>
+      <ClusterCreateTime>2026-12-31T20:14:52.498441Z</ClusterCreateTime>
       <BacktrackWindow>0</BacktrackWindow>
       <EnabledCloudwatchLogsExports></EnabledCloudwatchLogsExports>
       <PendingModifiedValues>
@@ -120,8 +120,8 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <TagList></TagList>
       <GlobalWriteForwardingRequested>false</GlobalWriteForwardingRequested>
       <NetworkType>IPV4</NetworkType>
-      <MonitoringInterval>0</MonitoringInterval>
-… (18 more lines)
+      <DatabaseInsightsMode>standard</DatabaseInsightsMode>
+… (17 more lines)
 ```
 
 ### 2. Amazon Relational Database Service: CreateDBInstance
@@ -134,9 +134,9 @@ Statements run on the cluster's writer instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 177
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBInstance
 &Version=2014-10-31
@@ -151,8 +151,8 @@ Action=CreateDBInstance
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 5276
-date: Wed, 16 Dec 2026 09:58:17 GMT
+content-length: 5389
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 <CreateDBInstanceResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <CreateDBInstanceResult>
@@ -165,11 +165,11 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <DBName>shop</DBName>
       <Endpoint>
         <Address>127.0.0.1</Address>
-        <Port>33185</Port>
+        <Port>34019</Port>
         <HostedZoneId>Z2R2ITUGPM61AM</HostedZoneId>
       </Endpoint>
       <AllocatedStorage>1</AllocatedStorage>
-      <InstanceCreateTime>2026-12-16T09:58:17.176288Z</InstanceCreateTime>
+      <InstanceCreateTime>2026-12-31T20:14:52.549722Z</InstanceCreateTime>
       <PreferredBackupWindow>07:00-07:30</PreferredBackupWindow>
       <BackupRetentionPeriod>1</BackupRetentionPeriod>
       <DBSecurityGroups></DBSecurityGroups>
@@ -189,11 +189,11 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <DBSubnetGroup>
         <DBSubnetGroupName>default</DBSubnetGroupName>
         <DBSubnetGroupDescription>default</DBSubnetGroupDescription>
-        <VpcId>vpc-00000000000000001</VpcId>
+        <VpcId>vpc-0000002cf1a8dcdaf</VpcId>
         <SubnetGroupStatus>Complete</SubnetGroupStatus>
         <Subnets>
           <Subnet>
-            <SubnetIdentifier>subnet-00000000000000007</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1aed32e1</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1a</Name>
             </SubnetAvailabilityZone>
@@ -201,7 +201,7 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
             <SubnetStatus>Active</SubnetStatus>
           </Subnet>
           <Subnet>
-            <SubnetIdentifier>subnet-00000000000000009</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1b098ac3</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1b</Name>
             </SubnetAvailabilityZone>
@@ -209,12 +209,12 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
             <SubnetStatus>Active</SubnetStatus>
           </Subnet>
           <Subnet>
-            <SubnetIdentifier>subnet-0000000000000000b</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1b293d09</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1c</Name>
             </SubnetAvailabilityZone>
             <SubnetOutpost></SubnetOutpost>
-… (86 more lines)
+… (88 more lines)
 ```
 
 ### 3. AWS Secrets Manager: CreateSecret
@@ -228,9 +228,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.CreateSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 172
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo-data-api",
@@ -244,12 +244,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/se
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: dc487ec2-6f6e-4fb7-bfe8-5a0edf9e79d3
+x-amzn-requestid: fa0490d8-96a3-49f1-8d56-1b08e5cd87fb
 content-length: 167
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-u3uzP2",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-J0FV4q",
   "Name": "docs-demo-data-api",
   "VersionId": "00000000-0000-4000-8000-00000000d0c5"
 }
@@ -263,13 +263,13 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
 POST /Execute HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 262
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:rds:us-east-1:000000000000:cluster:docs-demo-data-api",
-  "secretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-u3uzP2",
+  "secretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-J0FV4q",
   "database": "shop",
   "sql": "CREATE TABLE orders (id text PRIMARY KEY, amount numeric(10,2))"
 }
@@ -281,7 +281,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rd
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 49
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "numberOfRecordsUpdated": 0,
@@ -297,13 +297,13 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
 POST /BeginTransaction HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 190
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:rds:us-east-1:000000000000:cluster:docs-demo-data-api",
-  "secretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-u3uzP2",
+  "secretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-J0FV4q",
   "database": "shop"
 }
 ```
@@ -314,10 +314,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rd
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 68
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
-  "transactionId": "ee41d17714af4ebb90f910dd9bba64faf1a42eebf3784317"
+  "transactionId": "7e09c318cb1b45a7a1c46633f4ad9cbff1a42eebf3784317"
 }
 ```
 
@@ -331,15 +331,15 @@ One statement, run once per parameter set.
 POST /BatchExecute HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 540
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:rds:us-east-1:000000000000:cluster:docs-demo-data-api",
-  "secretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-u3uzP2",
+  "secretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-J0FV4q",
   "database": "shop",
-  "transactionId": "ee41d17714af4ebb90f910dd9bba64faf1a42eebf3784317",
+  "transactionId": "7e09c318cb1b45a7a1c46633f4ad9cbff1a42eebf3784317",
   "sql": "INSERT INTO orders (id, amount) VALUES (:id, :amount::numeric)",
   "parameterSets": [
     [
@@ -380,7 +380,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rd
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 65
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "updateResults": [
@@ -402,14 +402,14 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
 POST /CommitTransaction HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 239
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:rds:us-east-1:000000000000:cluster:docs-demo-data-api",
-  "secretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-u3uzP2",
-  "transactionId": "ee41d17714af4ebb90f910dd9bba64faf1a42eebf3784317"
+  "secretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-J0FV4q",
+  "transactionId": "7e09c318cb1b45a7a1c46633f4ad9cbff1a42eebf3784317"
 }
 ```
 
@@ -419,7 +419,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rd
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 45
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "transactionStatus": "Transaction Committed"
@@ -436,13 +436,13 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
 POST /Execute HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 342
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:rds:us-east-1:000000000000:cluster:docs-demo-data-api",
-  "secretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-u3uzP2",
+  "secretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-J0FV4q",
   "database": "shop",
   "sql": "SELECT id, amount FROM orders WHERE amount > :min ORDER BY id",
   "parameters": [
@@ -463,7 +463,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rd
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 129
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "numberOfRecordsUpdated": 0,
@@ -480,9 +480,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: secretsmanager.DeleteSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/secretsmanager/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SecretId": "docs-demo-data-api",
@@ -495,14 +495,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/se
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c91ad7f3-fa66-4674-b350-ac57a2220429
+x-amzn-requestid: 7179ece7-3682-417e-877c-0d5380b41e00
 content-length: 146
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
-  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-u3uzP2",
+  "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:docs-demo-data-api-J0FV4q",
   "Name": "docs-demo-data-api",
-  "DeletionDate": 1797415097.292
+  "DeletionDate": 1798748092.585
 }
 ```
 
@@ -514,9 +514,9 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 107
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBInstance
 &Version=2014-10-31
@@ -529,8 +529,8 @@ Action=DeleteDBInstance
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 5324
-date: Wed, 16 Dec 2026 09:58:17 GMT
+content-length: 5437
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 <DeleteDBInstanceResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DeleteDBInstanceResult>
@@ -543,11 +543,11 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <DBName>shop</DBName>
       <Endpoint>
         <Address>127.0.0.1</Address>
-        <Port>33185</Port>
+        <Port>34019</Port>
         <HostedZoneId>Z2R2ITUGPM61AM</HostedZoneId>
       </Endpoint>
       <AllocatedStorage>1</AllocatedStorage>
-      <InstanceCreateTime>2026-12-16T09:58:17.176288Z</InstanceCreateTime>
+      <InstanceCreateTime>2026-12-31T20:14:52.549722Z</InstanceCreateTime>
       <PreferredBackupWindow>07:00-07:30</PreferredBackupWindow>
       <BackupRetentionPeriod>1</BackupRetentionPeriod>
       <DBSecurityGroups></DBSecurityGroups>
@@ -567,11 +567,11 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <DBSubnetGroup>
         <DBSubnetGroupName>default</DBSubnetGroupName>
         <DBSubnetGroupDescription>default</DBSubnetGroupDescription>
-        <VpcId>vpc-00000000000000001</VpcId>
+        <VpcId>vpc-0000002cf1a8dcdaf</VpcId>
         <SubnetGroupStatus>Complete</SubnetGroupStatus>
         <Subnets>
           <Subnet>
-            <SubnetIdentifier>subnet-00000000000000007</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1aed32e1</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1a</Name>
             </SubnetAvailabilityZone>
@@ -579,7 +579,7 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
             <SubnetStatus>Active</SubnetStatus>
           </Subnet>
           <Subnet>
-            <SubnetIdentifier>subnet-00000000000000009</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1b098ac3</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1b</Name>
             </SubnetAvailabilityZone>
@@ -587,12 +587,12 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
             <SubnetStatus>Active</SubnetStatus>
           </Subnet>
           <Subnet>
-            <SubnetIdentifier>subnet-0000000000000000b</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1b293d09</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1c</Name>
             </SubnetAvailabilityZone>
             <SubnetOutpost></SubnetOutpost>
-… (87 more lines)
+… (89 more lines)
 ```
 
 ### 11. Amazon Relational Database Service: DeleteDBCluster
@@ -603,9 +603,9 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 103
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBCluster
 &Version=2014-10-31
@@ -618,8 +618,8 @@ Action=DeleteDBCluster
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 3650
-date: Wed, 16 Dec 2026 09:58:17 GMT
+content-length: 3613
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 <DeleteDBClusterResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DeleteDBClusterResult>
@@ -636,13 +636,13 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <DBClusterParameterGroup>default.aurora-postgresql17</DBClusterParameterGroup>
       <DBSubnetGroup>default</DBSubnetGroup>
       <Status>creating</Status>
-      <Endpoint>127.0.0.1</Endpoint>
-      <ReaderEndpoint>127.0.0.1:43979</ReaderEndpoint>
+      <Endpoint>127.0.0.1:32967</Endpoint>
+      <ReaderEndpoint>127.0.0.1:35255</ReaderEndpoint>
       <CustomEndpoints></CustomEndpoints>
       <MultiAZ>false</MultiAZ>
       <Engine>aurora-postgresql</Engine>
       <EngineVersion>17.9</EngineVersion>
-      <Port>33773</Port>
+      <Port>5432</Port>
       <MasterUsername>docsadmin</MasterUsername>
       <DBClusterOptionGroupMemberships></DBClusterOptionGroupMemberships>
       <PreferredBackupWindow>07:00-07:30</PreferredBackupWindow>
@@ -666,11 +666,11 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <HostedZoneId>Z2R2ITUGPM61AM</HostedZoneId>
       <StorageEncrypted>false</StorageEncrypted>
       <StorageEncryptionType>sse-rds</StorageEncryptionType>
-      <DbClusterResourceId>cluster-C8KUTA86QRVFECKCXC6IWZUKSJ</DbClusterResourceId>
+      <DbClusterResourceId>cluster-MAQH4RDDM4WQ7LDQUUJSSYWYX4</DbClusterResourceId>
       <DBClusterArn>arn:aws:rds:us-east-1:000000000000:cluster:docs-demo-data-api</DBClusterArn>
       <AssociatedRoles></AssociatedRoles>
       <IAMDatabaseAuthenticationEnabled>false</IAMDatabaseAuthenticationEnabled>
-      <ClusterCreateTime>2026-12-16T09:58:17.160045Z</ClusterCreateTime>
+      <ClusterCreateTime>2026-12-31T20:14:52.498441Z</ClusterCreateTime>
       <BacktrackWindow>0</BacktrackWindow>
       <EnabledCloudwatchLogsExports></EnabledCloudwatchLogsExports>
       <PendingModifiedValues>
@@ -681,7 +681,7 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <DeletionProtection>false</DeletionProtection>
       <HttpEndpointEnabled>true</HttpEndpointEnabled>
       <ActivityStreamStatus>stopped</ActivityStreamStatus>
-… (25 more lines)
+… (24 more lines)
 ```
 
 ## Operations
@@ -698,9 +698,9 @@ Runs a batch SQL statement over an array of data.
 POST /BatchExecute HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 159
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:rds-data:us-east-1:000000000000:example/example",
@@ -714,7 +714,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 121
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
@@ -732,9 +732,9 @@ Starts a SQL transaction.
 POST /BeginTransaction HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 143
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:rds-data:us-east-1:000000000000:example/example",
@@ -747,7 +747,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 121
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
@@ -765,9 +765,9 @@ Ends a SQL transaction started with the BeginTransaction operation and commits t
 POST /CommitTransaction HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 169
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:rds-data:us-east-1:000000000000:example/example",
@@ -781,7 +781,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 121
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
@@ -799,9 +799,9 @@ Runs one or more SQL statements.
 POST /ExecuteSql HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 188
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "dbClusterOrInstanceArn": "arn:aws:rds-data:us-east-1:000000000000:example/example",
@@ -815,7 +815,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 111
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "NotImplemented",
@@ -833,9 +833,9 @@ Runs a SQL statement against a database.
 POST /Execute HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 159
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:rds-data:us-east-1:000000000000:example/example",
@@ -849,7 +849,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 121
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",
@@ -867,9 +867,9 @@ Performs a rollback of a transaction.
 POST /RollbackTransaction HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 169
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds-data/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:rds-data:us-east-1:000000000000:example/example",
@@ -883,7 +883,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 121
-date: Wed, 16 Dec 2026 09:58:17 GMT
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 {
   "__type": "ValidationException",

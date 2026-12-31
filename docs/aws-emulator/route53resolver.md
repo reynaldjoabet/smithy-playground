@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53resolver`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53resolver`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListFirewallRuleGroups`:
 
@@ -39,9 +39,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.CreateFirewallDomainList
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo-blocked",
@@ -55,7 +55,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 398
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallDomainList": {
@@ -66,8 +66,8 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
     "Status": "COMPLETE",
     "StatusMessage": "Created Firewall Domain List",
     "CreatorRequestId": "docs-demo-1",
-    "CreationTime": "2026-12-16T09:58:26.655175Z",
-    "ModificationTime": "2026-12-16T09:58:26.655175Z"
+    "CreationTime": "2026-12-31T20:14:57.384352Z",
+    "ModificationTime": "2026-12-31T20:14:57.384352Z"
   }
 }
 ```
@@ -83,9 +83,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UpdateFirewallDomains
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 129
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallDomainListId": "rslvr-fdl-910a2dec89025cc1",
@@ -103,7 +103,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 129
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "Id": "rslvr-fdl-910a2dec89025cc1",
@@ -122,9 +122,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.CreateFirewallRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo",
@@ -138,7 +138,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 437
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRuleGroup": {
@@ -151,8 +151,8 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
     "OwnerId": "000000000000",
     "CreatorRequestId": "docs-demo-2",
     "ShareStatus": "NOT_SHARED",
-    "CreationTime": "2026-12-16T09:58:26.664052Z",
-    "ModificationTime": "2026-12-16T09:58:26.664052Z"
+    "CreationTime": "2026-12-31T20:14:57.439951Z",
+    "ModificationTime": "2026-12-31T20:14:57.439951Z"
   }
 }
 ```
@@ -168,9 +168,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.CreateFirewallRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 218
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "block-listed",
@@ -189,7 +189,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 392
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRule": {
@@ -200,8 +200,8 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
     "Action": "BLOCK",
     "BlockResponse": "NXDOMAIN",
     "CreatorRequestId": "docs-demo-3",
-    "CreationTime": "2026-12-16T09:58:26.669079Z",
-    "ModificationTime": "2026-12-16T09:58:26.669079Z",
+    "CreationTime": "2026-12-31T20:14:57.442559Z",
+    "ModificationTime": "2026-12-31T20:14:57.442559Z",
     "FirewallDomainRedirectionAction": "INSPECT_REDIRECTION_DOMAIN"
   }
 }
@@ -218,15 +218,15 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.AssociateFirewallRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 151
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "docs-demo",
   "CreatorRequestId": "docs-demo-4",
   "FirewallRuleGroupId": "rslvr-frg-975835de1c9756ce",
-  "VpcId": "vpc-00000000000000001",
+  "VpcId": "vpc-0000002cf1a8dcdaf",
   "Priority": 101
 }
 ```
@@ -237,22 +237,22 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 547
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRuleGroupAssociation": {
     "Id": "rslvr-frgassoc-1d0b14e4db018fed",
     "Arn": "arn:aws:route53resolver:us-east-1:000000000000:firewall-rule-group-association/rslvr-frgassoc-1d0b14e4db018fed",
     "FirewallRuleGroupId": "rslvr-frg-975835de1c9756ce",
-    "VpcId": "vpc-00000000000000001",
+    "VpcId": "vpc-0000002cf1a8dcdaf",
     "Name": "docs-demo",
     "Priority": 101,
     "MutationProtection": "DISABLED",
     "Status": "UPDATING",
     "StatusMessage": "Creating Firewall Rule Group Association",
     "CreatorRequestId": "docs-demo-4",
-    "CreationTime": "2026-12-16T09:58:26.672802Z",
-    "ModificationTime": "2026-12-16T09:58:26.672802Z"
+    "CreationTime": "2026-12-31T20:14:57.444771Z",
+    "ModificationTime": "2026-12-31T20:14:57.444771Z"
   }
 }
 ```
@@ -266,9 +266,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListFirewallRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupId": "rslvr-frg-975835de1c9756ce"
@@ -281,7 +281,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 395
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRules": [
@@ -293,8 +293,8 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
       "Action": "BLOCK",
       "BlockResponse": "NXDOMAIN",
       "CreatorRequestId": "docs-demo-3",
-      "CreationTime": "2026-12-16T09:58:26.669079Z",
-      "ModificationTime": "2026-12-16T09:58:26.669079Z",
+      "CreationTime": "2026-12-31T20:14:57.442559Z",
+      "ModificationTime": "2026-12-31T20:14:57.442559Z",
       "FirewallDomainRedirectionAction": "INSPECT_REDIRECTION_DOMAIN"
     }
   ]
@@ -310,9 +310,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DisassociateFirewallRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupAssociationId": "rslvr-frgassoc-1d0b14e4db018fed"
@@ -325,22 +325,22 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 547
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRuleGroupAssociation": {
     "Id": "rslvr-frgassoc-1d0b14e4db018fed",
     "Arn": "arn:aws:route53resolver:us-east-1:000000000000:firewall-rule-group-association/rslvr-frgassoc-1d0b14e4db018fed",
     "FirewallRuleGroupId": "rslvr-frg-975835de1c9756ce",
-    "VpcId": "vpc-00000000000000001",
+    "VpcId": "vpc-0000002cf1a8dcdaf",
     "Name": "docs-demo",
     "Priority": 101,
     "MutationProtection": "DISABLED",
     "Status": "DELETING",
     "StatusMessage": "Deleting Firewall Rule Group Association",
     "CreatorRequestId": "docs-demo-4",
-    "CreationTime": "2026-12-16T09:58:26.672802Z",
-    "ModificationTime": "2026-12-16T09:58:26.681366Z"
+    "CreationTime": "2026-12-31T20:14:57.444771Z",
+    "ModificationTime": "2026-12-31T20:14:57.448431Z"
   }
 }
 ```
@@ -354,9 +354,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DeleteFirewallRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupId": "rslvr-frg-975835de1c9756ce",
@@ -370,7 +370,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 392
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRule": {
@@ -381,8 +381,8 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
     "Action": "BLOCK",
     "BlockResponse": "NXDOMAIN",
     "CreatorRequestId": "docs-demo-3",
-    "CreationTime": "2026-12-16T09:58:26.669079Z",
-    "ModificationTime": "2026-12-16T09:58:26.669079Z",
+    "CreationTime": "2026-12-31T20:14:57.442559Z",
+    "ModificationTime": "2026-12-31T20:14:57.442559Z",
     "FirewallDomainRedirectionAction": "INSPECT_REDIRECTION_DOMAIN"
   }
 }
@@ -397,9 +397,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DeleteFirewallRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupId": "rslvr-frg-975835de1c9756ce"
@@ -412,7 +412,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 436
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRuleGroup": {
@@ -425,8 +425,8 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
     "OwnerId": "000000000000",
     "CreatorRequestId": "docs-demo-2",
     "ShareStatus": "NOT_SHARED",
-    "CreationTime": "2026-12-16T09:58:26.664052Z",
-    "ModificationTime": "2026-12-16T09:58:26.684379Z"
+    "CreationTime": "2026-12-31T20:14:57.439951Z",
+    "ModificationTime": "2026-12-31T20:14:57.450297Z"
   }
 }
 ```
@@ -440,9 +440,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DeleteFirewallDomainList
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallDomainListId": "rslvr-fdl-910a2dec89025cc1"
@@ -455,7 +455,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 403
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallDomainList": {
@@ -466,8 +466,8 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
     "Status": "DELETING",
     "StatusMessage": "Deleting the Firewall Domain List",
     "CreatorRequestId": "docs-demo-1",
-    "CreationTime": "2026-12-16T09:58:26.655175Z",
-    "ModificationTime": "2026-12-16T09:58:26.692549Z"
+    "CreationTime": "2026-12-31T20:14:57.384352Z",
+    "ModificationTime": "2026-12-31T20:14:57.453783Z"
   }
 }
 ```
@@ -487,9 +487,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.AssociateFirewallRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 110
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CreatorRequestId": "example",
@@ -503,12 +503,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 150
-date: Wed, 16 Dec 2026 09:58:26 GMT
+content-length: 200
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "[RSLVR-02017] The priority value you provided is reserved. Provide a number between \"100\" and \"9900\"."
+  "Message": "[RSLVR-02017] The priority value you provided is reserved. Provide a number between \"100\" and \"9900\". Trace Id: \"1-6b36b7c1-71ff4809b0751bcdbf3bf329\""
 }
 ```
 
@@ -523,9 +523,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.AssociateResolverEndpointIpAddress
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverEndpointId": "example",
@@ -536,17 +536,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 124
-date: Wed, 16 Dec 2026 09:58:26 GMT
+content-length: 152
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
-  "__type": "InvalidParameterException",
-  "Message": "[RSLVR-00403] Subnet ID cannot be empty.",
-  "FieldName": "IpAddress.SubnetId"
+  "__type": "ResourceNotFoundException",
+  "Message": "[RSLVR-00501] Resolver endpoint with ID \"example\" does not exist.",
+  "ResourceType": "ResolverEndpoint"
 }
 ```
 
-`400` `InvalidParameterException`: the placeholder values failed the operation's input validation.
+`400` `ResourceNotFoundException`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### AssociateResolverQueryLogConfig
 
@@ -557,9 +557,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.AssociateResolverQueryLogConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverQueryLogConfigId": "example",
@@ -571,7 +571,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 86
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -590,9 +590,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.AssociateResolverRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverRuleId": "example",
@@ -604,7 +604,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 86
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -623,9 +623,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.BatchCreateFirewallRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 141
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CreateFirewallRuleEntries": [
@@ -644,7 +644,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 325
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "CreatedFirewallRules": [],
@@ -675,9 +675,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.BatchDeleteFirewallRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DeleteFirewallRuleEntries": [
@@ -692,7 +692,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 203
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "DeletedFirewallRules": [],
@@ -719,9 +719,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.BatchUpdateFirewallRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UpdateFirewallRuleEntries": [
@@ -736,7 +736,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 203
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "UpdatedFirewallRules": [],
@@ -763,9 +763,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.CreateFirewallDomainList
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CreatorRequestId": "example",
@@ -777,7 +777,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 384
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallDomainList": {
@@ -788,8 +788,8 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
     "Status": "COMPLETE",
     "StatusMessage": "Created Firewall Domain List",
     "CreatorRequestId": "example",
-    "CreationTime": "2026-12-16T09:58:26.754175Z",
-    "ModificationTime": "2026-12-16T09:58:26.754175Z"
+    "CreationTime": "2026-12-31T20:14:57.469874Z",
+    "ModificationTime": "2026-12-31T20:14:57.469874Z"
   }
 }
 ```
@@ -805,9 +805,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.CreateFirewallRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 109
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CreatorRequestId": "example",
@@ -822,7 +822,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 157
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -841,9 +841,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.CreateFirewallRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CreatorRequestId": "example",
@@ -855,7 +855,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 431
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRuleGroup": {
@@ -868,8 +868,8 @@ date: Wed, 16 Dec 2026 09:58:26 GMT
     "OwnerId": "000000000000",
     "CreatorRequestId": "example",
     "ShareStatus": "NOT_SHARED",
-    "CreationTime": "2026-12-16T09:58:26.762181Z",
-    "ModificationTime": "2026-12-16T09:58:26.762181Z"
+    "CreationTime": "2026-12-31T20:14:57.475701Z",
+    "ModificationTime": "2026-12-31T20:14:57.475701Z"
   }
 }
 ```
@@ -885,9 +885,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.CreateOutpostResolver
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 159
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CreatorRequestId": "example",
@@ -901,7 +901,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 310
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -920,9 +920,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.CreateResolverEndpoint
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 122
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CreatorRequestId": "example",
@@ -941,12 +941,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 187
-date: Wed, 16 Dec 2026 09:58:26 GMT
+content-length: 216
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value '1 items' at 'ipAddresses' failed to satisfy constraint: Member must have length greater than or equal to 2"
+  "message": "1 validation error detected: Value '[IpAddressRequest(subnetId=example)]' at 'ipAddresses' failed to satisfy constraint: Member must have length greater than or equal to 2"
 }
 ```
 
@@ -961,9 +961,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.CreateResolverQueryLogConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 129
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -976,7 +976,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 288
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -996,9 +996,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.CreateResolverRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CreatorRequestId": "example",
@@ -1010,7 +1010,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 142
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -1029,9 +1029,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DeleteFirewallDomainList
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 34
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallDomainListId": "example"
@@ -1042,11 +1042,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 197
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-69404702a6b9c83b8d85a580\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-69cb4c09814c157a47ee9d28\"",
   "ResourceType": "FirewallDomainList"
 }
 ```
@@ -1062,9 +1062,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DeleteFirewallRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 33
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupId": "example"
@@ -1075,11 +1075,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 196
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-37e34d01a58cf619dca7d832\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-32af4fc3a4725adc6faa35aa\"",
   "ResourceType": "FirewallRuleGroup"
 }
 ```
@@ -1095,9 +1095,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DeleteFirewallRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 33
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupId": "example"
@@ -1108,11 +1108,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 196
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-6ea84b5894739d3fb3ccf06b\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-fe7c4f3d9aadfbc247254b67\"",
   "ResourceType": "FirewallRuleGroup"
 }
 ```
@@ -1128,9 +1128,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DeleteOutpostResolver
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 16
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Id": "example"
@@ -1141,7 +1141,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {}
 ```
@@ -1157,9 +1157,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DeleteResolverEndpoint
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverEndpointId": "example"
@@ -1170,7 +1170,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 152
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1190,9 +1190,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DeleteResolverQueryLogConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverQueryLogConfigId": "example"
@@ -1203,11 +1203,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 211
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-01601] The specified query logging configuration doesn't exist. Trace Id: \"1-6b2260c2-0fe0470cacffc6c669e5e15f\"",
+  "Message": "[RSLVR-01601] The specified query logging configuration doesn't exist. Trace Id: \"1-6b36b7c1-f68f43b4acf8e71d690f8792\"",
   "ResourceType": "ResolverQueryLogConfig"
 }
 ```
@@ -1223,9 +1223,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DeleteResolverRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverRuleId": "example"
@@ -1236,7 +1236,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 144
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1256,9 +1256,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DisassociateFirewallRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupAssociationId": "example"
@@ -1269,11 +1269,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 207
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-e136416abe8fc1a63c368766\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-6771485aa9361c26c32f0923\"",
   "ResourceType": "FirewallRuleGroupAssociation"
 }
 ```
@@ -1289,9 +1289,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DisassociateResolverEndpointIpAddress
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverEndpointId": "example",
@@ -1302,17 +1302,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-content-length: 153
-date: Wed, 16 Dec 2026 09:58:26 GMT
+content-length: 152
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
-  "__type": "InvalidParameterException",
-  "Message": "IpAddress must identify the IP address to remove by IpId, Ip, Ipv6 or SubnetId",
-  "FieldName": "IpAddress"
+  "__type": "ResourceNotFoundException",
+  "Message": "[RSLVR-00501] Resolver endpoint with ID \"example\" does not exist.",
+  "ResourceType": "ResolverEndpoint"
 }
 ```
 
-`400` `InvalidParameterException`: the placeholder values failed the operation's input validation.
+`400` `ResourceNotFoundException`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### DisassociateResolverQueryLogConfig
 
@@ -1323,9 +1323,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DisassociateResolverQueryLogConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverQueryLogConfigId": "example",
@@ -1337,11 +1337,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 234
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-01602] The specified query logging configuration association doesn't exist. Trace Id: \"1-6b2260c2-54e347b096d8c7b1e43a83e9\"",
+  "Message": "[RSLVR-01602] The specified query logging configuration association doesn't exist. Trace Id: \"1-6b36b7c1-62d943d2a85a2d857815b227\"",
   "ResourceType": "ResolverQueryLogConfigAssociation"
 }
 ```
@@ -1357,9 +1357,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.DisassociateResolverRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "VPCId": "example",
@@ -1371,7 +1371,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 201
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1391,9 +1391,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetFirewallConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceId": "example"
@@ -1404,11 +1404,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 161
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-dde5450e9859ad9c34db6526\""
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-ff964df2846831e6c650e40c\""
 }
 ```
 
@@ -1423,9 +1423,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetFirewallDomainList
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 34
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallDomainListId": "example"
@@ -1436,11 +1436,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 197
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-93a04044948fbc6be9fbce24\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-eda94334bf821b4bc2583ca4\"",
   "ResourceType": "FirewallDomainList"
 }
 ```
@@ -1456,9 +1456,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetFirewallRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 33
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupId": "example"
@@ -1469,11 +1469,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 196
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-a0d54ae09050874c52f6e985\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-c1984ee5b5cff72d5f8cd024\"",
   "ResourceType": "FirewallRuleGroup"
 }
 ```
@@ -1489,9 +1489,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetFirewallRuleGroupAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupAssociationId": "example"
@@ -1502,11 +1502,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 207
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-6f9749feaba0b9fdbcdadc5e\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-371348f98a24a7a60d8ffd70\"",
   "ResourceType": "FirewallRuleGroupAssociation"
 }
 ```
@@ -1522,9 +1522,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetFirewallRuleGroupPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Arn": "arn:aws:route53resolver:us-east-1:000000000000:example/example"
@@ -1535,11 +1535,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 196
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-42184ab798626db157d46e41\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-565e4f97bf743b78dcf0bbfb\"",
   "ResourceType": "FirewallRuleGroup"
 }
 ```
@@ -1555,9 +1555,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetOutpostResolver
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 16
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Id": "example"
@@ -1568,7 +1568,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {}
 ```
@@ -1584,9 +1584,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetResolverConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceId": "example"
@@ -1597,7 +1597,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 111
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1616,9 +1616,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetResolverDnssecConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceId": "example"
@@ -1629,11 +1629,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 140
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "AccessDeniedException",
-  "Message": "[RSLVR-01803] Access to resource is denied. Trace Id: \"1-6b2260c2-5fc34199a50fcfcbc7bb342a\""
+  "Message": "[RSLVR-01803] Access to resource is denied. Trace Id: \"1-6b36b7c1-160f46a19f8b02e26dd1eafd\""
 }
 ```
 
@@ -1648,9 +1648,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetResolverEndpoint
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverEndpointId": "example"
@@ -1661,7 +1661,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 152
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1681,9 +1681,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetResolverQueryLogConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverQueryLogConfigId": "example"
@@ -1694,11 +1694,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 211
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-01601] The specified query logging configuration doesn't exist. Trace Id: \"1-6b2260c2-445c466aaaaa771460f7d452\"",
+  "Message": "[RSLVR-01601] The specified query logging configuration doesn't exist. Trace Id: \"1-6b36b7c1-0caa491b871f7b59770e5be0\"",
   "ResourceType": "ResolverQueryLogConfig"
 }
 ```
@@ -1714,9 +1714,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetResolverQueryLogConfigAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverQueryLogConfigAssociationId": "example"
@@ -1727,11 +1727,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 234
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-01602] The specified query logging configuration association doesn't exist. Trace Id: \"1-6b2260c2-66d04a5cafe335584afe4215\"",
+  "Message": "[RSLVR-01602] The specified query logging configuration association doesn't exist. Trace Id: \"1-6b36b7c1-d8344367990ff5c2ec70862d\"",
   "ResourceType": "ResolverQueryLogConfigAssociation"
 }
 ```
@@ -1747,9 +1747,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetResolverQueryLogConfigPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Arn": "arn:aws:route53resolver:us-east-1:000000000000:example/example"
@@ -1760,11 +1760,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 124
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "AccessDeniedException",
-  "Message": "[RSLVR-01600] Access denied Trace Id: \"1-6b2260c2-197847eeb88a10b895390e7f\""
+  "Message": "[RSLVR-01600] Access denied Trace Id: \"1-6b36b7c1-daf24aa9903ee72ebebc1725\""
 }
 ```
 
@@ -1779,9 +1779,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetResolverRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverRuleId": "example"
@@ -1792,7 +1792,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 144
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1812,9 +1812,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetResolverRuleAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 39
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverRuleAssociationId": "example"
@@ -1825,7 +1825,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 143
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1845,9 +1845,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.GetResolverRulePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Arn": "arn:aws:route53resolver:us-east-1:000000000000:example/example"
@@ -1858,7 +1858,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 155
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "UnknownResourceException",
@@ -1877,9 +1877,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ImportFirewallDomains
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallDomainListId": "example",
@@ -1892,7 +1892,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 96
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1911,9 +1911,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListFirewallConfigs
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1922,13 +1922,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 148
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallConfigs": [
     {
-      "Id": "rslvr-fc-cd1614f060ae790f",
-      "ResourceId": "vpc-00000000000000001",
+      "Id": "rslvr-fc-b7a6a672572d8875",
+      "ResourceId": "vpc-0000002cf1a8dcdaf",
       "OwnerId": "000000000000",
       "FirewallFailOpen": "DISABLED"
     }
@@ -1947,9 +1947,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListFirewallDomainLists
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1958,7 +1958,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 1652
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallDomainLists": [
@@ -1994,9 +1994,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListFirewallDomains
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 34
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallDomainListId": "example"
@@ -2007,11 +2007,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 197
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-39cf4057a34ea0f8db0638c4\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-583b47938a5203b0965273e6\"",
   "ResourceType": "FirewallDomainList"
 }
 ```
@@ -2027,9 +2027,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListFirewallRuleDomains
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 33
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupId": "example"
@@ -2040,11 +2040,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 196
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-22994249b4f1ee126ccb7a71\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-ce614744912644d1efe71ae9\"",
   "ResourceType": "FirewallRuleGroup"
 }
 ```
@@ -2060,9 +2060,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListFirewallRuleGroupAssociations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2071,7 +2071,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 36
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRuleGroupAssociations": []
@@ -2089,9 +2089,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListFirewallRuleGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2100,7 +2100,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 260
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRuleGroups": [
@@ -2127,9 +2127,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListFirewallRuleTypes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2137,30 +2137,30 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 4926
-date: Wed, 16 Dec 2026 09:58:26 GMT
+content-length: 8674
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "FirewallRuleTypes": [
     {
-      "RuleType": "FirewallAdvancedContentCategory",
-      "Value": "ADULT_CONTENT",
-      "DisplayName": "Adult content",
-      "Description": "Matches DNS queries for domains in the Amazon Web Services-managed adult content content category."
+      "RuleType": "PartnerThreatProtection",
+      "Value": "INFOBLOX_INFORMATIONAL",
+      "DisplayName": "Infoblox - Informational",
+      "Description": "Threat protection powered by Infoblox",
+      "SubscriptionInfo": {
+        "VendorName": "Infoblox",
+        "ProductId": "prod-hj7btqc2xlacw"
+      }
     },
     {
-      "RuleType": "FirewallAdvancedContentCategory",
-      "Value": "ALCOHOL_AND_TOBACCO",
-      "DisplayName": "Alcohol and tobacco",
-      "Description": "Matches DNS queries for domains in the Amazon Web Services-managed alcohol and tobacco content category."
-    },
-    {
-      "RuleType": "FirewallAdvancedContentCategory",
-      "Value": "CRIMINAL_ACTIVITY",
-      "DisplayName": "Criminal activity",
-      "Description": "Matches DNS queries for domains in the Amazon Web Services-managed criminal activity content category."
-    },
-… (116 more lines)
+      "RuleType": "PartnerThreatProtection",
+      "Value": "INFOBLOX_LOW_RISK",
+      "DisplayName": "Infoblox - Low Risk",
+      "Description": "Threat protection powered by Infoblox",
+      "SubscriptionInfo": {
+        "VendorName": "Infoblox",
+        "ProductId": "prod-hj7btqc2xlacw"
+… (298 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -2174,9 +2174,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListFirewallRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 33
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupId": "example"
@@ -2187,11 +2187,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 196
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c2-720e4081ba3eb92caf81b3fa\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-0b95453b8b17c05edd2e8ff4\"",
   "ResourceType": "FirewallRuleGroup"
 }
 ```
@@ -2207,9 +2207,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListOutpostResolvers
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2218,7 +2218,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 23
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "OutpostResolvers": []
@@ -2236,9 +2236,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListResolverConfigs
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2246,14 +2246,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 150
-date: Wed, 16 Dec 2026 09:58:26 GMT
+content-length: 149
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "ResolverConfigs": [
     {
-      "Id": "rslvr-rc-b2366ddda475308f0",
-      "ResourceId": "vpc-00000000000000001",
+      "Id": "rslvr-rc-4a397c0df5674b47",
+      "ResourceId": "vpc-0000002cf1a8dcdaf",
       "OwnerId": "000000000000",
       "AutodefinedReverse": "ENABLED"
     }
@@ -2272,9 +2272,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListResolverDnssecConfigs
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2283,7 +2283,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 28
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "ResolverDnssecConfigs": []
@@ -2301,9 +2301,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListResolverEndpointIpAddresses
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverEndpointId": "example"
@@ -2314,7 +2314,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 152
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2334,9 +2334,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListResolverEndpoints
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2345,7 +2345,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 41
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "MaxResults": 100,
@@ -2364,9 +2364,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListResolverQueryLogConfigAssociations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2375,7 +2375,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 79
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "TotalCount": 0,
@@ -2395,9 +2395,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListResolverQueryLogConfigs
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2406,7 +2406,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 68
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "TotalCount": 0,
@@ -2426,9 +2426,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListResolverRuleAssociations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2437,7 +2437,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 48
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "MaxResults": 100,
@@ -2456,9 +2456,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListResolverRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2467,7 +2467,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 349
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "MaxResults": 100,
@@ -2498,9 +2498,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:route53resolver:us-east-1:000000000000:example/example"
@@ -2511,7 +2511,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 111
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2530,9 +2530,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.PutFirewallRuleGroupPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 108
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Arn": "arn:aws:route53resolver:us-east-1:000000000000:example/example",
@@ -2544,11 +2544,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 259
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
-  "Message": "[RSLVR-02035] The specified IAM policy isn't valid: \"example\". Provide a valid policy that allows a DNS Firewall rule group to be shared with another AWS account. Trace Id: \"1-6b2260c3-472a4704953d28af862add4b\""
+  "Message": "[RSLVR-02035] The specified IAM policy isn't valid: \"example\". Provide a valid policy that allows a DNS Firewall rule group to be shared with another AWS account. Trace Id: \"1-6b36b7c1-d18a434e94ac74bc6c383a0d\""
 }
 ```
 
@@ -2563,9 +2563,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.PutResolverQueryLogConfigPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 113
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Arn": "arn:aws:route53resolver:us-east-1:000000000000:example/example",
@@ -2577,7 +2577,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 166
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -2596,9 +2596,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.PutResolverRulePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 103
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Arn": "arn:aws:route53resolver:us-east-1:000000000000:example/example",
@@ -2610,7 +2610,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 75
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "InvalidPolicyDocument",
@@ -2629,9 +2629,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 125
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:route53resolver:us-east-1:000000000000:example/example",
@@ -2648,7 +2648,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 111
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2667,9 +2667,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:route53resolver:us-east-1:000000000000:example/example",
@@ -2683,7 +2683,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 111
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2702,9 +2702,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UpdateFirewallConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceId": "example",
@@ -2716,11 +2716,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 161
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c3-c5684f6c8f08346d09415ac2\""
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-81574d37880b979b74fd5c9c\""
 }
 ```
 
@@ -2735,9 +2735,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UpdateFirewallDomains
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallDomainListId": "example",
@@ -2752,11 +2752,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 197
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c3-3dc3459b970d783900bef542\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-2ad44eca8eea10d8765ff78a\"",
   "ResourceType": "FirewallDomainList"
 }
 ```
@@ -2772,9 +2772,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UpdateFirewallRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 33
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupId": "example"
@@ -2785,11 +2785,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 196
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c3-7bd04d809139836265ae1adc\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-a0114706b0fb2304f08c23b4\"",
   "ResourceType": "FirewallRuleGroup"
 }
 ```
@@ -2805,9 +2805,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UpdateFirewallRuleGroupAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallRuleGroupAssociationId": "example"
@@ -2818,11 +2818,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 207
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b2260c3-038a47bbb941c98fa4d8135f\"",
+  "Message": "[RSLVR-02025] Can’t find the resource with ID \"example\". Trace Id: \"1-6b36b7c1-54a64682ba07325aaaad2105\"",
   "ResourceType": "FirewallRuleGroupAssociation"
 }
 ```
@@ -2838,9 +2838,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UpdateOutpostResolver
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 16
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Id": "example"
@@ -2851,7 +2851,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 139
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2871,9 +2871,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UpdateResolverConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceId": "example",
@@ -2885,7 +2885,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 111
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2904,9 +2904,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UpdateResolverDnssecConfig
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceId": "example",
@@ -2918,11 +2918,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 140
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "AccessDeniedException",
-  "Message": "[RSLVR-01803] Access to resource is denied. Trace Id: \"1-6b2260c3-b491426e841869d725231f17\""
+  "Message": "[RSLVR-01803] Access to resource is denied. Trace Id: \"1-6b36b7c1-d05d42c8bb746955f7b289f8\""
 }
 ```
 
@@ -2937,9 +2937,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UpdateResolverEndpoint
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverEndpointId": "example"
@@ -2950,7 +2950,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 152
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2970,9 +2970,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Route53Resolver.UpdateResolverRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095827Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53resolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResolverRuleId": "example",
@@ -2984,7 +2984,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 144
-date: Wed, 16 Dec 2026 09:58:27 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",

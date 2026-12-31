@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `network-firewall`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `network-firewall`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListFirewalls`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095813Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 201
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleGroupName": "docs-demo-allow-https",
@@ -63,15 +63,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-content-length: 504
-date: Wed, 16 Dec 2026 09:58:13 GMT
+content-length: 494
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
-  "UpdateToken": "d9a64b3f-83ef-4038-843a-e93a1b5427ae",
+  "UpdateToken": "8490af6c-9f76-4a4a-b609-dd6205f46610",
   "RuleGroupResponse": {
     "RuleGroupArn": "arn:aws:network-firewall:us-east-1:000000000000:stateful-rulegroup/docs-demo-allow-https",
     "RuleGroupName": "docs-demo-allow-https",
-    "RuleGroupId": "5539f388-84de-416d-bc13-daed65fa51f6",
+    "RuleGroupId": "ccd8a294-02e1-47ab-ad30-b0728b42b0b3",
     "Type": "STATEFUL",
     "Capacity": 100,
     "RuleGroupStatus": "ACTIVE",
@@ -81,7 +81,7 @@ date: Wed, 16 Dec 2026 09:58:13 GMT
       "KeyId": "AWS_OWNED_KMS_KEY",
       "Type": "AWS_OWNED_KMS_KEY"
     },
-    "LastModifiedTime": 1797415093.957521
+    "LastModifiedTime": 1798748091
   }
 }
 ```
@@ -97,9 +97,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateFirewallPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095813Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 305
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallPolicyName": "docs-demo-policy",
@@ -124,15 +124,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-content-length: 566
-date: Wed, 16 Dec 2026 09:58:13 GMT
+content-length: 556
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
-  "UpdateToken": "6868bb7b-9c68-431a-9747-21d44ca3bccc",
+  "UpdateToken": "3815cbf1-fd7e-42b4-b35a-9074ad18003a",
   "FirewallPolicyResponse": {
     "FirewallPolicyName": "docs-demo-policy",
     "FirewallPolicyArn": "arn:aws:network-firewall:us-east-1:000000000000:firewall-policy/docs-demo-policy",
-    "FirewallPolicyId": "a5e58c69-cc33-4c13-bd97-597188c0c051",
+    "FirewallPolicyId": "24bccf72-6f91-4163-97ce-9ff35cf04ade",
     "FirewallPolicyStatus": "ACTIVE",
     "ConsumedStatelessRuleCapacity": 0,
     "ConsumedStatefulRuleCapacity": 100,
@@ -142,7 +142,7 @@ date: Wed, 16 Dec 2026 09:58:13 GMT
       "KeyId": "AWS_OWNED_KMS_KEY",
       "Type": "AWS_OWNED_KMS_KEY"
     },
-    "LastModifiedTime": 1797415093.9699671
+    "LastModifiedTime": 1798748091
   }
 }
 ```
@@ -158,17 +158,17 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateFirewall
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095813Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 225
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallName": "docs-demo-fw",
   "FirewallPolicyArn": "arn:aws:network-firewall:us-east-1:000000000000:firewall-policy/docs-demo-policy",
-  "VpcId": "vpc-00000000000000001",
+  "VpcId": "vpc-0000002cf1a8dcdaf",
   "SubnetMappings": [
     {
-      "SubnetId": "subnet-00000000000000007"
+      "SubnetId": "subnet-0000002cf1aed32e1"
     }
   ]
 }
@@ -180,23 +180,23 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 993
-date: Wed, 16 Dec 2026 09:58:13 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "Firewall": {
     "FirewallName": "docs-demo-fw",
     "FirewallArn": "arn:aws:network-firewall:us-east-1:000000000000:firewall/docs-demo-fw",
     "FirewallPolicyArn": "arn:aws:network-firewall:us-east-1:000000000000:firewall-policy/docs-demo-policy",
-    "VpcId": "vpc-00000000000000001",
+    "VpcId": "vpc-0000002cf1a8dcdaf",
     "SubnetMappings": [
       {
-        "SubnetId": "subnet-00000000000000007"
+        "SubnetId": "subnet-0000002cf1aed32e1"
       }
     ],
     "DeleteProtection": false,
     "SubnetChangeProtection": false,
     "FirewallPolicyChangeProtection": false,
-    "FirewallId": "bfc00047-f8b1-4d60-bb84-c0829b5d224b",
+    "FirewallId": "948aacab-a914-4530-8cdf-eb3f389916a4",
     "EncryptionConfiguration": {
       "KeyId": "AWS_OWNED_KMS_KEY",
       "Type": "AWS_OWNED_KMS_KEY"
@@ -209,14 +209,14 @@ date: Wed, 16 Dec 2026 09:58:13 GMT
     "SyncStates": {
       "us-east-1a": {
         "Attachment": {
-          "SubnetId": "subnet-00000000000000007",
-          "EndpointId": "vpce-000000000000000bf",
+          "SubnetId": "subnet-0000002cf1aed32e1",
+          "EndpointId": "vpce-0000002cf35fa6442",
           "Status": "CREATING"
         },
         "Config": {
           "arn:aws:network-firewall:us-east-1:000000000000:firewall-policy/docs-demo-policy": {
             "SyncStatus": "IN_SYNC",
-            "UpdateToken": "0bc902cf-94b3-4319-95f3-6f9f96e11c0e"
+            "UpdateToken": "e4ccf667-bab9-4357-8116-e9be1f768707"
           }
         }
       }
@@ -238,9 +238,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeFirewall
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095813Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallName": "docs-demo-fw"
@@ -253,24 +253,24 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 1056
-date: Wed, 16 Dec 2026 09:58:13 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
-  "UpdateToken": "0bc902cf-94b3-4319-95f3-6f9f96e11c0e",
+  "UpdateToken": "e4ccf667-bab9-4357-8116-e9be1f768707",
   "Firewall": {
     "FirewallName": "docs-demo-fw",
     "FirewallArn": "arn:aws:network-firewall:us-east-1:000000000000:firewall/docs-demo-fw",
     "FirewallPolicyArn": "arn:aws:network-firewall:us-east-1:000000000000:firewall-policy/docs-demo-policy",
-    "VpcId": "vpc-00000000000000001",
+    "VpcId": "vpc-0000002cf1a8dcdaf",
     "SubnetMappings": [
       {
-        "SubnetId": "subnet-00000000000000007"
+        "SubnetId": "subnet-0000002cf1aed32e1"
       }
     ],
     "DeleteProtection": false,
     "SubnetChangeProtection": false,
     "FirewallPolicyChangeProtection": false,
-    "FirewallId": "bfc00047-f8b1-4d60-bb84-c0829b5d224b",
+    "FirewallId": "948aacab-a914-4530-8cdf-eb3f389916a4",
     "Tags": [],
     "EncryptionConfiguration": {
       "KeyId": "AWS_OWNED_KMS_KEY",
@@ -284,14 +284,14 @@ date: Wed, 16 Dec 2026 09:58:13 GMT
     "SyncStates": {
       "us-east-1a": {
         "Attachment": {
-          "SubnetId": "subnet-00000000000000007",
-          "EndpointId": "vpce-000000000000000bf",
+          "SubnetId": "subnet-0000002cf1aed32e1",
+          "EndpointId": "vpce-0000002cf35fa6442",
           "Status": "CREATING"
         },
         "Config": {
           "arn:aws:network-firewall:us-east-1:000000000000:firewall-policy/docs-demo-policy": {
             "SyncStatus": "IN_SYNC",
-            "UpdateToken": "0bc902cf-94b3-4319-95f3-6f9f96e11c0e"
+            "UpdateToken": "e4ccf667-bab9-4357-8116-e9be1f768707"
           }
         }
       }
@@ -311,9 +311,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteFirewallPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallPolicyName": "docs-demo-policy"
@@ -326,7 +326,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 105
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidOperationException",
@@ -345,9 +345,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteFirewall
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallName": "docs-demo-fw"
@@ -360,23 +360,23 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 999
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "Firewall": {
     "FirewallName": "docs-demo-fw",
     "FirewallArn": "arn:aws:network-firewall:us-east-1:000000000000:firewall/docs-demo-fw",
     "FirewallPolicyArn": "arn:aws:network-firewall:us-east-1:000000000000:firewall-policy/docs-demo-policy",
-    "VpcId": "vpc-00000000000000001",
+    "VpcId": "vpc-0000002cf1a8dcdaf",
     "SubnetMappings": [
       {
-        "SubnetId": "subnet-00000000000000007"
+        "SubnetId": "subnet-0000002cf1aed32e1"
       }
     ],
     "DeleteProtection": false,
     "SubnetChangeProtection": false,
     "FirewallPolicyChangeProtection": false,
-    "FirewallId": "bfc00047-f8b1-4d60-bb84-c0829b5d224b",
+    "FirewallId": "948aacab-a914-4530-8cdf-eb3f389916a4",
     "Tags": [],
     "EncryptionConfiguration": {
       "KeyId": "AWS_OWNED_KMS_KEY",
@@ -390,14 +390,14 @@ date: Wed, 16 Dec 2026 09:58:14 GMT
     "SyncStates": {
       "us-east-1a": {
         "Attachment": {
-          "SubnetId": "subnet-00000000000000007",
-          "EndpointId": "vpce-000000000000000bf",
+          "SubnetId": "subnet-0000002cf1aed32e1",
+          "EndpointId": "vpce-0000002cf35fa6442",
           "Status": "DELETING"
         },
         "Config": {
           "arn:aws:network-firewall:us-east-1:000000000000:firewall-policy/docs-demo-policy": {
             "SyncStatus": "IN_SYNC",
-            "UpdateToken": "0bc902cf-94b3-4319-95f3-6f9f96e11c0e"
+            "UpdateToken": "e4ccf667-bab9-4357-8116-e9be1f768707"
           }
         }
       }
@@ -417,9 +417,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeFirewall
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallName": "docs-demo-fw"
@@ -432,7 +432,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 116
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -451,9 +451,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteFirewallPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallPolicyName": "docs-demo-policy"
@@ -465,14 +465,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-content-length: 525
-date: Wed, 16 Dec 2026 09:58:14 GMT
+content-length: 515
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "FirewallPolicyResponse": {
     "FirewallPolicyName": "docs-demo-policy",
     "FirewallPolicyArn": "arn:aws:network-firewall:us-east-1:000000000000:firewall-policy/docs-demo-policy",
-    "FirewallPolicyId": "a5e58c69-cc33-4c13-bd97-597188c0c051",
+    "FirewallPolicyId": "24bccf72-6f91-4163-97ce-9ff35cf04ade",
     "FirewallPolicyStatus": "DELETING",
     "Tags": [],
     "ConsumedStatelessRuleCapacity": 0,
@@ -483,7 +483,7 @@ date: Wed, 16 Dec 2026 09:58:14 GMT
       "KeyId": "AWS_OWNED_KMS_KEY",
       "Type": "AWS_OWNED_KMS_KEY"
     },
-    "LastModifiedTime": 1797415094.0214012
+    "LastModifiedTime": 1798748091
   }
 }
 ```
@@ -499,9 +499,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleGroupName": "docs-demo-allow-https",
@@ -514,14 +514,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-content-length: 463
-date: Wed, 16 Dec 2026 09:58:14 GMT
+content-length: 453
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "RuleGroupResponse": {
     "RuleGroupArn": "arn:aws:network-firewall:us-east-1:000000000000:stateful-rulegroup/docs-demo-allow-https",
     "RuleGroupName": "docs-demo-allow-https",
-    "RuleGroupId": "5539f388-84de-416d-bc13-daed65fa51f6",
+    "RuleGroupId": "ccd8a294-02e1-47ab-ad30-b0728b42b0b3",
     "Type": "STATEFUL",
     "Capacity": 100,
     "RuleGroupStatus": "DELETING",
@@ -532,7 +532,7 @@ date: Wed, 16 Dec 2026 09:58:14 GMT
       "KeyId": "AWS_OWNED_KMS_KEY",
       "Type": "AWS_OWNED_KMS_KEY"
     },
-    "LastModifiedTime": 1797415094.0258412
+    "LastModifiedTime": 1798748091
   }
 }
 ```
@@ -541,7 +541,7 @@ date: Wed, 16 Dec 2026 09:58:14 GMT
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 85 operations, 3 accepted the placeholder call, 45 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.629* answered `501` in 1.0.595. Operations marked *Implemented as of emulator 1.0.595* answered `501` in 1.0.385 and were captured again on 2026-11-24.
+Of 85 operations, 4 accepted the placeholder call, 40 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.1528* answered `501` in 1.0.1285. Operations marked *Implemented as of emulator 1.0.629* answered `501` in 1.0.595. Operations marked *Implemented as of emulator 1.0.595* answered `501` in 1.0.385 and were captured again on 2026-11-24.
 
 ### AcceptNetworkFirewallTransitGatewayAttachment
 
@@ -552,9 +552,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.AcceptNetworkFirewallTransitGatewayAttachment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TransitGatewayAttachmentId": "example"
@@ -565,7 +565,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 212
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -584,9 +584,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.AssociateAvailabilityZones
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AvailabilityZoneMappings": [
@@ -601,7 +601,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 127
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -620,9 +620,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.AssociateFirewallPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallPolicyArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example"
@@ -633,7 +633,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -652,9 +652,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.AssociateSubnets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SubnetMappings": [
@@ -669,7 +669,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -688,9 +688,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.AttachRuleGroupsToProxyConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleGroups": [
@@ -704,7 +704,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 122
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -723,9 +723,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateContainerAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 169
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ContainerAssociationName": "example",
@@ -742,7 +742,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 127
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -761,9 +761,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateFirewall
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 111
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallName": "example",
@@ -775,7 +775,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -794,9 +794,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateFirewallPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 135
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallPolicyName": "example",
@@ -815,7 +815,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 139
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -834,9 +834,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateProxy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ProxyName": "example",
@@ -849,7 +849,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 97
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -868,9 +868,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateProxyConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ProxyConfigurationName": "example",
@@ -882,7 +882,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 110
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -901,9 +901,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateProxyRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ProxyRuleGroupName": "example"
@@ -914,7 +914,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 106
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -933,9 +933,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateProxyRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 12
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Rules": {}
@@ -946,7 +946,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 102
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -965,9 +965,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleGroupName": "example",
@@ -980,7 +980,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 108
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -994,14 +994,16 @@ date: Wed, 16 Dec 2026 09:58:14 GMT
 
 Creates an Network Firewall TLS inspection configuration.
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateTLSInspectionConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TLSInspectionConfigurationName": "example",
@@ -1010,18 +1012,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-content-length: 133
-date: Wed, 16 Dec 2026 09:58:14 GMT
+content-length: 132
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
-  "__type": "NotImplemented",
-  "message": "operation CreateTLSInspectionConfiguration is scaffolded but not implemented in this emulator"
+  "__type": "InvalidRequestException",
+  "Message": "TLS inspection configuration must have exactly one server certificate configuration"
 }
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`400` `InvalidRequestException`: the placeholder values failed the operation's input validation.
 
 ### CreateVpcEndpointAssociation
 
@@ -1032,9 +1034,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.CreateVpcEndpointAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example",
@@ -1049,7 +1051,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 184
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -1068,9 +1070,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteContainerAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1079,7 +1081,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 127
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1098,9 +1100,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteFirewall
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1109,7 +1111,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -1128,9 +1130,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteFirewallPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1139,7 +1141,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 116
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -1158,9 +1160,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteNetworkFirewallTransitGatewayAttachment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TransitGatewayAttachmentId": "example"
@@ -1171,7 +1173,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 212
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -1190,9 +1192,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteProxy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "NatGatewayId": "example"
@@ -1203,7 +1205,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1222,9 +1224,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteProxyConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1233,7 +1235,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 110
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1252,9 +1254,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteProxyRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1263,7 +1265,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 106
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1282,9 +1284,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteProxyRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 21
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Rules": [
@@ -1297,7 +1299,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 102
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1316,9 +1318,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example"
@@ -1329,7 +1331,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 116
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1348,9 +1350,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1359,7 +1361,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 106
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -1373,31 +1375,33 @@ date: Wed, 16 Dec 2026 09:58:14 GMT
 
 Deletes the specified TLSInspectionConfiguration .
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteTLSInspectionConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-content-length: 133
-date: Wed, 16 Dec 2026 09:58:14 GMT
+content-length: 140
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
-  "__type": "NotImplemented",
-  "message": "operation DeleteTLSInspectionConfiguration is scaffolded but not implemented in this emulator"
+  "__type": "InvalidRequestException",
+  "Message": "At least one of TLSInspectionConfigurationName or TLSInspectionConfigurationArn must be set"
 }
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`400` `InvalidRequestException`: the placeholder values failed the operation's input validation.
 
 ### DeleteVpcEndpointAssociation
 
@@ -1408,9 +1412,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DeleteVpcEndpointAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "VpcEndpointAssociationArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example"
@@ -1421,7 +1425,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 129
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1440,9 +1444,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeContainerAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1451,7 +1455,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 129
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1470,9 +1474,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeFirewall
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1481,7 +1485,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -1500,9 +1504,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeFirewallMetadata
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1511,7 +1515,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1530,9 +1534,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeFirewallPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1541,7 +1545,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 116
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -1560,9 +1564,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeFlowOperation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example",
@@ -1574,7 +1578,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 226
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -1593,9 +1597,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeLoggingConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1604,7 +1608,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -1623,9 +1627,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeProxy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1634,7 +1638,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 114
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1653,9 +1657,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeProxyConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1664,7 +1668,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 112
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1683,9 +1687,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeProxyRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 27
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ProxyRuleName": "example"
@@ -1696,7 +1700,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 103
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1715,9 +1719,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeProxyRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1726,7 +1730,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 108
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1745,9 +1749,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example"
@@ -1758,7 +1762,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 116
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1777,9 +1781,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1788,7 +1792,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 106
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -1802,31 +1806,33 @@ date: Wed, 16 Dec 2026 09:58:14 GMT
 
 High-level information about a rule group, returned by operations like create and describe.
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeRuleGroupMetadata
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-content-length: 126
-date: Wed, 16 Dec 2026 09:58:14 GMT
+content-length: 106
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
-  "__type": "NotImplemented",
-  "message": "operation DescribeRuleGroupMetadata is scaffolded but not implemented in this emulator"
+  "__type": "InvalidRequestException",
+  "Message": "At least one of RuleGroupName or RuleGroupArn must be set"
 }
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`400` `InvalidRequestException`: the placeholder values failed the operation's input validation.
 
 ### DescribeRuleGroupSummary
 
@@ -1837,9 +1843,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeRuleGroupSummary
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1848,7 +1854,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1862,31 +1868,33 @@ Not implemented in the emulator yet: it answers `501 NotImplemented` for every r
 
 Returns the data objects for the specified TLS inspection configuration.
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeTLSInspectionConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-content-length: 135
-date: Wed, 16 Dec 2026 09:58:14 GMT
+content-length: 140
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
-  "__type": "NotImplemented",
-  "message": "operation DescribeTLSInspectionConfiguration is scaffolded but not implemented in this emulator"
+  "__type": "InvalidRequestException",
+  "Message": "At least one of TLSInspectionConfigurationName or TLSInspectionConfigurationArn must be set"
 }
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`400` `InvalidRequestException`: the placeholder values failed the operation's input validation.
 
 ### DescribeVpcEndpointAssociation
 
@@ -1897,9 +1905,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DescribeVpcEndpointAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "VpcEndpointAssociationArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example"
@@ -1910,7 +1918,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 131
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1929,9 +1937,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DetachRuleGroupsFromProxyConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UpdateToken": "example"
@@ -1942,7 +1950,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 124
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1961,9 +1969,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DisassociateAvailabilityZones
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AvailabilityZoneMappings": [
@@ -1978,7 +1986,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 130
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -1997,9 +2005,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.DisassociateSubnets
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SubnetIds": [
@@ -2012,7 +2020,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 328
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -2031,9 +2039,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.GetAnalysisReportResults
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AnalysisReportId": "example"
@@ -2044,7 +2052,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2063,9 +2071,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListAnalysisReports
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2074,7 +2082,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 120
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2093,9 +2101,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListContainerAssociations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2104,7 +2112,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 126
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2123,9 +2131,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListFirewallPolicies
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2134,7 +2142,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 23
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "FirewallPolicies": []
@@ -2152,9 +2160,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListFirewalls
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2163,7 +2171,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 16
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "Firewalls": []
@@ -2181,9 +2189,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListFlowOperationResults
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example",
@@ -2195,7 +2203,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 226
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -2214,9 +2222,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListFlowOperations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example"
@@ -2227,7 +2235,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 116
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2246,9 +2254,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListProxies
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2257,7 +2265,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 97
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2276,9 +2284,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListProxyConfigurations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2287,7 +2295,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 109
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2306,9 +2314,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListProxyRuleGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2317,7 +2325,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 105
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2336,9 +2344,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListRuleGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2347,7 +2355,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 17
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "RuleGroups": []
@@ -2360,31 +2368,32 @@ Accepted: the emulator answered `200 OK` even with placeholder values.
 
 Retrieves the metadata for the TLS inspection configurations that you have defined.
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListTLSInspectionConfigurations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-content-length: 132
-date: Wed, 16 Dec 2026 09:58:14 GMT
+content-length: 34
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
-  "__type": "NotImplemented",
-  "message": "operation ListTLSInspectionConfigurations is scaffolded but not implemented in this emulator"
+  "TLSInspectionConfigurations": []
 }
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+Accepted: the emulator answered `200 OK` even with placeholder values.
 
 ### ListTagsForResource
 
@@ -2395,9 +2404,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 80
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example"
@@ -2408,7 +2417,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 194
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -2427,9 +2436,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.ListVpcEndpointAssociations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2438,7 +2447,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 128
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2457,9 +2466,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.PutResourcePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example",
@@ -2471,7 +2480,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 186
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -2490,9 +2499,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.RejectNetworkFirewallTransitGatewayAttachment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TransitGatewayAttachmentId": "example"
@@ -2503,7 +2512,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 212
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -2522,9 +2531,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.StartAnalysisReport
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AnalysisType": "TLS_SNI"
@@ -2535,7 +2544,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 120
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2554,9 +2563,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.StartFlowCapture
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example",
@@ -2570,7 +2579,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 117
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2589,9 +2598,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.StartFlowFlush
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example",
@@ -2605,7 +2614,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 116
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -2624,9 +2633,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 125
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example",
@@ -2643,7 +2652,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 194
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -2662,9 +2671,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:networkfirewall:us-east-1:000000000000:example/example",
@@ -2678,7 +2687,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 194
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -2697,9 +2706,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateAvailabilityZoneChangeProtection
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AvailabilityZoneChangeProtection": false
@@ -2710,7 +2719,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 139
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2729,9 +2738,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateContainerAssociation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 156
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Type": "ECS",
@@ -2748,7 +2757,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 222
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -2769,9 +2778,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateFirewallAnalysisSettings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2780,7 +2789,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -2799,9 +2808,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateFirewallDeleteProtection
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DeleteProtection": false
@@ -2812,7 +2821,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -2831,9 +2840,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateFirewallDescription
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2842,7 +2851,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -2861,9 +2870,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateFirewallEncryptionConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2872,7 +2881,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 138
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -2891,9 +2900,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateFirewallPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 128
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UpdateToken": "example",
@@ -2912,7 +2921,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 222
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -2933,9 +2942,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateFirewallPolicyChangeProtection
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "FirewallPolicyChangeProtection": false
@@ -2946,7 +2955,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -2965,9 +2974,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateLoggingConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2976,7 +2985,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -2995,9 +3004,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateProxy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "NatGatewayId": "example",
@@ -3009,7 +3018,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 97
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -3028,9 +3037,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateProxyConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DefaultRulePhaseActions": {},
@@ -3042,7 +3051,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 110
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -3061,9 +3070,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateProxyRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ProxyRuleName": "example",
@@ -3075,7 +3084,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 101
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -3094,9 +3103,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateProxyRuleGroupPriorities
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleGroups": [
@@ -3110,7 +3119,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 116
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -3129,9 +3138,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateProxyRulePriorities
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleGroupRequestPhase": "PRE_DNS",
@@ -3146,7 +3155,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 111
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -3165,9 +3174,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateProxySettings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -3176,7 +3185,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
 content-length: 120
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "NotImplemented",
@@ -3195,9 +3204,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateRuleGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UpdateToken": "example"
@@ -3208,7 +3217,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 222
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",
@@ -3225,9 +3234,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateSubnetChangeProtection
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SubnetChangeProtection": false
@@ -3238,7 +3247,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "InvalidRequestException",
@@ -3257,9 +3266,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: NetworkFirewall_20201112.UpdateTLSInspectionConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095814Z
+X-Amz-Date: 20261231T201451Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/network-firewall/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "TLSInspectionConfiguration": {},
@@ -3271,7 +3280,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ne
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 222
-date: Wed, 16 Dec 2026 09:58:14 GMT
+date: Thu, 31 Dec 2026 20:14:51 GMT
 
 {
   "__type": "ValidationException",

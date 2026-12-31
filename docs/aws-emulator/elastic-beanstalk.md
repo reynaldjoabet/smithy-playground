@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `elasticbeanstalk`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `elasticbeanstalk`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeApplications`:
 
@@ -37,9 +37,9 @@ Create an application and an environment on a platform the service lists, look a
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095741Z
+X-Amz-Date: 20261231T201424Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateApplication
 &Version=2010-12-01
@@ -53,7 +53,7 @@ Action=CreateApplication
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1059
-date: Wed, 16 Dec 2026 09:57:41 GMT
+date: Thu, 31 Dec 2026 20:14:24 GMT
 
 <CreateApplicationResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <CreateApplicationResult>
@@ -61,8 +61,8 @@ date: Wed, 16 Dec 2026 09:57:41 GMT
       <ApplicationArn>arn:aws:elasticbeanstalk:us-east-1:000000000000:application/docs-demo</ApplicationArn>
       <ApplicationName>docs-demo</ApplicationName>
       <Description>docs demo</Description>
-      <DateCreated>2026-12-16T09:57:41.547Z</DateCreated>
-      <DateUpdated>2026-12-16T09:57:41.547Z</DateUpdated>
+      <DateCreated>2026-12-31T20:14:24.339Z</DateCreated>
+      <DateUpdated>2026-12-31T20:14:24.339Z</DateUpdated>
       <Versions></Versions>
       <ConfigurationTemplates></ConfigurationTemplates>
       <ResourceLifecycleConfig>
@@ -82,7 +82,7 @@ date: Wed, 16 Dec 2026 09:57:41 GMT
     </Application>
   </CreateApplicationResult>
   <ResponseMetadata>
-    <RequestId>3c93e2d4-e819-41e4-9bf4-9902000ed98b</RequestId>
+    <RequestId>9d4d9797-0d3c-4b81-9a25-9f019900b80a</RequestId>
   </ResponseMetadata>
 </CreateApplicationResponse>
 ```
@@ -97,9 +97,9 @@ The platforms an environment can run on.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095741Z
+X-Amz-Date: 20261231T201424Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListAvailableSolutionStacks
 &Version=2010-12-01
@@ -110,12 +110,13 @@ Action=ListAvailableSolutionStacks
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 10214
-date: Wed, 16 Dec 2026 09:57:41 GMT
+content-length: 10654
+date: Thu, 31 Dec 2026 20:14:24 GMT
 
 <ListAvailableSolutionStacksResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <ListAvailableSolutionStacksResult>
     <SolutionStacks>
+      <member>64bit Amazon Linux 2023 v3.5.0 running .NET 11</member>
       <member>64bit Amazon Linux 2023 v3.5.0 running .NET 10</member>
       <member>64bit Amazon Linux 2023 v3.5.0 running .NET 9</member>
       <member>64bit Amazon Linux 2023 v3.5.0 running .NET 8</member>
@@ -125,8 +126,6 @@ date: Wed, 16 Dec 2026 09:57:41 GMT
       <member>64bit Windows Server Core 2022 v2.18.0 running IIS 10.0</member>
       <member>64bit Windows Server 2019 v2.16.0 running IIS 10.0</member>
       <member>64bit Windows Server Core 2019 v2.16.0 running IIS 10.0</member>
-      <member>64bit Windows Server 2016 v2.12.0 running IIS 10.0</member>
-      <member>64bit Windows Server Core 2016 v2.12.0 running IIS 10.0</member>
       <member>64bit Amazon Linux 2023 v4.2.0 running Docker</member>
       <member>64bit Amazon Linux 2023 v4.2.0 running ECS</member>
       <member>64bit Amazon Linux 2023 v3.5.0 running Go 1</member>
@@ -135,12 +134,15 @@ date: Wed, 16 Dec 2026 09:57:41 GMT
       <member>64bit Amazon Linux 2023 v4.5.0 running Corretto 17</member>
       <member>64bit Amazon Linux 2023 v4.5.0 running Corretto 11</member>
       <member>64bit Amazon Linux 2023 v4.5.0 running Corretto 8</member>
+      <member>64bit Amazon Linux 2023 v6.7.0 running Node.js 26</member>
       <member>64bit Amazon Linux 2023 v6.7.0 running Node.js 24</member>
       <member>64bit Amazon Linux 2023 v6.7.0 running Node.js 22</member>
+      <member>64bit Amazon Linux 2023 v4.6.0 running PHP 8.6</member>
       <member>64bit Amazon Linux 2023 v4.6.0 running PHP 8.5</member>
       <member>64bit Amazon Linux 2023 v4.6.0 running PHP 8.4</member>
       <member>64bit Amazon Linux 2023 v4.6.0 running PHP 8.3</member>
       <member>64bit Amazon Linux 2023 v4.6.0 running PHP 8.2</member>
+      <member>64bit Amazon Linux 2023 v4.7.0 running Python 3.15</member>
       <member>64bit Amazon Linux 2023 v4.7.0 running Python 3.14</member>
       <member>64bit Amazon Linux 2023 v4.7.0 running Python 3.13</member>
       <member>64bit Amazon Linux 2023 v4.7.0 running Python 3.12</member>
@@ -159,21 +161,19 @@ date: Wed, 16 Dec 2026 09:57:41 GMT
     </SolutionStacks>
     <SolutionStackDetails>
       <member xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
+        <SolutionStackName>64bit Amazon Linux 2023 v3.5.0 running .NET 11</SolutionStackName>
+        <PermittedFileTypes>
+          <member>zip</member>
+        </PermittedFileTypes>
+      </member>
+      <member>
         <SolutionStackName>64bit Amazon Linux 2023 v3.5.0 running .NET 10</SolutionStackName>
         <PermittedFileTypes>
           <member>zip</member>
         </PermittedFileTypes>
       </member>
       <member>
-        <SolutionStackName>64bit Amazon Linux 2023 v3.5.0 running .NET 9</SolutionStackName>
-        <PermittedFileTypes>
-          <member>zip</member>
-        </PermittedFileTypes>
-      </member>
-      <member>
-        <SolutionStackName>64bit Amazon Linux 2023 v3.5.0 running .NET 8</SolutionStackName>
-        <PermittedFileTypes>
-… (244 more lines)
+… (258 more lines)
 ```
 
 ### 3. CreateEnvironment
@@ -186,15 +186,15 @@ Without a version, the environment runs the platform's sample application.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095741Z
-Content-Length: 235
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201424Z
+Content-Length: 231
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateEnvironment
 &Version=2010-12-01
 &ApplicationName=docs-demo
 &EnvironmentName=docs-demo-prod
-&SolutionStackName=64bit%20Amazon%20Linux%202023%20v4.7.0%20running%20Python%203.14
+&SolutionStackName=64bit%20Amazon%20Linux%202023%20v4.6.0%20running%20PHP%208.3
 &Tags.member.1.Key=app
 &Tags.member.1.Value=docs-demo
 ```
@@ -204,18 +204,18 @@ Action=CreateEnvironment
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1223
-date: Wed, 16 Dec 2026 09:57:41 GMT
+content-length: 1215
+date: Thu, 31 Dec 2026 20:14:24 GMT
 
 <CreateEnvironmentResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <CreateEnvironmentResult>
     <EnvironmentName>docs-demo-prod</EnvironmentName>
-    <EnvironmentId>e-f9a6fbd1e1</EnvironmentId>
+    <EnvironmentId>e-580fdb6e79</EnvironmentId>
     <ApplicationName>docs-demo</ApplicationName>
-    <SolutionStackName>64bit Amazon Linux 2023 v4.7.0 running Python 3.14</SolutionStackName>
-    <PlatformArn>arn:aws:elasticbeanstalk:us-east-1::platform/Python 3.14 running on 64bit Amazon Linux 2023/4.7.0</PlatformArn>
-    <DateCreated>2026-12-16T09:57:41.561Z</DateCreated>
-    <DateUpdated>2026-12-16T09:57:41.561Z</DateUpdated>
+    <SolutionStackName>64bit Amazon Linux 2023 v4.6.0 running PHP 8.3</SolutionStackName>
+    <PlatformArn>arn:aws:elasticbeanstalk:us-east-1::platform/PHP 8.3 running on 64bit Amazon Linux 2023/4.6.0</PlatformArn>
+    <DateCreated>2026-12-31T20:14:24.396Z</DateCreated>
+    <DateUpdated>2026-12-31T20:14:24.396Z</DateUpdated>
     <Status>Launching</Status>
     <AbortableOperationInProgress>false</AbortableOperationInProgress>
     <Health>Grey</Health>
@@ -231,7 +231,7 @@ date: Wed, 16 Dec 2026 09:57:41 GMT
     <Alerts></Alerts>
   </CreateEnvironmentResult>
   <ResponseMetadata>
-    <RequestId>408b72d2-1614-46cb-aa9d-6e629f3dae4f</RequestId>
+    <RequestId>e7894c84-e093-4e3c-9cbf-7709532d9aba</RequestId>
   </ResponseMetadata>
 </CreateEnvironmentResponse>
 ```
@@ -244,9 +244,9 @@ date: Wed, 16 Dec 2026 09:57:41 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095741Z
+X-Amz-Date: 20261231T201424Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEnvironments
 &Version=2010-12-01
@@ -258,20 +258,20 @@ Action=DescribeEnvironments
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1281
-date: Wed, 16 Dec 2026 09:57:41 GMT
+content-length: 1273
+date: Thu, 31 Dec 2026 20:14:24 GMT
 
 <DescribeEnvironmentsResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <DescribeEnvironmentsResult>
     <Environments>
       <member xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
         <EnvironmentName>docs-demo-prod</EnvironmentName>
-        <EnvironmentId>e-f9a6fbd1e1</EnvironmentId>
+        <EnvironmentId>e-580fdb6e79</EnvironmentId>
         <ApplicationName>docs-demo</ApplicationName>
-        <SolutionStackName>64bit Amazon Linux 2023 v4.7.0 running Python 3.14</SolutionStackName>
-        <PlatformArn>arn:aws:elasticbeanstalk:us-east-1::platform/Python 3.14 running on 64bit Amazon Linux 2023/4.7.0</PlatformArn>
-        <DateCreated>2026-12-16T09:57:41.561Z</DateCreated>
-        <DateUpdated>2026-12-16T09:57:41.561Z</DateUpdated>
+        <SolutionStackName>64bit Amazon Linux 2023 v4.6.0 running PHP 8.3</SolutionStackName>
+        <PlatformArn>arn:aws:elasticbeanstalk:us-east-1::platform/PHP 8.3 running on 64bit Amazon Linux 2023/4.6.0</PlatformArn>
+        <DateCreated>2026-12-31T20:14:24.396Z</DateCreated>
+        <DateUpdated>2026-12-31T20:14:24.396Z</DateUpdated>
         <Status>Launching</Status>
         <AbortableOperationInProgress>false</AbortableOperationInProgress>
         <Health>Grey</Health>
@@ -289,7 +289,7 @@ date: Wed, 16 Dec 2026 09:57:41 GMT
     </Environments>
   </DescribeEnvironmentsResult>
   <ResponseMetadata>
-    <RequestId>8c450ac2-a62e-4ae0-8ae1-857eaabdadc2</RequestId>
+    <RequestId>ee4f5439-84da-4dcd-b7ae-eb0eeb1d1c65</RequestId>
   </ResponseMetadata>
 </DescribeEnvironmentsResponse>
 ```
@@ -302,9 +302,9 @@ date: Wed, 16 Dec 2026 09:57:41 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095741Z
+X-Amz-Date: 20261231T201424Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEvents
 &Version=2010-12-01
@@ -317,46 +317,46 @@ Action=DescribeEvents
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1485
-date: Wed, 16 Dec 2026 09:57:41 GMT
+content-length: 1481
+date: Thu, 31 Dec 2026 20:14:24 GMT
 
 <DescribeEventsResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <DescribeEventsResult>
     <Events>
       <member xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
-        <EventDate>2026-12-16T09:57:41.561Z</EventDate>
+        <EventDate>2026-12-31T20:14:24.396Z</EventDate>
         <Message>createEnvironment is starting.</Message>
         <ApplicationName>docs-demo</ApplicationName>
         <EnvironmentName>docs-demo-prod</EnvironmentName>
-        <PlatformArn>arn:aws:elasticbeanstalk:us-east-1::platform/Python 3.14 running on 64bit Amazon Linux 2023/4.7.0</PlatformArn>
-        <RequestId>6617582e-f4a0-4d0a-9013-8ef22f8fa838</RequestId>
+        <PlatformArn>arn:aws:elasticbeanstalk:us-east-1::platform/PHP 8.3 running on 64bit Amazon Linux 2023/4.6.0</PlatformArn>
+        <RequestId>1a8e9613-de1c-4a99-9920-b2c73461f447</RequestId>
         <Severity>INFO</Severity>
       </member>
       <member>
-        <EventDate>2026-12-16T09:57:41.547Z</EventDate>
+        <EventDate>2026-12-31T20:14:24.339Z</EventDate>
         <Message>createApplication completed successfully.</Message>
         <ApplicationName>docs-demo</ApplicationName>
-        <RequestId>f95b0c6d-a181-4b0a-82bb-0084f7737bb9</RequestId>
+        <RequestId>90f43acc-95ec-454d-b726-cefc6472ac21</RequestId>
         <Severity>INFO</Severity>
       </member>
       <member>
-        <EventDate>2026-12-16T09:57:41.547Z</EventDate>
+        <EventDate>2026-12-31T20:14:24.339Z</EventDate>
         <Message>Created new Application: docs-demo</Message>
         <ApplicationName>docs-demo</ApplicationName>
-        <RequestId>f95b0c6d-a181-4b0a-82bb-0084f7737bb9</RequestId>
+        <RequestId>90f43acc-95ec-454d-b726-cefc6472ac21</RequestId>
         <Severity>INFO</Severity>
       </member>
       <member>
-        <EventDate>2026-12-16T09:57:41.547Z</EventDate>
+        <EventDate>2026-12-31T20:14:24.339Z</EventDate>
         <Message>createApplication is starting.</Message>
         <ApplicationName>docs-demo</ApplicationName>
-        <RequestId>f95b0c6d-a181-4b0a-82bb-0084f7737bb9</RequestId>
+        <RequestId>90f43acc-95ec-454d-b726-cefc6472ac21</RequestId>
         <Severity>INFO</Severity>
       </member>
     </Events>
   </DescribeEventsResult>
   <ResponseMetadata>
-    <RequestId>08befd2b-18a7-4ac7-ba0f-ddc401f94d35</RequestId>
+    <RequestId>c423cf83-5c2f-42ed-8c35-907833484807</RequestId>
   </ResponseMetadata>
 </DescribeEventsResponse>
 ```
@@ -369,9 +369,9 @@ date: Wed, 16 Dec 2026 09:57:41 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TerminateEnvironment
 &Version=2010-12-01
@@ -383,20 +383,20 @@ Action=TerminateEnvironment
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1421
-date: Wed, 16 Dec 2026 09:57:44 GMT
+content-length: 1370
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <TerminateEnvironmentResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <TerminateEnvironmentResult>
     <EnvironmentName>docs-demo-prod</EnvironmentName>
-    <EnvironmentId>e-f9a6fbd1e1</EnvironmentId>
+    <EnvironmentId>e-580fdb6e79</EnvironmentId>
     <ApplicationName>docs-demo</ApplicationName>
-    <SolutionStackName>64bit Amazon Linux 2023 v4.7.0 running Python 3.14</SolutionStackName>
-    <PlatformArn>arn:aws:elasticbeanstalk:us-east-1::platform/Python 3.14 running on 64bit Amazon Linux 2023/4.7.0</PlatformArn>
-    <EndpointURL>awseb-e-f9a6fbd1e1-stack-awsebloadbalancer-ec7f5b858a6d4.us-east-1.elb.amazonaws.com</EndpointURL>
-    <CNAME>docs-demo-prod.eba-ef9a6fbd.us-east-1.elasticbeanstalk.com</CNAME>
-    <DateCreated>2026-12-16T09:57:41.561Z</DateCreated>
-    <DateUpdated>2026-12-16T09:57:44.612Z</DateUpdated>
+    <SolutionStackName>64bit Amazon Linux 2023 v4.6.0 running PHP 8.3</SolutionStackName>
+    <PlatformArn>arn:aws:elasticbeanstalk:us-east-1::platform/PHP 8.3 running on 64bit Amazon Linux 2023/4.6.0</PlatformArn>
+    <EndpointURL>awseb-e-580fdb6e79-stack-awsebloadbalancer-11b6548b8b844.us-east-1.elb.amazonaws.com</EndpointURL>
+    <CNAME>127.0.0.1:45145</CNAME>
+    <DateCreated>2026-12-31T20:14:24.396Z</DateCreated>
+    <DateUpdated>2026-12-31T20:14:27.486Z</DateUpdated>
     <Status>Terminating</Status>
     <AbortableOperationInProgress>false</AbortableOperationInProgress>
     <Health>Grey</Health>
@@ -412,7 +412,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Alerts></Alerts>
   </TerminateEnvironmentResult>
   <ResponseMetadata>
-    <RequestId>ba02b0a0-af08-4409-afc6-7273e6ae1816</RequestId>
+    <RequestId>9109363e-2b47-4dbb-95e1-652051ca88c2</RequestId>
   </ResponseMetadata>
 </TerminateEnvironmentResponse>
 ```
@@ -425,9 +425,9 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteApplication
 &Version=2010-12-01
@@ -441,12 +441,12 @@ Action=DeleteApplication
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 265
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <DeleteApplicationResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <DeleteApplicationResult></DeleteApplicationResult>
   <ResponseMetadata>
-    <RequestId>be55ed65-11c3-463f-b6a0-8ea5ffb74cbf</RequestId>
+    <RequestId>f6ae308a-4ceb-4126-b145-b327823446d8</RequestId>
   </ResponseMetadata>
 </DeleteApplicationResponse>
 ```
@@ -465,9 +465,9 @@ Cancels in-progress environment configuration update or application version depl
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AbortEnvironmentUpdate
 &Version=2010-12-01
@@ -476,9 +476,9 @@ Action=AbortEnvironmentUpdate
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4d817a15-1630-465d-a174-83b5a328e806
+x-amzn-requestid: 39689303-8ec8-45e3-83b6-454fc83ac2d6
 content-length: 296
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -486,7 +486,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify either EnvironmentId or EnvironmentName.</Message>
   </Error>
-  <RequestId>4d817a15-1630-465d-a174-83b5a328e806</RequestId>
+  <RequestId>39689303-8ec8-45e3-83b6-454fc83ac2d6</RequestId>
 </ErrorResponse>
 ```
 
@@ -500,9 +500,9 @@ Applies a scheduled managed action immediately.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ApplyEnvironmentManagedAction
 &Version=2010-12-01
@@ -512,9 +512,9 @@ Action=ApplyEnvironmentManagedAction
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 88e3ba42-b9cf-428d-bcaa-d4b47ffcfb3c
+x-amzn-requestid: 77b5a69f-896b-4731-b9df-cd298b812dee
 content-length: 292
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -522,7 +522,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingParameter</Code>
     <Message>You must specify either EnvironmentName or EnvironmentId.</Message>
   </Error>
-  <RequestId>88e3ba42-b9cf-428d-bcaa-d4b47ffcfb3c</RequestId>
+  <RequestId>77b5a69f-896b-4731-b9df-cd298b812dee</RequestId>
 </ErrorResponse>
 ```
 
@@ -536,9 +536,9 @@ The operations role feature of Elastic Beanstalk is in beta release and is subje
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 107
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AssociateEnvironmentOperationsRole
 &Version=2010-12-01
@@ -549,9 +549,9 @@ Action=AssociateEnvironmentOperationsRole
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2ec9eac8-8436-4e67-bbbd-99ab92cb819d
+x-amzn-requestid: 6c577946-e1c4-4b33-a808-4f54415a8410
 content-length: 327
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -559,7 +559,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Operations role ARN &apos;example&apos; isn&apos;t valid. Specify an existing IAM role.</Message>
   </Error>
-  <RequestId>2ec9eac8-8436-4e67-bbbd-99ab92cb819d</RequestId>
+  <RequestId>6c577946-e1c4-4b33-a808-4f54415a8410</RequestId>
 </ErrorResponse>
 ```
 
@@ -573,9 +573,9 @@ Checks if the specified CNAME is available.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CheckDNSAvailability
 &Version=2010-12-01
@@ -586,7 +586,7 @@ Action=CheckDNSAvailability
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 385
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <CheckDNSAvailabilityResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <CheckDNSAvailabilityResult>
@@ -594,7 +594,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <FullyQualifiedCNAME>example.us-east-1.elasticbeanstalk.com</FullyQualifiedCNAME>
   </CheckDNSAvailabilityResult>
   <ResponseMetadata>
-    <RequestId>f1f24ad0-753c-4760-b343-82fc3bfad5e3</RequestId>
+    <RequestId>7898c567-ff4f-428f-b66d-ac703b8fdc12</RequestId>
   </ResponseMetadata>
 </CheckDNSAvailabilityResponse>
 ```
@@ -609,9 +609,9 @@ Create or update a group of environments that each run a separate component of a
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ComposeEnvironments
 &Version=2010-12-01
@@ -620,9 +620,9 @@ Action=ComposeEnvironments
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6c896fa6-a6dd-4ad2-bce6-4848dda937ea
+x-amzn-requestid: d4932087-537d-4a60-81d2-f281ef1b6aab
 content-length: 265
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -630,7 +630,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingParameter</Code>
     <Message>Application could not be found</Message>
   </Error>
-  <RequestId>6c896fa6-a6dd-4ad2-bce6-4848dda937ea</RequestId>
+  <RequestId>d4932087-537d-4a60-81d2-f281ef1b6aab</RequestId>
 </ErrorResponse>
 ```
 
@@ -644,9 +644,9 @@ Creates an application that has one configuration template named default and no 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateApplication
 &Version=2010-12-01
@@ -657,15 +657,15 @@ Action=CreateApplication
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1019
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <CreateApplicationResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <CreateApplicationResult>
     <Application xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
       <ApplicationArn>arn:aws:elasticbeanstalk:us-east-1:000000000000:application/example</ApplicationArn>
       <ApplicationName>example</ApplicationName>
-      <DateCreated>2026-12-16T09:57:44.655Z</DateCreated>
-      <DateUpdated>2026-12-16T09:57:44.655Z</DateUpdated>
+      <DateCreated>2026-12-31T20:14:27.535Z</DateCreated>
+      <DateUpdated>2026-12-31T20:14:27.535Z</DateUpdated>
       <Versions></Versions>
       <ConfigurationTemplates></ConfigurationTemplates>
       <ResourceLifecycleConfig>
@@ -692,9 +692,9 @@ Creates an application version for the specified application.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateApplicationVersion
 &Version=2010-12-01
@@ -706,7 +706,7 @@ Action=CreateApplicationVersion
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 849
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <CreateApplicationVersionResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <CreateApplicationVersionResult>
@@ -718,13 +718,13 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
         <S3Bucket>elasticbeanstalk-us-east-1</S3Bucket>
         <S3Key>GenericSampleApplication</S3Key>
       </SourceBundle>
-      <DateCreated>2026-12-16T09:57:44.662Z</DateCreated>
-      <DateUpdated>2026-12-16T09:57:44.662Z</DateUpdated>
+      <DateCreated>2026-12-31T20:14:27.540Z</DateCreated>
+      <DateUpdated>2026-12-31T20:14:27.540Z</DateUpdated>
       <Status>UNPROCESSED</Status>
     </ApplicationVersion>
   </CreateApplicationVersionResult>
   <ResponseMetadata>
-    <RequestId>527aefe2-fcf8-4670-a191-2ae10e41051d</RequestId>
+    <RequestId>1060c808-fc37-44d7-85e2-fe52dc319dc2</RequestId>
   </ResponseMetadata>
 </CreateApplicationVersionResponse>
 ```
@@ -739,9 +739,9 @@ Creates an Elastic Beanstalk configuration template, associated with a specific 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateConfigurationTemplate
 &Version=2010-12-01
@@ -752,9 +752,9 @@ Action=CreateConfigurationTemplate
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: df67d5e9-bc59-4c19-a137-f3c49847938c
+x-amzn-requestid: dc27620d-de5c-4108-950c-3c8bb928e3bf
 content-length: 328
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -762,7 +762,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingParameter</Code>
     <Message>You must specify either SolutionStackName, PlatformArn, EnvironmentId or SourceConfiguration.</Message>
   </Error>
-  <RequestId>df67d5e9-bc59-4c19-a137-f3c49847938c</RequestId>
+  <RequestId>dc27620d-de5c-4108-950c-3c8bb928e3bf</RequestId>
 </ErrorResponse>
 ```
 
@@ -776,9 +776,9 @@ Launches an Elastic Beanstalk environment for the specified application using th
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateEnvironment
 &Version=2010-12-01
@@ -788,9 +788,9 @@ Action=CreateEnvironment
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 010ec4e9-05cf-4b49-9633-6897a59b473d
+x-amzn-requestid: 09a81852-68ee-45c9-a6ed-6c50b263c7fa
 content-length: 310
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -798,7 +798,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingParameter</Code>
     <Message>You must specify either Configuration Template name or Solution Stack name.</Message>
   </Error>
-  <RequestId>010ec4e9-05cf-4b49-9633-6897a59b473d</RequestId>
+  <RequestId>09a81852-68ee-45c9-a6ed-6c50b263c7fa</RequestId>
 </ErrorResponse>
 ```
 
@@ -812,9 +812,9 @@ Create a new version of your custom platform.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 92
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreatePlatformVersion
 &Version=2010-12-01
@@ -825,9 +825,9 @@ Action=CreatePlatformVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8d02197e-912b-4832-bbf5-87788ac61995
+x-amzn-requestid: 0fb1622e-727f-4b87-8862-3437076bd850
 content-length: 305
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -836,7 +836,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Value null at &apos;platformDefinitionBundle&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>8d02197e-912b-4832-bbf5-87788ac61995</RequestId>
+  <RequestId>0fb1622e-727f-4b87-8862-3437076bd850</RequestId>
 </ErrorResponse>
 ```
 
@@ -850,9 +850,9 @@ Creates a bucket in Amazon S3 to store application versions, logs, and other fil
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateStorageLocation
 &Version=2010-12-01
@@ -862,14 +862,14 @@ Action=CreateStorageLocation
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 341
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <CreateStorageLocationResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <CreateStorageLocationResult>
     <S3Bucket>elasticbeanstalk-us-east-1-000000000000</S3Bucket>
   </CreateStorageLocationResult>
   <ResponseMetadata>
-    <RequestId>8215be8d-4def-4514-aaf9-a3c2130fd024</RequestId>
+    <RequestId>828fd55c-c389-44c6-9096-4d5482ddd224</RequestId>
   </ResponseMetadata>
 </CreateStorageLocationResponse>
 ```
@@ -884,9 +884,9 @@ Deletes the specified application along with all associated versions and configu
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteApplication
 &Version=2010-12-01
@@ -897,12 +897,12 @@ Action=DeleteApplication
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 265
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <DeleteApplicationResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <DeleteApplicationResult></DeleteApplicationResult>
   <ResponseMetadata>
-    <RequestId>02821287-637c-4953-968f-02ba3a698030</RequestId>
+    <RequestId>404d1781-eb77-48cb-bef9-a24f4f936f0c</RequestId>
   </ResponseMetadata>
 </DeleteApplicationResponse>
 ```
@@ -917,9 +917,9 @@ Deletes the specified version from the specified application.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteApplicationVersion
 &Version=2010-12-01
@@ -931,12 +931,12 @@ Action=DeleteApplicationVersion
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 293
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <DeleteApplicationVersionResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <DeleteApplicationVersionResult></DeleteApplicationVersionResult>
   <ResponseMetadata>
-    <RequestId>53cfcc55-5b98-4b1f-89c9-d936c30e348d</RequestId>
+    <RequestId>3d4f43dc-3bad-42da-b423-2de52da6695c</RequestId>
   </ResponseMetadata>
 </DeleteApplicationVersionResponse>
 ```
@@ -951,9 +951,9 @@ Deletes the specified configuration template.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteConfigurationTemplate
 &Version=2010-12-01
@@ -964,9 +964,9 @@ Action=DeleteConfigurationTemplate
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3941e9fa-ed6c-41c2-9489-7adbedb5051b
+x-amzn-requestid: 4e8227b7-4c7a-4f95-a8eb-c91ebed7e2a6
 content-length: 335
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -974,7 +974,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>OperationInProgressFailure</Code>
     <Message>Cannot delete configuration template example because application example is being deleted.</Message>
   </Error>
-  <RequestId>3941e9fa-ed6c-41c2-9489-7adbedb5051b</RequestId>
+  <RequestId>4e8227b7-4c7a-4f95-a8eb-c91ebed7e2a6</RequestId>
 </ErrorResponse>
 ```
 
@@ -988,9 +988,9 @@ Deletes the draft configuration associated with the running environment.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteEnvironmentConfiguration
 &Version=2010-12-01
@@ -1001,9 +1001,9 @@ Action=DeleteEnvironmentConfiguration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d3735dbc-0625-4956-8cf6-e3dc91aced12
+x-amzn-requestid: d7920098-ef3d-4ad6-9170-2d558abf423d
 content-length: 303
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1011,7 +1011,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>InvalidParameterValue</Code>
     <Message>No Environment found for EnvironmentName = &apos;example&apos;.</Message>
   </Error>
-  <RequestId>d3735dbc-0625-4956-8cf6-e3dc91aced12</RequestId>
+  <RequestId>d7920098-ef3d-4ad6-9170-2d558abf423d</RequestId>
 </ErrorResponse>
 ```
 
@@ -1025,9 +1025,9 @@ Deletes the specified version of a custom platform.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeletePlatformVersion
 &Version=2010-12-01
@@ -1036,9 +1036,9 @@ Action=DeletePlatformVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2b3d502e-7889-4ddc-ac62-4f65acecd61a
+x-amzn-requestid: 5ae57332-3bdd-436a-8a66-4d2cdedf133c
 content-length: 270
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1046,7 +1046,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify a PlatformArn.</Message>
   </Error>
-  <RequestId>2b3d502e-7889-4ddc-ac62-4f65acecd61a</RequestId>
+  <RequestId>5ae57332-3bdd-436a-8a66-4d2cdedf133c</RequestId>
 </ErrorResponse>
 ```
 
@@ -1060,9 +1060,9 @@ Returns attributes related to Elastic Beanstalk that are associated with the cal
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAccountAttributes
 &Version=2010-12-01
@@ -1072,7 +1072,7 @@ Action=DescribeAccountAttributes
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 786
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <DescribeAccountAttributesResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <DescribeAccountAttributesResult>
@@ -1107,9 +1107,9 @@ Retrieve a list of application versions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeApplicationVersions
 &Version=2010-12-01
@@ -1119,14 +1119,14 @@ Action=DescribeApplicationVersions
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 348
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <DescribeApplicationVersionsResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <DescribeApplicationVersionsResult>
     <ApplicationVersions></ApplicationVersions>
   </DescribeApplicationVersionsResult>
   <ResponseMetadata>
-    <RequestId>5d8aa2df-54e4-4c95-8a9a-a8a17dcaf5d2</RequestId>
+    <RequestId>0ca2525b-8776-4aae-b220-45453ed729c4</RequestId>
   </ResponseMetadata>
 </DescribeApplicationVersionsResponse>
 ```
@@ -1141,9 +1141,9 @@ Returns the descriptions of existing applications.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeApplications
 &Version=2010-12-01
@@ -1153,7 +1153,7 @@ Action=DescribeApplications
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1771
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <DescribeApplicationsResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <DescribeApplicationsResult>
@@ -1162,8 +1162,8 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
         <ApplicationArn>arn:aws:elasticbeanstalk:us-east-1:000000000000:application/docs-demo</ApplicationArn>
         <ApplicationName>docs-demo</ApplicationName>
         <Description>docs demo</Description>
-        <DateCreated>2026-12-16T09:57:41.547Z</DateCreated>
-        <DateUpdated>2026-12-16T09:57:41.547Z</DateUpdated>
+        <DateCreated>2026-12-31T20:14:24.339Z</DateCreated>
+        <DateUpdated>2026-12-31T20:14:24.339Z</DateUpdated>
         <Versions></Versions>
         <ConfigurationTemplates></ConfigurationTemplates>
         <ResourceLifecycleConfig>
@@ -1188,9 +1188,9 @@ Describes the configuration options that are used in a particular configuration 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeConfigurationOptions
 &Version=2010-12-01
@@ -1199,9 +1199,9 @@ Action=DescribeConfigurationOptions
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c5f3d309-8cf0-4eed-89e1-34fa68ec1f7d
+x-amzn-requestid: 50136fc3-c0bd-48a3-aca2-1033eba8113d
 content-length: 336
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1209,7 +1209,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify either a TemplateName, an EnvironmentName, a SolutionStackName or a PlatformArn.</Message>
   </Error>
-  <RequestId>c5f3d309-8cf0-4eed-89e1-34fa68ec1f7d</RequestId>
+  <RequestId>50136fc3-c0bd-48a3-aca2-1033eba8113d</RequestId>
 </ErrorResponse>
 ```
 
@@ -1223,9 +1223,9 @@ Returns a description of the settings for the specified configuration set, that 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeConfigurationSettings
 &Version=2010-12-01
@@ -1235,9 +1235,9 @@ Action=DescribeConfigurationSettings
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b5d3bac0-4987-4dbd-a8db-4fbc70b60b25
+x-amzn-requestid: 6bb5e106-9e82-4c69-bf9d-157b0efef683
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1245,7 +1245,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify either a TemplateName or an EnvironmentName.</Message>
   </Error>
-  <RequestId>b5d3bac0-4987-4dbd-a8db-4fbc70b60b25</RequestId>
+  <RequestId>6bb5e106-9e82-4c69-bf9d-157b0efef683</RequestId>
 </ErrorResponse>
 ```
 
@@ -1259,9 +1259,9 @@ Returns information about the overall health of the specified environment.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEnvironmentHealth
 &Version=2010-12-01
@@ -1270,9 +1270,9 @@ Action=DescribeEnvironmentHealth
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: bf5f6f8c-c09b-47c1-9f3c-104436d832c1
+x-amzn-requestid: c54b66b4-52e0-40f6-a5fe-aaeac8631aa5
 content-length: 292
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1280,7 +1280,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingParameter</Code>
     <Message>You must specify either EnvironmentName or EnvironmentId.</Message>
   </Error>
-  <RequestId>bf5f6f8c-c09b-47c1-9f3c-104436d832c1</RequestId>
+  <RequestId>c54b66b4-52e0-40f6-a5fe-aaeac8631aa5</RequestId>
 </ErrorResponse>
 ```
 
@@ -1294,9 +1294,9 @@ Lists an environment's completed and failed managed actions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEnvironmentManagedActionHistory
 &Version=2010-12-01
@@ -1305,9 +1305,9 @@ Action=DescribeEnvironmentManagedActionHistory
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2b5a2776-dbd2-4d4f-a3d9-1164fbe2e515
+x-amzn-requestid: 255d825a-527e-4a74-83ea-ed77160161b3
 content-length: 292
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1315,7 +1315,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingParameter</Code>
     <Message>You must specify either EnvironmentName or EnvironmentId.</Message>
   </Error>
-  <RequestId>2b5a2776-dbd2-4d4f-a3d9-1164fbe2e515</RequestId>
+  <RequestId>255d825a-527e-4a74-83ea-ed77160161b3</RequestId>
 </ErrorResponse>
 ```
 
@@ -1329,9 +1329,9 @@ Lists an environment's upcoming and in-progress managed actions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEnvironmentManagedActions
 &Version=2010-12-01
@@ -1340,9 +1340,9 @@ Action=DescribeEnvironmentManagedActions
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8943fc22-e2c8-43ea-9d42-b9a3f3082478
+x-amzn-requestid: d5024279-4a1d-4bc8-97c2-5a02093fbe81
 content-length: 292
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1350,7 +1350,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingParameter</Code>
     <Message>You must specify either EnvironmentName or EnvironmentId.</Message>
   </Error>
-  <RequestId>8943fc22-e2c8-43ea-9d42-b9a3f3082478</RequestId>
+  <RequestId>d5024279-4a1d-4bc8-97c2-5a02093fbe81</RequestId>
 </ErrorResponse>
 ```
 
@@ -1364,9 +1364,9 @@ Returns Amazon Web Services resources for this environment.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEnvironmentResources
 &Version=2010-12-01
@@ -1375,9 +1375,9 @@ Action=DescribeEnvironmentResources
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4e182877-4b1f-4a71-9569-d4117f5476a0
+x-amzn-requestid: 10bb8832-8353-4a71-93bf-60cc7654e733
 content-length: 296
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1385,7 +1385,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify either EnvironmentId or EnvironmentName.</Message>
   </Error>
-  <RequestId>4e182877-4b1f-4a71-9569-d4117f5476a0</RequestId>
+  <RequestId>10bb8832-8353-4a71-93bf-60cc7654e733</RequestId>
 </ErrorResponse>
 ```
 
@@ -1399,9 +1399,9 @@ Returns descriptions for existing environments.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEnvironments
 &Version=2010-12-01
@@ -1410,22 +1410,22 @@ Action=DescribeEnvironments
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1467
-date: Wed, 16 Dec 2026 09:57:44 GMT
+content-length: 1416
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <DescribeEnvironmentsResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <DescribeEnvironmentsResult>
     <Environments>
       <member xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
         <EnvironmentName>docs-demo-prod</EnvironmentName>
-        <EnvironmentId>e-f9a6fbd1e1</EnvironmentId>
+        <EnvironmentId>e-580fdb6e79</EnvironmentId>
         <ApplicationName>docs-demo</ApplicationName>
-        <SolutionStackName>64bit Amazon Linux 2023 v4.7.0 running Python 3.14</SolutionStackName>
-        <PlatformArn>arn:aws:elasticbeanstalk:us-east-1::platform/Python 3.14 running on 64bit Amazon Linux 2023/4.7.0</PlatformArn>
-        <EndpointURL>awseb-e-f9a6fbd1e1-stack-awsebloadbalancer-ec7f5b858a6d4.us-east-1.elb.amazonaws.com</EndpointURL>
-        <CNAME>docs-demo-prod.eba-ef9a6fbd.us-east-1.elasticbeanstalk.com</CNAME>
-        <DateCreated>2026-12-16T09:57:41.561Z</DateCreated>
-        <DateUpdated>2026-12-16T09:57:44.612Z</DateUpdated>
+        <SolutionStackName>64bit Amazon Linux 2023 v4.6.0 running PHP 8.3</SolutionStackName>
+        <PlatformArn>arn:aws:elasticbeanstalk:us-east-1::platform/PHP 8.3 running on 64bit Amazon Linux 2023/4.6.0</PlatformArn>
+        <EndpointURL>awseb-e-580fdb6e79-stack-awsebloadbalancer-11b6548b8b844.us-east-1.elb.amazonaws.com</EndpointURL>
+        <CNAME>127.0.0.1:45145</CNAME>
+        <DateCreated>2026-12-31T20:14:24.396Z</DateCreated>
+        <DateUpdated>2026-12-31T20:14:27.486Z</DateUpdated>
         <Status>Terminating</Status>
         <AbortableOperationInProgress>false</AbortableOperationInProgress>
         <Health>Grey</Health>
@@ -1446,9 +1446,9 @@ Returns list of event descriptions matching criteria up to the last 6 weeks.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEvents
 &Version=2010-12-01
@@ -1457,29 +1457,29 @@ Action=DescribeEvents
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 4405
-date: Wed, 16 Dec 2026 09:57:44 GMT
+content-length: 4393
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <DescribeEventsResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <DescribeEventsResult>
     <Events>
       <member xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
-        <EventDate>2026-12-16T09:57:44.721Z</EventDate>
+        <EventDate>2026-12-31T20:14:27.567Z</EventDate>
         <Message>deleteApplication is starting.</Message>
         <ApplicationName>example</ApplicationName>
-        <RequestId>5d6cd23f-af7d-4879-abe2-d13f0986fdcc</RequestId>
+        <RequestId>95829e20-aed8-4193-9d26-dfb615af8101</RequestId>
         <Severity>INFO</Severity>
       </member>
       <member>
-        <EventDate>2026-12-16T09:57:44.663Z</EventDate>
+        <EventDate>2026-12-31T20:14:27.540Z</EventDate>
         <Message>createApplicationVersion completed successfully.</Message>
         <ApplicationName>example</ApplicationName>
         <VersionLabel>example</VersionLabel>
-        <RequestId>e84446b7-c36d-4e0a-91e9-138c1afd11cd</RequestId>
+        <RequestId>fa62647f-c9f7-4d4d-8df0-ce016829cabc</RequestId>
         <Severity>INFO</Severity>
       </member>
       <member>
-        <EventDate>2026-12-16T09:57:44.663Z</EventDate>
+        <EventDate>2026-12-31T20:14:27.540Z</EventDate>
 … (96 more lines)
 ```
 
@@ -1493,9 +1493,9 @@ Retrieves detailed information about the health of instances in your Elastic Bea
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeInstancesHealth
 &Version=2010-12-01
@@ -1504,9 +1504,9 @@ Action=DescribeInstancesHealth
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 989e7cbf-a555-484f-bad0-3a3aee71d7f1
+x-amzn-requestid: 03778d8e-ca7a-4b81-a672-5909c6dec153
 content-length: 292
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1514,7 +1514,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingParameter</Code>
     <Message>You must specify either EnvironmentName or EnvironmentId.</Message>
   </Error>
-  <RequestId>989e7cbf-a555-484f-bad0-3a3aee71d7f1</RequestId>
+  <RequestId>03778d8e-ca7a-4b81-a672-5909c6dec153</RequestId>
 </ErrorResponse>
 ```
 
@@ -1528,9 +1528,9 @@ Describes a platform version.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribePlatformVersion
 &Version=2010-12-01
@@ -1539,9 +1539,9 @@ Action=DescribePlatformVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c5a6b0da-73cb-4405-8e49-5ad7c4897e85
+x-amzn-requestid: bcbc9180-19bd-430b-8b1f-eeb6dc3b8389
 content-length: 270
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1549,7 +1549,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify a PlatformArn.</Message>
   </Error>
-  <RequestId>c5a6b0da-73cb-4405-8e49-5ad7c4897e85</RequestId>
+  <RequestId>bcbc9180-19bd-430b-8b1f-eeb6dc3b8389</RequestId>
 </ErrorResponse>
 ```
 
@@ -1563,9 +1563,9 @@ The operations role feature of Elastic Beanstalk is in beta release and is subje
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DisassociateEnvironmentOperationsRole
 &Version=2010-12-01
@@ -1575,9 +1575,9 @@ Action=DisassociateEnvironmentOperationsRole
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 7c0d0438-625d-4de0-98c3-b708a9d4a467
+x-amzn-requestid: 88b47bec-4755-4255-b83e-1ca21eb3c5dc
 content-length: 303
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1585,7 +1585,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>InvalidParameterValue</Code>
     <Message>No Environment found for EnvironmentName = &apos;example&apos;.</Message>
   </Error>
-  <RequestId>7c0d0438-625d-4de0-98c3-b708a9d4a467</RequestId>
+  <RequestId>88b47bec-4755-4255-b83e-1ca21eb3c5dc</RequestId>
 </ErrorResponse>
 ```
 
@@ -1599,9 +1599,9 @@ Returns a list of the available solution stack names, with the public version fi
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListAvailableSolutionStacks
 &Version=2010-12-01
@@ -1610,12 +1610,13 @@ Action=ListAvailableSolutionStacks
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 10214
-date: Wed, 16 Dec 2026 09:57:44 GMT
+content-length: 10654
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ListAvailableSolutionStacksResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <ListAvailableSolutionStacksResult>
     <SolutionStacks>
+      <member>64bit Amazon Linux 2023 v3.5.0 running .NET 11</member>
       <member>64bit Amazon Linux 2023 v3.5.0 running .NET 10</member>
       <member>64bit Amazon Linux 2023 v3.5.0 running .NET 9</member>
       <member>64bit Amazon Linux 2023 v3.5.0 running .NET 8</member>
@@ -1625,15 +1626,14 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
       <member>64bit Windows Server Core 2022 v2.18.0 running IIS 10.0</member>
       <member>64bit Windows Server 2019 v2.16.0 running IIS 10.0</member>
       <member>64bit Windows Server Core 2019 v2.16.0 running IIS 10.0</member>
-      <member>64bit Windows Server 2016 v2.12.0 running IIS 10.0</member>
-      <member>64bit Windows Server Core 2016 v2.12.0 running IIS 10.0</member>
       <member>64bit Amazon Linux 2023 v4.2.0 running Docker</member>
       <member>64bit Amazon Linux 2023 v4.2.0 running ECS</member>
       <member>64bit Amazon Linux 2023 v3.5.0 running Go 1</member>
       <member>64bit Amazon Linux 2023 v4.5.0 running Corretto 25</member>
       <member>64bit Amazon Linux 2023 v4.5.0 running Corretto 21</member>
       <member>64bit Amazon Linux 2023 v4.5.0 running Corretto 17</member>
-… (284 more lines)
+      <member>64bit Amazon Linux 2023 v4.5.0 running Corretto 11</member>
+… (298 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1646,9 +1646,9 @@ Lists the platform branches available for your account in an Amazon Web Services
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListPlatformBranches
 &Version=2010-12-01
@@ -1657,17 +1657,17 @@ Action=ListPlatformBranches
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 47807
-date: Wed, 16 Dec 2026 09:57:44 GMT
+content-length: 49015
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ListPlatformBranchesResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <ListPlatformBranchesResult>
     <PlatformBranchSummaryList>
       <member xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
         <PlatformName>.NET Core on Linux</PlatformName>
-        <BranchName>.NET 10 running on 64bit Amazon Linux 2023</BranchName>
+        <BranchName>.NET 11 running on 64bit Amazon Linux 2023</BranchName>
         <LifecycleState>Supported</LifecycleState>
-        <BranchOrder>11300</BranchOrder>
+        <BranchOrder>11400</BranchOrder>
         <SupportedTierList>
           <member>WebServer/Standard</member>
           <member>Worker/SQS/HTTP</member>
@@ -1675,12 +1675,12 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
       </member>
       <member>
         <PlatformName>.NET Core on Linux</PlatformName>
-        <BranchName>.NET 9 running on 64bit Amazon Linux 2023</BranchName>
+        <BranchName>.NET 10 running on 64bit Amazon Linux 2023</BranchName>
         <LifecycleState>Supported</LifecycleState>
-        <BranchOrder>11200</BranchOrder>
+        <BranchOrder>11300</BranchOrder>
         <SupportedTierList>
           <member>WebServer/Standard</member>
-… (1556 more lines)
+… (1596 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1693,9 +1693,9 @@ Lists the platform versions available for your account in an Amazon Web Services
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListPlatformVersions
 &Version=2010-12-01
@@ -1704,8 +1704,8 @@ Action=ListPlatformVersions
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 71745
-date: Wed, 16 Dec 2026 09:57:44 GMT
+content-length: 38197
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ListPlatformVersionsResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <ListPlatformVersionsResult>
@@ -1727,7 +1727,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
           <member>Monitoring/Healthd</member>
           <member>WorkerDaemon/SQSD</member>
         </SupportedAddonList>
-… (1717 more lines)
+… (901 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1740,9 +1740,9 @@ Return the tags applied to an Elastic Beanstalk resource.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 133
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListTagsForResource
 &Version=2010-12-01
@@ -1752,9 +1752,9 @@ Action=ListTagsForResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 61dea299-4e0e-4771-843c-89cc40fe12d3
+x-amzn-requestid: ea5b06a9-0449-49bd-9fb0-f8ce2d4e6641
 content-length: 388
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1762,7 +1762,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>ResourceTypeNotSupportedException</Code>
     <Message>Tags aren&apos;t supported for the resource type of the ARN &apos;arn:aws:elasticbeanstalk:us-east-1:000000000000:example/example&apos;.</Message>
   </Error>
-  <RequestId>61dea299-4e0e-4771-843c-89cc40fe12d3</RequestId>
+  <RequestId>ea5b06a9-0449-49bd-9fb0-f8ce2d4e6641</RequestId>
 </ErrorResponse>
 ```
 
@@ -1776,9 +1776,9 @@ Deletes and recreates all of the Amazon Web Services resources (for example: the
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RebuildEnvironment
 &Version=2010-12-01
@@ -1787,9 +1787,9 @@ Action=RebuildEnvironment
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: bb731686-a8bf-468c-9037-8da0169e997d
+x-amzn-requestid: 3545bf48-1e27-4a66-ac4a-2c70a12ce7fa
 content-length: 296
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1797,7 +1797,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify either EnvironmentId or EnvironmentName.</Message>
   </Error>
-  <RequestId>bb731686-a8bf-468c-9037-8da0169e997d</RequestId>
+  <RequestId>3545bf48-1e27-4a66-ac4a-2c70a12ce7fa</RequestId>
 </ErrorResponse>
 ```
 
@@ -1811,9 +1811,9 @@ Initiates a request to compile the specified type of information of the deployed
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RequestEnvironmentInfo
 &Version=2010-12-01
@@ -1823,21 +1823,21 @@ Action=RequestEnvironmentInfo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 954bece3-9d1d-4976-a928-09eab7f3a9bd
-content-length: 296
-date: Wed, 16 Dec 2026 09:57:44 GMT
+x-amzn-requestid: b49bf32b-46e8-499a-a894-d688ba5379d2
+content-length: 292
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
     <Type>Sender</Type>
-    <Code>MissingRequiredParameter</Code>
-    <Message>Must specify either EnvironmentId or EnvironmentName.</Message>
+    <Code>MissingParameter</Code>
+    <Message>You must specify either EnvironmentName or EnvironmentId.</Message>
   </Error>
-  <RequestId>954bece3-9d1d-4976-a928-09eab7f3a9bd</RequestId>
+  <RequestId>b49bf32b-46e8-499a-a894-d688ba5379d2</RequestId>
 </ErrorResponse>
 ```
 
-`400` `MissingRequiredParameter`: the placeholder values failed the operation's input validation.
+`400` `MissingParameter`: the placeholder values failed the operation's input validation.
 
 ### RestartAppServer
 
@@ -1847,9 +1847,9 @@ Causes the environment to restart the application container server running on ea
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 42
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RestartAppServer
 &Version=2010-12-01
@@ -1858,9 +1858,9 @@ Action=RestartAppServer
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b19ba147-7a74-423a-8a5b-df02693248b2
+x-amzn-requestid: 378e0c12-ec4d-4268-a9a0-f060899f8948
 content-length: 296
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1868,7 +1868,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify either EnvironmentId or EnvironmentName.</Message>
   </Error>
-  <RequestId>b19ba147-7a74-423a-8a5b-df02693248b2</RequestId>
+  <RequestId>378e0c12-ec4d-4268-a9a0-f060899f8948</RequestId>
 </ErrorResponse>
 ```
 
@@ -1882,9 +1882,9 @@ Retrieves the compiled information from a RequestEnvironmentInfo request.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RetrieveEnvironmentInfo
 &Version=2010-12-01
@@ -1894,21 +1894,21 @@ Action=RetrieveEnvironmentInfo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 4f1a89e6-466d-4b0f-b743-d9e30e36854b
-content-length: 296
-date: Wed, 16 Dec 2026 09:57:44 GMT
+x-amzn-requestid: 75177b54-4e37-493c-879d-1c8f37303f08
+content-length: 292
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
     <Type>Sender</Type>
-    <Code>MissingRequiredParameter</Code>
-    <Message>Must specify either EnvironmentId or EnvironmentName.</Message>
+    <Code>MissingParameter</Code>
+    <Message>You must specify either EnvironmentName or EnvironmentId.</Message>
   </Error>
-  <RequestId>4f1a89e6-466d-4b0f-b743-d9e30e36854b</RequestId>
+  <RequestId>75177b54-4e37-493c-879d-1c8f37303f08</RequestId>
 </ErrorResponse>
 ```
 
-`400` `MissingRequiredParameter`: the placeholder values failed the operation's input validation.
+`400` `MissingParameter`: the placeholder values failed the operation's input validation.
 
 ### SwapEnvironmentCNAMEs
 
@@ -1918,9 +1918,9 @@ Swaps the CNAMEs of two environments.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SwapEnvironmentCNAMEs
 &Version=2010-12-01
@@ -1929,9 +1929,9 @@ Action=SwapEnvironmentCNAMEs
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 074b9e86-baa8-4615-835f-068bae8bda77
+x-amzn-requestid: 6c4e3433-685c-424e-9158-e40e38b6b7c2
 content-length: 308
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1939,7 +1939,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify either SourceEnvironmentId or SourceEnvironmentName.</Message>
   </Error>
-  <RequestId>074b9e86-baa8-4615-835f-068bae8bda77</RequestId>
+  <RequestId>6c4e3433-685c-424e-9158-e40e38b6b7c2</RequestId>
 </ErrorResponse>
 ```
 
@@ -1953,9 +1953,9 @@ Terminates the specified environment.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=TerminateEnvironment
 &Version=2010-12-01
@@ -1964,9 +1964,9 @@ Action=TerminateEnvironment
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: db815b13-840e-452c-b299-b640f39b9dce
+x-amzn-requestid: 1a1918b1-7c79-41a1-b2ba-275bb50988d6
 content-length: 296
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -1974,7 +1974,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify either EnvironmentId or EnvironmentName.</Message>
   </Error>
-  <RequestId>db815b13-840e-452c-b299-b640f39b9dce</RequestId>
+  <RequestId>1a1918b1-7c79-41a1-b2ba-275bb50988d6</RequestId>
 </ErrorResponse>
 ```
 
@@ -1988,9 +1988,9 @@ Updates the specified application to have the specified properties.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateApplication
 &Version=2010-12-01
@@ -2001,15 +2001,15 @@ Action=UpdateApplication
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1019
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <UpdateApplicationResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <UpdateApplicationResult>
     <Application xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
       <ApplicationArn>arn:aws:elasticbeanstalk:us-east-1:000000000000:application/example</ApplicationArn>
       <ApplicationName>example</ApplicationName>
-      <DateCreated>2026-12-16T09:57:44.655Z</DateCreated>
-      <DateUpdated>2026-12-16T09:57:44.655Z</DateUpdated>
+      <DateCreated>2026-12-31T20:14:27.535Z</DateCreated>
+      <DateUpdated>2026-12-31T20:14:27.535Z</DateUpdated>
       <Versions></Versions>
       <ConfigurationTemplates></ConfigurationTemplates>
       <ResourceLifecycleConfig>
@@ -2036,9 +2036,9 @@ Modifies lifecycle settings for an application.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateApplicationResourceLifecycle
 &Version=2010-12-01
@@ -2048,9 +2048,9 @@ Action=UpdateApplicationResourceLifecycle
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1b800ecb-d861-471d-a9c2-7109f7d7c239
+x-amzn-requestid: f4109303-230c-4fc7-b9ab-83e632c6412d
 content-length: 304
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -2059,7 +2059,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Value null at &apos;resourceLifecycleConfig&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>1b800ecb-d861-471d-a9c2-7109f7d7c239</RequestId>
+  <RequestId>f4109303-230c-4fc7-b9ab-83e632c6412d</RequestId>
 </ErrorResponse>
 ```
 
@@ -2073,9 +2073,9 @@ Updates the specified application version to have the specified properties.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateApplicationVersion
 &Version=2010-12-01
@@ -2086,9 +2086,9 @@ Action=UpdateApplicationVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0763f86c-6e76-441a-900a-088c2abdf876
+x-amzn-requestid: aa730457-a2cf-4898-b49e-3d4bd76c5241
 content-length: 335
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -2096,7 +2096,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Application version with label &apos;example&apos; not found in application &apos;example&apos;</Message>
   </Error>
-  <RequestId>0763f86c-6e76-441a-900a-088c2abdf876</RequestId>
+  <RequestId>aa730457-a2cf-4898-b49e-3d4bd76c5241</RequestId>
 </ErrorResponse>
 ```
 
@@ -2110,9 +2110,9 @@ Updates the specified configuration template to have the specified properties or
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateConfigurationTemplate
 &Version=2010-12-01
@@ -2123,9 +2123,9 @@ Action=UpdateConfigurationTemplate
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ed981fcc-9615-44d1-aea7-390edd19f65d
+x-amzn-requestid: faeb5585-23c9-4124-9f58-4a75bb4dd443
 content-length: 306
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -2133,7 +2133,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>InvalidParameterValue</Code>
     <Message>No Configuration Template named &apos;example/example&apos; found.</Message>
   </Error>
-  <RequestId>ed981fcc-9615-44d1-aea7-390edd19f65d</RequestId>
+  <RequestId>faeb5585-23c9-4124-9f58-4a75bb4dd443</RequestId>
 </ErrorResponse>
 ```
 
@@ -2147,9 +2147,9 @@ Updates the environment description, deploys a new application version, updates 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateEnvironment
 &Version=2010-12-01
@@ -2158,9 +2158,9 @@ Action=UpdateEnvironment
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 32eda2cd-4168-4fd5-a133-eac45f6a2bae
+x-amzn-requestid: 392518e4-effb-47ad-a8bc-4225066532c6
 content-length: 296
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -2168,7 +2168,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Must specify either EnvironmentId or EnvironmentName.</Message>
   </Error>
-  <RequestId>32eda2cd-4168-4fd5-a133-eac45f6a2bae</RequestId>
+  <RequestId>392518e4-effb-47ad-a8bc-4225066532c6</RequestId>
 </ErrorResponse>
 ```
 
@@ -2182,9 +2182,9 @@ Update the list of tags applied to an Elastic Beanstalk resource.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 135
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=UpdateTagsForResource
 &Version=2010-12-01
@@ -2194,9 +2194,9 @@ Action=UpdateTagsForResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ca541a1c-c75b-4b62-bbf2-b01f6a5c6ea3
+x-amzn-requestid: cc016161-0fbf-4210-8441-640a8a440239
 content-length: 285
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <ErrorResponse xmlns="http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/">
   <Error>
@@ -2204,7 +2204,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingParameter</Code>
     <Message>Specify at least one of TagsToAdd or TagsToRemove.</Message>
   </Error>
-  <RequestId>ca541a1c-c75b-4b62-bbf2-b01f6a5c6ea3</RequestId>
+  <RequestId>cc016161-0fbf-4210-8441-640a8a440239</RequestId>
 </ErrorResponse>
 ```
 
@@ -2218,9 +2218,9 @@ Takes a set of configuration settings and either a configuration template or env
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095744Z
+X-Amz-Date: 20261231T201427Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticbeanstalk/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ValidateConfigurationSettings
 &Version=2010-12-01
@@ -2230,9 +2230,9 @@ Action=ValidateConfigurationSettings
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 84c0422d-cb41-4403-8ae6-82c625e59f5e
+x-amzn-requestid: 9a49c07f-296b-43af-ad3a-ad8b1a7601a3
 content-length: 295
-date: Wed, 16 Dec 2026 09:57:44 GMT
+date: Thu, 31 Dec 2026 20:14:27 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -2241,7 +2241,7 @@ date: Wed, 16 Dec 2026 09:57:44 GMT
     <Code>MissingRequiredParameter</Code>
     <Message>Value null at &apos;optionSettings&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>84c0422d-cb41-4403-8ae6-82c625e59f5e</RequestId>
+  <RequestId>9a49c07f-296b-43af-ad3a-ad8b1a7601a3</RequestId>
 </ErrorResponse>
 ```
 

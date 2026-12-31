@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `kms`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `kms`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListKeys`:
 
@@ -41,9 +41,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.CreateKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 139
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Description": "docs demo key",
@@ -63,16 +63,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 56291308-8a57-49a1-80a5-d90e66e83400
+x-amzn-requestid: 1ab76d1b-0978-4c8f-a128-9b0f6e0c77ca
 content-length: 575
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "KeyMetadata": {
     "AWSAccountId": "000000000000",
-    "KeyId": "940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
-    "Arn": "arn:aws:kms:us-east-1:000000000000:key/940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
-    "CreationDate": 1797415084.751,
+    "KeyId": "7300d825-1fa8-48cb-98ed-45d3872c3533",
+    "Arn": "arn:aws:kms:us-east-1:000000000000:key/7300d825-1fa8-48cb-98ed-45d3872c3533",
+    "CreationDate": 1798748085.719,
     "Enabled": true,
     "Description": "docs demo key",
     "KeyUsage": "ENCRYPT_DECRYPT",
@@ -85,7 +85,7 @@ date: Wed, 16 Dec 2026 09:58:04 GMT
       "SYMMETRIC_DEFAULT"
     ],
     "MultiRegion": false,
-    "CurrentKeyMaterialId": "719d375a6b6b7687c20c1ef1835f1ba0d23b57db7b71f503052e07ba19732f4d"
+    "CurrentKeyMaterialId": "332e303ea18a581106128395fb920cfdd56333fe6b1a40e68ccd5491b1debb5b"
   }
 }
 ```
@@ -101,13 +101,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.CreateAlias
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AliasName": "alias/docs-demo",
-  "TargetKeyId": "940f42c4-8fc6-4aff-bb7d-1dd8738a77cf"
+  "TargetKeyId": "7300d825-1fa8-48cb-98ed-45d3872c3533"
 }
 ```
 
@@ -116,9 +116,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c4bd2d63-04de-4895-aefa-cf4036e8d14e
+x-amzn-requestid: d75317a5-1c76-43f7-9fa6-d766760c4386
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {}
 ```
@@ -134,9 +134,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DescribeKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 27
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "alias/docs-demo"
@@ -148,16 +148,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 09aae827-673c-471f-a4bc-404b97e32f1f
+x-amzn-requestid: 44f43681-74f8-4683-98b7-4191d1d9ae56
 content-length: 575
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "KeyMetadata": {
     "AWSAccountId": "000000000000",
-    "KeyId": "940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
-    "Arn": "arn:aws:kms:us-east-1:000000000000:key/940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
-    "CreationDate": 1797415084.751,
+    "KeyId": "7300d825-1fa8-48cb-98ed-45d3872c3533",
+    "Arn": "arn:aws:kms:us-east-1:000000000000:key/7300d825-1fa8-48cb-98ed-45d3872c3533",
+    "CreationDate": 1798748085.719,
     "Enabled": true,
     "Description": "docs demo key",
     "KeyUsage": "ENCRYPT_DECRYPT",
@@ -170,7 +170,7 @@ date: Wed, 16 Dec 2026 09:58:04 GMT
       "SYMMETRIC_DEFAULT"
     ],
     "MultiRegion": false,
-    "CurrentKeyMaterialId": "719d375a6b6b7687c20c1ef1835f1ba0d23b57db7b71f503052e07ba19732f4d"
+    "CurrentKeyMaterialId": "332e303ea18a581106128395fb920cfdd56333fe6b1a40e68ccd5491b1debb5b"
   }
 }
 ```
@@ -186,9 +186,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.Encrypt
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "alias/docs-demo",
@@ -204,13 +204,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 528b924f-af40-4f65-99f2-c1f40427b2ad
-content-length: 253
-date: Wed, 16 Dec 2026 09:58:04 GMT
+x-amzn-requestid: 2b210d50-df97-47f8-9341-5eff8ba7b0e4
+content-length: 353
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
-  "CiphertextBlob": "ASQ5NDBmNDJjNC04ZmM2LTRhZmYtYmI3ZC0xZGQ4NzM4YTc3Y2bnQf1PBkGlOJw0aJgf4rX5US36McEWS3d+qrotYtsKsWcykpZ6HTNG",
-  "KeyId": "arn:aws:kms:us-east-1:000000000000:key/940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
+  "CiphertextBlob": "AQICAHih2zOgrTf6flcSPiXQRIvztfziCharoD3QUtB4iNxwEl+jZbUXTI4uStF79j2byGraoDW4+cXjuFVCHR/4dRwmmf/61hWetv0d2g1khgsa6jR5s2Crw2LBSTdGsRDoyePAzI83L+0OPD7Gi0ZW8MlLGH9R6EaAJ1om3vr1ndsIeLy/yt3R3tps2P2shfnCVcUCUKeW",
+  "KeyId": "arn:aws:kms:us-east-1:000000000000:key/7300d825-1fa8-48cb-98ed-45d3872c3533",
   "EncryptionAlgorithm": "SYMMETRIC_DEFAULT"
 }
 ```
@@ -226,12 +226,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.Decrypt
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
-Content-Length: 169
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+X-Amz-Date: 20261231T201445Z
+Content-Length: 269
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "CiphertextBlob": "ASQ5NDBmNDJjNC04ZmM2LTRhZmYtYmI3ZC0xZGQ4NzM4YTc3Y2bnQf1PBkGlOJw0aJgf4rX5US36McEWS3d+qrotYtsKsWcykpZ6HTNG",
+  "CiphertextBlob": "AQICAHih2zOgrTf6flcSPiXQRIvztfziCharoD3QUtB4iNxwEl+jZbUXTI4uStF79j2byGraoDW4+cXjuFVCHR/4dRwmmf/61hWetv0d2g1khgsa6jR5s2Crw2LBSTdGsRDoyePAzI83L+0OPD7Gi0ZW8MlLGH9R6EaAJ1om3vr1ndsIeLy/yt3R3tps2P2shfnCVcUCUKeW",
   "EncryptionContext": {
     "purpose": "docs-demo"
   }
@@ -243,15 +243,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3ce8321e-5dd7-4e5f-b8c9-479074be1155
+x-amzn-requestid: 4a5d6e88-db5e-4459-8523-9332c54c2f48
 content-length: 265
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
-  "KeyId": "arn:aws:kms:us-east-1:000000000000:key/940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
+  "KeyId": "arn:aws:kms:us-east-1:000000000000:key/7300d825-1fa8-48cb-98ed-45d3872c3533",
   "Plaintext": "aGVsbG8sIHdvcmxk",
   "EncryptionAlgorithm": "SYMMETRIC_DEFAULT",
-  "KeyMaterialId": "719d375a6b6b7687c20c1ef1835f1ba0d23b57db7b71f503052e07ba19732f4d",
+  "KeyMaterialId": "332e303ea18a581106128395fb920cfdd56333fe6b1a40e68ccd5491b1debb5b",
   "KeyOrigin": "AWS_KMS"
 }
 ```
@@ -267,9 +267,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GenerateDataKeyWithoutPlaintext
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "alias/docs-demo",
@@ -282,14 +282,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3bb2c528-c087-4456-8c33-34d8c0a42da1
-content-length: 344
-date: Wed, 16 Dec 2026 09:58:04 GMT
+x-amzn-requestid: 3784898b-a84a-4619-96a1-2625546e7f6d
+content-length: 444
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
-  "CiphertextBlob": "ASQ5NDBmNDJjNC04ZmM2LTRhZmYtYmI3ZC0xZGQ4NzM4YTc3Y2b+2uw7j8bfeRDTbUyk+kfla2T2cIXP5tYwALf+11tZC30Z6qN3yEMfJY5CgBMmQoyuncmY166umnrDrGI=",
-  "KeyId": "arn:aws:kms:us-east-1:000000000000:key/940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
-  "KeyMaterialId": "719d375a6b6b7687c20c1ef1835f1ba0d23b57db7b71f503052e07ba19732f4d",
+  "CiphertextBlob": "AQICAHih2zOgrTf6flcSPiXQRIvztfziCharoD3QUtB4iNxwEl+jZbUXTI4uStF79j2byGraoDW4+cXjuFVCHR/4dRwmcE//CqvLTLuPcLEOs+mS8+BuJmKCrmJH3rSv+tKu18Q9of1WYfk6/LViUt9fKA5spW9NINPEQWKdA3qr7Ez9V0/E84PmBif0Jzip2oSxUnvmxxnw3KWtbq0jAYzae5Hwyvv9KHF67IM=",
+  "KeyId": "arn:aws:kms:us-east-1:000000000000:key/7300d825-1fa8-48cb-98ed-45d3872c3533",
+  "KeyMaterialId": "332e303ea18a581106128395fb920cfdd56333fe6b1a40e68ccd5491b1debb5b",
   "KeyOrigin": "AWS_KMS"
 }
 ```
@@ -305,12 +305,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ListAliases
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "KeyId": "940f42c4-8fc6-4aff-bb7d-1dd8738a77cf"
+  "KeyId": "7300d825-1fa8-48cb-98ed-45d3872c3533"
 }
 ```
 
@@ -319,18 +319,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d9bb2e34-d5ec-4c9f-8b97-fad3c2f53866
+x-amzn-requestid: a13cd330-3c3b-46db-b8cc-52ce365ec26c
 content-length: 258
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "Aliases": [
     {
       "AliasName": "alias/docs-demo",
       "AliasArn": "arn:aws:kms:us-east-1:000000000000:alias/docs-demo",
-      "TargetKeyId": "940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
-      "CreationDate": 1797415084.758,
-      "LastUpdatedDate": 1797415084.758
+      "TargetKeyId": "7300d825-1fa8-48cb-98ed-45d3872c3533",
+      "CreationDate": 1798748085.767,
+      "LastUpdatedDate": 1798748085.767
     }
   ],
   "Truncated": false,
@@ -347,9 +347,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DeleteAlias
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AliasName": "alias/docs-demo"
@@ -361,9 +361,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 2e01a27f-e051-4e0f-946c-afde531181ba
+x-amzn-requestid: 53238bc8-1760-46b7-b379-a1a937d503e4
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {}
 ```
@@ -379,12 +379,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ScheduleKeyDeletion
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "KeyId": "940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
+  "KeyId": "7300d825-1fa8-48cb-98ed-45d3872c3533",
   "PendingWindowInDays": 7
 }
 ```
@@ -394,13 +394,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 95758dd7-0da4-4314-a09c-798f1f113dc8
+x-amzn-requestid: a2860f14-5804-4782-8669-e83216c2860c
 content-length: 170
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
-  "KeyId": "arn:aws:kms:us-east-1:000000000000:key/940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
-  "DeletionDate": 1798019884.801,
+  "KeyId": "arn:aws:kms:us-east-1:000000000000:key/7300d825-1fa8-48cb-98ed-45d3872c3533",
+  "DeletionDate": 1799352885.786,
   "KeyState": "PendingDeletion",
   "PendingWindowInDays": 7
 }
@@ -421,9 +421,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.CancelKeyDeletion
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -433,9 +433,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 083644bb-65db-4dc5-89e7-b95ea233a99d
+x-amzn-requestid: 7ad98c37-f9aa-499d-ad85-d577aba66357
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -454,9 +454,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ConnectCustomKeyStore
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CustomKeyStoreId": "example"
@@ -466,9 +466,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 54e9077d-bb28-4b97-b9bd-61b01be286c6
+x-amzn-requestid: 61315d76-51a7-4405-aefc-73e78920ee14
 content-length: 44
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "CustomKeyStoreNotFoundException"
@@ -486,9 +486,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.CreateAlias
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AliasName": "example",
@@ -499,9 +499,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3d8d2791-a128-44d7-bbb1-83cba1bb0ae2
+x-amzn-requestid: a8b170d7-f166-45c6-9c24-fa2d63f0f18a
 content-length: 169
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
@@ -520,9 +520,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.CreateCustomKeyStore
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CustomKeyStoreName": "example"
@@ -532,9 +532,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: dc8b8ef9-b7e8-4213-9872-14537eb07ff0
+x-amzn-requestid: c0ce0d29-fd4c-4bf2-8b61-6e96a7568fef
 content-length: 186
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
@@ -553,9 +553,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.CreateGrant
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -568,9 +568,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 78e83d66-4139-4c9c-9b79-f86ec7ddf625
+x-amzn-requestid: 2222459c-caa8-4cc1-a988-5df664e173ee
 content-length: 127
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
@@ -589,9 +589,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.CreateKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -599,16 +599,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 652e3aa1-a7bb-4eb4-830d-05cae879a29d
+x-amzn-requestid: c10d36c0-13d1-4c09-b248-7717b3d6eb3e
 content-length: 562
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "KeyMetadata": {
     "AWSAccountId": "000000000000",
-    "KeyId": "49d37c5d-7ca6-4ba3-a4ba-c665c07cee25",
-    "Arn": "arn:aws:kms:us-east-1:000000000000:key/49d37c5d-7ca6-4ba3-a4ba-c665c07cee25",
-    "CreationDate": 1797415084.829,
+    "KeyId": "e195954c-7428-4d48-a1cc-3124d0ffa11b",
+    "Arn": "arn:aws:kms:us-east-1:000000000000:key/e195954c-7428-4d48-a1cc-3124d0ffa11b",
+    "CreationDate": 1798748085.802,
     "Enabled": true,
     "Description": "",
     "KeyUsage": "ENCRYPT_DECRYPT",
@@ -621,7 +621,7 @@ date: Wed, 16 Dec 2026 09:58:04 GMT
       "SYMMETRIC_DEFAULT"
     ],
     "MultiRegion": false,
-    "CurrentKeyMaterialId": "3cc786071521fbe266d7061b7ea508d430a20dbc37a77e9d4ad4a0cb1c4edd40"
+    "CurrentKeyMaterialId": "8dd4f7a7151fd239b27f3e9ba99e2c011f981311b4512d3041ebcc7f515642cc"
   }
 … (1 more lines)
 ```
@@ -637,9 +637,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.Decapsulate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -651,9 +651,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3cb3a923-ce8d-40a1-88be-08e77d318830
+x-amzn-requestid: ec9efc15-64ef-48ed-bde3-f99211ed16be
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -672,9 +672,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.Decrypt
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -682,13 +682,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 95995c7d-0763-471b-afc8-fe00c36b2845
-content-length: 92
-date: Wed, 16 Dec 2026 09:58:04 GMT
+x-amzn-requestid: 001951bd-fd65-498f-9221-cbc9638f12b4
+content-length: 158
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
-  "message": "CiphertextBlob is required and was not provided"
+  "message": "1 validation error detected: Value null at 'ciphertextBlob' failed to satisfy constraint: Member must not be null"
 }
 ```
 
@@ -703,9 +703,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DeleteAlias
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AliasName": "example"
@@ -715,9 +715,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 912ce68b-f499-4ff9-a644-fafd34fa1d09
+x-amzn-requestid: a393c1c4-ac88-4d0f-8f10-8587c2f9940c
 content-length: 105
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -736,9 +736,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DeleteCustomKeyStore
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CustomKeyStoreId": "example"
@@ -748,9 +748,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3d2a9336-8521-4953-9c3c-e37668c39fad
+x-amzn-requestid: c6eba52a-ba0f-409a-973a-65f8a60932f6
 content-length: 121
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotImplemented",
@@ -769,9 +769,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DeleteImportedKeyMaterial
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -781,9 +781,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 1e52440b-6a2a-4b33-8acd-93f16b9cbb87
+x-amzn-requestid: 6afb4542-e436-4528-8ac2-8e7dca0ef7f3
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -802,9 +802,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DeriveSharedSecret
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -816,9 +816,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f35342d9-9386-43f4-8aa4-6feebfae7b66
+x-amzn-requestid: 00dda05b-e089-4c9f-af82-8b359bf15668
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -837,9 +837,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DescribeCustomKeyStores
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -847,9 +847,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f185cfe2-1711-4bc4-b481-bbd923838162
+x-amzn-requestid: 45912773-ec8b-4203-aabd-97001270ac59
 content-length: 40
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "CustomKeyStores": [],
@@ -868,9 +868,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DescribeKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -880,9 +880,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7e29708b-f193-4d0f-a629-32447f439ea0
+x-amzn-requestid: 1c1172b4-62a9-480e-b5f8-809fe59d80a7
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -901,9 +901,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DisableKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -913,9 +913,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 2814849e-6447-4067-8eef-c82fb4eb1378
+x-amzn-requestid: 3c139e5e-c24e-4ab1-a89b-1a7dd2bea462
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -934,9 +934,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DisableKeyRotation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -946,9 +946,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 8120b103-8ece-4d45-9864-5f6d8bb2309f
+x-amzn-requestid: 719055c8-3cf5-4aec-ab99-2f6106cc5003
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -967,9 +967,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.DisconnectCustomKeyStore
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CustomKeyStoreId": "example"
@@ -979,9 +979,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c9877dec-c411-462d-bc3e-6a41d61d143f
+x-amzn-requestid: 3d4c3c64-0638-43c7-ab4e-10c73ed61b5f
 content-length: 44
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "CustomKeyStoreNotFoundException"
@@ -999,9 +999,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.EnableKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1011,9 +1011,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: a377cd45-9199-4ee2-bcc6-d6f3837c76d2
+x-amzn-requestid: 2040b823-48c6-46e8-9cba-9986ba65f413
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1032,9 +1032,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.EnableKeyRotation
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1044,9 +1044,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 455a1569-dcae-40f0-8e95-2fb6d555ba14
+x-amzn-requestid: 7e90f2eb-2a89-4a08-b2eb-d3d0b9e2dc1c
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1065,9 +1065,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.Encapsulate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -1078,9 +1078,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 60f3a06e-5027-4f7f-bd89-a63c61ea3202
+x-amzn-requestid: ba588abe-d529-415c-8829-a3880333dfc8
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1099,9 +1099,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.Encrypt
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -1112,9 +1112,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5ac03b1f-c176-427a-8800-38041f9b2ba3
+x-amzn-requestid: 4027caca-439d-48f6-ae75-0223dfb61130
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1133,9 +1133,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GenerateDataKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1145,9 +1145,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5f68eca3-8447-40aa-95c7-aca544b46ab5
+x-amzn-requestid: 69d47d5b-c90c-4c7f-9fe9-a5905eb2756a
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1166,9 +1166,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GenerateDataKeyPair
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -1179,9 +1179,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 91e6b36d-b816-4636-915b-80a4787a2e6a
+x-amzn-requestid: 4c3feb6c-1c1c-4674-9189-9fa400d72bcc
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1200,9 +1200,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GenerateDataKeyPairWithoutPlaintext
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -1213,9 +1213,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 20c09c89-a491-4703-a993-3054d0e2b28a
+x-amzn-requestid: 8fbec4a0-d9ae-44e7-9e37-4b8ed2097001
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1234,9 +1234,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GenerateDataKeyWithoutPlaintext
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1246,9 +1246,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c3efb8f3-e555-401c-b253-84f8936a0b84
+x-amzn-requestid: 2334ad0b-2723-4318-b577-fc9909c96c40
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1267,9 +1267,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GenerateMac
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Message": "ZXhhbXBsZQ==",
@@ -1281,9 +1281,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 8e97401f-caec-4b28-aba1-55fe0e4930f9
+x-amzn-requestid: 8cbd168a-f8a5-4ed3-9f68-3bc108b3eef7
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1302,9 +1302,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GenerateRandom
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1312,9 +1312,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3a1e968c-8d5e-4c9b-b615-91cdc7ef48c2
+x-amzn-requestid: 827a13e6-2745-4796-801c-03bc6228c7f3
 content-length: 157
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
@@ -1333,9 +1333,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GetKeyLastUsage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1345,9 +1345,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ac7b68f5-5690-461d-8dd7-3a8b110cb776
+x-amzn-requestid: dc9f1ea0-bba5-48b8-b763-e0377af8078b
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1366,9 +1366,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GetKeyPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1378,9 +1378,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3a4687a9-d110-4f75-98f1-0cb1581177a6
+x-amzn-requestid: 5611518a-a171-4fdf-a66c-71c67e36f4fd
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1399,9 +1399,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GetKeyRotationStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1411,9 +1411,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 38f2f988-d9ca-4304-b2a8-456d4bf69894
+x-amzn-requestid: cb481d5c-694d-48e9-8ed7-45ba5279fdd6
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1432,9 +1432,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GetParametersForImport
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 87
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -1446,9 +1446,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: cf3d3613-7f43-49b2-b894-a6268970e8e2
+x-amzn-requestid: 3bd8f55a-5c2a-41d9-90fc-f474cd0f1d9f
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1467,9 +1467,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.GetPublicKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1479,9 +1479,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5552a205-d310-413e-956f-fb38ba6c615d
+x-amzn-requestid: a42f209c-70c9-47da-b6e5-88ebb101e839
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1500,9 +1500,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ImportKeyMaterial
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -1514,9 +1514,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7824b1d0-9e61-4b1e-b48a-0ff8d25887c0
+x-amzn-requestid: 3fe6aef1-b2c3-4883-aa43-d8e54ac5f461
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1535,9 +1535,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ListAliases
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1545,23 +1545,31 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 34d6b7d1-e56e-4fd2-b648-04fb597f1ebf
-content-length: 254
-date: Wed, 16 Dec 2026 09:58:04 GMT
+x-amzn-requestid: b7c80029-1868-48d3-824f-59331ed1c7af
+content-length: 1976
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "Aliases": [
     {
-      "AliasName": "alias/aws/rds",
-      "AliasArn": "arn:aws:kms:us-east-1:000000000000:alias/aws/rds",
-      "TargetKeyId": "99603b35-48f3-45f7-9c6d-3ef98f70b9ff",
-      "CreationDate": 1797415012.425,
-      "LastUpdatedDate": 1797415012.425
-    }
-  ],
-  "Truncated": false,
-  "AliasCount": 1
-}
+      "AliasName": "alias/aws/dynamodb",
+      "AliasArn": "arn:aws:kms:us-east-1:000000000000:alias/aws/dynamodb",
+      "TargetKeyId": "0ea815d1-a5fe-40ea-a22c-97a7fa72fbe9",
+      "CreationDate": 1798748085.78,
+      "LastUpdatedDate": 1798748085.78
+    },
+    {
+      "AliasName": "alias/aws/ebs",
+      "AliasArn": "arn:aws:kms:us-east-1:000000000000:alias/aws/ebs",
+      "TargetKeyId": "cadcc1ba-ec1a-4043-8b95-28531c45a389",
+      "CreationDate": 1798748085.78,
+      "LastUpdatedDate": 1798748085.78
+    },
+    {
+      "AliasName": "alias/aws/elasticfilesystem",
+      "AliasArn": "arn:aws:kms:us-east-1:000000000000:alias/aws/elasticfilesystem",
+      "TargetKeyId": "5d58c39e-c3d4-4849-abae-31ba156a54d8",
+… (49 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1575,9 +1583,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ListGrants
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1587,9 +1595,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 27a7f99f-5b9e-4156-a638-110665f0c7b7
+x-amzn-requestid: ad2884e4-008e-4b68-8148-fa667b7da96e
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1608,9 +1616,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ListKeyPolicies
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1620,9 +1628,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: a2065347-0203-49a4-bff1-03f96548790c
+x-amzn-requestid: 3458e80d-b0f6-47f4-86d8-4b6ca01a9c32
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1641,9 +1649,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ListKeyRotations
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1653,9 +1661,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ef573249-12fd-45a2-9329-be1e4f8e38a4
+x-amzn-requestid: e498c894-e3c0-46c5-a715-072b706826d3
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:04 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1674,9 +1682,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ListKeys
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095804Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1684,27 +1692,31 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: a7d63414-b084-4150-8037-beb067b09d81
-content-length: 436
-date: Wed, 16 Dec 2026 09:58:04 GMT
+x-amzn-requestid: 4a5e892a-6bb6-4e69-b020-ac243e7c29ad
+content-length: 1524
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "Keys": [
     {
-      "KeyId": "99603b35-48f3-45f7-9c6d-3ef98f70b9ff",
-      "KeyArn": "arn:aws:kms:us-east-1:000000000000:key/99603b35-48f3-45f7-9c6d-3ef98f70b9ff"
+      "KeyId": "7c743e9d-eef0-4c1f-b182-294aaf1ec3e8",
+      "KeyArn": "arn:aws:kms:us-east-1:000000000000:key/7c743e9d-eef0-4c1f-b182-294aaf1ec3e8"
     },
     {
-      "KeyId": "940f42c4-8fc6-4aff-bb7d-1dd8738a77cf",
-      "KeyArn": "arn:aws:kms:us-east-1:000000000000:key/940f42c4-8fc6-4aff-bb7d-1dd8738a77cf"
+      "KeyId": "7300d825-1fa8-48cb-98ed-45d3872c3533",
+      "KeyArn": "arn:aws:kms:us-east-1:000000000000:key/7300d825-1fa8-48cb-98ed-45d3872c3533"
     },
     {
-      "KeyId": "49d37c5d-7ca6-4ba3-a4ba-c665c07cee25",
-      "KeyArn": "arn:aws:kms:us-east-1:000000000000:key/49d37c5d-7ca6-4ba3-a4ba-c665c07cee25"
-    }
-  ],
-  "Truncated": false
-}
+      "KeyId": "0ea815d1-a5fe-40ea-a22c-97a7fa72fbe9",
+      "KeyArn": "arn:aws:kms:us-east-1:000000000000:key/0ea815d1-a5fe-40ea-a22c-97a7fa72fbe9"
+    },
+    {
+      "KeyId": "cadcc1ba-ec1a-4043-8b95-28531c45a389",
+      "KeyArn": "arn:aws:kms:us-east-1:000000000000:key/cadcc1ba-ec1a-4043-8b95-28531c45a389"
+    },
+    {
+      "KeyId": "5d58c39e-c3d4-4849-abae-31ba156a54d8",
+… (29 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1718,9 +1730,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ListResourceTags
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1730,9 +1742,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: e3209fa8-83c1-4c54-9ff8-0faa34c3a933
+x-amzn-requestid: 8a76dba3-a977-43f9-93da-0c036d177b01
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1751,9 +1763,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ListRetirableGrants
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1761,9 +1773,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c94ac8e3-a6b8-4eb5-8001-af9fe4e60a22
+x-amzn-requestid: 6e448948-29fb-44a2-a747-b80b77db9087
 content-length: 115
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
@@ -1782,9 +1794,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.PutKeyPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -1795,9 +1807,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f701e13b-07cc-4727-9f77-ce9ec3838423
+x-amzn-requestid: 286f7287-0aa6-4188-93c0-fbc7899f477e
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1816,9 +1828,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ReEncrypt
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DestinationKeyId": "example"
@@ -1828,13 +1840,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 20ab2d59-f752-4271-ad92-2e0fd0bab050
-content-length: 92
-date: Wed, 16 Dec 2026 09:58:05 GMT
+x-amzn-requestid: 6200c9bc-4876-4ea3-979c-e6357fbdebcb
+content-length: 158
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
-  "message": "CiphertextBlob is required and was not provided"
+  "message": "1 validation error detected: Value null at 'ciphertextBlob' failed to satisfy constraint: Member must not be null"
 }
 ```
 
@@ -1849,9 +1861,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ReplicateKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -1862,13 +1874,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 04a52a81-4772-408e-9ae8-b44207a0ad0c
-content-length: 205
-date: Wed, 16 Dec 2026 09:58:05 GMT
+x-amzn-requestid: b3e49429-d12d-413e-b824-662a88a00f3b
+content-length: 207
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'replicaRegion' failed to satisfy constraint: Member must satisfy regular expression pattern: ([a-z]+-){2,3}\\d+"
+  "message": "1 validation error detected: Value 'example' at 'replicaRegion' failed to satisfy constraint: Member must satisfy regular expression pattern: ^([a-z]+-){2,3}\\d+$"
 }
 ```
 
@@ -1883,9 +1895,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.RetireGrant
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1893,9 +1905,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f849850c-d8c1-4a57-85d6-d3139f2c2215
+x-amzn-requestid: f5276464-79ec-4b5d-8008-7335edf230db
 content-length: 140
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
@@ -1914,9 +1926,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.RevokeGrant
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 39
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -1927,9 +1939,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 41d054cb-1527-4784-83eb-c1dcd4b543df
+x-amzn-requestid: ab9893c4-e8fa-488b-acb1-60010e6c4284
 content-length: 93
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "InvalidGrantIdException",
@@ -1948,9 +1960,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.RotateKeyOnDemand
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1960,9 +1972,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 696a4b52-3c76-4c7b-8c0f-84bfbb68816d
+x-amzn-requestid: 11a72af1-31de-499f-84a2-56268e310c47
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -1981,9 +1993,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.ScheduleKeyDeletion
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example"
@@ -1993,9 +2005,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: afe43097-ba98-4244-a077-d1015cb197ad
+x-amzn-requestid: 3dfcbeda-6faf-4d3a-9b84-18a941aacec8
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -2014,9 +2026,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.Sign
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -2028,9 +2040,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 270c1a0a-ae1b-44ac-8eae-3bed3764500e
+x-amzn-requestid: 858a32f9-c32a-4338-a96d-182eaadf6068
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -2049,9 +2061,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -2067,9 +2079,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5b88c77b-ec73-45a1-9c21-d51caff8fd47
+x-amzn-requestid: 25226b03-2863-4928-a027-9568f1303395
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -2088,9 +2100,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -2103,9 +2115,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 1bf6a8c7-6fc1-4115-9aef-a0f4f36cfc79
+x-amzn-requestid: 1cb39dba-0900-4be0-896e-95cd27589973
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -2124,9 +2136,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.UpdateAlias
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AliasName": "example",
@@ -2137,9 +2149,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f97658b5-dcdc-459f-af40-285b67ae984d
+x-amzn-requestid: 6e5039e6-d7ea-498f-a8c6-ce708ecfadec
 content-length: 105
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -2158,9 +2170,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.UpdateCustomKeyStore
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "CustomKeyStoreId": "example"
@@ -2170,9 +2182,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d36206fe-fa54-43ae-a1af-f54353b71b13
+x-amzn-requestid: a2364993-cebf-4f2f-b111-cd97eba287dd
 content-length: 44
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "CustomKeyStoreNotFoundException"
@@ -2190,9 +2202,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.UpdateKeyDescription
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -2203,9 +2215,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: b39f4fd8-efc9-46f5-9f14-f5aef21e2585
+x-amzn-requestid: 03ae1c32-5737-46ed-8edb-35a159d5ac9b
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -2224,9 +2236,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.UpdatePrimaryRegion
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -2237,13 +2249,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: e60b5766-e5bf-4ee5-8ef8-8f05dd53fd5b
-content-length: 205
-date: Wed, 16 Dec 2026 09:58:05 GMT
+x-amzn-requestid: 2d87ccf7-77ab-4efd-9ef0-f800bbc54185
+content-length: 207
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'primaryRegion' failed to satisfy constraint: Member must satisfy regular expression pattern: ([a-z]+-){2,3}\\d+"
+  "message": "1 validation error detected: Value 'example' at 'primaryRegion' failed to satisfy constraint: Member must satisfy regular expression pattern: ^([a-z]+-){2,3}\\d+$"
 }
 ```
 
@@ -2258,9 +2270,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.Verify
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 111
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "KeyId": "example",
@@ -2273,9 +2285,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ec2804b5-e23b-4791-8395-37e55a2f7b83
+x-amzn-requestid: 0adfd055-a708-4c68-aee0-30ecd6230d43
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",
@@ -2294,9 +2306,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: TrentService.VerifyMac
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095805Z
+X-Amz-Date: 20261231T201445Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/kms/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Message": "ZXhhbXBsZQ==",
@@ -2309,9 +2321,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/km
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d0409cc0-9bb2-43f6-a9aa-d324177e145e
+x-amzn-requestid: 21b8ed2b-330f-441a-aab0-e61588f31fce
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:05 GMT
+date: Thu, 31 Dec 2026 20:14:45 GMT
 
 {
   "__type": "NotFoundException",

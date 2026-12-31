@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `cognito-identity`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `cognito-identity`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListIdentityPools`:
 
@@ -31,55 +31,7 @@ curl -sS --aws-sigv4 "aws:amz:us-east-1:cognito-identity" --user "$KEY:$SECRET" 
 
 Create an identity pool that allows guest access, and exchange a guest identity for temporary AWS credentials. Each step is one real call; values such as ids and ARNs come from the responses of earlier steps.
 
-### 1. AWS Identity and Access Management: CreateRole
-
-The IAM role guests receive; Cognito assumes it on their behalf with web identity federation.
-
-**Request**
-
-```http
-POST / HTTP/1.1
-Content-Type: application/x-www-form-urlencoded; charset=utf-8
-Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
-Content-Length: 347
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
-
-Action=CreateRole
-&Version=2010-05-08
-&RoleName=docs-demo-guest
-&AssumeRolePolicyDocument=%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Principal%22%3A%20%7B%22Federated%22%3A%20%22cognito-identity.amazonaws.com%22%7D%2C%20%22Action%22%3A%20%22sts%3AAssumeRoleWithWebIdentity%22%7D%5D%7D
-```
-
-**Response**
-
-```http
-HTTP/1.1 200 OK
-content-type: text/xml
-content-length: 881
-date: Wed, 16 Dec 2026 09:56:45 GMT
-
-<CreateRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
-  <CreateRoleResult>
-    <Role xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
-      <Path>/</Path>
-      <RoleName>docs-demo-guest</RoleName>
-      <RoleId>AROAOWVOJOY3VBWOJCSHY</RoleId>
-      <Arn>arn:aws:iam::000000000000:role/docs-demo-guest</Arn>
-      <CreateDate>2026-12-16T09:56:45.376Z</CreateDate>
-      <AssumeRolePolicyDocument>%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Principal%22%3A%20%7B%22Federated%22%3A%20%22cognito-identity.amazonaws.com%22%7D%2C%20%22Action%22%3A%20%22sts%3AAssumeRoleWithWebIdentity%22%7D%5D%7D</AssumeRolePolicyDocument>
-      <MaxSessionDuration>3600</MaxSessionDuration>
-      <Tags></Tags>
-      <RoleLastUsed></RoleLastUsed>
-    </Role>
-  </CreateRoleResult>
-  <ResponseMetadata>
-    <RequestId>383e618f-2358-4ab6-be9b-b1a130988c52</RequestId>
-  </ResponseMetadata>
-</CreateRoleResponse>
-```
-
-### 2. CreateIdentityPool
+### 1. CreateIdentityPool
 
 Pool ids have the form `region:uuid`.
 
@@ -90,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityService.CreateIdentityPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "IdentityPoolName": "docs_demo_pool",
@@ -105,19 +57,67 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 07280e05-b84b-46db-ac98-2208921bf349
-content-length: 355
-date: Wed, 16 Dec 2026 09:56:45 GMT
+x-amzn-requestid: 958ff1f2-2879-400d-a227-01e02ce2f3e3
+content-length: 353
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
-  "IdentityPoolId": "us-east-1:77a2b6c4-a6ee-41fc-9149-b77f67ba52d6",
+  "IdentityPoolId": "us-east-1:0e90cf19-04a9-410c-bc8e-15f222af0135",
   "IdentityPoolName": "docs_demo_pool",
   "AllowUnauthenticatedIdentities": true,
   "IdentityPoolTags": {},
-  "IdentityPoolArn": "arn:aws:cognito-identity:us-east-1:000000000000:identitypool/us-east-1:77a2b6c4-a6ee-41fc-9149-b77f67ba52d6",
-  "CreationDate": 1797415005.389,
-  "LastModifiedDate": 1797415005.389
+  "IdentityPoolArn": "arn:aws:cognito-identity:us-east-1:000000000000:identitypool/us-east-1:0e90cf19-04a9-410c-bc8e-15f222af0135",
+  "CreationDate": 1798748039.85,
+  "LastModifiedDate": 1798748039.85
 }
+```
+
+### 2. AWS Identity and Access Management: CreateRole
+
+The IAM role guests receive; Cognito assumes it on their behalf with web identity federation. The trust policy's conditions limit it to guests of this pool; without the `aud` condition, IAM refuses the policy (`MalformedPolicyDocument`).
+
+**Request**
+
+```http
+POST / HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Host: 127.0.0.1:9297
+X-Amz-Date: 20261231T201359Z
+Content-Length: 629
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+
+Action=CreateRole
+&Version=2010-05-08
+&RoleName=docs-demo-guest
+&AssumeRolePolicyDocument=%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Principal%22%3A%20%7B%22Federated%22%3A%20%22cognito-identity.amazonaws.com%22%7D%2C%20%22Action%22%3A%20%22sts%3AAssumeRoleWithWebIdentity%22%2C%20%22Condition%22%3A%20%7B%22StringEquals%22%3A%20%7B%22cognito-identity.amazonaws.com%3Aaud%22%3A%20%22us-east-1%3A0e90cf19-04a9-410c-bc8e-15f222af0135%22%7D%2C%20%22ForAnyValue%3AStringLike%22%3A%20%7B%22cognito-identity.amazonaws.com%3Aamr%22%3A%20%22unauthenticated%22%7D%7D%7D%5D%7D
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+content-type: text/xml
+content-length: 1163
+date: Thu, 31 Dec 2026 20:13:59 GMT
+
+<CreateRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
+  <CreateRoleResult>
+    <Role xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
+      <Path>/</Path>
+      <RoleName>docs-demo-guest</RoleName>
+      <RoleId>AROAOWVOJOY3VBWOJCSHY</RoleId>
+      <Arn>arn:aws:iam::000000000000:role/docs-demo-guest</Arn>
+      <CreateDate>2026-12-31T20:13:59.904Z</CreateDate>
+      <AssumeRolePolicyDocument>%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Principal%22%3A%20%7B%22Federated%22%3A%20%22cognito-identity.amazonaws.com%22%7D%2C%20%22Action%22%3A%20%22sts%3AAssumeRoleWithWebIdentity%22%2C%20%22Condition%22%3A%20%7B%22StringEquals%22%3A%20%7B%22cognito-identity.amazonaws.com%3Aaud%22%3A%20%22us-east-1%3A0e90cf19-04a9-410c-bc8e-15f222af0135%22%7D%2C%20%22ForAnyValue%3AStringLike%22%3A%20%7B%22cognito-identity.amazonaws.com%3Aamr%22%3A%20%22unauthenticated%22%7D%7D%7D%5D%7D</AssumeRolePolicyDocument>
+      <MaxSessionDuration>3600</MaxSessionDuration>
+      <Tags></Tags>
+      <RoleLastUsed></RoleLastUsed>
+    </Role>
+  </CreateRoleResult>
+  <ResponseMetadata>
+    <RequestId>c8982242-fe51-4927-8cc9-2cce0c0980b1</RequestId>
+  </ResponseMetadata>
+</CreateRoleResponse>
 ```
 
 ### 3. SetIdentityPoolRoles
@@ -131,12 +131,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityService.SetIdentityPoolRoles
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 144
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "IdentityPoolId": "us-east-1:77a2b6c4-a6ee-41fc-9149-b77f67ba52d6",
+  "IdentityPoolId": "us-east-1:0e90cf19-04a9-410c-bc8e-15f222af0135",
   "Roles": {
     "unauthenticated": "arn:aws:iam::000000000000:role/docs-demo-guest"
   }
@@ -148,9 +148,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 2216c752-20b2-44c0-99ef-8ce32c049060
+x-amzn-requestid: ff52a178-12a2-4fd3-a816-c8f5635799d4
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {}
 ```
@@ -166,13 +166,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityService.GetId
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccountId": "000000000000",
-  "IdentityPoolId": "us-east-1:77a2b6c4-a6ee-41fc-9149-b77f67ba52d6"
+  "IdentityPoolId": "us-east-1:0e90cf19-04a9-410c-bc8e-15f222af0135"
 }
 ```
 
@@ -181,12 +181,12 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c45ed3f8-8191-4a11-b669-c6d50d514685
+x-amzn-requestid: 96e39592-0c97-4a84-96d2-e78e0fd211d5
 content-length: 63
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
-  "IdentityId": "us-east-1:0b34a4a7-56d9-4f58-be20-cdb687afa3a0"
+  "IdentityId": "us-east-1:266be8d4-5687-43d7-a0dd-9664a35f1b9d"
 }
 ```
 
@@ -201,12 +201,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityService.GetCredentialsForIdentity
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "IdentityId": "us-east-1:0b34a4a7-56d9-4f58-be20-cdb687afa3a0"
+  "IdentityId": "us-east-1:266be8d4-5687-43d7-a0dd-9664a35f1b9d"
 }
 ```
 
@@ -215,17 +215,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4509dbe1-4a97-45f4-acda-4ec738f7695b
+x-amzn-requestid: d7438c73-162e-42e1-b9a5-8e3e2eca953a
 content-length: 929
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
-  "IdentityId": "us-east-1:0b34a4a7-56d9-4f58-be20-cdb687afa3a0",
+  "IdentityId": "us-east-1:266be8d4-5687-43d7-a0dd-9664a35f1b9d",
   "Credentials": {
-    "AccessKeyId": "EMULATORAS6W4M43MYID",
+    "AccessKeyId": "EMULATORASLQCMUJAKXX",
     "SecretKey": "<redacted>",
     "SessionToken": "<redacted>",
-    "Expiration": 1797418605.409
+    "Expiration": 1798751639.912
   }
 }
 ```
@@ -241,12 +241,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityService.DescribeIdentityPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "IdentityPoolId": "us-east-1:77a2b6c4-a6ee-41fc-9149-b77f67ba52d6"
+  "IdentityPoolId": "us-east-1:0e90cf19-04a9-410c-bc8e-15f222af0135"
 }
 ```
 
@@ -255,18 +255,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: e119a1c8-a6c5-42d8-b34b-5889a7200606
-content-length: 355
-date: Wed, 16 Dec 2026 09:56:45 GMT
+x-amzn-requestid: fba880f4-0918-403e-a9ea-21e132ed6189
+content-length: 353
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
-  "IdentityPoolId": "us-east-1:77a2b6c4-a6ee-41fc-9149-b77f67ba52d6",
+  "IdentityPoolId": "us-east-1:0e90cf19-04a9-410c-bc8e-15f222af0135",
   "IdentityPoolName": "docs_demo_pool",
   "AllowUnauthenticatedIdentities": true,
   "IdentityPoolTags": {},
-  "IdentityPoolArn": "arn:aws:cognito-identity:us-east-1:000000000000:identitypool/us-east-1:77a2b6c4-a6ee-41fc-9149-b77f67ba52d6",
-  "CreationDate": 1797415005.389,
-  "LastModifiedDate": 1797415005.389
+  "IdentityPoolArn": "arn:aws:cognito-identity:us-east-1:000000000000:identitypool/us-east-1:0e90cf19-04a9-410c-bc8e-15f222af0135",
+  "CreationDate": 1798748039.85,
+  "LastModifiedDate": 1798748039.85
 }
 ```
 
@@ -281,12 +281,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityService.DeleteIdentityPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "IdentityPoolId": "us-east-1:77a2b6c4-a6ee-41fc-9149-b77f67ba52d6"
+  "IdentityPoolId": "us-east-1:0e90cf19-04a9-410c-bc8e-15f222af0135"
 }
 ```
 
@@ -295,9 +295,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 90f17ed0-6be2-4755-886c-6ff38ede239a
+x-amzn-requestid: 197c2722-72ea-47b7-bc76-ad20aba528c2
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {}
 ```
@@ -313,13 +313,13 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSCognitoIdentityService.GetId
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AccountId": "000000000000",
-  "IdentityPoolId": "us-east-1:77a2b6c4-a6ee-41fc-9149-b77f67ba52d6"
+  "IdentityPoolId": "us-east-1:0e90cf19-04a9-410c-bc8e-15f222af0135"
 }
 ```
 
@@ -328,14 +328,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 77fa235f-937a-4b8c-92c0-56a93fec8c55
+x-amzn-requestid: a5ddf14a-f136-41d2-96b8-f4bca772fcbb
 x-amzn-errortype: ResourceNotFoundException:
 content-length: 123
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ResourceNotFoundException",
-  "message": "IdentityPool 'us-east-1:77a2b6c4-a6ee-41fc-9149-b77f67ba52d6' not found."
+  "message": "IdentityPool 'us-east-1:0e90cf19-04a9-410c-bc8e-15f222af0135' not found."
 }
 ```
 
@@ -349,9 +349,9 @@ Clean up the role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 61
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteRole
 &Version=2010-05-08
@@ -364,12 +364,12 @@ Action=DeleteRole
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 224
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 <DeleteRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteRoleResult></DeleteRoleResult>
   <ResponseMetadata>
-    <RequestId>ce12a65c-18a7-438d-9b63-a23837f97461</RequestId>
+    <RequestId>59a02e73-4e5a-4582-914c-d62b4075d62e</RequestId>
   </ResponseMetadata>
 </DeleteRoleResponse>
 ```
@@ -389,9 +389,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.CreateIdentityPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolName": "example","AllowUnauthenticatedIdentities": false}
 ```
@@ -399,22 +399,22 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 238ad750-059c-4d19-8158-ac2b3e519c2e
+x-amzn-requestid: 5d8e2089-3ef8-4d22-9429-64e72204dfa4
 content-length: 349
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
-  "IdentityPoolId": "us-east-1:482ede96-8fc6-4b24-8fb0-ce1961d71102",
+  "IdentityPoolId": "us-east-1:19846c1c-569c-41e9-bfad-e54d14803bef",
   "IdentityPoolName": "example",
   "AllowUnauthenticatedIdentities": false,
   "IdentityPoolTags": {},
-  "IdentityPoolArn": "arn:aws:cognito-identity:us-east-1:000000000000:identitypool/us-east-1:482ede96-8fc6-4b24-8fb0-ce1961d71102",
-  "CreationDate": 1797415005.436,
-  "LastModifiedDate": 1797415005.436
+  "IdentityPoolArn": "arn:aws:cognito-identity:us-east-1:000000000000:identitypool/us-east-1:19846c1c-569c-41e9-bfad-e54d14803bef",
+  "CreationDate": 1798748039.921,
+  "LastModifiedDate": 1798748039.921
 }
 ```
 
-Accepted: the emulator answered `200 OK` even with placeholder values. See [the walkthrough](#2-createidentitypool) for a successful call.
+Accepted: the emulator answered `200 OK` even with placeholder values. See [the walkthrough](#1-createidentitypool) for a successful call.
 
 ### DeleteIdentities
 
@@ -425,9 +425,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.DeleteIdentities
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 36
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityIdsToDelete": ["example"]}
 ```
@@ -435,10 +435,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: b78cf6e1-b5db-4436-afb4-98e68fffc673
+x-amzn-requestid: bc0307ce-2d2f-41e2-9789-9bc0c30cb576
 x-amzn-errortype: ValidationException:
 content-length: 349
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -457,9 +457,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.DeleteIdentityPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example"}
 ```
@@ -467,10 +467,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: eee33085-7bda-42a6-a0dd-8a59e7cde8f4
+x-amzn-requestid: b47a3d25-07cc-4cd9-9521-f2cf69533bad
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -489,9 +489,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.DescribeIdentity
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityId": "example"}
 ```
@@ -499,10 +499,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f8d2bb12-e626-409f-809d-c1ab7d2c13f4
+x-amzn-requestid: ae451301-3919-44ee-a39a-eacd703a2b07
 x-amzn-errortype: ValidationException:
 content-length: 202
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -521,9 +521,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.DescribeIdentityPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example"}
 ```
@@ -531,10 +531,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4ec9712d-16b0-4b37-b450-d8ac9345b678
+x-amzn-requestid: 6ea8ec42-6855-4079-be2f-6a66f79f005f
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -553,9 +553,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.GetCredentialsForIdentity
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityId": "example"}
 ```
@@ -563,10 +563,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 2f1b1c12-b1e7-4598-9135-57dd516b28f7
+x-amzn-requestid: 2c9f4e6a-9b36-4aa8-9b7e-b68c842299fc
 x-amzn-errortype: ValidationException:
 content-length: 202
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -585,9 +585,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.GetId
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example"}
 ```
@@ -595,10 +595,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 09946a95-30ef-4779-a7c6-8e96fea65245
+x-amzn-requestid: dd478742-c2bc-4dba-90e1-0a68fc040aea
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -617,9 +617,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.GetIdentityPoolRoles
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example"}
 ```
@@ -627,10 +627,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: a87934fa-7dbc-4eee-8bfb-2a4305a7ba2b
+x-amzn-requestid: 2554a272-b443-4f58-ba8a-1e009bdc0d82
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -649,9 +649,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.GetOpenIdToken
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityId": "example"}
 ```
@@ -659,10 +659,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 73720b69-f802-4c01-ba71-fd6478a23942
+x-amzn-requestid: 4c100959-5b95-4922-b837-67d1a9010389
 x-amzn-errortype: ValidationException:
 content-length: 202
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -681,9 +681,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.GetOpenIdTokenForDeveloperIdentity
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example","Logins": {"key": "example"}}
 ```
@@ -691,10 +691,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4160386e-b3e1-462a-af34-a52de3f5d01f
+x-amzn-requestid: ba6b8805-901f-4a2d-b3ea-6964f5a596c8
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -713,9 +713,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.GetPrincipalTagAttributeMap
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example","IdentityProviderName": "example"}
 ```
@@ -723,10 +723,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: a6a8d13e-f504-4b48-a976-984a028912aa
+x-amzn-requestid: 61300200-0efd-4747-b906-e5202fd5b825
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -745,9 +745,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.ListIdentities
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example","MaxResults": 1}
 ```
@@ -755,10 +755,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 81ddc62a-71c1-430e-929d-4f6cd43a335e
+x-amzn-requestid: 264d7fdb-b4c9-4827-965f-57c04dc4290b
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -777,9 +777,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.ListIdentityPools
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 17
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"MaxResults": 1}
 ```
@@ -787,18 +787,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 0626e413-befa-42c3-96e1-bedd1ed607b0
+x-amzn-requestid: 9dc7759e-d85e-456f-8ffa-714ebafd7050
 content-length: 308
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "IdentityPools": [
     {
-      "IdentityPoolId": "us-east-1:482ede96-8fc6-4b24-8fb0-ce1961d71102",
+      "IdentityPoolId": "us-east-1:19846c1c-569c-41e9-bfad-e54d14803bef",
       "IdentityPoolName": "example",
-      "IdentityPoolArn": "arn:aws:cognito-identity:us-east-1:000000000000:identitypool/us-east-1:482ede96-8fc6-4b24-8fb0-ce1961d71102",
-      "CreationDate": 1797415005.436,
-      "LastModifiedDate": 1797415005.436
+      "IdentityPoolArn": "arn:aws:cognito-identity:us-east-1:000000000000:identitypool/us-east-1:19846c1c-569c-41e9-bfad-e54d14803bef",
+      "CreationDate": 1798748039.921,
+      "LastModifiedDate": 1798748039.921
     }
   ]
 }
@@ -815,9 +815,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"ResourceArn": "arn:aws:cognitoidentity:us-east-1:000000000000:example/example"}
 ```
@@ -825,10 +825,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 809ea2a7-8c25-4f85-b339-a93780c312f7
+x-amzn-requestid: 271d1b29-1e15-4a56-af12-86c8a9ece01e
 x-amzn-errortype: InvalidParameterException:
 content-length: 102
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -847,9 +847,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.LookupDeveloperIdentity
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example"}
 ```
@@ -857,10 +857,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 816beb9e-baab-4bba-8630-eb18526f9dd0
+x-amzn-requestid: 61d4694a-bc14-46e9-8a1a-9220e44176f5
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -879,9 +879,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.MergeDeveloperIdentities
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 137
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"SourceUserIdentifier": "example","DestinationUserIdentifier": "example","DeveloperProviderName": "example","IdentityPoolId": "example"}
 ```
@@ -889,10 +889,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 920d3b2d-877e-4d72-a90e-55075851fc09
+x-amzn-requestid: 98a9bfe3-4f61-4c98-94fa-3231b05cdd52
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -911,9 +911,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.SetIdentityPoolRoles
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example","Roles": {"key": "example0000000000000"}}
 ```
@@ -921,14 +921,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 28b3de88-321c-474e-88c7-4de2477268cc
+x-amzn-requestid: 54beae7e-0dea-4ae5-9343-0797d36da442
 x-amzn-errortype: ValidationException:
-content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+content-length: 490
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
-  "message": "1 validation error detected: Value 'example' at 'identityPoolId' failed to satisfy constraint: Member must satisfy regular expression pattern: [\\w-]+:[0-9a-f-]+"
+  "message": "2 validation errors detected: Value 'example' at 'identityPoolId' failed to satisfy constraint: Member must satisfy regular expression pattern: [\\w-]+:[0-9a-f-]+; Value '{key=example0000000000000}' at 'roles' failed to satisfy constraint: Map keys must satisfy constraint: [Member must have length less than or equal to 128, Member must have length greater than or equal to 1, Member must satisfy regular expression pattern: (un)?authenticated]"
 }
 ```
 
@@ -943,9 +943,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.SetPrincipalTagAttributeMap
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example","IdentityProviderName": "example"}
 ```
@@ -953,10 +953,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 65005fed-e954-4580-850f-5760c7c93aeb
+x-amzn-requestid: ed54a2e0-d060-4ce6-a2e6-68f2789d7af2
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -975,9 +975,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 108
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"ResourceArn": "arn:aws:cognitoidentity:us-east-1:000000000000:example/example","Tags": {"key": "example"}}
 ```
@@ -985,10 +985,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 70402dab-f509-414c-8811-5150ccf3a647
+x-amzn-requestid: a46b69ca-5eea-4e3d-b799-d3e59eedbfca
 x-amzn-errortype: InvalidParameterException:
 content-length: 102
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1007,9 +1007,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.UnlinkDeveloperIdentity
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 125
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityId": "example","IdentityPoolId": "example","DeveloperProviderName": "example","DeveloperUserIdentifier": "example"}
 ```
@@ -1017,10 +1017,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: b2c44a1a-880f-4150-8b4a-de579c93fe08
+x-amzn-requestid: e05c2a07-b12c-43fc-81fa-367cec755749
 x-amzn-errortype: ValidationException:
 content-length: 337
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1039,9 +1039,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.UnlinkIdentity
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityId": "example","Logins": {"key": "example"},"LoginsToRemove": ["example"]}
 ```
@@ -1049,10 +1049,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: aac32ef6-41af-46db-9388-9f9ae2c0b7f4
+x-amzn-requestid: c2335580-cb11-40eb-85d0-eafc89fef71b
 x-amzn-errortype: ValidationException:
 content-length: 202
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",
@@ -1071,9 +1071,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 104
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"ResourceArn": "arn:aws:cognitoidentity:us-east-1:000000000000:example/example","TagKeys": ["example"]}
 ```
@@ -1081,10 +1081,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 538aaa3f-af16-479d-8092-b1c81f21593b
+x-amzn-requestid: 13d69e26-7932-4bbb-b746-0848d9af66cb
 x-amzn-errortype: InvalidParameterException:
 content-length: 102
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1103,9 +1103,9 @@ POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 X-Amz-Target: AWSCognitoIdentityService.UpdateIdentityPool
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201359Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/cognito-identity/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {"IdentityPoolId": "example","IdentityPoolName": "example","AllowUnauthenticatedIdentities": false}
 ```
@@ -1113,10 +1113,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/co
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 45d51baa-5a67-472c-be81-07e2d9228ba4
+x-amzn-requestid: 58ea1ee4-2334-4916-8fab-e54423d0e669
 x-amzn-errortype: ValidationException:
 content-length: 206
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:13:59 GMT
 
 {
   "__type": "ValidationException",

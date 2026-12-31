@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `dax`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `dax`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeClusters`:
 
@@ -40,9 +40,9 @@ DAX calls DynamoDB with this role.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201400Z
 Content-Length: 288
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateRole
 &Version=2010-05-08
@@ -56,7 +56,7 @@ Action=CreateRole
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 820
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:14:00 GMT
 
 <CreateRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <CreateRoleResult>
@@ -65,7 +65,7 @@ date: Wed, 16 Dec 2026 09:56:45 GMT
       <RoleName>docs-demo-dax</RoleName>
       <RoleId>AROAN7DDQNT4UYC2BHD35</RoleId>
       <Arn>arn:aws:iam::000000000000:role/docs-demo-dax</Arn>
-      <CreateDate>2026-12-16T09:56:45.631Z</CreateDate>
+      <CreateDate>2026-12-31T20:14:00.059Z</CreateDate>
       <AssumeRolePolicyDocument>%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22dax.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D</AssumeRolePolicyDocument>
       <MaxSessionDuration>3600</MaxSessionDuration>
       <Tags></Tags>
@@ -73,7 +73,7 @@ date: Wed, 16 Dec 2026 09:56:45 GMT
     </Role>
   </CreateRoleResult>
   <ResponseMetadata>
-    <RequestId>cdb3cb34-1d6e-4448-8b20-68341eea7d44</RequestId>
+    <RequestId>8df3b2af-6c35-4cf0-aedd-68d03b8bc925</RequestId>
   </ResponseMetadata>
 </CreateRoleResponse>
 ```
@@ -87,9 +87,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.CreateParameterGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201400Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "docs-demo",
@@ -103,7 +103,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 79
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:14:00 GMT
 
 {
   "ParameterGroup": {
@@ -124,9 +124,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.UpdateParameterGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201400Z
 Content-Length: 122
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "docs-demo",
@@ -145,7 +145,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 79
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:14:00 GMT
 
 {
   "ParameterGroup": {
@@ -166,9 +166,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.CreateCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201400Z
 Content-Length: 247
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "docs-demo",
@@ -193,8 +193,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 957
-date: Wed, 16 Dec 2026 09:56:45 GMT
+content-length: 956
+date: Thu, 31 Dec 2026 20:14:00 GMT
 
 {
   "Cluster": {
@@ -217,7 +217,7 @@ date: Wed, 16 Dec 2026 09:56:45 GMT
           "Port": 8111,
           "URL": "dax://docs-demo-a.docs-demo.dax-clusters.us-east-1.amazonaws.com"
         },
-        "NodeCreateTime": 1797415005.647162,
+        "NodeCreateTime": 1798748040.1143682,
         "AvailabilityZone": "us-east-1a",
         "NodeStatus": "creating",
         "ParameterGroupStatus": "in-sync"
@@ -250,9 +250,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DescribeClusters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095645Z
+X-Amz-Date: 20261231T201400Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterNames": [
@@ -267,7 +267,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 641
-date: Wed, 16 Dec 2026 09:56:45 GMT
+date: Thu, 31 Dec 2026 20:14:00 GMT
 
 {
   "Clusters": [
@@ -310,9 +310,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DeleteCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095648Z
+X-Amz-Date: 20261231T201403Z
 Content-Length: 27
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "docs-demo"
@@ -324,8 +324,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 957
-date: Wed, 16 Dec 2026 09:56:48 GMT
+content-length: 956
+date: Thu, 31 Dec 2026 20:14:03 GMT
 
 {
   "Cluster": {
@@ -348,7 +348,7 @@ date: Wed, 16 Dec 2026 09:56:48 GMT
           "Port": 8111,
           "URL": "dax://docs-demo-a.docs-demo.dax-clusters.us-east-1.amazonaws.com"
         },
-        "NodeCreateTime": 1797415005.647162,
+        "NodeCreateTime": 1798748040.1143682,
         "AvailabilityZone": "us-east-1a",
         "NodeStatus": "deleting",
         "ParameterGroupStatus": "in-sync"
@@ -379,9 +379,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DeleteParameterGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 34
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "docs-demo"
@@ -394,7 +394,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 65
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "DeletionMessage": "Parameter group docs-demo has been deleted."
@@ -409,9 +409,9 @@ date: Wed, 16 Dec 2026 09:56:51 GMT
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/iam/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteRole
 &Version=2010-05-08
@@ -424,12 +424,12 @@ Action=DeleteRole
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 224
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 <DeleteRoleResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">
   <DeleteRoleResult></DeleteRoleResult>
   <ResponseMetadata>
-    <RequestId>d4a5e117-e864-4fc3-b3d2-c75921546c74</RequestId>
+    <RequestId>f1593b38-d88f-452a-b01e-8d9f490ba879</RequestId>
   </ResponseMetadata>
 </DeleteRoleResponse>
 ```
@@ -449,9 +449,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.CreateCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 134
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example",
@@ -465,7 +465,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 947
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "Cluster": {
@@ -501,9 +501,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.CreateParameterGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "example"
@@ -514,7 +514,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 51
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "ParameterGroup": {
@@ -534,9 +534,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.CreateSubnetGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SubnetGroupName": "example",
@@ -550,7 +550,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 101
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "InvalidParameterValueException",
@@ -569,9 +569,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DecreaseReplicationFactor
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example",
@@ -583,7 +583,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 88
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "InvalidClusterStateFault",
@@ -602,9 +602,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DeleteCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example"
@@ -615,7 +615,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 103
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "InvalidClusterStateFault",
@@ -634,9 +634,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DeleteParameterGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "example"
@@ -647,7 +647,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 63
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "DeletionMessage": "Parameter group example has been deleted."
@@ -665,9 +665,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DeleteSubnetGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SubnetGroupName": "example"
@@ -678,7 +678,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 86
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "SubnetGroupNotFoundFault",
@@ -697,9 +697,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DescribeClusters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -708,7 +708,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 640
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "Clusters": [
@@ -744,9 +744,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DescribeDefaultParameters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -755,7 +755,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 633
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "Parameters": [
@@ -791,9 +791,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DescribeEvents
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -801,8 +801,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 1159
-date: Wed, 16 Dec 2026 09:56:51 GMT
+content-length: 1161
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "Events": [
@@ -810,19 +810,19 @@ date: Wed, 16 Dec 2026 09:56:51 GMT
       "SourceName": "docs-demo",
       "SourceType": "PARAMETER_GROUP",
       "Message": "Parameter group created.",
-      "Date": 1797415005.6382294
+      "Date": 1798748040.1093247
     },
     {
       "SourceName": "docs-demo",
       "SourceType": "PARAMETER_GROUP",
       "Message": "Parameter group modified.",
-      "Date": 1797415005.6426852
+      "Date": 1798748040.112026
     },
     {
       "SourceName": "docs-demo",
       "SourceType": "CLUSTER",
       "Message": "Cluster created.",
-      "Date": 1797415005.647162
+      "Date": 1798748040.1143682
     },
 … (44 more lines)
 ```
@@ -838,9 +838,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DescribeParameterGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -849,7 +849,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 112
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "ParameterGroups": [
@@ -872,9 +872,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DescribeParameters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "example"
@@ -885,7 +885,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 90
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ParameterGroupNotFoundFault",
@@ -904,9 +904,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.DescribeSubnetGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -915,7 +915,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 19
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "SubnetGroups": []
@@ -933,9 +933,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.IncreaseReplicationFactor
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example",
@@ -947,7 +947,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 88
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "InvalidClusterStateFault",
@@ -966,9 +966,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.ListTags
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceName": "example"
@@ -979,7 +979,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 85
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "InvalidARNFault",
@@ -998,9 +998,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.RebootNode
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example",
@@ -1012,7 +1012,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 88
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "InvalidClusterStateFault",
@@ -1031,9 +1031,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceName": "example",
@@ -1047,7 +1047,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 85
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "InvalidARNFault",
@@ -1066,9 +1066,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceName": "example",
@@ -1082,7 +1082,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 85
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "InvalidARNFault",
@@ -1101,9 +1101,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.UpdateCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example"
@@ -1114,7 +1114,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 88
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "InvalidClusterStateFault",
@@ -1133,9 +1133,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.UpdateParameterGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "example",
@@ -1149,7 +1149,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 86
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ParameterGroupNotFoundFault",
@@ -1168,9 +1168,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonDAXV3.UpdateSubnetGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095651Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/dax/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SubnetGroupName": "example"
@@ -1181,7 +1181,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/da
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 86
-date: Wed, 16 Dec 2026 09:56:51 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "SubnetGroupNotFoundFault",

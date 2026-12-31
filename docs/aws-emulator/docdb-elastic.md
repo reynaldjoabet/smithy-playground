@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `docdb-elastic`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `docdb-elastic`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListClusters`:
 
@@ -36,9 +36,9 @@ Capacity is set per shard, in vCPUs.
 POST /cluster HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 181
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clusterName": "docs-demo",
@@ -58,16 +58,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/do
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 575
-date: Wed, 16 Dec 2026 09:56:52 GMT
+content-length: 573
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "cluster": {
     "clusterName": "docs-demo",
-    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/e4b6d53c-2ab9-64ff-01bf-b9f91394e69c",
+    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/6e90f4bc-a94a-3fb2-15fd-a2e063e4d8d2",
     "status": "CREATING",
-    "clusterEndpoint": "127.0.0.1:38681",
-    "createTime": "2026-12-16T09:56:52.094064Z",
+    "clusterEndpoint": "127.0.0.1:45557",
+    "createTime": "2026-12-31T20:14:06.44672Z",
     "adminUserName": "docsadmin",
     "authType": "PLAIN_TEXT",
     "shardCapacity": 2,
@@ -78,8 +78,8 @@ date: Wed, 16 Dec 2026 09:56:52 GMT
     "kmsKeyId": "AWS_OWNED_KMS_KEY",
     "shards": [
       {
-        "shardId": "a8cd5695-91c0-82f1-3e32-4297cb605a73",
-        "createTime": "2026-12-16T09:56:52.094064Z",
+        "shardId": "13053778-ca44-3ec8-017c-1653ab908ba2",
+        "createTime": "2026-12-31T20:14:06.44672Z",
         "status": "CREATING"
       }
     ]
@@ -92,10 +92,10 @@ date: Wed, 16 Dec 2026 09:56:52 GMT
 **Request**
 
 ```http
-GET /cluster/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Acluster%2Fe4b6d53c-2ab9-64ff-01bf-b9f91394e69c HTTP/1.1
+GET /cluster/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Acluster%2F6e90f4bc-a94a-3fb2-15fd-a2e063e4d8d2 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -103,16 +103,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/do
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 571
-date: Wed, 16 Dec 2026 09:56:52 GMT
+content-length: 569
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "cluster": {
     "clusterName": "docs-demo",
-    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/e4b6d53c-2ab9-64ff-01bf-b9f91394e69c",
+    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/6e90f4bc-a94a-3fb2-15fd-a2e063e4d8d2",
     "status": "ACTIVE",
-    "clusterEndpoint": "127.0.0.1:38681",
-    "createTime": "2026-12-16T09:56:52.094064Z",
+    "clusterEndpoint": "127.0.0.1:45557",
+    "createTime": "2026-12-31T20:14:06.44672Z",
     "adminUserName": "docsadmin",
     "authType": "PLAIN_TEXT",
     "shardCapacity": 2,
@@ -123,8 +123,8 @@ date: Wed, 16 Dec 2026 09:56:52 GMT
     "kmsKeyId": "AWS_OWNED_KMS_KEY",
     "shards": [
       {
-        "shardId": "a8cd5695-91c0-82f1-3e32-4297cb605a73",
-        "createTime": "2026-12-16T09:56:52.094064Z",
+        "shardId": "13053778-ca44-3ec8-017c-1653ab908ba2",
+        "createTime": "2026-12-31T20:14:06.44672Z",
         "status": "ACTIVE"
       }
     ]
@@ -140,12 +140,12 @@ date: Wed, 16 Dec 2026 09:56:52 GMT
 POST /cluster-snapshot HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 138
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
-  "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/e4b6d53c-2ab9-64ff-01bf-b9f91394e69c",
+  "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/6e90f4bc-a94a-3fb2-15fd-a2e063e4d8d2",
   "snapshotName": "docs-demo-snap"
 }
 ```
@@ -155,17 +155,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/do
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 514
-date: Wed, 16 Dec 2026 09:56:52 GMT
+content-length: 513
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "snapshot": {
     "subnetIds": [],
     "snapshotName": "docs-demo-snap",
-    "snapshotArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster-snapshot/243b1692-75de-45fb-9f52-0d3bfab10cd8",
-    "snapshotCreationTime": "2026-12-16T09:56:52.129294Z",
-    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/e4b6d53c-2ab9-64ff-01bf-b9f91394e69c",
-    "clusterCreationTime": "2026-12-16T09:56:52.094064Z",
+    "snapshotArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster-snapshot/230cd586-3240-a666-6bcf-0635b1cdf14d",
+    "snapshotCreationTime": "2026-12-31T20:14:06.495763Z",
+    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/6e90f4bc-a94a-3fb2-15fd-a2e063e4d8d2",
+    "clusterCreationTime": "2026-12-31T20:14:06.44672Z",
     "status": "CREATING",
     "vpcSecurityGroupIds": [],
     "adminUserName": "docsadmin",
@@ -180,10 +180,10 @@ date: Wed, 16 Dec 2026 09:56:52 GMT
 **Request**
 
 ```http
-GET /cluster-snapshot/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Acluster-snapshot%2F243b1692-75de-45fb-9f52-0d3bfab10cd8 HTTP/1.1
+GET /cluster-snapshot/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Acluster-snapshot%2F230cd586-3240-a666-6bcf-0635b1cdf14d HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -191,17 +191,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/do
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 512
-date: Wed, 16 Dec 2026 09:56:52 GMT
+content-length: 511
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "snapshot": {
     "subnetIds": [],
     "snapshotName": "docs-demo-snap",
-    "snapshotArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster-snapshot/243b1692-75de-45fb-9f52-0d3bfab10cd8",
-    "snapshotCreationTime": "2026-12-16T09:56:52.129294Z",
-    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/e4b6d53c-2ab9-64ff-01bf-b9f91394e69c",
-    "clusterCreationTime": "2026-12-16T09:56:52.094064Z",
+    "snapshotArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster-snapshot/230cd586-3240-a666-6bcf-0635b1cdf14d",
+    "snapshotCreationTime": "2026-12-31T20:14:06.495763Z",
+    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/6e90f4bc-a94a-3fb2-15fd-a2e063e4d8d2",
+    "clusterCreationTime": "2026-12-31T20:14:06.44672Z",
     "status": "ACTIVE",
     "vpcSecurityGroupIds": [],
     "adminUserName": "docsadmin",
@@ -216,10 +216,10 @@ date: Wed, 16 Dec 2026 09:56:52 GMT
 **Request**
 
 ```http
-DELETE /cluster-snapshot/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Acluster-snapshot%2F243b1692-75de-45fb-9f52-0d3bfab10cd8 HTTP/1.1
+DELETE /cluster-snapshot/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Acluster-snapshot%2F230cd586-3240-a666-6bcf-0635b1cdf14d HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -227,17 +227,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/do
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 514
-date: Wed, 16 Dec 2026 09:56:52 GMT
+content-length: 513
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "snapshot": {
     "subnetIds": [],
     "snapshotName": "docs-demo-snap",
-    "snapshotArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster-snapshot/243b1692-75de-45fb-9f52-0d3bfab10cd8",
-    "snapshotCreationTime": "2026-12-16T09:56:52.129294Z",
-    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/e4b6d53c-2ab9-64ff-01bf-b9f91394e69c",
-    "clusterCreationTime": "2026-12-16T09:56:52.094064Z",
+    "snapshotArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster-snapshot/230cd586-3240-a666-6bcf-0635b1cdf14d",
+    "snapshotCreationTime": "2026-12-31T20:14:06.495763Z",
+    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/6e90f4bc-a94a-3fb2-15fd-a2e063e4d8d2",
+    "clusterCreationTime": "2026-12-31T20:14:06.44672Z",
     "status": "DELETING",
     "vpcSecurityGroupIds": [],
     "adminUserName": "docsadmin",
@@ -252,10 +252,10 @@ date: Wed, 16 Dec 2026 09:56:52 GMT
 **Request**
 
 ```http
-DELETE /cluster/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Acluster%2Fe4b6d53c-2ab9-64ff-01bf-b9f91394e69c HTTP/1.1
+DELETE /cluster/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Acluster%2F6e90f4bc-a94a-3fb2-15fd-a2e063e4d8d2 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -263,16 +263,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/do
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 575
-date: Wed, 16 Dec 2026 09:56:52 GMT
+content-length: 573
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "cluster": {
     "clusterName": "docs-demo",
-    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/e4b6d53c-2ab9-64ff-01bf-b9f91394e69c",
+    "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:cluster/6e90f4bc-a94a-3fb2-15fd-a2e063e4d8d2",
     "status": "DELETING",
-    "clusterEndpoint": "127.0.0.1:38681",
-    "createTime": "2026-12-16T09:56:52.094064Z",
+    "clusterEndpoint": "127.0.0.1:45557",
+    "createTime": "2026-12-31T20:14:06.44672Z",
     "adminUserName": "docsadmin",
     "authType": "PLAIN_TEXT",
     "shardCapacity": 2,
@@ -283,8 +283,8 @@ date: Wed, 16 Dec 2026 09:56:52 GMT
     "kmsKeyId": "AWS_OWNED_KMS_KEY",
     "shards": [
       {
-        "shardId": "a8cd5695-91c0-82f1-3e32-4297cb605a73",
-        "createTime": "2026-12-16T09:56:52.094064Z",
+        "shardId": "13053778-ca44-3ec8-017c-1653ab908ba2",
+        "createTime": "2026-12-31T20:14:06.44672Z",
         "status": "DELETING"
       }
     ]
@@ -306,9 +306,9 @@ The type of pending maintenance action to be applied to the resource.
 POST /pending-action HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 126
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:docdb-elastic:us-east-1:000000000000:example/example",
@@ -322,7 +322,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 178
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -342,9 +342,9 @@ Copies a snapshot of an elastic cluster.
 POST /cluster-snapshot/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample/copy HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "targetSnapshotName": "example"
@@ -356,7 +356,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 180
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -376,9 +376,9 @@ Creates a new Amazon DocumentDB elastic cluster and returns its cluster structur
 POST /cluster HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 150
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clusterName": "example",
@@ -395,7 +395,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 116
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ValidationException",
@@ -413,9 +413,9 @@ Creates a snapshot of an elastic cluster.
 POST /cluster-snapshot HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clusterArn": "arn:aws:docdb-elastic:us-east-1:000000000000:example/example",
@@ -428,7 +428,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 178
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -447,8 +447,8 @@ Delete an elastic cluster.
 ```http
 DELETE /cluster/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -456,7 +456,7 @@ HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException
 content-length: 178
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -475,8 +475,8 @@ Delete an elastic cluster snapshot.
 ```http
 DELETE /cluster-snapshot/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -484,7 +484,7 @@ HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException
 content-length: 180
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -503,8 +503,8 @@ Returns information about a specific elastic cluster.
 ```http
 GET /cluster/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -512,7 +512,7 @@ HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException
 content-length: 178
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -531,8 +531,8 @@ Returns information about a specific elastic cluster snapshot
 ```http
 GET /cluster-snapshot/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -540,7 +540,7 @@ HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException
 content-length: 180
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -559,8 +559,8 @@ Retrieves all maintenance actions that are pending.
 ```http
 GET /pending-action/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -568,7 +568,7 @@ HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException
 content-length: 178
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -587,15 +587,15 @@ Returns information about snapshots for a specified elastic cluster.
 ```http
 GET /cluster-snapshots HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 16
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "snapshots": []
@@ -611,15 +611,15 @@ Returns information about provisioned Amazon DocumentDB elastic clusters.
 ```http
 GET /clusters HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 15
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "clusters": []
@@ -635,15 +635,15 @@ Retrieves a list of all maintenance actions that are pending.
 ```http
 GET /pending-actions HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 40
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "resourcePendingMaintenanceActions": []
@@ -659,8 +659,8 @@ Lists all tags on a elastic cluster resource
 ```http
 GET /tags/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -668,7 +668,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "NotFoundException",
@@ -686,9 +686,9 @@ Restores an elastic cluster from a snapshot.
 POST /cluster-snapshot/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample/restore HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clusterName": "example"
@@ -700,7 +700,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 180
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -719,8 +719,8 @@ Restarts the stopped elastic cluster that is specified by clusterARN.
 ```http
 POST /cluster/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample/start HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -728,7 +728,7 @@ HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException
 content-length: 178
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -747,8 +747,8 @@ Stops the running elastic cluster that is specified by clusterArn.
 ```http
 POST /cluster/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample/stop HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -756,7 +756,7 @@ HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException
 content-length: 178
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -776,9 +776,9 @@ Adds metadata tags to an elastic cluster resource
 POST /tags/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
+X-Amz-Date: 20261231T201406Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tags": {
@@ -792,7 +792,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "NotFoundException",
@@ -809,8 +809,8 @@ Removes metadata tags from an elastic cluster resource
 ```http
 DELETE /tags/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -818,7 +818,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "NotFoundException",
@@ -835,8 +835,8 @@ Modifies an elastic cluster.
 ```http
 PUT /cluster/arn%3Aaws%3Adocdb-elastic%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095652Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201406Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/docdb-elastic/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -844,7 +844,7 @@ HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.1
 x-amzn-errortype: ResourceNotFoundException
 content-length: 178
-date: Wed, 16 Dec 2026 09:56:52 GMT
+date: Thu, 31 Dec 2026 20:14:06 GMT
 
 {
   "__type": "ResourceNotFoundException",

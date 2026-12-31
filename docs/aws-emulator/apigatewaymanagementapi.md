@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `execute-api`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `execute-api`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `GetConnection`:
 
@@ -36,9 +36,9 @@ Routes are chosen by the `action` field of each message.
 POST /v2/apis HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095628Z
+X-Amz-Date: 20261231T201347Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "docs-demo-chat",
@@ -53,13 +53,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 357
-date: Wed, 16 Dec 2026 09:56:28 GMT
+date: Thu, 31 Dec 2026 20:13:47 GMT
 
 {
-  "apiEndpoint": "wss://127.0.0.1:43315",
+  "apiEndpoint": "wss://127.0.0.1:43307",
   "apiId": "mp67t4dbd4",
   "apiKeySelectionExpression": "$request.header.x-api-key",
-  "createdDate": "2026-12-16T09:56:28.210Z",
+  "createdDate": "2026-12-31T20:13:47.654Z",
   "disableSchemaValidation": false,
   "disableExecuteApiEndpoint": false,
   "ipAddressType": "ipv4",
@@ -78,9 +78,9 @@ date: Wed, 16 Dec 2026 09:56:28 GMT
 POST /v2/apis/mp67t4dbd4/stages HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095628Z
+X-Amz-Date: 20261231T201347Z
 Content-Length: 38
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/apigateway/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "stageName": "prod",
@@ -94,11 +94,11 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 HTTP/1.1 201 Created
 content-type: application/json
 content-length: 387
-date: Wed, 16 Dec 2026 09:56:28 GMT
+date: Thu, 31 Dec 2026 20:13:47 GMT
 
 {
   "autoDeploy": true,
-  "createdDate": "2026-12-16T09:56:28.223Z",
+  "createdDate": "2026-12-31T20:13:47.698Z",
   "defaultRouteSettings": {
     "dataTraceEnabled": false,
     "detailedMetricsEnabled": false,
@@ -106,7 +106,7 @@ date: Wed, 16 Dec 2026 09:56:28 GMT
   },
   "deploymentId": "wjslhw",
   "lastDeploymentStatusMessage": "Successfully deployed stage with deployment id 'wjslhw'",
-  "lastUpdatedDate": "2026-12-16T09:56:28.223Z",
+  "lastUpdatedDate": "2026-12-31T20:13:47.698Z",
   "routeSettings": {},
   "stageName": "prod",
   "stageVariables": {},
@@ -124,9 +124,9 @@ The message is the body, as is.
 POST /prod/@connections/L0SM9cOFvHcCIhw%3D HTTP/1.1
 Content-Type: application/octet-stream
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095628Z
+X-Amz-Date: 20261231T201347Z
 Content-Length: 19
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/execute-api/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/execute-api/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "message": "hello"
@@ -140,7 +140,7 @@ HTTP/1.1 410 Gone
 content-type: application/json
 x-amzn-errortype: GoneException
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:28 GMT
+date: Thu, 31 Dec 2026 20:13:47 GMT
 
 {}
 ```
@@ -152,8 +152,8 @@ date: Wed, 16 Dec 2026 09:56:28 GMT
 ```http
 GET /prod/@connections/L0SM9cOFvHcCIhw%3D HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/execute-api/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201347Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/execute-api/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -163,7 +163,7 @@ HTTP/1.1 410 Gone
 content-type: application/json
 x-amzn-errortype: GoneException
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:28 GMT
+date: Thu, 31 Dec 2026 20:13:47 GMT
 
 {}
 ```
@@ -175,8 +175,8 @@ date: Wed, 16 Dec 2026 09:56:28 GMT
 ```http
 DELETE /prod/@connections/L0SM9cOFvHcCIhw%3D HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/execute-api/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201347Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/execute-api/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -186,7 +186,7 @@ HTTP/1.1 410 Gone
 content-type: application/json
 x-amzn-errortype: GoneException
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:28 GMT
+date: Thu, 31 Dec 2026 20:13:47 GMT
 
 {}
 ```
@@ -198,8 +198,8 @@ date: Wed, 16 Dec 2026 09:56:28 GMT
 ```http
 DELETE /v2/apis/mp67t4dbd4 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201347Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/apigateway/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -207,7 +207,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ap
 ```http
 HTTP/1.1 204 No Content
 content-type: application/json
-date: Wed, 16 Dec 2026 09:56:28 GMT
+date: Thu, 31 Dec 2026 20:13:47 GMT
 ```
 
 ## Operations
@@ -223,8 +223,8 @@ Delete the connection with the provided id.
 ```http
 DELETE /prod/@connections/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/execute-api/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201347Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/execute-api/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -232,7 +232,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 content-length: 23
 x-amzn-errortype: ForbiddenException
-date: Wed, 16 Dec 2026 09:56:28 GMT
+date: Thu, 31 Dec 2026 20:13:47 GMT
 
 {
   "message": "Forbidden"
@@ -248,8 +248,8 @@ Get information about the connection with the provided id.
 ```http
 GET /prod/@connections/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095628Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/execute-api/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201347Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/execute-api/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -257,7 +257,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 content-length: 23
 x-amzn-errortype: ForbiddenException
-date: Wed, 16 Dec 2026 09:56:28 GMT
+date: Thu, 31 Dec 2026 20:13:47 GMT
 
 {
   "message": "Forbidden"
@@ -274,9 +274,9 @@ Sends the provided data to the specified connection.
 POST /prod/@connections/example HTTP/1.1
 Content-Type: application/octet-stream
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095628Z
+X-Amz-Date: 20261231T201347Z
 Content-Length: 7
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/execute-api/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/execute-api/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 example
 ```
@@ -286,7 +286,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 content-length: 23
 x-amzn-errortype: ForbiddenException
-date: Wed, 16 Dec 2026 09:56:28 GMT
+date: Thu, 31 Dec 2026 20:13:47 GMT
 
 {
   "message": "Forbidden"

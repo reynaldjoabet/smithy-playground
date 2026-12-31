@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53-recovery-readiness`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53-recovery-readiness`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListRecoveryGroups`:
 
@@ -36,9 +36,9 @@ A cell would be one independent copy of the application, such as one Region. Nam
 POST /cells HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "cellName": "us_east_1"
@@ -52,7 +52,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -67,8 +67,8 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
 ```http
 GET /cells HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -77,7 +77,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 12
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "cells": []
@@ -91,8 +91,8 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
 ```http
 GET /recoverygroups HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -101,7 +101,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 21
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "recoveryGroups": []
@@ -117,8 +117,8 @@ The checks that readiness would run, per resource type.
 ```http
 GET /rules?resourceType=AWS%3A%3ADynamoDB%3A%3ATable HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -127,7 +127,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 1672
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "rules": [
@@ -194,9 +194,9 @@ Creates a cell in an account.
 POST /cells HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "cellName": "example"
@@ -208,7 +208,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -226,9 +226,9 @@ Creates a cross-account readiness authorization.
 POST /crossaccountauthorizations HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 39
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "crossAccountAuthorization": "example"
@@ -240,7 +240,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: Validation
 content-length: 71
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "Validation",
@@ -258,9 +258,9 @@ Creates a readiness check in an account.
 POST /readinesschecks HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "readinessCheckName": "example",
@@ -273,7 +273,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDenied
 content-length: 95
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "AccessDenied",
@@ -291,9 +291,9 @@ Creates a recovery group in an account.
 POST /recoverygroups HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "recoveryGroupName": "example"
@@ -305,7 +305,7 @@ HTTP/1.1 403 Forbidden
 content-type: application/json
 x-amzn-errortype: AccessDeniedException
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "AccessDeniedException",
@@ -323,9 +323,9 @@ Creates a resource set.
 POST /resourcesets HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceSetName": "example",
@@ -341,7 +341,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 222
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ValidationException",
@@ -358,8 +358,8 @@ Delete a cell.
 ```http
 DELETE /cells/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -367,7 +367,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -384,15 +384,15 @@ Deletes cross account readiness authorization.
 ```http
 DELETE /crossaccountauthorizations/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {}
 ```
@@ -406,8 +406,8 @@ Deletes a readiness check.
 ```http
 DELETE /readinesschecks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -415,7 +415,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -432,8 +432,8 @@ Deletes a recovery group.
 ```http
 DELETE /recoverygroups/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -441,7 +441,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -458,8 +458,8 @@ Deletes a resource set.
 ```http
 DELETE /resourcesets/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -467,7 +467,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -484,8 +484,8 @@ Gets recommendations about architecture designs for improving resiliency for an 
 ```http
 GET /recoverygroups/example/architectureRecommendations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -493,7 +493,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -510,8 +510,8 @@ Gets information about a cell including cell name, cell Amazon Resource Name (AR
 ```http
 GET /cells/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -519,7 +519,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -536,8 +536,8 @@ Gets readiness for a cell.
 ```http
 GET /cellreadiness/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -545,7 +545,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -562,8 +562,8 @@ Gets details about a readiness check.
 ```http
 GET /readinesschecks/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -571,7 +571,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -588,8 +588,8 @@ Gets individual readiness status for a readiness check.
 ```http
 GET /readinesschecks/example/resource/example/status HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -597,7 +597,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -614,8 +614,8 @@ Gets the readiness status for an individual readiness check.
 ```http
 GET /readinesschecks/example/status HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -623,7 +623,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -640,8 +640,8 @@ Gets details about a recovery group, including a list of the cells that are incl
 ```http
 GET /recoverygroups/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -649,7 +649,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -666,8 +666,8 @@ Displays a summary of information about a recovery group's readiness status.
 ```http
 GET /recoverygroupreadiness/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -675,7 +675,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -692,8 +692,8 @@ Displays the details about a resource set, including a list of the resources in 
 ```http
 GET /resourcesets/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -701,7 +701,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -718,15 +718,15 @@ Lists the cells for an account.
 ```http
 GET /cells HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 12
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "cells": []
@@ -742,15 +742,15 @@ Lists the cross-account readiness authorizations that are in place for an accoun
 ```http
 GET /crossaccountauthorizations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 33
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "crossAccountAuthorizations": []
@@ -766,15 +766,15 @@ Lists the readiness checks for an account.
 ```http
 GET /readinesschecks HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 22
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "readinessChecks": []
@@ -790,15 +790,15 @@ Lists the recovery groups in an account.
 ```http
 GET /recoverygroups HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 21
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "recoveryGroups": []
@@ -814,15 +814,15 @@ Lists the resource sets in an account.
 ```http
 GET /resourcesets HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 19
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "resourceSets": []
@@ -838,15 +838,15 @@ Lists all readiness rules, or lists the readiness rules for a specific resource 
 ```http
 GET /rules HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 18596
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "nextToken": "76313a4157533a3a5244533a3a4442436c757374657223526473436c7573746572537461747573",
@@ -880,8 +880,8 @@ Lists the tags for a resource.
 ```http
 GET /tags/arn%3Aaws%3Aroute53-recovery-readiness%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -889,7 +889,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotFoundException",
@@ -907,9 +907,9 @@ Adds a tag to a resource.
 POST /tags/arn%3Aaws%3Aroute53-recovery-readiness%3Aus-east-1%3A000000000000%3Aexample%2Fexample HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "tags": {
@@ -923,7 +923,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotFoundException",
@@ -940,8 +940,8 @@ Removes a tag from a resource.
 ```http
 DELETE /tags/arn%3Aaws%3Aroute53-recovery-readiness%3Aus-east-1%3A000000000000%3Aexample%2Fexample?tagKeys=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -949,7 +949,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: NotFoundException
 content-length: 65
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotFoundException",
@@ -967,9 +967,9 @@ Updates a cell to replace the list of nested cells with a new list of nested cel
 PUT /cells/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 21
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "cells": [
@@ -983,7 +983,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1001,9 +1001,9 @@ Updates a readiness check.
 PUT /readinesschecks/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceSetName": "example"
@@ -1015,7 +1015,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1033,9 +1033,9 @@ Updates a recovery group.
 PUT /recoverygroups/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 21
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "cells": [
@@ -1049,7 +1049,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 69
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1067,9 +1067,9 @@ Updates a resource set.
 PUT /resourcesets/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-readiness/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceSetType": "example",
@@ -1084,7 +1084,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 222
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ValidationException",

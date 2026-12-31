@@ -11,7 +11,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `ecr`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `ecr`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeRepositories`:
 
@@ -42,9 +42,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.CreateRepository
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 116
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "docs-demo/app",
@@ -60,17 +60,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 4a1cc780-bc0c-46c6-944c-eef1255b97ec
-content-length: 396
-date: Wed, 16 Dec 2026 09:57:36 GMT
+x-amzn-requestid: e93cd84c-08a3-40d0-823e-12974329c513
+content-length: 397
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "repository": {
     "repositoryArn": "arn:aws:ecr:us-east-1:000000000000:repository/docs-demo/app",
     "registryId": "000000000000",
     "repositoryName": "docs-demo/app",
-    "repositoryUri": "000000000000.dkr.ecr.us-east-1.localhost:40277/docs-demo/app",
-    "createdAt": 1797415056.42,
+    "repositoryUri": "000000000000.dkr.ecr.us-east-1.localhost:42201/docs-demo/app",
+    "createdAt": 1798748062.781,
     "imageTagMutability": "IMMUTABLE",
     "imageScanningConfiguration": {
       "scanOnPush": true
@@ -93,9 +93,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.PutLifecyclePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 262
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "docs-demo/app",
@@ -108,9 +108,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5c5fc418-4c2a-4ddb-a124-ae410be6b0b4
+x-amzn-requestid: dc981273-1242-471f-b7f7-866d1204f0ef
 content-length: 276
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "registryId": "000000000000",
@@ -130,9 +130,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribeRepositories
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryNames": [
@@ -146,9 +146,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 146d2e32-d2f9-4870-9643-fad4e80a4d08
-content-length: 400
-date: Wed, 16 Dec 2026 09:57:36 GMT
+x-amzn-requestid: e4a7333d-49c6-4217-8d57-c26beb486876
+content-length: 401
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "repositories": [
@@ -156,8 +156,8 @@ date: Wed, 16 Dec 2026 09:57:36 GMT
       "repositoryArn": "arn:aws:ecr:us-east-1:000000000000:repository/docs-demo/app",
       "registryId": "000000000000",
       "repositoryName": "docs-demo/app",
-      "repositoryUri": "000000000000.dkr.ecr.us-east-1.localhost:40277/docs-demo/app",
-      "createdAt": 1797415056.42,
+      "repositoryUri": "000000000000.dkr.ecr.us-east-1.localhost:42201/docs-demo/app",
+      "createdAt": 1798748062.781,
       "imageTagMutability": "IMMUTABLE",
       "imageScanningConfiguration": {
         "scanOnPush": true
@@ -181,9 +181,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.GetAuthorizationToken
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -193,15 +193,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 68d6b61d-eae4-4e58-907e-3829ad0a6940
+x-amzn-requestid: dba0ae80-e5c0-4dea-aaf7-3df7c111dadf
 content-length: 1073
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "authorizationData": [
     {
       "authorizationToken": "<redacted>",
-      "expiresAt": 1797458256.442,
+      "expiresAt": 1798791262.847,
       "proxyEndpoint": "https://127.0.0.1:9297"
     }
   ]
@@ -219,9 +219,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribeImages
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 34
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "docs-demo/app"
@@ -233,9 +233,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: b7a4bdad-c8c3-4e95-ba21-7ca584dad708
+x-amzn-requestid: 5b9fc34c-17fd-4e5f-a265-e5382b238228
 content-length: 19
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "imageDetails": []
@@ -253,9 +253,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DeleteRepository
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "docs-demo/app",
@@ -268,17 +268,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 292e792e-d358-4f36-b55e-105813e8addd
-content-length: 396
-date: Wed, 16 Dec 2026 09:57:36 GMT
+x-amzn-requestid: 83e6907a-b288-4a57-97d5-0700fd821409
+content-length: 397
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "repository": {
     "repositoryArn": "arn:aws:ecr:us-east-1:000000000000:repository/docs-demo/app",
     "registryId": "000000000000",
     "repositoryName": "docs-demo/app",
-    "repositoryUri": "000000000000.dkr.ecr.us-east-1.localhost:40277/docs-demo/app",
-    "createdAt": 1797415056.42,
+    "repositoryUri": "000000000000.dkr.ecr.us-east-1.localhost:42201/docs-demo/app",
+    "createdAt": 1798748062.781,
     "imageTagMutability": "IMMUTABLE",
     "imageScanningConfiguration": {
       "scanOnPush": true
@@ -301,9 +301,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribeRepositories
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryNames": [
@@ -317,9 +317,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5eeac2f3-1ee0-4568-ab41-47a9121696dd
+x-amzn-requestid: 40d0e555-0630-40fc-82b9-03760da5c1b9
 content-length: 147
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -342,9 +342,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.BatchCheckLayerAvailability
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -357,9 +357,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: fd6d1d7a-1826-425c-9161-1bd08b56cd1e
+x-amzn-requestid: 2ff594de-0752-4923-8220-c03ebeac4a85
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -378,9 +378,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.BatchDeleteImage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -393,9 +393,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: e50451b9-e23f-4e58-9062-5c8f22b44e08
+x-amzn-requestid: 7a4e9369-f1cf-462a-b3e6-7a2cc434d003
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -414,9 +414,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.BatchGetImage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -429,9 +429,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: bc8dd9ea-b240-4d8c-a0c5-e11d4e37f42c
+x-amzn-requestid: 8af5d564-da24-4b13-ab84-7c9a8dd5383e
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -450,9 +450,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.BatchGetRepositoryScanningConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryNames": [
@@ -464,9 +464,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 1877b30a-89f1-449d-80bc-e1df3393bc07
+x-amzn-requestid: aff28947-eeb8-43f1-9b9f-4640e042efd6
 content-length: 147
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "scanningConfigurations": [],
@@ -491,9 +491,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.CompleteLayerUpload
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -507,13 +507,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7976e316-3c0a-48b6-870e-c3be0d998e39
-content-length: 386
-date: Wed, 16 Dec 2026 09:57:36 GMT
+x-amzn-requestid: db213a61-d246-4b32-a3f9-e018c33ca85a
+content-length: 384
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
-  "message": "Invalid parameter at 'uploadId' failed to satisfy constraint: 'Member must satisfy regular expression pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'; Invalid parameter at 'layerDigest' failed to satisfy constraint: 'Member must satisfy regular expression pattern: [a-zA-Z0-9-_+.]+:[a-fA-F0-9]+'"
+  "message": "Invalid parameter at 'uploadId' failed to satisfy constraint: 'Member must satisfy regular expression pattern: [0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'; Invalid parameter at 'layerDigest' failed to satisfy constraint: 'Member must satisfy regular expression pattern: [a-zA-Z0-9-_+.]+:[a-fA-F0-9]+'"
 }
 ```
 
@@ -528,9 +528,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.CreatePullThroughCacheRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ecrRepositoryPrefix": "example",
@@ -541,9 +541,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 2e592d24-8813-488a-af84-e4aeb49a8f0c
+x-amzn-requestid: 9d3e00ec-d877-4347-9e51-818d84102cad
 content-length: 159
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "UnsupportedUpstreamRegistryException",
@@ -562,9 +562,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.CreateRepository
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -574,17 +574,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 480045c7-b3bd-4a05-9b1f-f935435f223d
+x-amzn-requestid: 5997ffd8-b1ed-459b-b848-aeb5e5dc72fb
 content-length: 378
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "repository": {
     "repositoryArn": "arn:aws:ecr:us-east-1:000000000000:repository/example",
     "registryId": "000000000000",
     "repositoryName": "example",
-    "repositoryUri": "000000000000.dkr.ecr.us-east-1.localhost:40277/example",
-    "createdAt": 1797415056.475,
+    "repositoryUri": "000000000000.dkr.ecr.us-east-1.localhost:42201/example",
+    "createdAt": 1798748062.865,
     "imageTagMutability": "MUTABLE",
     "imageScanningConfiguration": {
       "scanOnPush": false
@@ -607,9 +607,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.CreateRepositoryCreationTemplate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "prefix": "example",
@@ -622,9 +622,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 1eab88dc-358b-4ab7-aa47-90f0c2eee62d
+x-amzn-requestid: a2c51c36-838f-4330-83e7-9a184fb87b74
 content-length: 247
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "registryId": "000000000000",
@@ -637,8 +637,8 @@ date: Wed, 16 Dec 2026 09:57:36 GMT
     "appliedFor": [
       "REPLICATION"
     ],
-    "createdAt": 1797415056.478,
-    "updatedAt": 1797415056.478
+    "createdAt": 1798748062.866,
+    "updatedAt": 1798748062.866
   }
 }
 ```
@@ -654,9 +654,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DeleteLifecyclePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -666,9 +666,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 5141ddb3-f3f5-4a3a-bc94-17d80336a530
+x-amzn-requestid: 3548f9c9-5dd4-42b4-b087-8cb1049ddec1
 content-length: 167
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "LifecyclePolicyNotFoundException",
@@ -687,9 +687,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DeletePullThroughCacheRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 33
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ecrRepositoryPrefix": "example"
@@ -699,9 +699,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7bd523a1-c47e-4e46-af35-ea47813f89e8
+x-amzn-requestid: a4a72c92-d2dc-4333-a1ad-1f726ac1d983
 content-length: 175
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "PullThroughCacheRuleNotFoundException",
@@ -720,9 +720,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DeleteRegistryPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -730,9 +730,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c7ba669c-70a6-46c9-86b7-6a91c351fd79
+x-amzn-requestid: f6cfa390-82bd-4f58-b76c-f649ef8087f4
 content-length: 126
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RegistryPolicyNotFoundException",
@@ -751,9 +751,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DeleteRepository
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -763,17 +763,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 529ef44e-533d-425f-a9aa-a222343f7f9d
+x-amzn-requestid: 2d5695d3-3123-48b1-8ed9-4d698af11e69
 content-length: 378
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "repository": {
     "repositoryArn": "arn:aws:ecr:us-east-1:000000000000:repository/example",
     "registryId": "000000000000",
     "repositoryName": "example",
-    "repositoryUri": "000000000000.dkr.ecr.us-east-1.localhost:40277/example",
-    "createdAt": 1797415056.475,
+    "repositoryUri": "000000000000.dkr.ecr.us-east-1.localhost:42201/example",
+    "createdAt": 1798748062.865,
     "imageTagMutability": "MUTABLE",
     "imageScanningConfiguration": {
       "scanOnPush": false
@@ -796,9 +796,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DeleteRepositoryCreationTemplate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "prefix": "example"
@@ -808,9 +808,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c65703fa-c534-4d34-b849-05a4de930f78
+x-amzn-requestid: f49bfe2d-705e-4c7f-ae4d-ace6dcad364c
 content-length: 247
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "registryId": "000000000000",
@@ -823,8 +823,8 @@ date: Wed, 16 Dec 2026 09:57:36 GMT
     "appliedFor": [
       "REPLICATION"
     ],
-    "createdAt": 1797415056.478,
-    "updatedAt": 1797415056.478
+    "createdAt": 1798748062.866,
+    "updatedAt": 1798748062.866
   }
 }
 ```
@@ -840,9 +840,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DeleteRepositoryPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -852,9 +852,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7112f536-2e55-43a6-8f75-a154e7a3afac
+x-amzn-requestid: 4d876fb0-cd57-4ba5-911e-dea7609f1295
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -873,9 +873,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DeleteSigningConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -883,9 +883,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 10068fe4-0a08-4eb2-a37a-0239b67b4bcd
+x-amzn-requestid: 6e7f5f3f-588f-4d76-9bf7-07670c52c718
 content-length: 142
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "SigningConfigurationNotFoundException",
@@ -904,9 +904,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DeregisterPullTimeUpdateExclusion
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "principalArn": "example"
@@ -916,9 +916,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c1bc8cab-e3ba-47ac-81b6-75f48c0b5b9c
+x-amzn-requestid: d3e5dee1-0599-45df-9257-724b2a6041e4
 content-length: 242
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -937,9 +937,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribeImageReplicationStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -950,9 +950,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 2a3e347c-812e-4022-8de1-fc7cc51760e3
+x-amzn-requestid: 2b0ece27-f9db-4075-98c6-12872b4cb3cf
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -971,9 +971,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribeImageScanFindings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -984,9 +984,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f744bc3d-7747-48db-a970-19fc2c6ab2c0
+x-amzn-requestid: c1a19794-5085-438e-85a5-40865e85a563
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1005,9 +1005,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribeImageSigningStatus
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -1018,9 +1018,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d6d73f8f-c971-4943-937c-4cd3448dd189
+x-amzn-requestid: cb7f28f9-1f1d-4c2c-bc8e-51d9c51143bf
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1039,9 +1039,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribeImages
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -1051,9 +1051,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 8cfeb540-c9a6-41e1-b88b-ef67aa6c504a
+x-amzn-requestid: 76ab29af-c682-4684-a339-ca40dff1cbf2
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1072,9 +1072,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribePullThroughCacheRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1082,9 +1082,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 39cc3cdf-d71b-451c-b2d9-8e473275ac4c
+x-amzn-requestid: 94704273-1b9c-425c-94b8-eef4e667a6fa
 content-length: 28
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "pullThroughCacheRules": []
@@ -1102,9 +1102,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribeRegistry
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1112,9 +1112,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 8fa77481-6be0-43ae-a9fa-2e28f4990874
+x-amzn-requestid: 792acc03-742f-44ae-b567-22e7f0940dd1
 content-length: 69
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "registryId": "000000000000",
@@ -1135,9 +1135,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribeRepositories
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1145,9 +1145,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: eee587f1-55d6-468d-b39f-a1a9ca86de99
+x-amzn-requestid: 451cc1b0-abd4-4ceb-894c-8854cc4fe5cb
 content-length: 19
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "repositories": []
@@ -1165,9 +1165,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.DescribeRepositoryCreationTemplates
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1175,9 +1175,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3bf45464-3fee-47a0-b3e0-13616051aa3f
+x-amzn-requestid: dc7ed970-fba7-4711-8297-b414bf8bfabf
 content-length: 62
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "registryId": "000000000000",
@@ -1196,9 +1196,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.GetAccountSetting
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "name": "example"
@@ -1208,9 +1208,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 587f5ca6-9773-4a77-b124-b535de413084
+x-amzn-requestid: 3b0844f7-1d5b-41d7-b1b3-3b1a6049f636
 content-length: 148
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1229,9 +1229,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.GetAuthorizationToken
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1239,15 +1239,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 0f0c133f-115b-4a25-b307-e8eae07a4052
+x-amzn-requestid: 1a7dffb1-fe01-44a8-9afe-e98f5e90a992
 content-length: 1073
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "authorizationData": [
     {
       "authorizationToken": "<redacted>",
-      "expiresAt": 1797458256.527,
+      "expiresAt": 1798791262.895,
       "proxyEndpoint": "https://127.0.0.1:9297"
     }
   ]
@@ -1265,9 +1265,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.GetDownloadUrlForLayer
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -1278,9 +1278,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 7f90a5e4-b3c7-4fe3-b4fd-3d1ba627402c
+x-amzn-requestid: 2992e558-6ec1-426d-9618-d58cd4f668f7
 content-length: 195
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1299,9 +1299,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.GetLifecyclePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -1311,9 +1311,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: b679cf94-8001-479f-8f01-b4499d3680ed
+x-amzn-requestid: 33d82642-82cc-46d5-b4f0-63f53c052cf1
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1332,9 +1332,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.GetLifecyclePolicyPreview
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -1344,9 +1344,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 72b02fad-dfc8-43ca-8eac-198eafd8e5ce
+x-amzn-requestid: 5b4ad103-3b83-4705-9972-9c26239e1884
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1365,9 +1365,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.GetRegistryPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1375,9 +1375,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ef611a4d-47e3-4115-a97c-748281aed04f
+x-amzn-requestid: 574f838d-1aa2-43a0-86f0-cb674fa645e1
 content-length: 126
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RegistryPolicyNotFoundException",
@@ -1396,9 +1396,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.GetRegistryScanningConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1406,9 +1406,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: a2752791-2db1-4698-9e19-ef7ee8b267d0
+x-amzn-requestid: 861a05f9-1f0f-4324-85a7-c1ab135ab6b7
 content-length: 85
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "registryId": "000000000000",
@@ -1430,9 +1430,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.GetRepositoryPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -1442,9 +1442,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: a46a2fd3-f707-4aee-a41d-2c8114698b27
+x-amzn-requestid: 9d130402-706b-47ba-98d0-042583953bab
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1463,9 +1463,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.GetSigningConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1473,9 +1473,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 6884759c-c107-4cb6-acca-2f7943233f50
+x-amzn-requestid: b687102e-4278-4e85-b818-b8853eccde0d
 content-length: 142
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "SigningConfigurationNotFoundException",
@@ -1494,9 +1494,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.InitiateLayerUpload
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -1506,9 +1506,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 1e1dd4a9-7e82-44e1-92ad-c93ea646a66f
+x-amzn-requestid: 54576fb7-02b3-412b-afb2-82241c378962
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1527,9 +1527,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.ListImageReferrers
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -1542,9 +1542,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: ba13efdd-d4b3-4747-9182-1e7a89adb480
+x-amzn-requestid: 7e22e950-1046-4eb0-be5d-0dea0e71d72c
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1563,9 +1563,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.ListImages
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -1575,9 +1575,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: c12b8bb2-4114-4176-9be2-a18855bc8fcc
+x-amzn-requestid: 69984e30-c761-4446-bc5e-736d4d8f3c15
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1596,9 +1596,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.ListPullTimeUpdateExclusions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1606,9 +1606,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: b5b15ebe-c7bf-47c4-b08c-d62dc5ab957b
+x-amzn-requestid: 71793d4f-6e4e-401f-a705-8e1447c558e6
 content-length: 31
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "pullTimeUpdateExclusions": []
@@ -1626,9 +1626,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:ecr:us-east-1:000000000000:example/example"
@@ -1638,9 +1638,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: e0d5168e-e7f5-4905-a7e9-809e5303877b
+x-amzn-requestid: cd0eef0c-a646-464f-9765-16f940996710
 content-length: 213
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1659,9 +1659,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.PutAccountSetting
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 36
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "name": "example",
@@ -1672,9 +1672,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 0cc434c4-124c-4d43-be7a-76d992418125
+x-amzn-requestid: c3a54833-795b-4dcd-9742-85e7c31ff3af
 content-length: 148
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1693,9 +1693,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.PutImage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -1706,17 +1706,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 786a735e-4db5-4b8a-834b-f3d2359a8d3e
-content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+x-amzn-requestid: 6f65eca0-d575-4701-8965-faf86ee62797
+content-length: 139
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
-  "__type": "RepositoryNotFoundException",
-  "message": "The repository with name 'example' does not exist in the registry with id '000000000000'"
+  "__type": "InvalidParameterException",
+  "message": "Invalid parameter at 'ImageManifest' failed to satisfy constraint: 'Invalid JSON syntax'"
 }
 ```
 
-`400` `RepositoryNotFoundException`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
+`400` `InvalidParameterException`: the placeholder values failed the operation's input validation.
 
 ### PutImageScanningConfiguration
 
@@ -1727,9 +1727,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.PutImageScanningConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -1740,9 +1740,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 52daf1ca-b305-4105-9c54-c3c41fce492a
+x-amzn-requestid: e0f5b5c4-4d78-4f85-a10c-1eea80895367
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1761,9 +1761,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.PutImageTagMutability
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -1774,9 +1774,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f24ea68c-cdab-4328-a566-7abe61fa92f0
+x-amzn-requestid: 72fda8f1-d0a0-4789-ac85-f942908662aa
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -1795,9 +1795,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.PutLifecyclePolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 153
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -1808,9 +1808,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: f38cd5ca-cd30-4983-82bb-dc1f2df2d532
+x-amzn-requestid: cfba0b68-6765-4648-aa40-9c8cc5ef2cf3
 content-length: 208
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1829,9 +1829,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.PutRegistryPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "policyText": "example"
@@ -1841,9 +1841,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d217323a-f018-4825-8335-6f099fa0afb0
+x-amzn-requestid: 8971426b-9757-4528-b935-556db03bdb64
 content-length: 149
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1862,9 +1862,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.PutRegistryScanningConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1872,9 +1872,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 3e619cfb-9336-48a7-802c-f340a61f3680
+x-amzn-requestid: 81f9020d-cc63-47f2-b62a-310d07bc0adf
 content-length: 65
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "registryScanningConfiguration": {
@@ -1895,9 +1895,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.PutReplicationConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "replicationConfiguration": {
@@ -1915,9 +1915,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 86156d07-da05-42e8-bfad-cced062b545c
+x-amzn-requestid: 82e64048-4ed3-404c-9494-0e4cfa0e5b03
 content-length: 198
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1936,9 +1936,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.PutSigningConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "signingConfiguration": {
@@ -1954,9 +1954,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 55d058e5-e9d7-4940-856f-80a68577017f
+x-amzn-requestid: d6d256f4-9d2b-4de6-85c4-0ec9fcdd04d5
 content-length: 177
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -1975,9 +1975,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.RegisterPullTimeUpdateExclusion
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "principalArn": "example"
@@ -1987,9 +1987,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 026084ec-7d83-4232-af24-8451a5946b29
+x-amzn-requestid: 98a5ad51-b0a5-4ff5-9ffc-8b58d3d9dd61
 content-length: 242
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2008,9 +2008,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.SetRepositoryPolicy
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -2021,9 +2021,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d00b60fd-680f-4968-aca3-2dc899f03107
+x-amzn-requestid: 2c75f5a1-4504-46d6-95a1-25b237204430
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -2042,9 +2042,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.StartImageScan
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -2055,9 +2055,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: dad4243a-89f8-4300-b2f5-27729934625e
+x-amzn-requestid: 2598f356-49cd-4af3-8560-e63a33c73f9f
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -2076,9 +2076,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.StartLifecyclePolicyPreview
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example"
@@ -2088,9 +2088,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: e4b72a24-2d44-4d02-b76c-11a12a038a69
+x-amzn-requestid: bd9b0488-cc5b-4c2c-9d0f-6ff3db36d107
 content-length: 141
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "RepositoryNotFoundException",
@@ -2109,9 +2109,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 113
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:ecr:us-east-1:000000000000:example/example",
@@ -2127,9 +2127,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: d0bc895d-f626-4bf7-b36e-3b5f5af97505
+x-amzn-requestid: bb879e22-a2ec-41d0-a55e-657f9fd87a1a
 content-length: 213
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2148,9 +2148,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:ecr:us-east-1:000000000000:example/example",
@@ -2163,9 +2163,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 106ab83f-5246-4097-aa13-78a1b5081b83
+x-amzn-requestid: 4d75c231-314d-4be1-9d32-8f80dc9655e9
 content-length: 213
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2184,9 +2184,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.UpdateImageStorageClass
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -2198,9 +2198,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 011a395f-7eeb-462e-bdbe-eaad158e1669
+x-amzn-requestid: 4e01d62e-f384-4b8b-a339-a73419725ff6
 content-length: 139
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
@@ -2219,9 +2219,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.UpdatePullThroughCacheRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 33
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ecrRepositoryPrefix": "example"
@@ -2231,9 +2231,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: aba7af04-781c-454d-9868-6b00a15f61bc
+x-amzn-requestid: f0235feb-dea4-4133-8172-e755c8b02718
 content-length: 175
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "PullThroughCacheRuleNotFoundException",
@@ -2252,9 +2252,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.UpdateRepositoryCreationTemplate
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 20
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "prefix": "example"
@@ -2264,9 +2264,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 9b7d6b61-137f-4d35-ac9b-09ccf1a1c812
+x-amzn-requestid: 16a1e92a-e8c7-4af1-a878-c569ff16e250
 content-length: 155
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "TemplateNotFoundException",
@@ -2285,9 +2285,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.UploadLayerPart
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "repositoryName": "example",
@@ -2301,13 +2301,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 80398857-9d07-48ab-b3ee-27748a3bbd92
-content-length: 240
-date: Wed, 16 Dec 2026 09:57:36 GMT
+x-amzn-requestid: f2fec133-06cf-43af-9bef-703106e26ef3
+content-length: 238
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "InvalidParameterException",
-  "message": "Invalid parameter at 'uploadId' failed to satisfy constraint: 'Member must satisfy regular expression pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'"
+  "message": "Invalid parameter at 'uploadId' failed to satisfy constraint: 'Member must satisfy regular expression pattern: [0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'"
 }
 ```
 
@@ -2322,9 +2322,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonEC2ContainerRegistry_V20150921.ValidatePullThroughCacheRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095736Z
+X-Amz-Date: 20261231T201422Z
 Content-Length: 33
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ecr/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ecrRepositoryPrefix": "example"
@@ -2334,9 +2334,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
-x-amzn-requestid: 6aa9cb91-0d9d-4093-b5cd-2d82e48379da
+x-amzn-requestid: e27b33ca-0fdb-46b8-ad85-5aa37116ea8c
 content-length: 175
-date: Wed, 16 Dec 2026 09:57:36 GMT
+date: Thu, 31 Dec 2026 20:14:22 GMT
 
 {
   "__type": "PullThroughCacheRuleNotFoundException",

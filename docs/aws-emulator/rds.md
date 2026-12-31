@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `rds`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `rds`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeDBInstances`:
 
@@ -39,9 +39,9 @@ The instance starts in `creating`; the password is not echoed back.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 225
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBInstance
 &Version=2014-10-31
@@ -59,8 +59,8 @@ Action=CreateDBInstance
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 5101
-date: Wed, 16 Dec 2026 09:58:17 GMT
+content-length: 5214
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 <CreateDBInstanceResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <CreateDBInstanceResult>
@@ -72,11 +72,11 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <MasterUsername>app</MasterUsername>
       <Endpoint>
         <Address>127.0.0.1</Address>
-        <Port>38155</Port>
+        <Port>41005</Port>
         <HostedZoneId>Z2R2ITUGPM61AM</HostedZoneId>
       </Endpoint>
       <AllocatedStorage>20</AllocatedStorage>
-      <InstanceCreateTime>2026-12-16T09:58:17.690357Z</InstanceCreateTime>
+      <InstanceCreateTime>2026-12-31T20:14:52.791044Z</InstanceCreateTime>
       <PreferredBackupWindow>07:00-07:30</PreferredBackupWindow>
       <BackupRetentionPeriod>1</BackupRetentionPeriod>
       <DBSecurityGroups></DBSecurityGroups>
@@ -96,11 +96,11 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
       <DBSubnetGroup>
         <DBSubnetGroupName>default</DBSubnetGroupName>
         <DBSubnetGroupDescription>default</DBSubnetGroupDescription>
-        <VpcId>vpc-00000000000000001</VpcId>
+        <VpcId>vpc-0000002cf1a8dcdaf</VpcId>
         <SubnetGroupStatus>Complete</SubnetGroupStatus>
         <Subnets>
           <Subnet>
-            <SubnetIdentifier>subnet-00000000000000007</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1aed32e1</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1a</Name>
             </SubnetAvailabilityZone>
@@ -108,7 +108,7 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
             <SubnetStatus>Active</SubnetStatus>
           </Subnet>
           <Subnet>
-            <SubnetIdentifier>subnet-00000000000000009</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1b098ac3</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1b</Name>
             </SubnetAvailabilityZone>
@@ -116,13 +116,13 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
             <SubnetStatus>Active</SubnetStatus>
           </Subnet>
           <Subnet>
-            <SubnetIdentifier>subnet-0000000000000000b</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1b293d09</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1c</Name>
             </SubnetAvailabilityZone>
             <SubnetOutpost></SubnetOutpost>
             <SubnetStatus>Active</SubnetStatus>
-… (84 more lines)
+… (86 more lines)
 ```
 
 ### 2. DescribeDBInstances
@@ -137,9 +137,9 @@ Poll until `available`. The endpoint is then a local address and port (`127.0.0.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095817Z
+X-Amz-Date: 20261231T201452Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBInstances
 &Version=2014-10-31
@@ -151,8 +151,8 @@ Action=DescribeDBInstances
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 5140
-date: Wed, 16 Dec 2026 09:58:17 GMT
+content-length: 5253
+date: Thu, 31 Dec 2026 20:14:52 GMT
 
 <DescribeDBInstancesResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBInstancesResult>
@@ -165,11 +165,11 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
         <MasterUsername>app</MasterUsername>
         <Endpoint>
           <Address>127.0.0.1</Address>
-          <Port>38155</Port>
+          <Port>41005</Port>
           <HostedZoneId>Z2R2ITUGPM61AM</HostedZoneId>
         </Endpoint>
         <AllocatedStorage>20</AllocatedStorage>
-        <InstanceCreateTime>2026-12-16T09:58:17.690357Z</InstanceCreateTime>
+        <InstanceCreateTime>2026-12-31T20:14:52.791044Z</InstanceCreateTime>
         <PreferredBackupWindow>07:00-07:30</PreferredBackupWindow>
         <BackupRetentionPeriod>1</BackupRetentionPeriod>
         <DBSecurityGroups></DBSecurityGroups>
@@ -189,11 +189,11 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
         <DBSubnetGroup>
           <DBSubnetGroupName>default</DBSubnetGroupName>
           <DBSubnetGroupDescription>default</DBSubnetGroupDescription>
-          <VpcId>vpc-00000000000000001</VpcId>
+          <VpcId>vpc-0000002cf1a8dcdaf</VpcId>
           <SubnetGroupStatus>Complete</SubnetGroupStatus>
           <Subnets>
             <Subnet>
-              <SubnetIdentifier>subnet-00000000000000007</SubnetIdentifier>
+              <SubnetIdentifier>subnet-0000002cf1aed32e1</SubnetIdentifier>
               <SubnetAvailabilityZone>
                 <Name>us-east-1a</Name>
               </SubnetAvailabilityZone>
@@ -201,7 +201,7 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
               <SubnetStatus>Active</SubnetStatus>
             </Subnet>
             <Subnet>
-              <SubnetIdentifier>subnet-00000000000000009</SubnetIdentifier>
+              <SubnetIdentifier>subnet-0000002cf1b098ac3</SubnetIdentifier>
               <SubnetAvailabilityZone>
                 <Name>us-east-1b</Name>
               </SubnetAvailabilityZone>
@@ -209,12 +209,12 @@ date: Wed, 16 Dec 2026 09:58:17 GMT
               <SubnetStatus>Active</SubnetStatus>
             </Subnet>
             <Subnet>
-              <SubnetIdentifier>subnet-0000000000000000b</SubnetIdentifier>
+              <SubnetIdentifier>subnet-0000002cf1b293d09</SubnetIdentifier>
               <SubnetAvailabilityZone>
                 <Name>us-east-1c</Name>
               </SubnetAvailabilityZone>
               <SubnetOutpost></SubnetOutpost>
-… (86 more lines)
+… (88 more lines)
 ```
 
 ### 3. CreateDBSnapshot
@@ -227,9 +227,9 @@ A manual snapshot starts in `creating`.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBSnapshot
 &Version=2014-10-31
@@ -243,23 +243,23 @@ Action=CreateDBSnapshot
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1574
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <CreateDBSnapshotResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <CreateDBSnapshotResult>
     <DBSnapshot xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
       <DBSnapshotIdentifier>docs-demo-pg-snap</DBSnapshotIdentifier>
       <DBInstanceIdentifier>docs-demo-pg</DBInstanceIdentifier>
-      <SnapshotCreateTime>2026-12-16T09:58:18.238492Z</SnapshotCreateTime>
+      <SnapshotCreateTime>2026-12-31T20:14:53.347753Z</SnapshotCreateTime>
       <Engine>postgres</Engine>
       <AllocatedStorage>20</AllocatedStorage>
       <Status>creating</Status>
       <Port>5432</Port>
       <AvailabilityZone>us-east-1a</AvailabilityZone>
       <VpcId>vpc-bcb2053b5ea151bab</VpcId>
-      <InstanceCreateTime>2026-12-16T09:58:17.690357Z</InstanceCreateTime>
+      <InstanceCreateTime>2026-12-31T20:14:52.791044Z</InstanceCreateTime>
       <MasterUsername>app</MasterUsername>
-      <EngineVersion>18.3</EngineVersion>
+      <EngineVersion>18.4</EngineVersion>
       <LicenseModel>postgresql-license</LicenseModel>
       <SnapshotType>manual</SnapshotType>
       <StorageThroughput>0</StorageThroughput>
@@ -271,7 +271,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
       <PreferredBackupWindow>07:00-07:30</PreferredBackupWindow>
       <DBSnapshotArn>arn:aws:rds:us-east-1:000000000000:snapshot:docs-demo-pg-snap</DBSnapshotArn>
       <IAMDatabaseAuthenticationEnabled>false</IAMDatabaseAuthenticationEnabled>
-      <DbiResourceId>db-OM2AD8DYBSIJAL679SPS7Z476Z</DbiResourceId>
+      <DbiResourceId>db-5PYJIR35QRYF3VJ7K2AQ46KM25</DbiResourceId>
       <TagList></TagList>
       <SnapshotTarget>region</SnapshotTarget>
       <MultiTenant>false</MultiTenant>
@@ -279,7 +279,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     </DBSnapshot>
   </CreateDBSnapshotResult>
   <ResponseMetadata>
-    <RequestId>9a0dc5a6-73f9-423a-9b82-4925e089db5e</RequestId>
+    <RequestId>5c602e08-a4b6-4568-9071-cab849378883</RequestId>
   </ResponseMetadata>
 </CreateDBSnapshotResponse>
 ```
@@ -296,9 +296,9 @@ Poll until the snapshot is `available`.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBSnapshots
 &Version=2014-10-31
@@ -311,7 +311,7 @@ Action=DescribeDBSnapshots
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1613
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeDBSnapshotsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBSnapshotsResult>
@@ -319,16 +319,16 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
       <DBSnapshot xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
         <DBSnapshotIdentifier>docs-demo-pg-snap</DBSnapshotIdentifier>
         <DBInstanceIdentifier>docs-demo-pg</DBInstanceIdentifier>
-        <SnapshotCreateTime>2026-12-16T09:58:18.238492Z</SnapshotCreateTime>
+        <SnapshotCreateTime>2026-12-31T20:14:53.347753Z</SnapshotCreateTime>
         <Engine>postgres</Engine>
         <AllocatedStorage>20</AllocatedStorage>
         <Status>creating</Status>
         <Port>5432</Port>
         <AvailabilityZone>us-east-1a</AvailabilityZone>
         <VpcId>vpc-bcb2053b5ea151bab</VpcId>
-        <InstanceCreateTime>2026-12-16T09:58:17.690357Z</InstanceCreateTime>
+        <InstanceCreateTime>2026-12-31T20:14:52.791044Z</InstanceCreateTime>
         <MasterUsername>app</MasterUsername>
-        <EngineVersion>18.3</EngineVersion>
+        <EngineVersion>18.4</EngineVersion>
         <LicenseModel>postgresql-license</LicenseModel>
         <SnapshotType>manual</SnapshotType>
         <StorageThroughput>0</StorageThroughput>
@@ -340,7 +340,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
         <PreferredBackupWindow>07:00-07:30</PreferredBackupWindow>
         <DBSnapshotArn>arn:aws:rds:us-east-1:000000000000:snapshot:docs-demo-pg-snap</DBSnapshotArn>
         <IAMDatabaseAuthenticationEnabled>false</IAMDatabaseAuthenticationEnabled>
-        <DbiResourceId>db-OM2AD8DYBSIJAL679SPS7Z476Z</DbiResourceId>
+        <DbiResourceId>db-5PYJIR35QRYF3VJ7K2AQ46KM25</DbiResourceId>
         <TagList></TagList>
         <SnapshotTarget>region</SnapshotTarget>
         <MultiTenant>false</MultiTenant>
@@ -349,7 +349,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     </DBSnapshots>
   </DescribeDBSnapshotsResult>
   <ResponseMetadata>
-    <RequestId>2fa75b8b-fb7d-4b64-aefd-87a71d5dcd70</RequestId>
+    <RequestId>7c3fcfa8-fb94-4cc2-a8aa-bba04ed09984</RequestId>
   </ResponseMetadata>
 </DescribeDBSnapshotsResponse>
 ```
@@ -364,9 +364,9 @@ Deleting without a final-snapshot decision is refused.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBInstance
 &Version=2014-10-31
@@ -378,9 +378,9 @@ Action=DeleteDBInstance
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 85f25318-99ce-4ef6-b1e1-0a86ae92b7cf
+x-amzn-requestid: 4af17d57-7b3f-4628-8ea0-b2418cda0e5b
 content-length: 308
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -388,7 +388,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>FinalDBSnapshotIdentifier is required unless SkipFinalSnapshot is specified.</Message>
   </Error>
-  <RequestId>85f25318-99ce-4ef6-b1e1-0a86ae92b7cf</RequestId>
+  <RequestId>4af17d57-7b3f-4628-8ea0-b2418cda0e5b</RequestId>
 </ErrorResponse>
 ```
 
@@ -402,9 +402,9 @@ Skipping the final snapshot deletes the instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBInstance
 &Version=2014-10-31
@@ -417,8 +417,8 @@ Action=DeleteDBInstance
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 5104
-date: Wed, 16 Dec 2026 09:58:18 GMT
+content-length: 5217
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DeleteDBInstanceResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DeleteDBInstanceResult>
@@ -430,11 +430,11 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
       <MasterUsername>app</MasterUsername>
       <Endpoint>
         <Address>127.0.0.1</Address>
-        <Port>38155</Port>
+        <Port>41005</Port>
         <HostedZoneId>Z2R2ITUGPM61AM</HostedZoneId>
       </Endpoint>
       <AllocatedStorage>20</AllocatedStorage>
-      <InstanceCreateTime>2026-12-16T09:58:17.690357Z</InstanceCreateTime>
+      <InstanceCreateTime>2026-12-31T20:14:52.791044Z</InstanceCreateTime>
       <PreferredBackupWindow>07:00-07:30</PreferredBackupWindow>
       <BackupRetentionPeriod>1</BackupRetentionPeriod>
       <DBSecurityGroups></DBSecurityGroups>
@@ -454,11 +454,11 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
       <DBSubnetGroup>
         <DBSubnetGroupName>default</DBSubnetGroupName>
         <DBSubnetGroupDescription>default</DBSubnetGroupDescription>
-        <VpcId>vpc-00000000000000001</VpcId>
+        <VpcId>vpc-0000002cf1a8dcdaf</VpcId>
         <SubnetGroupStatus>Complete</SubnetGroupStatus>
         <Subnets>
           <Subnet>
-            <SubnetIdentifier>subnet-00000000000000007</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1aed32e1</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1a</Name>
             </SubnetAvailabilityZone>
@@ -466,7 +466,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
             <SubnetStatus>Active</SubnetStatus>
           </Subnet>
           <Subnet>
-            <SubnetIdentifier>subnet-00000000000000009</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1b098ac3</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1b</Name>
             </SubnetAvailabilityZone>
@@ -474,13 +474,13 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
             <SubnetStatus>Active</SubnetStatus>
           </Subnet>
           <Subnet>
-            <SubnetIdentifier>subnet-0000000000000000b</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1b293d09</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1c</Name>
             </SubnetAvailabilityZone>
             <SubnetOutpost></SubnetOutpost>
             <SubnetStatus>Active</SubnetStatus>
-… (83 more lines)
+… (85 more lines)
 ```
 
 ### 7. DeleteDBSnapshot
@@ -493,9 +493,9 @@ Manual snapshots outlive their instance and are deleted on their own.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBSnapshot
 &Version=2014-10-31
@@ -508,23 +508,23 @@ Action=DeleteDBSnapshot
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1614
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DeleteDBSnapshotResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DeleteDBSnapshotResult>
     <DBSnapshot xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
       <DBSnapshotIdentifier>docs-demo-pg-snap</DBSnapshotIdentifier>
       <DBInstanceIdentifier>docs-demo-pg</DBInstanceIdentifier>
-      <SnapshotCreateTime>2026-12-16T09:58:18.238492Z</SnapshotCreateTime>
+      <SnapshotCreateTime>2026-12-31T20:14:53.347753Z</SnapshotCreateTime>
       <Engine>postgres</Engine>
       <AllocatedStorage>20</AllocatedStorage>
       <Status>deleted</Status>
       <Port>5432</Port>
       <AvailabilityZone>us-east-1a</AvailabilityZone>
       <VpcId>vpc-bcb2053b5ea151bab</VpcId>
-      <InstanceCreateTime>2026-12-16T09:58:17.690357Z</InstanceCreateTime>
+      <InstanceCreateTime>2026-12-31T20:14:52.791044Z</InstanceCreateTime>
       <MasterUsername>app</MasterUsername>
-      <EngineVersion>18.3</EngineVersion>
+      <EngineVersion>18.4</EngineVersion>
       <LicenseModel>postgresql-license</LicenseModel>
       <SnapshotType>manual</SnapshotType>
       <StorageThroughput>0</StorageThroughput>
@@ -537,7 +537,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
       <DBSnapshotArn>arn:aws:rds:us-east-1:000000000000:snapshot:docs-demo-pg-snap</DBSnapshotArn>
       <IAMDatabaseAuthenticationEnabled>false</IAMDatabaseAuthenticationEnabled>
       <ProcessorFeatures></ProcessorFeatures>
-      <DbiResourceId>db-OM2AD8DYBSIJAL679SPS7Z476Z</DbiResourceId>
+      <DbiResourceId>db-5PYJIR35QRYF3VJ7K2AQ46KM25</DbiResourceId>
       <TagList></TagList>
       <SnapshotTarget>region</SnapshotTarget>
       <MultiTenant>false</MultiTenant>
@@ -545,7 +545,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     </DBSnapshot>
   </DeleteDBSnapshotResult>
   <ResponseMetadata>
-    <RequestId>fac0874b-8fd2-4412-87ea-36c924d996e4</RequestId>
+    <RequestId>6699b7e3-9d90-4c4e-940d-b843da1d4628</RequestId>
   </ResponseMetadata>
 </DeleteDBSnapshotResponse>
 ```
@@ -564,9 +564,9 @@ Associates an Identity and Access Management (IAM) role with a DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 101
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AddRoleToDBCluster
 &Version=2014-10-31
@@ -577,9 +577,9 @@ Action=AddRoleToDBCluster
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 523513f0-5801-47d8-9c43-c99e7e2cd7bf
+x-amzn-requestid: e82ca818-4265-42e7-9e97-649091c206d6
 content-length: 401
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -588,7 +588,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>1 validation error detected: Value &apos;example0000000000000&apos; at &apos;roleArn&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:iam::[0-9]*:role/.*</Message>
   </Error>
-  <RequestId>523513f0-5801-47d8-9c43-c99e7e2cd7bf</RequestId>
+  <RequestId>e82ca818-4265-42e7-9e97-649091c206d6</RequestId>
 </ErrorResponse>
 ```
 
@@ -602,9 +602,9 @@ Associates an Amazon Web Services Identity and Access Management (IAM) role with
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 165
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AddRoleToDBInstance
 &Version=2014-10-31
@@ -616,9 +616,9 @@ Action=AddRoleToDBInstance
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: eb1e3640-76a1-4b86-8e3d-634fb819f583
+x-amzn-requestid: 2681d6df-3418-4996-8bb9-aeb38fa8cee2
 content-length: 294
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -626,7 +626,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid Role ARN: arn:aws:rds:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>eb1e3640-76a1-4b86-8e3d-634fb819f583</RequestId>
+  <RequestId>2681d6df-3418-4996-8bb9-aeb38fa8cee2</RequestId>
 </ErrorResponse>
 ```
 
@@ -640,9 +640,9 @@ Adds a source identifier to an existing RDS event notification subscription.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 109
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AddSourceIdentifierToSubscription
 &Version=2014-10-31
@@ -653,9 +653,9 @@ Action=AddSourceIdentifierToSubscription
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 6fa0ded8-8b24-49b4-834d-dcdb5b7781a2
+x-amzn-requestid: ceade1b0-11a6-4b4f-9a32-15591135d465
 content-length: 262
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -663,7 +663,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>SubscriptionNotFound</Code>
     <Message>Event Subscription example not found.</Message>
   </Error>
-  <RequestId>6fa0ded8-8b24-49b4-834d-dcdb5b7781a2</RequestId>
+  <RequestId>ceade1b0-11a6-4b4f-9a32-15591135d465</RequestId>
 </ErrorResponse>
 ```
 
@@ -677,9 +677,9 @@ Adds metadata tags to an Amazon RDS resource.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 64
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AddTagsToResource
 &Version=2014-10-31
@@ -689,9 +689,9 @@ Action=AddTagsToResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b3ce4f7d-332d-4950-b2e5-7d4ba565c3ca
+x-amzn-requestid: e6dcf80d-11cf-4250-9e0a-0fcfc33f35b1
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -700,7 +700,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Please specify a value for parameter &apos;tags&apos;.</Message>
   </Error>
-  <RequestId>b3ce4f7d-332d-4950-b2e5-7d4ba565c3ca</RequestId>
+  <RequestId>e6dcf80d-11cf-4250-9e0a-0fcfc33f35b1</RequestId>
 </ErrorResponse>
 ```
 
@@ -714,9 +714,9 @@ Applies a pending maintenance action to a resource (for example, to a DB instanc
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 120
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ApplyPendingMaintenanceAction
 &Version=2014-10-31
@@ -728,17 +728,17 @@ Action=ApplyPendingMaintenanceAction
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 434775d8-7778-4754-9467-422a3b8f3298
-content-length: 251
-date: Wed, 16 Dec 2026 09:58:18 GMT
+x-amzn-requestid: bdc4eb82-c210-4aa2-a952-fd0fe0f335d8
+content-length: 256
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
     <Type>Sender</Type>
     <Code>InvalidParameterValue</Code>
-    <Message>Unknown resource: example</Message>
+    <Message>Invalid resource name: example</Message>
   </Error>
-  <RequestId>434775d8-7778-4754-9467-422a3b8f3298</RequestId>
+  <RequestId>bdc4eb82-c210-4aa2-a952-fd0fe0f335d8</RequestId>
 </ErrorResponse>
 ```
 
@@ -752,9 +752,9 @@ Enables ingress to a DBSecurityGroup using one of two forms of authorization.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 85
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AuthorizeDBSecurityGroupIngress
 &Version=2014-10-31
@@ -764,9 +764,9 @@ Action=AuthorizeDBSecurityGroupIngress
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 53ba0904-c63f-48b3-b2b3-c35219651bb7
+x-amzn-requestid: e1e2624e-89cb-4f4d-afe9-2440473e7f05
 content-length: 262
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -774,7 +774,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBSecurityGroupNotFound</Code>
     <Message>DBSecurityGroup not found: example</Message>
   </Error>
-  <RequestId>53ba0904-c63f-48b3-b2b3-c35219651bb7</RequestId>
+  <RequestId>e1e2624e-89cb-4f4d-afe9-2440473e7f05</RequestId>
 </ErrorResponse>
 ```
 
@@ -788,9 +788,9 @@ Backtracks a DB cluster to a specific time, without creating a new DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 109
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=BacktrackDBCluster
 &Version=2014-10-31
@@ -801,9 +801,9 @@ Action=BacktrackDBCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 0fecf30d-62bb-4db3-b1a0-b550e81f5aee
+x-amzn-requestid: 23b6194c-fc29-4392-8255-6ae7cf7cbf36
 content-length: 262
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -811,7 +811,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>Could not find specified DB Cluster</Message>
   </Error>
-  <RequestId>0fecf30d-62bb-4db3-b1a0-b550e81f5aee</RequestId>
+  <RequestId>23b6194c-fc29-4392-8255-6ae7cf7cbf36</RequestId>
 </ErrorResponse>
 ```
 
@@ -827,9 +827,9 @@ Cancels a DB capacity reservation.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CancelDBCapacityReservation
 &Version=2014-10-31
@@ -839,9 +839,9 @@ Action=CancelDBCapacityReservation
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 1964f4ba-da0e-4aef-b06b-c2aaedaa741e
+x-amzn-requestid: 5de7511f-b053-4071-bd22-14e2ab3ee352
 content-length: 305
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -849,7 +849,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBCapacityReservationNotFound</Code>
     <Message>The specified DBCapacityReservation &apos;example&apos; does not exist.</Message>
   </Error>
-  <RequestId>1964f4ba-da0e-4aef-b06b-c2aaedaa741e</RequestId>
+  <RequestId>5de7511f-b053-4071-bd22-14e2ab3ee352</RequestId>
 </ErrorResponse>
 ```
 
@@ -863,9 +863,9 @@ Cancels an export task in progress that is exporting a snapshot or cluster to Am
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CancelExportTask
 &Version=2014-10-31
@@ -875,9 +875,9 @@ Action=CancelExportTask
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c7b0aaf0-264d-49e1-b1bc-d909d7084d7d
+x-amzn-requestid: 5485abab-dcd7-492d-97d6-f6ceeaa9763a
 content-length: 266
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -885,7 +885,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>ExportTaskNotFound</Code>
     <Message>The export task example doesn&apos;t exist.</Message>
   </Error>
-  <RequestId>c7b0aaf0-264d-49e1-b1bc-d909d7084d7d</RequestId>
+  <RequestId>5485abab-dcd7-492d-97d6-f6ceeaa9763a</RequestId>
 </ErrorResponse>
 ```
 
@@ -899,9 +899,9 @@ Copies the specified DB cluster parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 198
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CopyDBClusterParameterGroup
 &Version=2014-10-31
@@ -913,9 +913,9 @@ Action=CopyDBClusterParameterGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 0300bb99-c07f-498c-98eb-9877152ede2e
+x-amzn-requestid: d1d172d9-94d7-4d93-827c-f2fb49b43447
 content-length: 259
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -923,7 +923,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBParameterGroupNotFound</Code>
     <Message>Parameter group does not exist</Message>
   </Error>
-  <RequestId>0300bb99-c07f-498c-98eb-9877152ede2e</RequestId>
+  <RequestId>d1d172d9-94d7-4d93-827c-f2fb49b43447</RequestId>
 </ErrorResponse>
 ```
 
@@ -937,9 +937,9 @@ Copies a snapshot of a DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 131
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CopyDBClusterSnapshot
 &Version=2014-10-31
@@ -950,9 +950,9 @@ Action=CopyDBClusterSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c935be28-4c03-4af0-a3de-feb30ba7a730
+x-amzn-requestid: 646983a8-c849-42e9-b916-e0f1e1815ee9
 content-length: 298
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -960,7 +960,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBClusterSnapshotNotFoundFault</Code>
     <Message>Requested snapshot example not found in source region us-east-1</Message>
   </Error>
-  <RequestId>c935be28-4c03-4af0-a3de-feb30ba7a730</RequestId>
+  <RequestId>646983a8-c849-42e9-b916-e0f1e1815ee9</RequestId>
 </ErrorResponse>
 ```
 
@@ -974,9 +974,9 @@ Copies the specified DB parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 170
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CopyDBParameterGroup
 &Version=2014-10-31
@@ -988,9 +988,9 @@ Action=CopyDBParameterGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 255e1228-38d6-49e8-ae5b-63a900f28708
+x-amzn-requestid: dfd24bfc-dfb7-4262-8d0a-664d11651501
 content-length: 259
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -998,7 +998,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBParameterGroupNotFound</Code>
     <Message>Parameter group does not exist</Message>
   </Error>
-  <RequestId>255e1228-38d6-49e8-ae5b-63a900f28708</RequestId>
+  <RequestId>dfd24bfc-dfb7-4262-8d0a-664d11651501</RequestId>
 </ErrorResponse>
 ```
 
@@ -1012,9 +1012,9 @@ Copies the specified DB snapshot.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 110
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CopyDBSnapshot
 &Version=2014-10-31
@@ -1025,9 +1025,9 @@ Action=CopyDBSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 9586e26c-68de-4b31-9554-89c63c6adb70
+x-amzn-requestid: 906a5298-f9c1-40c1-b221-3a6adce9a37b
 content-length: 286
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1035,7 +1035,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBSnapshotNotFound</Code>
     <Message>Requested snapshot example not found in source region us-east-1</Message>
   </Error>
-  <RequestId>9586e26c-68de-4b31-9554-89c63c6adb70</RequestId>
+  <RequestId>906a5298-f9c1-40c1-b221-3a6adce9a37b</RequestId>
 </ErrorResponse>
 ```
 
@@ -1049,9 +1049,9 @@ Copies the specified option group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 150
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CopyOptionGroup
 &Version=2014-10-31
@@ -1063,9 +1063,9 @@ Action=CopyOptionGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: b0de00c5-c14f-41bf-8843-b12c91de4c91
+x-amzn-requestid: ffcafabc-7f2b-47ad-b192-b0eca6ac381c
 content-length: 274
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1073,7 +1073,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>OptionGroupNotFoundFault</Code>
     <Message>Specified OptionGroupName: example not found.</Message>
   </Error>
-  <RequestId>b0de00c5-c14f-41bf-8843-b12c91de4c91</RequestId>
+  <RequestId>ffcafabc-7f2b-47ad-b192-b0eca6ac381c</RequestId>
 </ErrorResponse>
 ```
 
@@ -1087,9 +1087,9 @@ Creates a blue/green deployment.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 98
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateBlueGreenDeployment
 &Version=2014-10-31
@@ -1100,9 +1100,9 @@ Action=CreateBlueGreenDeployment
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1caa9166-74ed-43cc-9e75-aabb48722999
+x-amzn-requestid: 1d964ca0-b571-41a7-8772-0e4e8572270a
 content-length: 381
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -1111,7 +1111,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;source&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: arn:[A-Za-z][0-9A-Za-z-:._]*</Message>
   </Error>
-  <RequestId>1caa9166-74ed-43cc-9e75-aabb48722999</RequestId>
+  <RequestId>1d964ca0-b571-41a7-8772-0e4e8572270a</RequestId>
 </ErrorResponse>
 ```
 
@@ -1125,9 +1125,9 @@ Creates a custom DB engine version (CEV).
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateCustomDBEngineVersion
 &Version=2014-10-31
@@ -1138,9 +1138,9 @@ Action=CreateCustomDBEngineVersion
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e0b648d8-d8cc-4418-8b77-8e4b56f6520a
+x-amzn-requestid: 7f72d439-8d79-44c0-8f56-8ef49b702742
 content-length: 243
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1148,7 +1148,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid DB engine</Message>
   </Error>
-  <RequestId>e0b648d8-d8cc-4418-8b77-8e4b56f6520a</RequestId>
+  <RequestId>7f72d439-8d79-44c0-8f56-8ef49b702742</RequestId>
 </ErrorResponse>
 ```
 
@@ -1162,9 +1162,9 @@ Creates a DB capacity reservation.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 201
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBCapacityReservation
 &Version=2014-10-31
@@ -1178,9 +1178,9 @@ Action=CreateDBCapacityReservation
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 54db7244-c003-44c8-9859-0f2bf3cda44f
+x-amzn-requestid: 92fc172a-9451-4be7-8bd6-7d3893f5db97
 content-length: 397
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -1189,7 +1189,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;dBInstanceClass&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: db\.[0-9a-z]{2,6}\.[0-9a-z\.]{4,20}</Message>
   </Error>
-  <RequestId>54db7244-c003-44c8-9859-0f2bf3cda44f</RequestId>
+  <RequestId>92fc172a-9451-4be7-8bd6-7d3893f5db97</RequestId>
 </ErrorResponse>
 ```
 
@@ -1203,9 +1203,9 @@ Creates a new Amazon Aurora DB cluster or Multi-AZ DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBCluster
 &Version=2014-10-31
@@ -1216,9 +1216,9 @@ Action=CreateDBCluster
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 7d5f2fb4-738a-4960-b5f4-d60c8246b8ed
+x-amzn-requestid: c20858a4-400b-476f-b380-7120f1cfa6cc
 content-length: 243
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1226,7 +1226,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid DB engine</Message>
   </Error>
-  <RequestId>7d5f2fb4-738a-4960-b5f4-d60c8246b8ed</RequestId>
+  <RequestId>c20858a4-400b-476f-b380-7120f1cfa6cc</RequestId>
 </ErrorResponse>
 ```
 
@@ -1242,9 +1242,9 @@ Creates a new custom endpoint and associates it with an Amazon Aurora DB cluster
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 134
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBClusterEndpoint
 &Version=2014-10-31
@@ -1256,9 +1256,9 @@ Action=CreateDBClusterEndpoint
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d6b09876-f911-41ae-bca5-2bf45fc6544a
+x-amzn-requestid: e7de0632-b333-41f9-9d2d-52b8cbcbf139
 content-length: 296
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1266,7 +1266,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid endpoint type. The valid endpoint types are: WRITER,READER,ANY</Message>
   </Error>
-  <RequestId>d6b09876-f911-41ae-bca5-2bf45fc6544a</RequestId>
+  <RequestId>e7de0632-b333-41f9-9d2d-52b8cbcbf139</RequestId>
 </ErrorResponse>
 ```
 
@@ -1280,9 +1280,9 @@ Creates a new DB cluster parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 142
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBClusterParameterGroup
 &Version=2014-10-31
@@ -1294,9 +1294,9 @@ Action=CreateDBClusterParameterGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c1331e52-e736-4137-8882-01c7cc26e05a
+x-amzn-requestid: c9d66f0f-3e36-46dd-bd4c-cd58754eaa5c
 content-length: 292
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1304,7 +1304,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>ParameterGroupFamily example is not a valid parameter group family</Message>
   </Error>
-  <RequestId>c1331e52-e736-4137-8882-01c7cc26e05a</RequestId>
+  <RequestId>c9d66f0f-3e36-46dd-bd4c-cd58754eaa5c</RequestId>
 </ErrorResponse>
 ```
 
@@ -1318,9 +1318,9 @@ Creates a snapshot of a DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 113
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBClusterSnapshot
 &Version=2014-10-31
@@ -1331,9 +1331,9 @@ Action=CreateDBClusterSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: e7c9184f-a5c2-4ece-9323-f986934cf04a
+x-amzn-requestid: 250aa216-a5ba-473b-bcd1-d1fc892c175d
 content-length: 255
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1341,7 +1341,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>DBCluster not found: example</Message>
   </Error>
-  <RequestId>e7c9184f-a5c2-4ece-9323-f986934cf04a</RequestId>
+  <RequestId>250aa216-a5ba-473b-bcd1-d1fc892c175d</RequestId>
 </ErrorResponse>
 ```
 
@@ -1355,9 +1355,9 @@ Creates a new DB instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 110
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBInstance
 &Version=2014-10-31
@@ -1369,9 +1369,9 @@ Action=CreateDBInstance
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 349cd746-2ffd-4417-ae06-a082f78bbd38
+x-amzn-requestid: 40f459d4-e3c9-4fcc-97d0-a4448b9aed17
 content-length: 243
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1379,7 +1379,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid DB engine</Message>
   </Error>
-  <RequestId>349cd746-2ffd-4417-ae06-a082f78bbd38</RequestId>
+  <RequestId>40f459d4-e3c9-4fcc-97d0-a4448b9aed17</RequestId>
 </ErrorResponse>
 ```
 
@@ -1393,9 +1393,9 @@ Creates a new DB instance that acts as a read replica for an existing source DB 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBInstanceReadReplica
 &Version=2014-10-31
@@ -1405,9 +1405,9 @@ Action=CreateDBInstanceReadReplica
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 573712a8-8ecc-4a00-a68a-2107301dc9a6
+x-amzn-requestid: d7679982-6556-4a6a-a375-e65343b640d3
 content-length: 350
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1415,7 +1415,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>either SourceDBInstanceIdentifier or SourceDBClusterIdentifier must be specified: a read replica replicates one source</Message>
   </Error>
-  <RequestId>573712a8-8ecc-4a00-a68a-2107301dc9a6</RequestId>
+  <RequestId>d7679982-6556-4a6a-a375-e65343b640d3</RequestId>
 </ErrorResponse>
 ```
 
@@ -1429,9 +1429,9 @@ Creates a new DB parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 128
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBParameterGroup
 &Version=2014-10-31
@@ -1443,9 +1443,9 @@ Action=CreateDBParameterGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8655f333-1892-4f96-a08d-2591ec8a2059
+x-amzn-requestid: 32c5c442-5dba-48a6-8077-88eaa27e4dda
 content-length: 292
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1453,7 +1453,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>ParameterGroupFamily example is not a valid parameter group family</Message>
   </Error>
-  <RequestId>8655f333-1892-4f96-a08d-2591ec8a2059</RequestId>
+  <RequestId>32c5c442-5dba-48a6-8077-88eaa27e4dda</RequestId>
 </ErrorResponse>
 ```
 
@@ -1467,9 +1467,9 @@ Creates a new DB proxy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 179
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBProxy
 &Version=2014-10-31
@@ -1482,9 +1482,9 @@ Action=CreateDBProxy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8b77a545-fa87-47e6-8788-70f80f9886af
+x-amzn-requestid: 6ac72484-7e8c-4757-b731-61843d70ebd5
 content-length: 344
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1492,7 +1492,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>If you don&apos;t specify DefaultAuthScheme or specify this parameter as NONE, you must specify the Auth option.</Message>
   </Error>
-  <RequestId>8b77a545-fa87-47e6-8788-70f80f9886af</RequestId>
+  <RequestId>6ac72484-7e8c-4757-b731-61843d70ebd5</RequestId>
 </ErrorResponse>
 ```
 
@@ -1508,9 +1508,9 @@ Creates a DBProxyEndpoint .
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 125
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBProxyEndpoint
 &Version=2014-10-31
@@ -1522,9 +1522,9 @@ Action=CreateDBProxyEndpoint
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 9468b51d-1091-49a8-ae40-0ee6c3d8232d
+x-amzn-requestid: 43a4d57c-584f-4466-8219-a79c4e25810c
 content-length: 323
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1532,7 +1532,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidSubnet</Code>
     <Message>&apos;example&apos; is not an EC2 subnet id (expected subnet- followed by 8 or 17 hexadecimal characters)</Message>
   </Error>
-  <RequestId>9468b51d-1091-49a8-ae40-0ee6c3d8232d</RequestId>
+  <RequestId>43a4d57c-584f-4466-8219-a79c4e25810c</RequestId>
 </ErrorResponse>
 ```
 
@@ -1546,9 +1546,9 @@ Creates a new DB security group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 110
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBSecurityGroup
 &Version=2014-10-31
@@ -1560,7 +1560,7 @@ Action=CreateDBSecurityGroup
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 682
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <CreateDBSecurityGroupResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <CreateDBSecurityGroupResult>
@@ -1575,7 +1575,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     </DBSecurityGroup>
   </CreateDBSecurityGroupResult>
   <ResponseMetadata>
-    <RequestId>d7c6b15e-72e9-431b-bc00-02438692172a</RequestId>
+    <RequestId>bb494437-3fee-47fe-8258-866c01a6b73c</RequestId>
   </ResponseMetadata>
 </CreateDBSecurityGroupResponse>
 ```
@@ -1590,9 +1590,9 @@ Creates a new DB shard group for Aurora Limitless Database.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 112
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBShardGroup
 &Version=2014-10-31
@@ -1604,9 +1604,9 @@ Action=CreateDBShardGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c4b5bb35-fea6-45b3-a42b-b054cc1e3165
+x-amzn-requestid: 28096ffb-ab36-41dc-be83-b2f3932c04ef
 content-length: 261
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1614,7 +1614,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>The DB cluster doesn&apos;t exist.</Message>
   </Error>
-  <RequestId>c4b5bb35-fea6-45b3-a42b-b054cc1e3165</RequestId>
+  <RequestId>28096ffb-ab36-41dc-be83-b2f3932c04ef</RequestId>
 </ErrorResponse>
 ```
 
@@ -1628,9 +1628,9 @@ Creates a snapshot of a DB instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 100
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBSnapshot
 &Version=2014-10-31
@@ -1641,9 +1641,9 @@ Action=CreateDBSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 6c3584b1-f149-4427-a052-f3e53dd11bea
+x-amzn-requestid: 02f4346b-1238-40cf-ac24-7281f705457a
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1651,7 +1651,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance not found: example</Message>
   </Error>
-  <RequestId>6c3584b1-f149-4427-a052-f3e53dd11bea</RequestId>
+  <RequestId>02f4346b-1238-40cf-ac24-7281f705457a</RequestId>
 </ErrorResponse>
 ```
 
@@ -1665,9 +1665,9 @@ Creates a new DB subnet group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 141
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateDBSubnetGroup
 &Version=2014-10-31
@@ -1679,9 +1679,9 @@ Action=CreateDBSubnetGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3853e57f-518d-438d-8ce6-330001c2d67d
+x-amzn-requestid: f2df86de-0081-431a-aa98-da5b98fe7524
 content-length: 323
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1689,7 +1689,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidSubnet</Code>
     <Message>&apos;example&apos; is not an EC2 subnet id (expected subnet- followed by 8 or 17 hexadecimal characters)</Message>
   </Error>
-  <RequestId>3853e57f-518d-438d-8ce6-330001c2d67d</RequestId>
+  <RequestId>f2df86de-0081-431a-aa98-da5b98fe7524</RequestId>
 </ErrorResponse>
 ```
 
@@ -1703,9 +1703,9 @@ Creates an RDS event notification subscription.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 149
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateEventSubscription
 &Version=2014-10-31
@@ -1716,9 +1716,9 @@ Action=CreateEventSubscription
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: fbf15e08-96e7-4912-a837-25f6edbefcd3
+x-amzn-requestid: 6416d070-b902-4d72-a489-c801e2f6b7ec
 content-length: 408
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1726,7 +1726,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>SNSInvalidTopic</Code>
     <Message>invalid value arn:aws:rds:us-east-1:000000000000:example/example for SnsTopicArn: expected an Amazon SNS topic ARN of the form arn:aws:sns:&lt;region&gt;:&lt;account&gt;:&lt;topic name&gt;</Message>
   </Error>
-  <RequestId>fbf15e08-96e7-4912-a837-25f6edbefcd3</RequestId>
+  <RequestId>6416d070-b902-4d72-a489-c801e2f6b7ec</RequestId>
 </ErrorResponse>
 ```
 
@@ -1740,9 +1740,9 @@ Creates an Aurora global database spread across multiple Amazon Web Services Reg
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateGlobalCluster
 &Version=2014-10-31
@@ -1753,13 +1753,13 @@ Action=CreateGlobalCluster
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 900
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <CreateGlobalClusterResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <CreateGlobalClusterResult>
     <GlobalCluster xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
       <GlobalClusterIdentifier>example</GlobalClusterIdentifier>
-      <GlobalClusterResourceId>cluster-307fb05520aeb90e</GlobalClusterResourceId>
+      <GlobalClusterResourceId>cluster-7d9a56cb9fe1e287</GlobalClusterResourceId>
       <GlobalClusterArn>arn:aws:rds::000000000000:global-cluster:example</GlobalClusterArn>
       <Status>available</Status>
       <EngineLifecycleSupport>open-source-rds-extended-support</EngineLifecycleSupport>
@@ -1772,7 +1772,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     </GlobalCluster>
   </CreateGlobalClusterResult>
   <ResponseMetadata>
-    <RequestId>40c9ccd8-f057-45f6-a468-3eaf4d0d1322</RequestId>
+    <RequestId>11592f8f-1f63-4bd9-8312-dcdf2f5b4e46</RequestId>
   </ResponseMetadata>
 </CreateGlobalClusterResponse>
 ```
@@ -1787,9 +1787,9 @@ Creates a zero-ETL integration with Amazon Redshift.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 158
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateIntegration
 &Version=2014-10-31
@@ -1801,9 +1801,9 @@ Action=CreateIntegration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 65705f32-d238-4987-beec-bb514860e4c7
+x-amzn-requestid: af1cbfc1-5a54-45f0-8352-87c8982dd07f
 content-length: 445
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -1812,7 +1812,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>1 validation error detected: Value &apos;example&apos; at &apos;sourceArn&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:(cluster|db):[a-z][a-z0-9]*(-[a-z0-9]+)*</Message>
   </Error>
-  <RequestId>65705f32-d238-4987-beec-bb514860e4c7</RequestId>
+  <RequestId>af1cbfc1-5a54-45f0-8352-87c8982dd07f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1826,9 +1826,9 @@ Creates a new option group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 144
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateOptionGroup
 &Version=2014-10-31
@@ -1841,9 +1841,9 @@ Action=CreateOptionGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0cb592f9-753a-4145-ab96-60c11b1346ab
+x-amzn-requestid: 0745fd8f-eacc-4ff4-998e-ac05a6ce19a7
 content-length: 243
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1851,7 +1851,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid DB engine</Message>
   </Error>
-  <RequestId>0cb592f9-753a-4145-ab96-60c11b1346ab</RequestId>
+  <RequestId>0745fd8f-eacc-4ff4-998e-ac05a6ce19a7</RequestId>
 </ErrorResponse>
 ```
 
@@ -1865,9 +1865,9 @@ Creates a tenant database in a DB instance that uses the multi-tenant configurat
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateTenantDatabase
 &Version=2014-10-31
@@ -1879,9 +1879,9 @@ Action=CreateTenantDatabase
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c84a34c1-dff1-4060-b529-ca6a01479b8d
+x-amzn-requestid: c3f33263-9e17-4bad-a799-d74e0c1247cd
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1889,7 +1889,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance not found: example</Message>
   </Error>
-  <RequestId>c84a34c1-dff1-4060-b529-ca6a01479b8d</RequestId>
+  <RequestId>c3f33263-9e17-4bad-a799-d74e0c1247cd</RequestId>
 </ErrorResponse>
 ```
 
@@ -1903,9 +1903,9 @@ Deletes a blue/green deployment.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 89
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteBlueGreenDeployment
 &Version=2014-10-31
@@ -1915,9 +1915,9 @@ Action=DeleteBlueGreenDeployment
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: cfc89bf3-0cb3-4ad5-9cc7-dd361c9c1fb6
+x-amzn-requestid: 55464034-fd7c-4f54-b8a9-42b43cb5b760
 content-length: 275
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1925,7 +1925,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid blue-green deployment identifier: example</Message>
   </Error>
-  <RequestId>cfc89bf3-0cb3-4ad5-9cc7-dd361c9c1fb6</RequestId>
+  <RequestId>55464034-fd7c-4f54-b8a9-42b43cb5b760</RequestId>
 </ErrorResponse>
 ```
 
@@ -1939,9 +1939,9 @@ Deletes a custom engine version.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteCustomDBEngineVersion
 &Version=2014-10-31
@@ -1952,9 +1952,9 @@ Action=DeleteCustomDBEngineVersion
 ```http
 HTTP/1.1 403 Forbidden
 content-type: text/xml
-x-amzn-requestid: 49bb7367-63a3-4ec8-a4e2-952796b1ce15
+x-amzn-requestid: 21b2d456-f8c6-4f4c-b3d3-41e545f53a9f
 content-length: 318
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1962,7 +1962,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>AccessDenied</Code>
     <Message>The custom engine version you requested may not exist or you don&apos;t have the required permission.</Message>
   </Error>
-  <RequestId>49bb7367-63a3-4ec8-a4e2-952796b1ce15</RequestId>
+  <RequestId>21b2d456-f8c6-4f4c-b3d3-41e545f53a9f</RequestId>
 </ErrorResponse>
 ```
 
@@ -1976,9 +1976,9 @@ The DeleteDBCluster action deletes a previously provisioned DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBCluster
 &Version=2014-10-31
@@ -1988,9 +1988,9 @@ Action=DeleteDBCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 5e0da95b-3179-4587-80e1-aa982b18444f
+x-amzn-requestid: 0b35c6e1-014c-43a6-8440-a6ee11b88ed7
 content-length: 295
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -1998,7 +1998,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>The source cluster could not be found or cannot be accessed: example</Message>
   </Error>
-  <RequestId>5e0da95b-3179-4587-80e1-aa982b18444f</RequestId>
+  <RequestId>0b35c6e1-014c-43a6-8440-a6ee11b88ed7</RequestId>
 </ErrorResponse>
 ```
 
@@ -2014,9 +2014,9 @@ Deletes automated backups using the DbClusterResourceId value of the source DB c
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBClusterAutomatedBackup
 &Version=2014-10-31
@@ -2026,9 +2026,9 @@ Action=DeleteDBClusterAutomatedBackup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 89ea7195-6d48-43b4-a1c5-a3816f609254
+x-amzn-requestid: a05c0a1d-9a9c-4938-b353-644c53b83a68
 content-length: 344
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2036,7 +2036,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBClusterAutomatedBackupNotFoundFault</Code>
     <Message>The DB cluster automated backups weren&apos;t found for the following DB cluster resource id: example.</Message>
   </Error>
-  <RequestId>89ea7195-6d48-43b4-a1c5-a3816f609254</RequestId>
+  <RequestId>a05c0a1d-9a9c-4938-b353-644c53b83a68</RequestId>
 </ErrorResponse>
 ```
 
@@ -2052,9 +2052,9 @@ Deletes a custom endpoint and removes it from an Amazon Aurora DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 85
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBClusterEndpoint
 &Version=2014-10-31
@@ -2064,9 +2064,9 @@ Action=DeleteDBClusterEndpoint
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: ba460e10-bea3-47bb-a502-6a394d743bd5
+x-amzn-requestid: a91383ea-1245-41fd-9d6b-3206e904a8fb
 content-length: 270
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2074,7 +2074,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBClusterEndpointNotFoundFault</Code>
     <Message>DBClusterEndpoint example not found</Message>
   </Error>
-  <RequestId>ba460e10-bea3-47bb-a502-6a394d743bd5</RequestId>
+  <RequestId>a91383ea-1245-41fd-9d6b-3206e904a8fb</RequestId>
 </ErrorResponse>
 ```
 
@@ -2088,9 +2088,9 @@ Deletes a specified DB cluster parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBClusterParameterGroup
 &Version=2014-10-31
@@ -2100,9 +2100,9 @@ Action=DeleteDBClusterParameterGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 8719e947-7891-4e26-abb4-ef0b31069426
+x-amzn-requestid: d3209b36-6494-4e64-ad62-af18f1923daf
 content-length: 271
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2110,7 +2110,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBParameterGroupNotFound</Code>
     <Message>DBClusterParameterGroup not found: example</Message>
   </Error>
-  <RequestId>8719e947-7891-4e26-abb4-ef0b31069426</RequestId>
+  <RequestId>d3209b36-6494-4e64-ad62-af18f1923daf</RequestId>
 </ErrorResponse>
 ```
 
@@ -2124,9 +2124,9 @@ Deletes a DB cluster snapshot.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 85
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBClusterSnapshot
 &Version=2014-10-31
@@ -2136,9 +2136,9 @@ Action=DeleteDBClusterSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: e5102abb-ce45-4cb5-b144-4982799ace6d
+x-amzn-requestid: 8d280ccf-c895-4cda-b95f-7b44bf517e1b
 content-length: 271
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2146,7 +2146,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBClusterSnapshotNotFoundFault</Code>
     <Message>DBClusterSnapshot not found: example</Message>
   </Error>
-  <RequestId>e5102abb-ce45-4cb5-b144-4982799ace6d</RequestId>
+  <RequestId>8d280ccf-c895-4cda-b95f-7b44bf517e1b</RequestId>
 </ErrorResponse>
 ```
 
@@ -2160,9 +2160,9 @@ Deletes a previously provisioned DB instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBInstance
 &Version=2014-10-31
@@ -2172,9 +2172,9 @@ Action=DeleteDBInstance
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: f9f2c02c-2eb9-4d72-aaf9-5063f63a5caf
+x-amzn-requestid: bcdaf83b-9f9f-4e4e-98cb-a89a73be1e86
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2182,7 +2182,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance example not found.</Message>
   </Error>
-  <RequestId>f9f2c02c-2eb9-4d72-aaf9-5063f63a5caf</RequestId>
+  <RequestId>bcdaf83b-9f9f-4e4e-98cb-a89a73be1e86</RequestId>
 </ErrorResponse>
 ```
 
@@ -2198,9 +2198,9 @@ Deletes automated backups using the DbiResourceId value of the source DB instanc
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBInstanceAutomatedBackup
 &Version=2014-10-31
@@ -2209,9 +2209,9 @@ Action=DeleteDBInstanceAutomatedBackup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d5ee2980-f5f7-40cb-9b15-5cfb37260f3f
+x-amzn-requestid: dbd9d044-e3bc-46a0-a7d5-5d4c17a3b1e1
 content-length: 319
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2219,7 +2219,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>DbiResourceId must be specified when DBInstanceAutomatedBackupsArn isn&apos;t specified</Message>
   </Error>
-  <RequestId>d5ee2980-f5f7-40cb-9b15-5cfb37260f3f</RequestId>
+  <RequestId>dbd9d044-e3bc-46a0-a7d5-5d4c17a3b1e1</RequestId>
 </ErrorResponse>
 ```
 
@@ -2233,9 +2233,9 @@ Deletes a specified DB parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBParameterGroup
 &Version=2014-10-31
@@ -2245,9 +2245,9 @@ Action=DeleteDBParameterGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 61920dc3-550b-4875-b0b5-9d8032bcb67d
+x-amzn-requestid: 20ece051-75b7-4f57-9f40-846e7126742e
 content-length: 264
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2255,7 +2255,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBParameterGroupNotFound</Code>
     <Message>DBParameterGroup not found: example</Message>
   </Error>
-  <RequestId>61920dc3-550b-4875-b0b5-9d8032bcb67d</RequestId>
+  <RequestId>20ece051-75b7-4f57-9f40-846e7126742e</RequestId>
 </ErrorResponse>
 ```
 
@@ -2269,9 +2269,9 @@ Deletes an existing DB proxy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBProxy
 &Version=2014-10-31
@@ -2281,9 +2281,9 @@ Action=DeleteDBProxy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 87387bb6-346c-4cab-bba1-3a3899cb233e
+x-amzn-requestid: 535db6ea-0be9-41c1-b908-8b2212957776
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2291,7 +2291,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBProxyNotFoundFault</Code>
     <Message>DBProxy &apos;example&apos; not found.</Message>
   </Error>
-  <RequestId>87387bb6-346c-4cab-bba1-3a3899cb233e</RequestId>
+  <RequestId>535db6ea-0be9-41c1-b908-8b2212957776</RequestId>
 </ErrorResponse>
 ```
 
@@ -2307,9 +2307,9 @@ Deletes a DBProxyEndpoint .
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBProxyEndpoint
 &Version=2014-10-31
@@ -2319,9 +2319,9 @@ Action=DeleteDBProxyEndpoint
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 2dc6a71a-bd39-47c3-a185-075fe3cbf889
+x-amzn-requestid: bb62d2f7-05d2-4d7e-8bc1-a9e310b9e61e
 content-length: 279
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2329,7 +2329,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBProxyEndpointNotFoundFault</Code>
     <Message>DBProxyEndpoint &apos;example&apos; not found.</Message>
   </Error>
-  <RequestId>2dc6a71a-bd39-47c3-a185-075fe3cbf889</RequestId>
+  <RequestId>bb62d2f7-05d2-4d7e-8bc1-a9e310b9e61e</RequestId>
 </ErrorResponse>
 ```
 
@@ -2343,9 +2343,9 @@ Deletes a DB security group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBSecurityGroup
 &Version=2014-10-31
@@ -2356,12 +2356,12 @@ Action=DeleteDBSecurityGroup
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 267
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DeleteDBSecurityGroupResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DeleteDBSecurityGroupResult></DeleteDBSecurityGroupResult>
   <ResponseMetadata>
-    <RequestId>459e7926-89a9-471c-b3a9-4471b818628a</RequestId>
+    <RequestId>e6b6574b-8c61-4e0d-97df-9531ba5cfe7a</RequestId>
   </ResponseMetadata>
 </DeleteDBSecurityGroupResponse>
 ```
@@ -2376,9 +2376,9 @@ Deletes an Aurora Limitless Database DB shard group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBShardGroup
 &Version=2014-10-31
@@ -2388,9 +2388,9 @@ Action=DeleteDBShardGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: f27138c8-cbbf-415b-8903-116cc520abbd
+x-amzn-requestid: 6338a210-ec8e-42d8-b206-b566213b3329
 content-length: 272
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2398,7 +2398,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBShardGroupNotFound</Code>
     <Message>DB shard group not found or can not be accessed</Message>
   </Error>
-  <RequestId>f27138c8-cbbf-415b-8903-116cc520abbd</RequestId>
+  <RequestId>6338a210-ec8e-42d8-b206-b566213b3329</RequestId>
 </ErrorResponse>
 ```
 
@@ -2412,9 +2412,9 @@ Deletes a DB snapshot.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBSnapshot
 &Version=2014-10-31
@@ -2424,9 +2424,9 @@ Action=DeleteDBSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 71c330b2-7c46-40b4-ae8a-66046c78d80b
+x-amzn-requestid: cdf8358c-f66c-41c6-8aa9-5aa402fb485c
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2434,7 +2434,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBSnapshotNotFound</Code>
     <Message>DBSnapshot not found: example</Message>
   </Error>
-  <RequestId>71c330b2-7c46-40b4-ae8a-66046c78d80b</RequestId>
+  <RequestId>cdf8358c-f66c-41c6-8aa9-5aa402fb485c</RequestId>
 </ErrorResponse>
 ```
 
@@ -2448,9 +2448,9 @@ Deletes a DB subnet group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095818Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteDBSubnetGroup
 &Version=2014-10-31
@@ -2460,9 +2460,9 @@ Action=DeleteDBSubnetGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c0bd1bde-a621-461b-9e8a-53c64f0b5046
+x-amzn-requestid: 25b3ecd7-7c3b-4612-bf03-ad974a27587b
 content-length: 282
-date: Wed, 16 Dec 2026 09:58:18 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2470,7 +2470,7 @@ date: Wed, 16 Dec 2026 09:58:18 GMT
     <Code>DBSubnetGroupNotFoundFault</Code>
     <Message>DB subnet group &apos;example&apos; does not exist.</Message>
   </Error>
-  <RequestId>c0bd1bde-a621-461b-9e8a-53c64f0b5046</RequestId>
+  <RequestId>25b3ecd7-7c3b-4612-bf03-ad974a27587b</RequestId>
 </ErrorResponse>
 ```
 
@@ -2484,9 +2484,9 @@ Deletes an RDS event notification subscription.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteEventSubscription
 &Version=2014-10-31
@@ -2496,9 +2496,9 @@ Action=DeleteEventSubscription
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: a18688b4-0fa7-4461-935e-971bf869e548
+x-amzn-requestid: 101bd50d-2ce7-4d5f-90ed-28cb0b49e072
 content-length: 262
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2506,7 +2506,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>SubscriptionNotFound</Code>
     <Message>Event Subscription example not found.</Message>
   </Error>
-  <RequestId>a18688b4-0fa7-4461-935e-971bf869e548</RequestId>
+  <RequestId>101bd50d-2ce7-4d5f-90ed-28cb0b49e072</RequestId>
 </ErrorResponse>
 ```
 
@@ -2520,9 +2520,9 @@ Deletes a global database cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteGlobalCluster
 &Version=2014-10-31
@@ -2533,13 +2533,13 @@ Action=DeleteGlobalCluster
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 900
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DeleteGlobalClusterResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DeleteGlobalClusterResult>
     <GlobalCluster xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
       <GlobalClusterIdentifier>example</GlobalClusterIdentifier>
-      <GlobalClusterResourceId>cluster-307fb05520aeb90e</GlobalClusterResourceId>
+      <GlobalClusterResourceId>cluster-7d9a56cb9fe1e287</GlobalClusterResourceId>
       <GlobalClusterArn>arn:aws:rds::000000000000:global-cluster:example</GlobalClusterArn>
       <Status>available</Status>
       <EngineLifecycleSupport>open-source-rds-extended-support</EngineLifecycleSupport>
@@ -2552,7 +2552,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     </GlobalCluster>
   </DeleteGlobalClusterResult>
   <ResponseMetadata>
-    <RequestId>34192618-aa6d-4d7b-b115-2657b75f497c</RequestId>
+    <RequestId>80d3e6a3-2fe3-42ff-8ed1-518c618d03c4</RequestId>
   </ResponseMetadata>
 </DeleteGlobalClusterResponse>
 ```
@@ -2567,9 +2567,9 @@ Deletes a zero-ETL integration with Amazon Redshift.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteIntegration
 &Version=2014-10-31
@@ -2579,9 +2579,9 @@ Action=DeleteIntegration
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: cacb5074-3353-4978-9351-f45e6fc61b54
+x-amzn-requestid: 4cb424a8-45c4-4e53-9082-638197ee524a
 content-length: 461
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2589,7 +2589,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>IntegrationNotFoundFault</Code>
     <Message>Integration with identifier arn:aws:rds:us-east-1:000000000000:integration:example could not be found. The integration might have been deleted, or you provided an incorrect identifier. Check the integration identifier and try again.</Message>
   </Error>
-  <RequestId>cacb5074-3353-4978-9351-f45e6fc61b54</RequestId>
+  <RequestId>4cb424a8-45c4-4e53-9082-638197ee524a</RequestId>
 </ErrorResponse>
 ```
 
@@ -2603,9 +2603,9 @@ Deletes an existing option group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteOptionGroup
 &Version=2014-10-31
@@ -2615,9 +2615,9 @@ Action=DeleteOptionGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 8793ef71-7187-455c-93ec-f8c6a76695e5
+x-amzn-requestid: 2c3c1a7b-b523-4d23-8f5b-101bdc710fe4
 content-length: 274
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2625,7 +2625,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>OptionGroupNotFoundFault</Code>
     <Message>Specified OptionGroupName: example not found.</Message>
   </Error>
-  <RequestId>8793ef71-7187-455c-93ec-f8c6a76695e5</RequestId>
+  <RequestId>2c3c1a7b-b523-4d23-8f5b-101bdc710fe4</RequestId>
 </ErrorResponse>
 ```
 
@@ -2639,9 +2639,9 @@ Deletes a tenant database from your DB instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteTenantDatabase
 &Version=2014-10-31
@@ -2652,9 +2652,9 @@ Action=DeleteTenantDatabase
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 5fa42d5f-095f-4b19-99da-f91aea874e9d
+x-amzn-requestid: 699a9d55-f5f5-46fd-971a-69547bd6e98a
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2662,7 +2662,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance not found: example</Message>
   </Error>
-  <RequestId>5fa42d5f-095f-4b19-99da-f91aea874e9d</RequestId>
+  <RequestId>699a9d55-f5f5-46fd-971a-69547bd6e98a</RequestId>
 </ErrorResponse>
 ```
 
@@ -2676,9 +2676,9 @@ Remove the association between one or more DBProxyTarget data structures and a D
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeregisterDBProxyTargets
 &Version=2014-10-31
@@ -2688,9 +2688,9 @@ Action=DeregisterDBProxyTargets
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: cf537108-6de0-495e-8925-e1ae18ce86c1
+x-amzn-requestid: 3f6a47d2-f3e7-4c68-8136-3bb69ade6336
 content-length: 277
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2698,7 +2698,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>Missing DB instance or DB cluster identifier.</Message>
   </Error>
-  <RequestId>cf537108-6de0-495e-8925-e1ae18ce86c1</RequestId>
+  <RequestId>3f6a47d2-f3e7-4c68-8136-3bb69ade6336</RequestId>
 </ErrorResponse>
 ```
 
@@ -2712,9 +2712,9 @@ Lists all of the attributes for a customer account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAccountAttributes
 &Version=2014-10-31
@@ -2724,7 +2724,7 @@ Action=DescribeAccountAttributes
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 2472
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeAccountAttributesResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeAccountAttributesResult>
@@ -2759,9 +2759,9 @@ Describes one or more blue/green deployments.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeBlueGreenDeployments
 &Version=2014-10-31
@@ -2771,14 +2771,14 @@ Action=DescribeBlueGreenDeployments
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 340
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeBlueGreenDeploymentsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeBlueGreenDeploymentsResult>
     <BlueGreenDeployments></BlueGreenDeployments>
   </DescribeBlueGreenDeploymentsResult>
   <ResponseMetadata>
-    <RequestId>dbbfb270-fd14-4129-8042-cf9182b02257</RequestId>
+    <RequestId>f7d54ddf-7527-445f-bd90-c9bc8f4755fc</RequestId>
   </ResponseMetadata>
 </DescribeBlueGreenDeploymentsResponse>
 ```
@@ -2793,9 +2793,9 @@ Lists the set of certificate authority (CA) certificates provided by Amazon RDS 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeCertificates
 &Version=2014-10-31
@@ -2805,7 +2805,7 @@ Action=DescribeCertificates
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 1622
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeCertificatesResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeCertificatesResult>
@@ -2842,9 +2842,9 @@ Describes one or more DB capacity reservations.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 56
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBCapacityReservations
 &Version=2014-10-31
@@ -2854,14 +2854,14 @@ Action=DescribeDBCapacityReservations
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 352
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeDBCapacityReservationsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBCapacityReservationsResult>
     <DBCapacityReservations></DBCapacityReservations>
   </DescribeDBCapacityReservationsResult>
   <ResponseMetadata>
-    <RequestId>fefbb602-e298-440c-848b-8498e3a78596</RequestId>
+    <RequestId>ea3b35fd-0f0f-419d-93e3-9a734467d645</RequestId>
   </ResponseMetadata>
 </DescribeDBCapacityReservationsResponse>
 ```
@@ -2876,9 +2876,9 @@ Displays backups for both current and deleted DB clusters.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBClusterAutomatedBackups
 &Version=2014-10-31
@@ -2888,14 +2888,14 @@ Action=DescribeDBClusterAutomatedBackups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 370
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeDBClusterAutomatedBackupsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBClusterAutomatedBackupsResult>
     <DBClusterAutomatedBackups></DBClusterAutomatedBackups>
   </DescribeDBClusterAutomatedBackupsResult>
   <ResponseMetadata>
-    <RequestId>745305e7-46e8-4194-9b62-585f97fc3d4a</RequestId>
+    <RequestId>1484691d-95d1-403c-bf68-0984a8356815</RequestId>
   </ResponseMetadata>
 </DescribeDBClusterAutomatedBackupsResponse>
 ```
@@ -2912,9 +2912,9 @@ Returns information about backtracks for a DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBClusterBacktracks
 &Version=2014-10-31
@@ -2924,9 +2924,9 @@ Action=DescribeDBClusterBacktracks
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 1ebc4d70-cce7-48a4-822f-28cb681875cd
+x-amzn-requestid: 4cd199a4-55ef-4e40-ab89-04edaee8fdc1
 content-length: 262
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -2934,7 +2934,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>Could not find specified DB Cluster</Message>
   </Error>
-  <RequestId>1ebc4d70-cce7-48a4-822f-28cb681875cd</RequestId>
+  <RequestId>4cd199a4-55ef-4e40-ab89-04edaee8fdc1</RequestId>
 </ErrorResponse>
 ```
 
@@ -2950,9 +2950,9 @@ Returns information about endpoints for an Amazon Aurora DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBClusterEndpoints
 &Version=2014-10-31
@@ -2962,14 +2962,14 @@ Action=DescribeDBClusterEndpoints
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 328
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeDBClusterEndpointsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBClusterEndpointsResult>
     <DBClusterEndpoints></DBClusterEndpoints>
   </DescribeDBClusterEndpointsResult>
   <ResponseMetadata>
-    <RequestId>2d0a1b85-6558-4f31-9c2c-37623e630e00</RequestId>
+    <RequestId>d8d5d0f9-8710-4c31-abab-cafc618b4929</RequestId>
   </ResponseMetadata>
 </DescribeDBClusterEndpointsResponse>
 ```
@@ -2984,9 +2984,9 @@ Returns a list of DBClusterParameterGroup descriptions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 58
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBClusterParameterGroups
 &Version=2014-10-31
@@ -2995,8 +2995,8 @@ Action=DescribeDBClusterParameterGroups
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 11385
-date: Wed, 16 Dec 2026 09:58:19 GMT
+content-length: 11786
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeDBClusterParameterGroupsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBClusterParameterGroupsResult>
@@ -3014,11 +3014,11 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
         <DBClusterParameterGroupArn>arn:aws:rds:us-east-1:000000000000:cluster-pg:default.aurora-mysql8.0</DBClusterParameterGroupArn>
       </DBClusterParameterGroup>
       <DBClusterParameterGroup>
-        <DBClusterParameterGroupName>default.aurora-postgresql11</DBClusterParameterGroupName>
-        <DBParameterGroupFamily>aurora-postgresql11</DBParameterGroupFamily>
-        <Description>Default cluster parameter group for aurora-postgresql11</Description>
-        <DBClusterParameterGroupArn>arn:aws:rds:us-east-1:000000000000:cluster-pg:default.aurora-postgresql11</DBClusterParameterGroupArn>
-… (157 more lines)
+        <DBClusterParameterGroupName>default.aurora-mysql8.4</DBClusterParameterGroupName>
+        <DBParameterGroupFamily>aurora-mysql8.4</DBParameterGroupFamily>
+        <Description>Default cluster parameter group for aurora-mysql8.4</Description>
+        <DBClusterParameterGroupArn>arn:aws:rds:us-east-1:000000000000:cluster-pg:default.aurora-mysql8.4</DBClusterParameterGroupArn>
+… (163 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -3031,9 +3031,9 @@ Returns the detailed parameter list for a particular DB cluster parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 89
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBClusterParameters
 &Version=2014-10-31
@@ -3043,9 +3043,9 @@ Action=DescribeDBClusterParameters
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: e6bf8251-756f-4084-ae0e-b805c72f2a10
+x-amzn-requestid: db43d8bd-a987-41f2-8863-cd6ced781777
 content-length: 271
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -3053,7 +3053,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBParameterGroupNotFound</Code>
     <Message>DBClusterParameterGroup not found: example</Message>
   </Error>
-  <RequestId>e6bf8251-756f-4084-ae0e-b805c72f2a10</RequestId>
+  <RequestId>db43d8bd-a987-41f2-8863-cd6ced781777</RequestId>
 </ErrorResponse>
 ```
 
@@ -3067,9 +3067,9 @@ Returns a list of DB cluster snapshot attribute names and values for a manual DB
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBClusterSnapshotAttributes
 &Version=2014-10-31
@@ -3079,9 +3079,9 @@ Action=DescribeDBClusterSnapshotAttributes
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: bcabb119-5af4-4355-8b9f-46c5eb3ee383
+x-amzn-requestid: aeb445eb-cb5b-434d-af8a-22a0a743851d
 content-length: 271
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -3089,7 +3089,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBClusterSnapshotNotFoundFault</Code>
     <Message>DBClusterSnapshot not found: example</Message>
   </Error>
-  <RequestId>bcabb119-5af4-4355-8b9f-46c5eb3ee383</RequestId>
+  <RequestId>aeb445eb-cb5b-434d-af8a-22a0a743851d</RequestId>
 </ErrorResponse>
 ```
 
@@ -3103,9 +3103,9 @@ Returns information about DB cluster snapshots.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBClusterSnapshots
 &Version=2014-10-31
@@ -3115,14 +3115,14 @@ Action=DescribeDBClusterSnapshots
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 328
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeDBClusterSnapshotsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBClusterSnapshotsResult>
     <DBClusterSnapshots></DBClusterSnapshots>
   </DescribeDBClusterSnapshotsResult>
   <ResponseMetadata>
-    <RequestId>f9ae21be-10a6-4ce0-a15b-350130eba577</RequestId>
+    <RequestId>30bdea72-688a-4099-b969-7bee38a3015f</RequestId>
   </ResponseMetadata>
 </DescribeDBClusterSnapshotsResponse>
 ```
@@ -3137,9 +3137,9 @@ Describes existing Amazon Aurora DB clusters and Multi-AZ DB clusters.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBClusters
 &Version=2014-10-31
@@ -3149,14 +3149,14 @@ Action=DescribeDBClusters
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 280
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeDBClustersResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBClustersResult>
     <DBClusters></DBClusters>
   </DescribeDBClustersResult>
   <ResponseMetadata>
-    <RequestId>2228a850-6825-4598-b471-faf54f6672c1</RequestId>
+    <RequestId>70b0ea3d-8bf2-47c1-9bef-e0c06290b591</RequestId>
   </ResponseMetadata>
 </DescribeDBClustersResponse>
 ```
@@ -3171,9 +3171,9 @@ Describes the properties of specific versions of DB engines.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201453Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBEngineVersions
 &Version=2014-10-31
@@ -3182,12 +3182,12 @@ Action=DescribeDBEngineVersions
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 629792
-date: Wed, 16 Dec 2026 09:58:19 GMT
+content-length: 696700
+date: Thu, 31 Dec 2026 20:14:53 GMT
 
 <DescribeDBEngineVersionsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBEngineVersionsResult>
-    <Marker>bmVwdHVuZS8xLjQuMS4w</Marker>
+    <Marker>bmVwdHVuZS8xLjMuMi4x</Marker>
     <DBEngineVersions>
       <DBEngineVersion xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
         <Engine>aurora-mysql</Engine>
@@ -3205,7 +3205,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
             <IsMajorVersionUpgrade>false</IsMajorVersionUpgrade>
             <SupportedEngineModes>
               <member>provisioned</member>
-… (15402 more lines)
+… (17035 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -3220,9 +3220,9 @@ Displays backups for both current and deleted instances.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 60
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBInstanceAutomatedBackups
 &Version=2014-10-31
@@ -3232,14 +3232,14 @@ Action=DescribeDBInstanceAutomatedBackups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 376
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBInstanceAutomatedBackupsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBInstanceAutomatedBackupsResult>
     <DBInstanceAutomatedBackups></DBInstanceAutomatedBackups>
   </DescribeDBInstanceAutomatedBackupsResult>
   <ResponseMetadata>
-    <RequestId>c2c30858-0795-47ab-a3fc-8a5b174e3da4</RequestId>
+    <RequestId>cd296aa6-d724-476d-8fc8-076c4f606a26</RequestId>
   </ResponseMetadata>
 </DescribeDBInstanceAutomatedBackupsResponse>
 ```
@@ -3254,9 +3254,9 @@ Describes provisioned RDS instances.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBInstances
 &Version=2014-10-31
@@ -3266,14 +3266,14 @@ Action=DescribeDBInstances
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 286
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBInstancesResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBInstancesResult>
     <DBInstances></DBInstances>
   </DescribeDBInstancesResult>
   <ResponseMetadata>
-    <RequestId>7b53091c-5996-45e3-b1c0-4cac5c89a74d</RequestId>
+    <RequestId>0fbadb0d-4d5e-4b43-8dda-784fcbb79c17</RequestId>
   </ResponseMetadata>
 </DescribeDBInstancesResponse>
 ```
@@ -3288,9 +3288,9 @@ Returns a list of DB log files for the DB instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBLogFiles
 &Version=2014-10-31
@@ -3300,9 +3300,9 @@ Action=DescribeDBLogFiles
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: d1e89f87-caea-4120-ae37-fbf863393d5b
+x-amzn-requestid: 71375eba-cf85-4ac3-a76d-bfe4ff2129bc
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -3310,7 +3310,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance not found: example</Message>
   </Error>
-  <RequestId>d1e89f87-caea-4120-ae37-fbf863393d5b</RequestId>
+  <RequestId>71375eba-cf85-4ac3-a76d-bfe4ff2129bc</RequestId>
 </ErrorResponse>
 ```
 
@@ -3324,9 +3324,9 @@ Describes the properties of specific major versions of DB engines.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 55
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBMajorEngineVersions
 &Version=2014-10-31
@@ -3335,8 +3335,8 @@ Action=DescribeDBMajorEngineVersions
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 20431
-date: Wed, 16 Dec 2026 09:58:19 GMT
+content-length: 21164
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBMajorEngineVersionsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBMajorEngineVersionsResult>
@@ -3358,7 +3358,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
         </SupportedEngineLifecycles>
       </DBMajorEngineVersion>
       <DBMajorEngineVersion>
-… (481 more lines)
+… (497 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -3371,9 +3371,9 @@ Returns a list of DBParameterGroup descriptions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBParameterGroups
 &Version=2014-10-31
@@ -3382,8 +3382,8 @@ Action=DescribeDBParameterGroups
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 23795
-date: Wed, 16 Dec 2026 09:58:19 GMT
+content-length: 24138
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBParameterGroupsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBParameterGroupsResult>
@@ -3401,11 +3401,11 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
         <DBParameterGroupArn>arn:aws:rds:us-east-1:000000000000:pg:default.aurora-mysql8.0</DBParameterGroupArn>
       </DBParameterGroup>
       <DBParameterGroup>
-        <DBParameterGroupName>default.aurora-postgresql11</DBParameterGroupName>
-        <DBParameterGroupFamily>aurora-postgresql11</DBParameterGroupFamily>
-        <Description>Default parameter group for aurora-postgresql11</Description>
-        <DBParameterGroupArn>arn:aws:rds:us-east-1:000000000000:pg:default.aurora-postgresql11</DBParameterGroupArn>
-… (397 more lines)
+        <DBParameterGroupName>default.aurora-mysql8.4</DBParameterGroupName>
+        <DBParameterGroupFamily>aurora-mysql8.4</DBParameterGroupFamily>
+        <Description>Default parameter group for aurora-mysql8.4</Description>
+        <DBParameterGroupArn>arn:aws:rds:us-east-1:000000000000:pg:default.aurora-mysql8.4</DBParameterGroupArn>
+… (403 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -3418,9 +3418,9 @@ Returns the detailed parameter list for a particular DB parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBParameters
 &Version=2014-10-31
@@ -3430,9 +3430,9 @@ Action=DescribeDBParameters
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 3ef8b4a6-542b-4c13-a779-19654e6bc042
+x-amzn-requestid: c34e6fe5-71af-419e-8763-be3466dbbe09
 content-length: 264
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -3440,7 +3440,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBParameterGroupNotFound</Code>
     <Message>DBParameterGroup not found: example</Message>
   </Error>
-  <RequestId>3ef8b4a6-542b-4c13-a779-19654e6bc042</RequestId>
+  <RequestId>c34e6fe5-71af-419e-8763-be3466dbbe09</RequestId>
 </ErrorResponse>
 ```
 
@@ -3454,9 +3454,9 @@ Returns information about DB proxies.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBProxies
 &Version=2014-10-31
@@ -3466,14 +3466,14 @@ Action=DescribeDBProxies
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 274
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBProxiesResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBProxiesResult>
     <DBProxies></DBProxies>
   </DescribeDBProxiesResult>
   <ResponseMetadata>
-    <RequestId>4ef1a862-ca48-470e-a8dc-5e8be9ffa23a</RequestId>
+    <RequestId>14f5c632-31f9-417c-87ab-0a2859b857ee</RequestId>
   </ResponseMetadata>
 </DescribeDBProxiesResponse>
 ```
@@ -3490,9 +3490,9 @@ Returns information about DB proxy endpoints.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBProxyEndpoints
 &Version=2014-10-31
@@ -3502,14 +3502,14 @@ Action=DescribeDBProxyEndpoints
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 316
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBProxyEndpointsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBProxyEndpointsResult>
     <DBProxyEndpoints></DBProxyEndpoints>
   </DescribeDBProxyEndpointsResult>
   <ResponseMetadata>
-    <RequestId>9732a9c3-7573-434d-9110-03050ac12512</RequestId>
+    <RequestId>43533fc7-2a36-4d94-9242-488e88df6852</RequestId>
   </ResponseMetadata>
 </DescribeDBProxyEndpointsResponse>
 ```
@@ -3524,9 +3524,9 @@ Returns information about DB proxy target groups, represented by DBProxyTargetGr
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBProxyTargetGroups
 &Version=2014-10-31
@@ -3536,9 +3536,9 @@ Action=DescribeDBProxyTargetGroups
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: ac66744a-3470-4d31-9984-33d56b5ed06a
+x-amzn-requestid: 83b44d41-1588-4128-ad99-c1f495230f0d
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -3546,7 +3546,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBProxyNotFoundFault</Code>
     <Message>DBProxy &apos;example&apos; not found.</Message>
   </Error>
-  <RequestId>ac66744a-3470-4d31-9984-33d56b5ed06a</RequestId>
+  <RequestId>83b44d41-1588-4128-ad99-c1f495230f0d</RequestId>
 </ErrorResponse>
 ```
 
@@ -3560,9 +3560,9 @@ Returns information about DBProxyTarget objects.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBProxyTargets
 &Version=2014-10-31
@@ -3572,9 +3572,9 @@ Action=DescribeDBProxyTargets
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: ac31a20d-f699-47c9-8768-a19408174821
+x-amzn-requestid: 764ec228-c51b-4b53-9558-7b90c385f349
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -3582,7 +3582,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBProxyNotFoundFault</Code>
     <Message>DBProxy &apos;example&apos; not found.</Message>
   </Error>
-  <RequestId>ac31a20d-f699-47c9-8768-a19408174821</RequestId>
+  <RequestId>764ec228-c51b-4b53-9558-7b90c385f349</RequestId>
 </ErrorResponse>
 ```
 
@@ -3596,9 +3596,9 @@ Describes the recommendations to resolve the issues for your DB instances, DB cl
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBRecommendations
 &Version=2014-10-31
@@ -3608,14 +3608,14 @@ Action=DescribeDBRecommendations
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 322
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBRecommendationsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBRecommendationsResult>
     <DBRecommendations></DBRecommendations>
   </DescribeDBRecommendationsResult>
   <ResponseMetadata>
-    <RequestId>6eced6e8-f656-4096-ab09-6fdcc0ca70f4</RequestId>
+    <RequestId>5e15464b-8504-41e5-8d16-5a1d10adc518</RequestId>
   </ResponseMetadata>
 </DescribeDBRecommendationsResponse>
 ```
@@ -3630,9 +3630,9 @@ Returns a list of DBSecurityGroup descriptions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBSecurityGroups
 &Version=2014-10-31
@@ -3642,14 +3642,14 @@ Action=DescribeDBSecurityGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 316
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBSecurityGroupsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBSecurityGroupsResult>
     <DBSecurityGroups></DBSecurityGroups>
   </DescribeDBSecurityGroupsResult>
   <ResponseMetadata>
-    <RequestId>e345895e-8ea4-48ac-9440-15b415078f2e</RequestId>
+    <RequestId>bfbf5bbe-f882-4cb0-94f8-2ad3b2a44bb7</RequestId>
   </ResponseMetadata>
 </DescribeDBSecurityGroupsResponse>
 ```
@@ -3664,9 +3664,9 @@ Describes existing Aurora Limitless Database DB shard groups.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBShardGroups
 &Version=2014-10-31
@@ -3676,14 +3676,14 @@ Action=DescribeDBShardGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 298
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBShardGroupsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBShardGroupsResult>
     <DBShardGroups></DBShardGroups>
   </DescribeDBShardGroupsResult>
   <ResponseMetadata>
-    <RequestId>3b25160e-3863-4796-a672-833a048d852d</RequestId>
+    <RequestId>ca21d861-ba50-42ca-9eba-c5740f54c47f</RequestId>
   </ResponseMetadata>
 </DescribeDBShardGroupsResponse>
 ```
@@ -3700,9 +3700,9 @@ Returns a list of DB snapshot attribute names and values for a manual DB snapsho
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBSnapshotAttributes
 &Version=2014-10-31
@@ -3712,9 +3712,9 @@ Action=DescribeDBSnapshotAttributes
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 4ab4d150-a1fc-46c7-8369-dc955bf59d78
+x-amzn-requestid: 9214cf3d-c04c-46aa-949b-c5f888b06797
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -3722,7 +3722,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBSnapshotNotFound</Code>
     <Message>DBSnapshot not found: example</Message>
   </Error>
-  <RequestId>4ab4d150-a1fc-46c7-8369-dc955bf59d78</RequestId>
+  <RequestId>9214cf3d-c04c-46aa-949b-c5f888b06797</RequestId>
 </ErrorResponse>
 ```
 
@@ -3736,9 +3736,9 @@ Describes the tenant databases that exist in a DB snapshot.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBSnapshotTenantDatabases
 &Version=2014-10-31
@@ -3748,14 +3748,14 @@ Action=DescribeDBSnapshotTenantDatabases
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 370
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBSnapshotTenantDatabasesResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBSnapshotTenantDatabasesResult>
     <DBSnapshotTenantDatabases></DBSnapshotTenantDatabases>
   </DescribeDBSnapshotTenantDatabasesResult>
   <ResponseMetadata>
-    <RequestId>43a97c6a-0bea-4ebe-8527-553ba9995f96</RequestId>
+    <RequestId>76309e1d-8da9-4284-816e-f0bde8681d66</RequestId>
   </ResponseMetadata>
 </DescribeDBSnapshotTenantDatabasesResponse>
 ```
@@ -3770,9 +3770,9 @@ Returns information about DB snapshots.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBSnapshots
 &Version=2014-10-31
@@ -3782,14 +3782,14 @@ Action=DescribeDBSnapshots
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 286
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBSnapshotsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBSnapshotsResult>
     <DBSnapshots></DBSnapshots>
   </DescribeDBSnapshotsResult>
   <ResponseMetadata>
-    <RequestId>62bfc65d-9902-46cb-a4b8-98e0bc4dcec5</RequestId>
+    <RequestId>b64f08df-d33d-4898-9846-10c09d0eb740</RequestId>
   </ResponseMetadata>
 </DescribeDBSnapshotsResponse>
 ```
@@ -3804,9 +3804,9 @@ Returns a list of DBSubnetGroup descriptions.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeDBSubnetGroups
 &Version=2014-10-31
@@ -3816,7 +3816,7 @@ Action=DescribeDBSubnetGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 2042
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeDBSubnetGroupsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeDBSubnetGroupsResult>
@@ -3824,11 +3824,11 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
       <DBSubnetGroup xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
         <DBSubnetGroupName>default</DBSubnetGroupName>
         <DBSubnetGroupDescription>default</DBSubnetGroupDescription>
-        <VpcId>vpc-00000000000000001</VpcId>
+        <VpcId>vpc-0000002cf1a8dcdaf</VpcId>
         <SubnetGroupStatus>Complete</SubnetGroupStatus>
         <Subnets>
           <Subnet>
-            <SubnetIdentifier>subnet-00000000000000007</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1aed32e1</SubnetIdentifier>
             <SubnetAvailabilityZone>
               <Name>us-east-1a</Name>
             </SubnetAvailabilityZone>
@@ -3836,7 +3836,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
             <SubnetStatus>Active</SubnetStatus>
           </Subnet>
           <Subnet>
-            <SubnetIdentifier>subnet-00000000000000009</SubnetIdentifier>
+            <SubnetIdentifier>subnet-0000002cf1b098ac3</SubnetIdentifier>
             <SubnetAvailabilityZone>
 … (49 more lines)
 ```
@@ -3851,9 +3851,9 @@ Returns the default engine and system parameter information for the cluster data
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEngineDefaultClusterParameters
 &Version=2014-10-31
@@ -3863,9 +3863,9 @@ Action=DescribeEngineDefaultClusterParameters
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 795b3770-71b4-405e-8789-4792f4609b79
+x-amzn-requestid: e4623cf8-dff2-4a42-bd64-7a56caeaa846
 content-length: 292
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -3873,7 +3873,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>ParameterGroupFamily example is not a valid parameter group family</Message>
   </Error>
-  <RequestId>795b3770-71b4-405e-8789-4792f4609b79</RequestId>
+  <RequestId>e4623cf8-dff2-4a42-bd64-7a56caeaa846</RequestId>
 </ErrorResponse>
 ```
 
@@ -3887,9 +3887,9 @@ Returns the default engine and system parameter information for the specified da
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEngineDefaultParameters
 &Version=2014-10-31
@@ -3899,9 +3899,9 @@ Action=DescribeEngineDefaultParameters
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 12bcd9dc-3348-4e8c-be2c-776cb104cc6b
+x-amzn-requestid: 0a2bd155-06dd-4fd7-a492-4154f877b75d
 content-length: 292
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -3909,7 +3909,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>ParameterGroupFamily example is not a valid parameter group family</Message>
   </Error>
-  <RequestId>12bcd9dc-3348-4e8c-be2c-776cb104cc6b</RequestId>
+  <RequestId>0a2bd155-06dd-4fd7-a492-4154f877b75d</RequestId>
 </ErrorResponse>
 ```
 
@@ -3923,9 +3923,9 @@ Displays a list of categories for all event source types, or, if specified, for 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEventCategories
 &Version=2014-10-31
@@ -3934,8 +3934,8 @@ Action=DescribeEventCategories
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 3874
-date: Wed, 16 Dec 2026 09:58:19 GMT
+content-length: 4590
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeEventCategoriesResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeEventCategoriesResult>
@@ -3957,7 +3957,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
       </EventCategoriesMap>
       <EventCategoriesMap>
         <SourceType>db-instance</SourceType>
-… (98 more lines)
+… (122 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -3970,9 +3970,9 @@ Lists all the subscription descriptions for a customer account.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 52
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEventSubscriptions
 &Version=2014-10-31
@@ -3982,14 +3982,14 @@ Action=DescribeEventSubscriptions
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 336
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeEventSubscriptionsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeEventSubscriptionsResult>
     <EventSubscriptionsList></EventSubscriptionsList>
   </DescribeEventSubscriptionsResult>
   <ResponseMetadata>
-    <RequestId>dd2d862d-6853-4ae6-bbfa-c18ff5118deb</RequestId>
+    <RequestId>6fc73b7e-cbd1-48fb-a3f8-bb4e48727fb7</RequestId>
   </ResponseMetadata>
 </DescribeEventSubscriptionsResponse>
 ```
@@ -4004,9 +4004,9 @@ Returns events related to DB instances, DB clusters, DB parameter groups, DB sec
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeEvents
 &Version=2014-10-31
@@ -4015,8 +4015,8 @@ Action=DescribeEvents
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 5880
-date: Wed, 16 Dec 2026 09:58:19 GMT
+content-length: 5929
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeEventsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeEventsResult>
@@ -4024,11 +4024,11 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
       <Event xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
         <SourceIdentifier>docs-demo</SourceIdentifier>
         <SourceType>db-cluster</SourceType>
-        <Message>DB cluster created</Message>
+        <Message>DB cluster created as a new cluster</Message>
         <EventCategories>
           <EventCategory>creation</EventCategory>
         </EventCategories>
-        <Date>2026-12-16T09:56:52.443Z</Date>
+        <Date>2026-12-31T20:14:06.671Z</Date>
         <SourceArn>arn:aws:rds:us-east-1:000000000000:cluster:docs-demo</SourceArn>
       </Event>
       <Event>
@@ -4051,9 +4051,9 @@ Returns information about a snapshot or cluster export to Amazon S3.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeExportTasks
 &Version=2014-10-31
@@ -4063,14 +4063,14 @@ Action=DescribeExportTasks
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 286
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeExportTasksResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeExportTasksResult>
     <ExportTasks></ExportTasks>
   </DescribeExportTasksResult>
   <ResponseMetadata>
-    <RequestId>0974a26d-e67a-446f-a9fd-a3d16f78950e</RequestId>
+    <RequestId>545e16a6-f685-495f-96ed-237b01d7123e</RequestId>
   </ResponseMetadata>
 </DescribeExportTasksResponse>
 ```
@@ -4085,9 +4085,9 @@ Returns information about Aurora global database clusters.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeGlobalClusters
 &Version=2014-10-31
@@ -4097,14 +4097,14 @@ Action=DescribeGlobalClusters
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 304
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeGlobalClustersResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeGlobalClustersResult>
     <GlobalClusters></GlobalClusters>
   </DescribeGlobalClustersResult>
   <ResponseMetadata>
-    <RequestId>5dcf37da-4776-4f1b-99f5-13bc5fe8f97b</RequestId>
+    <RequestId>972070e5-5278-46ac-b4e5-7b80dd9ddce0</RequestId>
   </ResponseMetadata>
 </DescribeGlobalClustersResponse>
 ```
@@ -4119,9 +4119,9 @@ Describe one or more zero-ETL integrations with Amazon Redshift.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeIntegrations
 &Version=2014-10-31
@@ -4131,14 +4131,14 @@ Action=DescribeIntegrations
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 292
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeIntegrationsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeIntegrationsResult>
     <Integrations></Integrations>
   </DescribeIntegrationsResult>
   <ResponseMetadata>
-    <RequestId>8a9b3224-7eab-4aa5-8bbc-ac583e3f4604</RequestId>
+    <RequestId>7ea01c04-6cea-494b-b96f-805abea73f84</RequestId>
   </ResponseMetadata>
 </DescribeIntegrationsResponse>
 ```
@@ -4155,9 +4155,9 @@ Describes all available options for the specified engine.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeOptionGroupOptions
 &Version=2014-10-31
@@ -4167,9 +4167,9 @@ Action=DescribeOptionGroupOptions
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 5fd1a61a-573a-4daf-a8ef-e7027dced00e
+x-amzn-requestid: 68ef3e01-2c3f-4939-a6fe-844b1751484f
 content-length: 243
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4177,7 +4177,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid DB engine</Message>
   </Error>
-  <RequestId>5fd1a61a-573a-4daf-a8ef-e7027dced00e</RequestId>
+  <RequestId>68ef3e01-2c3f-4939-a6fe-844b1751484f</RequestId>
 </ErrorResponse>
 ```
 
@@ -4191,9 +4191,9 @@ Describes the available option groups.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeOptionGroups
 &Version=2014-10-31
@@ -4203,7 +4203,7 @@ Action=DescribeOptionGroups
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 17285
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeOptionGroupsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeOptionGroupsResult>
@@ -4238,9 +4238,9 @@ Describes the orderable DB instance options for a specified DB engine.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeOrderableDBInstanceOptions
 &Version=2014-10-31
@@ -4250,9 +4250,9 @@ Action=DescribeOrderableDBInstanceOptions
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 50ed0654-1266-4ea3-a842-e658eb5957a7
+x-amzn-requestid: 68aa9fa0-e2f1-4acf-bedd-5c4f86eaf65f
 content-length: 243
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4260,7 +4260,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid DB engine</Message>
   </Error>
-  <RequestId>50ed0654-1266-4ea3-a842-e658eb5957a7</RequestId>
+  <RequestId>68aa9fa0-e2f1-4acf-bedd-5c4f86eaf65f</RequestId>
 </ErrorResponse>
 ```
 
@@ -4274,9 +4274,9 @@ Returns a list of resources (for example, DB instances) that have at least one p
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribePendingMaintenanceActions
 &Version=2014-10-31
@@ -4286,14 +4286,14 @@ Action=DescribePendingMaintenanceActions
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 370
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribePendingMaintenanceActionsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribePendingMaintenanceActionsResult>
     <PendingMaintenanceActions></PendingMaintenanceActions>
   </DescribePendingMaintenanceActionsResult>
   <ResponseMetadata>
-    <RequestId>2696762e-580f-4a4e-9246-e75733e930b8</RequestId>
+    <RequestId>8f247df7-87ef-46a7-bd48-747045b9e840</RequestId>
   </ResponseMetadata>
 </DescribePendingMaintenanceActionsResponse>
 ```
@@ -4310,9 +4310,9 @@ Returns information about reserved DB instances for this account, or about a spe
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeReservedDBInstances
 &Version=2014-10-31
@@ -4322,14 +4322,14 @@ Action=DescribeReservedDBInstances
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 334
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeReservedDBInstancesResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeReservedDBInstancesResult>
     <ReservedDBInstances></ReservedDBInstances>
   </DescribeReservedDBInstancesResult>
   <ResponseMetadata>
-    <RequestId>b64eae62-13bc-4d2b-bf53-142e4785f987</RequestId>
+    <RequestId>2f01f225-291c-4968-a44c-85169b17afae</RequestId>
   </ResponseMetadata>
 </DescribeReservedDBInstancesResponse>
 ```
@@ -4346,9 +4346,9 @@ Lists available reserved DB instance offerings.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeReservedDBInstancesOfferings
 &Version=2014-10-31
@@ -4357,8 +4357,8 @@ Action=DescribeReservedDBInstancesOfferings
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 63785
-date: Wed, 16 Dec 2026 09:58:19 GMT
+content-length: 63594
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeReservedDBInstancesOfferingsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeReservedDBInstancesOfferingsResult>
@@ -4368,7 +4368,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
         <ReservedDBInstancesOfferingId>86a3283a-582d-c7c9-2a04-f73184adbf6e</ReservedDBInstancesOfferingId>
         <DBInstanceClass>db.t3.micro</DBInstanceClass>
         <Duration>31536000</Duration>
-        <FixedPrice>60.04</FixedPrice>
+        <FixedPrice>50.0</FixedPrice>
         <UsagePrice>0.0</UsagePrice>
         <CurrencyCode>USD</CurrencyCode>
         <ProductDescription>aurora-mysql</ProductDescription>
@@ -4376,7 +4376,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
         <MultiAZ>false</MultiAZ>
         <RecurringCharges>
           <RecurringCharge>
-            <RecurringChargeAmount>0.00685</RecurringChargeAmount>
+            <RecurringChargeAmount>0.006</RecurringChargeAmount>
             <RecurringChargeFrequency>Hourly</RecurringChargeFrequency>
           </RecurringCharge>
         </RecurringCharges>
@@ -4395,9 +4395,9 @@ Describes the properties of specific platform versions for Aurora Serverless v2.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 62
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeServerlessV2PlatformVersions
 &Version=2014-10-31
@@ -4406,30 +4406,30 @@ Action=DescribeServerlessV2PlatformVersions
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 2844
-date: Wed, 16 Dec 2026 09:58:19 GMT
+content-length: 5612
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeServerlessV2PlatformVersionsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeServerlessV2PlatformVersionsResult>
     <ServerlessV2PlatformVersions>
       <member xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
-        <ServerlessV2PlatformVersion>2</ServerlessV2PlatformVersion>
-        <ServerlessV2PlatformVersionDescription>Aurora Serverless v2 platform version 2</ServerlessV2PlatformVersionDescription>
-        <Engine>aurora-mysql</Engine>
+        <ServerlessV2PlatformVersion>4</ServerlessV2PlatformVersion>
+        <ServerlessV2PlatformVersionDescription>Version 4 offering scaling up to 384 ACUs, and performance improvement up to 30% compared to version 3</ServerlessV2PlatformVersionDescription>
+        <Engine>aurora-postgresql</Engine>
         <ServerlessV2FeaturesSupport>
-          <MinCapacity>0.5</MinCapacity>
-          <MaxCapacity>256.0</MaxCapacity>
+          <MinCapacity>0.0</MinCapacity>
+          <MaxCapacity>384.0</MaxCapacity>
         </ServerlessV2FeaturesSupport>
         <Status>enabled</Status>
-        <IsDefault>false</IsDefault>
+        <IsDefault>true</IsDefault>
       </member>
       <member>
         <ServerlessV2PlatformVersion>3</ServerlessV2PlatformVersion>
-        <ServerlessV2PlatformVersionDescription>Aurora Serverless v2 platform version 3</ServerlessV2PlatformVersionDescription>
-        <Engine>aurora-mysql</Engine>
+        <ServerlessV2PlatformVersionDescription>Version 3 offering scaling up to 256 ACUs, and performance improvement up to 30% compared to version 2</ServerlessV2PlatformVersionDescription>
+        <Engine>aurora-postgresql</Engine>
         <ServerlessV2FeaturesSupport>
           <MinCapacity>0.0</MinCapacity>
-… (55 more lines)
+… (121 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -4444,9 +4444,9 @@ Returns a list of the source Amazon Web Services Regions where the current Amazo
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeSourceRegions
 &Version=2014-10-31
@@ -4455,8 +4455,8 @@ Action=DescribeSourceRegions
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 8806
-date: Wed, 16 Dec 2026 09:58:19 GMT
+content-length: 9051
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeSourceRegionsResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeSourceRegionsResult>
@@ -4478,7 +4478,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
         <Endpoint>https://rds.ap-east-2.amazonaws.com</Endpoint>
         <Status>available</Status>
         <SupportsDBInstanceAutomatedBackupsReplication>false</SupportsDBInstanceAutomatedBackupsReplication>
-… (193 more lines)
+… (199 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -4491,9 +4491,9 @@ Describes the tenant databases in a DB instance that uses the multi-tenant confi
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeTenantDatabases
 &Version=2014-10-31
@@ -4503,14 +4503,14 @@ Action=DescribeTenantDatabases
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 310
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <DescribeTenantDatabasesResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <DescribeTenantDatabasesResult>
     <TenantDatabases></TenantDatabases>
   </DescribeTenantDatabasesResult>
   <ResponseMetadata>
-    <RequestId>9c234278-14f5-47e8-9a20-639591872bd0</RequestId>
+    <RequestId>500c4f9c-07e4-4aa7-bd64-a78efa471bd7</RequestId>
   </ResponseMetadata>
 </DescribeTenantDatabasesResponse>
 ```
@@ -4525,9 +4525,9 @@ You can call DescribeValidDBInstanceModifications to learn what modifications yo
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeValidDBInstanceModifications
 &Version=2014-10-31
@@ -4537,9 +4537,9 @@ Action=DescribeValidDBInstanceModifications
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 692646e2-0255-4c23-8460-814486e049f3
+x-amzn-requestid: 5ca2af3d-3f56-4b63-8030-638f80a75799
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4547,7 +4547,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance not found: example</Message>
   </Error>
-  <RequestId>692646e2-0255-4c23-8460-814486e049f3</RequestId>
+  <RequestId>5ca2af3d-3f56-4b63-8030-638f80a75799</RequestId>
 </ErrorResponse>
 ```
 
@@ -4561,9 +4561,9 @@ Disables the HTTP endpoint for the specified DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 120
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DisableHttpEndpoint
 &Version=2014-10-31
@@ -4573,9 +4573,9 @@ Action=DisableHttpEndpoint
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 7241be03-8373-4535-9680-6532316f39ea
+x-amzn-requestid: 3658147f-c71e-4bad-9c1e-62cac0346f93
 content-length: 299
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4583,7 +4583,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid resource name: arn:aws:rds:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>7241be03-8373-4535-9680-6532316f39ea</RequestId>
+  <RequestId>3658147f-c71e-4bad-9c1e-62cac0346f93</RequestId>
 </ErrorResponse>
 ```
 
@@ -4597,9 +4597,9 @@ Downloads all or a portion of the specified log file, up to 1 MB in size.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DownloadDBLogFilePortion
 &Version=2014-10-31
@@ -4610,9 +4610,9 @@ Action=DownloadDBLogFilePortion
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 2556e94d-b9a9-4898-954e-ae2a9db163ce
+x-amzn-requestid: 8d5735cc-4edc-4193-8fda-a07c3a553b60
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4620,7 +4620,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance not found: example</Message>
   </Error>
-  <RequestId>2556e94d-b9a9-4898-954e-ae2a9db163ce</RequestId>
+  <RequestId>8d5735cc-4edc-4193-8fda-a07c3a553b60</RequestId>
 </ErrorResponse>
 ```
 
@@ -4634,9 +4634,9 @@ Enables the HTTP endpoint for the DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=EnableHttpEndpoint
 &Version=2014-10-31
@@ -4646,9 +4646,9 @@ Action=EnableHttpEndpoint
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6bde3aaf-635c-4298-a84a-f593c5710d61
+x-amzn-requestid: 8a928812-a667-4de6-bd5a-fb73a83d8eca
 content-length: 299
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4656,7 +4656,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid resource name: arn:aws:rds:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>6bde3aaf-635c-4298-a84a-f593c5710d61</RequestId>
+  <RequestId>8a928812-a667-4de6-bd5a-fb73a83d8eca</RequestId>
 </ErrorResponse>
 ```
 
@@ -4670,9 +4670,9 @@ Forces a failover for a DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=FailoverDBCluster
 &Version=2014-10-31
@@ -4682,9 +4682,9 @@ Action=FailoverDBCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 020b98f5-2b56-4200-ad0a-06f6d949a01e
+x-amzn-requestid: f07afb49-6811-4ff7-8c19-14042e4ad499
 content-length: 295
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4692,7 +4692,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>The source cluster could not be found or cannot be accessed: example</Message>
   </Error>
-  <RequestId>020b98f5-2b56-4200-ad0a-06f6d949a01e</RequestId>
+  <RequestId>f07afb49-6811-4ff7-8c19-14042e4ad499</RequestId>
 </ErrorResponse>
 ```
 
@@ -4706,9 +4706,9 @@ Promotes the specified secondary DB cluster to be the primary DB cluster in the 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 113
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=FailoverGlobalCluster
 &Version=2014-10-31
@@ -4719,9 +4719,9 @@ Action=FailoverGlobalCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: d0117625-bc23-4550-ac76-d839b4c8b3b5
+x-amzn-requestid: b4772186-4784-497d-9745-6e0a6a9a06b4
 content-length: 275
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4729,7 +4729,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>GlobalClusterNotFoundFault</Code>
     <Message>Global cluster &apos;example&apos; not found</Message>
   </Error>
-  <RequestId>d0117625-bc23-4550-ac76-d839b4c8b3b5</RequestId>
+  <RequestId>b4772186-4784-497d-9745-6e0a6a9a06b4</RequestId>
 </ErrorResponse>
 ```
 
@@ -4743,9 +4743,9 @@ Lists all tags on an Amazon RDS resource.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ListTagsForResource
 &Version=2014-10-31
@@ -4755,9 +4755,9 @@ Action=ListTagsForResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 6108c4bb-f92a-4044-aeeb-54570cec737a
+x-amzn-requestid: 8a2792a2-e735-4bb3-9b35-96c86168b9e1
 content-length: 256
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4765,7 +4765,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid resource name: example</Message>
   </Error>
-  <RequestId>6108c4bb-f92a-4044-aeeb-54570cec737a</RequestId>
+  <RequestId>8a2792a2-e735-4bb3-9b35-96c86168b9e1</RequestId>
 </ErrorResponse>
 ```
 
@@ -4781,9 +4781,9 @@ Changes the audit policy state of a database activity stream to either locked (d
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyActivityStream
 &Version=2014-10-31
@@ -4792,9 +4792,9 @@ Action=ModifyActivityStream
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a566d02a-99f4-4e64-a508-36004d21c33c
+x-amzn-requestid: 3ab3c473-b478-47cb-9900-384b1433bbde
 content-length: 291
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4802,7 +4802,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>The parameter ResourceArn must be provided and must not be blank.</Message>
   </Error>
-  <RequestId>a566d02a-99f4-4e64-a508-36004d21c33c</RequestId>
+  <RequestId>3ab3c473-b478-47cb-9900-384b1433bbde</RequestId>
 </ErrorResponse>
 ```
 
@@ -4816,9 +4816,9 @@ Override the system-default Secure Sockets Layer/Transport Layer Security (SSL/T
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 44
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyCertificates
 &Version=2014-10-31
@@ -4827,9 +4827,9 @@ Action=ModifyCertificates
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: fa4a5ba8-d2c5-41f3-8eff-1b530fef99a1
+x-amzn-requestid: 696fb5bd-3b4b-40b8-b9e3-2f01753db02f
 content-length: 388
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4837,7 +4837,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>Specify either CertificateIdentifier, to override the default certificate for new DB instances, or RemoveCustomerOverride, to remove an override that is set</Message>
   </Error>
-  <RequestId>fa4a5ba8-d2c5-41f3-8eff-1b530fef99a1</RequestId>
+  <RequestId>696fb5bd-3b4b-40b8-b9e3-2f01753db02f</RequestId>
 </ErrorResponse>
 ```
 
@@ -4853,9 +4853,9 @@ Set the capacity of an Aurora Serverless v1 DB cluster to a specific value.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyCurrentDBClusterCapacity
 &Version=2014-10-31
@@ -4865,9 +4865,9 @@ Action=ModifyCurrentDBClusterCapacity
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 01c21450-d159-429e-b055-4629e8eedbda
+x-amzn-requestid: b73cf036-934b-4284-865e-4d66982e15f6
 content-length: 255
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4875,7 +4875,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>DBCluster example not found.</Message>
   </Error>
-  <RequestId>01c21450-d159-429e-b055-4629e8eedbda</RequestId>
+  <RequestId>b73cf036-934b-4284-865e-4d66982e15f6</RequestId>
 </ErrorResponse>
 ```
 
@@ -4889,9 +4889,9 @@ Modifies the status of a custom engine version (CEV).
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyCustomDBEngineVersion
 &Version=2014-10-31
@@ -4902,9 +4902,9 @@ Action=ModifyCustomDBEngineVersion
 ```http
 HTTP/1.1 403 Forbidden
 content-type: text/xml
-x-amzn-requestid: 60c39969-d262-4e6c-ac24-6d814e8cf627
+x-amzn-requestid: 5c0d83bd-49ec-4599-8eeb-a9dc32a2a1ac
 content-length: 318
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4912,7 +4912,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>AccessDenied</Code>
     <Message>The custom engine version you requested may not exist or you don&apos;t have the required permission.</Message>
   </Error>
-  <RequestId>60c39969-d262-4e6c-ac24-6d814e8cf627</RequestId>
+  <RequestId>5c0d83bd-49ec-4599-8eeb-a9dc32a2a1ac</RequestId>
 </ErrorResponse>
 ```
 
@@ -4928,9 +4928,9 @@ Modifies a DB capacity reservation.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBCapacityReservation
 &Version=2014-10-31
@@ -4940,9 +4940,9 @@ Action=ModifyDBCapacityReservation
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 705f914b-3e8f-41d9-9f05-ece4273d7f72
+x-amzn-requestid: 9e3a6e2c-5d79-451b-9ac6-f19b105c2b16
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4950,7 +4950,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>No modifications were requested</Message>
   </Error>
-  <RequestId>705f914b-3e8f-41d9-9f05-ece4273d7f72</RequestId>
+  <RequestId>9e3a6e2c-5d79-451b-9ac6-f19b105c2b16</RequestId>
 </ErrorResponse>
 ```
 
@@ -4964,9 +4964,9 @@ Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBCluster
 &Version=2014-10-31
@@ -4976,9 +4976,9 @@ Action=ModifyDBCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 7a742640-ca27-4865-b568-91f3286bb4d4
+x-amzn-requestid: 2d1d83c0-5bdd-4477-bd6e-a16ed67d36ec
 content-length: 246
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -4986,7 +4986,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>DBCluster not found</Message>
   </Error>
-  <RequestId>7a742640-ca27-4865-b568-91f3286bb4d4</RequestId>
+  <RequestId>2d1d83c0-5bdd-4477-bd6e-a16ed67d36ec</RequestId>
 </ErrorResponse>
 ```
 
@@ -5002,9 +5002,9 @@ Modifies the properties of an endpoint in an Amazon Aurora DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 85
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBClusterEndpoint
 &Version=2014-10-31
@@ -5014,9 +5014,9 @@ Action=ModifyDBClusterEndpoint
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 588e1a74-7834-441b-b0e4-1c2ea3df68ca
+x-amzn-requestid: e4246800-f335-4c36-91e0-85924aa88834
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5024,7 +5024,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>No modifications were requested</Message>
   </Error>
-  <RequestId>588e1a74-7834-441b-b0e4-1c2ea3df68ca</RequestId>
+  <RequestId>e4246800-f335-4c36-91e0-85924aa88834</RequestId>
 </ErrorResponse>
 ```
 
@@ -5038,9 +5038,9 @@ Modifies the parameters of a DB cluster parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBClusterParameterGroup
 &Version=2014-10-31
@@ -5050,9 +5050,9 @@ Action=ModifyDBClusterParameterGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: f60c3048-1c5f-4e15-a682-a2fdcb1b6f0b
+x-amzn-requestid: 8af23482-f068-48f5-822c-13a342f5c339
 content-length: 258
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -5061,7 +5061,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Please specify a value for parameter &apos;parameters&apos;.</Message>
   </Error>
-  <RequestId>f60c3048-1c5f-4e15-a682-a2fdcb1b6f0b</RequestId>
+  <RequestId>8af23482-f068-48f5-822c-13a342f5c339</RequestId>
 </ErrorResponse>
 ```
 
@@ -5075,9 +5075,9 @@ Adds an attribute and values to, or removes an attribute and values from, a manu
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 116
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBClusterSnapshotAttribute
 &Version=2014-10-31
@@ -5088,9 +5088,9 @@ Action=ModifyDBClusterSnapshotAttribute
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 88dad686-9ceb-4b6b-9bf6-7bd8a50cf294
+x-amzn-requestid: f68297b9-dd39-4d6d-9230-60a5875d119c
 content-length: 320
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5098,7 +5098,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>ValidationException</Code>
     <Message>invalid value &apos;example&apos; for AttributeName: the only valid value is &apos;restore&apos;</Message>
   </Error>
-  <RequestId>88dad686-9ceb-4b6b-9bf6-7bd8a50cf294</RequestId>
+  <RequestId>f68297b9-dd39-4d6d-9230-60a5875d119c</RequestId>
 </ErrorResponse>
 ```
 
@@ -5112,9 +5112,9 @@ Modifies settings for a DB instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBInstance
 &Version=2014-10-31
@@ -5124,9 +5124,9 @@ Action=ModifyDBInstance
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: b6a38935-aa55-4cfb-af81-3f0b9cdcdc88
+x-amzn-requestid: 2b3065f2-4b41-41d4-ba88-c7ceb3bc40eb
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5134,7 +5134,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DB instance not found: example</Message>
   </Error>
-  <RequestId>b6a38935-aa55-4cfb-af81-3f0b9cdcdc88</RequestId>
+  <RequestId>2b3065f2-4b41-41d4-ba88-c7ceb3bc40eb</RequestId>
 </ErrorResponse>
 ```
 
@@ -5148,9 +5148,9 @@ Modifies the parameters of a DB parameter group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBParameterGroup
 &Version=2014-10-31
@@ -5160,9 +5160,9 @@ Action=ModifyDBParameterGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 196187d0-daaf-499d-b6d0-590a921aa373
+x-amzn-requestid: 5209dbb0-02e3-4fc9-98d1-62e182011cad
 content-length: 258
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -5171,7 +5171,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Please specify a value for parameter &apos;parameters&apos;.</Message>
   </Error>
-  <RequestId>196187d0-daaf-499d-b6d0-590a921aa373</RequestId>
+  <RequestId>5209dbb0-02e3-4fc9-98d1-62e182011cad</RequestId>
 </ErrorResponse>
 ```
 
@@ -5185,9 +5185,9 @@ Changes the settings for an existing DB proxy.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBProxy
 &Version=2014-10-31
@@ -5197,9 +5197,9 @@ Action=ModifyDBProxy
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 8d52ccc3-3f28-48e3-b8b7-447d9907abeb
+x-amzn-requestid: 81f42f66-cf7d-44ed-b7c0-4e2fa1f65b3d
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5207,7 +5207,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBProxyNotFoundFault</Code>
     <Message>DBProxy &apos;example&apos; not found.</Message>
   </Error>
-  <RequestId>8d52ccc3-3f28-48e3-b8b7-447d9907abeb</RequestId>
+  <RequestId>81f42f66-cf7d-44ed-b7c0-4e2fa1f65b3d</RequestId>
 </ErrorResponse>
 ```
 
@@ -5223,9 +5223,9 @@ Changes the settings for an existing DB proxy endpoint.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBProxyEndpoint
 &Version=2014-10-31
@@ -5235,9 +5235,9 @@ Action=ModifyDBProxyEndpoint
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: e7f9cee8-eaca-4e8c-a338-a4319ec1d37a
+x-amzn-requestid: b3c5971b-509f-4746-9bbd-bbf84f9154dc
 content-length: 279
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5245,7 +5245,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBProxyEndpointNotFoundFault</Code>
     <Message>DBProxyEndpoint &apos;example&apos; not found.</Message>
   </Error>
-  <RequestId>e7f9cee8-eaca-4e8c-a338-a4319ec1d37a</RequestId>
+  <RequestId>b3c5971b-509f-4746-9bbd-bbf84f9154dc</RequestId>
 </ErrorResponse>
 ```
 
@@ -5259,9 +5259,9 @@ Modifies the properties of a DBProxyTargetGroup .
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBProxyTargetGroup
 &Version=2014-10-31
@@ -5272,9 +5272,9 @@ Action=ModifyDBProxyTargetGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 30390970-aacc-4569-ab33-6138d0af7397
+x-amzn-requestid: fd619f5b-9603-48d0-bb96-7c4caf3bc9a2
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5282,7 +5282,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBProxyNotFoundFault</Code>
     <Message>DBProxy &apos;example&apos; not found.</Message>
   </Error>
-  <RequestId>30390970-aacc-4569-ab33-6138d0af7397</RequestId>
+  <RequestId>fd619f5b-9603-48d0-bb96-7c4caf3bc9a2</RequestId>
 </ErrorResponse>
 ```
 
@@ -5296,9 +5296,9 @@ Updates the recommendation status and recommended action status for the specifie
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBRecommendation
 &Version=2014-10-31
@@ -5308,9 +5308,9 @@ Action=ModifyDBRecommendation
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: text/xml
-x-amzn-requestid: d4b4015d-a064-42dc-bb7c-1ea331f4729a
+x-amzn-requestid: 50d17c46-fdfb-49e1-bf43-aeb5efde3d7b
 content-length: 304
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5318,7 +5318,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>NotImplemented</Code>
     <Message>operation ModifyDBRecommendation is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>d4b4015d-a064-42dc-bb7c-1ea331f4729a</RequestId>
+  <RequestId>50d17c46-fdfb-49e1-bf43-aeb5efde3d7b</RequestId>
 </ErrorResponse>
 ```
 
@@ -5332,9 +5332,9 @@ Modifies the settings of an Aurora Limitless Database DB shard group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBShardGroup
 &Version=2014-10-31
@@ -5344,9 +5344,9 @@ Action=ModifyDBShardGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 14d73fb3-defc-4347-827c-ba19f209bafe
+x-amzn-requestid: 5c43c7ee-6968-4a63-b954-c2e358df05a9
 content-length: 310
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5354,7 +5354,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBShardGroupNotFound</Code>
     <Message>The DB shard group with requested identifier in requested account doesn&apos;t exist.</Message>
   </Error>
-  <RequestId>14d73fb3-defc-4347-827c-ba19f209bafe</RequestId>
+  <RequestId>5c43c7ee-6968-4a63-b954-c2e358df05a9</RequestId>
 </ErrorResponse>
 ```
 
@@ -5370,9 +5370,9 @@ Updates a manual DB snapshot with a new engine version.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBSnapshot
 &Version=2014-10-31
@@ -5382,9 +5382,9 @@ Action=ModifyDBSnapshot
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 2b5c4a3e-bbdf-45df-8321-eee7b0af8054
+x-amzn-requestid: 76ffd735-2832-43b6-9efb-66158bbbf17a
 content-length: 264
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5392,7 +5392,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBSnapshotNotFound</Code>
     <Message>Could not find snapshot with name example</Message>
   </Error>
-  <RequestId>2b5c4a3e-bbdf-45df-8321-eee7b0af8054</RequestId>
+  <RequestId>76ffd735-2832-43b6-9efb-66158bbbf17a</RequestId>
 </ErrorResponse>
 ```
 
@@ -5408,9 +5408,9 @@ Adds an attribute and values to, or removes an attribute and values from, a manu
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 102
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBSnapshotAttribute
 &Version=2014-10-31
@@ -5421,9 +5421,9 @@ Action=ModifyDBSnapshotAttribute
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b4145558-c9a4-48d3-b37c-ccee72af2006
+x-amzn-requestid: dcf1cf6c-f2b4-41ce-9df5-48926c3ec002
 content-length: 320
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5431,7 +5431,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>ValidationException</Code>
     <Message>invalid value &apos;example&apos; for AttributeName: the only valid value is &apos;restore&apos;</Message>
   </Error>
-  <RequestId>b4145558-c9a4-48d3-b37c-ccee72af2006</RequestId>
+  <RequestId>dcf1cf6c-f2b4-41ce-9df5-48926c3ec002</RequestId>
 </ErrorResponse>
 ```
 
@@ -5445,9 +5445,9 @@ Modifies an existing DB subnet group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 108
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyDBSubnetGroup
 &Version=2014-10-31
@@ -5458,9 +5458,9 @@ Action=ModifyDBSubnetGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: aaf47a19-469a-4a0e-9a0c-5cbd67a725c7
+x-amzn-requestid: f997476a-ddd7-437b-b877-53a26e09c61c
 content-length: 323
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5468,7 +5468,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidSubnet</Code>
     <Message>&apos;example&apos; is not an EC2 subnet id (expected subnet- followed by 8 or 17 hexadecimal characters)</Message>
   </Error>
-  <RequestId>aaf47a19-469a-4a0e-9a0c-5cbd67a725c7</RequestId>
+  <RequestId>f997476a-ddd7-437b-b877-53a26e09c61c</RequestId>
 </ErrorResponse>
 ```
 
@@ -5482,9 +5482,9 @@ Modifies an existing RDS event notification subscription.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyEventSubscription
 &Version=2014-10-31
@@ -5494,9 +5494,9 @@ Action=ModifyEventSubscription
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 77dffecd-d60a-468c-affb-7ee22c426f07
+x-amzn-requestid: d61ac078-6357-48d7-9422-b4a136174e79
 content-length: 262
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5504,7 +5504,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>SubscriptionNotFound</Code>
     <Message>Event Subscription example not found.</Message>
   </Error>
-  <RequestId>77dffecd-d60a-468c-affb-7ee22c426f07</RequestId>
+  <RequestId>d61ac078-6357-48d7-9422-b4a136174e79</RequestId>
 </ErrorResponse>
 ```
 
@@ -5518,9 +5518,9 @@ Modifies a setting for an Amazon Aurora global database cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyGlobalCluster
 &Version=2014-10-31
@@ -5530,9 +5530,9 @@ Action=ModifyGlobalCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: a4ee3191-d824-4aa5-a200-80df4a1c3340
+x-amzn-requestid: 10dad3ec-0201-435f-8778-8fc55623ce87
 content-length: 275
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5540,7 +5540,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>GlobalClusterNotFoundFault</Code>
     <Message>Global cluster &apos;example&apos; not found</Message>
   </Error>
-  <RequestId>a4ee3191-d824-4aa5-a200-80df4a1c3340</RequestId>
+  <RequestId>10dad3ec-0201-435f-8778-8fc55623ce87</RequestId>
 </ErrorResponse>
 ```
 
@@ -5556,9 +5556,9 @@ Modifies a zero-ETL integration with Amazon Redshift.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyIntegration
 &Version=2014-10-31
@@ -5568,9 +5568,9 @@ Action=ModifyIntegration
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e83e5ce7-e526-4da5-8101-5f75f158e99f
+x-amzn-requestid: d7389686-5d97-41b6-9ade-d91f23b0c0bf
 content-length: 263
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5578,7 +5578,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>No modifications were requested</Message>
   </Error>
-  <RequestId>e83e5ce7-e526-4da5-8101-5f75f158e99f</RequestId>
+  <RequestId>d7389686-5d97-41b6-9ade-d91f23b0c0bf</RequestId>
 </ErrorResponse>
 ```
 
@@ -5592,9 +5592,9 @@ Modifies an existing option group.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyOptionGroup
 &Version=2014-10-31
@@ -5604,9 +5604,9 @@ Action=ModifyOptionGroup
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 9185db2d-4266-483c-8239-015c2bbcaed3
+x-amzn-requestid: a19098c2-574b-47b6-9611-7b96b473e04b
 content-length: 282
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5614,7 +5614,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>At least one option must be added, modified, or removed.</Message>
   </Error>
-  <RequestId>9185db2d-4266-483c-8239-015c2bbcaed3</RequestId>
+  <RequestId>a19098c2-574b-47b6-9611-7b96b473e04b</RequestId>
 </ErrorResponse>
 ```
 
@@ -5630,9 +5630,9 @@ Modifies an existing tenant database in a DB instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 96
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyTenantDatabase
 &Version=2014-10-31
@@ -5643,9 +5643,9 @@ Action=ModifyTenantDatabase
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 69c59771-55f7-445c-a8a8-d9dec8d0ff59
+x-amzn-requestid: 37c3b8e1-4624-4b7d-af37-36b45ca5124e
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5653,7 +5653,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance not found: example</Message>
   </Error>
-  <RequestId>69c59771-55f7-445c-a8a8-d9dec8d0ff59</RequestId>
+  <RequestId>37c3b8e1-4624-4b7d-af37-36b45ca5124e</RequestId>
 </ErrorResponse>
 ```
 
@@ -5667,9 +5667,9 @@ Promotes a read replica DB instance to a standalone DB instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PromoteReadReplica
 &Version=2014-10-31
@@ -5679,9 +5679,9 @@ Action=PromoteReadReplica
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c3a2077a-00c6-4da8-8ed6-d486f30f139f
+x-amzn-requestid: 7ea5f015-1719-4682-b632-03ed516d25b3
 content-length: 253
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5689,7 +5689,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DB Instance not found: example</Message>
   </Error>
-  <RequestId>c3a2077a-00c6-4da8-8ed6-d486f30f139f</RequestId>
+  <RequestId>7ea5f015-1719-4682-b632-03ed516d25b3</RequestId>
 </ErrorResponse>
 ```
 
@@ -5703,9 +5703,9 @@ Promotes a read replica DB cluster to a standalone DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PromoteReadReplicaDBCluster
 &Version=2014-10-31
@@ -5715,9 +5715,9 @@ Action=PromoteReadReplicaDBCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 3e7e0b42-091b-4c66-93f6-0667857b4aba
+x-amzn-requestid: 26db367b-f7f2-4a4b-997a-621eed2e53b4
 content-length: 295
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5725,7 +5725,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>The source cluster could not be found or cannot be accessed: example</Message>
   </Error>
-  <RequestId>3e7e0b42-091b-4c66-93f6-0667857b4aba</RequestId>
+  <RequestId>26db367b-f7f2-4a4b-997a-621eed2e53b4</RequestId>
 </ErrorResponse>
 ```
 
@@ -5741,9 +5741,9 @@ Purchases a reserved DB instance offering.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 99
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=PurchaseReservedDBInstancesOffering
 &Version=2014-10-31
@@ -5753,9 +5753,9 @@ Action=PurchaseReservedDBInstancesOffering
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: e24a25d6-01c5-48aa-8acc-7374b949d6cb
+x-amzn-requestid: 40bc4d98-6e46-4bb8-8b86-78c7f7929434
 content-length: 283
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5763,7 +5763,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>ReservedDBInstanceOfferingId must be in valid UUID format</Message>
   </Error>
-  <RequestId>e24a25d6-01c5-48aa-8acc-7374b949d6cb</RequestId>
+  <RequestId>40bc4d98-6e46-4bb8-8b86-78c7f7929434</RequestId>
 </ErrorResponse>
 ```
 
@@ -5777,9 +5777,9 @@ You might need to reboot your DB cluster, usually for maintenance reasons.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RebootDBCluster
 &Version=2014-10-31
@@ -5789,9 +5789,9 @@ Action=RebootDBCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 03c87fd4-1e7d-4348-af2f-8a51643fbb23
+x-amzn-requestid: be2b6d96-ff85-4e47-a11a-8a7886901273
 content-length: 295
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5799,7 +5799,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>The source cluster could not be found or cannot be accessed: example</Message>
   </Error>
-  <RequestId>03c87fd4-1e7d-4348-af2f-8a51643fbb23</RequestId>
+  <RequestId>be2b6d96-ff85-4e47-a11a-8a7886901273</RequestId>
 </ErrorResponse>
 ```
 
@@ -5813,9 +5813,9 @@ You might need to reboot your DB instance, usually for maintenance reasons.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RebootDBInstance
 &Version=2014-10-31
@@ -5825,9 +5825,9 @@ Action=RebootDBInstance
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 5de6cb1d-934d-4187-90ed-8dbd21b0f5d0
+x-amzn-requestid: 15a3e0aa-0396-4b14-b77b-7ace5249b6a9
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5835,7 +5835,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance not found: example</Message>
   </Error>
-  <RequestId>5de6cb1d-934d-4187-90ed-8dbd21b0f5d0</RequestId>
+  <RequestId>15a3e0aa-0396-4b14-b77b-7ace5249b6a9</RequestId>
 </ErrorResponse>
 ```
 
@@ -5849,9 +5849,9 @@ You might need to reboot your DB shard group, usually for maintenance reasons.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RebootDBShardGroup
 &Version=2014-10-31
@@ -5861,9 +5861,9 @@ Action=RebootDBShardGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 1aed0f74-c082-417b-83dc-5af8816eb8d0
+x-amzn-requestid: 15b4f7f0-2c5e-479d-ad0e-67762664508c
 content-length: 272
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5871,7 +5871,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBShardGroupNotFound</Code>
     <Message>DB shard group not found or can not be accessed</Message>
   </Error>
-  <RequestId>1aed0f74-c082-417b-83dc-5af8816eb8d0</RequestId>
+  <RequestId>15b4f7f0-2c5e-479d-ad0e-67762664508c</RequestId>
 </ErrorResponse>
 ```
 
@@ -5885,9 +5885,9 @@ Associate one or more DBProxyTarget data structures with a DBProxyTargetGroup .
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RegisterDBProxyTargets
 &Version=2014-10-31
@@ -5897,9 +5897,9 @@ Action=RegisterDBProxyTargets
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 2bbc5ea1-397e-4df3-9c64-bb1921e84706
+x-amzn-requestid: bc836d6a-f054-4078-b73d-7b81bc5a6bec
 content-length: 277
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5907,7 +5907,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>Missing DB instance or DB cluster identifier.</Message>
   </Error>
-  <RequestId>2bbc5ea1-397e-4df3-9c64-bb1921e84706</RequestId>
+  <RequestId>bc836d6a-f054-4078-b73d-7b81bc5a6bec</RequestId>
 </ErrorResponse>
 ```
 
@@ -5921,9 +5921,9 @@ Detaches an Aurora secondary cluster from an Aurora global database cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 109
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveFromGlobalCluster
 &Version=2014-10-31
@@ -5934,9 +5934,9 @@ Action=RemoveFromGlobalCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 2d0ea466-7777-4498-92af-2a8bf330c810
+x-amzn-requestid: e1fecc36-e919-4a27-a992-dd27815402fe
 content-length: 275
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -5944,7 +5944,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>GlobalClusterNotFoundFault</Code>
     <Message>Global cluster &apos;example&apos; not found</Message>
   </Error>
-  <RequestId>2d0ea466-7777-4498-92af-2a8bf330c810</RequestId>
+  <RequestId>e1fecc36-e919-4a27-a992-dd27815402fe</RequestId>
 </ErrorResponse>
 ```
 
@@ -5958,9 +5958,9 @@ Removes the asssociation of an Amazon Web Services Identity and Access Managemen
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 106
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveRoleFromDBCluster
 &Version=2014-10-31
@@ -5971,9 +5971,9 @@ Action=RemoveRoleFromDBCluster
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3afb8d89-216a-4db3-83d9-7c130cb17779
+x-amzn-requestid: b342c107-bbfb-43a3-8a41-82d38ebcfc8d
 content-length: 401
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -5982,7 +5982,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>1 validation error detected: Value &apos;example0000000000000&apos; at &apos;roleArn&apos; failed to satisfy constraint: Member must satisfy regular expression pattern: arn:aws[a-z-]*:iam::[0-9]*:role/.*</Message>
   </Error>
-  <RequestId>3afb8d89-216a-4db3-83d9-7c130cb17779</RequestId>
+  <RequestId>b342c107-bbfb-43a3-8a41-82d38ebcfc8d</RequestId>
 </ErrorResponse>
 ```
 
@@ -5996,9 +5996,9 @@ Disassociates an Amazon Web Services Identity and Access Management (IAM) role f
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 170
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveRoleFromDBInstance
 &Version=2014-10-31
@@ -6010,9 +6010,9 @@ Action=RemoveRoleFromDBInstance
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3445b466-b704-4cc7-95dd-a2091f00f721
+x-amzn-requestid: 5f2d7387-e45c-49f3-99ba-42f724f5c4fe
 content-length: 294
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6020,7 +6020,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid Role ARN: arn:aws:rds:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>3445b466-b704-4cc7-95dd-a2091f00f721</RequestId>
+  <RequestId>5f2d7387-e45c-49f3-99ba-42f724f5c4fe</RequestId>
 </ErrorResponse>
 ```
 
@@ -6034,9 +6034,9 @@ Removes a source identifier from an existing RDS event notification subscription
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 114
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveSourceIdentifierFromSubscription
 &Version=2014-10-31
@@ -6047,9 +6047,9 @@ Action=RemoveSourceIdentifierFromSubscription
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: dbe20138-5cee-4ebf-8b3a-f69f56ba24af
+x-amzn-requestid: 11580011-8faf-4066-a76b-b29befd1f5db
 content-length: 262
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6057,7 +6057,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>SubscriptionNotFound</Code>
     <Message>Event Subscription example not found.</Message>
   </Error>
-  <RequestId>dbe20138-5cee-4ebf-8b3a-f69f56ba24af</RequestId>
+  <RequestId>11580011-8faf-4066-a76b-b29befd1f5db</RequestId>
 </ErrorResponse>
 ```
 
@@ -6071,9 +6071,9 @@ Removes metadata tags from an Amazon RDS resource.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveTagsFromResource
 &Version=2014-10-31
@@ -6084,9 +6084,9 @@ Action=RemoveTagsFromResource
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 8903ba14-2c48-4e75-8f55-960c1ed1360d
+x-amzn-requestid: 53b88dfd-00c2-4c66-bbed-c81d820808b8
 content-length: 256
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6094,7 +6094,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid resource name: example</Message>
   </Error>
-  <RequestId>8903ba14-2c48-4e75-8f55-960c1ed1360d</RequestId>
+  <RequestId>53b88dfd-00c2-4c66-bbed-c81d820808b8</RequestId>
 </ErrorResponse>
 ```
 
@@ -6108,9 +6108,9 @@ Modifies the parameters of a DB cluster parameter group to the default value.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 90
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ResetDBClusterParameterGroup
 &Version=2014-10-31
@@ -6120,9 +6120,9 @@ Action=ResetDBClusterParameterGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 455beba7-9296-4c89-b3da-c9a47cd8d4e0
+x-amzn-requestid: 4f9e0de1-66a1-4fbb-b97d-b9ab01c8c929
 content-length: 271
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6130,7 +6130,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBParameterGroupNotFound</Code>
     <Message>DBClusterParameterGroup not found: example</Message>
   </Error>
-  <RequestId>455beba7-9296-4c89-b3da-c9a47cd8d4e0</RequestId>
+  <RequestId>4f9e0de1-66a1-4fbb-b97d-b9ab01c8c929</RequestId>
 </ErrorResponse>
 ```
 
@@ -6144,9 +6144,9 @@ Modifies the parameters of a DB parameter group to the engine/system default val
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ResetDBParameterGroup
 &Version=2014-10-31
@@ -6156,9 +6156,9 @@ Action=ResetDBParameterGroup
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 28862d43-3f9e-4f63-bcb0-3e368353c23c
+x-amzn-requestid: 187fd56e-0f9c-469d-8852-a993866b737e
 content-length: 264
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6166,7 +6166,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBParameterGroupNotFound</Code>
     <Message>DBParameterGroup not found: example</Message>
   </Error>
-  <RequestId>28862d43-3f9e-4f63-bcb0-3e368353c23c</RequestId>
+  <RequestId>187fd56e-0f9c-469d-8852-a993866b737e</RequestId>
 </ErrorResponse>
 ```
 
@@ -6182,9 +6182,9 @@ Creates an Amazon Aurora DB cluster from MySQL data stored in an Amazon S3 bucke
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 266
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RestoreDBClusterFromS3
 &Version=2014-10-31
@@ -6200,9 +6200,9 @@ Action=RestoreDBClusterFromS3
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 75dd0d5c-154c-4d73-b0da-e95f60c1e323
+x-amzn-requestid: 1ac6bb7d-cc73-45f4-992e-cd7faf31fe95
 content-length: 295
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6210,7 +6210,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>You can&apos;t restore to example from an S3 backup of example.</Message>
   </Error>
-  <RequestId>75dd0d5c-154c-4d73-b0da-e95f60c1e323</RequestId>
+  <RequestId>1ac6bb7d-cc73-45f4-992e-cd7faf31fe95</RequestId>
 </ErrorResponse>
 ```
 
@@ -6224,9 +6224,9 @@ Creates a new DB cluster from a DB snapshot or DB cluster snapshot.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 124
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RestoreDBClusterFromSnapshot
 &Version=2014-10-31
@@ -6238,9 +6238,9 @@ Action=RestoreDBClusterFromSnapshot
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 7030d480-9a56-4763-b290-8b37b70e4528
+x-amzn-requestid: 2281c4ba-a058-4667-b7e1-c102b9c89d53
 content-length: 243
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6248,7 +6248,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid DB engine</Message>
   </Error>
-  <RequestId>7030d480-9a56-4763-b290-8b37b70e4528</RequestId>
+  <RequestId>2281c4ba-a058-4667-b7e1-c102b9c89d53</RequestId>
 </ErrorResponse>
 ```
 
@@ -6264,9 +6264,9 @@ Restores a DB cluster to an arbitrary point in time.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 83
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RestoreDBClusterToPointInTime
 &Version=2014-10-31
@@ -6276,9 +6276,9 @@ Action=RestoreDBClusterToPointInTime
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b42dfe34-3c5a-4ed0-b387-9b2cfa100bad
+x-amzn-requestid: 82007627-3011-438f-8a80-0dffee7a04c4
 content-length: 362
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6286,7 +6286,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>either SourceDBClusterIdentifier or SourceDbClusterResourceId must be specified: a point-in-time restore reads a source DB cluster</Message>
   </Error>
-  <RequestId>b42dfe34-3c5a-4ed0-b387-9b2cfa100bad</RequestId>
+  <RequestId>82007627-3011-438f-8a80-0dffee7a04c4</RequestId>
 </ErrorResponse>
 ```
 
@@ -6300,9 +6300,9 @@ Creates a new DB instance from a DB snapshot.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RestoreDBInstanceFromDBSnapshot
 &Version=2014-10-31
@@ -6312,9 +6312,9 @@ Action=RestoreDBInstanceFromDBSnapshot
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 50d48772-94cb-4cbf-aa57-af46c6559f01
+x-amzn-requestid: 4909d86f-7109-475d-95be-dbd259b0fa8c
 content-length: 324
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6322,7 +6322,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>DBSnapshotIdentifier must be specified when DBClusterSnapshotIdentifier isn&apos;t specified</Message>
   </Error>
-  <RequestId>50d48772-94cb-4cbf-aa57-af46c6559f01</RequestId>
+  <RequestId>4909d86f-7109-475d-95be-dbd259b0fa8c</RequestId>
 </ErrorResponse>
 ```
 
@@ -6338,9 +6338,9 @@ Amazon Relational Database Service (Amazon RDS) supports importing MySQL databas
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 269
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RestoreDBInstanceFromS3
 &Version=2014-10-31
@@ -6356,9 +6356,9 @@ Action=RestoreDBInstanceFromS3
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c4998e03-6f22-4709-b11c-82aff6796b79
+x-amzn-requestid: 96ea73ba-84f6-4353-9587-83395f7de1f4
 content-length: 295
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6366,7 +6366,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>You can&apos;t restore to example from an S3 backup of example.</Message>
   </Error>
-  <RequestId>c4998e03-6f22-4709-b11c-82aff6796b79</RequestId>
+  <RequestId>96ea73ba-84f6-4353-9587-83395f7de1f4</RequestId>
 </ErrorResponse>
 ```
 
@@ -6382,9 +6382,9 @@ Restores a DB instance to an arbitrary point in time.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 91
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RestoreDBInstanceToPointInTime
 &Version=2014-10-31
@@ -6394,9 +6394,9 @@ Action=RestoreDBInstanceToPointInTime
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 60c05bde-07ba-4650-a739-a32d070975bd
+x-amzn-requestid: d1015d97-eabe-41b3-8dc5-27633b5f8e7a
 content-length: 313
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6404,7 +6404,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterCombination</Code>
     <Message>If UseLatestRestoreTime is not true, the RestoreTime parameter must be specified.</Message>
   </Error>
-  <RequestId>60c05bde-07ba-4650-a739-a32d070975bd</RequestId>
+  <RequestId>d1015d97-eabe-41b3-8dc5-27633b5f8e7a</RequestId>
 </ErrorResponse>
 ```
 
@@ -6418,9 +6418,9 @@ Revokes ingress from a DBSecurityGroup for previously authorized IP ranges or EC
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 82
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RevokeDBSecurityGroupIngress
 &Version=2014-10-31
@@ -6430,9 +6430,9 @@ Action=RevokeDBSecurityGroupIngress
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: daec41e7-5d55-47ab-8628-feaf1da6f7f8
+x-amzn-requestid: 72327e08-33af-4af3-b935-1582dc00b1db
 content-length: 262
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6440,7 +6440,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBSecurityGroupNotFound</Code>
     <Message>DBSecurityGroup not found: example</Message>
   </Error>
-  <RequestId>daec41e7-5d55-47ab-8628-feaf1da6f7f8</RequestId>
+  <RequestId>72327e08-33af-4af3-b935-1582dc00b1db</RequestId>
 </ErrorResponse>
 ```
 
@@ -6456,9 +6456,9 @@ Starts a database activity stream to monitor activity on the database.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 147
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StartActivityStream
 &Version=2014-10-31
@@ -6470,9 +6470,9 @@ Action=StartActivityStream
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 67235e95-1d54-42c4-b3ab-65afc2bb7299
+x-amzn-requestid: a4c37194-e8fd-4201-be56-6b985cae149b
 content-length: 336
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6480,7 +6480,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>KMSKeyNotAccessibleFault</Code>
     <Message>The specified KMS key [example] does not exist, is not enabled or you do not have permissions to access it.</Message>
   </Error>
-  <RequestId>67235e95-1d54-42c4-b3ab-65afc2bb7299</RequestId>
+  <RequestId>a4c37194-e8fd-4201-be56-6b985cae149b</RequestId>
 </ErrorResponse>
 ```
 
@@ -6494,9 +6494,9 @@ Starts an Amazon Aurora DB cluster that was stopped using the Amazon Web Service
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 68
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StartDBCluster
 &Version=2014-10-31
@@ -6506,9 +6506,9 @@ Action=StartDBCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: f468d7d0-29dd-48eb-b91d-65c5fbef4962
+x-amzn-requestid: 8e113287-54df-48f3-b213-a2d6e5a50b2e
 content-length: 255
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6516,7 +6516,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>DBCluster example not found.</Message>
   </Error>
-  <RequestId>f468d7d0-29dd-48eb-b91d-65c5fbef4962</RequestId>
+  <RequestId>8e113287-54df-48f3-b213-a2d6e5a50b2e</RequestId>
 </ErrorResponse>
 ```
 
@@ -6530,9 +6530,9 @@ Starts an Amazon RDS DB instance that was stopped using the Amazon Web Services 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 70
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StartDBInstance
 &Version=2014-10-31
@@ -6542,9 +6542,9 @@ Action=StartDBInstance
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: f9141a26-cd02-4fc8-b79c-d85df4b48c6f
+x-amzn-requestid: f9919722-d81a-4d3f-8736-09813a6bb0c5
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6552,7 +6552,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance example not found.</Message>
   </Error>
-  <RequestId>f9141a26-cd02-4fc8-b79c-d85df4b48c6f</RequestId>
+  <RequestId>f9919722-d81a-4d3f-8736-09813a6bb0c5</RequestId>
 </ErrorResponse>
 ```
 
@@ -6568,9 +6568,9 @@ Enables replication of automated backups to a different Amazon Web Services Regi
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 151
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StartDBInstanceAutomatedBackupsReplication
 &Version=2014-10-31
@@ -6580,9 +6580,9 @@ Action=StartDBInstanceAutomatedBackupsReplication
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1dba7145-79b2-4780-a355-e6230e7fdc81
+x-amzn-requestid: a79df765-1acc-4a2b-b8cb-2fd4dea2041e
 content-length: 351
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6590,7 +6590,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>The parameter SourceDBInstanceArn must name the ARN of a DB instance; got arn:aws:rds:us-east-1:000000000000:example/example.</Message>
   </Error>
-  <RequestId>1dba7145-79b2-4780-a355-e6230e7fdc81</RequestId>
+  <RequestId>a79df765-1acc-4a2b-b8cb-2fd4dea2041e</RequestId>
 </ErrorResponse>
 ```
 
@@ -6604,9 +6604,9 @@ Starts an export of DB snapshot or DB cluster data to Amazon S3.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 255
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StartExportTask
 &Version=2014-10-31
@@ -6620,9 +6620,9 @@ Action=StartExportTask
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: bbafb819-ee10-4102-b831-816686d83d33
+x-amzn-requestid: 7407f9c8-14a1-4dbc-a3ea-4deeb4828da4
 content-length: 283
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6630,7 +6630,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>KMSKeyNotAccessibleFault</Code>
     <Message>The KMS key example doesn&apos;t exist or is disabled.</Message>
   </Error>
-  <RequestId>bbafb819-ee10-4102-b831-816686d83d33</RequestId>
+  <RequestId>7407f9c8-14a1-4dbc-a3ea-4deeb4828da4</RequestId>
 </ErrorResponse>
 ```
 
@@ -6646,9 +6646,9 @@ Stops a database activity stream that was started using the Amazon Web Services 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StopActivityStream
 &Version=2014-10-31
@@ -6658,9 +6658,9 @@ Action=StopActivityStream
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 02e788da-827c-4c42-8425-6e6a97bc88f0
+x-amzn-requestid: 2a54e909-56d9-4b60-9222-69889a1cf7e5
 content-length: 299
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6668,7 +6668,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid resource name: arn:aws:rds:us-east-1:000000000000:example/example</Message>
   </Error>
-  <RequestId>02e788da-827c-4c42-8425-6e6a97bc88f0</RequestId>
+  <RequestId>2a54e909-56d9-4b60-9222-69889a1cf7e5</RequestId>
 </ErrorResponse>
 ```
 
@@ -6682,9 +6682,9 @@ Stops an Amazon Aurora DB cluster.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 67
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StopDBCluster
 &Version=2014-10-31
@@ -6694,9 +6694,9 @@ Action=StopDBCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: ce695a21-5c55-4101-8d7d-3eadc7637036
+x-amzn-requestid: 5c9ef058-3e3e-4b09-aa81-4b077154697e
 content-length: 255
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6704,7 +6704,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBClusterNotFoundFault</Code>
     <Message>DBCluster example not found.</Message>
   </Error>
-  <RequestId>ce695a21-5c55-4101-8d7d-3eadc7637036</RequestId>
+  <RequestId>5c9ef058-3e3e-4b09-aa81-4b077154697e</RequestId>
 </ErrorResponse>
 ```
 
@@ -6718,9 +6718,9 @@ Stops an Amazon RDS DB instance temporarily.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StopDBInstance
 &Version=2014-10-31
@@ -6730,9 +6730,9 @@ Action=StopDBInstance
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: 5276f9f1-f14b-4cbc-91cc-4991dabfa710
+x-amzn-requestid: fc15140c-bc7f-4bba-a9ad-b69eab26bbb1
 content-length: 252
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6740,7 +6740,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>DBInstance example not found.</Message>
   </Error>
-  <RequestId>5276f9f1-f14b-4cbc-91cc-4991dabfa710</RequestId>
+  <RequestId>fc15140c-bc7f-4bba-a9ad-b69eab26bbb1</RequestId>
 </ErrorResponse>
 ```
 
@@ -6756,9 +6756,9 @@ Stops automated backup replication for a DB instance.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 150
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=StopDBInstanceAutomatedBackupsReplication
 &Version=2014-10-31
@@ -6768,9 +6768,9 @@ Action=StopDBInstanceAutomatedBackupsReplication
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 510b5054-095c-49d4-99d0-9919cdb5254d
+x-amzn-requestid: 65bd245a-e841-47f3-989f-ffd9241e3027
 content-length: 351
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6778,7 +6778,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>The parameter SourceDBInstanceArn must name the ARN of a DB instance; got arn:aws:rds:us-east-1:000000000000:example/example.</Message>
   </Error>
-  <RequestId>510b5054-095c-49d4-99d0-9919cdb5254d</RequestId>
+  <RequestId>65bd245a-e841-47f3-989f-ffd9241e3027</RequestId>
 </ErrorResponse>
 ```
 
@@ -6794,9 +6794,9 @@ Switches over a blue/green deployment.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 93
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SwitchoverBlueGreenDeployment
 &Version=2014-10-31
@@ -6806,9 +6806,9 @@ Action=SwitchoverBlueGreenDeployment
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 15bae8dd-caf7-415b-bb1d-c32a59291051
+x-amzn-requestid: f7117a8d-8916-4a2f-9aa8-c97c25d7de46
 content-length: 275
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6816,7 +6816,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>InvalidParameterValue</Code>
     <Message>Invalid blue-green deployment identifier: example</Message>
   </Error>
-  <RequestId>15bae8dd-caf7-415b-bb1d-c32a59291051</RequestId>
+  <RequestId>f7117a8d-8916-4a2f-9aa8-c97c25d7de46</RequestId>
 </ErrorResponse>
 ```
 
@@ -6830,9 +6830,9 @@ Switches over the specified secondary DB cluster to be the new primary DB cluste
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SwitchoverGlobalCluster
 &Version=2014-10-31
@@ -6843,9 +6843,9 @@ Action=SwitchoverGlobalCluster
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: c342ab78-36e4-4c4e-a4f9-3fde71144272
+x-amzn-requestid: 1ef98091-5552-4cca-8056-6c4042e02a3c
 content-length: 275
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6853,7 +6853,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>GlobalClusterNotFoundFault</Code>
     <Message>Global cluster &apos;example&apos; not found</Message>
   </Error>
-  <RequestId>c342ab78-36e4-4c4e-a4f9-3fde71144272</RequestId>
+  <RequestId>1ef98091-5552-4cca-8056-6c4042e02a3c</RequestId>
 </ErrorResponse>
 ```
 
@@ -6869,9 +6869,9 @@ Switches over an Oracle standby database in an Oracle Data Guard environment, ma
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095819Z
+X-Amz-Date: 20261231T201454Z
 Content-Length: 76
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/rds/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SwitchoverReadReplica
 &Version=2014-10-31
@@ -6881,9 +6881,9 @@ Action=SwitchoverReadReplica
 ```http
 HTTP/1.1 404 Not Found
 content-type: text/xml
-x-amzn-requestid: e675a0e0-94e5-498a-8432-863b097cc23a
+x-amzn-requestid: 2b878f16-00d2-405e-bf39-7954cf822f9f
 content-length: 266
-date: Wed, 16 Dec 2026 09:58:19 GMT
+date: Thu, 31 Dec 2026 20:14:54 GMT
 
 <ErrorResponse xmlns="http://rds.amazonaws.com/doc/2014-10-31/">
   <Error>
@@ -6891,7 +6891,7 @@ date: Wed, 16 Dec 2026 09:58:19 GMT
     <Code>DBInstanceNotFound</Code>
     <Message>The DB instance wasn&apos;t found: example.</Message>
   </Error>
-  <RequestId>e675a0e0-94e5-498a-8432-863b097cc23a</RequestId>
+  <RequestId>2b878f16-00d2-405e-bf39-7954cf822f9f</RequestId>
 </ErrorResponse>
 ```
 

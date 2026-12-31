@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `ec2-instance-connect`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `ec2-instance-connect`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `SendSSHPublicKey`:
 
@@ -39,9 +39,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEC2InstanceConnectService.SendSSHPublicKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095704Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 179
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec2-instance-connect/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ec2-instance-connect/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceId": "i-00000000000000001",
@@ -56,7 +56,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 73
-date: Wed, 16 Dec 2026 09:57:04 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "EC2InstanceNotFoundException",
@@ -75,9 +75,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEC2InstanceConnectService.SendSerialConsoleSSHPublicKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095704Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 151
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec2-instance-connect/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ec2-instance-connect/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceId": "i-00000000000000001",
@@ -91,7 +91,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 202
-date: Wed, 16 Dec 2026 09:57:04 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "SerialConsoleAccessDisabledException",
@@ -114,9 +114,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEC2InstanceConnectService.SendSSHPublicKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095704Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 152
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec2-instance-connect/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ec2-instance-connect/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceId": "examplexxx",
@@ -129,7 +129,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 199
-date: Wed, 16 Dec 2026 09:57:04 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "InvalidArgsException",
@@ -148,9 +148,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSEC2InstanceConnectService.SendSerialConsoleSSHPublicKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095704Z
+X-Amz-Date: 20261231T201415Z
 Content-Length: 125
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec2-instance-connect/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/ec2-instance-connect/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "InstanceId": "examplexxx",
@@ -162,7 +162,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ec
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 199
-date: Wed, 16 Dec 2026 09:57:04 GMT
+date: Thu, 31 Dec 2026 20:14:15 GMT
 
 {
   "__type": "InvalidArgsException",

@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `s3-outposts`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `s3-outposts`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListEndpoints`:
 
@@ -33,8 +33,8 @@ Look for Outposts with S3 capacity and their endpoints. The emulator's account h
 ```http
 GET /S3Outposts/ListOutpostsWithS3 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -43,7 +43,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "Outposts": []
@@ -60,9 +60,9 @@ An endpoint would connect a VPC to S3 on an Outpost.
 POST /S3Outposts/CreateEndpoint HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3-outposts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3-outposts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "OutpostId": "op-01ac5d28a6a232904",
@@ -78,7 +78,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 136
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -93,8 +93,8 @@ date: Wed, 16 Dec 2026 09:58:30 GMT
 ```http
 GET /S3Outposts/ListEndpoints HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -103,7 +103,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 16
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "Endpoints": []
@@ -124,9 +124,9 @@ Creates an endpoint and associates it with the specified Outpost.
 POST /S3Outposts/CreateEndpoint HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
+X-Amz-Date: 20261231T201458Z
 Content-Length: 72
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3-outposts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3-outposts/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "OutpostId": "example",
@@ -140,7 +140,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 508
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -157,8 +157,8 @@ Deletes an endpoint.
 ```http
 DELETE /S3Outposts/DeleteEndpoint?endpointId=example&outpostId=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -166,7 +166,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 344
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",
@@ -183,15 +183,15 @@ Lists endpoints associated with the specified Outpost.
 ```http
 GET /S3Outposts/ListEndpoints HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 16
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "Endpoints": []
@@ -207,15 +207,15 @@ Lists the Outposts with S3 on Outposts capacity for your Amazon Web Services acc
 ```http
 GET /S3Outposts/ListOutpostsWithS3 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "Outposts": []
@@ -231,8 +231,8 @@ Lists all endpoints associated with an Outpost that has been shared by Amazon We
 ```http
 GET /S3Outposts/ListSharedEndpoints?outpostId=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095830Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201458Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/s3-outposts/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -240,7 +240,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 214
-date: Wed, 16 Dec 2026 09:58:30 GMT
+date: Thu, 31 Dec 2026 20:14:58 GMT
 
 {
   "__type": "ValidationException",

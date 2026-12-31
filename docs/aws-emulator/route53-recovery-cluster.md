@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53-recovery-cluster`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53-recovery-cluster`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListRoutingControls`:
 
@@ -38,9 +38,9 @@ The data plane of Application Recovery Controller: create a routing control with
 POST /cluster HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "ClusterName": "docs-demo",
@@ -54,30 +54,30 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 863
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "Cluster": {
-    "ClusterArn": "arn:aws:route53-recovery-control::000000000000:cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+    "ClusterArn": "arn:aws:route53-recovery-control::000000000000:cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
     "ClusterEndpoints": [
       {
-        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
         "Region": "us-east-1"
       },
       {
-        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
         "Region": "ap-northeast-1"
       },
       {
-        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
         "Region": "ap-southeast-2"
       },
       {
-        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
         "Region": "eu-west-1"
       },
       {
-        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
         "Region": "us-west-2"
       }
     ],
@@ -96,10 +96,10 @@ Requests to the data plane go to one of `ClusterEndpoints`.
 **Request**
 
 ```http
-GET /cluster/arn%3Aaws%3Aroute53-recovery-control%3A%3A000000000000%3Acluster%2Fd59ced71-c4e1-5ff4-2a6f-8fa77aa85e95 HTTP/1.1
+GET /cluster/arn%3Aaws%3Aroute53-recovery-control%3A%3A000000000000%3Acluster%2F8c0c9051-3af0-4f78-5bc1-25186cc120e9 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -108,30 +108,30 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 863
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "Cluster": {
-    "ClusterArn": "arn:aws:route53-recovery-control::000000000000:cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+    "ClusterArn": "arn:aws:route53-recovery-control::000000000000:cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
     "ClusterEndpoints": [
       {
-        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
         "Region": "us-east-1"
       },
       {
-        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
         "Region": "ap-northeast-1"
       },
       {
-        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
         "Region": "ap-southeast-2"
       },
       {
-        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
         "Region": "eu-west-1"
       },
       {
-        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+        "Endpoint": "https://127.0.0.1:9297/_aws/route53-recovery-cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
         "Region": "us-west-2"
       }
     ],
@@ -151,12 +151,12 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
 POST /controlpanel HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 178
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
-  "ClusterArn": "arn:aws:route53-recovery-control::000000000000:cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
+  "ClusterArn": "arn:aws:route53-recovery-control::000000000000:cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
   "ControlPanelName": "docs-demo",
   "ClientToken": "docs-demo-data-plane-2"
 }
@@ -168,18 +168,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 460
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "ControlPanel": {
-    "ClusterArn": "arn:aws:route53-recovery-control::000000000000:cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
-    "ControlPanelArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45",
+    "ClusterArn": "arn:aws:route53-recovery-control::000000000000:cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
+    "ControlPanelArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d",
     "DefaultControlPanel": false,
     "Name": "docs-demo",
     "RoutingControlCount": 0,
     "Status": "PENDING",
     "Owner": "000000000000",
-    "Arn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45"
+    "Arn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d"
   }
 }
 ```
@@ -192,13 +192,13 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
 POST /routingcontrol HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 302
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
-  "ClusterArn": "arn:aws:route53-recovery-control::000000000000:cluster/d59ced71-c4e1-5ff4-2a6f-8fa77aa85e95",
-  "ControlPanelArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45",
+  "ClusterArn": "arn:aws:route53-recovery-control::000000000000:cluster/8c0c9051-3af0-4f78-5bc1-25186cc120e9",
+  "ControlPanelArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d",
   "RoutingControlName": "us-east-1-cell",
   "ClientToken": "docs-demo-data-plane-3"
 }
@@ -210,13 +210,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 411
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "RoutingControl": {
-    "ControlPanelArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45",
+    "ControlPanelArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d",
     "Name": "us-east-1-cell",
-    "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45/routingcontrol/d3edcd4f-9ab4-ce45-894d-3b8d0c27991a",
+    "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d/routingcontrol/f0690e7e-dd24-d61d-813e-a00f356dffe9",
     "Status": "PENDING",
     "Owner": "000000000000",
     "Route53HealthCheckSequenceNumber": 1
@@ -235,12 +235,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: ToggleCustomerAPI.GetRoutingControlState
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 172
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45/routingcontrol/d3edcd4f-9ab4-ce45-894d-3b8d0c27991a"
+  "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d/routingcontrol/f0690e7e-dd24-d61d-813e-a00f356dffe9"
 }
 ```
 
@@ -250,10 +250,10 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 238
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
-  "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45/routingcontrol/d3edcd4f-9ab4-ce45-894d-3b8d0c27991a",
+  "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d/routingcontrol/f0690e7e-dd24-d61d-813e-a00f356dffe9",
   "RoutingControlState": "Off",
   "RoutingControlName": "us-east-1-cell"
 }
@@ -270,12 +270,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: ToggleCustomerAPI.UpdateRoutingControlState
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 199
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45/routingcontrol/d3edcd4f-9ab4-ce45-894d-3b8d0c27991a",
+  "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d/routingcontrol/f0690e7e-dd24-d61d-813e-a00f356dffe9",
   "RoutingControlState": "On"
 }
 ```
@@ -286,7 +286,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {}
 ```
@@ -300,12 +300,12 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: ToggleCustomerAPI.ListRoutingControls
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 118
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
-  "ControlPanelArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45"
+  "ControlPanelArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d"
 }
 ```
 
@@ -315,14 +315,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 430
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "RoutingControls": [
     {
-      "ControlPanelArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45",
+      "ControlPanelArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d",
       "ControlPanelName": "docs-demo",
-      "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45/routingcontrol/d3edcd4f-9ab4-ce45-894d-3b8d0c27991a",
+      "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d/routingcontrol/f0690e7e-dd24-d61d-813e-a00f356dffe9",
       "RoutingControlName": "us-east-1-cell",
       "RoutingControlState": "On",
       "Owner": "000000000000"
@@ -342,14 +342,14 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: ToggleCustomerAPI.UpdateRoutingControlStates
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 239
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UpdateRoutingControlStateEntries": [
     {
-      "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45/routingcontrol/d3edcd4f-9ab4-ce45-894d-3b8d0c27991a",
+      "RoutingControlArn": "arn:aws:route53-recovery-control::000000000000:controlpanel/392e4f45-9807-769e-f069-0e7edd24d61d/routingcontrol/f0690e7e-dd24-d61d-813e-a00f356dffe9",
       "RoutingControlState": "Off"
     }
   ]
@@ -362,7 +362,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {}
 ```
@@ -372,10 +372,10 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
 **Request**
 
 ```http
-DELETE /routingcontrol/arn%3Aaws%3Aroute53-recovery-control%3A%3A000000000000%3Acontrolpanel%2F83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45%2Froutingcontrol%2Fd3edcd4f-9ab4-ce45-894d-3b8d0c27991a HTTP/1.1
+DELETE /routingcontrol/arn%3Aaws%3Aroute53-recovery-control%3A%3A000000000000%3Acontrolpanel%2F392e4f45-9807-769e-f069-0e7edd24d61d%2Froutingcontrol%2Ff0690e7e-dd24-d61d-813e-a00f356dffe9 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -384,7 +384,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {}
 ```
@@ -394,10 +394,10 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
 **Request**
 
 ```http
-DELETE /controlpanel/arn%3Aaws%3Aroute53-recovery-control%3A%3A000000000000%3Acontrolpanel%2F83d763bd-6195-2c9e-d3ed-cd4f9ab4ce45 HTTP/1.1
+DELETE /controlpanel/arn%3Aaws%3Aroute53-recovery-control%3A%3A000000000000%3Acontrolpanel%2F392e4f45-9807-769e-f069-0e7edd24d61d HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -406,7 +406,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {}
 ```
@@ -416,10 +416,10 @@ date: Wed, 16 Dec 2026 09:58:24 GMT
 **Request**
 
 ```http
-DELETE /cluster/arn%3Aaws%3Aroute53-recovery-control%3A%3A000000000000%3Acluster%2Fd59ced71-c4e1-5ff4-2a6f-8fa77aa85e95 HTTP/1.1
+DELETE /cluster/arn%3Aaws%3Aroute53-recovery-control%3A%3A000000000000%3Acluster%2F8c0c9051-3af0-4f78-5bc1-25186cc120e9 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-control-config/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -428,7 +428,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 2
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {}
 ```
@@ -448,9 +448,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: ToggleCustomerAPI.GetRoutingControlState
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RoutingControlArn": "arn:aws:route53-recovery-cluster:us-east-1:000000000000:example/example"
@@ -461,7 +461,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 76
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ValidationException",
@@ -480,9 +480,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: ToggleCustomerAPI.ListRoutingControls
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -491,7 +491,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
 content-length: 22
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "RoutingControls": []
@@ -509,9 +509,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: ToggleCustomerAPI.UpdateRoutingControlState
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 122
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RoutingControlArn": "arn:aws:route53-recovery-cluster:us-east-1:000000000000:example/example",
@@ -523,7 +523,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 76
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ValidationException",
@@ -542,9 +542,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: ToggleCustomerAPI.UpdateRoutingControlStates
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095824Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 161
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53-recovery-cluster/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UpdateRoutingControlStateEntries": [
@@ -560,7 +560,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
 content-length: 76
-date: Wed, 16 Dec 2026 09:58:24 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ValidationException",

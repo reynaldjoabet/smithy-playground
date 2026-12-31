@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `monitoring`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `monitoring`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListMetrics`:
 
@@ -41,9 +41,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutMetricData
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 243
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Namespace": "DocsDemo",
@@ -79,9 +79,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 937af6ec-3b9f-4db2-a10f-2cf27c0126c1
+x-amzn-requestid: 48223195-a32d-467f-b142-d59acd803331
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -95,9 +95,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.ListMetrics
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Namespace": "DocsDemo"
@@ -109,9 +109,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 40c09c9c-c23a-417d-bed2-6f5c3c991fb6
+x-amzn-requestid: af62eccb-e2d6-4e8b-aaf5-d5b5429c19c8
 content-length: 113
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "Metrics": [
@@ -140,9 +140,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetMetricData
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 233
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "StartTime": 1797410220,
@@ -174,9 +174,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: a582977b-536c-42bc-b3c1-9847e23e8698
+x-amzn-requestid: 7849dbe2-a04b-4754-afe6-60785108e514
 content-length: 136
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "MetricDataResults": [
@@ -204,9 +204,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutMetricAlarm
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 282
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmName": "docs-demo-order-spike",
@@ -232,9 +232,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 5ddf5bf1-73c2-4ebf-b669-e5955880f78f
+x-amzn-requestid: 3bbe20c8-9321-41c0-b6a0-4fea8b7f1c1e
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -250,9 +250,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.SetAlarmState
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmName": "docs-demo-order-spike",
@@ -266,9 +266,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: ff1a073b-5da1-45b4-a810-3fc97cc6d1e9
+x-amzn-requestid: c47620a3-cdac-4e53-8726-e51181b7a303
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -282,9 +282,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DescribeAlarms
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmNames": [
@@ -298,9 +298,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: e050b26c-64ff-42c0-b222-c8b0d7feb1e5
-content-length: 754
-date: Wed, 16 Dec 2026 09:56:42 GMT
+x-amzn-requestid: 7a223fcc-cbf7-47aa-a044-c82f596ecbbb
+content-length: 753
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "CompositeAlarms": [],
@@ -308,14 +308,14 @@ date: Wed, 16 Dec 2026 09:56:42 GMT
     {
       "AlarmName": "docs-demo-order-spike",
       "AlarmArn": "arn:aws:cloudwatch:us-east-1:000000000000:alarm:docs-demo-order-spike",
-      "AlarmConfigurationUpdatedTimestamp": 1797415002.448,
+      "AlarmConfigurationUpdatedTimestamp": 1798748038.43,
       "ActionsEnabled": true,
       "OKActions": [],
       "AlarmActions": [],
       "InsufficientDataActions": [],
       "StateValue": "ALARM",
       "StateReason": "docs demo",
-      "StateUpdatedTimestamp": 1797415002.451,
+      "StateUpdatedTimestamp": 1798748038.433,
       "MetricName": "Orders",
       "Namespace": "DocsDemo",
       "Statistic": "Sum",
@@ -330,8 +330,8 @@ date: Wed, 16 Dec 2026 09:56:42 GMT
       "Threshold": 100.0,
       "ComparisonOperator": "GreaterThanThreshold",
       "TreatMissingData": "notBreaching",
-      "StateTransitionedTimestamp": 1797415002.451,
-      "CreationId": "45489624-b7f5-4ad6-af3a-f90408b299f8/1797415002448"
+      "StateTransitionedTimestamp": 1798748038.433,
+      "CreationId": "299306ad-4cdb-42bd-baa0-54f2e2398a92/1798748038430"
     }
   ],
   "LogAlarms": []
@@ -347,9 +347,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DescribeAlarmHistory
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmName": "docs-demo-order-spike",
@@ -362,16 +362,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 3e22949e-0db2-4cf1-b4bb-c0e27c6194a3
+x-amzn-requestid: 4b11d15a-72a2-4df3-8c16-e3a54b52e1c8
 content-length: 425
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "AlarmHistoryItems": [
     {
       "AlarmName": "docs-demo-order-spike",
       "AlarmType": "MetricAlarm",
-      "Timestamp": 1797415002.451,
+      "Timestamp": 1798748038.433,
       "HistoryItemType": "StateUpdate",
       "HistorySummary": "Alarm updated from INSUFFICIENT_DATA to ALARM",
       "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"INSUFFICIENT_DATA\",\"stateReason\":\"Unchecked: Initial alarm creation\"},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"docs demo\"}}"
@@ -389,9 +389,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DeleteAlarms
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmNames": [
@@ -405,9 +405,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 081e007f-a040-46a8-89a0-4655b7954b59
+x-amzn-requestid: 1edbe528-76b0-4547-a8f0-567ed8c564d1
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -416,7 +416,7 @@ date: Wed, 16 Dec 2026 09:56:42 GMT
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 59 operations, 28 accepted the placeholder call, 3 answer `501 NotImplemented`, and the rest refused it with a modelled error.
+Of 59 operations, 28 accepted the placeholder call, 1 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.1528* answered `501` in 1.0.1285.
 
 ### AssociateDatasetKmsKey
 
@@ -427,9 +427,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.AssociateDatasetKmsKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 103
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DatasetIdentifier": "example",
@@ -440,9 +440,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 62972561-fafa-4cfe-8bec-ba3f6bc7c436
+x-amzn-requestid: 25d9fef7-c073-4785-9923-120943525b04
 content-length: 513
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -456,14 +456,16 @@ date: Wed, 16 Dec 2026 09:56:42 GMT
 
 Creates a resource metrics configuration for an Amazon Web Services resource.
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.CreateResourceMetricsConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:monitoring:us-east-1:000000000000:example/example"
@@ -471,19 +473,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: ade1e2f8-307d-4043-83d2-f7b995314b0c
-content-length: 135
-date: Wed, 16 Dec 2026 09:56:42 GMT
+x-amzn-requestid: e71516c8-179a-4385-b114-a950712c4bd7
+content-length: 96
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
-  "__type": "NotImplemented",
-  "message": "operation CreateResourceMetricsConfiguration is scaffolded but not implemented in this emulator"
+  "__type": "com.amazon.coral.validate#ValidationException",
+  "message": "Unsupported resource type"
 }
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`400` `ValidationException`: the placeholder values failed the operation's input validation.
 
 ### DeleteAlarmMuteRule
 
@@ -494,9 +496,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DeleteAlarmMuteRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmMuteRuleName": "example"
@@ -506,9 +508,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: b6a6a136-f86a-4431-a6d8-d6d49c4a5cd2
+x-amzn-requestid: 1d4a921b-63e5-4489-8c6c-12cdb325526b
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -524,9 +526,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DeleteAlarms
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmNames": [
@@ -538,9 +540,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 307bda63-a50d-4f8a-a9f8-e80b7f2c84a5
+x-amzn-requestid: c7e1b6d4-3b37-47bf-931c-37e984235648
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -556,9 +558,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DeleteAnomalyDetector
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -566,9 +568,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: e6c6b7db-dbb5-4f6e-8994-8f623b3efd7c
+x-amzn-requestid: ef2cd186-056c-4fef-9ae0-b44919b0e89b
 content-length: 195
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.service#MissingRequiredParameterException",
@@ -587,9 +589,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DeleteDashboards
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 30
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DashboardNames": [
@@ -601,9 +603,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: c5f232f2-af8f-44c3-bdab-af361e01de8e
+x-amzn-requestid: 6880f0ca-3438-445e-889c-d2bf6c8f9a0b
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -619,9 +621,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DeleteInsightRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleNames": [
@@ -633,9 +635,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 07dbe332-b74f-4472-87d5-9acf0035bb7b
+x-amzn-requestid: 4c3ea9fc-47e0-4f30-852c-cfa6595832f3
 content-length: 15
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "Failures": []
@@ -653,9 +655,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DeleteMetricDataQueryDefinition
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 16
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Id": "example"
@@ -665,9 +667,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 2dd3a929-fec1-47a7-9478-6f24e72eb40d
+x-amzn-requestid: 688d4543-683a-4bbc-9f4f-706deaa0fe0a
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -683,9 +685,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DeleteMetricStream
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -695,9 +697,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 992de64d-29b9-4171-918b-5bcdb743d9a8
+x-amzn-requestid: 1cf558af-15c1-4734-863e-584a27513154
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -708,14 +710,16 @@ Accepted: the emulator answered `200 OK` even with placeholder values.
 
 Deletes the resource metrics configuration for an Amazon Web Services resource.
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DeleteResourceMetricsConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:monitoring:us-east-1:000000000000:example/example"
@@ -723,19 +727,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: c76da50e-73f2-4df1-9ca9-b5527319a114
-content-length: 135
-date: Wed, 16 Dec 2026 09:56:42 GMT
+x-amzn-requestid: 09ed5aa1-71e0-4ef2-bd72-441f405b09c6
+content-length: 96
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
-  "__type": "NotImplemented",
-  "message": "operation DeleteResourceMetricsConfiguration is scaffolded but not implemented in this emulator"
+  "__type": "com.amazon.coral.validate#ValidationException",
+  "message": "Unsupported resource type"
 }
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`400` `ValidationException`: the placeholder values failed the operation's input validation.
 
 ### DescribeAlarmContributors
 
@@ -746,9 +750,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DescribeAlarmContributors
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmName": "example"
@@ -758,9 +762,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 9e972485-8d1a-483f-b2ca-40037c39d7d5
+x-amzn-requestid: f63c8b5e-371b-423c-b994-c1a9cfdb2a0d
 content-length: 123
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazonaws.cloudwatch.v2010_08_01#ResourceNotFoundException",
@@ -779,9 +783,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DescribeAlarmHistory
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -789,16 +793,16 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 778fe16e-a54d-44e5-9e46-25dd1db1d760
-content-length: 1370
-date: Wed, 16 Dec 2026 09:56:42 GMT
+x-amzn-requestid: 45f3c6d5-0620-4b32-b2a1-7c1537455bb4
+content-length: 1369
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "AlarmHistoryItems": [
     {
       "AlarmName": "docs-demo-order-spike",
       "AlarmType": "MetricAlarm",
-      "Timestamp": 1797415002.451,
+      "Timestamp": 1798748038.433,
       "HistoryItemType": "StateUpdate",
       "HistorySummary": "Alarm updated from INSUFFICIENT_DATA to ALARM",
       "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"INSUFFICIENT_DATA\",\"stateReason\":\"Unchecked: Initial alarm creation\"},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"docs demo\"}}"
@@ -806,10 +810,10 @@ date: Wed, 16 Dec 2026 09:56:42 GMT
     {
       "AlarmName": "docs-demo-order-spike",
       "AlarmType": "MetricAlarm",
-      "Timestamp": 1797415002.448,
+      "Timestamp": 1798748038.43,
       "HistoryItemType": "ConfigurationUpdate",
       "HistorySummary": "Alarm \"docs-demo-order-spike\" created",
-      "HistoryData": "{\"version\":\"1.0\",\"type\":\"Create\",\"createdAlarm\":{\"alarmName\":\"docs-demo-order-spike\",\"alarmArn\":\"arn:aws:cloudwatch:us-east-1:000000000000:alarm:docs-demo-order-spike\",\"alarmConfigurationUpdatedTimestamp\":\"2026-12-16T09:56:42.448+0000\",\"namespace\":\"DocsDemo\",\"metricName\":\"Orders\",\"extendedStatistic\":\"SUM\",\"period\":300,\"dimensions\":[{\"value\":\"checkout\",\"name\":\"Service\"}],\"threshold\":100.0,\"comparisonOperator\":\"GreaterThanThreshold\",\"evaluationPeriods\":1,\"treatMissingData\":\"notBreaching\",\"stateValue\":\"INSUFFICIENT_DATA\",\"stateUpdatedTimestamp\":\"2026-12-16T09:56:42.448+0000\",\"actionsEnabled\":true,\"alarmActions\":[],\"insufficientDataActions\":[],\"okactions\":[]}}"
+      "HistoryData": "{\"version\":\"1.0\",\"type\":\"Create\",\"createdAlarm\":{\"alarmName\":\"docs-demo-order-spike\",\"alarmArn\":\"arn:aws:cloudwatch:us-east-1:000000000000:alarm:docs-demo-order-spike\",\"alarmConfigurationUpdatedTimestamp\":\"2026-12-31T20:13:58.430+0000\",\"namespace\":\"DocsDemo\",\"metricName\":\"Orders\",\"extendedStatistic\":\"SUM\",\"period\":300,\"dimensions\":[{\"value\":\"checkout\",\"name\":\"Service\"}],\"threshold\":100.0,\"comparisonOperator\":\"GreaterThanThreshold\",\"evaluationPeriods\":1,\"treatMissingData\":\"notBreaching\",\"stateValue\":\"INSUFFICIENT_DATA\",\"stateUpdatedTimestamp\":\"2026-12-31T20:13:58.430+0000\",\"actionsEnabled\":true,\"alarmActions\":[],\"insufficientDataActions\":[],\"okactions\":[]}}"
     }
   ]
 }
@@ -826,9 +830,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DescribeAlarms
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -836,9 +840,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 334a0193-7aa1-4c2c-af1a-ef51c9610893
+x-amzn-requestid: 1a10f266-58a2-4443-bb7e-67e38710b435
 content-length: 55
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "CompositeAlarms": [],
@@ -858,9 +862,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DescribeAlarmsForMetric
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "MetricName": "example",
@@ -871,9 +875,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 71aeaa01-ef9b-46c5-9e50-75fde4a56955
+x-amzn-requestid: bc67b5e7-0c20-4ff9-b58b-07513c63f0de
 content-length: 19
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "MetricAlarms": []
@@ -891,9 +895,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DescribeAnomalyDetectors
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -901,9 +905,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: fbec2939-06ee-4186-a3b6-3f0f92180d90
+x-amzn-requestid: ed06a354-46b1-481d-8cf7-9166dc22fa25
 content-length: 23
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "AnomalyDetectors": []
@@ -921,9 +925,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DescribeInsightRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -931,9 +935,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 1585a511-9605-41fe-a1bc-c8d3cd5c16c2
+x-amzn-requestid: 31193964-b7d5-4967-aa49-935a4a7c3b27
 content-length: 19
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "InsightRules": []
@@ -951,9 +955,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DisableAlarmActions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmNames": [
@@ -965,9 +969,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 6230bd88-2c5b-41be-91c0-f2c4e3af24bf
+x-amzn-requestid: 836a7181-5108-4371-90ac-7f4cf2abd674
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -983,9 +987,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DisableInsightRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleNames": [
@@ -997,9 +1001,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: d8cecb98-9086-4230-a3ea-a3ba0ff84b60
+x-amzn-requestid: 7f4fb6a9-feb9-402d-810c-fc39ab71052f
 content-length: 166
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "Failures": [
@@ -1024,9 +1028,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.DisassociateDatasetKmsKey
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DatasetIdentifier": "example"
@@ -1036,9 +1040,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 83e8d1ea-28f9-48c8-8122-da2734dd49c2
+x-amzn-requestid: 978b1335-06ef-4aaf-9a93-9c3817ce2e01
 content-length: 293
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1057,9 +1061,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.EnableAlarmActions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmNames": [
@@ -1071,9 +1075,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 3450c01a-a9d5-4590-b1b8-58bd598bfaac
+x-amzn-requestid: dd5644eb-bea9-4f06-833e-585c48c6860a
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -1089,9 +1093,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.EnableInsightRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleNames": [
@@ -1103,9 +1107,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 0c549078-3fc8-44b9-88a9-7828af71964a
+x-amzn-requestid: 8a58bb45-0e2a-421e-bbb1-922fba3883c4
 content-length: 166
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "Failures": [
@@ -1130,9 +1134,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetAlarmMuteRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmMuteRuleName": "example"
@@ -1142,9 +1146,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 74464ae9-5925-4b04-b551-80ed4b1be0eb
+x-amzn-requestid: f86de86d-1d1b-418e-b3ed-8ee2fe1835be
 content-length: 129
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazonaws.cloudwatch.v2010_08_01#ResourceNotFoundException",
@@ -1164,9 +1168,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetDashboard
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 27
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DashboardName": "example"
@@ -1176,9 +1180,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: bd6d3e1b-841e-44b9-8d9b-cc7feca1a301
+x-amzn-requestid: 15f69a65-95ae-4ca1-83cd-e7c4d4b53a57
 content-length: 117
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazonaws.cloudwatch.v2010_08_01#DashboardNotFoundError",
@@ -1197,9 +1201,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetDataset
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 31
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DatasetIdentifier": "example"
@@ -1209,9 +1213,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: e371d153-1fb9-460a-a089-abed2be0a894
+x-amzn-requestid: 9cdf5d2f-9ddf-4795-9655-2eed6ee96952
 content-length: 293
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1230,9 +1234,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetInsightRuleReport
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 77
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleName": "example",
@@ -1245,9 +1249,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: d0d22535-c855-467c-971a-065d3568f096
+x-amzn-requestid: 20f4f5a1-f49c-4f2f-93b0-89b18963c757
 content-length: 157
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.service#InvalidParameterValueException",
@@ -1266,9 +1270,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetMetricData
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "MetricDataQueries": [
@@ -1284,9 +1288,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 143a191f-7781-4805-a0df-faf3ae0bcddd
+x-amzn-requestid: b5ac7197-cd0e-42b3-8262-bc0b13e09f0f
 content-length: 137
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1305,9 +1309,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetMetricDataQueryDefinition
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 16
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Id": "example"
@@ -1317,14 +1321,15 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 278024a5-5be3-4cf2-9daa-3d25b97845ee
-content-length: 141
-date: Wed, 16 Dec 2026 09:56:42 GMT
+x-amzn-requestid: b78818ec-677b-4270-ac57-18644380afff
+content-length: 187
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazonaws.cloudwatch.v2010_08_01#ResourceNotFoundException",
   "ResourceType": "MetricDataQueryDefinition",
-  "ResourceId": "example"
+  "ResourceId": "example",
+  "Message": "No query found with id 'example'."
 }
 ```
 
@@ -1339,9 +1344,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetMetricStatistics
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 101
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Namespace": "example",
@@ -1355,9 +1360,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 1a0e4e14-0a3f-4d92-874f-4fc436af8d61
+x-amzn-requestid: ad37bc95-252d-40c8-ab32-7a4ddf268bdc
 content-length: 182
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazonaws.cloudwatch.v2010_08_01#InvalidParameterCombinationException",
@@ -1376,9 +1381,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetMetricStream
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example"
@@ -1388,9 +1393,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 27caea9b-85b1-4f60-a030-8abb1ee10d1a
+x-amzn-requestid: 3bb590f1-92a9-441e-9681-16abf87155f1
 content-length: 128
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazonaws.cloudwatch.v2010_08_01#ResourceNotFoundException",
@@ -1410,9 +1415,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetMetricWidgetImage
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "MetricWidget": "example"
@@ -1422,9 +1427,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: dd0c58ec-0ae8-47ac-97c9-7f19f46dc5ca
+x-amzn-requestid: e070f068-d7c6-47bc-b81a-8f57f61d374b
 content-length: 130
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1443,9 +1448,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetOTelEnrichment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1453,9 +1458,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 52e236d9-bc9a-42be-8831-4e5464df202d
+x-amzn-requestid: 2c8c67fe-62dc-43c6-b322-9ffa6fcd0932
 content-length: 20
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "Status": "Stopped"
@@ -1473,9 +1478,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.GetResourceMetricsConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:monitoring:us-east-1:000000000000:example/example"
@@ -1485,9 +1490,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 0fd4b189-6be4-437e-bf43-1421dc1db6c0
+x-amzn-requestid: d0f04aaf-87d6-415c-87f1-cc9102e67cd9
 content-length: 96
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1506,9 +1511,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.ListAlarmMuteRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1516,9 +1521,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: e74c2fbd-c0ee-4af5-950b-13dbc936b793
+x-amzn-requestid: 8c29227f-514e-4bb1-bcfb-df9214124430
 content-length: 29
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "AlarmMuteRuleSummaries": []
@@ -1536,9 +1541,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.ListDashboards
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1546,9 +1551,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 1dc5ae8b-30b0-4cbd-b8b1-6bee74d87e01
+x-amzn-requestid: c3435aba-0504-47c6-90b6-0e84c5de4046
 content-length: 23
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "DashboardEntries": []
@@ -1566,9 +1571,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.ListManagedInsightRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "arn:aws:monitoring:us-east-1:000000000000:example/example"
@@ -1578,9 +1583,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 7a235c99-0816-47c7-beb8-2254150b62ba
+x-amzn-requestid: 57cf2f79-dbb5-48d5-9663-24fd93e67e39
 content-length: 19
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "ManagedRules": []
@@ -1598,9 +1603,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.ListMetricDataQueryDefinitions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1608,9 +1613,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 2ddca623-3d71-4abc-8b92-743ead055db6
+x-amzn-requestid: 4bdf8acb-d316-4a4c-a155-b9b3af387563
 content-length: 12
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "Items": []
@@ -1628,9 +1633,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.ListMetricStreams
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1638,9 +1643,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 4e2a3498-d778-4972-b093-641c91923cd5
+x-amzn-requestid: 1da28f31-2cb7-455e-baae-1f04eef4f7de
 content-length: 14
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "Entries": []
@@ -1658,9 +1663,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.ListMetrics
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1668,9 +1673,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: d7181a4b-ef0a-4d75-bca9-af87268cf854
-content-length: 84656
-date: Wed, 16 Dec 2026 09:56:42 GMT
+x-amzn-requestid: d5876417-95f4-4d9d-98af-1f8818fe2e08
+content-length: 84343
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "Metrics": [
@@ -1692,7 +1697,7 @@ date: Wed, 16 Dec 2026 09:56:42 GMT
           "Name": "ModelId",
           "Value": "amazon.nova-micro-v1:0"
         }
-… (8559 more lines)
+… (8534 more lines)
 ```
 
 Accepted: the emulator answered `200 OK` even with placeholder values.
@@ -1706,9 +1711,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.ListTagsForResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "arn:aws:monitoring:us-east-1:000000000000:example/example"
@@ -1718,9 +1723,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 0ef1c65f-44d0-4a74-a9aa-87c34c287f96
+x-amzn-requestid: dd3bbf4c-fd0c-4708-a75f-39aeb169f4d4
 content-length: 201
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.service#InvalidParameterValueException",
@@ -1739,9 +1744,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutAlarmMuteRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -1757,9 +1762,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: ba62ef5e-e96e-415f-a84b-add09525cbfd
+x-amzn-requestid: 9d81a6cc-92fa-44af-9309-29a285b0a411
 content-length: 93
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1778,9 +1783,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutAnomalyDetector
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1788,9 +1793,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 6d97d3a0-2bff-48dc-b534-f8afd837a09b
+x-amzn-requestid: bb245317-6af8-463f-9dd5-0b97178b82fc
 content-length: 117
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.service#MissingRequiredParameterException",
@@ -1809,9 +1814,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutCompositeAlarm
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmName": "example",
@@ -1822,9 +1827,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 6edc2136-2d7b-4028-a320-567fd7c06691
+x-amzn-requestid: cb7c5f60-f80d-4df7-a149-dd62dc856a14
 content-length: 208
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1843,9 +1848,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutDashboard
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "DashboardName": "example",
@@ -1856,9 +1861,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: b8ef659e-519d-4706-819d-a81e7300b9a8
+x-amzn-requestid: c9e714b4-ccb8-447f-baf3-1f54925e7241
 content-length: 140
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazonaws.cloudwatch.v2010_08_01#DashboardInvalidInputError",
@@ -1877,9 +1882,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutInsightRule
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "RuleName": "example",
@@ -1890,9 +1895,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: a9fca84e-0ffe-46ca-84d3-08daf0676ba6
+x-amzn-requestid: 352d1cda-333b-49da-b966-07c024288753
 content-length: 133
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.service#InvalidParameterValueException",
@@ -1911,9 +1916,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutLogAlarm
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 392
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmName": "example",
@@ -1936,9 +1941,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 22c9f37a-7794-43d4-80e7-f94232c2e4e7
+x-amzn-requestid: c6775430-c4a4-4695-a3e0-dffb9bd7a8d7
 content-length: 181
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -1957,9 +1962,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutManagedInsightRules
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 119
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ManagedRules": [
@@ -1974,9 +1979,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 108d802c-4a98-455d-93de-3c610b15d061
+x-amzn-requestid: d2c999d2-7bde-4c30-a860-ca9769724e9e
 content-length: 198
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "Failures": [
@@ -2001,9 +2006,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutMetricAlarm
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmName": "example"
@@ -2013,9 +2018,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: db3697b8-5d87-492c-b07a-a4bd0644c5c5
+x-amzn-requestid: 8e42de06-e57a-48d4-85ee-9e8add268b67
 content-length: 99
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.validate#ValidationException",
@@ -2034,9 +2039,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutMetricData
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Namespace": "example"
@@ -2046,9 +2051,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 5f840bde-cd86-4379-b97d-d9a4e6f996a3
+x-amzn-requestid: 6853e5ea-918a-4af2-8d0b-c7492d34b9d9
 content-length: 147
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.service#MissingRequiredParameterException",
@@ -2067,9 +2072,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutMetricDataQueryDefinition
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Path": "example",
@@ -2081,18 +2086,18 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: b82c8e26-f197-495a-9a34-15c567ba858b
+x-amzn-requestid: 102fcc9f-c0d9-429a-b4e7-57534d097c50
 content-length: 266
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
-  "Id": "6d6d670c-87f7-44af-8810-1ae165db7389",
-  "Arn": "arn:aws:cloudwatch:us-east-1:000000000000:metric-query-definition/6d6d670c-87f7-44af-8810-1ae165db7389",
+  "Id": "8fa1dc65-9683-416e-96bf-eb5bf38af424",
+  "Arn": "arn:aws:cloudwatch:us-east-1:000000000000:metric-query-definition/8fa1dc65-9683-416e-96bf-eb5bf38af424",
   "Path": "example",
   "Expression": "example",
   "Type": "PROMQL",
-  "CreatedAt": 1797415002.539,
-  "UpdatedAt": 1797415002.539
+  "CreatedAt": 1798748038.519,
+  "UpdatedAt": 1798748038.519
 }
 ```
 
@@ -2107,9 +2112,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.PutMetricStream
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 184
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Name": "example",
@@ -2122,9 +2127,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 732b5021-665a-4596-a76f-69f20f1b7ab1
+x-amzn-requestid: 9758e4ce-b222-4207-86e7-c84e8a8d1d52
 content-length: 97
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.service#InvalidParameterValueException",
@@ -2143,9 +2148,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.SetAlarmState
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 65
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "AlarmName": "example",
@@ -2157,9 +2162,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 33eb7b26-71b2-49ed-8823-521c7ed940f5
+x-amzn-requestid: 143af467-35c3-4464-81e1-d9e6706dee56
 content-length: 66
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazonaws.cloudwatch.v2010_08_01#ResourceNotFound"
@@ -2177,9 +2182,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.StartMetricStreams
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 21
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Names": [
@@ -2191,9 +2196,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: c7163af4-c046-43d7-9d00-2829dcd7658a
+x-amzn-requestid: e6f4ffbe-2e2c-41a9-ad16-19af6eb28073
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -2209,9 +2214,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.StartOTelEnrichment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2219,13 +2224,13 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 03599f79-a0d4-4a3a-be2a-79088a69dbc4
+x-amzn-requestid: f90e7c6a-0287-4b5a-92d8-d447995082be
 content-length: 82
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
-  "CreatedAt": 1797415002.544,
-  "UpdatedAt": 1797415002.544,
+  "CreatedAt": 1798748038.522,
+  "UpdatedAt": 1798748038.522,
   "EnableTagEnrichment": true
 }
 ```
@@ -2241,9 +2246,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.StopMetricStreams
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 21
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "Names": [
@@ -2255,9 +2260,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: c3a0430d-44e7-4d4a-8147-a9bff66060c8
+x-amzn-requestid: 279e4879-106b-4732-8d93-2247e6c22fc8
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -2273,9 +2278,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.StopOTelEnrichment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2283,9 +2288,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: 82726869-c5f0-4f05-8fe4-84cf21ad1840
+x-amzn-requestid: 01c07888-7f9f-4b69-a4b1-88d6a38bd070
 content-length: 2
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {}
 ```
@@ -2301,9 +2306,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 120
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "arn:aws:monitoring:us-east-1:000000000000:example/example",
@@ -2319,9 +2324,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: fcd216dd-bc2c-4243-96a0-fad21580426d
+x-amzn-requestid: d78f9507-da0d-487a-b71e-c0351d34472d
 content-length: 201
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.service#InvalidParameterValueException",
@@ -2340,9 +2345,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 97
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceARN": "arn:aws:monitoring:us-east-1:000000000000:example/example",
@@ -2355,9 +2360,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: ed593e4d-d941-4b4f-b9af-207801847831
+x-amzn-requestid: da0b85aa-1279-4ffa-b69d-b78e1f0287fe
 content-length: 201
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazon.coral.service#InvalidParameterValueException",
@@ -2376,9 +2381,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.UpdateOTelEnrichment
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -2386,9 +2391,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 404 Not Found
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: f892c067-0bbe-4de6-aedf-4c9d348df64c
+x-amzn-requestid: 1a8a5f27-8aa2-4453-82ee-0850fece52ee
 content-length: 135
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "com.amazonaws.cloudwatch.v2010_08_01#ResourceNotFoundException",
@@ -2407,9 +2412,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: GraniteServiceVersion20100801.UpdateResourceMetricsConfiguration
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095642Z
+X-Amz-Date: 20261231T201358Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/monitoring/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:monitoring:us-east-1:000000000000:example/example"
@@ -2419,9 +2424,9 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/mo
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.0
-x-amzn-requestid: f4bd682c-fa85-4ded-b408-4dcb75f90c60
+x-amzn-requestid: 19b8744c-8991-4270-8f68-a284b1b0bfad
 content-length: 135
-date: Wed, 16 Dec 2026 09:56:42 GMT
+date: Thu, 31 Dec 2026 20:13:58 GMT
 
 {
   "__type": "NotImplemented",

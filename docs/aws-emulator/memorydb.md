@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `memorydb`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `memorydb`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeClusters`:
 
@@ -41,9 +41,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CreateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 133
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserName": "docs-demo",
@@ -63,7 +63,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 240
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "User": {
@@ -90,9 +90,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CreateACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ACLName": "docs-demo",
@@ -108,7 +108,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 179
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "ACL": {
@@ -133,9 +133,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CreateCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 174
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "docs-demo",
@@ -158,8 +158,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 571
-date: Wed, 16 Dec 2026 09:58:08 GMT
+content-length: 661
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "Cluster": {
@@ -176,9 +176,9 @@ date: Wed, 16 Dec 2026 09:58:08 GMT
             "Name": "docs-demo-0001-001",
             "Status": "available",
             "AvailabilityZone": "us-east-1a",
-            "CreateTime": 1797415088.188125,
+            "CreateTime": 1798748087.221299,
             "Endpoint": {
-              "Address": "127.0.174.67",
+              "Address": "127.0.168.137",
               "Port": 6379
             }
           }
@@ -188,10 +188,13 @@ date: Wed, 16 Dec 2026 09:58:08 GMT
     ],
     "AvailabilityMode": "singleaz",
     "ClusterEndpoint": {
-      "Address": "127.0.174.67",
+      "Address": "127.0.168.137",
       "Port": 6379
     },
     "NodeType": "db.t4g.small",
+    "Engine": "valkey",
+    "EngineVersion": "7.3",
+    "ParameterGroupName": "default.memorydb-valkey7",
     "SecurityGroups": [],
     "TLSEnabled": true,
     "ARN": "arn:aws:memorydb:us-east-1:000000000000:cluster/docs-demo",
@@ -211,9 +214,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeClusters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "docs-demo",
@@ -226,8 +229,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 574
-date: Wed, 16 Dec 2026 09:58:08 GMT
+content-length: 664
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "Clusters": [
@@ -245,9 +248,9 @@ date: Wed, 16 Dec 2026 09:58:08 GMT
               "Name": "docs-demo-0001-001",
               "Status": "available",
               "AvailabilityZone": "us-east-1a",
-              "CreateTime": 1797415088.188125,
+              "CreateTime": 1798748087.221299,
               "Endpoint": {
-                "Address": "127.0.174.67",
+                "Address": "127.0.168.137",
                 "Port": 6379
               }
             }
@@ -257,10 +260,13 @@ date: Wed, 16 Dec 2026 09:58:08 GMT
       ],
       "AvailabilityMode": "singleaz",
       "ClusterEndpoint": {
-        "Address": "127.0.174.67",
+        "Address": "127.0.168.137",
         "Port": 6379
       },
       "NodeType": "db.t4g.small",
+      "Engine": "valkey",
+      "EngineVersion": "7.3",
+      "ParameterGroupName": "default.memorydb-valkey7",
       "SecurityGroups": [],
       "TLSEnabled": true,
       "ARN": "arn:aws:memorydb:us-east-1:000000000000:cluster/docs-demo",
@@ -279,9 +285,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DeleteCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 27
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "docs-demo"
@@ -293,8 +299,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 ```http
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
-content-length: 571
-date: Wed, 16 Dec 2026 09:58:08 GMT
+content-length: 661
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "Cluster": {
@@ -311,9 +317,9 @@ date: Wed, 16 Dec 2026 09:58:08 GMT
             "Name": "docs-demo-0001-001",
             "Status": "available",
             "AvailabilityZone": "us-east-1a",
-            "CreateTime": 1797415088.188125,
+            "CreateTime": 1798748087.221299,
             "Endpoint": {
-              "Address": "127.0.174.67",
+              "Address": "127.0.168.137",
               "Port": 6379
             }
           }
@@ -323,10 +329,13 @@ date: Wed, 16 Dec 2026 09:58:08 GMT
     ],
     "AvailabilityMode": "singleaz",
     "ClusterEndpoint": {
-      "Address": "127.0.174.67",
+      "Address": "127.0.168.137",
       "Port": 6379
     },
     "NodeType": "db.t4g.small",
+    "Engine": "valkey",
+    "EngineVersion": "7.3",
+    "ParameterGroupName": "default.memorydb-valkey7",
     "SecurityGroups": [],
     "TLSEnabled": true,
     "ARN": "arn:aws:memorydb:us-east-1:000000000000:cluster/docs-demo",
@@ -344,9 +353,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DeleteACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 23
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ACLName": "docs-demo"
@@ -359,7 +368,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 179
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "ACL": {
@@ -384,9 +393,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DeleteUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 24
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserName": "docs-demo"
@@ -399,7 +408,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 242
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "User": {
@@ -432,9 +441,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.BatchUpdateCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 28
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterNames": [
@@ -447,7 +456,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 119
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -466,9 +475,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CopySnapshot
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SourceSnapshotName": "example",
@@ -480,7 +489,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -499,9 +508,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CreateACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 21
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ACLName": "example"
@@ -512,7 +521,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 164
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "ACL": {
@@ -537,9 +546,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CreateCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 66
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example",
@@ -552,7 +561,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 84
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidParameterValueException",
@@ -571,9 +580,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CreateMultiRegionCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 63
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "MultiRegionClusterNameSuffix": "example",
@@ -585,7 +594,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -604,9 +613,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CreateParameterGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 51
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "example",
@@ -618,7 +627,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 123
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidParameterValueException",
@@ -637,9 +646,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CreateSnapshot
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 50
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example",
@@ -651,7 +660,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 72
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "ClusterNotFoundFault",
@@ -670,9 +679,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CreateSubnetGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SubnetGroupName": "example",
@@ -686,7 +695,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 81
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidSubnet",
@@ -705,9 +714,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.CreateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserName": "example",
@@ -720,7 +729,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 122
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidParameterValueException",
@@ -739,9 +748,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DeleteACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 21
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ACLName": "example"
@@ -752,7 +761,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 121
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidACLStateFault",
@@ -771,9 +780,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DeleteCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example"
@@ -784,7 +793,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 78
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "ClusterNotFoundFault",
@@ -803,9 +812,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DeleteMultiRegionCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 36
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "MultiRegionClusterName": "example"
@@ -816,7 +825,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -835,9 +844,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DeleteParameterGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "example"
@@ -848,7 +857,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 79
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "ParameterGroupNotFoundFault",
@@ -867,9 +876,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DeleteSnapshot
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 26
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SnapshotName": "example"
@@ -880,7 +889,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 83
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "SnapshotNotFoundFault",
@@ -899,9 +908,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DeleteSubnetGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SubnetGroupName": "example"
@@ -912,7 +921,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 81
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "SubnetGroupNotFoundFault",
@@ -931,9 +940,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DeleteUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserName": "example"
@@ -944,7 +953,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "UserNotFoundFault",
@@ -963,9 +972,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeACLs
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -974,7 +983,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 339
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "ACLs": [
@@ -1010,9 +1019,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeClusters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1021,7 +1030,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 15
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "Clusters": []
@@ -1039,9 +1048,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeEngineVersions
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1050,7 +1059,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 579
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "EngineVersions": [
@@ -1086,9 +1095,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeEvents
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1097,7 +1106,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 924
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "Events": [
@@ -1105,19 +1114,19 @@ date: Wed, 16 Dec 2026 09:58:08 GMT
       "SourceName": "example",
       "SourceType": "acl",
       "Message": "Create ACL example operation completed.",
-      "Date": 1797415088.7351441
+      "Date": 1798748087.74729
     },
     {
       "SourceName": "docs-demo",
       "SourceType": "user",
       "Message": "Delete user docs-demo operation completed.",
-      "Date": 1797415088.7223241
+      "Date": 1798748087.7422926
     },
     {
       "SourceName": "docs-demo",
       "SourceType": "acl",
       "Message": "Delete ACL docs-demo operation completed.",
-      "Date": 1797415088.7119038
+      "Date": 1798748087.7396588
     },
 … (26 more lines)
 ```
@@ -1133,9 +1142,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeMultiRegionClusters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1144,7 +1153,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 128
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -1163,9 +1172,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeMultiRegionParameterGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1174,7 +1183,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 135
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -1193,9 +1202,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeMultiRegionParameters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 43
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "MultiRegionParameterGroupName": "example"
@@ -1206,7 +1215,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 130
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -1225,9 +1234,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeParameterGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1236,7 +1245,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 1441
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "ParameterGroups": [
@@ -1272,9 +1281,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeParameters
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "example"
@@ -1285,7 +1294,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 79
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "ParameterGroupNotFoundFault",
@@ -1304,9 +1313,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeReservedNodes
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1315,7 +1324,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 122
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -1334,9 +1343,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeReservedNodesOfferings
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1345,7 +1354,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 131
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -1364,9 +1373,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeServiceUpdates
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1375,7 +1384,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 123
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -1394,9 +1403,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeSnapshots
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1405,7 +1414,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 16
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "Snapshots": []
@@ -1423,9 +1432,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeSubnetGroups
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1434,7 +1443,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 19
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "SubnetGroups": []
@@ -1452,9 +1461,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.DescribeUsers
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 2
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {}
 ```
@@ -1463,7 +1472,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 200 OK
 content-type: application/x-amz-json-1.1
 content-length: 237
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "Users": [
@@ -1495,9 +1504,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.FailoverShard
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example",
@@ -1509,7 +1518,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 77
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "ClusterNotFoundFault",
@@ -1528,9 +1537,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.ListAllowedMultiRegionClusterUpdates
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 36
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "MultiRegionClusterName": "example"
@@ -1541,7 +1550,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 137
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -1560,9 +1569,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.ListAllowedNodeTypeUpdates
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example"
@@ -1573,7 +1582,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 127
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -1592,9 +1601,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.ListTags
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:memorydb:us-east-1:000000000000:example/example"
@@ -1605,7 +1614,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 90
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidARNFault",
@@ -1624,9 +1633,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.PurchaseReservedNodesOffering
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 37
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ReservedNodesOfferingId": "example"
@@ -1637,7 +1646,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 130
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -1656,9 +1665,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.ResetParameterGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 32
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "example"
@@ -1669,7 +1678,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 134
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidParameterCombinationException",
@@ -1688,9 +1697,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.TagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 85
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:memorydb:us-east-1:000000000000:example/example",
@@ -1704,7 +1713,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 91
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidParameterValueException",
@@ -1723,9 +1732,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.UntagResource
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 95
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ResourceArn": "arn:aws:memorydb:us-east-1:000000000000:example/example",
@@ -1739,7 +1748,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 90
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidARNFault",
@@ -1758,9 +1767,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.UpdateACL
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 21
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ACLName": "example"
@@ -1771,7 +1780,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 123
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidParameterCombinationException",
@@ -1790,9 +1799,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.UpdateCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ClusterName": "example"
@@ -1803,7 +1812,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 64
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "ClusterNotFoundFault",
@@ -1822,9 +1831,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.UpdateMultiRegionCluster
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 36
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "MultiRegionClusterName": "example"
@@ -1835,7 +1844,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 501 Not Implemented
 content-type: application/x-amz-json-1.1
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "NotImplemented",
@@ -1854,9 +1863,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.UpdateParameterGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 59
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "ParameterGroupName": "example",
@@ -1870,7 +1879,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 86
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "ParameterGroupNotFoundFault",
@@ -1889,9 +1898,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.UpdateSubnetGroup
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 29
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "SubnetGroupName": "example"
@@ -1902,7 +1911,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 88
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "InvalidParameterValueException",
@@ -1921,9 +1930,9 @@ POST / HTTP/1.1
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AmazonMemoryDB.UpdateUser
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095808Z
+X-Amz-Date: 20261231T201447Z
 Content-Length: 22
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/memorydb/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date;x-amz-target, Signature=<signature>
 
 {
   "UserName": "example"
@@ -1934,7 +1943,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/me
 HTTP/1.1 400 Bad Request
 content-type: application/x-amz-json-1.1
 content-length: 66
-date: Wed, 16 Dec 2026 09:58:08 GMT
+date: Thu, 31 Dec 2026 20:14:47 GMT
 
 {
   "__type": "UserNotFoundFault",

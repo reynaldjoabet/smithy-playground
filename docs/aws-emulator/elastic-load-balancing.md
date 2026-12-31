@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `elasticloadbalancing`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `elasticloadbalancing`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed (form-encoded bodies are shown one parameter per line; on the wire they are a single `&`-joined line).
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `DescribeLoadBalancers`:
 
@@ -39,9 +39,9 @@ Classic load balancers are addressed by name, not ARN. The DNS name that comes b
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 301
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateLoadBalancer
 &Version=2012-06-01
@@ -59,15 +59,15 @@ Action=CreateLoadBalancer
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 339
-date: Wed, 16 Dec 2026 09:57:46 GMT
+content-length: 306
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <CreateLoadBalancerResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <CreateLoadBalancerResult>
-    <DNSName>docs-demo-clb-1329120722.us-east-1.elb.localhost</DNSName>
+    <DNSName>127.0.0.1:33065</DNSName>
   </CreateLoadBalancerResult>
   <ResponseMetadata>
-    <RequestId>028a670d-18c4-4838-ab93-b0bbd18a3e81</RequestId>
+    <RequestId>1112b1ec-c302-4773-ab9a-0127bb1856c8</RequestId>
   </ResponseMetadata>
 </CreateLoadBalancerResponse>
 ```
@@ -82,9 +82,9 @@ The health check target is `PROTOCOL:PORT/path`.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 227
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ConfigureHealthCheck
 &Version=2012-06-01
@@ -102,7 +102,7 @@ Action=ConfigureHealthCheck
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 463
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ConfigureHealthCheckResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <ConfigureHealthCheckResult>
@@ -115,7 +115,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     </HealthCheck>
   </ConfigureHealthCheckResult>
   <ResponseMetadata>
-    <RequestId>e496daec-d0d8-473b-bfed-e2c6a4533385</RequestId>
+    <RequestId>42f92078-042b-4c8d-ba22-5d55b34cf622</RequestId>
   </ResponseMetadata>
 </ConfigureHealthCheckResponse>
 ```
@@ -130,9 +130,9 @@ Listeners, health check and zones.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLoadBalancers
 &Version=2012-06-01
@@ -144,15 +144,15 @@ Action=DescribeLoadBalancers
 ```http
 HTTP/1.1 200 OK
 content-type: text/xml
-content-length: 1547
-date: Wed, 16 Dec 2026 09:57:46 GMT
+content-length: 1514
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <DescribeLoadBalancersResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <DescribeLoadBalancersResult>
     <LoadBalancerDescriptions>
       <member>
         <LoadBalancerName>docs-demo-clb</LoadBalancerName>
-        <DNSName>docs-demo-clb-1329120722.us-east-1.elb.localhost</DNSName>
+        <DNSName>127.0.0.1:33065</DNSName>
         <CanonicalHostedZoneName>docs-demo-clb-1329120722.us-east-1.elb.localhost</CanonicalHostedZoneName>
         <CanonicalHostedZoneNameID>Z35SXDOTRQ7X7K</CanonicalHostedZoneNameID>
         <ListenerDescriptions>
@@ -186,13 +186,13 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
           <HealthyThreshold>3</HealthyThreshold>
         </HealthCheck>
         <SecurityGroups></SecurityGroups>
-        <CreatedTime>2026-12-16T09:57:46.928386Z</CreatedTime>
+        <CreatedTime>2026-12-31T20:14:28.449751Z</CreatedTime>
         <Scheme>internet-facing</Scheme>
       </member>
     </LoadBalancerDescriptions>
   </DescribeLoadBalancersResult>
   <ResponseMetadata>
-    <RequestId>b7313cc5-fb0e-4fdf-af32-e98baaed37fc</RequestId>
+    <RequestId>b78c930f-fcbd-40c5-8ac7-0aa61e924883</RequestId>
   </ResponseMetadata>
 </DescribeLoadBalancersResponse>
 ```
@@ -207,9 +207,9 @@ Deletes the load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 75
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteLoadBalancer
 &Version=2012-06-01
@@ -222,12 +222,12 @@ Action=DeleteLoadBalancer
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 272
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <DeleteLoadBalancerResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <DeleteLoadBalancerResult></DeleteLoadBalancerResult>
   <ResponseMetadata>
-    <RequestId>7414d448-72b4-4e03-b24b-2ec5ab284988</RequestId>
+    <RequestId>70740a0c-2d87-49ca-b87b-594bfc9b24f2</RequestId>
   </ResponseMetadata>
 </DeleteLoadBalancerResponse>
 ```
@@ -242,9 +242,9 @@ Now `LoadBalancerNotFound`.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 88
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLoadBalancers
 &Version=2012-06-01
@@ -256,9 +256,9 @@ Action=DescribeLoadBalancers
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c66051a9-f9f8-45dc-8ef1-9b0f862f8375
+x-amzn-requestid: 65355418-fa17-4e80-ad23-91a1b2983777
 content-length: 306
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -266,7 +266,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;docs-demo-clb&apos;</Message>
   </Error>
-  <RequestId>c66051a9-f9f8-45dc-8ef1-9b0f862f8375</RequestId>
+  <RequestId>65355418-fa17-4e80-ad23-91a1b2983777</RequestId>
 </ErrorResponse>
 ```
 
@@ -274,7 +274,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
 
 Every operation of the model, each called once with placeholder values for its required members only (`example`, `1`, the first enum value, and so on), with the emulator's real answer. A placeholder rarely names a real resource, so most answers are the operation's validation or not-found error; that is still the exact response shape a client has to handle. Every request and response shows all of its headers, as in the walkthrough.
 
-Of 29 operations, 3 accepted the placeholder call, 4 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.595* answered `501` in 1.0.385 and were captured again on 2026-11-24.
+Of 29 operations, 3 accepted the placeholder call, 2 answer `501 NotImplemented`, and the rest refused it with a modelled error. Operations marked *Implemented as of emulator 1.0.1528* answered `501` in 1.0.1285. Operations marked *Implemented as of emulator 1.0.595* answered `501` in 1.0.385 and were captured again on 2026-11-24.
 
 ### AddTags
 
@@ -284,9 +284,9 @@ Adds the specified tags to the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AddTags
 &Version=2012-06-01
@@ -297,9 +297,9 @@ Action=AddTags
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d018a2eb-9fca-42f8-95d0-39991cdc9ca2
+x-amzn-requestid: 784a3378-09bd-4fb9-83b1-31cb1824089b
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -307,7 +307,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>d018a2eb-9fca-42f8-95d0-39991cdc9ca2</RequestId>
+  <RequestId>784a3378-09bd-4fb9-83b1-31cb1824089b</RequestId>
 </ErrorResponse>
 ```
 
@@ -321,9 +321,9 @@ Associates one or more security groups with your load balancer in a virtual priv
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 116
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ApplySecurityGroupsToLoadBalancer
 &Version=2012-06-01
@@ -334,9 +334,9 @@ Action=ApplySecurityGroupsToLoadBalancer
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 83942916-2a2e-4ebf-9e1b-208db35d91e7
+x-amzn-requestid: c39b2d48-b031-4a0b-b666-5b1bab487dec
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -344,7 +344,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>83942916-2a2e-4ebf-9e1b-208db35d91e7</RequestId>
+  <RequestId>c39b2d48-b031-4a0b-b666-5b1bab487dec</RequestId>
 </ErrorResponse>
 ```
 
@@ -358,9 +358,9 @@ Adds one or more subnets to the set of configured subnets for the specified load
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 103
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=AttachLoadBalancerToSubnets
 &Version=2012-06-01
@@ -371,9 +371,9 @@ Action=AttachLoadBalancerToSubnets
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 325af021-0306-4a23-ac26-6e4a8036f2c8
+x-amzn-requestid: b9ce8393-d786-487b-90c5-a9239ae626e8
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -381,7 +381,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>325af021-0306-4a23-ac26-6e4a8036f2c8</RequestId>
+  <RequestId>b9ce8393-d786-487b-90c5-a9239ae626e8</RequestId>
 </ErrorResponse>
 ```
 
@@ -395,9 +395,9 @@ Specifies the health check settings to use when evaluating the health state of y
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 207
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ConfigureHealthCheck
 &Version=2012-06-01
@@ -412,9 +412,9 @@ Action=ConfigureHealthCheck
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 314c5361-3ea8-4c58-a162-cb78fa1b9538
+x-amzn-requestid: cc32d185-5b11-473e-8b56-454d552ae9ef
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -422,7 +422,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>ValidationError</Code>
     <Message>HealthCheck Target must begin with one of HTTP, TCP, HTTPS, SSL</Message>
   </Error>
-  <RequestId>314c5361-3ea8-4c58-a162-cb78fa1b9538</RequestId>
+  <RequestId>cc32d185-5b11-473e-8b56-454d552ae9ef</RequestId>
 </ErrorResponse>
 ```
 
@@ -436,9 +436,9 @@ Generates a stickiness policy with sticky session lifetimes that follow that of 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 120
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateAppCookieStickinessPolicy
 &Version=2012-06-01
@@ -450,9 +450,9 @@ Action=CreateAppCookieStickinessPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c3c5e009-248f-45ad-8e2b-d4a44e8f2a1a
+x-amzn-requestid: 023abe6e-da40-48e4-baf9-3200b32d1e1f
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -460,7 +460,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>c3c5e009-248f-45ad-8e2b-d4a44e8f2a1a</RequestId>
+  <RequestId>023abe6e-da40-48e4-baf9-3200b32d1e1f</RequestId>
 </ErrorResponse>
 ```
 
@@ -474,9 +474,9 @@ Generates a stickiness policy with sticky session lifetimes controlled by the li
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 100
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateLBCookieStickinessPolicy
 &Version=2012-06-01
@@ -487,9 +487,9 @@ Action=CreateLBCookieStickinessPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 53ab119b-0442-42c3-a87b-04dd9977ce06
+x-amzn-requestid: 916ea3b9-3a01-4cb9-a62b-250ef12cf5cb
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -497,7 +497,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>53ab119b-0442-42c3-a87b-04dd9977ce06</RequestId>
+  <RequestId>916ea3b9-3a01-4cb9-a62b-250ef12cf5cb</RequestId>
 </ErrorResponse>
 ```
 
@@ -511,9 +511,9 @@ Creates a Classic Load Balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 177
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateLoadBalancer
 &Version=2012-06-01
@@ -526,9 +526,9 @@ Action=CreateLoadBalancer
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3fd169bf-b844-4fa7-96f8-201678c2aa2b
+x-amzn-requestid: 65e81866-abdd-450d-b05e-12521f8b97ee
 content-length: 299
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -536,7 +536,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>ValidationError</Code>
     <Message>at least one of AvailabilityZones or Subnets must be specified</Message>
   </Error>
-  <RequestId>3fd169bf-b844-4fa7-96f8-201678c2aa2b</RequestId>
+  <RequestId>65e81866-abdd-450d-b05e-12521f8b97ee</RequestId>
 </ErrorResponse>
 ```
 
@@ -550,9 +550,9 @@ Creates one or more listeners for the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 186
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateLoadBalancerListeners
 &Version=2012-06-01
@@ -565,9 +565,9 @@ Action=CreateLoadBalancerListeners
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: a3eb8f17-939e-441f-a142-6aa620557ad6
+x-amzn-requestid: 6e4a8ccf-28b8-49b3-a88f-aafa087dfc55
 content-length: 282
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -575,7 +575,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>ValidationError</Code>
     <Message>Protocol must be one of HTTP, TCP, HTTPS, SSL</Message>
   </Error>
-  <RequestId>a3eb8f17-939e-441f-a142-6aa620557ad6</RequestId>
+  <RequestId>6e4a8ccf-28b8-49b3-a88f-aafa087dfc55</RequestId>
 </ErrorResponse>
 ```
 
@@ -589,9 +589,9 @@ Creates a policy with the specified attributes for the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 117
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=CreateLoadBalancerPolicy
 &Version=2012-06-01
@@ -603,9 +603,9 @@ Action=CreateLoadBalancerPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 40029581-ab23-4f2a-8df2-3633a1327810
+x-amzn-requestid: 20f09792-3261-4d44-9a88-9ac0677c6c34
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -613,7 +613,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>PolicyTypeNotFound</Code>
     <Message>There is no LoadBalancerPolicyType named &apos;example&apos;</Message>
   </Error>
-  <RequestId>40029581-ab23-4f2a-8df2-3633a1327810</RequestId>
+  <RequestId>20f09792-3261-4d44-9a88-9ac0677c6c34</RequestId>
 </ErrorResponse>
 ```
 
@@ -627,9 +627,9 @@ Deletes the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 69
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteLoadBalancer
 &Version=2012-06-01
@@ -640,12 +640,12 @@ Action=DeleteLoadBalancer
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 272
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <DeleteLoadBalancerResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <DeleteLoadBalancerResult></DeleteLoadBalancerResult>
   <ResponseMetadata>
-    <RequestId>d06b147c-2352-4e1e-b236-7c9a9b1a75ce</RequestId>
+    <RequestId>a8c57e0c-3b39-406f-aa50-e65c3d23bfd3</RequestId>
   </ResponseMetadata>
 </DeleteLoadBalancerResponse>
 ```
@@ -660,9 +660,9 @@ Deletes the specified listeners from the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 107
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteLoadBalancerListeners
 &Version=2012-06-01
@@ -673,9 +673,9 @@ Action=DeleteLoadBalancerListeners
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b3ccd79c-db31-43cf-a6e9-cb83661d9307
+x-amzn-requestid: 1624445a-1fd8-4f44-a560-45d580b0265f
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -683,7 +683,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>b3ccd79c-db31-43cf-a6e9-cb83661d9307</RequestId>
+  <RequestId>1624445a-1fd8-4f44-a560-45d580b0265f</RequestId>
 </ErrorResponse>
 ```
 
@@ -697,9 +697,9 @@ Deletes the specified policy from the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095746Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 94
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeleteLoadBalancerPolicy
 &Version=2012-06-01
@@ -710,9 +710,9 @@ Action=DeleteLoadBalancerPolicy
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 1fcbcc7b-3e40-446f-9e5a-b78eb6ca102f
+x-amzn-requestid: 125e1307-e97d-42ab-a54f-2524652246ff
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:46 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -720,7 +720,7 @@ date: Wed, 16 Dec 2026 09:57:46 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>1fcbcc7b-3e40-446f-9e5a-b78eb6ca102f</RequestId>
+  <RequestId>125e1307-e97d-42ab-a54f-2524652246ff</RequestId>
 </ErrorResponse>
 ```
 
@@ -734,9 +734,9 @@ Deregisters the specified instances from the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DeregisterInstancesFromLoadBalancer
 &Version=2012-06-01
@@ -746,9 +746,9 @@ Action=DeregisterInstancesFromLoadBalancer
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 0a00a0d7-6498-48bd-80c0-84eb3c82238b
+x-amzn-requestid: 6772c6bd-b7b7-43eb-b701-770c7b2f2977
 content-length: 309
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -757,7 +757,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>MalformedInput</Code>
     <Message>1 validation error detected: Value null at &apos;instances&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>0a00a0d7-6498-48bd-80c0-84eb3c82238b</RequestId>
+  <RequestId>6772c6bd-b7b7-43eb-b701-770c7b2f2977</RequestId>
 </ErrorResponse>
 ```
 
@@ -771,9 +771,9 @@ Describes the current Elastic Load Balancing resource limits for your AWS accoun
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeAccountLimits
 &Version=2012-06-01
@@ -782,9 +782,9 @@ Action=DescribeAccountLimits
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: text/xml
-x-amzn-requestid: 02268b7d-8a43-4c2d-b181-d72a04ede0ef
+x-amzn-requestid: 4ab510fe-3af3-4e18-8b0a-ffb0665aab6d
 content-length: 320
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -792,7 +792,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>NotImplemented</Code>
     <Message>operation DescribeAccountLimits is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>02268b7d-8a43-4c2d-b181-d72a04ede0ef</RequestId>
+  <RequestId>4ab510fe-3af3-4e18-8b0a-ffb0665aab6d</RequestId>
 </ErrorResponse>
 ```
 
@@ -806,9 +806,9 @@ Describes the state of the specified instances with respect to the specified loa
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeInstanceHealth
 &Version=2012-06-01
@@ -818,9 +818,9 @@ Action=DescribeInstanceHealth
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 43bd9bf5-8366-42ee-9a22-0a61d67aff3a
+x-amzn-requestid: 20943a02-3698-46d2-9832-c7e0a351a3f3
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -828,7 +828,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>43bd9bf5-8366-42ee-9a22-0a61d67aff3a</RequestId>
+  <RequestId>20943a02-3698-46d2-9832-c7e0a351a3f3</RequestId>
 </ErrorResponse>
 ```
 
@@ -842,9 +842,9 @@ Describes the attributes for the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 81
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLoadBalancerAttributes
 &Version=2012-06-01
@@ -854,9 +854,9 @@ Action=DescribeLoadBalancerAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3d994062-6f8c-467f-9b8a-a6a634c1dd5c
+x-amzn-requestid: c52bfb4f-e33b-4d8f-b410-56582fd83fe9
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -864,7 +864,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>3d994062-6f8c-467f-9b8a-a6a634c1dd5c</RequestId>
+  <RequestId>c52bfb4f-e33b-4d8f-b410-56582fd83fe9</RequestId>
 </ErrorResponse>
 ```
 
@@ -878,9 +878,9 @@ Describes the specified policies.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 54
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLoadBalancerPolicies
 &Version=2012-06-01
@@ -890,7 +890,7 @@ Action=DescribeLoadBalancerPolicies
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 39007
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <DescribeLoadBalancerPoliciesResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <DescribeLoadBalancerPoliciesResult>
@@ -925,9 +925,9 @@ Describes the specified load balancer policy types or all load balancer policy t
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLoadBalancerPolicyTypes
 &Version=2012-06-01
@@ -936,9 +936,9 @@ Action=DescribeLoadBalancerPolicyTypes
 ```http
 HTTP/1.1 501 Not Implemented
 content-type: text/xml
-x-amzn-requestid: 7acaed37-b017-45d0-aa73-d7aab61ccece
+x-amzn-requestid: c937f227-7ce3-4c06-967d-0af3149d6bb1
 content-length: 330
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -946,7 +946,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>NotImplemented</Code>
     <Message>operation DescribeLoadBalancerPolicyTypes is scaffolded but not implemented in this emulator</Message>
   </Error>
-  <RequestId>7acaed37-b017-45d0-aa73-d7aab61ccece</RequestId>
+  <RequestId>c937f227-7ce3-4c06-967d-0af3149d6bb1</RequestId>
 </ErrorResponse>
 ```
 
@@ -960,9 +960,9 @@ Describes the specified the load balancers.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 47
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeLoadBalancers
 &Version=2012-06-01
@@ -972,14 +972,14 @@ Action=DescribeLoadBalancers
 HTTP/1.1 200 OK
 content-type: text/xml
 content-length: 337
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <DescribeLoadBalancersResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <DescribeLoadBalancersResult>
     <LoadBalancerDescriptions></LoadBalancerDescriptions>
   </DescribeLoadBalancersResult>
   <ResponseMetadata>
-    <RequestId>d47e7c4e-52e1-4fc7-a69e-09cabac17dfd</RequestId>
+    <RequestId>7fed8dfa-215d-404b-ad4a-8fb431ef3c31</RequestId>
   </ResponseMetadata>
 </DescribeLoadBalancersResponse>
 ```
@@ -994,9 +994,9 @@ Describes the tags associated with the specified load balancers.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 73
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DescribeTags
 &Version=2012-06-01
@@ -1006,9 +1006,9 @@ Action=DescribeTags
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 56b65ca2-cb10-46ca-b6c4-c387ef4bd986
+x-amzn-requestid: 04bddc33-528a-41eb-ada2-760a5f449f5b
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -1016,7 +1016,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>56b65ca2-cb10-46ca-b6c4-c387ef4bd986</RequestId>
+  <RequestId>04bddc33-528a-41eb-ada2-760a5f449f5b</RequestId>
 </ErrorResponse>
 ```
 
@@ -1030,9 +1030,9 @@ Removes the specified subnets from the set of configured subnets for the load ba
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 105
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DetachLoadBalancerFromSubnets
 &Version=2012-06-01
@@ -1043,9 +1043,9 @@ Action=DetachLoadBalancerFromSubnets
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: b7f03b1c-3246-4500-ae4f-9bdd31c822f1
+x-amzn-requestid: 555d7298-a966-49dd-886a-9dc5b585a92a
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -1053,7 +1053,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>b7f03b1c-3246-4500-ae4f-9bdd31c822f1</RequestId>
+  <RequestId>555d7298-a966-49dd-886a-9dc5b585a92a</RequestId>
 </ErrorResponse>
 ```
 
@@ -1069,9 +1069,9 @@ Removes the specified Availability Zones from the set of Availability Zones for 
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 125
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=DisableAvailabilityZonesForLoadBalancer
 &Version=2012-06-01
@@ -1082,9 +1082,9 @@ Action=DisableAvailabilityZonesForLoadBalancer
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d206bc6c-9b2d-4cb6-88e5-a83dd7416cf3
+x-amzn-requestid: 4809dbbc-9ba2-4b7e-a3cc-9a4ef4c0c491
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -1092,7 +1092,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>d206bc6c-9b2d-4cb6-88e5-a83dd7416cf3</RequestId>
+  <RequestId>4809dbbc-9ba2-4b7e-a3cc-9a4ef4c0c491</RequestId>
 </ErrorResponse>
 ```
 
@@ -1106,9 +1106,9 @@ Adds the specified Availability Zones to the set of Availability Zones for the s
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 124
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=EnableAvailabilityZonesForLoadBalancer
 &Version=2012-06-01
@@ -1119,9 +1119,9 @@ Action=EnableAvailabilityZonesForLoadBalancer
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 651f1453-1423-493d-a224-d4f84d8fa0a2
+x-amzn-requestid: 6f526312-d421-4e0c-b98f-984f25780ca3
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -1129,7 +1129,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>651f1453-1423-493d-a224-d4f84d8fa0a2</RequestId>
+  <RequestId>6f526312-d421-4e0c-b98f-984f25780ca3</RequestId>
 </ErrorResponse>
 ```
 
@@ -1143,9 +1143,9 @@ Modifies the attributes of the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 79
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=ModifyLoadBalancerAttributes
 &Version=2012-06-01
@@ -1155,9 +1155,9 @@ Action=ModifyLoadBalancerAttributes
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 78dacba7-8f5a-4182-b5de-e3840037123b
+x-amzn-requestid: f452d6e2-1c2d-497e-85ee-38affdbff892
 content-length: 322
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -1166,7 +1166,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>MalformedInput</Code>
     <Message>1 validation error detected: Value null at &apos;loadBalancerAttributes&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>78dacba7-8f5a-4182-b5de-e3840037123b</RequestId>
+  <RequestId>f452d6e2-1c2d-497e-85ee-38affdbff892</RequestId>
 </ErrorResponse>
 ```
 
@@ -1180,9 +1180,9 @@ Adds the specified instances to the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 84
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RegisterInstancesWithLoadBalancer
 &Version=2012-06-01
@@ -1192,9 +1192,9 @@ Action=RegisterInstancesWithLoadBalancer
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: c4add4fc-708e-4486-9ffb-efade16bbfaa
+x-amzn-requestid: 07ff6358-bf4f-4b3b-8116-27381e762cbc
 content-length: 309
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -1203,7 +1203,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>MalformedInput</Code>
     <Message>1 validation error detected: Value null at &apos;instances&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>c4add4fc-708e-4486-9ffb-efade16bbfaa</RequestId>
+  <RequestId>07ff6358-bf4f-4b3b-8116-27381e762cbc</RequestId>
 </ErrorResponse>
 ```
 
@@ -1217,9 +1217,9 @@ Removes one or more tags from the specified load balancer.
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 71
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=RemoveTags
 &Version=2012-06-01
@@ -1229,9 +1229,9 @@ Action=RemoveTags
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: cfa86864-8c78-41fc-82d4-43b29c088c9c
+x-amzn-requestid: 1484e0a0-b654-4508-ba4f-38926b575d0c
 content-length: 304
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <?xml version="1.0"?>
 <ErrorResponse>
@@ -1240,7 +1240,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>MalformedInput</Code>
     <Message>1 validation error detected: Value null at &apos;tags&apos; failed to satisfy constraint: Member must not be null</Message>
   </Error>
-  <RequestId>cfa86864-8c78-41fc-82d4-43b29c088c9c</RequestId>
+  <RequestId>1484e0a0-b654-4508-ba4f-38926b575d0c</RequestId>
 </ErrorResponse>
 ```
 
@@ -1250,13 +1250,15 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
 
 Sets the certificate that terminates the specified listener's SSL connections.
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 132
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetLoadBalancerListenerSSLCertificate
 &Version=2012-06-01
@@ -1266,35 +1268,37 @@ Action=SetLoadBalancerListenerSSLCertificate
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 18350e9f-b4e4-403e-bab2-d2db7eceb64c
-content-length: 336
-date: Wed, 16 Dec 2026 09:57:47 GMT
+x-amzn-requestid: 8bb7e0d0-3e1f-4394-b1dc-a6e6c41ef4c5
+content-length: 300
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
-    <Type>Receiver</Type>
-    <Code>NotImplemented</Code>
-    <Message>operation SetLoadBalancerListenerSSLCertificate is scaffolded but not implemented in this emulator</Message>
+    <Type>Sender</Type>
+    <Code>LoadBalancerNotFound</Code>
+    <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>18350e9f-b4e4-403e-bab2-d2db7eceb64c</RequestId>
+  <RequestId>8bb7e0d0-3e1f-4394-b1dc-a6e6c41ef4c5</RequestId>
 </ErrorResponse>
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`400` `LoadBalancerNotFound`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### SetLoadBalancerPoliciesForBackendServer
 
 Replaces the set of policies associated with the specified port on which the EC2 instance is listening with a new set of policies.
 
+*Implemented as of emulator 1.0.1528 (captured 2027-01-01).*
+
 ```http
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 134
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetLoadBalancerPoliciesForBackendServer
 &Version=2012-06-01
@@ -1304,23 +1308,23 @@ Action=SetLoadBalancerPoliciesForBackendServer
 ```
 
 ```http
-HTTP/1.1 501 Not Implemented
+HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: d7ef7963-3e15-4916-9c0c-81269ea1e55b
-content-length: 338
-date: Wed, 16 Dec 2026 09:57:47 GMT
+x-amzn-requestid: b95706e0-658e-4cbe-9376-753d4d63d6b3
+content-length: 300
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
-    <Type>Receiver</Type>
-    <Code>NotImplemented</Code>
-    <Message>operation SetLoadBalancerPoliciesForBackendServer is scaffolded but not implemented in this emulator</Message>
+    <Type>Sender</Type>
+    <Code>LoadBalancerNotFound</Code>
+    <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>d7ef7963-3e15-4916-9c0c-81269ea1e55b</RequestId>
+  <RequestId>b95706e0-658e-4cbe-9376-753d4d63d6b3</RequestId>
 </ErrorResponse>
 ```
 
-Not implemented in the emulator yet: it answers `501 NotImplemented` for every request to this operation.
+`400` `LoadBalancerNotFound`: the placeholder identifiers name nothing that exists, so this is the operation's not-found error.
 
 ### SetLoadBalancerPoliciesOfListener
 
@@ -1330,9 +1334,9 @@ Replaces the current set of policies for the specified load balancer port with t
 POST / HTTP/1.1
 Content-Type: application/x-www-form-urlencoded; charset=utf-8
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095747Z
+X-Amz-Date: 20261231T201428Z
 Content-Length: 132
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 Action=SetLoadBalancerPoliciesOfListener
 &Version=2012-06-01
@@ -1344,9 +1348,9 @@ Action=SetLoadBalancerPoliciesOfListener
 ```http
 HTTP/1.1 400 Bad Request
 content-type: text/xml
-x-amzn-requestid: 3b66ee0e-9822-443b-ad6b-7c5a2f570e6b
+x-amzn-requestid: af8814cf-4e56-4e97-92c3-40d999e80f39
 content-length: 300
-date: Wed, 16 Dec 2026 09:57:47 GMT
+date: Thu, 31 Dec 2026 20:14:28 GMT
 
 <ErrorResponse xmlns="http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/">
   <Error>
@@ -1354,7 +1358,7 @@ date: Wed, 16 Dec 2026 09:57:47 GMT
     <Code>LoadBalancerNotFound</Code>
     <Message>There is no ACTIVE Load Balancer named &apos;example&apos;</Message>
   </Error>
-  <RequestId>3b66ee0e-9822-443b-ad6b-7c5a2f570e6b</RequestId>
+  <RequestId>af8814cf-4e56-4e97-92c3-40d999e80f39</RequestId>
 </ErrorResponse>
 ```
 

@@ -10,7 +10,7 @@
 
 ## Calling the emulator
 
-Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2026-12-16 (emulator 1.0.1285). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53globalresolver`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
+Every request and response on this page was sent to and returned by a running AWS Emulator at `https://127.0.0.1:9297` on 2027-01-01 (emulator 1.0.1528). Requests are signed with SigV4 for Region `us-east-1` and signing name `route53globalresolver`, using the credentials the emulator writes to `~/.aws/emulator/9297/emulator_credentials`; its certificate authority is `~/.aws/emulator/9297/ca.pem`. The access key, signatures and any secrets the emulator returned are replaced with placeholders such as `<redacted>`, and bodies are pretty-printed. Every header is shown exactly as it went over the wire, in order: the client sends no `User-Agent`, and each response keeps all of the emulator's headers.
 
 The AWS CLI and SDKs need nothing more than the environment variables from the [Docker setup](README.md#running-the-emulator-in-docker). With plain `curl`, which signs requests itself, this is `ListGlobalResolvers`:
 
@@ -36,9 +36,9 @@ Anycast DNS resolvers in the Regions listed.
 POST /global-resolver HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 111
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "docs-demo",
@@ -58,14 +58,14 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 452
-date: Wed, 16 Dec 2026 09:58:25 GMT
+content-length: 450
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "id": "gr-000000000001",
   "arn": "arn:aws:route53globalresolver:us-east-1:000000000000:global-resolver/gr-000000000001",
   "clientToken": "docs-demo-1",
-  "createdAt": 1797415105.7558322,
+  "createdAt": 1798748096.8752837,
   "dnsName": "gr-000000000001.resolver.route53globalresolver.aws",
   "ipAddressType": "IPV4",
   "publicIpStatus": "ENABLED_RESERVED",
@@ -79,7 +79,7 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
     "eu-west-1"
   ],
   "status": "CREATING",
-  "updatedAt": 1797415105.7558322
+  "updatedAt": 1798748096.8752837
 }
 ```
 
@@ -93,9 +93,9 @@ A view holds the settings and rules for a set of clients.
 POST /dns-views/gr-000000000001 HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 74
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "office",
@@ -110,7 +110,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 375
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "id": "dnsv-000000000002",
@@ -121,8 +121,8 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
   "firewallRulesFailOpen": "DISABLED",
   "name": "office",
   "globalResolverId": "gr-000000000001",
-  "createdAt": 1797415105.7632375,
-  "updatedAt": 1797415105.7632375,
+  "createdAt": 1798748096.9242032,
+  "updatedAt": 1798748096.9242032,
   "status": "CREATING"
 }
 ```
@@ -137,9 +137,9 @@ Clients from this network may query the view, over DoH.
 POST /access-sources HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 126
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "dnsViewId": "dnsv-000000000002",
@@ -156,19 +156,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 321
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "arn": "arn:aws:route53globalresolver:us-east-1:000000000000:access-source/as-000000000003",
   "cidr": "203.0.113.0/24",
-  "createdAt": 1797415105.7685287,
+  "createdAt": 1798748096.9279463,
   "id": "as-000000000003",
   "ipAddressType": "IPV4",
   "name": "office-network",
   "dnsViewId": "dnsv-000000000002",
   "protocol": "DOH",
   "status": "CREATING",
-  "updatedAt": 1797415105.7685287
+  "updatedAt": 1798748096.9279463
 }
 ```
 
@@ -180,9 +180,9 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
 POST /firewall-domain-lists/gr-000000000001 HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 46
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "blocked",
@@ -196,17 +196,17 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 280
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "arn": "arn:aws:route53globalresolver:us-east-1:000000000000:firewall-domain-list/fdl-000000000004",
   "globalResolverId": "gr-000000000001",
-  "createdAt": 1797415105.7733033,
+  "createdAt": 1798748096.9304955,
   "domainCount": 0,
   "id": "fdl-000000000004",
   "name": "blocked",
   "status": "CREATING",
-  "updatedAt": 1797415105.7733033
+  "updatedAt": 1798748096.9304955
 }
 ```
 
@@ -218,9 +218,9 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
 PATCH /firewall-domain-lists/fdl-000000000004/domains HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 53
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "operation": "ADD",
@@ -236,7 +236,7 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 62
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "id": "fdl-000000000004",
@@ -253,9 +253,9 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
 POST /firewall-rules HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 184
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "dnsViewId": "dnsv-000000000002",
@@ -274,19 +274,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 265
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "action": "BLOCK",
   "blockResponse": "NXDOMAIN",
-  "createdAt": 1797415105.7829065,
+  "createdAt": 1798748096.9341085,
   "firewallDomainListId": "fdl-000000000004",
   "id": "fr-000000000005",
   "name": "block-listed",
   "priority": 100,
   "dnsViewId": "dnsv-000000000002",
   "status": "CREATING",
-  "updatedAt": 1797415105.7829065
+  "updatedAt": 1798748096.9341085
 }
 ```
 
@@ -297,8 +297,8 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
 ```http
 GET /firewall-rules/fr-000000000005 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -307,19 +307,19 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 265
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "action": "BLOCK",
   "blockResponse": "NXDOMAIN",
-  "createdAt": 1797415105.7829065,
+  "createdAt": 1798748096.9341085,
   "firewallDomainListId": "fdl-000000000004",
   "id": "fr-000000000005",
   "name": "block-listed",
   "priority": 100,
   "dnsViewId": "dnsv-000000000002",
   "status": "CREATING",
-  "updatedAt": 1797415105.7829065
+  "updatedAt": 1798748096.9341085
 }
 ```
 
@@ -330,8 +330,8 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
 ```http
 GET /global-resolver/gr-000000000001 HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 **Response**
@@ -339,8 +339,8 @@ Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/ro
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 452
-date: Wed, 16 Dec 2026 09:58:25 GMT
+content-length: 450
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "id": "gr-000000000001",
@@ -352,8 +352,8 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
     "us-east-1",
     "eu-west-1"
   ],
-  "createdAt": 1797415105.7558322,
-  "updatedAt": 1797415105.7558322,
+  "createdAt": 1798748096.8752837,
+  "updatedAt": 1798748096.8752837,
   "status": "CREATING",
   "ipv4Addresses": [
     "198.18.0.2",
@@ -378,9 +378,9 @@ Associates a Route 53 private hosted zone with a Route 53 Global Resolver resour
 POST /hosted-zone-associations/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 103
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:route53globalresolver:us-east-1:000000000000:example/example",
@@ -393,7 +393,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 120
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -411,9 +411,9 @@ Creates multiple DNS firewall rules in a single operation.
 POST /firewall-rules/batch-create HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 101
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "firewallRules": [
@@ -432,7 +432,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 124
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -450,9 +450,9 @@ Deletes multiple DNS firewall rules in a single operation.
 POST /firewall-rules/batch-delete HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "firewallRules": [
@@ -468,7 +468,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 124
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -486,9 +486,9 @@ Updates multiple DNS firewall rules in a single operation.
 POST /firewall-rules/batch-update HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 48
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "firewallRules": [
@@ -504,7 +504,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 124
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -522,9 +522,9 @@ Creates an access source for a DNS view.
 POST /access-sources HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 41
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "dnsViewId": "example",
@@ -537,7 +537,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 102
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -554,8 +554,8 @@ Creates an access token for a DNS view.
 ```http
 POST /tokens/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -563,7 +563,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 118
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -581,9 +581,9 @@ Creates a core network endpoint, which enables DNS resolution for Amazon Web Ser
 POST /core-network-endpoints HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 177
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "coreNetworkArn": "arn:aws:route53globalresolver:us-east-1:000000000000:example/example",
@@ -602,7 +602,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 235
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ValidationException",
@@ -627,9 +627,9 @@ Creates a DNS view within a Route 53 Global Resolver.
 POST /dns-views/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example"
@@ -641,7 +641,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 109
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -659,9 +659,9 @@ Creates a firewall domain list.
 POST /firewall-domain-lists/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example"
@@ -673,7 +673,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 109
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -691,9 +691,9 @@ Creates a DNS firewall rule.
 POST /firewall-rules HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 57
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "action": "ALLOW",
@@ -707,7 +707,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 158
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ValidationException",
@@ -726,9 +726,9 @@ Creates a new Route 53 Global Resolver instance.
 POST /global-resolver HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201456Z
 Content-Length: 40
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example",
@@ -743,7 +743,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 231
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ValidationException",
@@ -767,8 +767,8 @@ Deletes an access source.
 ```http
 DELETE /access-sources/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -776,7 +776,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 107
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -793,8 +793,8 @@ Deletes an access token.
 ```http
 DELETE /tokens/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -802,7 +802,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 118
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -819,8 +819,8 @@ Deletes a core network endpoint.
 ```http
 DELETE /core-network-endpoints/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -828,7 +828,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 114
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -845,8 +845,8 @@ Deletes a DNS view.
 ```http
 DELETE /dns-views/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -854,7 +854,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 114
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -871,8 +871,8 @@ Deletes a firewall domain list.
 ```http
 DELETE /firewall-domain-lists/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -880,7 +880,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -897,8 +897,8 @@ Deletes a DNS firewall rule.
 ```http
 DELETE /firewall-rules/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -906,7 +906,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 119
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -923,8 +923,8 @@ Deletes a Route 53 Global Resolver instance.
 ```http
 DELETE /global-resolver/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -932,7 +932,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 109
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -949,8 +949,8 @@ Disables a DNS view, preventing it from serving DNS queries.
 ```http
 PATCH /dns-views/example/disable HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -958,7 +958,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 115
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -975,8 +975,8 @@ Disassociates a Route 53 private hosted zone from a Route 53 Global Resolver res
 ```http
 DELETE /hosted-zone-associations/hosted-zone/example/resource-arn/arn%3Aaws%3Aroute53globalresolver%3Aus-east-1%3A000000000000%3Aexample/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -984,7 +984,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 123
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -1001,8 +1001,8 @@ Enables a disabled DNS view, allowing it to serve DNS queries again.
 ```http
 PATCH /dns-views/example/enable HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1010,7 +1010,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 114
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -1027,8 +1027,8 @@ Retrieves information about an access source.
 ```http
 GET /access-sources/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1036,7 +1036,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 107
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1053,8 +1053,8 @@ Retrieves information about an access token.
 ```http
 GET /tokens/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1062,7 +1062,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 115
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -1079,8 +1079,8 @@ Retrieves information about a core network endpoint.
 ```http
 GET /core-network-endpoints/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1088,7 +1088,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 114
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1105,8 +1105,8 @@ Retrieves information about a DNS view.
 ```http
 GET /dns-views/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1114,7 +1114,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 102
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1131,8 +1131,8 @@ Retrieves information about a firewall domain list.
 ```http
 GET /firewall-domain-lists/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1140,7 +1140,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1157,8 +1157,8 @@ Retrieves information about a DNS firewall rule.
 ```http
 GET /firewall-rules/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1166,7 +1166,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 102
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1183,8 +1183,8 @@ Retrieves information about a Route 53 Global Resolver instance.
 ```http
 GET /global-resolver/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1192,7 +1192,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 109
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1209,8 +1209,8 @@ Retrieves information about a hosted zone association.
 ```http
 GET /hosted-zone-associations/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201456Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1218,7 +1218,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 125
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -1235,8 +1235,8 @@ Retrieves information about an Amazon Web Services-managed firewall domain list.
 ```http
 GET /managed-firewall-domain-lists/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1244,7 +1244,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 129
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -1262,9 +1262,9 @@ Imports a list of domains from an Amazon S3 file into a firewall domain list.
 PATCH /firewall-domain-lists/example/domains/s3_file_url HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 49
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "domainFileUrl": "example",
@@ -1277,7 +1277,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 122
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:56 GMT
 
 {
   "__type": "NotImplemented",
@@ -1294,29 +1294,29 @@ Lists all access sources with pagination support.
 ```http
 GET /access-sources HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 341
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "accessSources": [
     {
       "arn": "arn:aws:route53globalresolver:us-east-1:000000000000:access-source/as-000000000003",
       "cidr": "203.0.113.0/24",
-      "createdAt": 1797415105.7685287,
+      "createdAt": 1798748096.9279463,
       "id": "as-000000000003",
       "ipAddressType": "IPV4",
       "name": "office-network",
       "dnsViewId": "dnsv-000000000002",
       "protocol": "DOH",
       "status": "CREATING",
-      "updatedAt": 1797415105.7685287
+      "updatedAt": 1798748096.9279463
     }
   ]
 }
@@ -1331,8 +1331,8 @@ Lists all access tokens for a DNS view with pagination support.
 ```http
 GET /tokens/dns-view/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1340,7 +1340,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 117
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "NotImplemented",
@@ -1357,15 +1357,15 @@ Lists the core network endpoints in your Amazon Web Services account, with pagin
 ```http
 GET /core-network-endpoints HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 27
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "coreNetworkEndpoints": []
@@ -1381,8 +1381,8 @@ Lists all DNS views for a Route 53 Global Resolver with pagination support.
 ```http
 GET /dns-views/resolver/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1390,7 +1390,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 104
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1407,26 +1407,26 @@ Lists all firewall domain lists for a Route 53 Global Resolver with pagination s
 ```http
 GET /firewall-domain-lists HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 290
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "firewallDomainLists": [
     {
       "arn": "arn:aws:route53globalresolver:us-east-1:000000000000:firewall-domain-list/fdl-000000000004",
       "globalResolverId": "gr-000000000001",
-      "createdAt": 1797415105.7733033,
+      "createdAt": 1798748096.9304955,
       "id": "fdl-000000000004",
       "name": "blocked",
       "status": "UPDATING",
-      "updatedAt": 1797415105.7769823
+      "updatedAt": 1798748096.9324107
     }
   ]
 }
@@ -1441,8 +1441,8 @@ Lists all the domains in DNS Firewall domain list you have created.
 ```http
 GET /firewall-domain-lists/example/domains HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1450,7 +1450,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 113
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1467,8 +1467,8 @@ Lists all DNS firewall rules for a DNS view with pagination support.
 ```http
 GET /firewall-rules?dnsview_id=example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1476,7 +1476,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 101
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1493,15 +1493,15 @@ Lists all Route 53 Global Resolver instances in your account with pagination sup
 ```http
 GET /global-resolver HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
 HTTP/1.1 200 OK
 content-type: application/json
-content-length: 474
-date: Wed, 16 Dec 2026 09:58:25 GMT
+content-length: 472
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "globalResolvers": [
@@ -1515,8 +1515,8 @@ date: Wed, 16 Dec 2026 09:58:25 GMT
         "us-east-1",
         "eu-west-1"
       ],
-      "createdAt": 1797415105.7558322,
-      "updatedAt": 1797415105.7558322,
+      "createdAt": 1798748096.8752837,
+      "updatedAt": 1798748096.8752837,
       "status": "CREATING",
       "ipv4Addresses": [
         "198.18.0.2",
@@ -1535,8 +1535,8 @@ Lists hosted zone associations with pagination support.
 ```http
 GET /hosted-zone-associations HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1544,7 +1544,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 127
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "NotImplemented",
@@ -1561,8 +1561,8 @@ Returns a paginated list of the Amazon Web Services Managed DNS Lists and the ca
 ```http
 GET /list-managed-firewall-domain-lists/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1570,7 +1570,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 131
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "NotImplemented",
@@ -1587,8 +1587,8 @@ Lists the DNS views that have been shared with your Amazon Web Services account 
 ```http
 GET /shared-dns-views HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1596,7 +1596,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 119
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "NotImplemented",
@@ -1614,9 +1614,9 @@ Lists the tags associated with a Route 53 Global Resolver resource.
 POST /get-all-tags HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 86
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:route53globalresolver:us-east-1:000000000000:example/example"
@@ -1628,7 +1628,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 306
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1653,9 +1653,9 @@ Adds or updates tags for a Route 53 Global Resolver resource.
 POST /tag-resource HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 115
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:route53globalresolver:us-east-1:000000000000:example/example",
@@ -1670,7 +1670,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 306
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1695,9 +1695,9 @@ Removes tags from a Route 53 Global Resolver resource.
 POST /untag-resource HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 108
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "resourceArn": "arn:aws:route53globalresolver:us-east-1:000000000000:example/example",
@@ -1712,7 +1712,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 306
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1736,8 +1736,8 @@ Updates the configuration of an access source.
 ```http
 PATCH /access-sources/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1745,7 +1745,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 107
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1763,9 +1763,9 @@ Updates the configuration of an access token.
 PATCH /tokens/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095825Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 18
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "name": "example"
@@ -1777,7 +1777,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 118
-date: Wed, 16 Dec 2026 09:58:25 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "NotImplemented",
@@ -1794,8 +1794,8 @@ Updates the configuration of a core network endpoint.
 ```http
 PATCH /core-network-endpoints/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1803,7 +1803,7 @@ HTTP/1.1 404 Not Found
 content-type: application/json
 x-amzn-errortype: ResourceNotFoundException
 content-length: 114
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ResourceNotFoundException",
@@ -1820,8 +1820,8 @@ Updates the configuration of a DNS view.
 ```http
 PATCH /dns-views/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1829,7 +1829,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 114
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "NotImplemented",
@@ -1847,9 +1847,9 @@ Updates a DNS Firewall domain list from an array of specified domains.
 PATCH /firewall-domain-lists/example/domains HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 45
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "domains": [
@@ -1864,7 +1864,7 @@ HTTP/1.1 400 Bad Request
 content-type: application/json
 x-amzn-errortype: ValidationException
 content-length: 209
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "ValidationException",
@@ -1889,9 +1889,9 @@ Updates the configuration of a DNS firewall rule.
 PATCH /firewall-rules/example HTTP/1.1
 Content-Type: application/json
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
+X-Amz-Date: 20261231T201457Z
 Content-Length: 25
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=content-length;content-type;host;x-amz-date, Signature=<signature>
 
 {
   "clientToken": "example"
@@ -1903,7 +1903,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 119
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "NotImplemented",
@@ -1920,8 +1920,8 @@ Updates the configuration of a Route 53 Global Resolver instance.
 ```http
 PATCH /global-resolver/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1929,7 +1929,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 121
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "NotImplemented",
@@ -1946,8 +1946,8 @@ Updates the configuration of a hosted zone association.
 ```http
 PATCH /hosted-zone-associations/example HTTP/1.1
 Host: 127.0.0.1:9297
-X-Amz-Date: 20261216T095826Z
-Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261216/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
+X-Amz-Date: 20261231T201457Z
+Authorization: AWS4-HMAC-SHA256 Credential=<access-key-id>/20261231/us-east-1/route53globalresolver/aws4_request, SignedHeaders=host;x-amz-date, Signature=<signature>
 ```
 
 ```http
@@ -1955,7 +1955,7 @@ HTTP/1.1 501 Not Implemented
 content-type: application/json
 x-amzn-errortype: NotImplemented
 content-length: 128
-date: Wed, 16 Dec 2026 09:58:26 GMT
+date: Thu, 31 Dec 2026 20:14:57 GMT
 
 {
   "__type": "NotImplemented",
