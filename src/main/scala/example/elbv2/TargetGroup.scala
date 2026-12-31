@@ -25,7 +25,8 @@ final case class TargetGroup(
     targetType: scala.Option[TargetTypeEnum] = scala.None,
     protocolVersion: scala.Option[java.lang.String] = scala.None,
     ipAddressType: scala.Option[TargetGroupIpAddressTypeEnum] = scala.None,
-    targetControlPort: scala.Option[scala.Int] = scala.None
+    targetControlPort: scala.Option[scala.Int] = scala.None,
+    quicCidEncryption: scala.Option[QuicCidEncryption] = scala.None
 )
 
 object TargetGroup {
@@ -53,7 +54,8 @@ object TargetGroup {
     rt.MemberDef("TargetType", () => TargetTypeEnum.schema, rt.Traits.empty),
     rt.MemberDef("ProtocolVersion", () => rt.Prelude.String, rt.Traits.empty),
     rt.MemberDef("IpAddressType", () => TargetGroupIpAddressTypeEnum.schema, rt.Traits.empty),
-    rt.MemberDef("TargetControlPort", () => rt.Prelude.Integer, rt.Traits.empty)
+    rt.MemberDef("TargetControlPort", () => rt.Prelude.Integer, rt.Traits.empty),
+    rt.MemberDef("QuicCidEncryption", () => QuicCidEncryption.schema, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[TargetGroup] =

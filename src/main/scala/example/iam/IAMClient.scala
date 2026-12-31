@@ -15,7 +15,8 @@ trait IAMClient {
   def acceptDelegationRequest(input: AcceptDelegationRequestRequest): scala.Unit
 
   /**
-    * Creates an IAM role from the specified role template.
+    * Acquires an IAM role from the specified role template, creating the role if it does not
+    * already exist in the account.
     */
   def acquireRole(input: AcquireRoleRequest): AcquireRoleResponse
 

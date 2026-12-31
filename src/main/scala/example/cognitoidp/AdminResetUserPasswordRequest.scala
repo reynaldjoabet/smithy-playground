@@ -9,7 +9,8 @@ import smithy.scala.runtime as rt
 final case class AdminResetUserPasswordRequest(
     userPoolId: java.lang.String,
     username: java.lang.String,
-    clientMetadata: scala.Option[ClientMetadataType] = scala.None
+    clientMetadata: scala.Option[ClientMetadataType] = scala.None,
+    messageAction: scala.Option[AdminResetUserPasswordMessageActionType] = scala.None
 )
 
 object AdminResetUserPasswordRequest {
@@ -21,7 +22,12 @@ object AdminResetUserPasswordRequest {
   )(
     rt.MemberDef("UserPoolId", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
     rt.MemberDef("Username", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
-    rt.MemberDef("ClientMetadata", () => ClientMetadataType.schema, rt.Traits.empty)
+    rt.MemberDef("ClientMetadata", () => ClientMetadataType.schema, rt.Traits.empty),
+    rt.MemberDef(
+      "MessageAction",
+      () => AdminResetUserPasswordMessageActionType.schema,
+      rt.Traits.empty
+    )
   )
 
   given codec: rt.SchemaCodec[AdminResetUserPasswordRequest] =

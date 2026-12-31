@@ -25,17 +25,6 @@ object ClientProtocol {
     * with.
     */
   def forService(service: ServiceInfo, json: JsonEngine = JsonEngine.Jackson): ClientProtocol =
-    service.protocol match {
-      case ProtocolInfo.AwsJson1_0 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_0, json)
-      case ProtocolInfo.AwsJson1_1 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_1, json)
-      case ProtocolInfo.RpcV2Json  => new RpcV2JsonProtocol(service, json)
-      case ProtocolInfo.RpcV2Cbor  => new RpcV2CborProtocol(service)
-      case ProtocolInfo.RestJson1  => new RestJson1Protocol(json)
-      case ProtocolInfo.AwsQuery   => new AwsQueryProtocol(service)
-      case other                   =>
-        throw new UnsupportedOperationException(
-          s"${service.id}: the ${other.traitId} protocol isn't implemented in this runtime"
-        )
-    }
+    ProtocolRegistry.defaults(json).resolve(service)
 
 }

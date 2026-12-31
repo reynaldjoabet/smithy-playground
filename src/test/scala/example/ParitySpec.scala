@@ -20,6 +20,28 @@ class ParitySpec extends munit.FunSuite {
   private def read[A](text: String)(using c: SchemaCodec[A]): A =
     json.deserialize(text.getBytes(UTF_8))(r => c.read(r, c.schema))
 
+  List[Codec](json, new CborCodec, new AvroSchemaCodec).foreach { format =>
+    test(s"${format.mediaType} exchanges sparse structures and union cases across derivations") {
+      import example.mirror.weather as m
+      import example.weather as h
+
+      def exchange[A: SchemaCodec, B: SchemaCodec](value: A): B = {
+        val writer = summon[SchemaCodec[A]]
+        val reader = summon[SchemaCodec[B]]
+        val bytes  = format.serialize(w => writer.write(w, writer.schema, value))
+        format.deserialize(bytes)(r => reader.read(r, reader.schema))
+      }
+
+      val date   = Some(java.time.Instant.ofEpochSecond(1795687200))
+      val hearth =
+        h.GetForecastOutput(Some(List(Some(h.Day(date, Some("été"))), None)), None, h.Kind.Rain(3))
+      val mirror =
+        m.GetForecastOutput(Some(List(Some(m.Day(date, Some("été"))), None)), None, m.Kind.Rain(3))
+      assertEquals(exchange[h.GetForecastOutput, m.GetForecastOutput](hearth), mirror)
+      assertEquals(exchange[m.GetForecastOutput, h.GetForecastOutput](mirror), hearth)
+    }
+  }
+
   test("DynamoDB: a recursive AttributeValue item") {
     import example.mirror.dynamodb as m
     import example.dynamodb as h

@@ -8,6 +8,7 @@ enum MessageType(val value: java.lang.String) derives CanEqual {
   case RAW         extends MessageType("RAW")
   case DIGEST      extends MessageType("DIGEST")
   case EXTERNAL_MU extends MessageType("EXTERNAL_MU")
+  case PRE_HASH    extends MessageType("PRE_HASH")
 
   /**
     * A value this client doesn't know (added to the model later).

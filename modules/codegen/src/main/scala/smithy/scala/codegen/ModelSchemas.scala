@@ -1,10 +1,8 @@
 package smithy.scala.codegen
 
 import scala.collection.mutable
-import scala.jdk.CollectionConverters.*
-import scala.jdk.OptionConverters.*
 
-import software.amazon.smithy.model.shapes.{ListShape, MapShape, MemberShape, Shape}
+import software.amazon.smithy.model.shapes.Shape
 import software.amazon.smithy.model.shapes.ShapeId as SmithyId
 import software.amazon.smithy.model.Model
 import smithy.scala.runtime as rt
@@ -22,6 +20,7 @@ object ModelSchemas {
 
   private val carried =
     List(rt.Traits.Required, rt.Traits.Sparse, rt.Traits.JsonName, rt.Traits.TimestampFormat)
+      .map(SmithyId.from)
 
   def of(model: Model, id: SmithyId): rt.Schema = new Builder(model).schema(id)
 
@@ -33,25 +32,20 @@ object ModelSchemas {
     def schema(id: SmithyId): rt.Schema = built.getOrElseUpdate(id, build(model.expectShape(id)))
 
     private def build(shape: Shape): rt.Schema = {
-      val id                                               = rt.ShapeId(shape.getId.getNamespace, shape.getId.getName)
-      val traits                                           = traitsOf(shape)
-      def members(ms: Seq[MemberShape]): Seq[rt.MemberDef] =
-        ms.map(m => rt.MemberDef(m.getMemberName, () => schema(m.getTarget), traitsOf(m)))
+      val id                                       = rt.ShapeId(shape.getId.getNamespace, shape.getId.getName)
+      val traits                                   = traitsOf(shape)
+      def aggregate(kind: rt.ShapeType): rt.Schema = {
+        val members = SchemaAnalysis
+          .members(shape)
+          .map(m => rt.MemberDef(m.getMemberName, () => schema(m.getTarget), traitsOf(m)))
+        rt.Schema.aggregate(id, kind, traits)(members*)
+      }
       shape.getType.name match {
-        case "STRUCTURE" =>
-          rt.Schema.aggregate(id, rt.ShapeType.Structure, traits)(
-            members(shape.members.asScala.toSeq)*
-          )
-        case "UNION" =>
-          rt.Schema.aggregate(id, rt.ShapeType.Union, traits)(members(shape.members.asScala.toSeq)*)
-        case "LIST" | "SET" =>
-          rt.Schema.aggregate(id, rt.ShapeType.List, traits)(
-            members(Seq(shape.asInstanceOf[ListShape].getMember))*
-          )
-        case "MAP" =>
-          val map = shape.asInstanceOf[MapShape]
-          rt.Schema.aggregate(id, rt.ShapeType.Map, traits)(members(Seq(map.getKey, map.getValue))*)
-        case other => rt.Schema.simple(id, simpleType(shape, other), traits)
+        case "STRUCTURE"    => aggregate(rt.ShapeType.Structure)
+        case "UNION"        => aggregate(rt.ShapeType.Union)
+        case "LIST" | "SET" => aggregate(rt.ShapeType.List)
+        case "MAP"          => aggregate(rt.ShapeType.Map)
+        case other          => rt.Schema.simple(id, simpleType(shape, other), traits)
       }
     }
 
@@ -77,12 +71,7 @@ object ModelSchemas {
     }
 
     private def traitsOf(shape: Shape): rt.Traits =
-      rt.Traits(carried.flatMap { traitId =>
-        shape
-          .findTrait(traitId)
-          .toScala
-          .map(t => traitId -> t.toNode.asStringNode.toScala.fold("")(_.getValue))
-      }*)
+      rt.Traits(SchemaAnalysis.traits(shape, carried)*)
 
   }
 

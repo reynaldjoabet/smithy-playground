@@ -202,10 +202,22 @@ trait CognitoIdentityProviderClient {
   def adminUserGlobalSignOut(input: AdminUserGlobalSignOutRequest): AdminUserGlobalSignOutResponse
 
   /**
+    * Assigns an Amazon Cognito managed login branding style to an app client.
+    */
+  def associateManagedLoginBranding(
+      input: AssociateManagedLoginBrandingRequest
+  ): AssociateManagedLoginBrandingResponse
+
+  /**
     * Begins setup of time-based one-time password (TOTP) multi-factor authentication (MFA) for a
     * user, with a unique private key that Amazon Cognito generates and returns in the API response.
     */
   def associateSoftwareToken(input: AssociateSoftwareTokenRequest): AssociateSoftwareTokenResponse
+
+  /**
+    * Assigns a set of Amazon Cognito terms documents to an app client.
+    */
+  def associateTerms(input: AssociateTermsRequest): AssociateTermsResponse
 
   /**
     * Cancels a point-in-time recovery of a user pool before Amazon Cognito applies any changes.
@@ -259,8 +271,7 @@ trait CognitoIdentityProviderClient {
   def createIdentityProvider(input: CreateIdentityProviderRequest): CreateIdentityProviderResponse
 
   /**
-    * Creates a new set of branding settings for a user pool style and associates it with an app
-    * client.
+    * Creates a new set of branding settings for a user pool style in Amazon Cognito.
     */
   def createManagedLoginBranding(
       input: CreateManagedLoginBrandingRequest
@@ -272,7 +283,7 @@ trait CognitoIdentityProviderClient {
   def createResourceServer(input: CreateResourceServerRequest): CreateResourceServerResponse
 
   /**
-    * Creates terms documents for the requested app client.
+    * Creates terms documents in an Amazon Cognito user pool.
     */
   def createTerms(input: CreateTermsRequest): CreateTermsResponse
 
@@ -456,6 +467,18 @@ trait CognitoIdentityProviderClient {
   def describeUserPoolDomain(input: DescribeUserPoolDomainRequest): DescribeUserPoolDomainResponse
 
   /**
+    * Removes the assignment of a managed login branding style from an app client.
+    */
+  def disassociateManagedLoginBranding(
+      input: DisassociateManagedLoginBrandingRequest
+  ): DisassociateManagedLoginBrandingResponse
+
+  /**
+    * Removes the assignment of a set of terms documents from an app client.
+    */
+  def disassociateTerms(input: DisassociateTermsRequest): DisassociateTermsResponse
+
+  /**
     * Given a device key, deletes a remembered device as the currently signed-in user.
     */
   def forgetDevice(input: ForgetDeviceRequest): scala.Unit
@@ -616,6 +639,20 @@ trait CognitoIdentityProviderClient {
   def listIdentityProviders(input: ListIdentityProvidersRequest): ListIdentityProvidersResponse
 
   /**
+    * Returns the app clients that display a managed login branding style.
+    */
+  def listManagedLoginBrandingAssociations(
+      input: ListManagedLoginBrandingAssociationsRequest
+  ): ListManagedLoginBrandingAssociationsResponse
+
+  /**
+    * Returns the managed login branding styles in a user pool, with a summary of each.
+    */
+  def listManagedLoginBrandings(
+      input: ListManagedLoginBrandingsRequest
+  ): ListManagedLoginBrandingsResponse
+
+  /**
     * Lists the point-in-time recoveries of a user pool, including the active recovery and past
     * recoveries.
     */
@@ -637,6 +674,11 @@ trait CognitoIdentityProviderClient {
     * Returns details about all terms documents for the requested user pool.
     */
   def listTerms(input: ListTermsRequest): ListTermsResponse
+
+  /**
+    * Returns the app clients that display a set of terms documents.
+    */
+  def listTermsAssociations(input: ListTermsAssociationsRequest): ListTermsAssociationsResponse
 
   /**
     * Given a user pool ID, returns user import jobs and their details.
@@ -813,7 +855,7 @@ trait CognitoIdentityProviderClient {
   def updateCIMDPolicy(input: UpdateCIMDPolicyRequest): UpdateCIMDPolicyResponse
 
   /**
-    * Changes the cache state of a client metadata document URL for a client ID metadata document
+    * Changes the cache state of a client metadata document URL for a Client ID Metadata Document
     * (CIMD) policy.
     */
   def updateClientMetadataURLState(
@@ -1370,6 +1412,18 @@ object CognitoIdentityProviderClient {
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
+    lazy val AssociateManagedLoginBranding: rt.Operation[
+      AssociateManagedLoginBrandingRequest,
+      AssociateManagedLoginBrandingResponse
+    ] =
+      rt.Operation.of[AssociateManagedLoginBrandingRequest, AssociateManagedLoginBrandingResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "AssociateManagedLoginBranding"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val AssociateSoftwareToken
         : rt.Operation[AssociateSoftwareTokenRequest, AssociateSoftwareTokenResponse] =
       rt.Operation.of[AssociateSoftwareTokenRequest, AssociateSoftwareTokenResponse](
@@ -1378,6 +1432,15 @@ object CognitoIdentityProviderClient {
           ConcurrentModificationException *: ForbiddenException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: SoftwareTokenMFANotFoundException *: EmptyTuple
         ],
         scala.collection.immutable.List()
+      )
+
+    lazy val AssociateTerms: rt.Operation[AssociateTermsRequest, AssociateTermsResponse] =
+      rt.Operation.of[AssociateTermsRequest, AssociateTermsResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "AssociateTerms"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
       )
 
     lazy val CancelPointInTimeRecovery
@@ -1808,6 +1871,28 @@ object CognitoIdentityProviderClient {
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
+    lazy val DisassociateManagedLoginBranding: rt.Operation[
+      DisassociateManagedLoginBrandingRequest,
+      DisassociateManagedLoginBrandingResponse
+    ] =
+      rt.Operation
+        .of[DisassociateManagedLoginBrandingRequest, DisassociateManagedLoginBrandingResponse](
+          rt.ShapeId("com.amazonaws.cognitoidentityprovider", "DisassociateManagedLoginBranding"),
+          rt.TypeRegistry.of[
+            ConcurrentModificationException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+          ],
+          scala.collection.immutable.List("aws.auth#sigv4")
+        )
+
+    lazy val DisassociateTerms: rt.Operation[DisassociateTermsRequest, DisassociateTermsResponse] =
+      rt.Operation.of[DisassociateTermsRequest, DisassociateTermsResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "DisassociateTerms"),
+        rt.TypeRegistry.of[
+          ConcurrentModificationException *: InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val ForgetDevice: rt.Operation[ForgetDeviceRequest, scala.Unit] =
       rt.Operation.of[ForgetDeviceRequest, scala.Unit](
         rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ForgetDevice"),
@@ -2082,6 +2167,31 @@ object CognitoIdentityProviderClient {
         scala.collection.immutable.List("aws.auth#sigv4")
       )
 
+    lazy val ListManagedLoginBrandingAssociations: rt.Operation[
+      ListManagedLoginBrandingAssociationsRequest,
+      ListManagedLoginBrandingAssociationsResponse
+    ] =
+      rt.Operation.of[
+        ListManagedLoginBrandingAssociationsRequest,
+        ListManagedLoginBrandingAssociationsResponse
+      ](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ListManagedLoginBrandingAssociations"),
+        rt.TypeRegistry.of[
+          InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val ListManagedLoginBrandings
+        : rt.Operation[ListManagedLoginBrandingsRequest, ListManagedLoginBrandingsResponse] =
+      rt.Operation.of[ListManagedLoginBrandingsRequest, ListManagedLoginBrandingsResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ListManagedLoginBrandings"),
+        rt.TypeRegistry.of[
+          InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
     lazy val ListPointInTimeRecoveries
         : rt.Operation[ListPointInTimeRecoveriesRequest, ListPointInTimeRecoveriesResponse] =
       rt.Operation.of[ListPointInTimeRecoveriesRequest, ListPointInTimeRecoveriesResponse](
@@ -2115,6 +2225,16 @@ object CognitoIdentityProviderClient {
     lazy val ListTerms: rt.Operation[ListTermsRequest, ListTermsResponse] =
       rt.Operation.of[ListTermsRequest, ListTermsResponse](
         rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ListTerms"),
+        rt.TypeRegistry.of[
+          InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
+        ],
+        scala.collection.immutable.List("aws.auth#sigv4")
+      )
+
+    lazy val ListTermsAssociations
+        : rt.Operation[ListTermsAssociationsRequest, ListTermsAssociationsResponse] =
+      rt.Operation.of[ListTermsAssociationsRequest, ListTermsAssociationsResponse](
+        rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ListTermsAssociations"),
         rt.TypeRegistry.of[
           InternalErrorException *: InvalidParameterException *: NotAuthorizedException *: OperationNotEnabledException *: ResourceNotFoundException *: TooManyRequestsException *: EmptyTuple
         ],
@@ -2691,9 +2811,17 @@ object CognitoIdentityProviderClient {
         input: AdminUserGlobalSignOutRequest
     ): AdminUserGlobalSignOutResponse = pipeline.invoke(Operations.AdminUserGlobalSignOut, input)
 
+    def associateManagedLoginBranding(
+        input: AssociateManagedLoginBrandingRequest
+    ): AssociateManagedLoginBrandingResponse =
+      pipeline.invoke(Operations.AssociateManagedLoginBranding, input)
+
     def associateSoftwareToken(
         input: AssociateSoftwareTokenRequest
     ): AssociateSoftwareTokenResponse = pipeline.invoke(Operations.AssociateSoftwareToken, input)
+
+    def associateTerms(input: AssociateTermsRequest): AssociateTermsResponse =
+      pipeline.invoke(Operations.AssociateTerms, input)
 
     def cancelPointInTimeRecovery(
         input: CancelPointInTimeRecoveryRequest
@@ -2851,6 +2979,14 @@ object CognitoIdentityProviderClient {
         input: DescribeUserPoolDomainRequest
     ): DescribeUserPoolDomainResponse = pipeline.invoke(Operations.DescribeUserPoolDomain, input)
 
+    def disassociateManagedLoginBranding(
+        input: DisassociateManagedLoginBrandingRequest
+    ): DisassociateManagedLoginBrandingResponse =
+      pipeline.invoke(Operations.DisassociateManagedLoginBranding, input)
+
+    def disassociateTerms(input: DisassociateTermsRequest): DisassociateTermsResponse =
+      pipeline.invoke(Operations.DisassociateTerms, input)
+
     def forgetDevice(input: ForgetDeviceRequest): scala.Unit =
       pipeline.invoke(Operations.ForgetDevice, input)
 
@@ -2946,6 +3082,16 @@ object CognitoIdentityProviderClient {
     def listIdentityProviders(input: ListIdentityProvidersRequest): ListIdentityProvidersResponse =
       pipeline.invoke(Operations.ListIdentityProviders, input)
 
+    def listManagedLoginBrandingAssociations(
+        input: ListManagedLoginBrandingAssociationsRequest
+    ): ListManagedLoginBrandingAssociationsResponse =
+      pipeline.invoke(Operations.ListManagedLoginBrandingAssociations, input)
+
+    def listManagedLoginBrandings(
+        input: ListManagedLoginBrandingsRequest
+    ): ListManagedLoginBrandingsResponse =
+      pipeline.invoke(Operations.ListManagedLoginBrandings, input)
+
     def listPointInTimeRecoveries(
         input: ListPointInTimeRecoveriesRequest
     ): ListPointInTimeRecoveriesResponse =
@@ -2959,6 +3105,9 @@ object CognitoIdentityProviderClient {
 
     def listTerms(input: ListTermsRequest): ListTermsResponse =
       pipeline.invoke(Operations.ListTerms, input)
+
+    def listTermsAssociations(input: ListTermsAssociationsRequest): ListTermsAssociationsResponse =
+      pipeline.invoke(Operations.ListTermsAssociations, input)
 
     def listUserImportJobs(input: ListUserImportJobsRequest): ListUserImportJobsResponse =
       pipeline.invoke(Operations.ListUserImportJobs, input)

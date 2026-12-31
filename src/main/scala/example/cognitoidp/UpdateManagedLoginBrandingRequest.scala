@@ -6,6 +6,7 @@ import smithy.scala.runtime as rt
 final case class UpdateManagedLoginBrandingRequest(
     userPoolId: scala.Option[java.lang.String] = scala.None,
     managedLoginBrandingId: scala.Option[java.lang.String] = scala.None,
+    managedLoginBrandingName: scala.Option[java.lang.String] = scala.None,
     useCognitoProvidedValues: scala.Option[scala.Boolean] = scala.None,
     settings: scala.Option[rt.Document] = scala.None,
     assets: scala.Option[AssetListType] = scala.None
@@ -20,6 +21,7 @@ object UpdateManagedLoginBrandingRequest {
   )(
     rt.MemberDef("UserPoolId", () => rt.Prelude.String, rt.Traits.empty),
     rt.MemberDef("ManagedLoginBrandingId", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("ManagedLoginBrandingName", () => rt.Prelude.String, rt.Traits.empty),
     rt.MemberDef("UseCognitoProvidedValues", () => rt.Prelude.Boolean, rt.Traits.empty),
     rt.MemberDef("Settings", () => rt.Prelude.Document, rt.Traits.empty),
     rt.MemberDef("Assets", () => AssetListType.schema, rt.Traits.empty)

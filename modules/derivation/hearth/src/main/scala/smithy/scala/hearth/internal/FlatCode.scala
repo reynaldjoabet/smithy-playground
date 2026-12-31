@@ -16,7 +16,7 @@ import hearth.MacroCommons
   */
 private[hearth] trait FlatCode { this: MacroCommons =>
 
-  protected final val ChunkSize = 64
+  protected inline val ChunkSize = 64
 
   /**
     * `List(e1, e2, ...)`.
@@ -49,21 +49,25 @@ private[hearth] trait FlatCode { this: MacroCommons =>
     * The statements one after the other, without appending a trailing `()` on the last chunk.
     */
   protected def inOrder(statements: List[Expr[Unit]]): Expr[Unit] = {
-    implicit val UnitT: Type[Unit] = Type.of[Unit]
+    given Type[Unit] = Type.of[Unit]
     if (statements.isEmpty) Expr.quote(())
     else if (statements.size <= ChunkSize) balanced(statements.toVector)
     else {
       val (cache, first) =
-        statements.grouped(ChunkSize).toList.zipWithIndex.foldRight(
-          (ValDefsCache.empty, Option.empty[Expr[Unit]])
-        ) { case ((chunk, index), (defs, next)) =>
-          val key   = s"chunk$index"
-          val body  = balanced((chunk ++ next).toVector)
-          val built = ValDefBuilder
-            .ofDef0[Unit](FreshName.FromPrefix("chunk"))
-            .buildCachedWith(defs, key)(_ => body)
-          (built, Some(built.get0Ary[Unit](key).getOrElse(body)))
-        }
+        statements
+          .grouped(ChunkSize)
+          .toList
+          .zipWithIndex
+          .foldRight(
+            (ValDefsCache.empty, Option.empty[Expr[Unit]])
+          ) { case ((chunk, index), (defs, next)) =>
+            val key   = s"chunk$index"
+            val body  = balanced((chunk ++ next).toVector)
+            val built = ValDefBuilder
+              .ofDef0[Unit](FreshName.FromPrefix("chunk"))
+              .buildCachedWith(defs, key)(_ => body)
+            (built, Some(built.get0Ary[Unit](key).getOrElse(body)))
+          }
       cache.toValDefs.use(_ => first.get)
     }
   }

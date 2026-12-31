@@ -6,7 +6,6 @@ import scala.annotation.tailrec
 
 import smithy.scala.runtime.auth.*
 import smithy.scala.runtime.http.*
-import smithy.scala.runtime.protocols.ClientProtocol
 
 /**
   * Runs one call in the order of the Smithy reference architecture: serialize once, then for each
@@ -14,7 +13,7 @@ import smithy.scala.runtime.protocols.ClientProtocol
   */
 final class ClientPipeline(val service: ServiceInfo, val config: ClientConfig) {
 
-  private val protocol = ClientProtocol.forService(service)
+  private val protocol = config.protocols.resolve(service)
 
   private val credentials: CredentialsProvider = ClientPipeline.credentials(config)
 

@@ -4,10 +4,11 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 /**
-  * A managed login branding style that's assigned to a user pool app client.
+  * A managed login branding style in a user pool.
   */
 final case class ManagedLoginBrandingType(
     managedLoginBrandingId: scala.Option[java.lang.String] = scala.None,
+    managedLoginBrandingName: scala.Option[java.lang.String] = scala.None,
     userPoolId: scala.Option[java.lang.String] = scala.None,
     useCognitoProvidedValues: scala.Boolean = false,
     settings: scala.Option[rt.Document] = scala.None,
@@ -24,6 +25,7 @@ object ManagedLoginBrandingType {
     rt.Traits.empty
   )(
     rt.MemberDef("ManagedLoginBrandingId", () => rt.Prelude.String, rt.Traits.empty),
+    rt.MemberDef("ManagedLoginBrandingName", () => rt.Prelude.String, rt.Traits.empty),
     rt.MemberDef("UserPoolId", () => rt.Prelude.String, rt.Traits.empty),
     rt.MemberDef("UseCognitoProvidedValues", () => rt.Prelude.Boolean, rt.Traits.empty),
     rt.MemberDef("Settings", () => rt.Prelude.Document, rt.Traits.empty),

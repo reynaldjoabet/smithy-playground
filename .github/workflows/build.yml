@@ -129,6 +129,18 @@ jobs:
       - name: Compile and test
         run: sbt -v "Test/compile; testFull"
 
+      - name: Verify checked-in Scala clients
+        if: matrix.java-distribution == 'temurin' && matrix.java-version == '21'
+        run: |
+          scripts/generate-scala-clients.sh
+          sbt "scalafmtAll"
+          git diff --exit-code -- src modules/protocol-tests/src
+          git ls-files --others --exclude-standard -- src modules/protocol-tests/src > "$RUNNER_TEMP/new-clients"
+          if test -s "$RUNNER_TEMP/new-clients"; then
+            cat "$RUNNER_TEMP/new-clients"
+            exit 1
+          fi
+
       # Only one matrix job publishes the shared dependency cache.
       - name: Save dependencies
         if: >-

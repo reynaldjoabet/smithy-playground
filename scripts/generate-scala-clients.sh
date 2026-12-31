@@ -2,7 +2,7 @@
 # Regenerates the Scala clients in the root project, src/ (codecs derived by Hearth, the default),
 # Mirror-derived copies in its tests, and the clients for Smithy's protocol test services in
 # modules/protocol-tests, with the generator in modules/codegen.
-# Each run replaces the package directory it writes.
+# Only sources with this service's generated header are replaced or pruned.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"

@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CreateTermsRequest(
     userPoolId: java.lang.String,
-    clientId: java.lang.String,
+    clientId: scala.Option[java.lang.String] = scala.None,
     termsName: java.lang.String,
     termsSource: TermsSourceType,
     enforcement: TermsEnforcementType,
@@ -20,7 +20,7 @@ object CreateTermsRequest {
     rt.Traits.empty
   )(
     rt.MemberDef("UserPoolId", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
-    rt.MemberDef("ClientId", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
+    rt.MemberDef("ClientId", () => rt.Prelude.String, rt.Traits.empty),
     rt.MemberDef("TermsName", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
     rt.MemberDef(
       "TermsSource",

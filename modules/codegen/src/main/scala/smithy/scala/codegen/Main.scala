@@ -1,10 +1,6 @@
 package smithy.scala.codegen
 
-import java.nio.file.Files
-import java.nio.file.Path
 import java.nio.file.Paths
-
-import scala.jdk.CollectionConverters.*
 
 import software.amazon.smithy.model.shapes.ShapeId
 
@@ -13,8 +9,7 @@ import software.amazon.smithy.model.shapes.ShapeId
   * <service shape id> <scala package> <output dir>`. The derivation defaults to `hearth`; named
   * simple shapes are opaque types with `--opaque-types`.
   *
-  * The package directory under the output directory is replaced, so files for shapes that left the
-  * model don't linger.
+  * Updates only sources marked as generated for this service.
   */
 object Main {
 
@@ -34,25 +29,13 @@ object Main {
         val files =
           ScalaClientGenerator.generate(model, ShapeId.from(service), pkg, derivation, opaqueTypes)
         val root = Paths.get(outDir)
-        deleteRecursively(root.resolve(pkg.replace('.', '/')))
-        files.foreach { (rel, src) =>
-          val path = root.resolve(rel)
-          Files.createDirectories(path.getParent)
-          Files.writeString(path, src): Unit
-        }
+        GeneratedSources.write(root, pkg, service, files)
         println(
           s"Generated ${files.size} files for $service into ${root.resolve(pkg.replace('.', '/'))}"
         )
       case _ =>
         System.err.println("usage: Main [--derivation=hearth|mirror] [--opaque-types] <model> <service shape id> <scala package> <output dir>")
         sys.exit(2)
-    }
-
-  private def deleteRecursively(dir: Path): Unit =
-    if (Files.exists(dir)) {
-      val paths = Files.walk(dir)
-      try paths.iterator().asScala.toList.reverse.foreach(Files.delete)
-      finally paths.close()
     }
 
 }

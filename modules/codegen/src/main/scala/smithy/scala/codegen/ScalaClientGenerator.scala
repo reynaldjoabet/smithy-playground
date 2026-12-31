@@ -22,6 +22,7 @@ import software.amazon.smithy.model.Model
 import software.amazon.smithy.protocol.traits.Rpcv2CborTrait
 import software.amazon.smithy.protocol.traits.Rpcv2JsonTrait
 import Naming.*
+import ClientRenderer.*
 
 /**
   * Generates a Scala 3 client for one service: a case class, enum or type alias per shape (each
@@ -150,9 +151,6 @@ private final class Generator(
     */
   private def isInlineCollection(s: Shape): Boolean =
     (s.isListShape || s.isMapShape) && s.hasTrait(SyntheticTraitId)
-
-  private def shapeIdExpr(id: ShapeId): String =
-    s"rt.ShapeId(${lit(id.getNamespace)}, ${lit(id.getName)})"
 
   // ----------------------------------------------------------------------------------------------- types
 
@@ -348,25 +346,7 @@ private final class Generator(
   private val keptTraits: List[ShapeId] = (coreTraits ++ protocolTraits).distinct
 
   private def runtimeTraits(s: Shape): List[(String, String)] =
-    keptTraits.flatMap(id => s.findTrait(id).toScala.map(t => id.toString -> traitValue(t)))
-
-  /**
-    * A trait's value as the runtime's `Traits` stores it: a string, `""` for annotation traits.
-    */
-  private def traitValue(t: Trait): String = t match {
-    case r: RetryableTrait => if (r.getThrottling) "throttling" else ""
-    case _                 =>
-      val node = t.toNode
-      if (node.isStringNode) node.expectStringNode.getValue
-      else if (node.isNumberNode) node.expectNumberNode.getValue.toString
-      else if (node.isBooleanNode) node.expectBooleanNode.getValue.toString
-      else if (node.isObjectNode && node.expectObjectNode.isEmpty) ""
-      else Node.printJson(node)
-  }
-
-  private def traitsExpr(traits: List[(String, String)]): String =
-    if (traits.isEmpty) "rt.Traits.empty"
-    else traits.map((k, v) => s"${lit(k)} -> ${lit(v)}").mkString("rt.Traits(", ", ", ")")
+    SchemaAnalysis.traits(s, keptTraits)
 
   /**
     * A member definition. Simple targets use the prelude schema with the target's traits folded in.
@@ -385,7 +365,7 @@ private final class Generator(
   }
 
   private def schemaVal(s: Shape, shapeType: String): String = {
-    val members = s.members().asScala.toList
+    val members = SchemaAnalysis.members(s)
     val traits  = traitsExpr(runtimeTraits(s))
     if (members.isEmpty)
       s"  lazy val schema: rt.Schema = rt.Schema.aggregate(${shapeIdExpr(s.getId)}, rt.ShapeType.$shapeType, $traits)()\n"
@@ -430,7 +410,7 @@ private final class Generator(
     // Smithy makes an @input structure's members client-optional, so a default the caller didn't set isn't sent:
     // the service applies its own. Required members stay required here, so a call can't leave them out.
     val input = s.hasTrait(classOf[InputTrait])
-    s.members().asScala.toList.zipWithIndex.map { (m, i) =>
+    SchemaAnalysis.members(s).zipWithIndex.map { (m, i) =>
       var name = field(m.getMemberName)
       while (used.contains(name)) name = name.stripSuffix("`") + "_"
       used += name
@@ -502,7 +482,7 @@ private final class Generator(
 
   private def union(u: UnionShape): String = {
     val name      = typeName(u.getId)
-    val members   = u.members().asScala.toList.zipWithIndex
+    val members   = SchemaAnalysis.members(u).zipWithIndex
     val used      = scala.collection.mutable.Set("UnknownMember")
     val caseNames = members.map { (m, _) =>
       var n = escape(upperCamel(m.getMemberName))
@@ -621,12 +601,12 @@ private final class Generator(
   private def inlineSchema(s: Shape): String = {
     val shapeType = if (s.isListShape) "List" else "Map"
     s"rt.Schema.aggregate(${shapeIdExpr(s.getId)}, rt.ShapeType.$shapeType, ${traitsExpr(runtimeTraits(s))})(" +
-      s.members().asScala.toList.map(memberDef).mkString(", ") + ")"
+      SchemaAnalysis.members(s).map(memberDef).mkString(", ") + ")"
   }
 
   // ----------------------------------------------------------------------------------------------- client
 
-  private def protocolExpr: String =
+  private lazy val protocolExpr: String =
     if (service.hasTrait(classOf[AwsJson1_0Trait])) "rt.ProtocolInfo.AwsJson1_0"
     else if (service.hasTrait(classOf[AwsJson1_1Trait])) "rt.ProtocolInfo.AwsJson1_1"
     else if (service.hasTrait(classOf[Rpcv2JsonTrait])) "rt.ProtocolInfo.RpcV2Json"
@@ -648,111 +628,66 @@ private final class Generator(
 
   private def ioType(id: ShapeId): String = if (id.equals(UnitId)) "scala.Unit" else typeName(id)
 
-  private def client(): String = {
+  private def pagination(op: OperationShape): Option[PaginationIR] =
+    pagIndex.getPaginationInfo(service, op).toScala.flatMap { info =>
+      val outPath = info.getOutputTokenMemberPath.asScala.toList
+      val inField = fields(model.expectShape(op.getInputShape))
+        .find(_.member.getMemberName == info.getInputTokenMember.getMemberName)
+      val outField = outPath match {
+        case single :: Nil =>
+          fields(model.expectShape(op.getOutputShape))
+            .find(_.member.getMemberName == single.getMemberName)
+        case _ => None
+      }
+      for {
+        i <- inField if i.mode == Mode.Optional
+        o <- outField
+      } yield {
+        // The two tokens can be different shapes (IAM: `responseMarkerType` out, `markerType` in): as
+        // opaque types, the output token goes back in through their shared base type.
+        val token = (kind(o.member.getTarget), kind(i.member.getTarget)) match {
+          case (a, b) if a == b                       => None
+          case (Kind.Opaque(_, _), Kind.Opaque(n, _)) => Some(s"t => $n(t.value)")
+          case (Kind.Opaque(_, _), _)                 => Some("t => t.value")
+          case (_, Kind.Opaque(n, _))                 => Some(s"t => $n(t)")
+          case _                                      => None
+        }
+        PaginationIR(i.name, i.elemType, o.name, o.mode == Mode.Optional, token)
+      }
+    }
+
+  private def analyzeService(): ServiceIR = {
+    val aws = service.getTrait(classOf[ServiceTrait]).toScala
     val ops = operations.map { op =>
-      val in        = ioType(op.getInputShape)
-      val out       = ioType(op.getOutputShape)
-      val method    = escape(lowerCamel(op.getId.getName))
-      val signature =
-        if (op.getInputShape.equals(UnitId)) s"def $method(): $out"
-        else s"def $method(input: $in): $out"
-      (op = op, in = in, out = out, method = method, signature = signature)
+      OperationIR(
+        op.getId,
+        ioType(op.getInputShape),
+        ioType(op.getOutputShape),
+        op.getInputShape.equals(UnitId),
+        doc(op, "  "),
+        opIndex.getErrors(service, op).asScala.toList.map(e => typeName(e.getId)),
+        serviceIndex.getEffectiveAuthSchemes(service, op).keySet.asScala.toList.map(_.toString),
+        runtimeTraits(op),
+        pagination(op)
+      )
     }
-
-    val paginators = ops.flatMap { o =>
-      val (op, in, out, method) = (o.op, o.in, o.out, o.method)
-      pagIndex.getPaginationInfo(service, op).toScala.flatMap { info =>
-        val outPath = info.getOutputTokenMemberPath.asScala.toList
-        val inField = fields(model.expectShape(op.getInputShape))
-          .find(_.member.getMemberName == info.getInputTokenMember.getMemberName)
-        val outField = outPath match {
-          case single :: Nil =>
-            fields(model.expectShape(op.getOutputShape))
-              .find(_.member.getMemberName == single.getMemberName)
-          case _ => None
-        }
-        for {
-          i <- inField if i.mode == Mode.Optional
-          o <- outField
-        } yield {
-          // The two tokens can be different shapes (IAM: `responseMarkerType` out, `markerType` in): as
-          // opaque types, the output token goes back in through their shared base type.
-          val token = (kind(o.member.getTarget), kind(i.member.getTarget)) match {
-            case (a, b) if a == b                       => None
-            case (Kind.Opaque(_, _), Kind.Opaque(n, _)) => Some(s"t => $n(t.value)")
-            case (Kind.Opaque(_, _), _)                 => Some("t => t.value")
-            case (_, Kind.Opaque(n, _))                 => Some(s"t => $n(t)")
-            case _                                      => None
-          }
-          val out_ = if (o.mode == Mode.Optional) s"out.${o.name}" else s"scala.Some(out.${o.name})"
-          val next = token.fold(out_)(f => s"$out_.map($f)")
-          doc(op, "  ") +
-            s"  def ${lowerCamel(op.getId.getName)}Paginator(input: $in): scala.collection.Iterator[$out] =\n" +
-            s"    rt.Paginator.pages[$in, $out, ${i.elemType}](input, in => $method(in), out => $next, (in, t) => in.copy(${i.name} = scala.Some(t)))\n"
-        }
-      }
-    }
-
-    val operationVals = ops.map { o =>
-      val errors = opIndex
-        .getErrors(service, o.op)
-        .asScala
-        .toList
-        .map(e => typeName(e.getId) + " *: ")
-        .mkString
-      val auth = serviceIndex
-        .getEffectiveAuthSchemes(service, o.op)
-        .keySet
-        .asScala
-        .toList
-        .map(id => lit(id.toString))
-      // The operation's own runtime traits, such as restJson1's @http; most operations have none.
-      val traits = runtimeTraits(o.op) match {
-        case Nil => ""
-        case ts  => s", ${traitsExpr(ts)}"
-      }
-      s"    lazy val ${o.op.getId.getName}: rt.Operation[${o.in}, ${o.out}] =\n" +
-        s"      rt.Operation.of[${o.in}, ${o.out}](${shapeIdExpr(o.op.getId)}, rt.TypeRegistry.of[${errors}EmptyTuple], $List_(${auth.mkString(", ")})$traits)\n"
-    }
-
-    val impls = ops.map { o =>
-      val arg = if (o.op.getInputShape.equals(UnitId)) "()" else "input"
-      s"    ${o.signature} = pipeline.invoke(Operations.${o.op.getId.getName}, $arg)"
-    }
-
-    val endpointPrefix =
-      service
-        .getTrait(classOf[ServiceTrait])
-        .toScala
-        .map(t => s"scala.Some(${lit(t.getEndpointPrefix)})")
-        .getOrElse("scala.None")
-    // awsQuery sends the service version with every call; other protocols don't need it.
-    val versionArg =
-      if (protocolExpr == "rt.ProtocolInfo.AwsQuery") s",\n    version = ${lit(service.getVersion)}"
-      else ""
-    val signingName =
-      service
-        .getTrait(classOf[SigV4Trait])
-        .toScala
-        .map(t => s"scala.Some(${lit(t.getName)})")
-        .getOrElse("scala.None")
-
-    doc(service, "") +
-      s"trait $clientName {\n" +
-      ops.map(o => doc(o.op, "  ") + s"  ${o.signature}\n").mkString("\n") +
-      (if (paginators.isEmpty) "" else "\n" + paginators.mkString("\n")) +
-      s"}\n\nobject $clientName {\n" +
-      s"  val service: rt.ServiceInfo = rt.ServiceInfo(\n    ${shapeIdExpr(service.getId)},\n    ${lit(sdkId)},\n" +
-      s"    $endpointPrefix,\n    $signingName,\n    $protocolExpr$versionArg\n  )\n\n" +
-      s"  def apply(config: rt.ClientConfig = rt.ClientConfig()): $clientName = new Impl(new rt.ClientPipeline(service, config))\n\n" +
-      s"  object Operations {\n${operationVals.mkString("\n")}  }\n\n" +
-      s"  private final class Impl(pipeline: rt.ClientPipeline) extends $clientName {\n${impls.mkString("\n")}\n  }\n}\n"
+    ServiceIR(
+      service.getId,
+      clientName,
+      sdkId,
+      doc(service, ""),
+      aws.map(_.getEndpointPrefix),
+      service.getTrait(classOf[SigV4Trait]).toScala.map(_.getName),
+      protocolExpr,
+      Option.when(protocolExpr == "rt.ProtocolInfo.AwsQuery")(service.getVersion),
+      ops
+    )
   }
 
   // ----------------------------------------------------------------------------------------------- files
 
   private def file(body: String): String =
-    s"// Generated by smithy.scala.codegen from ${service.getId}. Do not edit.\npackage $pkg\n\nimport smithy.scala.{runtime as rt}\n\n$body"
+    s"${GeneratedSources.header(service.getId.toString)}\npackage $pkg\n\nimport smithy.scala.{runtime as rt}\n\n$body"
 
   def files(): Map[String, String] = {
     val dir     = pkg.replace('.', '/')
@@ -780,7 +715,7 @@ private final class Generator(
         case other                    => throw new IllegalStateException(s"unexpected shape ${other.getId}")
       }
       typeName(s.getId) -> file(body)
-    } :+ (clientName -> file(client()))
+    } :+ (clientName -> file(ClientRenderer.render(analyzeService())))
 
     // macOS file systems ignore case: keep `Foo.scala` and `FOO.scala` apart.
     val seen = scala.collection.mutable.Map.empty[String, Int]

@@ -86,6 +86,26 @@ class GeneratedClientSpec extends munit.FunSuite {
     )
   }
 
+  test("generated clients resolve the configured JSON engine once per client") {
+    var created   = 0
+    val protocols = ProtocolRegistry.defaults { settings =>
+      created += 1
+      codecs.JsonEngine.Jackson.codec(settings)
+    }
+    val _ = SQSClient(ClientConfig(protocols = protocols))
+    assertEquals(created, 1)
+    val _ = intercept[UnsupportedOperationException](
+      SQSClient(ClientConfig(protocols = ProtocolRegistry.empty))
+    )
+    val wrong =
+      ProtocolRegistry.default.updated(SQSClient.service.protocol)(_ => new RestJson1Protocol())
+    val _ = intercept[IllegalArgumentException](SQSClient(ClientConfig(protocols = wrong)))
+    assertEquals(
+      ProtocolRegistry.default.resolve(SQSClient.service).id,
+      SQSClient.service.protocol.traitId
+    )
+  }
+
   server.test("SQS SendMessage: awsJson1_0 request, signed, and the output parsed") { s =>
     s.reply(200, """{"MessageId":"m-1","MD5OfMessageBody":"49f68a5c8493ec2c0bf489821c21fc3b"}""")
     val out = SQSClient(config(s)).sendMessage(

@@ -6,6 +6,7 @@ import java.time.Instant
 
 import smithy.scala.runtime.auth.*
 import smithy.scala.runtime.http.*
+import smithy.scala.runtime.protocols.ProtocolRegistry
 
 final case class ClientConfig(
     region: String = sys.env.get("AWS_REGION").filter(_.nonEmpty).getOrElse("us-east-1"),
@@ -16,5 +17,6 @@ final case class ClientConfig(
     interceptors: List[Interceptor] = Nil,
     clock: () => Instant = () => Instant.now(),
     userAgent: String = "smithy-scala-client/0.1.0",
-    sleep: Duration => Unit = d => Thread.sleep(d.toMillis)
+    sleep: Duration => Unit = d => Thread.sleep(d.toMillis),
+    protocols: ProtocolRegistry = ProtocolRegistry.default
 )

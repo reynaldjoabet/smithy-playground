@@ -21,7 +21,8 @@ final case class CreateTargetGroupInput(
     targetType: scala.Option[TargetTypeEnum] = scala.None,
     tags: scala.Option[TagList] = scala.None,
     ipAddressType: scala.Option[TargetGroupIpAddressTypeEnum] = scala.None,
-    targetControlPort: scala.Option[scala.Int] = scala.None
+    targetControlPort: scala.Option[scala.Int] = scala.None,
+    quicCidEncryptionEnabled: scala.Option[scala.Boolean] = scala.None
 )
 
 object CreateTargetGroupInput {
@@ -48,7 +49,8 @@ object CreateTargetGroupInput {
     rt.MemberDef("TargetType", () => TargetTypeEnum.schema, rt.Traits.empty),
     rt.MemberDef("Tags", () => TagList.schema, rt.Traits.empty),
     rt.MemberDef("IpAddressType", () => TargetGroupIpAddressTypeEnum.schema, rt.Traits.empty),
-    rt.MemberDef("TargetControlPort", () => rt.Prelude.Integer, rt.Traits.empty)
+    rt.MemberDef("TargetControlPort", () => rt.Prelude.Integer, rt.Traits.empty),
+    rt.MemberDef("QuicCidEncryptionEnabled", () => rt.Prelude.Boolean, rt.Traits.empty)
   )
 
   given codec: rt.SchemaCodec[CreateTargetGroupInput] =

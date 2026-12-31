@@ -74,7 +74,9 @@ Like aws-sdk-go-v2, the generated code is written into the source tree rather th
 scripts/generate-scala-clients.sh
 ```
 
-The script runs `sbt --client "codegen/runMain smithy.scala.codegen.Main <model> <service id> <package> <output dir>"` once per service. Each run replaces the package directory it writes.
+The script runs `sbt --client "codegen/runMain smithy.scala.codegen.Main <model> <service id> <package> <output dir>"` once per service. The CLI stages new sources and replaces each file atomically. It removes stale files only when their first line identifies the same service and generator. A conflicting handwritten file stops generation before any replacements. Leave generated headers intact and keep handwritten code in separate files.
+
+Run `sbt "scalafmtAll"` after generation. CI regenerates the clients and checks for changed, missing and untracked sources after formatting.
 
 ## Each layer, and where it lives
 
@@ -284,7 +286,7 @@ JsonCodec  5    └─ closes the generator, returns {"name":"alice","age":30} a
 
 How each step connects to the next:
 
-1. **The protocol owns the codec.** `AwsJsonProtocol` built a `JsonCodec` in its constructor, because the service's `@awsJson1_0` trait made `ClientProtocol.forService` pick that protocol (see [Which codec a call uses](#which-codec-a-call-uses)) ([ClientProtocol.scala:27](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L27)). Its `body` method makes the call above ([RpcProtocol.scala:17](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L17)). The lambda `w => …` is the `writeShape` parameter: the protocol says what to write, but not how.
+1. **The protocol owns the codec.** `AwsJsonProtocol` built a `JsonCodec` in its constructor, because the service's `@awsJson1_0` trait made the default protocol registry pick that protocol (see [Which codec a call uses](#which-codec-a-call-uses)) ([ClientProtocol.scala:27](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L27)). Its `body` method makes the call above ([RpcProtocol.scala:17](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L17)). The lambda `w => …` is the `writeShape` parameter: the protocol says what to write, but not how.
 2. **The format codec supplies the writer.** `JsonCodec.serialize` opens a Jackson generator over a byte buffer, wraps it in `JsonShapeWriter.root`, and passes that writer to `writeShape` ([JsonCodec.scala:32](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L32)). This is the only step that knows the format.
 3. **The operation supplies the type's codec.** `writeInput` forwards to `inputCodec` ([Operation.scala:19](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L19)). The generated client builds each operation with `rt.Operation.of[CreateUserInput, CreateUserOutput](…)`, and `Operation.of` takes both codecs as context bounds ([Operation.scala:41](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L41)). So `inputCodec` is the `given SchemaCodec[CreateUserInput]` from `CreateUserInput`'s companion. Being a `SchemaCodec`, it also carries the structure's `schema` (see [Is a type's codec always a `SchemaCodec`?](#is-a-types-codec-always-a-schemacodec)).
 4. **The shape codec walks the value.** `write` ([ShapeCodec.scala:22](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L22)) only calls `ShapeWriter` methods. `outer` is the `w` from step 2. `inner` is the member writer that `JsonShapeWriter.writeStruct` creates after writing `{` ([JsonCodec.scala:117](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L117)), as explained in [Why two writers](#why-two-writers-outer-and-inner).
@@ -356,9 +358,9 @@ The chain, from the model to `codec.serialize`:
 
 1. **Model.** The service carries a protocol trait, such as `@awsJson1_0`, `@restJson1`, `@rpcv2Cbor` or `@awsQuery`.
 2. **Codegen.** [ScalaClientGenerator.scala:550-555](../../modules/codegen/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L550-L555) reads that trait and writes it into the generated `ServiceInfo`, for example `protocol = rt.ProtocolInfo.AwsJson1_0`.
-3. **Client start-up.** `ClientPipeline` calls `ClientProtocol.forService(service)` once ([ClientPipeline.scala:17](../../modules/runtime/client/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L17)).
-4. **`forService`.** It matches on `service.protocol` and creates the protocol class ([ClientProtocol.scala:27-34](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L27-L34)).
-5. **The protocol class.** Each one hard-wires its codec in its constructor:
+3. **Client start-up.** `ClientPipeline` calls `config.protocols.resolve(service)` once.
+4. **Protocol selection.** The [registry](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ProtocolRegistry.scala) looks up a factory by `service.protocol` and checks its result against the requested trait ID. Use `ProtocolRegistry.default.updated(protocol)(factory)` to override one factory or start from `ProtocolRegistry.empty` to opt into individual protocols. The registry is immutable and scoped to the client configuration.
+5. **The protocol class.** Each protocol constructs its codec with the appropriate settings.
 
    | Protocol | Codec it builds | Where |
    |---|---|---|
@@ -614,7 +616,7 @@ sqs.json model:        service AmazonSQS  @awsJson1_0
                             │  the generator reads the trait   (ScalaClientGenerator.scala)
                             ▼
 SQSClient.scala:       ServiceInfo(..., protocol = rt.ProtocolInfo.AwsJson1_0)
-                            │  at client start-up              (ClientProtocol.forService)
+                            │  at client start-up              (config.protocols.resolve)
                             ▼
 ClientProtocol.scala:  new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_0)
                             │  the protocol owns its codec
@@ -628,16 +630,8 @@ ClientProtocol.scala:  new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_0)
 In [ClientProtocol.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala) and [RpcProtocol.scala](../../modules/runtime/protocols/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala):
 
 ```scala
-def forService(service: ServiceInfo): ClientProtocol = service.protocol match {
-  case ProtocolInfo.AwsJson1_0 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_0)
-  case ProtocolInfo.AwsJson1_1 => new AwsJsonProtocol(service, ProtocolInfo.AwsJson1_1)
-  case ProtocolInfo.RpcV2Json  => new RpcV2JsonProtocol(service)
-  case ProtocolInfo.RpcV2Cbor  => new RpcV2CborProtocol(service)
-  case ProtocolInfo.RestJson1  => new RestJson1Protocol
-  case ProtocolInfo.AwsQuery   => new AwsQueryProtocol(service)
-  case other =>                   // RestXml, Ec2Query, JsonRpc, OAuthFormJson
-    throw new UnsupportedOperationException(s"${service.id}: the ${other.traitId} protocol isn't implemented in this runtime")
-}
+def forService(service: ServiceInfo, json: JsonEngine = JsonEngine.Jackson): ClientProtocol =
+  ProtocolRegistry.defaults(json).resolve(service)
 
 /** awsJson and the rpcv2 protocols: a body in one format, and an error code to find inside it. */
 abstract class RpcProtocol(protected val codec: TreeCodec) extends ClientProtocol { ... }
@@ -1340,7 +1334,11 @@ The JSON protocols take their engine as a parameter, a `JsonEngine` (protocol se
 ```scala
 import smithy.scala.runtime.codecs.ForyJsonCodec
 
-val protocol = ClientProtocol.forService(WeatherClient.service, ForyJsonCodec.engine)
+import smithy.scala.runtime.ClientConfig
+import smithy.scala.runtime.protocols.ProtocolRegistry
+
+val config = ClientConfig(protocols = ProtocolRegistry.defaults(ForyJsonCodec.engine))
+val client = WeatherClient(config)
 ```
 
 Two things differ from `JsonCodec` inside:

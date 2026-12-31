@@ -355,8 +355,10 @@ object HearthDerivationSpec {
 
   final case class Empty()
   object Empty {
+
     lazy val schema: Schema         = Schema.aggregate(ShapeId("test", "Empty"), ShapeType.Structure)()
     given codec: SchemaCodec[Empty] = HearthCodec.derived[Empty](schema)
+
   }
 
   final case class Endpoint(host: String, port: Int)
@@ -385,8 +387,10 @@ object HearthDerivationSpec {
     HearthCodec.derived[ComputedEndpoint](endpointSchema)
 
   enum StrictChoice derives CanEqual {
+
     case Num(value: Int)
     case Flag
+
   }
 
   object StrictChoice {

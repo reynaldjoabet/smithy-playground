@@ -17,6 +17,9 @@ enum DataKeyPairSpec(val value: java.lang.String) derives CanEqual {
   case ML_KEM_512            extends DataKeyPairSpec("ML_KEM_512")
   case ML_KEM_768            extends DataKeyPairSpec("ML_KEM_768")
   case ML_KEM_1024           extends DataKeyPairSpec("ML_KEM_1024")
+  case ML_DSA_44             extends DataKeyPairSpec("ML_DSA_44")
+  case ML_DSA_65             extends DataKeyPairSpec("ML_DSA_65")
+  case ML_DSA_87             extends DataKeyPairSpec("ML_DSA_87")
 
   /**
     * A value this client doesn't know (added to the model later).

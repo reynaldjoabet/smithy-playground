@@ -5,7 +5,7 @@ import java.time.Instant
 
 import scala.jdk.CollectionConverters.*
 
-import smithy.scala.codegen.{EventSchemas, ModelLoader}
+import smithy.scala.codegen.{EventSchemas, ModelLoader, ModelSchemas}
 import smithy.scala.runtime.*
 import smithy.scala.runtime.codecs.*
 import com.networknt.schema.{InputFormat, SchemaRegistry, SpecificationVersion}
@@ -100,6 +100,19 @@ class EventSchemasSpec extends munit.FunSuite {
   )
 
   // ---------------------------------------------------------------------------------------------- Avro
+
+  test("generated structures and recursive unions retain Smithy member order") {
+    def check(model: Model, generated: Schema, mirror: Schema): Unit = {
+      val id       = SmithyId.from(generated.id.toString)
+      val expected =
+        model.expectShape(id).members().asScala.toList.map(_.getMemberName).zipWithIndex
+      List(generated, mirror, ModelSchemas.of(model, id)).foreach { schema =>
+        assertEquals(schema.members.toList.map(m => m.memberName -> m.memberIndex), expected)
+      }
+    }
+    check(weather, GetForecastOutput.schema, example.mirror.weather.GetForecastOutput.schema)
+    check(dynamodb, AttributeValue.schema, example.mirror.dynamodb.AttributeValue.schema)
+  }
 
   test("the Avro schema from the model is the one generated code uses") {
     def exported(model: Model, id: String) =

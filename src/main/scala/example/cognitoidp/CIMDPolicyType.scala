@@ -4,7 +4,8 @@ package example.cognitoidp
 import smithy.scala.runtime as rt
 
 /**
-  * The configuration of a Client ID Metadata Document (CIMD) policy.
+  * The configuration of a Client ID Metadata Document (CIMD) policy, including its app client,
+  * name, cache duration, and URL patterns.
   */
 final case class CIMDPolicyType(
     userPoolId: java.lang.String,

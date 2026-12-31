@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class TermsType(
     termsId: java.lang.String,
     userPoolId: java.lang.String,
-    clientId: java.lang.String,
+    clientId: java.lang.String = "",
     termsName: java.lang.String,
     termsSource: TermsSourceType,
     enforcement: TermsEnforcementType,
@@ -27,7 +27,7 @@ object TermsType {
   )(
     rt.MemberDef("TermsId", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
     rt.MemberDef("UserPoolId", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
-    rt.MemberDef("ClientId", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
+    rt.MemberDef("ClientId", () => rt.Prelude.String, rt.Traits.empty),
     rt.MemberDef("TermsName", () => rt.Prelude.String, rt.Traits("smithy.api#required" -> "")),
     rt.MemberDef(
       "TermsSource",
