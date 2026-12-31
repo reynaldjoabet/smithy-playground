@@ -26,7 +26,7 @@ Usage, from an emulator that has just started (so ids and counts are stable):
 --check compares each step's action, status and error code with what the page shows, so an emulator
 upgrade that changes behaviour shows up without rewriting the page. Needs only the Python standard library.
 """
-import argparse, datetime, http.client, importlib.util, re, sys, time, urllib.parse, uuid
+import argparse, base64, datetime, hashlib, http.client, importlib.util, re, sys, time, urllib.parse, uuid
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -57,6 +57,7 @@ class Step:
     expect: Optional[str] = None                      # the error code this call must fail with
     until: Optional[Callable[[str], bool]] = None     # makes it a waiter: poll until this holds
     s3: Optional[tuple] = None                        # (method, path): an S3 call instead of EC2
+    s3_body: Callable[[], str] = lambda: ""           # the S3 call's XML body
     gone: Optional[str] = None                        # for a waiter: this error code means the resource is gone, so done
     waited: float = field(default=0.0, init=False)
 
@@ -105,7 +106,11 @@ def send(method, target, headers, body, service):
 def run(step):
     """Sends the step (polling, for a waiter) and returns the exchange to show."""
     def once():
-        if step.s3: return send(step.s3[0], step.s3[1], [], b"", "s3")
+        if step.s3:
+            body = step.s3_body().encode()
+            headers = [("Content-Type", "application/xml"),
+                       ("Content-MD5", base64.b64encode(hashlib.md5(body).digest()).decode())] if body else []
+            return send(step.s3[0], step.s3[1], headers, body, "s3")
         return ec2(step.action, step.params())
     if not step.until: return once()
     start = time.monotonic()
@@ -127,7 +132,7 @@ PRE_SHARED_KEY = re.compile(r"(<preSharedKey>)[^<]*(</preSharedKey>)", re.I)   #
 def render(method, target, headers, body, resp):
     st = Redaction()
     req = [f"{method} {target} HTTP/1.1"] + [f"{k}: {rc.redact_header(k, v)}" for k, v in headers]
-    req_text = rc.redact_text("\n".join(req) + ("\n\n" + rc.pretty(body, "application/x-www-form-urlencoded") if body else ""), st)
+    req_text = rc.redact_text("\n".join(req) + ("\n\n" + rc.pretty(body, next(v for k, v in headers if k == "Content-Type")) if body else ""), st)
     ct = next((v for k, v in resp["headers"] if k.lower() == "content-type"), "")
     out = [f"{resp['version']} {resp['status']} {resp['reason']}"] + [f"{k}: {rc.redact_header(k, v)}" for k, v in resp["headers"]]
     # Secrets are swapped for a marker before pretty-printing (an XML formatter would take "<redacted>" for a tag),
@@ -455,7 +460,7 @@ def advanced(s):
                                                    ("Options.DefaultRouteTablePropagation", "disable")],
              "A regional hub. Default association and propagation are off here, so the routing below is explicit.",
              keep(tgw="transitGatewayId")),
-        Step(TG, "DescribeTransitGateways", lambda: [("TransitGatewayId.1", s["tgw"])], "A waiter for `available`.",
+        Step(TG, "DescribeTransitGateways", lambda: [("TransitGatewayIds.1", s["tgw"])], "A waiter for `available`.",
              until=state_is("state", "available")),
         Step(TG, "CreateTransitGatewayVpcAttachment", lambda: [("TransitGatewayId", s["tgw"]), ("VpcId", s["vpc"]), ("SubnetIds.1", s["subnet"])],
              "Attaches the VPC, through a network interface in one subnet per AZ.", keep(attach="transitGatewayAttachmentId")),
@@ -486,8 +491,8 @@ def advanced(s):
         Step(VP, "CreateVpnConnectionRoute", lambda: [("VpnConnectionId", s["vpn"]), ("DestinationCidrBlock", "192.168.0.0/16")],
              "With static routing, AWS needs to be told the office's range."),
         Step(VP, "CreateRoute", lambda: [("RouteTableId", s["rt"]), ("DestinationCidrBlock", "192.168.0.0/16"), ("GatewayId", s["vgw"])],
-             "And the VPC side: the office's range goes to the VPN gateway. (`EnableVgwRoutePropagation` would add such routes "
-             "automatically from BGP; the emulator doesn't implement it yet.)"),
+             "And the VPC side: the office's range goes to the VPN gateway. (`EnableVgwRoutePropagation` adds the routes a VPN "
+             "gateway knows to a route table automatically, which matters with BGP, where they change.)"),
 
         Step(RA, "RunInstances", lambda: [("ImageId", "ami-0000000000000003c"), ("InstanceType", "t3.micro"), ("MinCount", "1"),
                                            ("MaxCount", "1"), ("SubnetId", s["subnet"]), ("SecurityGroupId.1", s["sg"])],
@@ -503,9 +508,8 @@ def advanced(s):
              "Analyses the configuration (routes, gateways, security groups, ACLs) without sending any traffic.",
              keep(analysis="networkInsightsAnalysisId")),
         Step(RA, "DescribeNetworkInsightsAnalyses", lambda: [("NetworkInsightsAnalysisId.1", s["analysis"])],
-             "A waiter for the analysis to finish. On AWS, `networkPathFound` would be the answer, with the hops or the blocking "
-             "component. The emulator records the analysis but doesn't trace paths, so it ends `failed`, and its "
-             "`statusMessage` says so.",
+             "A waiter for the analysis to finish. The answer is in `networkPathFound`: `true`, followed by the hops on the way to the "
+             "instance (cut short here).",
              until=lambda xml: (text(xml, "status") or "") in ("succeeded", "failed")),
 
         Step(D, "DeleteNetworkInsightsAnalysis", lambda: [("NetworkInsightsAnalysisId", s["analysis"])]),
@@ -519,10 +523,10 @@ def advanced(s):
         Step(D, "DeleteVpnGateway", lambda: [("VpnGatewayId", s["vgw"])]),
         Step(D, "DeleteCustomerGateway", lambda: [("CustomerGatewayId", s["cgw"])]),
         Step(D, "DeleteRoute", lambda: [("RouteTableId", s["rt"]), ("DestinationCidrBlock", "172.16.0.0/12")]),
+        Step(D, "DeleteTransitGatewayRoute", lambda: [("DestinationCidrBlock", "10.0.0.0/16"), ("TransitGatewayRouteTableId", s["tgw_rt"])]),
         Step(D, "DisassociateTransitGatewayRouteTable", lambda: [("TransitGatewayRouteTableId", s["tgw_rt"]),
                                                                   ("TransitGatewayAttachmentId", s["attach"])],
-             "The association goes to `disassociating` first. (`DeleteTransitGatewayRoute` isn't implemented in the emulator "
-             "yet; deleting the route table removes its routes anyway.)"),
+             "The association goes to `disassociating` first."),
         Step(D, "GetTransitGatewayRouteTableAssociations", lambda: [("TransitGatewayRouteTableId", s["tgw_rt"])],
              "A waiter: a route table with associations can't be deleted (`IncorrectState`), even one still disassociating.",
              until=lambda xml: not texts(xml, "state")),
@@ -535,6 +539,10 @@ def advanced(s):
              "Back to the default DHCP options, so the custom set can be deleted."),
         Step(D, "DeleteDhcpOptions", lambda: [("DhcpOptionsId", s["dopt"])]),
         Step(D, "DeleteFlowLogs", lambda: [("FlowLogId.1", s["flow"])]),
+        Step(D, "ListObjectsV2", note="The flow log delivered objects meanwhile, and a bucket that isn't empty can't be deleted "
+             "(`BucketNotEmpty`).", s3=("GET", "/docs-flow-logs?list-type=2"), after=lambda xml: s.update(objects=texts(xml, "Key"))),
+        Step(D, "DeleteObjects", s3=("POST", "/docs-flow-logs?delete="), s3_body=lambda: "<Delete><Quiet>true</Quiet>" + "".join(
+             f"<Object><Key>{key}</Key></Object>" for key in s["objects"]) + "</Delete>"),
         Step(D, "DeleteBucket", s3=("DELETE", "/docs-flow-logs")),
         Step(D, "RevokeSecurityGroupIngress", lambda: [("GroupId", s["sg"]), ("SecurityGroupRuleId.1", s["sg_pl_rule"])],
              "A prefix list that a rule uses can't be deleted."),
@@ -547,9 +555,11 @@ def advanced(s):
         Step(D, "DeleteRoute", lambda: [("RouteTableId", s["rt"]), ("DestinationIpv6CidrBlock", "::/0")]),
         Step(D, "DeleteEgressOnlyInternetGateway", lambda: [("EgressOnlyInternetGatewayId", s["eigw"])]),
         Step(D, "DisassociateSubnetCidrBlock", lambda: [("AssociationId", s["subnet_ipv6_assoc"])]),
-        Step(D, "DeleteSubnet", lambda: [("SubnetId", s["subnet2"])],
-             "On AWS, `DisassociateVpcCidrBlock` would now remove the secondary and IPv6 ranges; the emulator doesn't implement it "
-             "yet (`501`), and deleting the VPC removes them anyway."),
+        Step(D, "DisassociateVpcCidrBlock", lambda: [("AssociationId", s["ipv6_assoc"])],
+             "The IPv6 range, now that no subnet uses it."),
+        Step(D, "DeleteSubnet", lambda: [("SubnetId", s["subnet2"])]),
+        Step(D, "DisassociateVpcCidrBlock", lambda: [("AssociationId", s["cidr2_assoc"])],
+             "And the secondary range. The first range can't be removed: it lives as long as the VPC."),
         Step(D, "DeleteSecurityGroup", lambda: [("GroupId", s["sg"])]),
         Step(D, "DisassociateRouteTable", lambda: [("AssociationId", s["rt_assoc"])]),
         Step(D, "DeleteRoute", lambda: [("RouteTableId", s["rt"]), ("DestinationCidrBlock", "0.0.0.0/0")]),
