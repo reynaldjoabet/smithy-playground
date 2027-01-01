@@ -8,13 +8,6 @@ import scala.jdk.CollectionConverters.*
 import smithy.scala.runtime.codecs.JsonEngine
 
 /**
-  * One service entry per protocol artifact. Override a factory explicitly with updated.
-  */
-trait ProtocolProvider {
-  def factories(json: JsonEngine): Map[ProtocolInfo, ServiceInfo => ClientProtocol]
-}
-
-/**
   * Immutable factories scoped to a client configuration. Each pipeline resolves its service once.
   */
 final class ProtocolRegistry private (factories: Map[ProtocolInfo, ServiceInfo => ClientProtocol]) {
@@ -26,7 +19,7 @@ final class ProtocolRegistry private (factories: Map[ProtocolInfo, ServiceInfo =
     val factory = factories.getOrElse(
       service.protocol,
       throw new UnsupportedOperationException(
-        s"${service.id}: the ${service.protocol.traitId} protocol isn't implemented in this runtime"
+        s"${service.id}: ${ProtocolRegistry.missingProvider(service.protocol)}"
       )
     )
     val result = factory(service)
@@ -57,6 +50,31 @@ object ProtocolRegistry {
         acc.updated(protocol, factory)
       }
     new ProtocolRegistry(factories)
+  }
+
+  /**
+    * Why there is no factory for `protocol`: its module is missing, or nobody has written it.
+    */
+  private def missingProvider(protocol: ProtocolInfo): String =
+    artifactOf(protocol) match {
+      case Some(artifact) =>
+        s"no provider for the ${protocol.traitId} protocol is registered; add the $artifact dependency " +
+          "(a single-JAR build must also merge the META-INF/services files)"
+      case None => s"the ${protocol.traitId} protocol isn't implemented in this runtime"
+    }
+
+  /**
+    * The artifact that implements `protocol`, as build.sbt names it. No `case _`, so a new protocol
+    * can't be forgotten here.
+    */
+  private def artifactOf(protocol: ProtocolInfo): Option[String] = protocol match {
+    case ProtocolInfo.AwsJson1_0 | ProtocolInfo.AwsJson1_1 => Some("smithy-scala-protocol-aws-json")
+    case ProtocolInfo.AwsQuery                             => Some("smithy-scala-protocol-aws-query")
+    case ProtocolInfo.RestJson1                            => Some("smithy-scala-protocol-rest-json")
+    case ProtocolInfo.RpcV2Json | ProtocolInfo.RpcV2Cbor   => Some("smithy-scala-protocol-rpc-v2")
+    case ProtocolInfo.RestXml | ProtocolInfo.Ec2Query | ProtocolInfo.JsonRpc |
+        ProtocolInfo.OAuthFormJson =>
+      None
   }
 
 }
