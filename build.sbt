@@ -274,6 +274,8 @@ lazy val integration = exampleProject("integration", "integration", protocols)
     exampleNotes,
     exampleIam,
     exampleElb,
+    exampleKms,
+    codecFory    % Test,
     schemaExport % Test
   )
   .settings(libraryDependencies += "com.networknt" % "json-schema-validator" % "3.0.9" % Test)

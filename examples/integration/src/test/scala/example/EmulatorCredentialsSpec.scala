@@ -1,7 +1,5 @@
 package example
 
-import java.net.InetSocketAddress
-import java.net.Socket
 import java.nio.file.Files
 
 import smithy.scala.runtime.*
@@ -13,18 +11,11 @@ import example.sqs.*
 /**
   * The credential providers against the AWS Emulator's real STS: a profile with `role_arn` and
   * `source_profile` assumes a role created for the test, and the session credentials sign an SQS
-  * call. Skipped when the emulator isn't listening on 127.0.0.1:9297 (see docs/aws-emulator).
+  * call.
   */
-class EmulatorCredentialsSpec extends munit.FunSuite {
+class EmulatorCredentialsSpec extends EmulatorSuite {
 
-  private def emulatorUp: Boolean =
-    try {
-      val s = new Socket(); s.connect(new InetSocketAddress("127.0.0.1", 9297), 500); s.close();
-      true
-    } catch { case _: java.io.IOException => false }
-
-  test("profile role_arn + source_profile: AssumeRole on the emulator, then an SQS call signed with the session") {
-    assume(emulatorUp, "the AWS Emulator isn't running on 127.0.0.1:9297")
+  emulatorTest("profile role_arn + source_profile: AssumeRole on the emulator, then an SQS call signed with the session") {
     val transport = JavaHttpTransport(sslContext =
       Some(EmulatorDemo.trusting(EmulatorDemo.emulatorDir.resolve("ca.pem")))
     )
