@@ -14,37 +14,6 @@ private[hearth] trait CollectionRules {
   // ------------------------------------------------------------------------------------------------ Option
 
   /**
-    * Branches on an optional value without allocating a `Function1` closure for standard
-    * `scala.Option[Item]` (falling back to `isOption.fold` for custom `IsOption` extensions).
-    */
-  protected def writeOptionValue[B: Type, Item: Type](
-      isOption: IsOptionOf[B, Item],
-      value: Expr[B],
-      onEmpty: Option[Expr[Unit]],
-      onSome: Expr[Item] => Expr[Unit]
-  ): Expr[Unit] = {
-    given UnitT: Type[Unit]        = Types.Unit
-    given OptT: Type[Option[Item]] = Types.Option[Item]
-    if (Type[B] =:= Types.Option[Item]) {
-      val opt = value.asInstanceOf[Expr[Option[Item]]]
-      onEmpty match {
-        case None =>
-          Expr.quote {
-            val o = Expr.splice(opt)
-            if (o.isDefined) Expr.splice(onSome(Expr.quote(o.get)))
-          }
-        case Some(empty) =>
-          Expr.quote {
-            val o = Expr.splice(opt)
-            if (o.isDefined) Expr.splice(onSome(Expr.quote(o.get)))
-            else Expr.splice(empty)
-          }
-      }
-    } else
-      isOption.fold[Unit](value)(onEmpty = onEmpty.getOrElse(Expr.quote(())), onSome = onSome)
-  }
-
-  /**
     * In a list or map an empty Option is a null (a `@sparse` collection); structures leave it out
     * instead.
     */
@@ -52,22 +21,22 @@ private[hearth] trait CollectionRules {
       w: Expr[ShapeWriter],
       s: Expr[Schema],
       v: Expr[B]
-  )(using DerivationContext): Attempt[Expr[Unit]] =
+  )(using DerivationContext): Attempt[Expr[Unit]] = {
+    given UnitT: Type[Unit] = Types.Unit
     Type[B] match {
       case IsOption(isOption) =>
         import isOption.Underlying as Item
         shapeWriter[Item].map { write =>
           Right(
-            writeOptionValue[B, Item](
-              isOption.value,
-              v,
-              onEmpty = Some(Expr.quote(Expr.splice(w).writeNull(Expr.splice(s)))),
+            isOption.value.fold[Unit](v)(
+              onEmpty = Expr.quote(Expr.splice(w).writeNull(Expr.splice(s))),
               onSome = item => write(w, s, item)
             )
           )
         }
       case _ => MIO.pure(Left("not an Option"))
     }
+  }
 
   protected def readOption[B: Type](
       r: Expr[ShapeReader],
@@ -131,70 +100,36 @@ private[hearth] trait CollectionRules {
               MIO.fail(DerivationError.UnsupportedMapKey(Type.plainPrint[B], Type.plainPrint[Key]))
             else
               elementWriter[Value].map { write =>
-                if (Type[B] =:= Types.Map[String, Value]) {
-                  given MapT: Type[Map[String, Value]] = Types.Map[String, Value]
-                  val map                              = v.asInstanceOf[Expr[Map[String, Value]]]
-                  Right(Expr.quote {
-                    val entries = Expr.splice(map)
-                    val m       = Expr.splice(s).memberAt(1)
-                    Expr.splice(w).writeMap(Expr.splice(s), entries.size) { mw =>
-                      val it = entries.iterator
-                      while (it.hasNext) {
-                        val kv = it.next()
-                        mw.writeEntry(kv._1)(vw =>
-                          Expr.splice(write(Expr.quote(vw), Expr.quote(m), Expr.quote(kv._2)))
-                        )
-                      }
-                    }
-                  })
-                } else {
-                  val pairs = isCollection.value.asIterable(v)
-                  Right(
-                    Expr.quote {
-                      val all = Expr.splice(pairs)
-                      val m   = Expr.splice(s).memberAt(1)
-                      Expr.splice(w).writeMap(Expr.splice(s), all.size) { mw =>
-                        all.foreach { pair =>
-                          mw.writeEntry(Expr.splice(isMap.key(Expr.quote(pair)).upcast[String])) {
-                            vw =>
-                              Expr.splice(
-                                write(Expr.quote(vw), Expr.quote(m), isMap.value(Expr.quote(pair)))
-                              )
-                          }
+                val pairs = isCollection.value.asIterable(v)
+                Right(
+                  Expr.quote {
+                    val all = Expr.splice(pairs)
+                    val m   = Expr.splice(s).memberAt(1)
+                    Expr.splice(w).writeMap(Expr.splice(s), all.size) { mw =>
+                      all.foreach { pair =>
+                        mw.writeEntry(Expr.splice(isMap.key(Expr.quote(pair)).upcast[String])) {
+                          vw =>
+                            Expr.splice(
+                              write(Expr.quote(vw), Expr.quote(m), isMap.value(Expr.quote(pair)))
+                            )
                         }
                       }
                     }
-                  )
-                }
+                  }
+                )
               }
           case None =>
             elementWriter[Item].map { write =>
-              if (Type[B] =:= Types.List[Item]) {
-                given ListT: Type[List[Item]] = Types.List[Item]
-                val list                      = v.asInstanceOf[Expr[List[Item]]]
-                Right(Expr.quote {
-                  val xs = Expr.splice(list)
-                  val m  = Expr.splice(s).memberAt(0)
-                  Expr.splice(w).writeList(Expr.splice(s), xs.size) { lw =>
-                    var cur = xs
-                    while (cur.nonEmpty) {
-                      Expr.splice(write(Expr.quote(lw), Expr.quote(m), Expr.quote(cur.head)))
-                      cur = cur.tail
-                    }
-                  }
-                })
-              } else {
-                val items = isCollection.value.asIterable(v)
-                Right(Expr.quote {
-                  val all = Expr.splice(items)
-                  val m   = Expr.splice(s).memberAt(0)
-                  Expr.splice(w).writeList(Expr.splice(s), all.size) { lw =>
-                    all.foreach(item =>
-                      Expr.splice(write(Expr.quote(lw), Expr.quote(m), Expr.quote(item)))
-                    )
-                  }
-                })
-              }
+              val items = isCollection.value.asIterable(v)
+              Right(Expr.quote {
+                val all = Expr.splice(items)
+                val m   = Expr.splice(s).memberAt(0)
+                Expr.splice(w).writeList(Expr.splice(s), all.size) { lw =>
+                  all.foreach(item =>
+                    Expr.splice(write(Expr.quote(lw), Expr.quote(m), Expr.quote(item)))
+                  )
+                }
+              })
             }
         }
       case _ => MIO.pure(Left("not a collection"))

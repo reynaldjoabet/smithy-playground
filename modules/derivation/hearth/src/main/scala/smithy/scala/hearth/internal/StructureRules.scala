@@ -100,17 +100,15 @@ private[hearth] trait StructureRules { this: HearthCodecMacrosImpl & MacroCommon
             shapeWriter[Item].map { write => (sw, ms) =>
               val onEmpty =
                 if (Type[Item] <:< Types.String)
-                  Some(Expr.quote {
+                  Expr.quote {
                     val m = Expr.splice(member(ms))
                     if (m.hasTrait(smithy.scala.runtime.Traits.IdempotencyToken))
                       Expr
                         .splice(sw)
                         .writeString(m, smithy.scala.hearth.HearthCodec.idempotencyToken())
-                  })
-                else None
-              writeOptionValue[F, Item](
-                isOption.value,
-                value,
+                  }
+                else Expr.quote(())
+              isOption.value.fold[Unit](value)(
                 onEmpty = onEmpty,
                 onSome = item => write(sw, member(ms), item)
               )

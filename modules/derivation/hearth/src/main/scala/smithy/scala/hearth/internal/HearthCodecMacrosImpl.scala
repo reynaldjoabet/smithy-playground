@@ -100,7 +100,6 @@ private[hearth] trait HearthCodecMacrosImpl
     val Codec: Type.Ctor1[ShapeCodec]                  = Type.Ctor1.of[ShapeCodec]
     val SchemaCodec: Type.Ctor1[SchemaCodec]           = Type.Ctor1.of[SchemaCodec]
     val SimpleCodec: Type.Ctor1[SimpleCodec]           = Type.Ctor1.of[SimpleCodec]
-    val Option: Type.Ctor1[Option]                     = Type.Ctor1.of[Option]
     val List: Type.Ctor1[List]                         = Type.Ctor1.of[List]
     val Vector: Type.Ctor1[Vector]                     = Type.Ctor1.of[Vector]
     val Set: Type.Ctor1[Set]                           = Type.Ctor1.of[Set]
