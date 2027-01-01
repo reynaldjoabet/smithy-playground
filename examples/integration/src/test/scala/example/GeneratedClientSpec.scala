@@ -88,7 +88,7 @@ class GeneratedClientSpec extends munit.FunSuite {
 
   test("generated clients resolve the configured JSON engine once per client") {
     var created   = 0
-    val protocols = ProtocolRegistry.defaults { settings =>
+    val protocols = JsonProtocols.registry { settings =>
       created += 1
       codecs.JsonEngine.Jackson.codec(settings)
     }

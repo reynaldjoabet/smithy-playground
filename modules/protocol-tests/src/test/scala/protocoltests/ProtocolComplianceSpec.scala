@@ -99,7 +99,7 @@ class ProtocolComplianceSpec extends munit.FunSuite {
 
   for (suite <- suites) {
     val service  = model.expectShape(suite.serviceId, classOf[ServiceShape])
-    val protocol = ClientProtocol.forService(suite.info, suite.json)
+    val protocol = JsonProtocols.registry(suite.json).resolve(suite.info)
     val ops      =
       TopDownIndex.of(model).getContainedOperations(service).asScala.toList.sortBy(_.getId.getName)
     val errorsOf   = OperationIndex.of(model)

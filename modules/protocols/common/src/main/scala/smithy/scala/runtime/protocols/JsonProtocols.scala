@@ -4,18 +4,8 @@ package protocols
 import smithy.scala.runtime.codecs.JsonEngine
 
 /**
-  * Only providers that encode JSON need to select an engine.
+  * The installed protocols, with the given JSON engine in those that use JSON.
   */
-trait JsonProtocolProvider extends ProtocolProvider {
-
-  final def factories: Map[ProtocolInfo, ServiceInfo => ClientProtocol] = factories(
-    JsonEngine.Jackson
-  )
-
-  def factories(json: JsonEngine): Map[ProtocolInfo, ServiceInfo => ClientProtocol]
-
-}
-
 object JsonProtocols {
 
   def registry(json: JsonEngine): ProtocolRegistry =
@@ -25,13 +15,3 @@ object JsonProtocols {
     }
 
 }
-
-// Source compatibility for clients importing smithy.scala.runtime.protocols.*.
-extension (registry: ProtocolRegistry.type) def defaults(json: JsonEngine): ProtocolRegistry =
-  JsonProtocols.registry(json)
-
-extension (protocol: ClientProtocol.type) def forService(
-    service: ServiceInfo,
-    json: JsonEngine
-): ClientProtocol =
-  JsonProtocols.registry(json).resolve(service)
