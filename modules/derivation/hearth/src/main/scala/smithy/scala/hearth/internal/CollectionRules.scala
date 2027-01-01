@@ -23,8 +23,8 @@ private[hearth] trait CollectionRules {
       onEmpty: Option[Expr[Unit]],
       onSome: Expr[Item] => Expr[Unit]
   ): Expr[Unit] = {
-    given UnitT: Type[Unit]          = Types.Unit
-    given OptT: Type[Option[Item]]   = Types.Option[Item]
+    given UnitT: Type[Unit]        = Types.Unit
+    given OptT: Type[Option[Item]] = Types.Option[Item]
     if (Type[B] =:= Types.Option[Item]) {
       val opt = value.asInstanceOf[Expr[Option[Item]]]
       onEmpty match {
@@ -130,7 +130,7 @@ private[hearth] trait CollectionRules {
             if (!(Type[Key] =:= Types.String))
               MIO.fail(DerivationError.UnsupportedMapKey(Type.plainPrint[B], Type.plainPrint[Key]))
             else
-              shapeWriter[Value].map { write =>
+              elementWriter[Value].map { write =>
                 if (Type[B] =:= Types.Map[String, Value]) {
                   given MapT: Type[Map[String, Value]] = Types.Map[String, Value]
                   val map                              = v.asInstanceOf[Expr[Map[String, Value]]]
@@ -149,24 +149,26 @@ private[hearth] trait CollectionRules {
                   })
                 } else {
                   val pairs = isCollection.value.asIterable(v)
-                  Right(Expr.quote {
-                    val all = Expr.splice(pairs)
-                    val m   = Expr.splice(s).memberAt(1)
-                    Expr.splice(w).writeMap(Expr.splice(s), all.size) { mw =>
-                      all.foreach { pair =>
-                        mw.writeEntry(Expr.splice(isMap.key(Expr.quote(pair)).upcast[String])) {
-                          vw =>
-                            Expr.splice(
-                              write(Expr.quote(vw), Expr.quote(m), isMap.value(Expr.quote(pair)))
-                            )
+                  Right(
+                    Expr.quote {
+                      val all = Expr.splice(pairs)
+                      val m   = Expr.splice(s).memberAt(1)
+                      Expr.splice(w).writeMap(Expr.splice(s), all.size) { mw =>
+                        all.foreach { pair =>
+                          mw.writeEntry(Expr.splice(isMap.key(Expr.quote(pair)).upcast[String])) {
+                            vw =>
+                              Expr.splice(
+                                write(Expr.quote(vw), Expr.quote(m), isMap.value(Expr.quote(pair)))
+                              )
+                          }
                         }
                       }
                     }
-                  })
+                  )
                 }
               }
           case None =>
-            shapeWriter[Item].map { write =>
+            elementWriter[Item].map { write =>
               if (Type[B] =:= Types.List[Item]) {
                 given ListT: Type[List[Item]] = Types.List[Item]
                 val list                      = v.asInstanceOf[Expr[List[Item]]]
@@ -200,13 +202,57 @@ private[hearth] trait CollectionRules {
   }
 
   /**
-    * What a null element of a list or map becomes: `None` where the element type is an Option, else
-    * it is skipped.
+    * Writes a list element or map value. Like [[shapeWriter]], except that a codec provided for an
+    * Option says with `isEmpty` which values are nulls.
     */
-  private def nullCollectionElement[X: Type]: Option[Expr[X]] = Type[X] match {
-    case IsOption(isOption) => Some(isOption.value.empty)
-    case _                  => None
+  private def elementWriter[X: Type](using DerivationContext): MIO[ShapeWrite[X]] = {
+    given UnitT: Type[Unit] = Types.Unit
+    Type[X] match {
+      case IsOption(_) =>
+        providedCodec[X].flatMap {
+          case Some(codec) =>
+            MIO.pure((w, s, v) =>
+              Expr.quote(
+                smithy.scala.hearth.HearthCodec.writeOptionalElement(
+                  Expr.splice(codec),
+                  Expr.splice(w),
+                  Expr.splice(s),
+                  Expr.splice(v)
+                )
+              )
+            )
+          case None => shapeWriter[X]
+        }
+      case _ => shapeWriter[X]
+    }
   }
+
+  /**
+    * What a null element of a list or map is read as, if `isKept`.
+    */
+  private final case class NullElement[X](isKept: Expr[Boolean], element: Expr[X])
+
+  /**
+    * A null element is kept as `None` where the element type is an Option (or as whatever a codec
+    * provided for that Option makes of it), else it is skipped.
+    */
+  private def nullElement[X: Type](using DerivationContext): MIO[Option[NullElement[X]]] =
+    Type[X] match {
+      case IsOption(isOption) =>
+        providedCodec[X].map {
+          case Some(codec) =>
+            val element =
+              Expr.quote(smithy.scala.hearth.HearthCodec.nullElement(Expr.splice(codec)))
+            Some(
+              NullElement(
+                Expr.quote(Expr.splice(element).isDefined),
+                Expr.quote(Expr.splice(element).get)
+              )
+            )
+          case None => Some(NullElement(Expr(true), isOption.value.empty))
+        }
+      case _ => MIO.pure(None)
+    }
 
   protected def readListOrMap[B: Type](
       r: Expr[ShapeReader],
@@ -231,133 +277,55 @@ private[hearth] trait CollectionRules {
                     DerivationError.UnsupportedMapKey(Type.plainPrint[B], Type.plainPrint[Key])
                   )
                 else
-                  nonNullShapeReader[Value].map { read =>
-                    if (Type[B] =:= Types.Map[String, Value]) {
-                      val built = nullCollectionElement[Value] match {
-                        case Some(none) =>
-                          Expr.quote {
-                            val b = scala.collection.immutable.Map.newBuilder[String, Value]
-                            val m = Expr.splice(s).memberAt(1)
-                            Expr.splice(r).readMap(Expr.splice(s)) { (k, vr) =>
-                              if (!vr.isNull)
-                                b.addOne((k, Expr.splice(read(Expr.quote(vr), Expr.quote(m))))): Unit
-                              else
-                                b.addOne((k, Expr.splice(none))): Unit
-                            }
-                            b.result()
-                          }
-                        case None =>
-                          Expr.quote {
-                            val b = scala.collection.immutable.Map.newBuilder[String, Value]
-                            val m = Expr.splice(s).memberAt(1)
-                            Expr.splice(r).readMap(Expr.splice(s)) { (k, vr) =>
-                              if (!vr.isNull) {
-                                b.addOne(
-                                  (k, Expr.splice(read(Expr.quote(vr), Expr.quote(m))))
-                                ): Unit
+                  for {
+                    read   <- nonNullShapeReader[Value]
+                    ifNull <- nullElement[Value]
+                  } yield {
+                    def entry(k: Expr[String], value: Expr[Value]): Expr[Item] =
+                      isMap.pair(k.asInstanceOf[Expr[Key]], value)
+                    Right(Expr.quote {
+                      val b = Expr.splice(factory).newBuilder
+                      val m = Expr.splice(s).memberAt(1)
+                      Expr.splice(r).readMap(Expr.splice(s)) { (k, vr) =>
+                        if (!vr.isNull)
+                          b.addOne(
+                            Expr.splice(entry(Expr.quote(k), read(Expr.quote(vr), Expr.quote(m))))
+                          ): Unit
+                        else
+                          Expr.splice(ifNull match {
+                            case Some(none) =>
+                              Expr.quote {
+                                if (Expr.splice(none.isKept))
+                                  b.addOne(Expr.splice(entry(Expr.quote(k), none.element))): Unit
                               }
-                            }
-                            b.result()
-                          }
+                            case None => Expr.quote(())
+                          })
                       }
-                      Right(built.asInstanceOf[Expr[B]])
-                    } else {
-                      def entry(k: Expr[String], value: Expr[Value]): Expr[Item] =
-                        isMap.pair(k.asInstanceOf[Expr[Key]], value)
-                      Right(nullCollectionElement[Value] match {
-                        case Some(none) =>
-                          Expr.quote {
-                            val b = Expr.splice(factory).newBuilder
-                            val m = Expr.splice(s).memberAt(1)
-                            Expr.splice(r).readMap(Expr.splice(s)) { (k, vr) =>
-                              if (!vr.isNull)
-                                b.addOne(
-                                  Expr
-                                    .splice(
-                                      entry(Expr.quote(k), read(Expr.quote(vr), Expr.quote(m)))
-                                    )
-                                ): Unit
-                              else
-                                b.addOne(Expr.splice(entry(Expr.quote(k), none))): Unit
-                            }
-                            Expr.splice(finish(Expr.quote(b)))
-                          }
-                        case None =>
-                          Expr.quote {
-                            val b = Expr.splice(factory).newBuilder
-                            val m = Expr.splice(s).memberAt(1)
-                            Expr.splice(r).readMap(Expr.splice(s)) { (k, vr) =>
-                              if (!vr.isNull) {
-                                b.addOne(
-                                  Expr
-                                    .splice(
-                                      entry(Expr.quote(k), read(Expr.quote(vr), Expr.quote(m)))
-                                    )
-                                ): Unit
-                              }
-                            }
-                            Expr.splice(finish(Expr.quote(b)))
-                          }
-                      })
-                    }
-                  }
-              case None =>
-                nonNullShapeReader[Item].map { read =>
-                  if (Type[B] =:= Types.List[Item]) {
-                    val built = nullCollectionElement[Item] match {
-                      case Some(none) =>
-                        Expr.quote {
-                          val b = scala.collection.immutable.List.newBuilder[Item]
-                          val m = Expr.splice(s).memberAt(0)
-                          Expr.splice(r).readList(Expr.splice(s)) { er =>
-                            if (!er.isNull)
-                              b.addOne(Expr.splice(read(Expr.quote(er), Expr.quote(m)))): Unit
-                            else
-                              b.addOne(Expr.splice(none)): Unit
-                          }
-                          b.result()
-                        }
-                      case None =>
-                        Expr.quote {
-                          val b = scala.collection.immutable.List.newBuilder[Item]
-                          val m = Expr.splice(s).memberAt(0)
-                          Expr.splice(r).readList(Expr.splice(s)) { er =>
-                            if (!er.isNull) {
-                              b.addOne(Expr.splice(read(Expr.quote(er), Expr.quote(m)))): Unit
-                            }
-                          }
-                          b.result()
-                        }
-                    }
-                    Right(built.asInstanceOf[Expr[B]])
-                  } else {
-                    Right(nullCollectionElement[Item] match {
-                      case Some(none) =>
-                        Expr.quote {
-                          val b = Expr.splice(factory).newBuilder
-                          val m = Expr.splice(s).memberAt(0)
-                          Expr.splice(r).readList(Expr.splice(s)) { er =>
-                            if (!er.isNull)
-                              b.addOne(Expr.splice(read(Expr.quote(er), Expr.quote(m)))): Unit
-                            else
-                              b.addOne(Expr.splice(none)): Unit
-                          }
-                          Expr.splice(finish(Expr.quote(b)))
-                        }
-                      case None =>
-                        Expr.quote {
-                          val b = Expr.splice(factory).newBuilder
-                          val m = Expr.splice(s).memberAt(0)
-                          Expr.splice(r).readList(Expr.splice(s)) { er =>
-                            if (!er.isNull) {
-                              b.addOne(Expr.splice(read(Expr.quote(er), Expr.quote(m)))): Unit
-                            }
-                          }
-                          Expr.splice(finish(Expr.quote(b)))
-                        }
+                      Expr.splice(finish(Expr.quote(b)))
                     })
                   }
-                }
+              case None =>
+                for {
+                  read   <- nonNullShapeReader[Item]
+                  ifNull <- nullElement[Item]
+                } yield Right(Expr.quote {
+                  val b = Expr.splice(factory).newBuilder
+                  val m = Expr.splice(s).memberAt(0)
+                  Expr.splice(r).readList(Expr.splice(s)) { er =>
+                    if (!er.isNull)
+                      b.addOne(Expr.splice(read(Expr.quote(er), Expr.quote(m)))): Unit
+                    else
+                      Expr.splice(ifNull match {
+                        case Some(none) =>
+                          Expr.quote {
+                            if (Expr.splice(none.isKept))
+                              b.addOne(Expr.splice(none.element)): Unit
+                          }
+                        case None => Expr.quote(())
+                      })
+                  }
+                  Expr.splice(finish(Expr.quote(b)))
+                })
             }
         }
       case _ => MIO.pure(Left("not a collection"))

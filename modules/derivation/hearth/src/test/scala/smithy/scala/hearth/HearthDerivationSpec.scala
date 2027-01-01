@@ -32,6 +32,33 @@ class HearthDerivationSpec extends munit.FunSuite {
     )
   }
 
+  test("a codec the user provides for an Option type is used everywhere, in both directions") {
+    val survey = Survey(
+      answers = List(Some("a"), None, Some("b")),
+      byName = Map("x" -> Some("1"), "y" -> None),
+      comment = Some("fine")
+    )
+    assertEquals(
+      write(survey)(using Survey.marked),
+      """{"answers":["<a>","-","<b>"],"byName":{"x":"<1>","y":"-"},"comment":"<fine>"}"""
+    )
+    assertEquals(read[Survey](write(survey)(using Survey.marked))(using Survey.marked), survey)
+    // This codec has no `absent` and calls nothing empty: an absent member is None, a null element is skipped.
+    assertEquals(
+      read[Survey]("""{"answers":[null,"<a>"],"byName":{"x":null}}""")(using Survey.marked),
+      Survey(List(Some("a")), Map.empty, None)
+    )
+  }
+
+  test("an Option codec with `isEmpty` and `absent` leaves members out and writes null elements") {
+    val survey = Survey(List(Some("a"), None), Map("y" -> None), None)
+    assertEquals(
+      write(survey)(using Survey.sparse),
+      """{"answers":["<a>",null],"byName":{"y":null}}"""
+    )
+    assertEquals(read[Survey](write(survey)(using Survey.sparse))(using Survey.sparse), survey)
+  }
+
   test("a recursive case class derives with no tricks (a cached helper def calls itself)") {
     val tree = Tree("root", List(Tree("a", Nil), Tree("b", List(Tree("b1", Nil)))))
     assertEquals(read[Tree](write(tree)), tree)
@@ -174,6 +201,59 @@ object HearthDerivationSpec {
     def read(reader: ShapeReader, s: Schema): Celsius = Celsius(
       reader.readString(s).stripSuffix("C").toDouble
     )
+
+  }
+
+  /**
+    * Writes `Some("a")` as `<a>` and `None` as `-`, which derivation would never produce.
+    */
+  class MarkedOption extends ShapeCodec[Option[String]] {
+
+    def write(writer: ShapeWriter, s: Schema, value: Option[String]): Unit =
+      writer.writeString(s, value.fold("-")(text => s"<$text>"))
+
+    def read(reader: ShapeReader, s: Schema): Option[String] = reader.readString(s) match {
+      case "-"  => None
+      case text => Some(text.stripPrefix("<").stripSuffix(">"))
+    }
+
+  }
+
+  final case class Survey(
+      answers: List[Option[String]],
+      byName: Map[String, Option[String]],
+      comment: Option[String]
+  )
+
+  object Survey {
+
+    private val answerList: Schema = Schema.aggregate(ShapeId("test", "Answers"), ShapeType.List)(
+      MemberDef("member", () => Prelude.String)
+    )
+
+    private val answerMap: Schema = Schema.aggregate(ShapeId("test", "ByName"), ShapeType.Map)(
+      MemberDef("key", () => Prelude.String),
+      MemberDef("value", () => Prelude.String)
+    )
+
+    val schema: Schema = Schema.aggregate(ShapeId("test", "Survey"), ShapeType.Structure)(
+      MemberDef("answers", () => answerList),
+      MemberDef("byName", () => answerMap),
+      MemberDef("comment", () => Prelude.String)
+    )
+
+    val marked: SchemaCodec[Survey] = {
+      given ShapeCodec[Option[String]] = new MarkedOption
+      HearthCodec.derived[Survey](schema)
+    }
+
+    val sparse: SchemaCodec[Survey] = {
+      given ShapeCodec[Option[String]] = new MarkedOption {
+        override def absent: Option[Option[String]]          = Some(None)
+        override def isEmpty(value: Option[String]): Boolean = value.isEmpty
+      }
+      HearthCodec.derived[Survey](schema)
+    }
 
   }
 

@@ -81,6 +81,37 @@ object HearthCodec {
     */
   def idempotencyToken(): String = UUID.randomUUID().toString
 
+  /**
+    * An optional structure member whose Option type has a codec of its own: what the codec calls
+    * empty is left out, or gets a fresh token on an `@idempotencyToken` member.
+    */
+  def writeOptionalMember[A](
+      codec: ShapeCodec[A],
+      writer: ShapeWriter,
+      member: Schema,
+      value: A
+  ): Unit =
+    if (!codec.isEmpty(value)) codec.write(writer, member, value)
+    else if (member.hasTrait(Traits.IdempotencyToken))
+      writer.writeString(member, idempotencyToken())
+
+  /**
+    * A list element or map value whose Option type has a codec of its own: what the codec calls
+    * empty is a null.
+    */
+  def writeOptionalElement[A](
+      codec: ShapeCodec[A],
+      writer: ShapeWriter,
+      member: Schema,
+      value: A
+  ): Unit =
+    if (codec.isEmpty(value)) writer.writeNull(member) else codec.write(writer, member, value)
+
+  /**
+    * What a null list element or map value is to such a codec, or `None` to skip it.
+    */
+  def nullElement[A](codec: ShapeCodec[A]): Option[A] = codec.absent.filter(codec.isEmpty)
+
 }
 
 private final class DerivedShapeCodec[A](

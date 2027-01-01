@@ -17,8 +17,8 @@ private[hearth] trait StructureRules { this: HearthCodecMacrosImpl & MacroCommon
       s: Expr[Schema],
       v: Expr[B]
   )(using DerivationContext): Attempt[Expr[Unit]] = {
-    given UnitT: Type[Unit]                      = Types.Unit
-    given MemberArrayT: Type[IArray[Schema]]     = Types.MemberArray
+    given UnitT: Type[Unit]                                    = Types.Unit
+    given MemberArrayT: Type[IArray[Schema]]                   = Types.MemberArray
     val membersResult: Either[String, List[(String, Expr_??)]] =
       CaseClass.parse[B].toEither match {
         case Right(_) if Type.isObject[B] || Type.isVal[B] => Left("a singleton")
@@ -70,36 +70,51 @@ private[hearth] trait StructureRules { this: HearthCodecMacrosImpl & MacroCommon
 
   /**
     * A structure member: an empty Option is left out (an empty `@idempotencyToken` String, or an
-    * opaque type bounded by String, gets a fresh token).
+    * opaque type bounded by String, gets a fresh token). A codec provided for the Option itself
+    * says with `isEmpty` which values are left out.
     */
   private def memberWriter[F: Type](
       value: Expr[F],
       index: Int
   )(using DerivationContext): MIO[(Expr[ShapeWriter], Expr[IArray[Schema]]) => Expr[Unit]] = {
-    given UnitT: Type[Unit]                              = Types.Unit
-    given SchemaT: Type[Schema]                          = Types.Schema
+    given UnitT: Type[Unit]                            = Types.Unit
+    given SchemaT: Type[Schema]                        = Types.Schema
     def member(ms: Expr[IArray[Schema]]): Expr[Schema] =
       Expr.quote(Expr.splice(ms)(Expr.splice(Expr(index))))
     Type[F] match {
       case IsOption(isOption) =>
         import isOption.Underlying as Item
-        shapeWriter[Item].map { write => (sw, ms) =>
-          val onEmpty =
-            if (Type[Item] <:< Types.String)
-              Some(Expr.quote {
-                val m = Expr.splice(member(ms))
-                if (m.hasTrait(smithy.scala.runtime.Traits.IdempotencyToken))
-                  Expr
-                    .splice(sw)
-                    .writeString(m, smithy.scala.hearth.HearthCodec.idempotencyToken())
-              })
-            else None
-          writeOptionValue[F, Item](
-            isOption.value,
-            value,
-            onEmpty = onEmpty,
-            onSome = item => write(sw, member(ms), item)
-          )
+        providedCodec[F].flatMap {
+          case Some(codec) =>
+            MIO.pure((sw, ms) =>
+              Expr.quote(
+                smithy.scala.hearth.HearthCodec.writeOptionalMember(
+                  Expr.splice(codec),
+                  Expr.splice(sw),
+                  Expr.splice(member(ms)),
+                  Expr.splice(value)
+                )
+              )
+            )
+          case None =>
+            shapeWriter[Item].map { write => (sw, ms) =>
+              val onEmpty =
+                if (Type[Item] <:< Types.String)
+                  Some(Expr.quote {
+                    val m = Expr.splice(member(ms))
+                    if (m.hasTrait(smithy.scala.runtime.Traits.IdempotencyToken))
+                      Expr
+                        .splice(sw)
+                        .writeString(m, smithy.scala.hearth.HearthCodec.idempotencyToken())
+                  })
+                else None
+              writeOptionValue[F, Item](
+                isOption.value,
+                value,
+                onEmpty = onEmpty,
+                onSome = item => write(sw, member(ms), item)
+              )
+            }
         }
       case _ =>
         shapeWriter[F].map(write => (sw, ms) => write(sw, member(ms), value))
@@ -156,9 +171,9 @@ private[hearth] trait StructureRules { this: HearthCodecMacrosImpl & MacroCommon
       r: Expr[ShapeReader],
       s: Expr[Schema]
   )(using DerivationContext): Attempt[Expr[B]] = {
-    given SchemaT: Type[Schema]                     = Types.Schema
-    given LongT: Type[Long]                         = Types.Long
-    given UnitT: Type[Unit]                         = Types.Unit
+    given SchemaT: Type[Schema]                   = Types.Schema
+    given LongT: Type[Long]                       = Types.Long
+    given UnitT: Type[Unit]                       = Types.Unit
     val parsed: Either[String, StructureShape[B]] =
       CaseClass.parse[B].toEither match {
         case Right(_) if Type.isObject[B] || Type.isVal[B] => Left("a singleton")
@@ -209,7 +224,7 @@ private[hearth] trait StructureRules { this: HearthCodecMacrosImpl & MacroCommon
               Log.namedScope(s"member ${param.name}: ${Type.prettyPrint[F]}") {
                 for {
                   read   <- nonNullShapeReader[F]
-                  absent <- absentMember[B, F](param, index)
+                  absent <- absentMember[F](param)
                 } yield new MemberRead[F](param, index, read, absent): MemberRead[?]
               }
             }
@@ -240,7 +255,7 @@ private[hearth] trait StructureRules { this: HearthCodecMacrosImpl & MacroCommon
                         runSafe(ValDefs.createVar[F](Expr.quote(null.asInstanceOf[F])))
                       val (seenMask, setSeenMask) = seenMaskOpt.get
                       val mask                    = Expr(1L << deferredBits(f.index))
-                      val member = Expr.quote(Expr.splice(s).memberAt(Expr.splice(Expr(f.index))))
+                      val member                  = Expr.quote(Expr.splice(s).memberAt(Expr.splice(Expr(f.index))))
                       MemberSlot(
                         f.param.name,
                         (m, mr) =>
@@ -379,16 +394,15 @@ private[hearth] trait StructureRules { this: HearthCodecMacrosImpl & MacroCommon
   }
 
   /**
-    * A member the input leaves out: its default value (`= None` on an `Option` member is promoted
-    * to `AbsentMember.Direct(None)`); `null` for a Java boxed primitive; `None` for an Option; an
-    * empty collection (singleton `Direct` for standard collections); a simple shape's (or inlined
-    * opaque simple shape's) zero (Smithy's error correction); a provided codec's own `absent`; else
-    * a `SerializationException` naming it. A value type such as `RoomName(value: String)` gets no
+    * A member the input leaves out: its default value; `null` for a Java boxed primitive; `None`
+    * for an Option (or the `absent` of a codec provided for that Option); an empty collection
+    * (singleton `Direct` for standard collections); a simple shape's (or inlined opaque simple
+    * shape's) zero (Smithy's error correction); a provided codec's own `absent`; else a
+    * `SerializationException` naming it. A value type such as `RoomName(value: String)` gets no
     * zero: wrapping `""` could break its invariant, and a smart constructor could reject it.
     */
-  private def absentMember[B: Type, F: Type](
-      param: Parameter,
-      index: Int
+  private def absentMember[F: Type](
+      param: Parameter
   )(using DerivationContext): MIO[AbsentMember[F]] = {
     val default: Option[Expr[F]] =
       if (!param.hasDefault) None
@@ -411,18 +425,22 @@ private[hearth] trait StructureRules { this: HearthCodecMacrosImpl & MacroCommon
     def fail(member: Expr[Schema]): Expr[F] =
       Expr.quote(smithy.scala.hearth.HearthCodec.missing(Expr.splice(member)))
     default match {
-      case Some(_) if isDefaultNone[B](index) =>
-        Type[F] match {
-          case IsOption(isOption) => MIO.pure(AbsentMember.Direct(isOption.value.empty))
-          case _                  => MIO.pure(AbsentMember.Deferred(_ => default.get))
-        }
       case Some(d) => MIO.pure(AbsentMember.Deferred(_ => d))
       case None    =>
         (Type[F], opaqueSimpleShape[F].orElse(simpleShape[F])) match {
           // A structure reads a null member as absent (Smithy's rule), so a boxed primitive's null comes back here.
           case _ if isJavaBoxed[F] =>
             MIO.pure(AbsentMember.Direct(Expr.quote(null.asInstanceOf[F]), isNullInit = true))
-          case (IsOption(isOption), _)         => MIO.pure(AbsentMember.Direct(isOption.value.empty))
+          case (IsOption(isOption), _) =>
+            providedCodec[F].map {
+              case Some(codec) =>
+                AbsentMember.Deferred(_ =>
+                  Expr.quote(
+                    Expr.splice(codec).absent.getOrElse(Expr.splice(isOption.value.empty))
+                  )
+                )
+              case None => AbsentMember.Direct(isOption.value.empty)
+            }
           case (_, Some(simpleType))           => MIO.pure(AbsentMember.Direct(simpleType.zero))
           case (IsCollection(isCollection), _) =>
             emptyCollectionSingleton[F] match {

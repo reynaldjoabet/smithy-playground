@@ -112,12 +112,6 @@ private[hearth] trait HearthCodecMacrosImpl
   }
 
   /**
-    * Overridden by the Scala 3 adapter to detect when a structure member's default getter trivially
-    * returns `scala.None` (as generated Smithy optional members do).
-    */
-  protected def isDefaultNone[B: Type](memberIndex: Int): Boolean = false
-
-  /**
     * The runtime's fallback instances and this module's own methods: never summoned by the
     * derivation.
     */
@@ -305,7 +299,9 @@ private[hearth] trait HearthCodecMacrosImpl
     * meant to use. A diverging search is logged and derived, since it says nothing about a codec
     * the user wrote.
     */
-  protected def providedCodec[B: Type](using ctx: DerivationContext): MIO[Option[Expr[ShapeCodec[B]]]] = {
+  protected def providedCodec[B: Type](using
+      ctx: DerivationContext
+  ): MIO[Option[Expr[ShapeCodec[B]]]] = {
     given Type[ShapeCodec[B]] = Types.Codec[B]
     import ctx.rootShape.Underlying as RootShape
     if (Type[B] =:= Type[RootShape]) MIO.pure(None)
@@ -527,8 +523,8 @@ private[hearth] trait HearthCodecMacrosImpl
                       _ <- ctx.cache.forwardDeclare("write", builder)
                       _ <- MIO.scoped { runSafe =>
                              runSafe(
-                               ctx.cache.buildCachedWith("write", builder) {
-                                 case (_, (w, s, v)) => runSafe(deriveWrite[B](w, s, v))
+                               ctx.cache.buildCachedWith("write", builder) { case (_, (w, s, v)) =>
+                                 runSafe(deriveWrite[B](w, s, v))
                                }
                              )
                            }
@@ -587,13 +583,19 @@ private[hearth] trait HearthCodecMacrosImpl
 
   /**
     * Reads a value known to be non-null (inside `if (!r.isNull)`): an `Option[Item]` reads `Item`
-    * and wraps it directly, avoiding a redundant `r.isNull` check and `read_Option` helper `def`.
+    * and wraps it directly, avoiding a redundant `r.isNull` check and `read_Option` helper `def`. A
+    * codec provided for the Option itself is called instead, as [[shapeWriter]] does.
     */
   protected def nonNullShapeReader[B: Type](using DerivationContext): MIO[ShapeRead[B]] =
     Type[B] match {
       case IsOption(isOption) =>
         import isOption.Underlying as Item
-        shapeReader[Item].map(readItem => (r, s) => isOption.value.of(readItem(r, s)))
+        providedCodec[B].flatMap {
+          case Some(codec) =>
+            MIO.pure((r, s) => Expr.quote(Expr.splice(codec).read(Expr.splice(r), Expr.splice(s))))
+          case None =>
+            shapeReader[Item].map(readItem => (r, s) => isOption.value.of(readItem(r, s)))
+        }
       case _ => shapeReader[B]
     }
 

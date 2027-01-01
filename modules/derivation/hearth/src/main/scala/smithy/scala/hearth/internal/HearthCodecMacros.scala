@@ -11,32 +11,7 @@ import hearth.MacroCommonsScala3
   */
 private[hearth] final class HearthCodecMacros(q: Quotes)
     extends MacroCommonsScala3(using q),
-      HearthCodecMacrosImpl {
-
-  /**
-    * Checks whether a structure's default-value getter for member `index` trivially returns
-    * `scala.None` (as generated Smithy optional members `foo: Option[T] = None` do). When true,
-    * `readStructure` initializes the member directly to `None` without allocating a `seen` bit.
-    */
-  override protected def isDefaultNone[B: this.Type](memberIndex: Int): Boolean = {
-    import q.reflect.*
-    val tpe = summon[this.Type[B]].asInstanceOf[scala.quoted.Type[B]]
-    scala.util
-      .Try {
-        val companion = TypeRepr.of[B](using tpe).typeSymbol.companionModule
-        val getter    = companion.methodMember(s"$$lessinit$$greater$$default$$${memberIndex + 1}")
-        getter.headOption.exists { sym =>
-          sym.tree match {
-            case DefDef(_, _, _, Some(rhs @ (_: Ident | _: Select))) =>
-              rhs.tpe =:= TypeRepr.of[None.type]
-            case _ => false
-          }
-        }
-      }
-      .getOrElse(false)
-  }
-
-}
+      HearthCodecMacrosImpl
 
 private[hearth] object HearthCodecMacros {
 

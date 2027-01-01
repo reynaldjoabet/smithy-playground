@@ -97,8 +97,8 @@ sealed abstract class Schema {
   def memberIndex: Int
 
   /**
-    * Direct indexed member access backed by an `IArray`, avoiding `IndexedSeq` virtual dispatch on
-    * codec hot paths.
+    * The same members as [[members]], for derived codecs: reading an element is an array access
+    * instead of a call through `IndexedSeq`.
     */
   def memberArray: IArray[Schema]
   final def memberAt(index: Int): Schema = memberArray(index)
@@ -128,10 +128,12 @@ final class ShapeSchema private[runtime] (
 ) extends Schema {
 
   lazy val memberArray: IArray[Schema] = IArray.from(membersThunk())
-  lazy val members: IndexedSeq[Schema]                 =
+
+  lazy val members: IndexedSeq[Schema] =
     scala.collection.immutable.ArraySeq.unsafeWrapArray(memberArray.asInstanceOf[Array[Schema]])
-  def memberName: String  = ""
-  def memberIndex: Int    = -1
+
+  def memberName: String = ""
+  def memberIndex: Int   = -1
 
   private lazy val byMemberName = Schema.index(members, _.memberName)
 
@@ -154,8 +156,8 @@ final class MemberSchema private[runtime] (
   lazy val target: Schema         = targetThunk()
   val id: ShapeId                 = ShapeId(container.namespace, s"${container.name}$$$memberName")
   def shapeType: ShapeType        = target.shapeType
-  lazy val traits: Traits                 = target.traits ++ ownTraits
-  def members: IndexedSeq[Schema]         = target.members
+  lazy val traits: Traits         = target.traits ++ ownTraits
+  def members: IndexedSeq[Schema] = target.members
   def memberArray: IArray[Schema] = target.memberArray
 
   // A member's own traits don't rename its target's members, so the target's index serves.
