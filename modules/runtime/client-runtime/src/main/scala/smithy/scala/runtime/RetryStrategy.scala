@@ -11,8 +11,8 @@ import smithy.scala.runtime.http.*
 type CallFailure = ServiceException | TransportException
 
 /**
-  * The standard retry strategy: retry throttling, transient and 5xx errors with full-jitter
-  * backoff.
+  * The standard retry strategy: retry throttling, transient and 5xx errors, and network failures
+  * other than a refused certificate, with full-jitter backoff.
   */
 final case class RetryStrategy(
     maxAttempts: Int = 3,
@@ -26,7 +26,7 @@ final case class RetryStrategy(
     * Exhaustive over the union: the compiler checks that both kinds of failure are handled.
     */
   def isRetryable(failure: CallFailure): Boolean = failure match {
-    case _: TransportException => true
+    case e: TransportException => !e.isCertificateFailure
     case e: ServiceException   =>
       val status = e.smithyMetadata.map(_.statusCode).getOrElse(0)
       val code   = e.smithyMetadata.map(_.code).getOrElse(e.smithyShapeId.name)

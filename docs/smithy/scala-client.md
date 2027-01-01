@@ -91,7 +91,7 @@ Run `sbt "scalafmtAll"` after generation.
 | Errors and operations | [ServiceException.scala](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/ServiceException.scala), [Operation.scala](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala), [TypeRegistry.scala](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/TypeRegistry.scala) | `ServiceException` (generated errors extend it), `UnknownServiceException`, `TypeRegistry.of[E1 *: E2 *: EmptyTuple]`, and `Operation.of[I, O]`, which bundles one operation's codecs, errors and auth schemes. |
 | Auth | [Credentials.scala](../../modules/runtime/auth/src/main/scala/smithy/scala/runtime/auth/Credentials.scala), [SigV4.scala](../../modules/runtime/auth/src/main/scala/smithy/scala/runtime/auth/SigV4.scala), [SigningKeyCache.scala](../../modules/runtime/auth/src/main/scala/smithy/scala/runtime/auth/SigningKeyCache.scala) | `CredentialsProvider` (the identity resolver) with the AWS default chain ([below](#credentials)), and `SigV4`, checked against cases from the AWS SigV4 test suite, with its signing keys kept for the day. |
 | Transport | [HttpTransport.scala](../../modules/runtime/http/src/main/scala/smithy/scala/runtime/http/HttpTransport.scala), [JavaHttpTransport.scala](../../modules/runtime/http/src/main/scala/smithy/scala/runtime/http/JavaHttpTransport.scala), [HttpRequest.scala](../../modules/runtime/http/src/main/scala/smithy/scala/runtime/http/HttpRequest.scala), [HttpResponse.scala](../../modules/runtime/http/src/main/scala/smithy/scala/runtime/http/HttpResponse.scala), [Headers.scala](../../modules/runtime/http/src/main/scala/smithy/scala/runtime/http/Headers.scala), [TransportException.scala](../../modules/runtime/http/src/main/scala/smithy/scala/runtime/http/TransportException.scala) | `HttpTransport`, with `JavaHttpTransport` on `java.net.http`. It can take an `SSLContext`, for example one that trusts the AWS Emulator's certificate. It reads whole bodies into memory: java.net.http could stream them, but `HttpRequest` and `HttpResponse` hold `Array[Byte]`. |
-| Pipeline | [ClientPipeline.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala) | `ClientPipeline.invoke`: resolve the endpoint and serialize once, then per attempt run interceptors, sign, send and deserialize, inside the retry loop. Also `RetryStrategy` ([RetryStrategy.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/RetryStrategy.scala)), `Interceptor` ([Interceptor.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/Interceptor.scala)), `ClientConfig` ([ClientConfig.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientConfig.scala)) and `Paginator` ([Paginator.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/Paginator.scala)). |
+| Pipeline | [ClientPipeline.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala) | `ClientPipeline.invoke`: resolve the endpoint and serialize once, then per attempt run interceptors, sign, send and deserialize, inside the retry loop. What it retries, and how it corrects a wrong clock, is [below](#retries-and-a-wrong-clock). Also `RetryStrategy` ([RetryStrategy.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/RetryStrategy.scala)), `Interceptor` ([Interceptor.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/Interceptor.scala)), `ClientConfig` ([ClientConfig.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientConfig.scala)) and `Paginator` ([Paginator.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/Paginator.scala)). |
 
 The protocol is chosen from the service's protocol trait when the client is generated, and the same generated shapes work with any protocol. `restJson1` is a class that reads the HTTP binding traits ([below](#restjson1-http-bindings)); the generator only copies those traits into the schemas, as restJson1's `@protocolDefinition` lists them.
 
@@ -216,7 +216,7 @@ Every shape ends up with a `Schema`, but in different ways:
 
 ```scala
 final case class DeleteResourcePolicyResponse(              // written by the generator
-    arn: Option[String] = None, name: Option[String] = None, policyName: Option[String] = None)
+    arn: Option[String] = None, name: Option[String] = None, policyName: Option[String] = None) derives CanEqual
 
 object DeleteResourcePolicyResponse {
   lazy val schema: rt.Schema = rt.Schema.aggregate(         // written by the generator, as text,
@@ -371,7 +371,7 @@ The chain, from the model to `codec.serialize`:
    | `RestJson1Protocol` | `JsonCodec`, with `useJsonName = true` | [RestJson1Protocol.scala:15](../../modules/protocols/rest-json/src/main/scala/smithy/scala/runtime/protocols/RestJson1Protocol.scala#L15) |
    | `AwsQueryProtocol` | `FormUrlCodec` for the request, `XmlCodec` for the response | [AwsQueryProtocol.scala:27](../../modules/protocols/aws-query/src/main/scala/smithy/scala/runtime/protocols/AwsQueryProtocol.scala#L27) |
 
-6. **Each call.** `invoke` ([ClientPipeline.scala:21](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L21)) calls `protocol.createRequest(operation, input, endpoint)`. That method calls `body(operation, input)`, which runs `codec.serialize(w => operation.writeInput(w, input))` ([RpcProtocol.scala:17](../../modules/protocols/common/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L17)).
+6. **Each call.** `invoke` ([ClientPipeline.scala:26](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L26)) calls `protocol.createRequest(operation, input, endpoint)`. That method calls `body(operation, input)`, which runs `codec.serialize(w => operation.writeInput(w, input))` ([RpcProtocol.scala:17](../../modules/protocols/common/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L17)).
    - **RPC protocols:** the whole input goes into that one call.
    - **restJson1:** it calls `codec.serialize` only for the members that belong in the body ([HttpBindingProtocol.scala:234](../../modules/protocols/rest-json/src/main/scala/smithy/scala/runtime/protocols/HttpBindingProtocol.scala#L234)). Header, query and label members go through `HttpTextWriter` instead.
    - **Responses:** the same codec reads them back with `codec.deserialize(response.body)(operation.readOutput)`.
@@ -971,7 +971,7 @@ final case class SendMessageRequest(
     messageSystemAttributes: scala.Option[MessageBodySystemAttributeMap] = scala.None,
     messageDeduplicationId: scala.Option[java.lang.String] = scala.None,
     messageGroupId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object SendMessageRequest {
   lazy val schema: rt.Schema = rt.Schema.aggregate(rt.ShapeId("com.amazonaws.sqs", "SendMessageRequest"), rt.ShapeType.Structure, rt.Traits.empty)(
@@ -1011,7 +1011,7 @@ final case class MessageAttributeValue(
     stringListValues: scala.Option[StringList] = scala.None,
     binaryListValues: scala.Option[BinaryList] = scala.None,
     dataType: java.lang.String
-)
+) derives CanEqual
 
 object MessageAttributeValue {
   lazy val schema: rt.Schema = rt.Schema.aggregate(rt.ShapeId("com.amazonaws.sqs", "MessageAttributeValue"), rt.ShapeType.Structure, rt.Traits.empty)(
@@ -1696,7 +1696,7 @@ For each shape in the service closure ([Walker](https://github.com/smithy-lang/s
 
 | Smithy | Scala |
 |---|---|
-| `structure` | a `final case class`. `@required` members are plain types, `@default` members get the default value (except in an `@input` structure, where they're `Option`: an unset default isn't sent, unless the member is also `@required`), and a member with both is a plain type with the default value, everything else is an `Option` defaulting to `None`. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.struct[X](schema)` with `--derivation=mirror`): no serialization code. |
+| `structure` | a `final case class` that `derives CanEqual`. `@required` members are plain types, `@default` members get the default value (except in an `@input` structure, where they're `Option`: an unset default isn't sent, unless the member is also `@required`), and a member with both is a plain type with the default value, everything else is an `Option` defaulting to `None`. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.struct[X](schema)` with `--derivation=mirror`): no serialization code. |
 | `@error` structure | the same, extending `rt.ServiceException`; `@retryable` overrides `smithyRetryable` (and `smithyThrottling`). |
 | `union` | an `enum` with one case per member, in member order (no fields for `Unit` members), plus `UnknownMember(name)` last. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.union[X](schema)` with `--derivation=mirror`). |
 | `enum`, `intEnum` | an `enum` with a `value`, plus `UnknownValue(raw)`. `knownValues` is `smithy.scala.hearth.HearthCodec.enumValues[X]` (`rt.ShapeCodec.enumValues[X]` with `--derivation=mirror`), `fromValue` looks a value up, and the codec is built from the two. |
@@ -1944,7 +1944,7 @@ The table is the summary; each feature has a section after it saying why it was 
 | [Opaque types](#opaque-types-and-inline-val) | `Traits`; with `--opaque-types`, [named simple shapes](#opaque-types-for-named-simple-shapes) | A wrapper object around a `Map`; plain `String`s that could be swapped |
 | [Named tuples](#named-tuples) | `Headers` | `_1` and `_2`, or `(k, v)` patterns everywhere |
 | [Union types](#union-types) | `CallFailure` | A `Throwable` parameter with a catch-all case |
-| [`derives CanEqual`](#derives-canequal) | generated enums | Equality under `-language:strictEquality` |
+| [`derives CanEqual`](#derives-canequal) | generated structures, unions and enums | Equality under `-language:strictEquality` |
 
 ### Mirror derivation for structures
 
@@ -2039,11 +2039,11 @@ In both cases, nothing is resolved until the first `write` or `read`, after ever
 
 ### `derives CanEqual`
 
-**Why.** The build turns on `-language:strictEquality`, so `==` only compiles between types that allow it. Generated enums are compared in `fromValue` and in tests.
+**Why.** The build turns on `-language:strictEquality`, so `==` only compiles between types that allow it. Generated enums are compared in `fromValue`, and callers compare structures: `tags == List(Tag("team", "a"))`.
 
-**How.** Generated unions and enums say `derives CanEqual`.
+**How.** Generated structures, errors, unions and enums say `derives CanEqual`.
 
-**What it changed.** Equality keeps its type checks without casts. Comparing an enum with an unrelated type is still a compile error.
+**What it changed.** Equality keeps its type checks without casts. Comparing a generated type with an unrelated one is still a compile error.
 
 ### Costs
 
@@ -2310,6 +2310,14 @@ val creds = CredentialsProvider.profile(Some("app"), transport = emulatorTranspo
 val chain = CredentialsProvider.cached(CredentialsProvider.chain(CredentialsProvider.environment, CredentialsProvider.profile()))
 ```
 
+### Retries, and a wrong clock
+
+`RetryStrategy` makes at most 3 attempts, with a random pause that grows each time. It retries throttling, transient codes, the statuses 429, 500, 502, 503 and 504, errors the model marks `@retryable`, and network failures. Every attempt is signed again, with the time of that attempt.
+
+- **A refused certificate isn't retried.** `TransportException.isCertificateFailure` is true when the server's certificate isn't trusted, has expired or is for another host. The next attempt would get the same certificate.
+- **A wrong clock is corrected.** SigV4 puts the time in the signature, and AWS refuses a request whose time is too far from its own. When a refusal can come from a wrong clock (`RequestTimeTooSkewed`, `RequestExpired`, `RequestInTheFuture`, `InvalidSignatureException`, `SignatureDoesNotMatch`, `AuthFailure`) and the response's `Date` header is at least 4 minutes from the time the request was signed with, the client takes over the difference and tries again at once. It keeps the difference, so its later calls are signed with the right time from the start. The codes and the 4 minutes are aws-sdk-java-v2's ([ClockSkew.scala](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClockSkew.scala)).
+- **A wrong secret key isn't retried** when the clock is right, although `SignatureDoesNotMatch` is on that list.
+
 ## Tests
 
 | Test | What it checks |
@@ -2317,6 +2325,9 @@ val chain = CredentialsProvider.cached(CredentialsProvider.chain(CredentialsProv
 | [CredentialsSpec](../../modules/runtime/auth/src/test/scala/smithy/scala/runtime/auth/CredentialsSpec.scala) | Every credential provider against stub servers and temporary files: the chain's skip-or-stop rule, the cache's refresh window (one caller, or the background thread), both profile files (kept, and read again when changed), `credential_process`, `source_profile` (signed `AssumeRole`, loops), STS errors, SSO, web identity token rotation, container URIs and tokens, and IMDSv2. |
 | [ClientCredentialsSpec](../../modules/runtime/client-runtime/src/test/scala/smithy/scala/runtime/ClientCredentialsSpec.scala) | Which credentials a client uses: the default chain calls STS through the client's transport, and an explicit provider is kept. |
 | [EmulatorCredentialsSpec](../../examples/integration/src/test/scala/example/EmulatorCredentialsSpec.scala) | A `role_arn` + `source_profile` profile against the AWS Emulator's STS: it assumes a role created for the test, then signs an SQS call with the session credentials. Skipped when the emulator isn't running. |
+| [EmulatorSuite](../../examples/integration/src/test/scala/example/EmulatorSuite.scala) and the `Emulator…Spec`s | The generated SQS, DynamoDB, KMS, Secrets Manager, IAM, Elastic Load Balancing v2 and Cognito clients against the AWS Emulator: values stored and read back, modelled errors, paginators, a lost answer whose retry takes effect once, a wrong clock, a wrong key and an untrusted certificate. Skipped when the emulator isn't running. |
+| [ClockSkewSpec](../../examples/integration/src/test/scala/example/ClockSkewSpec.scala) | A client whose clock is slow or fast: it is corrected once and stays corrected, and a wrong key isn't retried as if it were the clock. |
+| [RetryStrategySpec](../../modules/runtime/client-runtime/src/test/scala/smithy/scala/runtime/RetryStrategySpec.scala) | Which statuses, codes and network failures are retried. |
 | [SigV4Spec](../../modules/runtime/auth/src/test/scala/smithy/scala/runtime/auth/SigV4Spec.scala) | Signatures from the AWS SigV4 test suite (`get-vanilla`, `post-vanilla`, `get-vanilla-query-order-key`) session tokens, and whitespace in header values. |
 | [SigningKeyCacheSpec](../../modules/runtime/auth/src/test/scala/smithy/scala/runtime/auth/SigningKeyCacheSpec.scala) | The signing-key cache: one UTC day per key, each part of the key, copies in and out, the oldest entry evicted first, and `get-vanilla` still signed right the day after a key was cached. |
 | [JsonCodecSpec](../../modules/codecs/json/src/test/scala/smithy/scala/runtime/codecs/JsonCodecSpec.scala) | `@jsonName` and `@timestampFormat` per protocol settings, `NaN`, base64 blobs, skipping unknown fields. |

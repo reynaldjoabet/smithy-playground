@@ -57,7 +57,7 @@ The protocol is named in exactly one place, the service trait in the model. The 
 └──────────────────────────────────────────────┬─────────────────────────────────────────────┘
                                                ▼
 ┌────────────────────────────────────────────────────────────────────────────────────────────┐
-│ 4  PROTOCOL + CODEC  (once)                      ClientPipeline.scala:17                   │
+│ 4  PROTOCOL + CODEC  (once)                      ClientPipeline.scala:16                   │
 │    ClientProtocol.forService(service)            ClientProtocol.scala:21                   │
 │      RpcV2Json -> new RpcV2JsonProtocol(...)     RpcV2JsonProtocol.scala:10                │
 │        json.codec(JsonSettings(useJsonName=false,                                          │
@@ -66,7 +66,7 @@ The protocol is named in exactly one place, the service trait in the model. The 
                                                ▼
 ┌────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 5  SERIALIZATION: getForecast(input)             WeatherClient.scala:57                    │
-│    pipeline.invoke(GetForecast, input)           ClientPipeline.scala:21                   │
+│    pipeline.invoke(GetForecast, input)           ClientPipeline.scala:26                   │
 │    protocol.createRequest                        RpcV2Protocol.scala:19                    │
 │      method, path, headers         (protocol's job)                                        │
 │      body = codec.serialize(w => op.writeInput(w, input))                                  │
@@ -93,7 +93,7 @@ The protocol is named in exactly one place, the service trait in the model. The 
 └──────────────────────────────────────────────┬─────────────────────────────────────────────┘
                                                ▼
 ┌────────────────────────────────────────────────────────────────────────────────────────────┐
-│ 9  SIGN, TRANSMIT, DESERIALIZE                   ClientPipeline.scala:43                   │
+│ 9  SIGN, TRANSMIT, DESERIALIZE                   ClientPipeline.scala:35                   │
 │    sign (SigV4 if listed) -> transport.send -> HttpResponse                                │
 │    protocol.deserializeResponse                  RpcProtocol.scala:33                      │
 │      2xx: codec.deserialize(body)(op.readOutput)  (same chain, reversed)                   │
@@ -114,7 +114,7 @@ The protocol is named in exactly one place, the service trait in the model. The 
 3. **The generated client.** [WeatherClient.scala:24](../../examples/weather/src/main/scala/example/weather/WeatherClient.scala#L24) keeps the protocol as data: `ServiceInfo(..., rt.ProtocolInfo.RpcV2Json)`. [ProtocolInfo](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/ServiceInfo.scala) is an enum with one case per protocol trait. Each `Operations.X` is built with [Operation.of](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L41), which takes the input and output codecs from its context bounds, and the error codecs through `TypeRegistry.of[Busy *: EmptyTuple]`.
 
 4. **Where the protocol becomes a codec.** This happens once, when the client is built:
-   - [ClientPipeline:17](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L17) calls `ClientProtocol.forService(service)`.
+   - [ClientPipeline:16](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L16) calls `ClientProtocol.forService(service)`.
    - [ClientProtocol.forService](../../modules/runtime/protocol-api/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L21) asks the protocol registry, which looks the enum case up among the installed providers.
    - Each protocol class builds its codec with that protocol's settings:
 
@@ -128,7 +128,7 @@ The protocol is named in exactly one place, the service trait in the model. The 
 
    The `JsonEngine` parameter (Jackson by default, or Fory) only picks the library that writes the JSON. The settings still come from the protocol.
 
-5. **Serialization.** `getForecast(input)` ([WeatherClient.scala:57](../../examples/weather/src/main/scala/example/weather/WeatherClient.scala#L57)) calls [pipeline.invoke](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L21), which calls `protocol.createRequest` ([RpcV2Protocol.scala:19](../../modules/protocols/rpc-v2/src/main/scala/smithy/scala/runtime/protocols/RpcV2Protocol.scala#L19)). The protocol builds the HTTP framing itself: `POST /service/Weather/operation/GetForecast` and the `Smithy-Protocol: rpc-v2-json` header. For the body, it passes a function to its codec: [codec.serialize(w => operation.writeInput(w, input))](../../modules/protocols/common/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L17).
+5. **Serialization.** `getForecast(input)` ([WeatherClient.scala:57](../../examples/weather/src/main/scala/example/weather/WeatherClient.scala#L57)) calls [pipeline.invoke](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L26), which calls `protocol.createRequest` ([RpcV2Protocol.scala:19](../../modules/protocols/rpc-v2/src/main/scala/smithy/scala/runtime/protocols/RpcV2Protocol.scala#L19)). The protocol builds the HTTP framing itself: `POST /service/Weather/operation/GetForecast` and the `Smithy-Protocol: rpc-v2-json` header. For the body, it passes a function to its codec: [codec.serialize(w => operation.writeInput(w, input))](../../modules/protocols/common/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L17).
 
 6. **The format codec** (a `Codec`). [JsonCodec.serialize](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L32) opens a Jackson generator, wraps it in a `JsonShapeWriter`, and runs that function with the writer.
 
@@ -136,7 +136,7 @@ The protocol is named in exactly one place, the service trait in the model. The 
 
 8. **The shape serializer** (`ShapeWriter` here, `ShapeSerializer` in smithy-java). This is where the protocol's choices take effect. [JsonShapeWriter.writeString](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L166) writes the field name from [fieldName](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L67), which uses `@jsonName` only when the settings say so. Timestamps go through [timestampFormat](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L78) in the same way. The traits come from the schema (copied in step 2), and the decision whether to use them comes from the protocol (step 4).
 
-9. **Signing, transmit and deserialization.** [attempt](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L43) runs inside the retry loop: interceptors, then SigV4 signing if the operation lists it, then `transport.send`. Then [deserializeResponse](../../modules/protocols/common/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L33) handles the reply:
+9. **Signing, transmit and deserialization.** [attempt](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L35) runs inside the retry loop: interceptors, then SigV4 signing if the operation lists it, then `transport.send`. Then [deserializeResponse](../../modules/protocols/common/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L33) handles the reply:
    - **2xx:** the same chain runs in reverse, `codec.deserialize(body)(operation.readOutput)`. That creates a `JsonShapeReader`, and the generated codec's `read` pulls tokens from it.
    - **An error status:** the body is parsed into a tree to find the code. Each protocol keeps the code in its own place: rpcv2 uses `__type`, and awsJson uses the `X-Amzn-Errortype` header, then `__type`, then `code`. The code is looked up in the operation's `TypeRegistry`, and the matching error's codec reads the body into the generated exception.
 
