@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ListIdentityProvidersResponse(
     providers: ProvidersListType,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListIdentityProvidersResponse {
 

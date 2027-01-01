@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UntagQueueRequest(
     queueUrl: java.lang.String,
     tagKeys: TagKeyList
-)
+) derives CanEqual
 
 object UntagQueueRequest {
 

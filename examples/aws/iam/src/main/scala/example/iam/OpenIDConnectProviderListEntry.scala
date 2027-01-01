@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class OpenIDConnectProviderListEntry(
     arn: scala.Option[java.lang.String] = scala.None,
     isTrustedIdentityPropagationEnabled: scala.Boolean = false
-)
+) derives CanEqual
 
 object OpenIDConnectProviderListEntry {
 

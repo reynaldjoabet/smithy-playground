@@ -7,7 +7,7 @@ final case class ListGlobalTablesInput(
     exclusiveStartGlobalTableName: scala.Option[java.lang.String] = scala.None,
     limit: scala.Option[scala.Int] = scala.None,
     regionName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListGlobalTablesInput {
 

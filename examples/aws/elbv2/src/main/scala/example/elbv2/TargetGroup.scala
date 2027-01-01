@@ -27,7 +27,7 @@ final case class TargetGroup(
     ipAddressType: scala.Option[TargetGroupIpAddressTypeEnum] = scala.None,
     targetControlPort: scala.Option[scala.Int] = scala.None,
     quicCidEncryption: scala.Option[QuicCidEncryption] = scala.None
-)
+) derives CanEqual
 
 object TargetGroup {
 

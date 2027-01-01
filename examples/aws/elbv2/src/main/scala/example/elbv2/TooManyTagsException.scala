@@ -12,7 +12,7 @@ final case class TooManyTagsException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyTagsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyTagsException {
 

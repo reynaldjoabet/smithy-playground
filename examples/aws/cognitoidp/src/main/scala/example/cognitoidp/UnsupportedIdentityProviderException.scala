@@ -12,7 +12,7 @@ final case class UnsupportedIdentityProviderException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UnsupportedIdentityProviderException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UnsupportedIdentityProviderException {
 

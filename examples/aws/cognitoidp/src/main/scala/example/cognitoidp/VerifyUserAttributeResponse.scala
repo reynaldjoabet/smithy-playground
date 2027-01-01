@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * A container representing the response from the server from the request to verify user
   * attributes.
   */
-final case class VerifyUserAttributeResponse()
+final case class VerifyUserAttributeResponse() derives CanEqual
 
 object VerifyUserAttributeResponse {
 

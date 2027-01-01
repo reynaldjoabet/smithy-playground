@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class MediaTypeHeaderOutput(
     json: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object MediaTypeHeaderOutput {
 

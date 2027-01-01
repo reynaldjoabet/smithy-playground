@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class UserContextDataType(
     ipAddress: scala.Option[java.lang.String] = scala.None,
     encodedData: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object UserContextDataType {
 

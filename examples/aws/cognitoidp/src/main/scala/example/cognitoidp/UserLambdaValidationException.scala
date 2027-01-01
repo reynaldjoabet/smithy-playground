@@ -13,7 +13,7 @@ final case class UserLambdaValidationException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UserLambdaValidationException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UserLambdaValidationException {
 

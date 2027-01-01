@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class RecursiveShapesInputOutputNested2(
     bar: scala.Option[java.lang.String] = scala.None,
     recursiveMember: scala.Option[RecursiveShapesInputOutputNested1] = scala.None
-)
+) derives CanEqual
 
 object RecursiveShapesInputOutputNested2 {
 

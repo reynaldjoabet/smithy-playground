@@ -10,7 +10,7 @@ final case class ReplicaGlobalSecondaryIndex(
     indexName: java.lang.String,
     provisionedThroughputOverride: scala.Option[ProvisionedThroughputOverride] = scala.None,
     onDemandThroughputOverride: scala.Option[OnDemandThroughputOverride] = scala.None
-)
+) derives CanEqual
 
 object ReplicaGlobalSecondaryIndex {
 

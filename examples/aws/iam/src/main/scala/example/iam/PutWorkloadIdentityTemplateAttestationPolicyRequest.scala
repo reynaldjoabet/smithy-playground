@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class PutWorkloadIdentityTemplateAttestationPolicyRequest(
     workloadIdentityTemplateArn: java.lang.String,
     attestationPolicy: java.lang.String
-)
+) derives CanEqual
 
 object PutWorkloadIdentityTemplateAttestationPolicyRequest {
 

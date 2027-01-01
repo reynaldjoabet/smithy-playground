@@ -22,7 +22,7 @@ final case class ReplicaSettingsDescription(
       ReplicaGlobalSecondaryIndexSettingsDescriptionList
     ] = scala.None,
     replicaTableClassSummary: scala.Option[TableClassSummary] = scala.None
-)
+) derives CanEqual
 
 object ReplicaSettingsDescription {
 

@@ -8,7 +8,7 @@ final case class ResyncMFADeviceRequest(
     serialNumber: java.lang.String,
     authenticationCode1: java.lang.String,
     authenticationCode2: java.lang.String
-)
+) derives CanEqual
 
 object ResyncMFADeviceRequest {
 

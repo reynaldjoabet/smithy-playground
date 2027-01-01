@@ -12,7 +12,7 @@ final case class KmsThrottled(
       rt.ShapeId("com.amazonaws.sqs", "KmsThrottled"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object KmsThrottled {
 

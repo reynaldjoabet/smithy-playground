@@ -12,7 +12,7 @@ final case class UnexpectedLambdaException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UnexpectedLambdaException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UnexpectedLambdaException {
 

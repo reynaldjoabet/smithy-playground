@@ -7,7 +7,7 @@ final case class AddNoteInput(
     title: java.lang.String,
     tags: scala.Option[scala.collection.immutable.List[java.lang.String]] = scala.None,
     scores: scala.Option[scala.collection.immutable.Map[java.lang.String, scala.Int]] = scala.None
-)
+) derives CanEqual
 
 object AddNoteInput {
 

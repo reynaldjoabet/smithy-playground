@@ -13,7 +13,7 @@ final case class EntityTemporarilyUnmodifiableException(
       rt.ShapeId("com.amazonaws.iam", "EntityTemporarilyUnmodifiableException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object EntityTemporarilyUnmodifiableException {
 

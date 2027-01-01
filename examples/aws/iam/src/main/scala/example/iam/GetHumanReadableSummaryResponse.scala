@@ -7,7 +7,7 @@ final case class GetHumanReadableSummaryResponse(
     summaryContent: scala.Option[java.lang.String] = scala.None,
     locale: scala.Option[java.lang.String] = scala.None,
     summaryState: scala.Option[summaryStateType] = scala.None
-)
+) derives CanEqual
 
 object GetHumanReadableSummaryResponse {
 

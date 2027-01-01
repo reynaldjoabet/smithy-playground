@@ -13,7 +13,7 @@ final case class CreateWorkloadIdentityTemplateRequest(
     attestationPolicy: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
     templateDefinition: scala.Option[WorkloadIdentityTemplateDefinitionType] = scala.None
-)
+) derives CanEqual
 
 object CreateWorkloadIdentityTemplateRequest {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class GlobalTableWitnessGroupUpdate(
     create: scala.Option[CreateGlobalTableWitnessGroupMemberAction] = scala.None,
     delete: scala.Option[DeleteGlobalTableWitnessGroupMemberAction] = scala.None
-)
+) derives CanEqual
 
 object GlobalTableWitnessGroupUpdate {
 

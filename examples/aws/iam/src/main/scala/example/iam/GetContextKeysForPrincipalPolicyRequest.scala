@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetContextKeysForPrincipalPolicyRequest(
     policySourceArn: java.lang.String,
     policyInputList: scala.Option[SimulationPolicyListType] = scala.None
-)
+) derives CanEqual
 
 object GetContextKeysForPrincipalPolicyRequest {
 

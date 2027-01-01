@@ -10,7 +10,7 @@ final case class EncryptRequest(
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     encryptionAlgorithm: scala.Option[EncryptionAlgorithmSpec] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object EncryptRequest {
 

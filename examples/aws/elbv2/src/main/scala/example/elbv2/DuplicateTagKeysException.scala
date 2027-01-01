@@ -12,7 +12,7 @@ final case class DuplicateTagKeysException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "DuplicateTagKeysException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DuplicateTagKeysException {
 

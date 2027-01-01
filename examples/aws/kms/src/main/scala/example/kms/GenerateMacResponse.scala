@@ -7,7 +7,7 @@ final case class GenerateMacResponse(
     mac: scala.Option[rt.Blob] = scala.None,
     macAlgorithm: scala.Option[MacAlgorithmSpec] = scala.None,
     keyId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GenerateMacResponse {
 

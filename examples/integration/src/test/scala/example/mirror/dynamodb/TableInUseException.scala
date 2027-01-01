@@ -12,7 +12,7 @@ final case class TableInUseException(
       rt.ShapeId("com.amazonaws.dynamodb", "TableInUseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TableInUseException {
 

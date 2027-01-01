@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UpdateAliasRequest(
     aliasName: java.lang.String,
     targetKeyId: java.lang.String
-)
+) derives CanEqual
 
 object UpdateAliasRequest {
 

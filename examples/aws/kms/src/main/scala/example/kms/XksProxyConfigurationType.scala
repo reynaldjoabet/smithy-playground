@@ -13,7 +13,7 @@ final case class XksProxyConfigurationType(
     uriPath: scala.Option[java.lang.String] = scala.None,
     vpcEndpointServiceName: scala.Option[java.lang.String] = scala.None,
     vpcEndpointServiceOwner: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object XksProxyConfigurationType {
 

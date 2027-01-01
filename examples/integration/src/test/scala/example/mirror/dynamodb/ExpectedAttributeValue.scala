@@ -11,7 +11,7 @@ final case class ExpectedAttributeValue(
     exists: scala.Option[scala.Boolean] = scala.None,
     comparisonOperator: scala.Option[ComparisonOperator] = scala.None,
     attributeValueList: scala.Option[AttributeValueList] = scala.None
-)
+) derives CanEqual
 
 object ExpectedAttributeValue {
 

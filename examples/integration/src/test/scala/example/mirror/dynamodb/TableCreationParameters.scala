@@ -16,7 +16,7 @@ final case class TableCreationParameters(
     sseSpecification: scala.Option[SSESpecification] = scala.None,
     globalSecondaryIndexes: scala.Option[GlobalSecondaryIndexList] = scala.None,
     vectorIndexes: scala.Option[VectorIndexList] = scala.None
-)
+) derives CanEqual
 
 object TableCreationParameters {
 

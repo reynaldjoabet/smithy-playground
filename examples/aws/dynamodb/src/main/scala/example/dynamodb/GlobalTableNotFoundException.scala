@@ -12,7 +12,7 @@ final case class GlobalTableNotFoundException(
       rt.ShapeId("com.amazonaws.dynamodb", "GlobalTableNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object GlobalTableNotFoundException {
 

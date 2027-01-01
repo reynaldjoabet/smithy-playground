@@ -7,7 +7,7 @@ final case class CancelRotateSecretResponse(
     arn: scala.Option[java.lang.String] = scala.None,
     name: scala.Option[java.lang.String] = scala.None,
     versionId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CancelRotateSecretResponse {
 

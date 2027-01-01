@@ -14,7 +14,7 @@ final case class UserPoolDescriptionType(
     lastModifiedDate: scala.Option[java.time.Instant] = scala.None,
     creationDate: scala.Option[java.time.Instant] = scala.None,
     replicaRegions: scala.Option[ReplicaRegionsType] = scala.None
-)
+) derives CanEqual
 
 object UserPoolDescriptionType {
 

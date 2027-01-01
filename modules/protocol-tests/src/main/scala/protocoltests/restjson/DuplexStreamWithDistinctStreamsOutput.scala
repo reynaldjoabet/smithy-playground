@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DuplexStreamWithDistinctStreamsOutput(
     stream: scala.Option[SingletonEventStream] = scala.None
-)
+) derives CanEqual
 
 object DuplexStreamWithDistinctStreamsOutput {
 

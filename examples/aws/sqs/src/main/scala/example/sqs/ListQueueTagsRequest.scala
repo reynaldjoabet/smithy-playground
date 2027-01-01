@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListQueueTagsRequest(
     queueUrl: java.lang.String
-)
+) derives CanEqual
 
 object ListQueueTagsRequest {
 

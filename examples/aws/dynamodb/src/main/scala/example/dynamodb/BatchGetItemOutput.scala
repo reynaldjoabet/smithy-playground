@@ -10,7 +10,7 @@ final case class BatchGetItemOutput(
     responses: scala.Option[BatchGetResponseMap] = scala.None,
     unprocessedKeys: scala.Option[BatchGetRequestMap] = scala.None,
     consumedCapacity: scala.Option[ConsumedCapacityMultiple] = scala.None
-)
+) derives CanEqual
 
 object BatchGetItemOutput {
 

@@ -11,7 +11,7 @@ final case class AccessKeyMetadata(
     accessKeyId: scala.Option[java.lang.String] = scala.None,
     status: scala.Option[statusType] = scala.None,
     createDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object AccessKeyMetadata {
 

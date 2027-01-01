@@ -11,7 +11,7 @@ final case class ContributorInsightsSummary(
     indexName: scala.Option[java.lang.String] = scala.None,
     contributorInsightsStatus: scala.Option[ContributorInsightsStatus] = scala.None,
     contributorInsightsMode: scala.Option[ContributorInsightsMode] = scala.None
-)
+) derives CanEqual
 
 object ContributorInsightsSummary {
 

@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DeleteAccessKeyRequest(
     userName: scala.Option[java.lang.String] = scala.None,
     accessKeyId: java.lang.String
-)
+) derives CanEqual
 
 object DeleteAccessKeyRequest {
 

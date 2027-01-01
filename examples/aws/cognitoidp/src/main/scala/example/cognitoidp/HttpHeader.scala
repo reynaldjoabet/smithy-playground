@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class HttpHeader(
     headerName: scala.Option[java.lang.String] = scala.None,
     headerValue: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object HttpHeader {
 

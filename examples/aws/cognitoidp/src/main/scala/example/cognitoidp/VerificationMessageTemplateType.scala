@@ -14,7 +14,7 @@ final case class VerificationMessageTemplateType(
     emailMessageByLink: scala.Option[java.lang.String] = scala.None,
     emailSubjectByLink: scala.Option[java.lang.String] = scala.None,
     defaultEmailOption: scala.Option[DefaultEmailOptionType] = scala.None
-)
+) derives CanEqual
 
 object VerificationMessageTemplateType {
 

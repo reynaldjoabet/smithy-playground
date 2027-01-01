@@ -12,7 +12,7 @@ final case class EntityAlreadyExistsException(
       rt.ShapeId("com.amazonaws.iam", "EntityAlreadyExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object EntityAlreadyExistsException {
 

@@ -30,7 +30,7 @@ final case class KitchenSink(
     structWithJsonName: scala.Option[StructWithJsonName] = scala.None,
     timestamp: scala.Option[java.time.Instant] = scala.None,
     unixTimestamp: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object KitchenSink {
 

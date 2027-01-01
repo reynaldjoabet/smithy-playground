@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class GlobalTable(
     globalTableName: scala.Option[java.lang.String] = scala.None,
     replicationGroup: scala.Option[ReplicaList] = scala.None
-)
+) derives CanEqual
 
 object GlobalTable {
 

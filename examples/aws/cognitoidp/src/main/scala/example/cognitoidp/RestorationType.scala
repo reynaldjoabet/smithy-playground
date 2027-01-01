@@ -12,7 +12,7 @@ final case class RestorationType(
     restoreTimestamp: scala.Option[java.time.Instant] = scala.None,
     triggerTimestamp: scala.Option[java.time.Instant] = scala.None,
     restorePreview: scala.Option[RestorePreviewListType] = scala.None
-)
+) derives CanEqual
 
 object RestorationType {
 

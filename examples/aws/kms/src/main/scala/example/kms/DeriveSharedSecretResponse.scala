@@ -9,7 +9,7 @@ final case class DeriveSharedSecretResponse(
     ciphertextForRecipient: scala.Option[rt.Blob] = scala.None,
     keyAgreementAlgorithm: scala.Option[KeyAgreementAlgorithmSpec] = scala.None,
     keyOrigin: scala.Option[OriginType] = scala.None
-)
+) derives CanEqual
 
 object DeriveSharedSecretResponse {
 

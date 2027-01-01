@@ -7,7 +7,7 @@ final case class AcquireRoleRequest(
     templateArn: java.lang.String,
     templateMinorVersion: scala.Option[scala.Int] = scala.None,
     replacementValues: scala.Option[mapStringReplacementValueEntry] = scala.None
-)
+) derives CanEqual
 
 object AcquireRoleRequest {
 

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class CreateRoleResponse(
     role: Role
-)
+) derives CanEqual
 
 object CreateRoleResponse {
 

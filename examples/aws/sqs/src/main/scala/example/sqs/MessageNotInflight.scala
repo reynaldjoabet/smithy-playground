@@ -11,7 +11,7 @@ final case class MessageNotInflight()
       rt.ShapeId("com.amazonaws.sqs", "MessageNotInflight"),
       null,
       "client"
-    )
+    ) derives CanEqual
 
 object MessageNotInflight {
 

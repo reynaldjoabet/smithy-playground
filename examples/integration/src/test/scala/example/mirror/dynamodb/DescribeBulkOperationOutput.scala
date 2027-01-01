@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DescribeBulkOperationOutput(
     bulkOperationDescription: BulkOperationDescription
-)
+) derives CanEqual
 
 object DescribeBulkOperationOutput {
 

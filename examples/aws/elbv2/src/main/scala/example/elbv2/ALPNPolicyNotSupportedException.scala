@@ -12,7 +12,7 @@ final case class ALPNPolicyNotSupportedException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "ALPNPolicyNotSupportedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ALPNPolicyNotSupportedException {
 

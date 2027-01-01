@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-final case class AdminDeleteSoftwareTokenResponse()
+final case class AdminDeleteSoftwareTokenResponse() derives CanEqual
 
 object AdminDeleteSoftwareTokenResponse {
 

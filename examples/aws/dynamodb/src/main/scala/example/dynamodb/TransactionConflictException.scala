@@ -12,7 +12,7 @@ final case class TransactionConflictException(
       rt.ShapeId("com.amazonaws.dynamodb", "TransactionConflictException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TransactionConflictException {
 

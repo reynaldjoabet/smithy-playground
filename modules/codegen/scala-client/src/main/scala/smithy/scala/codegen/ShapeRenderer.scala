@@ -30,8 +30,9 @@ private[codegen] object ShapeRenderer {
           s"    ${f.name}$colon ${f.fieldType}$default"
         }
         val header =
-          if (params.isEmpty) s"final case class $name()$extendsClause$retry\n"
-          else s"final case class $name(\n${params.mkString(",\n")}\n)$extendsClause$retry\n"
+          if (params.isEmpty) s"final case class $name()$extendsClause derives CanEqual$retry\n"
+          else
+            s"final case class $name(\n${params.mkString(",\n")}\n)$extendsClause derives CanEqual$retry\n"
 
         documentation + header + s"\nobject $name {\n" + schema + "\n" +
           s"  given codec: rt.SchemaCodec[$name] = ${derivation.struct}[$name](schema)\n}\n"

@@ -12,7 +12,7 @@ final case class HttpRequestWithLabelsInput(
     double: scala.Double,
     boolean: scala.Boolean,
     timestamp: java.time.Instant
-)
+) derives CanEqual
 
 object HttpRequestWithLabelsInput {
 

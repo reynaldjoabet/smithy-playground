@@ -12,7 +12,7 @@ final case class CustomKeyStoreInvalidStateException(
       rt.ShapeId("com.amazonaws.kms", "CustomKeyStoreInvalidStateException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CustomKeyStoreInvalidStateException {
 

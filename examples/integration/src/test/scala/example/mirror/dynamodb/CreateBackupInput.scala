@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class CreateBackupInput(
     tableName: java.lang.String,
     backupName: java.lang.String
-)
+) derives CanEqual
 
 object CreateBackupInput {
 

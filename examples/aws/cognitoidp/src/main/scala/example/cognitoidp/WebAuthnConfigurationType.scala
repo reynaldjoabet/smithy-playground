@@ -11,7 +11,7 @@ final case class WebAuthnConfigurationType(
     relyingPartyId: scala.Option[java.lang.String] = scala.None,
     userVerification: scala.Option[UserVerificationType] = scala.None,
     factorConfiguration: scala.Option[WebAuthnFactorConfigurationType] = scala.None
-)
+) derives CanEqual
 
 object WebAuthnConfigurationType {
 

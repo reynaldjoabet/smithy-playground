@@ -12,7 +12,7 @@ final case class SSLPolicyNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "SSLPolicyNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object SSLPolicyNotFoundException {
 

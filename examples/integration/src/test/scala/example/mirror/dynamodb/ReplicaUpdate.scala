@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ReplicaUpdate(
     create: scala.Option[CreateReplicaAction] = scala.None,
     delete: scala.Option[DeleteReplicaAction] = scala.None
-)
+) derives CanEqual
 
 object ReplicaUpdate {
 

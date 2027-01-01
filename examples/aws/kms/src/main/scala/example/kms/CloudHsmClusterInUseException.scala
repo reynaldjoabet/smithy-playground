@@ -14,7 +14,7 @@ final case class CloudHsmClusterInUseException(
       rt.ShapeId("com.amazonaws.kms", "CloudHsmClusterInUseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CloudHsmClusterInUseException {
 

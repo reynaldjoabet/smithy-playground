@@ -10,7 +10,7 @@ final case class GetCredentialReportResponse(
     content: scala.Option[rt.Blob] = scala.None,
     reportFormat: scala.Option[ReportFormatType] = scala.None,
     generatedTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object GetCredentialReportResponse {
 

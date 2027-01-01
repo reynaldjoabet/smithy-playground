@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ExecuteTransactionOutput(
     responses: scala.Option[ItemResponseList] = scala.None,
     consumedCapacity: scala.Option[ConsumedCapacityMultiple] = scala.None
-)
+) derives CanEqual
 
 object ExecuteTransactionOutput {
 

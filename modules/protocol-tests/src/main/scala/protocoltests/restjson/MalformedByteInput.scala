@@ -8,7 +8,7 @@ final case class MalformedByteInput(
     byteInPath: scala.Byte,
     byteInQuery: scala.Option[scala.Byte] = scala.None,
     byteInHeader: scala.Option[scala.Byte] = scala.None
-)
+) derives CanEqual
 
 object MalformedByteInput {
 

@@ -13,7 +13,7 @@ final case class DuplicateSSHPublicKeyException(
       rt.ShapeId("com.amazonaws.iam", "DuplicateSSHPublicKeyException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DuplicateSSHPublicKeyException {
 

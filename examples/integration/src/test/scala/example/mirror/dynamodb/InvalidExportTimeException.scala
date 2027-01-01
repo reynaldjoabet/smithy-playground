@@ -12,7 +12,7 @@ final case class InvalidExportTimeException(
       rt.ShapeId("com.amazonaws.dynamodb", "InvalidExportTimeException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidExportTimeException {
 

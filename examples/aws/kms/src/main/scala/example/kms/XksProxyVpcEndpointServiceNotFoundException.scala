@@ -12,7 +12,7 @@ final case class XksProxyVpcEndpointServiceNotFoundException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyVpcEndpointServiceNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object XksProxyVpcEndpointServiceNotFoundException {
 

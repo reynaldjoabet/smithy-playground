@@ -12,7 +12,7 @@ final case class UnsupportedProtocolException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "UnsupportedProtocolException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UnsupportedProtocolException {
 

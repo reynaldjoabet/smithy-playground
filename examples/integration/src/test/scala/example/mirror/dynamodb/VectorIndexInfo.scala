@@ -13,7 +13,7 @@ final case class VectorIndexInfo(
     projection: scala.Option[Projection] = scala.None,
     dimensions: scala.Option[scala.Long] = scala.None,
     distanceFunction: scala.Option[VectorDistanceFunction] = scala.None
-)
+) derives CanEqual
 
 object VectorIndexInfo {
 

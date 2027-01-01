@@ -10,7 +10,7 @@ final case class DeleteUserPoolClientSecretRequest(
     userPoolId: java.lang.String,
     clientId: java.lang.String,
     clientSecretId: java.lang.String
-)
+) derives CanEqual
 
 object DeleteUserPoolClientSecretRequest {
 

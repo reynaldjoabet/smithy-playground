@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UpdateContinuousBackupsInput(
     tableName: java.lang.String,
     pointInTimeRecoverySpecification: PointInTimeRecoverySpecification
-)
+) derives CanEqual
 
 object UpdateContinuousBackupsInput {
 

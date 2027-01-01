@@ -10,7 +10,7 @@ final case class ReplicateKeyRequest(
     bypassPolicyLockoutSafetyCheck: scala.Option[scala.Boolean] = scala.None,
     description: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[TagList] = scala.None
-)
+) derives CanEqual
 
 object ReplicateKeyRequest {
 

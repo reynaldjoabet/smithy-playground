@@ -17,7 +17,7 @@ final case class ReplicaAutoScalingDescription(
       AutoScalingSettingsDescription
     ] = scala.None,
     replicaStatus: scala.Option[ReplicaStatus] = scala.None
-)
+) derives CanEqual
 
 object ReplicaAutoScalingDescription {
 

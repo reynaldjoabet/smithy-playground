@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
   */
 final case class AdvancedSecurityAdditionalFlowsType(
     customAuthMode: scala.Option[AdvancedSecurityEnabledModeType] = scala.None
-)
+) derives CanEqual
 
 object AdvancedSecurityAdditionalFlowsType {
 

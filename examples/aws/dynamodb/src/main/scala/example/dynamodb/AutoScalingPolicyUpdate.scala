@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class AutoScalingPolicyUpdate(
     policyName: scala.Option[java.lang.String] = scala.None,
     targetTrackingScalingPolicyConfiguration: AutoScalingTargetTrackingScalingPolicyConfigurationUpdate
-)
+) derives CanEqual
 
 object AutoScalingPolicyUpdate {
 

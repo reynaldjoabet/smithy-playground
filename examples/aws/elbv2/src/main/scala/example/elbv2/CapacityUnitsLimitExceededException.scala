@@ -12,7 +12,7 @@ final case class CapacityUnitsLimitExceededException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "CapacityUnitsLimitExceededException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CapacityUnitsLimitExceededException {
 

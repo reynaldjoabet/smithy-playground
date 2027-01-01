@@ -7,7 +7,7 @@ final case class DeleteSecretRequest(
     secretId: java.lang.String,
     recoveryWindowInDays: scala.Option[scala.Long] = scala.None,
     forceDeleteWithoutRecovery: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object DeleteSecretRequest {
 

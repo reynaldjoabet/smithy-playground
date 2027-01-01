@@ -11,7 +11,7 @@ final case class ParameterizedStatement(
     parameters: scala.Option[PreparedStatementParameters] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =
       scala.None
-)
+) derives CanEqual
 
 object ParameterizedStatement {
 

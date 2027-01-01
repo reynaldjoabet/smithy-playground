@@ -13,7 +13,7 @@ final case class WebAuthnOriginNotAllowedException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "WebAuthnOriginNotAllowedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object WebAuthnOriginNotAllowedException {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class SourceIpConditionConfig(
     values: scala.Option[ListOfString] = scala.None,
     ipAddressType: scala.Option[SourceIpAddressTypeEnum] = scala.None
-)
+) derives CanEqual
 
 object SourceIpConditionConfig {
 

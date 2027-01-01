@@ -7,7 +7,7 @@ final case class ModifyIpPoolsInput(
     loadBalancerArn: scala.Option[java.lang.String] = scala.None,
     ipamPools: scala.Option[IpamPools] = scala.None,
     removeIpamPools: scala.Option[RemoveIpamPools] = scala.None
-)
+) derives CanEqual
 
 object ModifyIpPoolsInput {
 

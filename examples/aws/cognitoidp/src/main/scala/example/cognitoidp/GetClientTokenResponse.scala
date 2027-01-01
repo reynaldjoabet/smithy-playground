@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class GetClientTokenResponse(
     clientAuthenticationResult: scala.Option[ClientAuthenticationResultType] = scala.None
-)
+) derives CanEqual
 
 object GetClientTokenResponse {
 

@@ -12,7 +12,7 @@ final case class TagException(
       rt.ShapeId("com.amazonaws.kms", "TagException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TagException {
 

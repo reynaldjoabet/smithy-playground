@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class UpdateTimeToLiveInput(
     tableName: java.lang.String,
     timeToLiveSpecification: TimeToLiveSpecification
-)
+) derives CanEqual
 
 object UpdateTimeToLiveInput {
 

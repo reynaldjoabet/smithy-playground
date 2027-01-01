@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class HttpPayloadWithUnionInputOutput(
     nested: scala.Option[UnionPayload] = scala.None
-)
+) derives CanEqual
 
 object HttpPayloadWithUnionInputOutput {
 

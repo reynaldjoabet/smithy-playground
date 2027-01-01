@@ -16,7 +16,7 @@ final case class IdentityProviderType(
     acrMapping: scala.Option[AcrMappingType] = scala.None,
     lastModifiedDate: scala.Option[java.time.Instant] = scala.None,
     creationDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object IdentityProviderType {
 

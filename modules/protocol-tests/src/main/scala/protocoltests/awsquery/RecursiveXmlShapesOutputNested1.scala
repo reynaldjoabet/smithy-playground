@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class RecursiveXmlShapesOutputNested1(
     foo: scala.Option[java.lang.String] = scala.None,
     nested: scala.Option[RecursiveXmlShapesOutputNested2] = scala.None
-)
+) derives CanEqual
 
 object RecursiveXmlShapesOutputNested1 {
 

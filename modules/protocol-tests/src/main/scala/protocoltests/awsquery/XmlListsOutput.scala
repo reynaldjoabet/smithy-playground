@@ -18,7 +18,7 @@ final case class XmlListsOutput(
     flattenedListWithMemberNamespace: scala.Option[ListWithMemberNamespace] = scala.None,
     flattenedListWithNamespace: scala.Option[ListWithNamespace] = scala.None,
     structureList: scala.Option[StructureList] = scala.None
-)
+) derives CanEqual
 
 object XmlListsOutput {
 

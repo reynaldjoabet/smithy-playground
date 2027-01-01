@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetResourcePolicyOutput(
     policy: scala.Option[java.lang.String] = scala.None,
     revisionId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GetResourcePolicyOutput {
 

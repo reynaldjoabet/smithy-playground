@@ -12,7 +12,7 @@ final case class ServiceNotSupportedException(
       rt.ShapeId("com.amazonaws.iam", "ServiceNotSupportedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ServiceNotSupportedException {
 

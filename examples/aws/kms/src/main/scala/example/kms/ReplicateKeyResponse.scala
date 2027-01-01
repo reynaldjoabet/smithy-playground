@@ -7,7 +7,7 @@ final case class ReplicateKeyResponse(
     replicaKeyMetadata: scala.Option[KeyMetadata] = scala.None,
     replicaPolicy: scala.Option[java.lang.String] = scala.None,
     replicaTags: scala.Option[TagList] = scala.None
-)
+) derives CanEqual
 
 object ReplicateKeyResponse {
 

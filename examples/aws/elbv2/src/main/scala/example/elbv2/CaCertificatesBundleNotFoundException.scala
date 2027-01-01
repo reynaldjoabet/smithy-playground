@@ -12,7 +12,7 @@ final case class CaCertificatesBundleNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "CaCertificatesBundleNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CaCertificatesBundleNotFoundException {
 

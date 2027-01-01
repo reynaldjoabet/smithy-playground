@@ -7,7 +7,7 @@ final case class DescribeCustomKeyStoresResponse(
     customKeyStores: scala.Option[CustomKeyStoresList] = scala.None,
     nextMarker: scala.Option[java.lang.String] = scala.None,
     truncated: scala.Boolean = false
-)
+) derives CanEqual
 
 object DescribeCustomKeyStoresResponse {
 

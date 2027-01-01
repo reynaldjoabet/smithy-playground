@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class Cipher(
     name: scala.Option[java.lang.String] = scala.None,
     priority: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object Cipher {
 

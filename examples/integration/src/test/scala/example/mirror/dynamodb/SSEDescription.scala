@@ -11,7 +11,7 @@ final case class SSEDescription(
     sseType: scala.Option[SSEType] = scala.None,
     kmsMasterKeyArn: scala.Option[java.lang.String] = scala.None,
     inaccessibleEncryptionDateTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object SSEDescription {
 

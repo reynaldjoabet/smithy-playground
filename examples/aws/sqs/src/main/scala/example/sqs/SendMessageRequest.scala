@@ -11,7 +11,7 @@ final case class SendMessageRequest(
     messageSystemAttributes: scala.Option[MessageBodySystemAttributeMap] = scala.None,
     messageDeduplicationId: scala.Option[java.lang.String] = scala.None,
     messageGroupId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object SendMessageRequest {
 

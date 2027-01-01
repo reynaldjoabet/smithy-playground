@@ -7,7 +7,7 @@ final case class GenerateDataKeyWithoutPlaintextResponse(
     ciphertextBlob: scala.Option[rt.Blob] = scala.None,
     keyId: scala.Option[java.lang.String] = scala.None,
     keyMaterialId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GenerateDataKeyWithoutPlaintextResponse {
 

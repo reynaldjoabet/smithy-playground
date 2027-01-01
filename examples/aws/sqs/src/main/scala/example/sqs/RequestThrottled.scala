@@ -12,7 +12,7 @@ final case class RequestThrottled(
       rt.ShapeId("com.amazonaws.sqs", "RequestThrottled"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object RequestThrottled {
 

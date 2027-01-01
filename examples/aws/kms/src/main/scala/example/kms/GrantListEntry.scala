@@ -18,7 +18,7 @@ final case class GrantListEntry(
     constraints: scala.Option[GrantConstraints] = scala.None,
     granteeServicePrincipal: scala.Option[java.lang.String] = scala.None,
     retiringServicePrincipal: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GrantListEntry {
 

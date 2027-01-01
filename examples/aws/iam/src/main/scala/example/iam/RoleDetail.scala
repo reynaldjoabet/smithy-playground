@@ -19,7 +19,7 @@ final case class RoleDetail(
     permissionsBoundary: scala.Option[AttachedPermissionsBoundary] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
     roleLastUsed: scala.Option[RoleLastUsed] = scala.None
-)
+) derives CanEqual
 
 object RoleDetail {
 

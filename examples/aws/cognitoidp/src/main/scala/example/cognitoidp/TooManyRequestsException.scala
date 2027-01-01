@@ -12,7 +12,7 @@ final case class TooManyRequestsException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "TooManyRequestsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyRequestsException {
 

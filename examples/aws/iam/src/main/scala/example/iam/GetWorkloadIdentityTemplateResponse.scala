@@ -17,7 +17,7 @@ final case class GetWorkloadIdentityTemplateResponse(
     pathPattern: java.lang.String,
     tags: scala.Option[tagListType] = scala.None,
     createDate: java.time.Instant
-)
+) derives CanEqual
 
 object GetWorkloadIdentityTemplateResponse {
 

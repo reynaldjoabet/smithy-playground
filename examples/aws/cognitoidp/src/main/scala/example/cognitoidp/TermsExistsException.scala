@@ -12,7 +12,7 @@ final case class TermsExistsException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "TermsExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TermsExistsException {
 

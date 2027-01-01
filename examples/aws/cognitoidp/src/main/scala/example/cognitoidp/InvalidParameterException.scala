@@ -13,7 +13,7 @@ final case class InvalidParameterException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InvalidParameterException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidParameterException {
 

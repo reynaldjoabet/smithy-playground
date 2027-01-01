@@ -8,7 +8,7 @@ final case class UpdateResourceServerRequest(
     identifier: java.lang.String,
     name: java.lang.String,
     scopes: scala.Option[ResourceServerScopeListType] = scala.None
-)
+) derives CanEqual
 
 object UpdateResourceServerRequest {
 

@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CreateTermsResponse(
     terms: scala.Option[TermsType] = scala.None
-)
+) derives CanEqual
 
 object CreateTermsResponse {
 

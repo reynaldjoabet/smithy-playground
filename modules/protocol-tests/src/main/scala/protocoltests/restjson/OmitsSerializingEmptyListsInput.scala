@@ -11,7 +11,7 @@ final case class OmitsSerializingEmptyListsInput(
     queryTimestampList: scala.Option[TimestampList] = scala.None,
     queryEnumList: scala.Option[FooEnumList] = scala.None,
     queryIntegerEnumList: scala.Option[IntegerEnumList] = scala.None
-)
+) derives CanEqual
 
 object OmitsSerializingEmptyListsInput {
 

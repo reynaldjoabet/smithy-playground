@@ -7,7 +7,7 @@ final case class ListResourceServersRequest(
     userPoolId: java.lang.String,
     maxResults: scala.Option[scala.Int] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListResourceServersRequest {
 

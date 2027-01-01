@@ -10,7 +10,7 @@ final case class TableAutoScalingDescription(
     tableName: scala.Option[java.lang.String] = scala.None,
     tableStatus: scala.Option[TableStatus] = scala.None,
     replicas: scala.Option[ReplicaAutoScalingDescriptionList] = scala.None
-)
+) derives CanEqual
 
 object TableAutoScalingDescription {
 

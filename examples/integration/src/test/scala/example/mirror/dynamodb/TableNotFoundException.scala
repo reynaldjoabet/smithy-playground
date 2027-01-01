@@ -13,7 +13,7 @@ final case class TableNotFoundException(
       rt.ShapeId("com.amazonaws.dynamodb", "TableNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TableNotFoundException {
 

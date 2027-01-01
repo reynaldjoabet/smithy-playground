@@ -10,7 +10,7 @@ final case class VerifyUserAttributeRequest(
     accessToken: java.lang.String,
     attributeName: java.lang.String,
     code: java.lang.String
-)
+) derives CanEqual
 
 object VerifyUserAttributeRequest {
 

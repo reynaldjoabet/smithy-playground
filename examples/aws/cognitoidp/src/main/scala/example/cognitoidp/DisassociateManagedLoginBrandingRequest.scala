@@ -7,7 +7,7 @@ final case class DisassociateManagedLoginBrandingRequest(
     userPoolId: java.lang.String,
     managedLoginBrandingId: java.lang.String,
     clientId: java.lang.String
-)
+) derives CanEqual
 
 object DisassociateManagedLoginBrandingRequest {
 

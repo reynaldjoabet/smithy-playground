@@ -14,7 +14,7 @@ final case class Message(
     attributes: scala.Option[MessageSystemAttributeMap] = scala.None,
     md5OfMessageAttributes: scala.Option[java.lang.String] = scala.None,
     messageAttributes: scala.Option[MessageBodyAttributeMap] = scala.None
-)
+) derives CanEqual
 
 object Message {
 

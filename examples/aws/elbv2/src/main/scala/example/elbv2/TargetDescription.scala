@@ -11,7 +11,7 @@ final case class TargetDescription(
     port: scala.Option[scala.Int] = scala.None,
     availabilityZone: scala.Option[java.lang.String] = scala.None,
     quicServerId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object TargetDescription {
 

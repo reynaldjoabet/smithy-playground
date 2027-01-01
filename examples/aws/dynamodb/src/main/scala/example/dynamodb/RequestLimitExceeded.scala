@@ -13,7 +13,7 @@ final case class RequestLimitExceeded(
       rt.ShapeId("com.amazonaws.dynamodb", "RequestLimitExceeded"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object RequestLimitExceeded {
 

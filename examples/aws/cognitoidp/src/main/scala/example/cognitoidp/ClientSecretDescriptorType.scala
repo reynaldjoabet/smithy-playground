@@ -11,7 +11,7 @@ final case class ClientSecretDescriptorType(
     clientSecretId: scala.Option[java.lang.String] = scala.None,
     clientSecretValue: scala.Option[java.lang.String] = scala.None,
     clientSecretCreateDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object ClientSecretDescriptorType {
 

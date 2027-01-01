@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * The global sign-out response, as an administrator.
   */
-final case class AdminUserGlobalSignOutResponse()
+final case class AdminUserGlobalSignOutResponse() derives CanEqual
 
 object AdminUserGlobalSignOutResponse {
 

@@ -7,7 +7,7 @@ final case class UpdateGroupRequest(
     groupName: java.lang.String,
     newPath: scala.Option[java.lang.String] = scala.None,
     newGroupName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object UpdateGroupRequest {
 

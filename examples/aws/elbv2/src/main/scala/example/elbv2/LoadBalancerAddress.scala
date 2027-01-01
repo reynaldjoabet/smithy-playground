@@ -11,7 +11,7 @@ final case class LoadBalancerAddress(
     allocationId: scala.Option[java.lang.String] = scala.None,
     privateIPv4Address: scala.Option[java.lang.String] = scala.None,
     iPv6Address: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object LoadBalancerAddress {
 

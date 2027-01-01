@@ -12,7 +12,7 @@ final case class OrganizationNotFoundException(
       rt.ShapeId("com.amazonaws.iam", "OrganizationNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object OrganizationNotFoundException {
 

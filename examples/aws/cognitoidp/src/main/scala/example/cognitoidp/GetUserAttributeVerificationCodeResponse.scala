@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
   */
 final case class GetUserAttributeVerificationCodeResponse(
     codeDeliveryDetails: scala.Option[CodeDeliveryDetailsType] = scala.None
-)
+) derives CanEqual
 
 object GetUserAttributeVerificationCodeResponse {
 

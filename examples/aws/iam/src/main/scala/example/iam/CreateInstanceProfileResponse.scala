@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class CreateInstanceProfileResponse(
     instanceProfile: InstanceProfile
-)
+) derives CanEqual
 
 object CreateInstanceProfileResponse {
 

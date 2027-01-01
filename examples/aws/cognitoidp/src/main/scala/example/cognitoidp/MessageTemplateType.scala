@@ -10,7 +10,7 @@ final case class MessageTemplateType(
     smsMessage: scala.Option[java.lang.String] = scala.None,
     emailMessage: scala.Option[java.lang.String] = scala.None,
     emailSubject: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object MessageTemplateType {
 

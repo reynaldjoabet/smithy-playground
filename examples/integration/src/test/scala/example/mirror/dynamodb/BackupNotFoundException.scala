@@ -12,7 +12,7 @@ final case class BackupNotFoundException(
       rt.ShapeId("com.amazonaws.dynamodb", "BackupNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object BackupNotFoundException {
 

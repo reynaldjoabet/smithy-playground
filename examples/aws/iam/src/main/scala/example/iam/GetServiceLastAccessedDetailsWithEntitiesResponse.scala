@@ -11,7 +11,7 @@ final case class GetServiceLastAccessedDetailsWithEntitiesResponse(
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None,
     error: scala.Option[ErrorDetails] = scala.None
-)
+) derives CanEqual
 
 object GetServiceLastAccessedDetailsWithEntitiesResponse {
 

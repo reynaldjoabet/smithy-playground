@@ -19,7 +19,7 @@ final case class Policy(
     createDate: scala.Option[java.time.Instant] = scala.None,
     updateDate: scala.Option[java.time.Instant] = scala.None,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object Policy {
 

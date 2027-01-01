@@ -11,7 +11,7 @@ final case class RevocationContent(
     s3Key: scala.Option[java.lang.String] = scala.None,
     s3ObjectVersion: scala.Option[java.lang.String] = scala.None,
     revocationType: scala.Option[RevocationType] = scala.None
-)
+) derives CanEqual
 
 object RevocationContent {
 

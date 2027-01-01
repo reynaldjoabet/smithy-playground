@@ -18,7 +18,7 @@ final case class GlobalSecondaryIndexDescription(
     indexArn: scala.Option[java.lang.String] = scala.None,
     onDemandThroughput: scala.Option[OnDemandThroughput] = scala.None,
     warmThroughput: scala.Option[GlobalSecondaryIndexWarmThroughputDescription] = scala.None
-)
+) derives CanEqual
 
 object GlobalSecondaryIndexDescription {
 

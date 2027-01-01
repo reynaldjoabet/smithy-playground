@@ -13,7 +13,7 @@ final case class CustomKeyStoreNotFoundException(
       rt.ShapeId("com.amazonaws.kms", "CustomKeyStoreNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CustomKeyStoreNotFoundException {
 

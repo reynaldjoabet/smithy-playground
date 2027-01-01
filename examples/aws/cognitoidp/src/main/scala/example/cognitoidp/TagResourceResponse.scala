@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-final case class TagResourceResponse()
+final case class TagResourceResponse() derives CanEqual
 
 object TagResourceResponse {
 

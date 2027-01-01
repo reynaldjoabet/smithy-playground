@@ -7,7 +7,7 @@ final case class DescribeTermsByClientRequest(
     clientId: java.lang.String,
     userPoolId: java.lang.String,
     termsName: java.lang.String
-)
+) derives CanEqual
 
 object DescribeTermsByClientRequest {
 

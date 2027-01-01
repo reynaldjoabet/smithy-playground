@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class AccountTakeoverRiskConfigurationType(
     notifyConfiguration: scala.Option[NotifyConfigurationType] = scala.None,
     actions: AccountTakeoverActionsType
-)
+) derives CanEqual
 
 object AccountTakeoverRiskConfigurationType {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ListTablesInput(
     exclusiveStartTableName: scala.Option[java.lang.String] = scala.None,
     limit: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object ListTablesInput {
 

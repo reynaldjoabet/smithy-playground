@@ -10,7 +10,7 @@ final case class PutSecretValueRequest(
     secretString: scala.Option[java.lang.String] = scala.None,
     versionStages: scala.Option[SecretVersionStagesType] = scala.None,
     rotationToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object PutSecretValueRequest {
 

@@ -16,7 +16,7 @@ final case class SignUpRequest(
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     userContextData: scala.Option[UserContextDataType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
-)
+) derives CanEqual
 
 object SignUpRequest {
 

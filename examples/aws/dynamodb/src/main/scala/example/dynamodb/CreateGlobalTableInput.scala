@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class CreateGlobalTableInput(
     globalTableName: java.lang.String,
     replicationGroup: ReplicaList
-)
+) derives CanEqual
 
 object CreateGlobalTableInput {
 

@@ -12,7 +12,7 @@ final case class ScopeDoesNotExistException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ScopeDoesNotExistException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ScopeDoesNotExistException {
 

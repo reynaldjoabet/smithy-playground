@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ListUsersInGroupResponse(
     users: scala.Option[UsersListType] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListUsersInGroupResponse {
 

@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class XmlMapsOutput(
     myMap: scala.Option[XmlMapsOutputMap] = scala.None
-)
+) derives CanEqual
 
 object XmlMapsOutput {
 

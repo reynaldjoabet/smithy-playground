@@ -12,7 +12,7 @@ final case class ReceiptHandleIsInvalid(
       rt.ShapeId("com.amazonaws.sqs", "ReceiptHandleIsInvalid"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ReceiptHandleIsInvalid {
 

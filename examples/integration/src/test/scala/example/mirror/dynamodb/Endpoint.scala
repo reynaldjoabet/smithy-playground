@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class Endpoint(
     address: java.lang.String,
     cachePeriodInMinutes: scala.Long = 0L
-)
+) derives CanEqual
 
 object Endpoint {
 

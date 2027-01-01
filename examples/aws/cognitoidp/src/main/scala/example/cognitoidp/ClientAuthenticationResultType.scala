@@ -10,7 +10,7 @@ final case class ClientAuthenticationResultType(
     accessToken: scala.Option[java.lang.String] = scala.None,
     expiresIn: scala.Int = 0,
     tokenType: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ClientAuthenticationResultType {
 

@@ -12,7 +12,7 @@ final case class KMSInvalidSignatureException(
       rt.ShapeId("com.amazonaws.kms", "KMSInvalidSignatureException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object KMSInvalidSignatureException {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class KeySchemaElement(
     attributeName: java.lang.String,
     keyType: KeyType
-)
+) derives CanEqual
 
 object KeySchemaElement {
 

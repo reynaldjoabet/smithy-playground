@@ -10,7 +10,7 @@ final case class ListGroupPoliciesResponse(
     policyNames: policyNameListType,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListGroupPoliciesResponse {
 

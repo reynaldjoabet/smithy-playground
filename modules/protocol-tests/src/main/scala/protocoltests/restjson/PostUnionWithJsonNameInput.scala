@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class PostUnionWithJsonNameInput(
     value: scala.Option[UnionWithJsonName] = scala.None
-)
+) derives CanEqual
 
 object PostUnionWithJsonNameInput {
 

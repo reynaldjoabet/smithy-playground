@@ -13,7 +13,7 @@ final case class JsonListsInputOutput(
     intEnumList: scala.Option[IntegerEnumList] = scala.None,
     nestedStringList: scala.Option[NestedStringList] = scala.None,
     structureList: scala.Option[StructureList] = scala.None
-)
+) derives CanEqual
 
 object JsonListsInputOutput {
 

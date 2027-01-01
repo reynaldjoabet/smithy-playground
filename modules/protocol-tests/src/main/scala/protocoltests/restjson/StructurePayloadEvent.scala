@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class StructurePayloadEvent(
     payload: scala.Option[PayloadStructure] = scala.None
-)
+) derives CanEqual
 
 object StructurePayloadEvent {
 

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class GetQueueAttributesResult(
     attributes: scala.Option[QueueAttributeMap] = scala.None
-)
+) derives CanEqual
 
 object GetQueueAttributesResult {
 

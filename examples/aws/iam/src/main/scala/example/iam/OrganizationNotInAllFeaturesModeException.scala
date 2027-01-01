@@ -12,7 +12,7 @@ final case class OrganizationNotInAllFeaturesModeException(
       rt.ShapeId("com.amazonaws.iam", "OrganizationNotInAllFeaturesModeException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object OrganizationNotInAllFeaturesModeException {
 

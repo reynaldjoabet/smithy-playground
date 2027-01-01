@@ -17,7 +17,7 @@ final case class CreateWorkloadIdentityProviderResponse(
     outboundSigners: scala.Option[WorkloadIdentityOutboundSigners] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
     createDate: java.time.Instant
-)
+) derives CanEqual
 
 object CreateWorkloadIdentityProviderResponse {
 

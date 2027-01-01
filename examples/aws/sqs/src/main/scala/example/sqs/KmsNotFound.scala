@@ -12,7 +12,7 @@ final case class KmsNotFound(
       rt.ShapeId("com.amazonaws.sqs", "KmsNotFound"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object KmsNotFound {
 

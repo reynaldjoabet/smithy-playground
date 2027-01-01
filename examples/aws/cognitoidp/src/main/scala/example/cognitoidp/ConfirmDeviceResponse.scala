@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ConfirmDeviceResponse(
     userConfirmationNecessary: scala.Boolean = false
-)
+) derives CanEqual
 
 object ConfirmDeviceResponse {
 

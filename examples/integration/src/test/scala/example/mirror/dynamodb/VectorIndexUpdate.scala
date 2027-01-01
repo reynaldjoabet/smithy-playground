@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class VectorIndexUpdate(
     create: scala.Option[CreateVectorIndexAction] = scala.None,
     delete: scala.Option[DeleteVectorIndexAction] = scala.None
-)
+) derives CanEqual
 
 object VectorIndexUpdate {
 

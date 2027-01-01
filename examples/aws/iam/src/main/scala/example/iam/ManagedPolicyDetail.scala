@@ -20,7 +20,7 @@ final case class ManagedPolicyDetail(
     createDate: scala.Option[java.time.Instant] = scala.None,
     updateDate: scala.Option[java.time.Instant] = scala.None,
     policyVersionList: scala.Option[policyDocumentVersionListType] = scala.None
-)
+) derives CanEqual
 
 object ManagedPolicyDetail {
 

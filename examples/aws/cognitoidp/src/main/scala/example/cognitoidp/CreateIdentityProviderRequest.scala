@@ -11,7 +11,7 @@ final case class CreateIdentityProviderRequest(
     attributeMapping: scala.Option[AttributeMappingType] = scala.None,
     idpIdentifiers: scala.Option[IdpIdentifiersListType] = scala.None,
     acrMapping: scala.Option[AcrMappingType] = scala.None
-)
+) derives CanEqual
 
 object CreateIdentityProviderRequest {
 

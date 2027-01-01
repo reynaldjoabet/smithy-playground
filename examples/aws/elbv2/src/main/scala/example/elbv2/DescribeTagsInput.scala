@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DescribeTagsInput(
     resourceArns: scala.Option[ResourceArns] = scala.None
-)
+) derives CanEqual
 
 object DescribeTagsInput {
 

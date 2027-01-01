@@ -11,7 +11,7 @@ final case class ProviderDescription(
     providerType: scala.Option[IdentityProviderTypeType] = scala.None,
     lastModifiedDate: scala.Option[java.time.Instant] = scala.None,
     creationDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object ProviderDescription {
 

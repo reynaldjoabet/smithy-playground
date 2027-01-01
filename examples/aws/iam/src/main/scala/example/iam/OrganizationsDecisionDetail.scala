@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class OrganizationsDecisionDetail(
     allowedByOrganizations: scala.Boolean = false
-)
+) derives CanEqual
 
 object OrganizationsDecisionDetail {
 

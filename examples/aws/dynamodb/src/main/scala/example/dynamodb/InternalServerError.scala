@@ -12,7 +12,7 @@ final case class InternalServerError(
       rt.ShapeId("com.amazonaws.dynamodb", "InternalServerError"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object InternalServerError {
 

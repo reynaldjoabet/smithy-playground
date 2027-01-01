@@ -7,7 +7,7 @@ final case class StructArg(
     stringArg: scala.Option[java.lang.String] = scala.None,
     otherArg: scala.Option[scala.Boolean] = scala.None,
     recursiveArg: scala.Option[StructArg] = scala.None
-)
+) derives CanEqual
 
 object StructArg {
 

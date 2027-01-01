@@ -11,7 +11,7 @@ final case class CreateSAMLProviderRequest(
     addPrivateKey: scala.Option[java.lang.String] = scala.None,
     contextProvider: scala.Option[ContextProvider] = scala.None,
     identityCenterInstanceArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CreateSAMLProviderRequest {
 

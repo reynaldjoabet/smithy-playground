@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DescribeListenersOutput(
     listeners: scala.Option[Listeners] = scala.None,
     nextMarker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object DescribeListenersOutput {
 

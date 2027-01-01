@@ -10,7 +10,7 @@ final case class TargetHealth(
     state: scala.Option[TargetHealthStateEnum] = scala.None,
     reason: scala.Option[TargetHealthReasonEnum] = scala.None,
     description: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object TargetHealth {
 

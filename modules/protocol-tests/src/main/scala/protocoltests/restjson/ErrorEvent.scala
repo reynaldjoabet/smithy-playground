@@ -9,7 +9,7 @@ final case class ErrorEvent(
       rt.ShapeId("aws.protocoltests.restjson", "ErrorEvent"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ErrorEvent {
 

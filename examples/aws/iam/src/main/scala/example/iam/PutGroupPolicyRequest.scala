@@ -7,7 +7,7 @@ final case class PutGroupPolicyRequest(
     groupName: java.lang.String,
     policyName: java.lang.String,
     policyDocument: java.lang.String
-)
+) derives CanEqual
 
 object PutGroupPolicyRequest {
 

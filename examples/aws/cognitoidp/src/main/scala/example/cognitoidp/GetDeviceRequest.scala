@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class GetDeviceRequest(
     deviceKey: java.lang.String,
     accessToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GetDeviceRequest {
 

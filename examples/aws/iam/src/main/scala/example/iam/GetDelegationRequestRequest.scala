@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetDelegationRequestRequest(
     delegationRequestId: java.lang.String,
     delegationPermissionCheck: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object GetDelegationRequestRequest {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class RulePriorityPair(
     ruleArn: scala.Option[java.lang.String] = scala.None,
     priority: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object RulePriorityPair {
 

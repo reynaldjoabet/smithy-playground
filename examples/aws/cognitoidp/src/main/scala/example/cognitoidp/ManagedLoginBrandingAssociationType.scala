@@ -11,7 +11,7 @@ final case class ManagedLoginBrandingAssociationType(
     managedLoginBrandingId: java.lang.String,
     clientId: java.lang.String,
     creationDate: java.time.Instant
-)
+) derives CanEqual
 
 object ManagedLoginBrandingAssociationType {
 

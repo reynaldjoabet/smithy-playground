@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class StreamSpecification(
     streamEnabled: scala.Boolean,
     streamViewType: scala.Option[StreamViewType] = scala.None
-)
+) derives CanEqual
 
 object StreamSpecification {
 

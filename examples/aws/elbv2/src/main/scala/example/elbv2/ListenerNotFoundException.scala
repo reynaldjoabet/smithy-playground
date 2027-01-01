@@ -12,7 +12,7 @@ final case class ListenerNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "ListenerNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ListenerNotFoundException {
 

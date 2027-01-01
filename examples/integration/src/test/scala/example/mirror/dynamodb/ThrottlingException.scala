@@ -13,7 +13,7 @@ final case class ThrottlingException(
       rt.ShapeId("com.amazonaws.dynamodb", "ThrottlingException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ThrottlingException {
 

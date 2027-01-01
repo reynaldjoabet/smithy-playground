@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class PutRolePermissionsBoundaryRequest(
     roleName: java.lang.String,
     permissionsBoundary: java.lang.String
-)
+) derives CanEqual
 
 object PutRolePermissionsBoundaryRequest {
 

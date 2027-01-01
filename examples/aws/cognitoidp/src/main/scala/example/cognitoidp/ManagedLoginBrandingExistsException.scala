@@ -13,7 +13,7 @@ final case class ManagedLoginBrandingExistsException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ManagedLoginBrandingExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ManagedLoginBrandingExistsException {
 

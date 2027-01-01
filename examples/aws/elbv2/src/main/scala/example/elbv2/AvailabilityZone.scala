@@ -12,7 +12,7 @@ final case class AvailabilityZone(
     outpostId: scala.Option[java.lang.String] = scala.None,
     loadBalancerAddresses: scala.Option[LoadBalancerAddresses] = scala.None,
     sourceNatIpv6Prefixes: scala.Option[SourceNatIpv6Prefixes] = scala.None
-)
+) derives CanEqual
 
 object AvailabilityZone {
 

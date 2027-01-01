@@ -7,7 +7,7 @@ final case class ListContributorInsightsInput(
     tableName: scala.Option[java.lang.String] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None,
     maxResults: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object ListContributorInsightsInput {
 

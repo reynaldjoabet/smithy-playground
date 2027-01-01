@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class Tag(
     tagKey: java.lang.String,
     tagValue: java.lang.String
-)
+) derives CanEqual
 
 object Tag {
 

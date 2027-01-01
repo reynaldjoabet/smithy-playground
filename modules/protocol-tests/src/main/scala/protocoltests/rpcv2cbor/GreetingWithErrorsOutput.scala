@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class GreetingWithErrorsOutput(
     greeting: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GreetingWithErrorsOutput {
 

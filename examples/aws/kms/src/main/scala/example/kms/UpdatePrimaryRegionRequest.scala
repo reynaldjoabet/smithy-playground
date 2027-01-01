@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UpdatePrimaryRegionRequest(
     keyId: java.lang.String,
     primaryRegion: java.lang.String
-)
+) derives CanEqual
 
 object UpdatePrimaryRegionRequest {
 

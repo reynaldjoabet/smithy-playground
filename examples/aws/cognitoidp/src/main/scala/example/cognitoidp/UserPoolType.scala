@@ -45,7 +45,7 @@ final case class UserPoolType(
     keyConfiguration: scala.Option[KeyConfigurationType] = scala.None,
     issuerConfiguration: scala.Option[IssuerConfigurationType] = scala.None,
     acrConfiguration: scala.Option[AcrConfigurationType] = scala.None
-)
+) derives CanEqual
 
 object UserPoolType {
 

@@ -11,7 +11,7 @@ final case class TimestampFormatHeadersIO(
     targetEpochSeconds: scala.Option[java.time.Instant] = scala.None,
     targetHttpDate: scala.Option[java.time.Instant] = scala.None,
     targetDateTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object TimestampFormatHeadersIO {
 

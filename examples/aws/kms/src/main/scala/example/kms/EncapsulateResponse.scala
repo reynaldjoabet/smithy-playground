@@ -8,7 +8,7 @@ final case class EncapsulateResponse(
     sharedSecret: scala.Option[rt.Blob] = scala.None,
     sharedSecretCiphertextBlob: scala.Option[rt.Blob] = scala.None,
     encapsulationAlgorithm: scala.Option[EncapsulationAlgorithmSpec] = scala.None
-)
+) derives CanEqual
 
 object EncapsulateResponse {
 

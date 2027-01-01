@@ -13,7 +13,7 @@ final case class ForgotPasswordRequest(
     username: java.lang.String,
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
-)
+) derives CanEqual
 
 object ForgotPasswordRequest {
 

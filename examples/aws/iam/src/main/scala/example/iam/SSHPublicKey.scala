@@ -13,7 +13,7 @@ final case class SSHPublicKey(
     sshPublicKeyBody: java.lang.String,
     status: statusType,
     uploadDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object SSHPublicKey {
 

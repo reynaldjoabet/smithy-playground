@@ -12,7 +12,7 @@ final case class InvalidPasswordException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InvalidPasswordException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidPasswordException {
 

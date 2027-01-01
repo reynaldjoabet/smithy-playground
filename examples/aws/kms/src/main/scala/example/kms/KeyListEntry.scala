@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class KeyListEntry(
     keyId: scala.Option[java.lang.String] = scala.None,
     keyArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object KeyListEntry {
 

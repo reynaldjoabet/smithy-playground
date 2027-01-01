@@ -12,7 +12,7 @@ final case class MalformedCertificateException(
       rt.ShapeId("com.amazonaws.iam", "MalformedCertificateException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object MalformedCertificateException {
 

@@ -23,7 +23,7 @@ final case class ScanInput(
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
     consistentRead: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object ScanInput {
 

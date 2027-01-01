@@ -15,7 +15,7 @@ final case class CreateKeyRequest(
     tags: scala.Option[TagList] = scala.None,
     multiRegion: scala.Option[scala.Boolean] = scala.None,
     xksKeyId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CreateKeyRequest {
 

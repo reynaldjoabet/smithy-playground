@@ -9,7 +9,7 @@ final case class UpdateTableReplicaAutoScalingInput(
     tableName: java.lang.String,
     provisionedWriteCapacityAutoScalingUpdate: scala.Option[AutoScalingSettingsUpdate] = scala.None,
     replicaUpdates: scala.Option[ReplicaAutoScalingUpdateList] = scala.None
-)
+) derives CanEqual
 
 object UpdateTableReplicaAutoScalingInput {
 

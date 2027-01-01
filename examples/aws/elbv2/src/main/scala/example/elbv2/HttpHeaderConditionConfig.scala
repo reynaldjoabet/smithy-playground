@@ -10,7 +10,7 @@ final case class HttpHeaderConditionConfig(
     httpHeaderName: scala.Option[java.lang.String] = scala.None,
     values: scala.Option[ListOfString] = scala.None,
     regexValues: scala.Option[ListOfString] = scala.None
-)
+) derives CanEqual
 
 object HttpHeaderConditionConfig {
 

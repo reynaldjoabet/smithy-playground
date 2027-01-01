@@ -9,7 +9,7 @@ final case class GenerateMacRequest(
     macAlgorithm: MacAlgorithmSpec,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object GenerateMacRequest {
 

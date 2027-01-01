@@ -13,7 +13,7 @@ final case class UpdateSAMLProviderRequest(
     identityCenterInstanceArn: scala.Option[java.lang.String] = scala.None,
     removeContextProvider: scala.Option[scala.Boolean] = scala.None,
     removeIdentityCenterInstance: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object UpdateSAMLProviderRequest {
 

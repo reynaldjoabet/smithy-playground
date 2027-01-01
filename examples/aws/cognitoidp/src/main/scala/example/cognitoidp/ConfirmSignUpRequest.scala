@@ -16,7 +16,7 @@ final case class ConfirmSignUpRequest(
     userContextData: scala.Option[UserContextDataType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None,
     session: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ConfirmSignUpRequest {
 

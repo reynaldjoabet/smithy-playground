@@ -13,7 +13,7 @@ final case class XksProxyVpcEndpointServiceInvalidConfigurationException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyVpcEndpointServiceInvalidConfigurationException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object XksProxyVpcEndpointServiceInvalidConfigurationException {
 

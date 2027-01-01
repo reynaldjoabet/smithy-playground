@@ -7,7 +7,7 @@ final case class CreateServiceLinkedRoleRequest(
     awsServiceName: java.lang.String,
     description: scala.Option[java.lang.String] = scala.None,
     customSuffix: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CreateServiceLinkedRoleRequest {
 

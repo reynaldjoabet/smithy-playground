@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class SearchVectorsOutput(
     consumedCapacity: scala.Option[VectorCapacity] = scala.None,
     searchResults: scala.Option[SearchResultList] = scala.None
-)
+) derives CanEqual
 
 object SearchVectorsOutput {
 

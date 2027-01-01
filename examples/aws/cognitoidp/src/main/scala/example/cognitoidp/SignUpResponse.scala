@@ -11,7 +11,7 @@ final case class SignUpResponse(
     codeDeliveryDetails: scala.Option[CodeDeliveryDetailsType] = scala.None,
     userSub: java.lang.String,
     session: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object SignUpResponse {
 

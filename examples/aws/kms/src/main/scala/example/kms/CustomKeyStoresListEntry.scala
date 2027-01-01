@@ -16,7 +16,7 @@ final case class CustomKeyStoresListEntry(
     creationDate: scala.Option[java.time.Instant] = scala.None,
     customKeyStoreType: scala.Option[CustomKeyStoreType] = scala.None,
     xksProxyConfiguration: scala.Option[XksProxyConfigurationType] = scala.None
-)
+) derives CanEqual
 
 object CustomKeyStoresListEntry {
 

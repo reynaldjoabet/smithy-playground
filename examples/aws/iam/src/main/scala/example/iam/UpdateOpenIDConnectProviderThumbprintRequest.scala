@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UpdateOpenIDConnectProviderThumbprintRequest(
     openIDConnectProviderArn: java.lang.String,
     thumbprintList: thumbprintListType
-)
+) derives CanEqual
 
 object UpdateOpenIDConnectProviderThumbprintRequest {
 

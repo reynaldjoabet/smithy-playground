@@ -12,7 +12,7 @@ final case class LimitExceededException(
       rt.ShapeId("com.amazonaws.kms", "LimitExceededException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object LimitExceededException {
 

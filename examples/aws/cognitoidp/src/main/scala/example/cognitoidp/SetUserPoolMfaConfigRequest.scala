@@ -10,7 +10,7 @@ final case class SetUserPoolMfaConfigRequest(
     emailMfaConfiguration: scala.Option[EmailMfaConfigType] = scala.None,
     mfaConfiguration: scala.Option[UserPoolMfaType] = scala.None,
     webAuthnConfiguration: scala.Option[WebAuthnConfigurationType] = scala.None
-)
+) derives CanEqual
 
 object SetUserPoolMfaConfigRequest {
 

@@ -8,7 +8,7 @@ final case class ModifyTrustStoreInput(
     caCertificatesBundleS3Bucket: scala.Option[java.lang.String] = scala.None,
     caCertificatesBundleS3Key: scala.Option[java.lang.String] = scala.None,
     caCertificatesBundleS3ObjectVersion: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ModifyTrustStoreInput {
 

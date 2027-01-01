@@ -16,7 +16,7 @@ final case class ListMessageMoveTasksResultEntry(
     approximateNumberOfMessagesToMove: scala.Option[scala.Long] = scala.None,
     failureReason: scala.Option[java.lang.String] = scala.None,
     startedTimestamp: scala.Long = 0L
-)
+) derives CanEqual
 
 object ListMessageMoveTasksResultEntry {
 

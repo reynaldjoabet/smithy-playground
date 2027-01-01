@@ -11,7 +11,7 @@ final case class ClientCertificateIdentityFilter(
     action: scala.Option[ClientCertificateIdentityFilterAction] = scala.None,
     matchType: scala.Option[ClientCertificateIdentityFilterMatchType] = scala.None,
     value: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ClientCertificateIdentityFilter {
 

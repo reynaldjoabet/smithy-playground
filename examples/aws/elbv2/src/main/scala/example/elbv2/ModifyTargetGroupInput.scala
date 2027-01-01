@@ -14,7 +14,7 @@ final case class ModifyTargetGroupInput(
     healthyThresholdCount: scala.Option[scala.Int] = scala.None,
     unhealthyThresholdCount: scala.Option[scala.Int] = scala.None,
     matcher: scala.Option[Matcher] = scala.None
-)
+) derives CanEqual
 
 object ModifyTargetGroupInput {
 

@@ -12,7 +12,7 @@ final case class AliasListEntry(
     targetKeyId: scala.Option[java.lang.String] = scala.None,
     creationDate: scala.Option[java.time.Instant] = scala.None,
     lastUpdatedDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object AliasListEntry {
 

@@ -24,7 +24,7 @@ final case class LoadBalancer(
       scala.None,
     enablePrefixForIpv6SourceNat: scala.Option[EnablePrefixForIpv6SourceNatEnum] = scala.None,
     ipamPools: scala.Option[IpamPools] = scala.None
-)
+) derives CanEqual
 
 object LoadBalancer {
 

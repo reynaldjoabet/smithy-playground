@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class RoutingType(
     failover: scala.Option[FailoverType] = scala.None
-)
+) derives CanEqual
 
 object RoutingType {
 

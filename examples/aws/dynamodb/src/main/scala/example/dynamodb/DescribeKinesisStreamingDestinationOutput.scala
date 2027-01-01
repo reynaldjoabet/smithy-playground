@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DescribeKinesisStreamingDestinationOutput(
     tableName: scala.Option[java.lang.String] = scala.None,
     kinesisDataStreamDestinations: scala.Option[KinesisDataStreamDestinations] = scala.None
-)
+) derives CanEqual
 
 object DescribeKinesisStreamingDestinationOutput {
 

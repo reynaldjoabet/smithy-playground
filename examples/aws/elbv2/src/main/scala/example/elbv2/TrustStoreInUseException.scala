@@ -12,7 +12,7 @@ final case class TrustStoreInUseException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TrustStoreInUseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TrustStoreInUseException {
 

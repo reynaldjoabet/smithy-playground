@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class DeleteGlobalTableWitnessGroupMemberAction(
     regionName: java.lang.String
-)
+) derives CanEqual
 
 object DeleteGlobalTableWitnessGroupMemberAction {
 

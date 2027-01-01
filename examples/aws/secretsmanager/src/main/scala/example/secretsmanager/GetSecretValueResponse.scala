@@ -11,7 +11,7 @@ final case class GetSecretValueResponse(
     secretString: scala.Option[java.lang.String] = scala.None,
     versionStages: scala.Option[SecretVersionStagesType] = scala.None,
     createdDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object GetSecretValueResponse {
 

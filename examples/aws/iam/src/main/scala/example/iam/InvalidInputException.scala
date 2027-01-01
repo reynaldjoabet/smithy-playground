@@ -13,7 +13,7 @@ final case class InvalidInputException(
       rt.ShapeId("com.amazonaws.iam", "InvalidInputException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidInputException {
 

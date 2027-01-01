@@ -12,7 +12,7 @@ final case class OrganizationLevelResourcesExistException(
       rt.ShapeId("com.amazonaws.iam", "OrganizationLevelResourcesExistException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object OrganizationLevelResourcesExistException {
 

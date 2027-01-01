@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class TagResourceInput(
     resourceArn: java.lang.String,
     tags: TagList
-)
+) derives CanEqual
 
 object TagResourceInput {
 

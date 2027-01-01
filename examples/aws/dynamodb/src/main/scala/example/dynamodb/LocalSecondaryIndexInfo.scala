@@ -10,7 +10,7 @@ final case class LocalSecondaryIndexInfo(
     indexName: scala.Option[java.lang.String] = scala.None,
     keySchema: scala.Option[KeySchema] = scala.None,
     projection: scala.Option[Projection] = scala.None
-)
+) derives CanEqual
 
 object LocalSecondaryIndexInfo {
 

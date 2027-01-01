@@ -19,7 +19,7 @@ final case class GetDerivedTokenRequest(
     audiences: scala.Option[AudienceListType] = scala.None,
     resources: scala.Option[ResourceListType] = scala.None,
     requestedTokenType: scala.Option[IssuedTokenTypeIdentifierType] = scala.None
-)
+) derives CanEqual
 
 object GetDerivedTokenRequest {
 

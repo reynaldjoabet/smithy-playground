@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ListUserPoolsRequest(
     nextToken: scala.Option[java.lang.String] = scala.None,
     maxResults: scala.Int
-)
+) derives CanEqual
 
 object ListUserPoolsRequest {
 

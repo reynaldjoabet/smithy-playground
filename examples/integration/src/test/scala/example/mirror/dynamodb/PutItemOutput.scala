@@ -10,7 +10,7 @@ final case class PutItemOutput(
     attributes: scala.Option[AttributeMap] = scala.None,
     consumedCapacity: scala.Option[ConsumedCapacity] = scala.None,
     itemCollectionMetrics: scala.Option[ItemCollectionMetrics] = scala.None
-)
+) derives CanEqual
 
 object PutItemOutput {
 

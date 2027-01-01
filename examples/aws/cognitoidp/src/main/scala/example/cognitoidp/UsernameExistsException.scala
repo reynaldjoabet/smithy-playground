@@ -13,7 +13,7 @@ final case class UsernameExistsException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UsernameExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UsernameExistsException {
 

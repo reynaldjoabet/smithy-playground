@@ -7,7 +7,7 @@ final case class GetAccountAuthorizationDetailsRequest(
     filter: scala.Option[entityListType] = scala.None,
     maxItems: scala.Option[scala.Int] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GetAccountAuthorizationDetailsRequest {
 

@@ -12,7 +12,7 @@ final case class DuplicateProviderException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "DuplicateProviderException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DuplicateProviderException {
 

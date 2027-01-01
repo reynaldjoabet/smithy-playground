@@ -7,7 +7,7 @@ final case class UpdateUserRequest(
     userName: java.lang.String,
     newPath: scala.Option[java.lang.String] = scala.None,
     newUserName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object UpdateUserRequest {
 

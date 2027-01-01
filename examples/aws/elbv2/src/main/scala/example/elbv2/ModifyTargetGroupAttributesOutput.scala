@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ModifyTargetGroupAttributesOutput(
     attributes: scala.Option[TargetGroupAttributes] = scala.None
-)
+) derives CanEqual
 
 object ModifyTargetGroupAttributesOutput {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class Projection(
     projectionType: scala.Option[ProjectionType] = scala.None,
     nonKeyAttributes: scala.Option[NonKeyAttributeNameList] = scala.None
-)
+) derives CanEqual
 
 object Projection {
 

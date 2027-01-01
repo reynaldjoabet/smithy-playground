@@ -9,7 +9,7 @@ final case class ListServiceSpecificCredentialsRequest(
     allUsers: scala.Option[scala.Boolean] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     maxItems: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object ListServiceSpecificCredentialsRequest {
 

@@ -10,7 +10,7 @@ final case class DeleteWorkloadIdentityProviderOutboundSignerResponse(
     workloadIdentityProviderArn: java.lang.String,
     outboundSigner: WorkloadIdentityOutboundSignerConfiguration,
     status: workloadIdentityOutboundSignerDeletionStatusType
-)
+) derives CanEqual
 
 object DeleteWorkloadIdentityProviderOutboundSignerResponse {
 

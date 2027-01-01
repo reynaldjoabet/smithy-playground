@@ -10,7 +10,7 @@ final case class AdminDeleteUserAttributesRequest(
     userPoolId: java.lang.String,
     username: java.lang.String,
     userAttributeNames: AttributeNameListType
-)
+) derives CanEqual
 
 object AdminDeleteUserAttributesRequest {
 

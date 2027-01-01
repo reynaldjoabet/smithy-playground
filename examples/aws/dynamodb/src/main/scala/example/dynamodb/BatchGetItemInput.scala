@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class BatchGetItemInput(
     requestItems: BatchGetRequestMap,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None
-)
+) derives CanEqual
 
 object BatchGetItemInput {
 

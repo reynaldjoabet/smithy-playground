@@ -11,7 +11,7 @@ final case class TrackedActionLastAccessed(
     lastAccessedEntity: scala.Option[java.lang.String] = scala.None,
     lastAccessedTime: scala.Option[java.time.Instant] = scala.None,
     lastAccessedRegion: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object TrackedActionLastAccessed {
 

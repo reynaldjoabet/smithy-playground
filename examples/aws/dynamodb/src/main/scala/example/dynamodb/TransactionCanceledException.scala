@@ -13,7 +13,7 @@ final case class TransactionCanceledException(
       rt.ShapeId("com.amazonaws.dynamodb", "TransactionCanceledException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TransactionCanceledException {
 

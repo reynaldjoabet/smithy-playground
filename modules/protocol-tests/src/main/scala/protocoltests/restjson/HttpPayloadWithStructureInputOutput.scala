@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class HttpPayloadWithStructureInputOutput(
     nested: scala.Option[NestedPayload] = scala.None
-)
+) derives CanEqual
 
 object HttpPayloadWithStructureInputOutput {
 

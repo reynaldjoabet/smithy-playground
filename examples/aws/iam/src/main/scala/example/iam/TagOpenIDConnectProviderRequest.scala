@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class TagOpenIDConnectProviderRequest(
     openIDConnectProviderArn: java.lang.String,
     tags: tagListType
-)
+) derives CanEqual
 
 object TagOpenIDConnectProviderRequest {
 

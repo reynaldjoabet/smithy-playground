@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class SetQueueAttributesRequest(
     queueUrl: java.lang.String,
     attributes: QueueAttributeMap
-)
+) derives CanEqual
 
 object SetQueueAttributesRequest {
 

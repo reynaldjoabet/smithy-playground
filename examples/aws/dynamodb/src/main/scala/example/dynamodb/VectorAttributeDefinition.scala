@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class VectorAttributeDefinition(
     attributeName: java.lang.String
-)
+) derives CanEqual
 
 object VectorAttributeDefinition {
 

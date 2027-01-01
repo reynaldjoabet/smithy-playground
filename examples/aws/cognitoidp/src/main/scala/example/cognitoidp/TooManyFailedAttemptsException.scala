@@ -13,7 +13,7 @@ final case class TooManyFailedAttemptsException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "TooManyFailedAttemptsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyFailedAttemptsException {
 

@@ -8,7 +8,7 @@ final case class CreateUserRequest(
     userName: java.lang.String,
     permissionsBoundary: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object CreateUserRequest {
 

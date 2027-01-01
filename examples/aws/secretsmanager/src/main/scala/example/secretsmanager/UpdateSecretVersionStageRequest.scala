@@ -8,7 +8,7 @@ final case class UpdateSecretVersionStageRequest(
     versionStage: java.lang.String,
     removeFromVersionId: scala.Option[java.lang.String] = scala.None,
     moveToVersionId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object UpdateSecretVersionStageRequest {
 

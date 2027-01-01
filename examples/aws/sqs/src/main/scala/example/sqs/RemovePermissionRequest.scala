@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class RemovePermissionRequest(
     queueUrl: java.lang.String,
     label: java.lang.String
-)
+) derives CanEqual
 
 object RemovePermissionRequest {
 

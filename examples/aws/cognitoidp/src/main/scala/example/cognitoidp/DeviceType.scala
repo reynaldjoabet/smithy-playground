@@ -13,7 +13,7 @@ final case class DeviceType(
     deviceCreateDate: scala.Option[java.time.Instant] = scala.None,
     deviceLastModifiedDate: scala.Option[java.time.Instant] = scala.None,
     deviceLastAuthenticatedDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object DeviceType {
 

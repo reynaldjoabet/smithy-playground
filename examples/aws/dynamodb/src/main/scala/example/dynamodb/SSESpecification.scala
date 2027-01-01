@@ -10,7 +10,7 @@ final case class SSESpecification(
     enabled: scala.Option[scala.Boolean] = scala.None,
     sseType: scala.Option[SSEType] = scala.None,
     kmsMasterKeyId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object SSESpecification {
 

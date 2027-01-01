@@ -17,7 +17,7 @@ final case class SourceTableDetails(
     onDemandThroughput: scala.Option[OnDemandThroughput] = scala.None,
     itemCount: scala.Option[scala.Long] = scala.None,
     billingMode: scala.Option[BillingMode] = scala.None
-)
+) derives CanEqual
 
 object SourceTableDetails {
 

@@ -13,7 +13,7 @@ final case class DuplicateItemException(
       rt.ShapeId("com.amazonaws.dynamodb", "DuplicateItemException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DuplicateItemException {
 

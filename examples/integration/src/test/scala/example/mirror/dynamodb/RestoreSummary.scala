@@ -11,7 +11,7 @@ final case class RestoreSummary(
     sourceTableArn: scala.Option[java.lang.String] = scala.None,
     restoreDateTime: java.time.Instant,
     restoreInProgress: scala.Boolean
-)
+) derives CanEqual
 
 object RestoreSummary {
 

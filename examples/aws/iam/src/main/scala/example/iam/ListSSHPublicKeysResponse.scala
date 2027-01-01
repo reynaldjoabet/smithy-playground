@@ -10,7 +10,7 @@ final case class ListSSHPublicKeysResponse(
     sshPublicKeys: scala.Option[SSHPublicKeyListType] = scala.None,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListSSHPublicKeysResponse {
 

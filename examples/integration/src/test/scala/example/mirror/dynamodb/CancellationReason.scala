@@ -11,7 +11,7 @@ final case class CancellationReason(
     item: scala.Option[AttributeMap] = scala.None,
     code: scala.Option[java.lang.String] = scala.None,
     message: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CancellationReason {
 

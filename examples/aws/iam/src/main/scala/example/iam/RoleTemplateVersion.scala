@@ -31,7 +31,7 @@ final case class RoleTemplateVersion(
     versionEnabled: scala.Boolean = false,
     createTimestamp: scala.Option[java.time.Instant] = scala.None,
     updateTimestamp: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object RoleTemplateVersion {
 

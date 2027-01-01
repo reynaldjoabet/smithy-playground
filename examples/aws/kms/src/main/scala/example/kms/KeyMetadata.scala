@@ -34,7 +34,7 @@ final case class KeyMetadata(
     macAlgorithms: scala.Option[MacAlgorithmSpecList] = scala.None,
     xksKeyConfiguration: scala.Option[XksKeyConfigurationType] = scala.None,
     currentKeyMaterialId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object KeyMetadata {
 

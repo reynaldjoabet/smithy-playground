@@ -9,7 +9,7 @@ final case class CustomCodeError(
       rt.ShapeId("aws.protocoltests.query", "CustomCodeError"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CustomCodeError {
 

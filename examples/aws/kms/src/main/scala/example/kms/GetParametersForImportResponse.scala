@@ -8,7 +8,7 @@ final case class GetParametersForImportResponse(
     importToken: scala.Option[rt.Blob] = scala.None,
     publicKey: scala.Option[rt.Blob] = scala.None,
     parametersValidTo: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object GetParametersForImportResponse {
 

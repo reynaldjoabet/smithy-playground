@@ -9,7 +9,7 @@ final case class UpdateRoleRequest(
     maxSessionDuration: scala.Option[scala.Int] = scala.None,
     maxSigninSessionDuration: scala.Option[scala.Int] = scala.None,
     resetMaxSigninSessionDuration: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object UpdateRoleRequest {
 

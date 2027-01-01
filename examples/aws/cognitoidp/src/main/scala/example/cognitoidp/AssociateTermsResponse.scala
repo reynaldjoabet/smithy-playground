@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class AssociateTermsResponse(
     termsAssociation: TermsAssociationType
-)
+) derives CanEqual
 
 object AssociateTermsResponse {
 

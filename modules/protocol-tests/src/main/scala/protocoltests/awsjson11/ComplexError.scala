@@ -10,6 +10,7 @@ final case class ComplexError(
     topLevel: scala.Option[java.lang.String] = scala.None,
     nested: scala.Option[ComplexNestedErrorData] = scala.None
 ) extends rt.ServiceException(rt.ShapeId("aws.protocoltests.json", "ComplexError"), null, "client")
+    derives CanEqual
 
 object ComplexError {
 

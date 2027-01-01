@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class AdminUserGlobalSignOutRequest(
     userPoolId: java.lang.String,
     username: java.lang.String
-)
+) derives CanEqual
 
 object AdminUserGlobalSignOutRequest {
 

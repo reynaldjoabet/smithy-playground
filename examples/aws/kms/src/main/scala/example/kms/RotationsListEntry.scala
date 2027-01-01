@@ -16,7 +16,7 @@ final case class RotationsListEntry(
     validTo: scala.Option[java.time.Instant] = scala.None,
     rotationDate: scala.Option[java.time.Instant] = scala.None,
     rotationType: scala.Option[RotationType] = scala.None
-)
+) derives CanEqual
 
 object RotationsListEntry {
 

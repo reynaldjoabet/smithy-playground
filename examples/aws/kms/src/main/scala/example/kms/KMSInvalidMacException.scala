@@ -12,7 +12,7 @@ final case class KMSInvalidMacException(
       rt.ShapeId("com.amazonaws.kms", "KMSInvalidMacException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object KMSInvalidMacException {
 

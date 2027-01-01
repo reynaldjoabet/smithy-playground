@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class AssociateManagedLoginBrandingResponse(
     managedLoginBrandingAssociation: ManagedLoginBrandingAssociationType
-)
+) derives CanEqual
 
 object AssociateManagedLoginBrandingResponse {
 

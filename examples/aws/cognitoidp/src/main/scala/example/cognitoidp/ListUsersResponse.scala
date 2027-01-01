@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ListUsersResponse(
     users: scala.Option[UsersListType] = scala.None,
     paginationToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListUsersResponse {
 

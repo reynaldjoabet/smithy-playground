@@ -12,7 +12,7 @@ final case class EmailConfigurationType(
     emailSendingAccount: scala.Option[EmailSendingAccountType] = scala.None,
     from: scala.Option[java.lang.String] = scala.None,
     configurationSet: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object EmailConfigurationType {
 

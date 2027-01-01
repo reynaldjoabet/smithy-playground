@@ -12,7 +12,7 @@ final case class InvalidNextTokenException(
       rt.ShapeId("com.amazonaws.secretsmanager", "InvalidNextTokenException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidNextTokenException {
 

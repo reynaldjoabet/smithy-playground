@@ -8,7 +8,7 @@ final case class CreateLoginProfileRequest(
     password: scala.Option[java.lang.String] = scala.None,
     passwordResetRequired: scala.Option[scala.Boolean] = scala.None,
     maxSigninSessionDuration: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object CreateLoginProfileRequest {
 

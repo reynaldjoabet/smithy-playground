@@ -32,7 +32,7 @@ final case class DefaultsMixin(
     zeroLong: scala.Long = 0L,
     zeroFloat: scala.Float = 0.0f,
     zeroDouble: scala.Double = 0.0
-)
+) derives CanEqual
 
 object DefaultsMixin {
 

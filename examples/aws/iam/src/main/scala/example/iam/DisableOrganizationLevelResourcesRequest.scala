@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-final case class DisableOrganizationLevelResourcesRequest()
+final case class DisableOrganizationLevelResourcesRequest() derives CanEqual
 
 object DisableOrganizationLevelResourcesRequest {
 

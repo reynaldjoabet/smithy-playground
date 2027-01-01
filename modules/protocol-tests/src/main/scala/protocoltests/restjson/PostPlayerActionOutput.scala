@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class PostPlayerActionOutput(
     action: PlayerAction
-)
+) derives CanEqual
 
 object PostPlayerActionOutput {
 

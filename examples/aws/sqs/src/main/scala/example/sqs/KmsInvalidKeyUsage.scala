@@ -13,7 +13,7 @@ final case class KmsInvalidKeyUsage(
       rt.ShapeId("com.amazonaws.sqs", "KmsInvalidKeyUsage"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object KmsInvalidKeyUsage {
 

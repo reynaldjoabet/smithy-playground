@@ -13,7 +13,7 @@ final case class ReplicaGlobalSecondaryIndexAutoScalingDescription(
       scala.None,
     provisionedWriteCapacityAutoScalingSettings: scala.Option[AutoScalingSettingsDescription] =
       scala.None
-)
+) derives CanEqual
 
 object ReplicaGlobalSecondaryIndexAutoScalingDescription {
 

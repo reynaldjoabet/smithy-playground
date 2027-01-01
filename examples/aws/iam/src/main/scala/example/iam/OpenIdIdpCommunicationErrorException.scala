@@ -12,7 +12,7 @@ final case class OpenIdIdpCommunicationErrorException(
       rt.ShapeId("com.amazonaws.iam", "OpenIdIdpCommunicationErrorException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object OpenIdIdpCommunicationErrorException {
 

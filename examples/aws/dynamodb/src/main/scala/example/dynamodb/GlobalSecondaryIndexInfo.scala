@@ -12,7 +12,7 @@ final case class GlobalSecondaryIndexInfo(
     projection: scala.Option[Projection] = scala.None,
     provisionedThroughput: scala.Option[ProvisionedThroughput] = scala.None,
     onDemandThroughput: scala.Option[OnDemandThroughput] = scala.None
-)
+) derives CanEqual
 
 object GlobalSecondaryIndexInfo {
 

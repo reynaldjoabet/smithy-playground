@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DescribePointInTimeRecoveryResponse(
     restoration: scala.Option[RestorationType] = scala.None
-)
+) derives CanEqual
 
 object DescribePointInTimeRecoveryResponse {
 

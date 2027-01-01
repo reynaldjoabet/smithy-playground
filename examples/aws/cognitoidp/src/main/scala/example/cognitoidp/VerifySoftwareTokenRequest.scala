@@ -8,7 +8,7 @@ final case class VerifySoftwareTokenRequest(
     session: scala.Option[java.lang.String] = scala.None,
     userCode: java.lang.String,
     friendlyDeviceName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object VerifySoftwareTokenRequest {
 

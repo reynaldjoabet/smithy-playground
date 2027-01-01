@@ -13,7 +13,7 @@ final case class OutputS3Configuration(
     s3SseAlgorithm: scala.Option[S3SseAlgorithm] = scala.None,
     s3SseKmsKeyId: scala.Option[java.lang.String] = scala.None,
     outputType: OutputTypeList
-)
+) derives CanEqual
 
 object OutputS3Configuration {
 

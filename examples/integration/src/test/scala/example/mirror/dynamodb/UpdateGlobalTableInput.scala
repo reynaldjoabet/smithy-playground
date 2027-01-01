@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UpdateGlobalTableInput(
     globalTableName: java.lang.String,
     replicaUpdates: ReplicaUpdateList
-)
+) derives CanEqual
 
 object UpdateGlobalTableInput {
 

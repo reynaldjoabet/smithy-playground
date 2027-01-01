@@ -19,7 +19,7 @@ final case class VectorIndexDescription(
     indexSizeBytes: scala.Option[scala.Long] = scala.None,
     itemCount: scala.Option[scala.Long] = scala.None,
     indexArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object VectorIndexDescription {
 

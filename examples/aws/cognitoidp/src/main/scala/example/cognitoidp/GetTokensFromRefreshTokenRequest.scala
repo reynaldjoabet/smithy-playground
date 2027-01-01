@@ -9,7 +9,7 @@ final case class GetTokensFromRefreshTokenRequest(
     clientSecret: scala.Option[java.lang.String] = scala.None,
     deviceKey: scala.Option[java.lang.String] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
-)
+) derives CanEqual
 
 object GetTokensFromRefreshTokenRequest {
 

@@ -13,7 +13,7 @@ final case class RoleModifiedException(
       rt.ShapeId("com.amazonaws.iam", "RoleModifiedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object RoleModifiedException {
 

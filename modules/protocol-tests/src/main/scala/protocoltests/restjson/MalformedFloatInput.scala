@@ -8,7 +8,7 @@ final case class MalformedFloatInput(
     floatInPath: scala.Float,
     floatInQuery: scala.Option[scala.Float] = scala.None,
     floatInHeader: scala.Option[scala.Float] = scala.None
-)
+) derives CanEqual
 
 object MalformedFloatInput {
 

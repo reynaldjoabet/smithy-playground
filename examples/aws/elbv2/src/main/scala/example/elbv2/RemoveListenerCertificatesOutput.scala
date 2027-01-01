@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-final case class RemoveListenerCertificatesOutput()
+final case class RemoveListenerCertificatesOutput() derives CanEqual
 
 object RemoveListenerCertificatesOutput {
 

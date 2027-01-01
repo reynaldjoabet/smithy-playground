@@ -7,7 +7,7 @@ final case class VerifyMacResponse(
     keyId: scala.Option[java.lang.String] = scala.None,
     macValid: scala.Boolean = false,
     macAlgorithm: scala.Option[MacAlgorithmSpec] = scala.None
-)
+) derives CanEqual
 
 object VerifyMacResponse {
 

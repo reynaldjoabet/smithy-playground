@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class GetIdentityProviderByIdentifierResponse(
     identityProvider: IdentityProviderType
-)
+) derives CanEqual
 
 object GetIdentityProviderByIdentifierResponse {
 

@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class GetGroupResponse(
     group: scala.Option[GroupType] = scala.None
-)
+) derives CanEqual
 
 object GetGroupResponse {
 

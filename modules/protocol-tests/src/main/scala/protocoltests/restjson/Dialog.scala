@@ -7,7 +7,7 @@ final case class Dialog(
     language: scala.Option[java.lang.String] = scala.None,
     greeting: java.lang.String = "hi",
     farewell: scala.Option[Farewell] = scala.None
-)
+) derives CanEqual
 
 object Dialog {
 

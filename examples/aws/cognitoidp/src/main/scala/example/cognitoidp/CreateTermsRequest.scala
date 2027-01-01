@@ -10,7 +10,7 @@ final case class CreateTermsRequest(
     termsSource: TermsSourceType,
     enforcement: TermsEnforcementType,
     links: scala.Option[LinksType] = scala.None
-)
+) derives CanEqual
 
 object CreateTermsRequest {
 

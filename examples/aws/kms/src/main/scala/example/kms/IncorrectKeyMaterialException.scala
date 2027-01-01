@@ -13,7 +13,7 @@ final case class IncorrectKeyMaterialException(
       rt.ShapeId("com.amazonaws.kms", "IncorrectKeyMaterialException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object IncorrectKeyMaterialException {
 

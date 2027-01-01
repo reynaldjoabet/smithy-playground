@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class EnableKinesisStreamingConfiguration(
     approximateCreationDateTimePrecision: scala.Option[ApproximateCreationDateTimePrecision] =
       scala.None
-)
+) derives CanEqual
 
 object EnableKinesisStreamingConfiguration {
 

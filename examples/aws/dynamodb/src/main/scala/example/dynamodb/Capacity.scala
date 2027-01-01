@@ -10,7 +10,7 @@ final case class Capacity(
     readCapacityUnits: scala.Option[scala.Double] = scala.None,
     writeCapacityUnits: scala.Option[scala.Double] = scala.None,
     capacityUnits: scala.Option[scala.Double] = scala.None
-)
+) derives CanEqual
 
 object Capacity {
 

@@ -7,7 +7,7 @@ final case class GenerateRandomRequest(
     numberOfBytes: scala.Option[scala.Int] = scala.None,
     customKeyStoreId: scala.Option[java.lang.String] = scala.None,
     recipient: scala.Option[RecipientInfo] = scala.None
-)
+) derives CanEqual
 
 object GenerateRandomRequest {
 

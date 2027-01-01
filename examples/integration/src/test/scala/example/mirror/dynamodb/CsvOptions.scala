@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class CsvOptions(
     delimiter: scala.Option[java.lang.String] = scala.None,
     headerList: scala.Option[CsvHeaderList] = scala.None
-)
+) derives CanEqual
 
 object CsvOptions {
 

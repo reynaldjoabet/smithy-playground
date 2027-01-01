@@ -12,7 +12,7 @@ final case class XksProxyUriUnreachableException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyUriUnreachableException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object XksProxyUriUnreachableException {
 

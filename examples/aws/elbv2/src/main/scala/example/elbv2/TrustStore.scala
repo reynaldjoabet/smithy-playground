@@ -12,7 +12,7 @@ final case class TrustStore(
     status: scala.Option[TrustStoreStatus] = scala.None,
     numberOfCaCertificates: scala.Option[scala.Int] = scala.None,
     totalRevokedEntries: scala.Option[scala.Long] = scala.None
-)
+) derives CanEqual
 
 object TrustStore {
 

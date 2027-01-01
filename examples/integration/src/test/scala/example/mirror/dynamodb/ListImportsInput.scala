@@ -7,7 +7,7 @@ final case class ListImportsInput(
     tableArn: scala.Option[java.lang.String] = scala.None,
     pageSize: scala.Option[scala.Int] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListImportsInput {
 

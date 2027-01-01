@@ -10,7 +10,7 @@ final case class RuleTransform(
     `type`: scala.Option[TransformTypeEnum] = scala.None,
     hostHeaderRewriteConfig: scala.Option[HostHeaderRewriteConfig] = scala.None,
     urlRewriteConfig: scala.Option[UrlRewriteConfig] = scala.None
-)
+) derives CanEqual
 
 object RuleTransform {
 

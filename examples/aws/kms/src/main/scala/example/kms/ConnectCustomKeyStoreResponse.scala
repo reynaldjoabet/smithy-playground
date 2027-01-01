@@ -3,7 +3,7 @@ package example.kms
 
 import smithy.scala.runtime as rt
 
-final case class ConnectCustomKeyStoreResponse()
+final case class ConnectCustomKeyStoreResponse() derives CanEqual
 
 object ConnectCustomKeyStoreResponse {
 

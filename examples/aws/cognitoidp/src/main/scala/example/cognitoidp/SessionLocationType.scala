@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class SessionLocationType(
     city: scala.Option[java.lang.String] = scala.None,
     country: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object SessionLocationType {
 

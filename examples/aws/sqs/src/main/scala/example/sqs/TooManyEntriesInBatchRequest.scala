@@ -12,7 +12,7 @@ final case class TooManyEntriesInBatchRequest(
       rt.ShapeId("com.amazonaws.sqs", "TooManyEntriesInBatchRequest"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyEntriesInBatchRequest {
 

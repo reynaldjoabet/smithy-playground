@@ -16,7 +16,7 @@ final case class WebAuthnCredentialNotSupportedException(
       ),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object WebAuthnCredentialNotSupportedException {
 

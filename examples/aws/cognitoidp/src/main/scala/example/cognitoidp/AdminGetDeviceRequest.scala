@@ -10,7 +10,7 @@ final case class AdminGetDeviceRequest(
     deviceKey: java.lang.String,
     userPoolId: java.lang.String,
     username: java.lang.String
-)
+) derives CanEqual
 
 object AdminGetDeviceRequest {
 

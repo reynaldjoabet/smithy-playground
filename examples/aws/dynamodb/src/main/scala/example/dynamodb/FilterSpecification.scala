@@ -12,7 +12,7 @@ final case class FilterSpecification(
     keyConditionExpression: scala.Option[java.lang.String] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None,
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None
-)
+) derives CanEqual
 
 object FilterSpecification {
 

@@ -8,7 +8,7 @@ final case class ScheduleKeyDeletionResponse(
     deletionDate: scala.Option[java.time.Instant] = scala.None,
     keyState: scala.Option[KeyState] = scala.None,
     pendingWindowInDays: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object ScheduleKeyDeletionResponse {
 

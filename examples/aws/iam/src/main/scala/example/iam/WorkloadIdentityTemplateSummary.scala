@@ -16,7 +16,7 @@ final case class WorkloadIdentityTemplateSummary(
     pathPrefix: scala.Option[java.lang.String] = scala.None,
     pathPattern: java.lang.String,
     createDate: java.time.Instant
-)
+) derives CanEqual
 
 object WorkloadIdentityTemplateSummary {
 

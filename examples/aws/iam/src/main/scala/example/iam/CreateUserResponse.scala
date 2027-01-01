@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class CreateUserResponse(
     user: scala.Option[User] = scala.None
-)
+) derives CanEqual
 
 object CreateUserResponse {
 

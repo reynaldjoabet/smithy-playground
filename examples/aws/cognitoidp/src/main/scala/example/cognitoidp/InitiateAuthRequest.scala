@@ -14,7 +14,7 @@ final case class InitiateAuthRequest(
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     userContextData: scala.Option[UserContextDataType] = scala.None,
     session: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object InitiateAuthRequest {
 

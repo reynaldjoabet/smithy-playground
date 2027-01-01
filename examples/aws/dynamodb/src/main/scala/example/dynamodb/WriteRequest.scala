@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class WriteRequest(
     putRequest: scala.Option[PutRequest] = scala.None,
     deleteRequest: scala.Option[DeleteRequest] = scala.None
-)
+) derives CanEqual
 
 object WriteRequest {
 

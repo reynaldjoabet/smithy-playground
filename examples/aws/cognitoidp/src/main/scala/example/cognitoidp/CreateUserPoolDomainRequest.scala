@@ -9,7 +9,7 @@ final case class CreateUserPoolDomainRequest(
     managedLoginVersion: scala.Option[scala.Int] = scala.None,
     customDomainConfig: scala.Option[CustomDomainConfigType] = scala.None,
     routing: scala.Option[RoutingType] = scala.None
-)
+) derives CanEqual
 
 object CreateUserPoolDomainRequest {
 

@@ -13,7 +13,7 @@ final case class LimitExceededException(
       rt.ShapeId("com.amazonaws.iam", "LimitExceededException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object LimitExceededException {
 

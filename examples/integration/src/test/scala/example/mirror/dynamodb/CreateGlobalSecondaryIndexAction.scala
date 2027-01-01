@@ -13,7 +13,7 @@ final case class CreateGlobalSecondaryIndexAction(
     provisionedThroughput: scala.Option[ProvisionedThroughput] = scala.None,
     onDemandThroughput: scala.Option[OnDemandThroughput] = scala.None,
     warmThroughput: scala.Option[WarmThroughput] = scala.None
-)
+) derives CanEqual
 
 object CreateGlobalSecondaryIndexAction {
 

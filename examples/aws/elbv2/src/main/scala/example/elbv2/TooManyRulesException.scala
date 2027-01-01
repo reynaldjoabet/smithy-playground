@@ -12,7 +12,7 @@ final case class TooManyRulesException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyRulesException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyRulesException {
 

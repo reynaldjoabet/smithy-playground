@@ -8,6 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class InvalidIdFormat()
     extends rt.ServiceException(rt.ShapeId("com.amazonaws.sqs", "InvalidIdFormat"), null, "client")
+    derives CanEqual
 
 object InvalidIdFormat {
 

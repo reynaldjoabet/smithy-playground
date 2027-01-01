@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetUserPoolClientSessionConfigurationRequest(
     userPoolId: java.lang.String,
     clientId: java.lang.String
-)
+) derives CanEqual
 
 object GetUserPoolClientSessionConfigurationRequest {
 

@@ -12,7 +12,7 @@ final case class InvalidGreeting(
       rt.ShapeId("aws.protocoltests.query", "InvalidGreeting"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidGreeting {
 

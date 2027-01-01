@@ -12,7 +12,7 @@ final case class QueueNameExists(
       rt.ShapeId("com.amazonaws.sqs", "QueueNameExists"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object QueueNameExists {
 

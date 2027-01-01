@@ -7,7 +7,7 @@ final case class UpdateUserPoolReplicaRequest(
     userPoolId: java.lang.String,
     regionName: java.lang.String,
     status: UpdateReplicaStatusType
-)
+) derives CanEqual
 
 object UpdateUserPoolReplicaRequest {
 

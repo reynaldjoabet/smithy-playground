@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class BulkOperationVectorBytes(
     bulkPutVectorBytes: scala.Option[scala.Long] = scala.None
-)
+) derives CanEqual
 
 object BulkOperationVectorBytes {
 

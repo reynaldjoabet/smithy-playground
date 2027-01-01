@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class Filter(
     key: scala.Option[FilterNameStringType] = scala.None,
     values: scala.Option[FilterValuesStringList] = scala.None
-)
+) derives CanEqual
 
 object Filter {
 

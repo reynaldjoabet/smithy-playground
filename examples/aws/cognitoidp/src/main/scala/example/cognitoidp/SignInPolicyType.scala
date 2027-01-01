@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class SignInPolicyType(
     allowedFirstAuthFactors: scala.Option[AllowedFirstAuthFactorsListType] = scala.None
-)
+) derives CanEqual
 
 object SignInPolicyType {
 

@@ -18,7 +18,7 @@ final case class OperationWithRequiredMembersWithDefaultsOutput(
     requiredMap: RequiredStringMap = scala.collection.immutable.Map.empty,
     requiredEnum: RequiredEnum = RequiredEnum.fromValue("FOO"),
     requiredIntEnum: RequiredIntEnum = RequiredIntEnum.fromValue(1)
-)
+) derives CanEqual
 
 object OperationWithRequiredMembersWithDefaultsOutput {
 

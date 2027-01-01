@@ -8,7 +8,7 @@ final case class CreateSecretResponse(
     name: scala.Option[java.lang.String] = scala.None,
     versionId: scala.Option[java.lang.String] = scala.None,
     replicationStatus: scala.Option[ReplicationStatusListType] = scala.None
-)
+) derives CanEqual
 
 object CreateSecretResponse {
 

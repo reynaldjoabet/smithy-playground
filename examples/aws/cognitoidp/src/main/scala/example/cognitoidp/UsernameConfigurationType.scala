@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class UsernameConfigurationType(
     caseSensitive: scala.Boolean
-)
+) derives CanEqual
 
 object UsernameConfigurationType {
 

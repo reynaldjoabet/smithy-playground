@@ -7,7 +7,7 @@ final case class RevokeGrantRequest(
     keyId: java.lang.String,
     grantId: java.lang.String,
     dryRun: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object RevokeGrantRequest {
 

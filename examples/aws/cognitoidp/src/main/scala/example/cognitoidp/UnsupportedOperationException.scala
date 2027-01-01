@@ -13,7 +13,7 @@ final case class UnsupportedOperationException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UnsupportedOperationException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UnsupportedOperationException {
 

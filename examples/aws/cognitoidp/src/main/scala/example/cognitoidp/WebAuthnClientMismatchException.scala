@@ -13,7 +13,7 @@ final case class WebAuthnClientMismatchException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "WebAuthnClientMismatchException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object WebAuthnClientMismatchException {
 

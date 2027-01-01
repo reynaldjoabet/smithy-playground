@@ -16,7 +16,7 @@ final case class RequiredMembersMixin(
     requiredFloat: scala.Float,
     requiredDouble: scala.Double,
     requiredMap: RequiredStringMap
-)
+) derives CanEqual
 
 object RequiredMembersMixin {
 

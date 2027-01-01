@@ -7,7 +7,7 @@ final case class CreateUserPoolReplicaRequest(
     userPoolId: java.lang.String,
     regionName: java.lang.String,
     userPoolTags: scala.Option[UserPoolTagsType] = scala.None
-)
+) derives CanEqual
 
 object CreateUserPoolReplicaRequest {
 

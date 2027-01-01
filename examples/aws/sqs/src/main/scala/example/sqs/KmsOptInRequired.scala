@@ -13,7 +13,7 @@ final case class KmsOptInRequired(
       rt.ShapeId("com.amazonaws.sqs", "KmsOptInRequired"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object KmsOptInRequired {
 

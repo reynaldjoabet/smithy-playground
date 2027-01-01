@@ -8,7 +8,7 @@ final case class AdminRevokeUserSessionRequest(
     username: java.lang.String,
     sessionId: java.lang.String,
     revokeAssociatedSessions: scala.Option[RevokeAssociatedSessionsType] = scala.None
-)
+) derives CanEqual
 
 object AdminRevokeUserSessionRequest {
 

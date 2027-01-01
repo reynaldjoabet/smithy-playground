@@ -10,7 +10,7 @@ final case class ListPolicyVersionsResponse(
     versions: scala.Option[policyDocumentVersionListType] = scala.None,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListPolicyVersionsResponse {
 

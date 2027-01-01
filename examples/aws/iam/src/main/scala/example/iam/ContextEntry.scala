@@ -10,7 +10,7 @@ final case class ContextEntry(
     contextKeyName: scala.Option[java.lang.String] = scala.None,
     contextKeyValues: scala.Option[ContextKeyValueListType] = scala.None,
     contextKeyType: scala.Option[ContextKeyTypeEnum] = scala.None
-)
+) derives CanEqual
 
 object ContextEntry {
 

@@ -12,7 +12,7 @@ final case class CodeMismatchException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "CodeMismatchException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CodeMismatchException {
 

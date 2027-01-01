@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * Represents the response from the server for the request to enable a user as an administrator.
   */
-final case class AdminEnableUserResponse()
+final case class AdminEnableUserResponse() derives CanEqual
 
 object AdminEnableUserResponse {
 

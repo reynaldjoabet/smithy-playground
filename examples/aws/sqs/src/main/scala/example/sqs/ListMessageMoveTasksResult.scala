@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListMessageMoveTasksResult(
     results: scala.Option[ListMessageMoveTasksResultEntryList] = scala.None
-)
+) derives CanEqual
 
 object ListMessageMoveTasksResult {
 

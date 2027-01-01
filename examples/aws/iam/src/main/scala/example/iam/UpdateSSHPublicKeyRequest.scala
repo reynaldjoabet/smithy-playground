@@ -7,7 +7,7 @@ final case class UpdateSSHPublicKeyRequest(
     userName: java.lang.String,
     sshPublicKeyId: java.lang.String,
     status: statusType
-)
+) derives CanEqual
 
 object UpdateSSHPublicKeyRequest {
 

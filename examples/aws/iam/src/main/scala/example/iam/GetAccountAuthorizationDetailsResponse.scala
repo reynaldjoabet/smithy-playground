@@ -13,7 +13,7 @@ final case class GetAccountAuthorizationDetailsResponse(
     policies: scala.Option[ManagedPolicyDetailListType] = scala.None,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GetAccountAuthorizationDetailsResponse {
 

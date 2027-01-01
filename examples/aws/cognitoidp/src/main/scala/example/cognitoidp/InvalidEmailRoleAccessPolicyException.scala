@@ -12,7 +12,7 @@ final case class InvalidEmailRoleAccessPolicyException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InvalidEmailRoleAccessPolicyException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidEmailRoleAccessPolicyException {
 

@@ -3,7 +3,7 @@ package protocoltests.restjson
 
 import smithy.scala.runtime as rt
 
-final case class HttpPrefixHeadersInResponseInput()
+final case class HttpPrefixHeadersInResponseInput() derives CanEqual
 
 object HttpPrefixHeadersInResponseInput {
 

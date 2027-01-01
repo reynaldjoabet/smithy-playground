@@ -9,6 +9,7 @@ import smithy.scala.runtime as rt
   */
 final case class FooError()
     extends rt.ServiceException(rt.ShapeId("aws.protocoltests.json", "FooError"), null, "server")
+    derives CanEqual
 
 object FooError {
 

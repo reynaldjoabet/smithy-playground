@@ -12,7 +12,7 @@ final case class AccessKey(
     status: statusType,
     secretAccessKey: java.lang.String,
     createDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object AccessKey {
 

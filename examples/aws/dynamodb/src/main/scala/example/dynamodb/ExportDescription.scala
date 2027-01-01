@@ -29,7 +29,7 @@ final case class ExportDescription(
     exportType: scala.Option[ExportType] = scala.None,
     incrementalExportSpecification: scala.Option[IncrementalExportSpecification] = scala.None,
     filterSpecification: scala.Option[FilterSpecification] = scala.None
-)
+) derives CanEqual
 
 object ExportDescription {
 

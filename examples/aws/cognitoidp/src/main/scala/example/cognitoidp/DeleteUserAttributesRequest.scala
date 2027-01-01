@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class DeleteUserAttributesRequest(
     userAttributeNames: AttributeNameListType,
     accessToken: java.lang.String
-)
+) derives CanEqual
 
 object DeleteUserAttributesRequest {
 

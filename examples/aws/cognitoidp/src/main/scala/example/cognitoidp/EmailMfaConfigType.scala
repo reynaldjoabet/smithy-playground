@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class EmailMfaConfigType(
     message: scala.Option[java.lang.String] = scala.None,
     subject: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object EmailMfaConfigType {
 

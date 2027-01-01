@@ -13,7 +13,7 @@ final case class UnsupportedOperationException(
       rt.ShapeId("com.amazonaws.kms", "UnsupportedOperationException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UnsupportedOperationException {
 

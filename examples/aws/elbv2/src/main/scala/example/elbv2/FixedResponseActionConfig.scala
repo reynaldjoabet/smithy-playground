@@ -10,7 +10,7 @@ final case class FixedResponseActionConfig(
     messageBody: scala.Option[java.lang.String] = scala.None,
     statusCode: scala.Option[java.lang.String] = scala.None,
     contentType: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object FixedResponseActionConfig {
 

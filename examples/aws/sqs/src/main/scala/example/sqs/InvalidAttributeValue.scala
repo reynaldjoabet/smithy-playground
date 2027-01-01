@@ -12,7 +12,7 @@ final case class InvalidAttributeValue(
       rt.ShapeId("com.amazonaws.sqs", "InvalidAttributeValue"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidAttributeValue {
 

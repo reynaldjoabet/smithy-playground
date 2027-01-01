@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class SimpleScalarPropertiesInput(
     floatValue: scala.Option[scala.Float] = scala.None,
     doubleValue: scala.Option[scala.Double] = scala.None
-)
+) derives CanEqual
 
 object SimpleScalarPropertiesInput {
 

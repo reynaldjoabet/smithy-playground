@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ListExportsOutput(
     exportSummaries: scala.Option[ExportSummaries] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListExportsOutput {
 

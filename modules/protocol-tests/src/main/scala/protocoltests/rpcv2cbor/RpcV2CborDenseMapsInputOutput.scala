@@ -9,7 +9,7 @@ final case class RpcV2CborDenseMapsInputOutput(
     denseBooleanMap: scala.Option[DenseBooleanMap] = scala.None,
     denseStringMap: scala.Option[DenseStringMap] = scala.None,
     denseSetMap: scala.Option[DenseSetMap] = scala.None
-)
+) derives CanEqual
 
 object RpcV2CborDenseMapsInputOutput {
 

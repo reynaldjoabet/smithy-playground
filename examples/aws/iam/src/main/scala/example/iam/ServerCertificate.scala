@@ -11,7 +11,7 @@ final case class ServerCertificate(
     certificateBody: java.lang.String,
     certificateChain: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object ServerCertificate {
 

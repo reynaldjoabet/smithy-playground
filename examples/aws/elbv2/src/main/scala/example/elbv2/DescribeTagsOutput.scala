@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DescribeTagsOutput(
     tagDescriptions: scala.Option[TagDescriptions] = scala.None
-)
+) derives CanEqual
 
 object DescribeTagsOutput {
 

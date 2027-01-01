@@ -12,7 +12,7 @@ final case class ImportConflictException(
       rt.ShapeId("com.amazonaws.dynamodb", "ImportConflictException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ImportConflictException {
 

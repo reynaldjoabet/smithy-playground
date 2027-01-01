@@ -14,7 +14,7 @@ final case class SimpleScalarStructure(
     shortValue: scala.Option[scala.Short] = scala.None,
     stringValue: scala.Option[java.lang.String] = scala.None,
     blobValue: scala.Option[rt.Blob] = scala.None
-)
+) derives CanEqual
 
 object SimpleScalarStructure {
 

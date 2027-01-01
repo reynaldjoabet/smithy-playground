@@ -13,7 +13,7 @@ final case class NameConflictException(
       rt.ShapeId("com.amazonaws.iam", "NameConflictException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object NameConflictException {
 

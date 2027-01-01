@@ -13,7 +13,7 @@ final case class InvalidTargetException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidTargetException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidTargetException {
 

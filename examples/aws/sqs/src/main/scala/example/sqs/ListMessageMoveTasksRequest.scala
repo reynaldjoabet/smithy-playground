@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ListMessageMoveTasksRequest(
     sourceArn: java.lang.String,
     maxResults: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object ListMessageMoveTasksRequest {
 

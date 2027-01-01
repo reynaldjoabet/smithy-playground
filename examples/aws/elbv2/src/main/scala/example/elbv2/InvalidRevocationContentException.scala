@@ -12,7 +12,7 @@ final case class InvalidRevocationContentException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidRevocationContentException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidRevocationContentException {
 

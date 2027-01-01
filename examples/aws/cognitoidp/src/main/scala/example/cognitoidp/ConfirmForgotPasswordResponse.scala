@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * The response from the server that results from a user's request to retrieve a forgotten
   * password.
   */
-final case class ConfirmForgotPasswordResponse()
+final case class ConfirmForgotPasswordResponse() derives CanEqual
 
 object ConfirmForgotPasswordResponse {
 

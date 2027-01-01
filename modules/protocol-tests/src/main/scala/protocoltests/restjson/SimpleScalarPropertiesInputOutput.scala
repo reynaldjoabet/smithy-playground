@@ -14,7 +14,7 @@ final case class SimpleScalarPropertiesInputOutput(
     longValue: scala.Option[scala.Long] = scala.None,
     floatValue: scala.Option[scala.Float] = scala.None,
     doubleValue: scala.Option[scala.Double] = scala.None
-)
+) derives CanEqual
 
 object SimpleScalarPropertiesInputOutput {
 

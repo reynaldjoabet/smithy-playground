@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ListBackupsOutput(
     backupSummaries: scala.Option[BackupSummaries] = scala.None,
     lastEvaluatedBackupArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListBackupsOutput {
 

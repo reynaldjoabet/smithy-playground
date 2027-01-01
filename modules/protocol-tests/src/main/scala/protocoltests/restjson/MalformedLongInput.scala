@@ -8,7 +8,7 @@ final case class MalformedLongInput(
     longInPath: scala.Long,
     longInQuery: scala.Option[scala.Long] = scala.None,
     longInHeader: scala.Option[scala.Long] = scala.None
-)
+) derives CanEqual
 
 object MalformedLongInput {
 

@@ -10,7 +10,7 @@ final case class DeriveSharedSecretRequest(
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None,
     recipient: scala.Option[RecipientInfo] = scala.None
-)
+) derives CanEqual
 
 object DeriveSharedSecretRequest {
 

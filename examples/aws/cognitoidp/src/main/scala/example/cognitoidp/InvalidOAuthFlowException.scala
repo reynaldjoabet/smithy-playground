@@ -12,7 +12,7 @@ final case class InvalidOAuthFlowException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InvalidOAuthFlowException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidOAuthFlowException {
 

@@ -16,7 +16,7 @@ final case class ReplicaSettingsUpdate(
       ReplicaGlobalSecondaryIndexSettingsUpdateList
     ] = scala.None,
     replicaTableClass: scala.Option[TableClass] = scala.None
-)
+) derives CanEqual
 
 object ReplicaSettingsUpdate {
 

@@ -10,7 +10,7 @@ final case class LocalSecondaryIndex(
     indexName: java.lang.String,
     keySchema: KeySchema,
     projection: Projection
-)
+) derives CanEqual
 
 object LocalSecondaryIndex {
 

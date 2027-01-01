@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CreateBackupOutput(
     backupDetails: scala.Option[BackupDetails] = scala.None
-)
+) derives CanEqual
 
 object CreateBackupOutput {
 

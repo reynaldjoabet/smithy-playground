@@ -12,7 +12,7 @@ final case class ConcurrentModificationException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ConcurrentModificationException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ConcurrentModificationException {
 

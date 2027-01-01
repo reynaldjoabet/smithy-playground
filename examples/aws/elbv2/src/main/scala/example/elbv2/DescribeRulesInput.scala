@@ -8,7 +8,7 @@ final case class DescribeRulesInput(
     ruleArns: scala.Option[RuleArns] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     pageSize: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object DescribeRulesInput {
 

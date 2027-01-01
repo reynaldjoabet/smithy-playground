@@ -3,7 +3,7 @@ package protocoltests.restjson
 
 import smithy.scala.runtime as rt
 
-final case class ResponseCodeHttpFallbackInputOutput()
+final case class ResponseCodeHttpFallbackInputOutput() derives CanEqual
 
 object ResponseCodeHttpFallbackInputOutput {
 

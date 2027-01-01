@@ -8,7 +8,7 @@ final case class BatchGetSecretValueRequest(
     filters: scala.Option[FiltersListType] = scala.None,
     maxResults: scala.Option[scala.Int] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object BatchGetSecretValueRequest {
 

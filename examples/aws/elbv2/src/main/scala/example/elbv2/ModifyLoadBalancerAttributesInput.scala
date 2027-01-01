@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ModifyLoadBalancerAttributesInput(
     loadBalancerArn: scala.Option[java.lang.String] = scala.None,
     attributes: scala.Option[LoadBalancerAttributes] = scala.None
-)
+) derives CanEqual
 
 object ModifyLoadBalancerAttributesInput {
 

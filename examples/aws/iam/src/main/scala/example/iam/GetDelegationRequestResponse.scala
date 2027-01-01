@@ -7,7 +7,7 @@ final case class GetDelegationRequestResponse(
     delegationRequest: scala.Option[DelegationRequest] = scala.None,
     permissionCheckStatus: scala.Option[permissionCheckStatusType] = scala.None,
     permissionCheckResult: scala.Option[permissionCheckResultType] = scala.None
-)
+) derives CanEqual
 
 object GetDelegationRequestResponse {
 

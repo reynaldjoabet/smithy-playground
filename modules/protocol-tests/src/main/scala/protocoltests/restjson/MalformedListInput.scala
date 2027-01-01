@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class MalformedListInput(
     bodyList: scala.Option[SimpleList] = scala.None
-)
+) derives CanEqual
 
 object MalformedListInput {
 

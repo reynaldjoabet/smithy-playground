@@ -12,7 +12,7 @@ final case class InvalidArnException(
       rt.ShapeId("com.amazonaws.kms", "InvalidArnException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidArnException {
 

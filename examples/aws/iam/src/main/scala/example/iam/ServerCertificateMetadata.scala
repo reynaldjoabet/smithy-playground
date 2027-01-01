@@ -14,7 +14,7 @@ final case class ServerCertificateMetadata(
     arn: java.lang.String,
     uploadDate: scala.Option[java.time.Instant] = scala.None,
     expiration: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object ServerCertificateMetadata {
 

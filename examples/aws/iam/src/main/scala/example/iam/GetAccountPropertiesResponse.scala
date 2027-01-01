@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class GetAccountPropertiesResponse(
     properties: scala.Option[accountPropertiesMapType] = scala.None
-)
+) derives CanEqual
 
 object GetAccountPropertiesResponse {
 

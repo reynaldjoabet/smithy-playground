@@ -11,7 +11,7 @@ final case class DescribeLimitsOutput(
     accountMaxWriteCapacityUnits: scala.Option[scala.Long] = scala.None,
     tableMaxReadCapacityUnits: scala.Option[scala.Long] = scala.None,
     tableMaxWriteCapacityUnits: scala.Option[scala.Long] = scala.None
-)
+) derives CanEqual
 
 object DescribeLimitsOutput {
 

@@ -10,7 +10,7 @@ final case class GetGroupPolicyResponse(
     groupName: java.lang.String,
     policyName: java.lang.String,
     policyDocument: java.lang.String
-)
+) derives CanEqual
 
 object GetGroupPolicyResponse {
 

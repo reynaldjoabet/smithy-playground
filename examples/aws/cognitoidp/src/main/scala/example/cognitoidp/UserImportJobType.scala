@@ -21,7 +21,7 @@ final case class UserImportJobType(
     failedUsers: scala.Long = 0L,
     completionMessage: scala.Option[java.lang.String] = scala.None,
     passwordHashingAlgorithm: scala.Option[PasswordHashingAlgorithmType] = scala.None
-)
+) derives CanEqual
 
 object UserImportJobType {
 

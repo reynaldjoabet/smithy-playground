@@ -14,7 +14,7 @@ final case class BulkOperationUsage(
     localSecondaryIndexes: scala.Option[SecondaryIndexesBulkBytesMap] = scala.None,
     globalSecondaryIndexes: scala.Option[SecondaryIndexesBulkBytesMap] = scala.None,
     vectorIndexes: scala.Option[VectorIndexesBulkVectorBytesMap] = scala.None
-)
+) derives CanEqual
 
 object BulkOperationUsage {
 

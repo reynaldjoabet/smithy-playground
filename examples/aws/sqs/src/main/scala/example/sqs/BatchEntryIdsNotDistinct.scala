@@ -12,7 +12,7 @@ final case class BatchEntryIdsNotDistinct(
       rt.ShapeId("com.amazonaws.sqs", "BatchEntryIdsNotDistinct"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object BatchEntryIdsNotDistinct {
 

@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class RemoveTrustStoreRevocationsInput(
     trustStoreArn: scala.Option[java.lang.String] = scala.None,
     revocationIds: scala.Option[RevocationIds] = scala.None
-)
+) derives CanEqual
 
 object RemoveTrustStoreRevocationsInput {
 

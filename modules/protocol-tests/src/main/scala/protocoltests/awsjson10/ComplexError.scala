@@ -13,7 +13,7 @@ final case class ComplexError(
       rt.ShapeId("aws.protocoltests.json10", "ComplexError"),
       null,
       "client"
-    )
+    ) derives CanEqual
 
 object ComplexError {
 

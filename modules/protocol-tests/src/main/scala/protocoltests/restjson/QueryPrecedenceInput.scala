@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class QueryPrecedenceInput(
     foo: scala.Option[java.lang.String] = scala.None,
     baz: scala.Option[StringMap] = scala.None
-)
+) derives CanEqual
 
 object QueryPrecedenceInput {
 

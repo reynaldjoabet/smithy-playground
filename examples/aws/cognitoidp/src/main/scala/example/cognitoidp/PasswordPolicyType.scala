@@ -15,7 +15,7 @@ final case class PasswordPolicyType(
     requireSymbols: scala.Boolean = false,
     passwordHistorySize: scala.Option[scala.Int] = scala.None,
     temporaryPasswordValidityDays: scala.Int = 0
-)
+) derives CanEqual
 
 object PasswordPolicyType {
 

@@ -12,7 +12,7 @@ final case class TransactWriteItem(
     put: scala.Option[Put] = scala.None,
     delete: scala.Option[Delete] = scala.None,
     update: scala.Option[Update] = scala.None
-)
+) derives CanEqual
 
 object TransactWriteItem {
 

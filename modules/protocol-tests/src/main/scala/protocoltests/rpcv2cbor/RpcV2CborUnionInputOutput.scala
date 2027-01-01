@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class RpcV2CborUnionInputOutput(
     contents: scala.Option[RpcV2CborUnion] = scala.None,
     otherValue: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object RpcV2CborUnionInputOutput {
 

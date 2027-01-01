@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * Represents the response from the server to delete user attributes.
   */
-final case class DeleteUserAttributesResponse()
+final case class DeleteUserAttributesResponse() derives CanEqual
 
 object DeleteUserAttributesResponse {
 

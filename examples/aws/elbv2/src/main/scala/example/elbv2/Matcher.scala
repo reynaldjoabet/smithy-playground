@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class Matcher(
     httpCode: scala.Option[java.lang.String] = scala.None,
     grpcCode: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object Matcher {
 

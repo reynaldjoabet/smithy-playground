@@ -8,7 +8,7 @@ final case class PutResourcePolicyRequest(
     resourcePolicy: java.lang.String,
     policyName: scala.Option[java.lang.String] = scala.None,
     blockPublicPolicy: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object PutResourcePolicyRequest {
 

@@ -19,7 +19,7 @@ final case class DeleteItemInput(
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =
       scala.None
-)
+) derives CanEqual
 
 object DeleteItemInput {
 

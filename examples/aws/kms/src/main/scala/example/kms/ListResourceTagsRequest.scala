@@ -7,7 +7,7 @@ final case class ListResourceTagsRequest(
     keyId: java.lang.String,
     limit: scala.Option[scala.Int] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListResourceTagsRequest {
 

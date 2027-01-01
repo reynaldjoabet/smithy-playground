@@ -12,7 +12,7 @@ final case class AssetType(
     `extension`: AssetExtensionType,
     bytes: scala.Option[rt.Blob] = scala.None,
     resourceId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object AssetType {
 

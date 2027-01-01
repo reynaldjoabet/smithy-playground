@@ -11,7 +11,7 @@ final case class BulkOperationSummary(
     bulkOperationStatus: BulkOperationStatus,
     startTime: java.time.Instant,
     endTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object BulkOperationSummary {
 

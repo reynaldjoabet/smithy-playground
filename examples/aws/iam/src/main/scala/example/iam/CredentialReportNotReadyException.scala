@@ -12,7 +12,7 @@ final case class CredentialReportNotReadyException(
       rt.ShapeId("com.amazonaws.iam", "CredentialReportNotReadyException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CredentialReportNotReadyException {
 

@@ -12,7 +12,7 @@ final case class SetRiskConfigurationRequest(
     accountTakeoverRiskConfiguration: scala.Option[AccountTakeoverRiskConfigurationType] =
       scala.None,
     riskExceptionConfiguration: scala.Option[RiskExceptionConfigurationType] = scala.None
-)
+) derives CanEqual
 
 object SetRiskConfigurationRequest {
 

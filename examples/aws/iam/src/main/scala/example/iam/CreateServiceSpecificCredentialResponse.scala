@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CreateServiceSpecificCredentialResponse(
     serviceSpecificCredential: scala.Option[ServiceSpecificCredential] = scala.None
-)
+) derives CanEqual
 
 object CreateServiceSpecificCredentialResponse {
 

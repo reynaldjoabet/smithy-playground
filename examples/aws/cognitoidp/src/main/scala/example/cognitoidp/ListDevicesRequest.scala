@@ -10,7 +10,7 @@ final case class ListDevicesRequest(
     accessToken: java.lang.String,
     limit: scala.Option[scala.Int] = scala.None,
     paginationToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListDevicesRequest {
 

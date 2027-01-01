@@ -12,7 +12,7 @@ final case class OperationNotPermittedException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "OperationNotPermittedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object OperationNotPermittedException {
 

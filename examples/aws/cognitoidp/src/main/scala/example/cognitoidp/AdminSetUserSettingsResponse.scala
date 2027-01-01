@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * Represents the response from the server to set user settings as an administrator.
   */
-final case class AdminSetUserSettingsResponse()
+final case class AdminSetUserSettingsResponse() derives CanEqual
 
 object AdminSetUserSettingsResponse {
 

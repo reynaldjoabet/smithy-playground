@@ -17,7 +17,7 @@ final case class BackupSummary(
     backupStatus: scala.Option[BackupStatus] = scala.None,
     backupType: scala.Option[BackupType] = scala.None,
     backupSizeBytes: scala.Option[scala.Long] = scala.None
-)
+) derives CanEqual
 
 object BackupSummary {
 

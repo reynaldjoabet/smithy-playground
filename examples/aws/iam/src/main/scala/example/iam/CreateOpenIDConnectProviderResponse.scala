@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class CreateOpenIDConnectProviderResponse(
     openIDConnectProviderArn: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object CreateOpenIDConnectProviderResponse {
 

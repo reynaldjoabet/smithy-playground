@@ -12,7 +12,7 @@ final case class UserPoolTaggingException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UserPoolTaggingException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UserPoolTaggingException {
 

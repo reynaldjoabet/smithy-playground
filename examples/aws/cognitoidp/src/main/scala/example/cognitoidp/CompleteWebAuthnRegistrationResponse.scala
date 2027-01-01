@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-final case class CompleteWebAuthnRegistrationResponse()
+final case class CompleteWebAuthnRegistrationResponse() derives CanEqual
 
 object CompleteWebAuthnRegistrationResponse {
 

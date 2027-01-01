@@ -10,7 +10,7 @@ final case class MFADevice(
     userName: java.lang.String,
     serialNumber: java.lang.String,
     enableDate: java.time.Instant
-)
+) derives CanEqual
 
 object MFADevice {
 

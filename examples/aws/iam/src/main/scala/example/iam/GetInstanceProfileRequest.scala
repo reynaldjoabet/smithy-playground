@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class GetInstanceProfileRequest(
     instanceProfileName: java.lang.String
-)
+) derives CanEqual
 
 object GetInstanceProfileRequest {
 

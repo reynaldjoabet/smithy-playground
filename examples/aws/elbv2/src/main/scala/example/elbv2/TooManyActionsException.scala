@@ -12,7 +12,7 @@ final case class TooManyActionsException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyActionsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyActionsException {
 

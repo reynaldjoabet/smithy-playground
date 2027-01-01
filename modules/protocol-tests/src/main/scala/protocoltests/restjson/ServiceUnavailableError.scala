@@ -9,7 +9,7 @@ final case class ServiceUnavailableError(
       rt.ShapeId("aws.protocoltests.restjson", "ServiceUnavailableError"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object ServiceUnavailableError {
 

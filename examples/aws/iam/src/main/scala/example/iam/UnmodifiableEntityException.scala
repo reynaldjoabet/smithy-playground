@@ -13,7 +13,7 @@ final case class UnmodifiableEntityException(
       rt.ShapeId("com.amazonaws.iam", "UnmodifiableEntityException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UnmodifiableEntityException {
 

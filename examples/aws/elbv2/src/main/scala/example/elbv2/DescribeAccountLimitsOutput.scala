@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DescribeAccountLimitsOutput(
     limits: scala.Option[Limits] = scala.None,
     nextMarker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object DescribeAccountLimitsOutput {
 

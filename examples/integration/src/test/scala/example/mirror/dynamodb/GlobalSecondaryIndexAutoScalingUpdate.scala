@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class GlobalSecondaryIndexAutoScalingUpdate(
     indexName: scala.Option[java.lang.String] = scala.None,
     provisionedWriteCapacityAutoScalingUpdate: scala.Option[AutoScalingSettingsUpdate] = scala.None
-)
+) derives CanEqual
 
 object GlobalSecondaryIndexAutoScalingUpdate {
 

@@ -12,7 +12,7 @@ final case class TooManyLoadBalancersException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyLoadBalancersException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyLoadBalancersException {
 

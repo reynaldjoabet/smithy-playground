@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class RecursiveShapesInputOutput(
     nested: scala.Option[RecursiveShapesInputOutputNested1] = scala.None
-)
+) derives CanEqual
 
 object RecursiveShapesInputOutput {
 

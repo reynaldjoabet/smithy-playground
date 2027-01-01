@@ -12,7 +12,7 @@ final case class ResourceNotFoundException(
       rt.ShapeId("com.amazonaws.sqs", "ResourceNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ResourceNotFoundException {
 

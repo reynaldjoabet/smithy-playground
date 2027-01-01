@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ListClientMetadataURLsResponse(
     nextToken: scala.Option[java.lang.String] = scala.None,
     clientMetadataURLs: ClientMetadataURLListType
-)
+) derives CanEqual
 
 object ListClientMetadataURLsResponse {
 

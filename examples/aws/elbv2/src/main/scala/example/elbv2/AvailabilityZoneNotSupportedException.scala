@@ -12,7 +12,7 @@ final case class AvailabilityZoneNotSupportedException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "AvailabilityZoneNotSupportedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object AvailabilityZoneNotSupportedException {
 

@@ -12,7 +12,7 @@ final case class WebAuthnChallengeNotFoundException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "WebAuthnChallengeNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object WebAuthnChallengeNotFoundException {
 

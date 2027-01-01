@@ -11,7 +11,7 @@ final case class EventFeedbackType(
     feedbackValue: FeedbackValueType,
     provider: java.lang.String,
     feedbackDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object EventFeedbackType {
 

@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DescribeEndpointsResponse(
     endpoints: Endpoints
-)
+) derives CanEqual
 
 object DescribeEndpointsResponse {
 

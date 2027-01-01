@@ -8,7 +8,7 @@ final case class MalformedDoubleInput(
     doubleInPath: scala.Double,
     doubleInQuery: scala.Option[scala.Double] = scala.None,
     doubleInHeader: scala.Option[scala.Double] = scala.None
-)
+) derives CanEqual
 
 object MalformedDoubleInput {
 

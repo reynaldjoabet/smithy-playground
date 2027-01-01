@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class SetUserSettingsRequest(
     accessToken: java.lang.String,
     mfaOptions: MFAOptionListType
-)
+) derives CanEqual
 
 object SetUserSettingsRequest {
 

@@ -14,7 +14,7 @@ final case class WebAuthnCredentialDescription(
     authenticatorAttachment: scala.Option[java.lang.String] = scala.None,
     authenticatorTransports: WebAuthnAuthenticatorTransportsList,
     createdAt: java.time.Instant
-)
+) derives CanEqual
 
 object WebAuthnCredentialDescription {
 

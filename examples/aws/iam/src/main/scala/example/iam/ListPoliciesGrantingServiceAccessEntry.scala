@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class ListPoliciesGrantingServiceAccessEntry(
     serviceNamespace: scala.Option[java.lang.String] = scala.None,
     policies: scala.Option[policyGrantingServiceAccessListType] = scala.None
-)
+) derives CanEqual
 
 object ListPoliciesGrantingServiceAccessEntry {
 

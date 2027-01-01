@@ -11,7 +11,7 @@ final case class AccessKeyLastUsed(
     lastUsedDate: scala.Option[java.time.Instant] = scala.None,
     serviceName: java.lang.String,
     region: java.lang.String
-)
+) derives CanEqual
 
 object AccessKeyLastUsed {
 

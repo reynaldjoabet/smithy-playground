@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class AttachedPolicy(
     policyName: scala.Option[java.lang.String] = scala.None,
     policyArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object AttachedPolicy {
 

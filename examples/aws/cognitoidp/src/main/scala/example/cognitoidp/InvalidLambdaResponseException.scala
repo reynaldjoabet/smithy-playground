@@ -12,7 +12,7 @@ final case class InvalidLambdaResponseException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InvalidLambdaResponseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidLambdaResponseException {
 

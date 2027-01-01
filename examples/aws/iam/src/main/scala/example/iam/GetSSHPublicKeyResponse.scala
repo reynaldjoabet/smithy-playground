@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class GetSSHPublicKeyResponse(
     sshPublicKey: scala.Option[SSHPublicKey] = scala.None
-)
+) derives CanEqual
 
 object GetSSHPublicKeyResponse {
 

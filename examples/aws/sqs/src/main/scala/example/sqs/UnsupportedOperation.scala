@@ -12,7 +12,7 @@ final case class UnsupportedOperation(
       rt.ShapeId("com.amazonaws.sqs", "UnsupportedOperation"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UnsupportedOperation {
 

@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-final case class EnableOrganizationsRootSessionsRequest()
+final case class EnableOrganizationsRootSessionsRequest() derives CanEqual
 
 object EnableOrganizationsRootSessionsRequest {
 

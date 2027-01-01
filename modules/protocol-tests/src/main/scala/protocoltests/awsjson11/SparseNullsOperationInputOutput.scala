@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class SparseNullsOperationInputOutput(
     sparseStringList: scala.Option[SparseStringList] = scala.None,
     sparseStringMap: scala.Option[SparseStringMap] = scala.None
-)
+) derives CanEqual
 
 object SparseNullsOperationInputOutput {
 

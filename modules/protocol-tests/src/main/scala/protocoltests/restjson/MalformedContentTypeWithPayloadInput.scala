@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class MalformedContentTypeWithPayloadInput(
     payload: scala.Option[rt.Blob] = scala.None
-)
+) derives CanEqual
 
 object MalformedContentTypeWithPayloadInput {
 

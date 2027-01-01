@@ -13,7 +13,7 @@ final case class CreateVectorIndexAction(
     projection: Projection,
     dimensions: scala.Long,
     distanceFunction: VectorDistanceFunction
-)
+) derives CanEqual
 
 object CreateVectorIndexAction {
 

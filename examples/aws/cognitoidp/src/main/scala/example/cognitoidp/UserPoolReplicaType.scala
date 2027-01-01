@@ -11,7 +11,7 @@ final case class UserPoolReplicaType(
     status: scala.Option[ReplicaStatusType] = scala.None,
     role: scala.Option[ReplicaRoleType] = scala.None,
     userPoolArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object UserPoolReplicaType {
 

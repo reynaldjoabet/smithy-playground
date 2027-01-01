@@ -11,7 +11,7 @@ final case class CreateUserImportJobRequest(
     userPoolId: java.lang.String,
     cloudWatchLogsRoleArn: java.lang.String,
     passwordHashingAlgorithm: scala.Option[PasswordHashingAlgorithmType] = scala.None
-)
+) derives CanEqual
 
 object CreateUserImportJobRequest {
 

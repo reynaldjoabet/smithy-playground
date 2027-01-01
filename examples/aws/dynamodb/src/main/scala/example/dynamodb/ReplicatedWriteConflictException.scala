@@ -13,7 +13,7 @@ final case class ReplicatedWriteConflictException(
       rt.ShapeId("com.amazonaws.dynamodb", "ReplicatedWriteConflictException"),
       message.orNull,
       "client"
-    ) {
+    ) derives CanEqual {
   override def smithyRetryable: scala.Boolean = true
 }
 

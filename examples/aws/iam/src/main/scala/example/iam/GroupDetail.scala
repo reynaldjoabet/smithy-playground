@@ -14,7 +14,7 @@ final case class GroupDetail(
     createDate: scala.Option[java.time.Instant] = scala.None,
     groupPolicyList: scala.Option[policyDetailListType] = scala.None,
     attachedManagedPolicies: scala.Option[attachedPoliciesListType] = scala.None
-)
+) derives CanEqual
 
 object GroupDetail {
 

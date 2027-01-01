@@ -13,7 +13,7 @@ final case class CloudHsmClusterNotActiveException(
       rt.ShapeId("com.amazonaws.kms", "CloudHsmClusterNotActiveException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CloudHsmClusterNotActiveException {
 

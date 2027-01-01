@@ -8,7 +8,7 @@ final case class EncapsulateRequest(
     encapsulationAlgorithm: EncapsulationAlgorithmSpec,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object EncapsulateRequest {
 

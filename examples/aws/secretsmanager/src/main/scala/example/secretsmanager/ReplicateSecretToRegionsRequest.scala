@@ -7,7 +7,7 @@ final case class ReplicateSecretToRegionsRequest(
     secretId: java.lang.String,
     addReplicaRegions: AddReplicaRegionListType,
     forceOverwriteReplicaSecret: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object ReplicateSecretToRegionsRequest {
 

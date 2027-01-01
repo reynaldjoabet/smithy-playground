@@ -13,7 +13,7 @@ final case class UpdateAccountPasswordPolicyRequest(
     maxPasswordAge: scala.Option[scala.Int] = scala.None,
     passwordReusePrevention: scala.Option[scala.Int] = scala.None,
     hardExpiry: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object UpdateAccountPasswordPolicyRequest {
 

@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-final case class DeleteTrustStoreOutput()
+final case class DeleteTrustStoreOutput() derives CanEqual
 
 object DeleteTrustStoreOutput {
 

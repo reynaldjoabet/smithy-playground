@@ -12,7 +12,7 @@ final case class TooManyCertificatesException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyCertificatesException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyCertificatesException {
 

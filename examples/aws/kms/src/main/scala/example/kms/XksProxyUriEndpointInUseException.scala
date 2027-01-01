@@ -13,7 +13,7 @@ final case class XksProxyUriEndpointInUseException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyUriEndpointInUseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object XksProxyUriEndpointInUseException {
 

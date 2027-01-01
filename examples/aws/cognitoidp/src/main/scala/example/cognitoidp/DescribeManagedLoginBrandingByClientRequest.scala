@@ -7,7 +7,7 @@ final case class DescribeManagedLoginBrandingByClientRequest(
     userPoolId: java.lang.String,
     clientId: java.lang.String,
     returnMergedResources: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object DescribeManagedLoginBrandingByClientRequest {
 

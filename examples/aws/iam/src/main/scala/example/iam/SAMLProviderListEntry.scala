@@ -11,7 +11,7 @@ final case class SAMLProviderListEntry(
     validUntil: scala.Option[java.time.Instant] = scala.None,
     createDate: scala.Option[java.time.Instant] = scala.None,
     isTrustedIdentityPropagationEnabled: scala.Boolean = false
-)
+) derives CanEqual
 
 object SAMLProviderListEntry {
 

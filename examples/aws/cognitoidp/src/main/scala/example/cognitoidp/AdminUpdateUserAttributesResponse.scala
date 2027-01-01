@@ -7,7 +7,7 @@ import smithy.scala.runtime as rt
   * Represents the response from the server for the request to update user attributes as an
   * administrator.
   */
-final case class AdminUpdateUserAttributesResponse()
+final case class AdminUpdateUserAttributesResponse() derives CanEqual
 
 object AdminUpdateUserAttributesResponse {
 

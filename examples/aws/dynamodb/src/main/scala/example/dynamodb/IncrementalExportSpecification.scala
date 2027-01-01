@@ -10,7 +10,7 @@ final case class IncrementalExportSpecification(
     exportFromTime: scala.Option[java.time.Instant] = scala.None,
     exportToTime: scala.Option[java.time.Instant] = scala.None,
     exportViewType: scala.Option[ExportViewType] = scala.None
-)
+) derives CanEqual
 
 object IncrementalExportSpecification {
 

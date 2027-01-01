@@ -7,7 +7,7 @@ final case class ListKeyRotationsResponse(
     rotations: scala.Option[RotationsList] = scala.None,
     nextMarker: scala.Option[java.lang.String] = scala.None,
     truncated: scala.Boolean = false
-)
+) derives CanEqual
 
 object ListKeyRotationsResponse {
 

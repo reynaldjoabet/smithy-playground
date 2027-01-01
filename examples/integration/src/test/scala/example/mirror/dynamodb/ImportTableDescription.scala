@@ -26,7 +26,7 @@ final case class ImportTableDescription(
     importedItemCount: scala.Long = 0L,
     failureCode: scala.Option[java.lang.String] = scala.None,
     failureMessage: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ImportTableDescription {
 

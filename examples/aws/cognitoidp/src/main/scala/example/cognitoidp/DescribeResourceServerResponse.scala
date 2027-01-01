@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DescribeResourceServerResponse(
     resourceServer: ResourceServerType
-)
+) derives CanEqual
 
 object DescribeResourceServerResponse {
 

@@ -10,7 +10,7 @@ final case class XmlIntEnumsOutput(
     intEnumList: scala.Option[IntegerEnumList] = scala.None,
     intEnumSet: scala.Option[IntegerEnumSet] = scala.None,
     intEnumMap: scala.Option[IntegerEnumMap] = scala.None
-)
+) derives CanEqual
 
 object XmlIntEnumsOutput {
 

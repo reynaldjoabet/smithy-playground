@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-final case class ListSAMLProvidersRequest()
+final case class ListSAMLProvidersRequest() derives CanEqual
 
 object ListSAMLProvidersRequest {
 

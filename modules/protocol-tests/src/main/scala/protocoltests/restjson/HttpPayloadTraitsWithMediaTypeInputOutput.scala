@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class HttpPayloadTraitsWithMediaTypeInputOutput(
     foo: scala.Option[java.lang.String] = scala.None,
     blob: scala.Option[rt.Blob] = scala.None
-)
+) derives CanEqual
 
 object HttpPayloadTraitsWithMediaTypeInputOutput {
 

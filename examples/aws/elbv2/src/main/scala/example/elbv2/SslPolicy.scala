@@ -11,7 +11,7 @@ final case class SslPolicy(
     ciphers: scala.Option[Ciphers] = scala.None,
     name: scala.Option[java.lang.String] = scala.None,
     supportedLoadBalancerTypes: scala.Option[ListOfString] = scala.None
-)
+) derives CanEqual
 
 object SslPolicy {
 

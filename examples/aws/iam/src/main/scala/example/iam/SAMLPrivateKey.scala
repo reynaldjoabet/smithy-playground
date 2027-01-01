@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class SAMLPrivateKey(
     keyId: scala.Option[java.lang.String] = scala.None,
     timestamp: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object SAMLPrivateKey {
 

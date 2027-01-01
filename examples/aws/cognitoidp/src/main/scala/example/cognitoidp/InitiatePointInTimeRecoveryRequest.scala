@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class InitiatePointInTimeRecoveryRequest(
     userPoolId: java.lang.String,
     restoreTimestamp: java.time.Instant
-)
+) derives CanEqual
 
 object InitiatePointInTimeRecoveryRequest {
 

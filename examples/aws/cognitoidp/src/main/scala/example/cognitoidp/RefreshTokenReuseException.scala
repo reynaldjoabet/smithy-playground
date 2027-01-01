@@ -13,7 +13,7 @@ final case class RefreshTokenReuseException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "RefreshTokenReuseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object RefreshTokenReuseException {
 

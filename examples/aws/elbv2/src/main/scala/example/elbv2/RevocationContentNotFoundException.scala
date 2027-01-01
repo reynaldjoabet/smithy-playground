@@ -12,7 +12,7 @@ final case class RevocationContentNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "RevocationContentNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object RevocationContentNotFoundException {
 

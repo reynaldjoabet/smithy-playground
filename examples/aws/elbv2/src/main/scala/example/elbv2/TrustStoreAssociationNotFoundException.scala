@@ -12,7 +12,7 @@ final case class TrustStoreAssociationNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TrustStoreAssociationNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TrustStoreAssociationNotFoundException {
 

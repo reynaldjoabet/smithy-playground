@@ -16,7 +16,7 @@ final case class EvaluationResult(
     permissionsBoundaryDecisionDetail: scala.Option[PermissionsBoundaryDecisionDetail] = scala.None,
     evalDecisionDetails: scala.Option[EvalDecisionDetailsType] = scala.None,
     resourceSpecificResults: scala.Option[ResourceSpecificResultListType] = scala.None
-)
+) derives CanEqual
 
 object EvaluationResult {
 

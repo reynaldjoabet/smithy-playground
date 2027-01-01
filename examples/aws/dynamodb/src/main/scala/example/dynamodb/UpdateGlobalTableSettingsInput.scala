@@ -14,7 +14,7 @@ final case class UpdateGlobalTableSettingsInput(
       GlobalTableGlobalSecondaryIndexSettingsUpdateList
     ] = scala.None,
     replicaSettingsUpdate: scala.Option[ReplicaSettingsUpdateList] = scala.None
-)
+) derives CanEqual
 
 object UpdateGlobalTableSettingsInput {
 

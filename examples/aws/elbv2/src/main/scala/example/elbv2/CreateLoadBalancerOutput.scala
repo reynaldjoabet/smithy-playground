@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CreateLoadBalancerOutput(
     loadBalancers: scala.Option[LoadBalancers] = scala.None
-)
+) derives CanEqual
 
 object CreateLoadBalancerOutput {
 

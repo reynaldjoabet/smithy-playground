@@ -13,7 +13,7 @@ final case class KmsInvalidState(
       rt.ShapeId("com.amazonaws.sqs", "KmsInvalidState"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object KmsInvalidState {
 

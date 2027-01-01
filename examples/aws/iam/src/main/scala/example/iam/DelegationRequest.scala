@@ -28,7 +28,7 @@ final case class DelegationRequest(
     rejectionReason: scala.Option[java.lang.String] = scala.None,
     onlySendByOwner: scala.Boolean = false,
     updatedTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object DelegationRequest {
 

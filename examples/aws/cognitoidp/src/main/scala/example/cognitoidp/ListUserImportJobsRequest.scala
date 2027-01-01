@@ -10,7 +10,7 @@ final case class ListUserImportJobsRequest(
     userPoolId: java.lang.String,
     maxResults: scala.Int,
     paginationToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListUserImportJobsRequest {
 

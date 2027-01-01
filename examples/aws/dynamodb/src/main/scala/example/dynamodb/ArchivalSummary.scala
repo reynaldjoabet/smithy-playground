@@ -10,7 +10,7 @@ final case class ArchivalSummary(
     archivalDateTime: scala.Option[java.time.Instant] = scala.None,
     archivalReason: scala.Option[java.lang.String] = scala.None,
     archivalBackupArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ArchivalSummary {
 

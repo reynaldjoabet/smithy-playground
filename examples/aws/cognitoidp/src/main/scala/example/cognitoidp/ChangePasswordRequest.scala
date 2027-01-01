@@ -10,7 +10,7 @@ final case class ChangePasswordRequest(
     previousPassword: scala.Option[java.lang.String] = scala.None,
     proposedPassword: java.lang.String,
     accessToken: java.lang.String
-)
+) derives CanEqual
 
 object ChangePasswordRequest {
 

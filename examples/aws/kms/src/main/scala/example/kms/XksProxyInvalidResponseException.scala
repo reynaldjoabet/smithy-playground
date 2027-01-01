@@ -12,7 +12,7 @@ final case class XksProxyInvalidResponseException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyInvalidResponseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object XksProxyInvalidResponseException {
 

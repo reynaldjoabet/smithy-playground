@@ -12,7 +12,7 @@ final case class CustomKeyStoreHasCMKsException(
       rt.ShapeId("com.amazonaws.kms", "CustomKeyStoreHasCMKsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CustomKeyStoreHasCMKsException {
 

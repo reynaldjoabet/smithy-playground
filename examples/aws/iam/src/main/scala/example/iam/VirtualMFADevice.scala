@@ -13,7 +13,7 @@ final case class VirtualMFADevice(
     user: scala.Option[User] = scala.None,
     enableDate: scala.Option[java.time.Instant] = scala.None,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object VirtualMFADevice {
 

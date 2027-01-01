@@ -13,7 +13,7 @@ final case class AliasExistsException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "AliasExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object AliasExistsException {
 

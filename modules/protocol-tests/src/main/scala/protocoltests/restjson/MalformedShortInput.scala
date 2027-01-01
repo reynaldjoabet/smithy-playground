@@ -8,7 +8,7 @@ final case class MalformedShortInput(
     shortInPath: scala.Short,
     shortInQuery: scala.Option[scala.Short] = scala.None,
     shortInHeader: scala.Option[scala.Short] = scala.None
-)
+) derives CanEqual
 
 object MalformedShortInput {
 

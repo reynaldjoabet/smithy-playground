@@ -7,7 +7,7 @@ final case class DisassociateTermsRequest(
     userPoolId: java.lang.String,
     termsId: java.lang.String,
     clientId: java.lang.String
-)
+) derives CanEqual
 
 object DisassociateTermsRequest {
 

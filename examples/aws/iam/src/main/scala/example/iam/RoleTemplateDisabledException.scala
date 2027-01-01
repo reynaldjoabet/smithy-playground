@@ -12,7 +12,7 @@ final case class RoleTemplateDisabledException(
       rt.ShapeId("com.amazonaws.iam", "RoleTemplateDisabledException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object RoleTemplateDisabledException {
 

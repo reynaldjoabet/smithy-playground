@@ -7,7 +7,7 @@ final case class AdminListUserSessionsRequest(
     userPoolId: java.lang.String,
     username: java.lang.String,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object AdminListUserSessionsRequest {
 

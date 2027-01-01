@@ -14,7 +14,7 @@ final case class XksProxyUriInUseException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyUriInUseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object XksProxyUriInUseException {
 

@@ -13,7 +13,7 @@ final case class SendMessageBatchResultEntry(
     md5OfMessageAttributes: scala.Option[java.lang.String] = scala.None,
     md5OfMessageSystemAttributes: scala.Option[java.lang.String] = scala.None,
     sequenceNumber: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object SendMessageBatchResultEntry {
 

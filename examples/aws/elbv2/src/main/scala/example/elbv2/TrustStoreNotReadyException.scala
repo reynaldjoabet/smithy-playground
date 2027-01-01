@@ -12,7 +12,7 @@ final case class TrustStoreNotReadyException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TrustStoreNotReadyException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TrustStoreNotReadyException {
 

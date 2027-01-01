@@ -11,7 +11,7 @@ final case class SmsConfigurationType(
     externalId: scala.Option[java.lang.String] = scala.None,
     snsRegion: scala.Option[java.lang.String] = scala.None,
     eumsSms: scala.Option[EumsSmsConfigurationType] = scala.None
-)
+) derives CanEqual
 
 object SmsConfigurationType {
 

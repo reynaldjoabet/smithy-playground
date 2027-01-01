@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DuplexStreamWithInitialMessagesOutput(
     initialResponseMember: java.lang.String,
     stream: scala.Option[EventStream] = scala.None
-)
+) derives CanEqual
 
 object DuplexStreamWithInitialMessagesOutput {
 

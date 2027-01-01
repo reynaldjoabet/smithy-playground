@@ -9,7 +9,7 @@ final case class GenerateDataKeyPairWithoutPlaintextResponse(
     keyId: scala.Option[java.lang.String] = scala.None,
     keyPairSpec: scala.Option[DataKeyPairSpec] = scala.None,
     keyMaterialId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GenerateDataKeyPairWithoutPlaintextResponse {
 

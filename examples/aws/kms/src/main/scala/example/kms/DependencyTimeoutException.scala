@@ -12,7 +12,7 @@ final case class DependencyTimeoutException(
       rt.ShapeId("com.amazonaws.kms", "DependencyTimeoutException"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object DependencyTimeoutException {
 

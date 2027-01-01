@@ -11,7 +11,7 @@ final case class AdminResetUserPasswordRequest(
     username: java.lang.String,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None,
     messageAction: scala.Option[AdminResetUserPasswordMessageActionType] = scala.None
-)
+) derives CanEqual
 
 object AdminResetUserPasswordRequest {
 

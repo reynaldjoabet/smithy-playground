@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class UpdateUserPoolReplicaResponse(
     userPoolReplica: scala.Option[UserPoolReplicaType] = scala.None
-)
+) derives CanEqual
 
 object UpdateUserPoolReplicaResponse {
 

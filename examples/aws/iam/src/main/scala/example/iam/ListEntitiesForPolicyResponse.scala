@@ -12,7 +12,7 @@ final case class ListEntitiesForPolicyResponse(
     policyRoles: scala.Option[PolicyRoleListType] = scala.None,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListEntitiesForPolicyResponse {
 

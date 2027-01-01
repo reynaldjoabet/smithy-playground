@@ -12,7 +12,7 @@ final case class ReplicationGroupUpdate(
     update: scala.Option[UpdateReplicationGroupMemberAction] = scala.None,
     delete: scala.Option[DeleteReplicationGroupMemberAction] = scala.None,
     disassociate: scala.Option[DisassociateReplicationGroupMemberAction] = scala.None
-)
+) derives CanEqual
 
 object ReplicationGroupUpdate {
 

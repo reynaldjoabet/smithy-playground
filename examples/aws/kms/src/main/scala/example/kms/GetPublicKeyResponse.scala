@@ -13,7 +13,7 @@ final case class GetPublicKeyResponse(
     signingAlgorithms: scala.Option[SigningAlgorithmSpecList] = scala.None,
     keyAgreementAlgorithms: scala.Option[KeyAgreementAlgorithmSpecList] = scala.None,
     encapsulationAlgorithms: scala.Option[EncapsulationAlgorithmSpecList] = scala.None
-)
+) derives CanEqual
 
 object GetPublicKeyResponse {
 

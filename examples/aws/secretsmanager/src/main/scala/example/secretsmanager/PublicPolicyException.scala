@@ -13,7 +13,7 @@ final case class PublicPolicyException(
       rt.ShapeId("com.amazonaws.secretsmanager", "PublicPolicyException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PublicPolicyException {
 

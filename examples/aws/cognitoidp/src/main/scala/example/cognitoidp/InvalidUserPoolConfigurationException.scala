@@ -12,7 +12,7 @@ final case class InvalidUserPoolConfigurationException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InvalidUserPoolConfigurationException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidUserPoolConfigurationException {
 

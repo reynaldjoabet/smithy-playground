@@ -26,7 +26,7 @@ final case class CreateTableInput(
     globalTableSettingsReplicationMode: scala.Option[GlobalTableSettingsReplicationMode] =
       scala.None,
     vectorIndexes: scala.Option[VectorIndexList] = scala.None
-)
+) derives CanEqual
 
 object CreateTableInput {
 

@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ListManagedLoginBrandingsResponse(
     managedLoginBrandings: ManagedLoginBrandingsDescriptionListType,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListManagedLoginBrandingsResponse {
 

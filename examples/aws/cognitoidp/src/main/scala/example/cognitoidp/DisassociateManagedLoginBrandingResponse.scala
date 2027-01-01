@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-final case class DisassociateManagedLoginBrandingResponse()
+final case class DisassociateManagedLoginBrandingResponse() derives CanEqual
 
 object DisassociateManagedLoginBrandingResponse {
 

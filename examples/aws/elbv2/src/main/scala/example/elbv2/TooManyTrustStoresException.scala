@@ -12,7 +12,7 @@ final case class TooManyTrustStoresException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyTrustStoresException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyTrustStoresException {
 

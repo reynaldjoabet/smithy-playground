@@ -21,7 +21,7 @@ final case class ReplicaDescription(
     replicaTableClassSummary: scala.Option[TableClassSummary] = scala.None,
     globalTableSettingsReplicationMode: scala.Option[GlobalTableSettingsReplicationMode] =
       scala.None
-)
+) derives CanEqual
 
 object ReplicaDescription {
 

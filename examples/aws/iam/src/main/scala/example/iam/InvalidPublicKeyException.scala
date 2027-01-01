@@ -12,7 +12,7 @@ final case class InvalidPublicKeyException(
       rt.ShapeId("com.amazonaws.iam", "InvalidPublicKeyException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidPublicKeyException {
 

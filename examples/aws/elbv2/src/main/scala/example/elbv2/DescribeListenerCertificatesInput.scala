@@ -7,7 +7,7 @@ final case class DescribeListenerCertificatesInput(
     listenerArn: scala.Option[java.lang.String] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     pageSize: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object DescribeListenerCertificatesInput {
 

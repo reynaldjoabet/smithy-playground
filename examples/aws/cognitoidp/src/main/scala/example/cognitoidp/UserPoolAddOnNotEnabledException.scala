@@ -12,7 +12,7 @@ final case class UserPoolAddOnNotEnabledException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UserPoolAddOnNotEnabledException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UserPoolAddOnNotEnabledException {
 

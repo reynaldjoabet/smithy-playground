@@ -12,7 +12,7 @@ final case class GlobalTableDescription(
     creationDateTime: scala.Option[java.time.Instant] = scala.None,
     globalTableStatus: scala.Option[GlobalTableStatus] = scala.None,
     globalTableName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GlobalTableDescription {
 

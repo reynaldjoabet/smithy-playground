@@ -12,7 +12,7 @@ final case class PreconditionNotMetException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "PreconditionNotMetException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PreconditionNotMetException {
 

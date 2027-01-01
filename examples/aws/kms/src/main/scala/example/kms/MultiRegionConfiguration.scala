@@ -10,7 +10,7 @@ final case class MultiRegionConfiguration(
     multiRegionKeyType: scala.Option[MultiRegionKeyType] = scala.None,
     primaryKey: scala.Option[MultiRegionKey] = scala.None,
     replicaKeys: scala.Option[MultiRegionKeyList] = scala.None
-)
+) derives CanEqual
 
 object MultiRegionConfiguration {
 

@@ -14,7 +14,7 @@ final case class NotifyConfigurationType(
     blockEmail: scala.Option[NotifyEmailType] = scala.None,
     noActionEmail: scala.Option[NotifyEmailType] = scala.None,
     mfaEmail: scala.Option[NotifyEmailType] = scala.None
-)
+) derives CanEqual
 
 object NotifyConfigurationType {
 

@@ -12,7 +12,7 @@ final case class Statement(
     sourcePolicyType: scala.Option[PolicySourceType] = scala.None,
     startPosition: scala.Option[Position] = scala.None,
     endPosition: scala.Option[Position] = scala.None
-)
+) derives CanEqual
 
 object Statement {
 

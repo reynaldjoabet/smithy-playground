@@ -12,7 +12,7 @@ final case class DryRunOperationException(
       rt.ShapeId("com.amazonaws.kms", "DryRunOperationException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DryRunOperationException {
 

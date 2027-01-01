@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class XmlNamespacesOutput(
     nested: scala.Option[XmlNamespaceNested] = scala.None
-)
+) derives CanEqual
 
 object XmlNamespacesOutput {
 

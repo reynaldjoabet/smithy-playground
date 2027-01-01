@@ -12,7 +12,7 @@ final case class InvalidParameterException(
       rt.ShapeId("com.amazonaws.secretsmanager", "InvalidParameterException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidParameterException {
 

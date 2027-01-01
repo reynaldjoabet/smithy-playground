@@ -20,7 +20,7 @@ final case class Role(
     tags: scala.Option[tagListType] = scala.None,
     roleLastUsed: scala.Option[RoleLastUsed] = scala.None,
     sourceRoleTemplate: scala.Option[SourceRoleTemplate] = scala.None
-)
+) derives CanEqual
 
 object Role {
 

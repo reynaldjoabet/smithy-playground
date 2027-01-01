@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * The response from the server for a set user settings request.
   */
-final case class SetUserSettingsResponse()
+final case class SetUserSettingsResponse() derives CanEqual
 
 object SetUserSettingsResponse {
 

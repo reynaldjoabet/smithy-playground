@@ -8,7 +8,7 @@ final case class RetireGrantRequest(
     keyId: scala.Option[java.lang.String] = scala.None,
     grantId: scala.Option[java.lang.String] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object RetireGrantRequest {
 

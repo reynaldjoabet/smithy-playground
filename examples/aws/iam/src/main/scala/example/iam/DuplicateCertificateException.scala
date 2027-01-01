@@ -13,7 +13,7 @@ final case class DuplicateCertificateException(
       rt.ShapeId("com.amazonaws.iam", "DuplicateCertificateException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DuplicateCertificateException {
 

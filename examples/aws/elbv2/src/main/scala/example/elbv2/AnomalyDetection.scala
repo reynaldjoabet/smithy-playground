@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class AnomalyDetection(
     result: scala.Option[AnomalyResultEnum] = scala.None,
     mitigationInEffect: scala.Option[MitigationInEffectEnum] = scala.None
-)
+) derives CanEqual
 
 object AnomalyDetection {
 

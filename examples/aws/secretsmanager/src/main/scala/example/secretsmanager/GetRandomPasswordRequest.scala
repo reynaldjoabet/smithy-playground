@@ -12,7 +12,7 @@ final case class GetRandomPasswordRequest(
     excludeLowercase: scala.Option[scala.Boolean] = scala.None,
     includeSpace: scala.Option[scala.Boolean] = scala.None,
     requireEachIncludedType: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object GetRandomPasswordRequest {
 

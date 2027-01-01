@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class InboundFederationLambdaType(
     lambdaVersion: InboundFederationLambdaVersionType,
     lambdaArn: java.lang.String
-)
+) derives CanEqual
 
 object InboundFederationLambdaType {
 

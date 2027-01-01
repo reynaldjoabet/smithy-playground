@@ -13,7 +13,7 @@ final case class IncorrectTrustAnchorException(
       rt.ShapeId("com.amazonaws.kms", "IncorrectTrustAnchorException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object IncorrectTrustAnchorException {
 

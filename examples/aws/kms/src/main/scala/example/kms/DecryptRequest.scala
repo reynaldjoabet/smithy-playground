@@ -12,7 +12,7 @@ final case class DecryptRequest(
     recipient: scala.Option[RecipientInfo] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None,
     dryRunModifiers: scala.Option[DryRunModifierList] = scala.None
-)
+) derives CanEqual
 
 object DecryptRequest {
 

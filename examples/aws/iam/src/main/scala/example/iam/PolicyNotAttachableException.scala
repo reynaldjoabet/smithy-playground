@@ -13,7 +13,7 @@ final case class PolicyNotAttachableException(
       rt.ShapeId("com.amazonaws.iam", "PolicyNotAttachableException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PolicyNotAttachableException {
 

@@ -12,7 +12,7 @@ final case class TermsDescriptionType(
     enforcement: TermsEnforcementType,
     creationDate: java.time.Instant,
     lastModifiedDate: java.time.Instant
-)
+) derives CanEqual
 
 object TermsDescriptionType {
 

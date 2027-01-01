@@ -13,7 +13,7 @@ final case class EventContextDataType(
     timezone: scala.Option[java.lang.String] = scala.None,
     city: scala.Option[java.lang.String] = scala.None,
     country: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object EventContextDataType {
 

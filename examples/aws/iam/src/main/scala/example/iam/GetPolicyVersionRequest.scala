@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetPolicyVersionRequest(
     policyArn: java.lang.String,
     versionId: java.lang.String
-)
+) derives CanEqual
 
 object GetPolicyVersionRequest {
 

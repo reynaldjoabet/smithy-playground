@@ -14,7 +14,7 @@ final case class GetItemInput(
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
     projectionExpression: scala.Option[java.lang.String] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None
-)
+) derives CanEqual
 
 object GetItemInput {
 

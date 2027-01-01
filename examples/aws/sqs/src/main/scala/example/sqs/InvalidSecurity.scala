@@ -12,7 +12,7 @@ final case class InvalidSecurity(
       rt.ShapeId("com.amazonaws.sqs", "InvalidSecurity"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidSecurity {
 

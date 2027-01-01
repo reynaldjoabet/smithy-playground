@@ -11,7 +11,7 @@ final case class UpdateSecretRequest(
     secretBinary: scala.Option[rt.Blob] = scala.None,
     secretString: scala.Option[java.lang.String] = scala.None,
     `type`: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object UpdateSecretRequest {
 

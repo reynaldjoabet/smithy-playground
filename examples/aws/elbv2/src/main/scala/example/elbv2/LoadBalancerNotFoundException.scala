@@ -12,7 +12,7 @@ final case class LoadBalancerNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "LoadBalancerNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object LoadBalancerNotFoundException {
 

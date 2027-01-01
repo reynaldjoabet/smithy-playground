@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class Farewell(
     phrase: java.lang.String = "bye"
-)
+) derives CanEqual
 
 object Farewell {
 

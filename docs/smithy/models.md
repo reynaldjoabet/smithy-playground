@@ -439,7 +439,7 @@ final case class SendMessageRequest(
     messageSystemAttributes: scala.Option[MessageBodySystemAttributeMap] = scala.None,
     messageDeduplicationId: scala.Option[java.lang.String] = scala.None,
     messageGroupId: scala.Option[java.lang.String] = scala.None         // "MessageGroupId", member 6
-)
+) derives CanEqual
 ```
 
 What depends on that order:

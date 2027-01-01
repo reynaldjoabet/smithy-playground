@@ -14,7 +14,7 @@ final case class VectorIndex(
     projection: Projection,
     dimensions: scala.Long,
     distanceFunction: VectorDistanceFunction
-)
+) derives CanEqual
 
 object VectorIndex {
 

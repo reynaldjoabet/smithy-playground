@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-final case class AddTagsOutput()
+final case class AddTagsOutput() derives CanEqual
 
 object AddTagsOutput {
 

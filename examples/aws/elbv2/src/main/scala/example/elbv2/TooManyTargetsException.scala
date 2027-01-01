@@ -12,7 +12,7 @@ final case class TooManyTargetsException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyTargetsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyTargetsException {
 

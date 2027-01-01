@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ValidationExceptionField(
     path: java.lang.String,
     message: java.lang.String
-)
+) derives CanEqual
 
 object ValidationExceptionField {
 

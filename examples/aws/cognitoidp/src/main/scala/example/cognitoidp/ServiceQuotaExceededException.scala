@@ -12,7 +12,7 @@ final case class ServiceQuotaExceededException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ServiceQuotaExceededException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ServiceQuotaExceededException {
 

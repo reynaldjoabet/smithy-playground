@@ -7,7 +7,7 @@ final case class GetUserPoolClientSessionConfigurationResponse(
     userPoolId: scala.Option[java.lang.String] = scala.None,
     clientId: scala.Option[java.lang.String] = scala.None,
     ssoSession: scala.Option[ClientSSOSessionConfigType] = scala.None
-)
+) derives CanEqual
 
 object GetUserPoolClientSessionConfigurationResponse {
 

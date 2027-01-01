@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class CreateUserPoolResponse(
     userPool: scala.Option[UserPoolType] = scala.None
-)
+) derives CanEqual
 
 object CreateUserPoolResponse {
 

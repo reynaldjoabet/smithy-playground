@@ -12,7 +12,7 @@ final case class InsufficientCapacityException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InsufficientCapacityException"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object InsufficientCapacityException {
 

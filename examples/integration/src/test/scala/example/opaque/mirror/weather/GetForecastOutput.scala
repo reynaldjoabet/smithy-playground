@@ -7,7 +7,7 @@ final case class GetForecastOutput(
     days: scala.Option[Days] = scala.None,
     next: scala.Option[PageToken] = scala.None,
     `type`: Kind
-)
+) derives CanEqual
 
 object GetForecastOutput {
 

@@ -8,7 +8,7 @@ final case class GetOrganizationsAccessReportRequest(
     maxItems: scala.Option[scala.Int] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     sortKey: scala.Option[sortKeyType] = scala.None
-)
+) derives CanEqual
 
 object GetOrganizationsAccessReportRequest {
 

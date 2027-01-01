@@ -13,7 +13,7 @@ final case class TierChangeNotAllowedException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "TierChangeNotAllowedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TierChangeNotAllowedException {
 

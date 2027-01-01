@@ -22,7 +22,7 @@ final case class InputAndOutputWithHeadersIO(
     headerEnumList: scala.Option[FooEnumList] = scala.None,
     headerIntegerEnum: scala.Option[IntegerEnum] = scala.None,
     headerIntegerEnumList: scala.Option[IntegerEnumList] = scala.None
-)
+) derives CanEqual
 
 object InputAndOutputWithHeadersIO {
 

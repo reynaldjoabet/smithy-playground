@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ListOpenIDConnectProvidersResponse(
     openIDConnectProviderList: scala.Option[OpenIDConnectProviderListType] = scala.None
-)
+) derives CanEqual
 
 object ListOpenIDConnectProvidersResponse {
 

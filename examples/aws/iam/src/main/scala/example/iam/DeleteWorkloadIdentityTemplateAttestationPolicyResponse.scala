@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-final case class DeleteWorkloadIdentityTemplateAttestationPolicyResponse()
+final case class DeleteWorkloadIdentityTemplateAttestationPolicyResponse() derives CanEqual
 
 object DeleteWorkloadIdentityTemplateAttestationPolicyResponse {
 

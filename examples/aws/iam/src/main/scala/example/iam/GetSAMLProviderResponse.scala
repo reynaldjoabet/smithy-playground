@@ -18,7 +18,7 @@ final case class GetSAMLProviderResponse(
     privateKeyList: scala.Option[privateKeyList] = scala.None,
     identityCenterInstanceArn: scala.Option[java.lang.String] = scala.None,
     identityStoreArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GetSAMLProviderResponse {
 

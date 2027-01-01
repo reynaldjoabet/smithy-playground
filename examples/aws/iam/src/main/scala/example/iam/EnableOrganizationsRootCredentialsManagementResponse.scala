@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class EnableOrganizationsRootCredentialsManagementResponse(
     organizationId: scala.Option[java.lang.String] = scala.None,
     enabledFeatures: scala.Option[FeaturesListType] = scala.None
-)
+) derives CanEqual
 
 object EnableOrganizationsRootCredentialsManagementResponse {
 

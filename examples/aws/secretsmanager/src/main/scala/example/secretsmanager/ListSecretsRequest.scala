@@ -10,7 +10,7 @@ final case class ListSecretsRequest(
     filters: scala.Option[FiltersListType] = scala.None,
     sortOrder: scala.Option[SortOrderType] = scala.None,
     sortBy: scala.Option[SortByType] = scala.None
-)
+) derives CanEqual
 
 object ListSecretsRequest {
 

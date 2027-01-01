@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class PolicyRole(
     roleName: scala.Option[java.lang.String] = scala.None,
     roleId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object PolicyRole {
 

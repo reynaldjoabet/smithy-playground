@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class SourceRoleTemplate(
     templateArn: java.lang.String,
     templateMinorVersion: scala.Int
-)
+) derives CanEqual
 
 object SourceRoleTemplate {
 

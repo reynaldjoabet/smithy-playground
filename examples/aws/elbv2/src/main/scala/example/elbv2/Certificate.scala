@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class Certificate(
     certificateArn: scala.Option[java.lang.String] = scala.None,
     isDefault: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object Certificate {
 

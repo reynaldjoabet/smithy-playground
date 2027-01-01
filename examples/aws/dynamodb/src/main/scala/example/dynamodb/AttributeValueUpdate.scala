@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class AttributeValueUpdate(
     value: scala.Option[AttributeValue] = scala.None,
     action: scala.Option[AttributeAction] = scala.None
-)
+) derives CanEqual
 
 object AttributeValueUpdate {
 

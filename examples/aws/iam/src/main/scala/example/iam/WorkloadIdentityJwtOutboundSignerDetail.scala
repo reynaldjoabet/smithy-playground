@@ -11,7 +11,7 @@ final case class WorkloadIdentityJwtOutboundSignerDetail(
     signingAlgorithm: scala.Option[java.lang.String] = scala.None,
     configuration: scala.Option[WorkloadIdentityJwtSignerConfiguration] = scala.None,
     startSigningTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object WorkloadIdentityJwtOutboundSignerDetail {
 

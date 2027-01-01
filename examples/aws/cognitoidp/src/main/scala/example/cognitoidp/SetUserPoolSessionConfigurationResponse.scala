@@ -7,7 +7,7 @@ final case class SetUserPoolSessionConfigurationResponse(
     userPoolId: scala.Option[java.lang.String] = scala.None,
     userSessionTracking: scala.Option[UserSessionTrackingType] = scala.None,
     tokenSession: scala.Option[UserPoolTokenSessionConfigType] = scala.None
-)
+) derives CanEqual
 
 object SetUserPoolSessionConfigurationResponse {
 

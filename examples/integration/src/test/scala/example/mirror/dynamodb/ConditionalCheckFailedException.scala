@@ -13,7 +13,7 @@ final case class ConditionalCheckFailedException(
       rt.ShapeId("com.amazonaws.dynamodb", "ConditionalCheckFailedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ConditionalCheckFailedException {
 

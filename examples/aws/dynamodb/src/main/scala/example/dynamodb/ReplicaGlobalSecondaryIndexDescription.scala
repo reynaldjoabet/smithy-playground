@@ -11,7 +11,7 @@ final case class ReplicaGlobalSecondaryIndexDescription(
     provisionedThroughputOverride: scala.Option[ProvisionedThroughputOverride] = scala.None,
     onDemandThroughputOverride: scala.Option[OnDemandThroughputOverride] = scala.None,
     warmThroughput: scala.Option[GlobalSecondaryIndexWarmThroughputDescription] = scala.None
-)
+) derives CanEqual
 
 object ReplicaGlobalSecondaryIndexDescription {
 

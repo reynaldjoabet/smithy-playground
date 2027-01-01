@@ -10,7 +10,7 @@ final case class ListSigningCertificatesResponse(
     certificates: certificateListType,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListSigningCertificatesResponse {
 

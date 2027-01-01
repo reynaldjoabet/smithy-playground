@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class TestConfig(
     timeout: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object TestConfig {
 

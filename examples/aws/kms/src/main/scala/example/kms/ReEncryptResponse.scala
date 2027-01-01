@@ -11,7 +11,7 @@ final case class ReEncryptResponse(
     destinationEncryptionAlgorithm: scala.Option[EncryptionAlgorithmSpec] = scala.None,
     sourceKeyMaterialId: scala.Option[java.lang.String] = scala.None,
     destinationKeyMaterialId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ReEncryptResponse {
 

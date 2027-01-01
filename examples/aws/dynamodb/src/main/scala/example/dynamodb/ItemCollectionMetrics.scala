@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ItemCollectionMetrics(
     itemCollectionKey: scala.Option[ItemCollectionKeyAttributeMap] = scala.None,
     sizeEstimateRangeGB: scala.Option[ItemCollectionSizeEstimateRange] = scala.None
-)
+) derives CanEqual
 
 object ItemCollectionMetrics {
 

@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class BatchExecuteStatementOutput(
     responses: scala.Option[PartiQLBatchResponse] = scala.None,
     consumedCapacity: scala.Option[ConsumedCapacityMultiple] = scala.None
-)
+) derives CanEqual
 
 object BatchExecuteStatementOutput {
 

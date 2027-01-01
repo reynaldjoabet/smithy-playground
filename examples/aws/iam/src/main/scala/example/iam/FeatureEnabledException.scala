@@ -13,7 +13,7 @@ final case class FeatureEnabledException(
       rt.ShapeId("com.amazonaws.iam", "FeatureEnabledException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object FeatureEnabledException {
 

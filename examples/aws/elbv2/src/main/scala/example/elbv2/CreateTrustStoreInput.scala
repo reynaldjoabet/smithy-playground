@@ -9,7 +9,7 @@ final case class CreateTrustStoreInput(
     caCertificatesBundleS3Key: scala.Option[java.lang.String] = scala.None,
     caCertificatesBundleS3ObjectVersion: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[TagList] = scala.None
-)
+) derives CanEqual
 
 object CreateTrustStoreInput {
 

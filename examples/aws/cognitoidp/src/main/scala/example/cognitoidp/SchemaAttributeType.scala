@@ -14,7 +14,7 @@ final case class SchemaAttributeType(
     required: scala.Option[scala.Boolean] = scala.None,
     numberAttributeConstraints: scala.Option[NumberAttributeConstraintsType] = scala.None,
     stringAttributeConstraints: scala.Option[StringAttributeConstraintsType] = scala.None
-)
+) derives CanEqual
 
 object SchemaAttributeType {
 

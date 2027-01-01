@@ -9,7 +9,7 @@ final case class GenerateDataKeyResponse(
     keyId: scala.Option[java.lang.String] = scala.None,
     ciphertextForRecipient: scala.Option[rt.Blob] = scala.None,
     keyMaterialId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GenerateDataKeyResponse {
 

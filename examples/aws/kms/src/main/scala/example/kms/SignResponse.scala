@@ -7,7 +7,7 @@ final case class SignResponse(
     keyId: scala.Option[java.lang.String] = scala.None,
     signature: scala.Option[rt.Blob] = scala.None,
     signingAlgorithm: scala.Option[SigningAlgorithmSpec] = scala.None
-)
+) derives CanEqual
 
 object SignResponse {
 

@@ -12,7 +12,7 @@ final case class UnrecognizedPublicKeyEncodingException(
       rt.ShapeId("com.amazonaws.iam", "UnrecognizedPublicKeyEncodingException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UnrecognizedPublicKeyEncodingException {
 

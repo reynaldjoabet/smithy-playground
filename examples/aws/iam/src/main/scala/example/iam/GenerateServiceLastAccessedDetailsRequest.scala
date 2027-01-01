@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GenerateServiceLastAccessedDetailsRequest(
     arn: java.lang.String,
     granularity: scala.Option[AccessAdvisorUsageGranularityType] = scala.None
-)
+) derives CanEqual
 
 object GenerateServiceLastAccessedDetailsRequest {
 

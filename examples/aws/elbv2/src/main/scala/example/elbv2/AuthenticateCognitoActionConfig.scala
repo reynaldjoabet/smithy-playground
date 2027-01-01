@@ -18,7 +18,7 @@ final case class AuthenticateCognitoActionConfig(
     ] = scala.None,
     onUnauthenticatedRequest: scala.Option[AuthenticateCognitoActionConditionalBehaviorEnum] =
       scala.None
-)
+) derives CanEqual
 
 object AuthenticateCognitoActionConfig {
 

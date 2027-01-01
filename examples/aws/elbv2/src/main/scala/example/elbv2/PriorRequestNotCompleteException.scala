@@ -12,7 +12,7 @@ final case class PriorRequestNotCompleteException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "PriorRequestNotCompleteException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PriorRequestNotCompleteException {
 

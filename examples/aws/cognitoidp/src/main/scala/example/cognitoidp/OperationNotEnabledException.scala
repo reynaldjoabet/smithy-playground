@@ -13,7 +13,7 @@ final case class OperationNotEnabledException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "OperationNotEnabledException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object OperationNotEnabledException {
 

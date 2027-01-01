@@ -13,7 +13,7 @@ final case class ProvisionedThroughputDescription(
     numberOfDecreasesToday: scala.Option[scala.Long] = scala.None,
     readCapacityUnits: scala.Option[scala.Long] = scala.None,
     writeCapacityUnits: scala.Option[scala.Long] = scala.None
-)
+) derives CanEqual
 
 object ProvisionedThroughputDescription {
 

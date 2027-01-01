@@ -9,7 +9,7 @@ final case class SetUserMFAPreferenceRequest(
     emailMfaSettings: scala.Option[EmailMfaSettingsType] = scala.None,
     webAuthnMfaSettings: scala.Option[WebAuthnMfaSettingsType] = scala.None,
     accessToken: java.lang.String
-)
+) derives CanEqual
 
 object SetUserMFAPreferenceRequest {
 

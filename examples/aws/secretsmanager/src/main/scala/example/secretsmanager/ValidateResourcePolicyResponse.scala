@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ValidateResourcePolicyResponse(
     policyValidationPassed: scala.Boolean = false,
     validationErrors: scala.Option[ValidationErrorsType] = scala.None
-)
+) derives CanEqual
 
 object ValidateResourcePolicyResponse {
 

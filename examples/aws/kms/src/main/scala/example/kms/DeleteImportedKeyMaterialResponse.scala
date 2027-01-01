@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DeleteImportedKeyMaterialResponse(
     keyId: scala.Option[java.lang.String] = scala.None,
     keyMaterialId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object DeleteImportedKeyMaterialResponse {
 

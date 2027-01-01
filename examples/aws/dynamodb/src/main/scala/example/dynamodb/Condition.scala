@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class Condition(
     attributeValueList: scala.Option[AttributeValueList] = scala.None,
     comparisonOperator: ComparisonOperator
-)
+) derives CanEqual
 
 object Condition {
 

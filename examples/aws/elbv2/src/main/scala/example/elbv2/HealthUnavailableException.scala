@@ -12,7 +12,7 @@ final case class HealthUnavailableException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "HealthUnavailableException"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object HealthUnavailableException {
 

@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class UserPoolAddOnsType(
     advancedSecurityMode: AdvancedSecurityModeType,
     advancedSecurityAdditionalFlows: scala.Option[AdvancedSecurityAdditionalFlowsType] = scala.None
-)
+) derives CanEqual
 
 object UserPoolAddOnsType {
 

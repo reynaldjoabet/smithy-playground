@@ -7,7 +7,7 @@ final case class CreateServiceSpecificCredentialRequest(
     userName: java.lang.String,
     serviceName: java.lang.String,
     credentialAgeDays: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object CreateServiceSpecificCredentialRequest {
 

@@ -14,7 +14,7 @@ final case class ServiceLastAccessed(
     lastAuthenticatedRegion: scala.Option[java.lang.String] = scala.None,
     totalAuthenticatedEntities: scala.Option[scala.Int] = scala.None,
     trackedActionsLastAccessed: scala.Option[TrackedActionsLastAccessed] = scala.None
-)
+) derives CanEqual
 
 object ServiceLastAccessed {
 

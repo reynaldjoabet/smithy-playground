@@ -13,7 +13,7 @@ final case class PolicyGrantingServiceAccess(
     policyArn: scala.Option[java.lang.String] = scala.None,
     entityType: scala.Option[policyOwnerEntityType] = scala.None,
     entityName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object PolicyGrantingServiceAccess {
 

@@ -7,7 +7,7 @@ final case class UpdateWorkloadIdentityProviderOutboundSignerRequest(
     workloadIdentityProviderArn: java.lang.String,
     outboundSigner: WorkloadIdentityOutboundSignerConfiguration,
     signingDelayInHours: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object UpdateWorkloadIdentityProviderOutboundSignerRequest {
 

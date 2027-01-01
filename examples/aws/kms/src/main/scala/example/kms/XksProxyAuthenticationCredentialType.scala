@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class XksProxyAuthenticationCredentialType(
     accessKeyId: java.lang.String,
     rawSecretAccessKey: java.lang.String
-)
+) derives CanEqual
 
 object XksProxyAuthenticationCredentialType {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ProvisionedThroughput(
     readCapacityUnits: scala.Long,
     writeCapacityUnits: scala.Long
-)
+) derives CanEqual
 
 object ProvisionedThroughput {
 

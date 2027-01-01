@@ -11,7 +11,7 @@ final case class ListUserPoolClientsRequest(
     maxResults: scala.Option[scala.Int] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None,
     clientType: scala.Option[ClientTypeType] = scala.None
-)
+) derives CanEqual
 
 object ListUserPoolClientsRequest {
 

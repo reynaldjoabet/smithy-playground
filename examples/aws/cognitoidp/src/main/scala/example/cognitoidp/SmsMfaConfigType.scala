@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class SmsMfaConfigType(
     smsAuthenticationMessage: scala.Option[java.lang.String] = scala.None,
     smsConfiguration: scala.Option[SmsConfigurationType] = scala.None
-)
+) derives CanEqual
 
 object SmsMfaConfigType {
 

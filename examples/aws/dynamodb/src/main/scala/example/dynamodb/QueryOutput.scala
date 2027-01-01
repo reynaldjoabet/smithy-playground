@@ -12,7 +12,7 @@ final case class QueryOutput(
     scannedCount: scala.Int = 0,
     lastEvaluatedKey: scala.Option[Key] = scala.None,
     consumedCapacity: scala.Option[ConsumedCapacity] = scala.None
-)
+) derives CanEqual
 
 object QueryOutput {
 

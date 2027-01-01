@@ -10,7 +10,7 @@ final case class XmlEnumsOutput(
     fooEnumList: scala.Option[FooEnumList] = scala.None,
     fooEnumSet: scala.Option[FooEnumSet] = scala.None,
     fooEnumMap: scala.Option[FooEnumMap] = scala.None
-)
+) derives CanEqual
 
 object XmlEnumsOutput {
 

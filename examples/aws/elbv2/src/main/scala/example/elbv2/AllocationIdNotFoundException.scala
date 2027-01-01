@@ -12,7 +12,7 @@ final case class AllocationIdNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "AllocationIdNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object AllocationIdNotFoundException {
 

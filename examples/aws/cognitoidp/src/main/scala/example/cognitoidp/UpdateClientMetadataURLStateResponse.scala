@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-final case class UpdateClientMetadataURLStateResponse()
+final case class UpdateClientMetadataURLStateResponse() derives CanEqual
 
 object UpdateClientMetadataURLStateResponse {
 

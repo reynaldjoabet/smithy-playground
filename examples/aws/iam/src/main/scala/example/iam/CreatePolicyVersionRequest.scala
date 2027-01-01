@@ -7,7 +7,7 @@ final case class CreatePolicyVersionRequest(
     policyArn: java.lang.String,
     policyDocument: java.lang.String,
     setAsDefault: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object CreatePolicyVersionRequest {
 

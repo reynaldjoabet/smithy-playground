@@ -8,7 +8,7 @@ final case class UpdateClientMetadataURLStateRequest(
     cimdPolicyId: java.lang.String,
     url: java.lang.String,
     action: CIMDCacheActionType
-)
+) derives CanEqual
 
 object UpdateClientMetadataURLStateRequest {
 

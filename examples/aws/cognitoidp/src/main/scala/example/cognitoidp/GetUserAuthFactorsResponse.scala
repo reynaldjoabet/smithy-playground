@@ -8,7 +8,7 @@ final case class GetUserAuthFactorsResponse(
     preferredMfaSetting: scala.Option[java.lang.String] = scala.None,
     userMFASettingList: scala.Option[UserMFASettingListType] = scala.None,
     configuredUserAuthFactors: scala.Option[ConfiguredUserAuthFactorsListType] = scala.None
-)
+) derives CanEqual
 
 object GetUserAuthFactorsResponse {
 

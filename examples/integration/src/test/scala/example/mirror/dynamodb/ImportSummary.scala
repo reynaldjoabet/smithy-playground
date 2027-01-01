@@ -15,7 +15,7 @@ final case class ImportSummary(
     inputFormat: scala.Option[InputFormat] = scala.None,
     startTime: scala.Option[java.time.Instant] = scala.None,
     endTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object ImportSummary {
 

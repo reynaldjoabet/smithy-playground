@@ -10,7 +10,7 @@ final case class AdminSetUserSettingsRequest(
     userPoolId: java.lang.String,
     username: java.lang.String,
     mfaOptions: MFAOptionListType
-)
+) derives CanEqual
 
 object AdminSetUserSettingsRequest {
 

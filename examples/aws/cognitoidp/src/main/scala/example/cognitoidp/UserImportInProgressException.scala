@@ -13,7 +13,7 @@ final case class UserImportInProgressException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UserImportInProgressException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UserImportInProgressException {
 

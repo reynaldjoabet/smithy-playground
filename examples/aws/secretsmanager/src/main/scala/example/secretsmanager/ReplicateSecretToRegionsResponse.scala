@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ReplicateSecretToRegionsResponse(
     arn: scala.Option[java.lang.String] = scala.None,
     replicationStatus: scala.Option[ReplicationStatusListType] = scala.None
-)
+) derives CanEqual
 
 object ReplicateSecretToRegionsResponse {
 

@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetPublicKeyRequest(
     keyId: java.lang.String,
     grantTokens: scala.Option[GrantTokenList] = scala.None
-)
+) derives CanEqual
 
 object GetPublicKeyRequest {
 

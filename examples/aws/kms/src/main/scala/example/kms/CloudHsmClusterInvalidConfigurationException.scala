@@ -13,7 +13,7 @@ final case class CloudHsmClusterInvalidConfigurationException(
       rt.ShapeId("com.amazonaws.kms", "CloudHsmClusterInvalidConfigurationException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CloudHsmClusterInvalidConfigurationException {
 

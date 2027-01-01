@@ -15,7 +15,7 @@ final case class ManagedLoginBrandingType(
     assets: scala.Option[AssetListType] = scala.None,
     creationDate: scala.Option[java.time.Instant] = scala.None,
     lastModifiedDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object ManagedLoginBrandingType {
 

@@ -12,7 +12,7 @@ final case class PolicyEvaluationException(
       rt.ShapeId("com.amazonaws.iam", "PolicyEvaluationException"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object PolicyEvaluationException {
 

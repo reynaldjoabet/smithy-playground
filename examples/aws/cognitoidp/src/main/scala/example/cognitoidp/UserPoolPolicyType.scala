@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class UserPoolPolicyType(
     passwordPolicy: scala.Option[PasswordPolicyType] = scala.None,
     signInPolicy: scala.Option[SignInPolicyType] = scala.None
-)
+) derives CanEqual
 
 object UserPoolPolicyType {
 

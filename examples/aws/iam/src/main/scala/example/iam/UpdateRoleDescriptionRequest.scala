@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UpdateRoleDescriptionRequest(
     roleName: java.lang.String,
     description: java.lang.String
-)
+) derives CanEqual
 
 object UpdateRoleDescriptionRequest {
 

@@ -8,7 +8,7 @@ final case class GetKeyLastUsageResponse(
     keyLastUsage: scala.Option[KeyLastUsageData] = scala.None,
     trackingStartDate: scala.Option[java.time.Instant] = scala.None,
     keyCreationDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object GetKeyLastUsageResponse {
 

@@ -13,7 +13,7 @@ final case class InvalidMarkerException(
       rt.ShapeId("com.amazonaws.kms", "InvalidMarkerException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidMarkerException {
 

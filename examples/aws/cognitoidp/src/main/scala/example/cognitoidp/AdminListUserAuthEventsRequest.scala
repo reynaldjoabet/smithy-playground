@@ -8,7 +8,7 @@ final case class AdminListUserAuthEventsRequest(
     username: java.lang.String,
     maxResults: scala.Option[scala.Int] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object AdminListUserAuthEventsRequest {
 

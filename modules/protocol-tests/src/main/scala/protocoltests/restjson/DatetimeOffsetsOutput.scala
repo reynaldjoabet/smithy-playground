@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DatetimeOffsetsOutput(
     datetime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object DatetimeOffsetsOutput {
 

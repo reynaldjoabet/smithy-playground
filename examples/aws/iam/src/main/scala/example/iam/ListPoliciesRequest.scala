@@ -10,7 +10,7 @@ final case class ListPoliciesRequest(
     policyUsageFilter: scala.Option[PolicyUsageType] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     maxItems: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object ListPoliciesRequest {
 

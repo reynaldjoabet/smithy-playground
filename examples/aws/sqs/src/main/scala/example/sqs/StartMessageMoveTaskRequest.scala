@@ -7,7 +7,7 @@ final case class StartMessageMoveTaskRequest(
     sourceArn: java.lang.String,
     destinationArn: scala.Option[java.lang.String] = scala.None,
     maxNumberOfMessagesPerSecond: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object StartMessageMoveTaskRequest {
 

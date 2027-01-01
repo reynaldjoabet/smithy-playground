@@ -8,7 +8,7 @@ final case class DescribeCapacityReservationOutput(
     decreaseRequestsRemaining: scala.Option[scala.Int] = scala.None,
     minimumLoadBalancerCapacity: scala.Option[MinimumLoadBalancerCapacity] = scala.None,
     capacityReservationState: scala.Option[ZonalCapacityReservationStates] = scala.None
-)
+) derives CanEqual
 
 object DescribeCapacityReservationOutput {
 

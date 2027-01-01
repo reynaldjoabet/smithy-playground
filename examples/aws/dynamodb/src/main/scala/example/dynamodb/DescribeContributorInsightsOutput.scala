@@ -11,7 +11,7 @@ final case class DescribeContributorInsightsOutput(
     lastUpdateDateTime: scala.Option[java.time.Instant] = scala.None,
     failureException: scala.Option[FailureException] = scala.None,
     contributorInsightsMode: scala.Option[ContributorInsightsMode] = scala.None
-)
+) derives CanEqual
 
 object DescribeContributorInsightsOutput {
 

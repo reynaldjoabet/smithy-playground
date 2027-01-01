@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ItemResponse(
     item: scala.Option[AttributeMap] = scala.None
-)
+) derives CanEqual
 
 object ItemResponse {
 

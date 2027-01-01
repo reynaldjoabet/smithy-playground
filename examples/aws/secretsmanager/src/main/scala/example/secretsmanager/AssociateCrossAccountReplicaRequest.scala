@@ -8,7 +8,7 @@ final case class AssociateCrossAccountReplicaRequest(
     crossAccountReplicaARN: java.lang.String,
     replicaRestriction: scala.Option[ReplicaRestrictionType] = scala.None,
     replicationRoleARN: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object AssociateCrossAccountReplicaRequest {
 

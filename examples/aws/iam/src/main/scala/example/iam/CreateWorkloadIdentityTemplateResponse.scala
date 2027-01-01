@@ -18,7 +18,7 @@ final case class CreateWorkloadIdentityTemplateResponse(
     attestationPolicy: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None,
     createDate: java.time.Instant
-)
+) derives CanEqual
 
 object CreateWorkloadIdentityTemplateResponse {
 

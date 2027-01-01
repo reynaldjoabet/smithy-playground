@@ -14,7 +14,7 @@ final case class GroupType(
     precedence: scala.Option[scala.Int] = scala.None,
     lastModifiedDate: scala.Option[java.time.Instant] = scala.None,
     creationDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object GroupType {
 

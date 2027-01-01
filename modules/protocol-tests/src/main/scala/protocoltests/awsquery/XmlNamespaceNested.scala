@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class XmlNamespaceNested(
     foo: scala.Option[java.lang.String] = scala.None,
     values: scala.Option[XmlNamespacedList] = scala.None
-)
+) derives CanEqual
 
 object XmlNamespaceNested {
 

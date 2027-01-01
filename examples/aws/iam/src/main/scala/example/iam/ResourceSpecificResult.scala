@@ -13,7 +13,7 @@ final case class ResourceSpecificResult(
     missingContextValues: scala.Option[ContextKeyNamesResultListType] = scala.None,
     evalDecisionDetails: scala.Option[EvalDecisionDetailsType] = scala.None,
     permissionsBoundaryDecisionDetail: scala.Option[PermissionsBoundaryDecisionDetail] = scala.None
-)
+) derives CanEqual
 
 object ResourceSpecificResult {
 

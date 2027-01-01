@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class OnDemandThroughput(
     maxReadRequestUnits: scala.Option[scala.Long] = scala.None,
     maxWriteRequestUnits: scala.Option[scala.Long] = scala.None
-)
+) derives CanEqual
 
 object OnDemandThroughput {
 

@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class TagPolicyRequest(
     policyArn: java.lang.String,
     tags: tagListType
-)
+) derives CanEqual
 
 object TagPolicyRequest {
 

@@ -8,7 +8,7 @@ final case class ExecuteStatementOutput(
     nextToken: scala.Option[java.lang.String] = scala.None,
     consumedCapacity: scala.Option[ConsumedCapacity] = scala.None,
     lastEvaluatedKey: scala.Option[Key] = scala.None
-)
+) derives CanEqual
 
 object ExecuteStatementOutput {
 

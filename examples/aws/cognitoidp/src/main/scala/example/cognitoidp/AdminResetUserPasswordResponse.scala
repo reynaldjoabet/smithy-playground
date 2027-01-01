@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * Represents the response from the server to reset a user password as an administrator.
   */
-final case class AdminResetUserPasswordResponse()
+final case class AdminResetUserPasswordResponse() derives CanEqual
 
 object AdminResetUserPasswordResponse {
 

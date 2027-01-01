@@ -12,7 +12,7 @@ final case class ContinuousBackupsUnavailableException(
       rt.ShapeId("com.amazonaws.dynamodb", "ContinuousBackupsUnavailableException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ContinuousBackupsUnavailableException {
 

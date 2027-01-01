@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class DeletionTaskFailureReasonType(
     reason: scala.Option[java.lang.String] = scala.None,
     roleUsageList: scala.Option[RoleUsageListType] = scala.None
-)
+) derives CanEqual
 
 object DeletionTaskFailureReasonType {
 

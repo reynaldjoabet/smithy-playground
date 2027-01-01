@@ -12,7 +12,7 @@ final case class UnsupportedUserStateException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UnsupportedUserStateException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UnsupportedUserStateException {
 

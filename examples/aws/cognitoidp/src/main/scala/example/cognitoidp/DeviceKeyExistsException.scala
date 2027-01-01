@@ -13,7 +13,7 @@ final case class DeviceKeyExistsException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "DeviceKeyExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DeviceKeyExistsException {
 

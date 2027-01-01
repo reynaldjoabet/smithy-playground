@@ -14,7 +14,7 @@ final case class ReEncryptRequest(
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None,
     dryRunModifiers: scala.Option[DryRunModifierList] = scala.None
-)
+) derives CanEqual
 
 object ReEncryptRequest {
 

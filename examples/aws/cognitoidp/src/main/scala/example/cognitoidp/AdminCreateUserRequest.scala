@@ -16,7 +16,7 @@ final case class AdminCreateUserRequest(
     messageAction: scala.Option[MessageActionType] = scala.None,
     desiredDeliveryMediums: scala.Option[DeliveryMediumListType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
-)
+) derives CanEqual
 
 object AdminCreateUserRequest {
 

@@ -13,7 +13,7 @@ final case class ReplicaAutoScalingUpdate(
     ] = scala.None,
     replicaProvisionedReadCapacityAutoScalingUpdate: scala.Option[AutoScalingSettingsUpdate] =
       scala.None
-)
+) derives CanEqual
 
 object ReplicaAutoScalingUpdate {
 

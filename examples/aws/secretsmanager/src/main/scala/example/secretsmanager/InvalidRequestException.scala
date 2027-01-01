@@ -12,7 +12,7 @@ final case class InvalidRequestException(
       rt.ShapeId("com.amazonaws.secretsmanager", "InvalidRequestException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidRequestException {
 

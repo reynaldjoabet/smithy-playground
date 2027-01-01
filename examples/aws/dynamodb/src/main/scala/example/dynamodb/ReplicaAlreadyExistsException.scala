@@ -12,7 +12,7 @@ final case class ReplicaAlreadyExistsException(
       rt.ShapeId("com.amazonaws.dynamodb", "ReplicaAlreadyExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ReplicaAlreadyExistsException {
 

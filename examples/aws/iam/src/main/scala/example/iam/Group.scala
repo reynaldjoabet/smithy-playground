@@ -12,7 +12,7 @@ final case class Group(
     groupId: java.lang.String,
     arn: java.lang.String,
     createDate: java.time.Instant
-)
+) derives CanEqual
 
 object Group {
 

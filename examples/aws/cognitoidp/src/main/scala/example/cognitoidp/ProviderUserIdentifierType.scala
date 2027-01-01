@@ -11,7 +11,7 @@ final case class ProviderUserIdentifierType(
     providerName: scala.Option[java.lang.String] = scala.None,
     providerAttributeName: scala.Option[java.lang.String] = scala.None,
     providerAttributeValue: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ProviderUserIdentifierType {
 

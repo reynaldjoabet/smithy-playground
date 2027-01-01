@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DeleteMessageRequest(
     queueUrl: java.lang.String,
     receiptHandle: java.lang.String
-)
+) derives CanEqual
 
 object DeleteMessageRequest {
 

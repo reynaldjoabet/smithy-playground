@@ -13,7 +13,7 @@ final case class PurgeQueueInProgress(
       rt.ShapeId("com.amazonaws.sqs", "PurgeQueueInProgress"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PurgeQueueInProgress {
 

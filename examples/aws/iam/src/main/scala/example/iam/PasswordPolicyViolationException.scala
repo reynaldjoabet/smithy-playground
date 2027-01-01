@@ -13,7 +13,7 @@ final case class PasswordPolicyViolationException(
       rt.ShapeId("com.amazonaws.iam", "PasswordPolicyViolationException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PasswordPolicyViolationException {
 

@@ -10,7 +10,7 @@ final case class GlobalSecondaryIndexWarmThroughputDescription(
     readUnitsPerSecond: scala.Option[scala.Long] = scala.None,
     writeUnitsPerSecond: scala.Option[scala.Long] = scala.None,
     status: scala.Option[IndexStatus] = scala.None
-)
+) derives CanEqual
 
 object GlobalSecondaryIndexWarmThroughputDescription {
 

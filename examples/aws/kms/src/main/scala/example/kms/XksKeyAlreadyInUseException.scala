@@ -13,7 +13,7 @@ final case class XksKeyAlreadyInUseException(
       rt.ShapeId("com.amazonaws.kms", "XksKeyAlreadyInUseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object XksKeyAlreadyInUseException {
 

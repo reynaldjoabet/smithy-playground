@@ -12,7 +12,7 @@ final case class RuleNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "RuleNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object RuleNotFoundException {
 

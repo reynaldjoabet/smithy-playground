@@ -8,7 +8,7 @@ final case class SetUICustomizationRequest(
     clientId: scala.Option[java.lang.String] = scala.None,
     css: scala.Option[java.lang.String] = scala.None,
     imageFile: scala.Option[rt.Blob] = scala.None
-)
+) derives CanEqual
 
 object SetUICustomizationRequest {
 

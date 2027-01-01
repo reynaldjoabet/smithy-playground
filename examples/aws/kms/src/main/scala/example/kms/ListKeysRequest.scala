@@ -7,7 +7,7 @@ final case class ListKeysRequest(
     limit: scala.Option[scala.Int] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     resourceOwners: scala.Option[ResourceOwnersList] = scala.None
-)
+) derives CanEqual
 
 object ListKeysRequest {
 

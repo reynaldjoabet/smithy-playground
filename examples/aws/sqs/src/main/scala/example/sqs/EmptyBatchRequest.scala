@@ -12,7 +12,7 @@ final case class EmptyBatchRequest(
       rt.ShapeId("com.amazonaws.sqs", "EmptyBatchRequest"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object EmptyBatchRequest {
 

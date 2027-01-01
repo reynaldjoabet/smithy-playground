@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class MalformedRequestBodyInput(
     int: scala.Option[scala.Int] = scala.None,
     float: scala.Option[scala.Float] = scala.None
-)
+) derives CanEqual
 
 object MalformedRequestBodyInput {
 

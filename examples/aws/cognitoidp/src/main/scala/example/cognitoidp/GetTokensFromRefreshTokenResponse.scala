@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class GetTokensFromRefreshTokenResponse(
     authenticationResult: scala.Option[AuthenticationResultType] = scala.None
-)
+) derives CanEqual
 
 object GetTokensFromRefreshTokenResponse {
 

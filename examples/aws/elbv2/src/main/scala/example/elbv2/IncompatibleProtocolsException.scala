@@ -12,7 +12,7 @@ final case class IncompatibleProtocolsException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "IncompatibleProtocolsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object IncompatibleProtocolsException {
 

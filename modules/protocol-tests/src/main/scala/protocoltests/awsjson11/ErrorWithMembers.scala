@@ -15,7 +15,7 @@ final case class ErrorWithMembers(
       rt.ShapeId("aws.protocoltests.json", "ErrorWithMembers"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ErrorWithMembers {
 

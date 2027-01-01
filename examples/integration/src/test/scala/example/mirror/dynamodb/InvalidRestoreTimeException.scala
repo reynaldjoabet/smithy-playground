@@ -12,7 +12,7 @@ final case class InvalidRestoreTimeException(
       rt.ShapeId("com.amazonaws.dynamodb", "InvalidRestoreTimeException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidRestoreTimeException {
 

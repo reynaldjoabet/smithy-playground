@@ -10,7 +10,7 @@ final case class ListInstanceProfilesResponse(
     instanceProfiles: instanceProfileListType,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListInstanceProfilesResponse {
 

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class CreateVirtualMFADeviceResponse(
     virtualMFADevice: VirtualMFADevice
-)
+) derives CanEqual
 
 object CreateVirtualMFADeviceResponse {
 

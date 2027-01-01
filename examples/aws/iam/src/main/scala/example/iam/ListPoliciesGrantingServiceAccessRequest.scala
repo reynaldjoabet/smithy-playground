@@ -7,7 +7,7 @@ final case class ListPoliciesGrantingServiceAccessRequest(
     marker: scala.Option[java.lang.String] = scala.None,
     arn: java.lang.String,
     serviceNamespaces: serviceNamespaceListType
-)
+) derives CanEqual
 
 object ListPoliciesGrantingServiceAccessRequest {
 

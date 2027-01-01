@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class DescribeUserImportJobResponse(
     userImportJob: scala.Option[UserImportJobType] = scala.None
-)
+) derives CanEqual
 
 object DescribeUserImportJobResponse {
 

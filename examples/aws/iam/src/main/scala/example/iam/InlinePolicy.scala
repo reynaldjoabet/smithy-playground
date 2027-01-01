@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class InlinePolicy(
     policyName: java.lang.String,
     policyDocument: java.lang.String
-)
+) derives CanEqual
 
 object InlinePolicy {
 

@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-final case class DeleteRuleOutput()
+final case class DeleteRuleOutput() derives CanEqual
 
 object DeleteRuleOutput {
 

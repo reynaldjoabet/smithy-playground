@@ -10,7 +10,7 @@ final case class CreateWorkloadIdentityProviderRequest(
     workloadIdentityDomain: scala.Option[java.lang.String] = scala.None,
     resourceScope: scala.Option[workloadIdentityProviderScopeType] = scala.None,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object CreateWorkloadIdentityProviderRequest {
 

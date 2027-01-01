@@ -7,7 +7,7 @@ final case class ListUsersRequest(
     pathPrefix: scala.Option[java.lang.String] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     maxItems: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object ListUsersRequest {
 

@@ -12,7 +12,7 @@ final case class CodeDeliveryFailureException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "CodeDeliveryFailureException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CodeDeliveryFailureException {
 

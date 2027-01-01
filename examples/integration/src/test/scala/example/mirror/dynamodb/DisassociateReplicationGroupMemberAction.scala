@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class DisassociateReplicationGroupMemberAction(
     regionName: java.lang.String,
     disassociationMode: DisassociationMode
-)
+) derives CanEqual
 
 object DisassociateReplicationGroupMemberAction {
 

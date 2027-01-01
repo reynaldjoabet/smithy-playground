@@ -13,7 +13,7 @@ final case class ForbiddenException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ForbiddenException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ForbiddenException {
 

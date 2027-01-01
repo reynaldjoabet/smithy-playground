@@ -9,7 +9,7 @@ final case class SetSecurityGroupsInput(
     enforceSecurityGroupInboundRulesOnPrivateLinkTraffic: scala.Option[
       EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum
     ] = scala.None
-)
+) derives CanEqual
 
 object SetSecurityGroupsInput {
 

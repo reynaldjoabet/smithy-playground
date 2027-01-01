@@ -12,7 +12,7 @@ final case class EntityInfo(
     `type`: policyOwnerEntityType,
     id: java.lang.String,
     path: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object EntityInfo {
 

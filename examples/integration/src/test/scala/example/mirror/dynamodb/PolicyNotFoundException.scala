@@ -12,7 +12,7 @@ final case class PolicyNotFoundException(
       rt.ShapeId("com.amazonaws.dynamodb", "PolicyNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PolicyNotFoundException {
 

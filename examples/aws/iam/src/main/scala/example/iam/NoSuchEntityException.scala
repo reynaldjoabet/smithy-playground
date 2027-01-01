@@ -12,7 +12,7 @@ final case class NoSuchEntityException(
       rt.ShapeId("com.amazonaws.iam", "NoSuchEntityException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object NoSuchEntityException {
 

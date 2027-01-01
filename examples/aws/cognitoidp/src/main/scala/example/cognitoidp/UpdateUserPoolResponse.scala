@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * Represents the response from the server when you make a request to update the user pool.
   */
-final case class UpdateUserPoolResponse()
+final case class UpdateUserPoolResponse() derives CanEqual
 
 object UpdateUserPoolResponse {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class DeleteUserPoolClientRequest(
     userPoolId: java.lang.String,
     clientId: java.lang.String
-)
+) derives CanEqual
 
 object DeleteUserPoolClientRequest {
 

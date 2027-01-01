@@ -12,7 +12,7 @@ final case class TransactionInProgressException(
       rt.ShapeId("com.amazonaws.dynamodb", "TransactionInProgressException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TransactionInProgressException {
 

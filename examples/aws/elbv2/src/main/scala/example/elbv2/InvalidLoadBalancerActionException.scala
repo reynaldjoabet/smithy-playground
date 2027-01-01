@@ -12,7 +12,7 @@ final case class InvalidLoadBalancerActionException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidLoadBalancerActionException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidLoadBalancerActionException {
 

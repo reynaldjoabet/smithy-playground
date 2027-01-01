@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class Position(
     line: scala.Int = 0,
     column: scala.Int = 0
-)
+) derives CanEqual
 
 object Position {
 

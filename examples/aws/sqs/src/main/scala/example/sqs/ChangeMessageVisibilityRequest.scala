@@ -7,7 +7,7 @@ final case class ChangeMessageVisibilityRequest(
     queueUrl: java.lang.String,
     receiptHandle: java.lang.String,
     visibilityTimeout: scala.Int
-)
+) derives CanEqual
 
 object ChangeMessageVisibilityRequest {
 

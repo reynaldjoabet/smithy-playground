@@ -12,7 +12,7 @@ final case class SecretVersionsListEntry(
     lastAccessedDate: scala.Option[java.time.Instant] = scala.None,
     createdDate: scala.Option[java.time.Instant] = scala.None,
     kmsKeyIds: scala.Option[KmsKeyIdListType] = scala.None
-)
+) derives CanEqual
 
 object SecretVersionsListEntry {
 

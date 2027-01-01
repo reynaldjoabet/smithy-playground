@@ -7,7 +7,7 @@ final case class BatchGetSecretValueResponse(
     secretValues: scala.Option[SecretValuesType] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None,
     errors: scala.Option[APIErrorListType] = scala.None
-)
+) derives CanEqual
 
 object BatchGetSecretValueResponse {
 

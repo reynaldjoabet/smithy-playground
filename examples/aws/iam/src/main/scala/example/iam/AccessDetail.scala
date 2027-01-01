@@ -14,7 +14,7 @@ final case class AccessDetail(
     entityPath: scala.Option[java.lang.String] = scala.None,
     lastAuthenticatedTime: scala.Option[java.time.Instant] = scala.None,
     totalAuthenticatedEntities: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object AccessDetail {
 

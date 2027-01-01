@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class SearchResultItem(
     item: scala.Option[AttributeMap] = scala.None,
     score: scala.Double = 0.0
-)
+) derives CanEqual
 
 object SearchResultItem {
 

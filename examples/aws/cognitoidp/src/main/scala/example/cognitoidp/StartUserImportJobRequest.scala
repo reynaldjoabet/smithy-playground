@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class StartUserImportJobRequest(
     userPoolId: java.lang.String,
     jobId: java.lang.String
-)
+) derives CanEqual
 
 object StartUserImportJobRequest {
 

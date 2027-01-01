@@ -16,7 +16,7 @@ final case class TooManyUniqueTargetGroupsPerLoadBalancerException(
       ),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyUniqueTargetGroupsPerLoadBalancerException {
 

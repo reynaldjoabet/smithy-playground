@@ -15,7 +15,7 @@ final case class AdminRespondToAuthChallengeRequest(
     analyticsMetadata: scala.Option[AnalyticsMetadataType] = scala.None,
     contextData: scala.Option[ContextDataType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
-)
+) derives CanEqual
 
 object AdminRespondToAuthChallengeRequest {
 

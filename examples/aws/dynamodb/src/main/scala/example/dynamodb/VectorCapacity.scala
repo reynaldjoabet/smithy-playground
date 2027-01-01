@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class VectorCapacity(
     vectorSearchRequestBytes: scala.Option[scala.Double] = scala.None,
     vectorWriteRequestBytes: scala.Option[scala.Double] = scala.None
-)
+) derives CanEqual
 
 object VectorCapacity {
 

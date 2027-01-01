@@ -12,7 +12,7 @@ final case class UserNotFoundException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UserNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UserNotFoundException {
 

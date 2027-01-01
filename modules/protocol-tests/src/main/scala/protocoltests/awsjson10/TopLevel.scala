@@ -7,7 +7,7 @@ final case class TopLevel(
     dialog: Dialog,
     dialogList: DialogList = scala.Nil,
     dialogMap: DialogMap = scala.collection.immutable.Map.empty
-)
+) derives CanEqual
 
 object TopLevel {
 

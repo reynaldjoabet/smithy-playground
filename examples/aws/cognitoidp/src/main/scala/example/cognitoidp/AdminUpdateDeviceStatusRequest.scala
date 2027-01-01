@@ -11,7 +11,7 @@ final case class AdminUpdateDeviceStatusRequest(
     username: java.lang.String,
     deviceKey: java.lang.String,
     deviceRememberedStatus: scala.Option[DeviceRememberedStatusType] = scala.None
-)
+) derives CanEqual
 
 object AdminUpdateDeviceStatusRequest {
 

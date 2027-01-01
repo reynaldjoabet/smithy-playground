@@ -12,7 +12,7 @@ final case class ReplicaNotFoundException(
       rt.ShapeId("com.amazonaws.dynamodb", "ReplicaNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ReplicaNotFoundException {
 

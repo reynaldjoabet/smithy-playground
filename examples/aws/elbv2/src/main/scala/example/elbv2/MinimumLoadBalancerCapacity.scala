@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class MinimumLoadBalancerCapacity(
     capacityUnits: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object MinimumLoadBalancerCapacity {
 

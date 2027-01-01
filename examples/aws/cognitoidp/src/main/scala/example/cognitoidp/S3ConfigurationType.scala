@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
   */
 final case class S3ConfigurationType(
     bucketArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object S3ConfigurationType {
 

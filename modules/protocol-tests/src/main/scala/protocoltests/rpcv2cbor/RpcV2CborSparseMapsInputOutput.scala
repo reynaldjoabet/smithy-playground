@@ -9,7 +9,7 @@ final case class RpcV2CborSparseMapsInputOutput(
     sparseBooleanMap: scala.Option[SparseBooleanMap] = scala.None,
     sparseStringMap: scala.Option[SparseStringMap] = scala.None,
     sparseSetMap: scala.Option[SparseSetMap] = scala.None
-)
+) derives CanEqual
 
 object RpcV2CborSparseMapsInputOutput {
 

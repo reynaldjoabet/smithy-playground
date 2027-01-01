@@ -13,7 +13,7 @@ final case class Rule(
     actions: scala.Option[Actions] = scala.None,
     isDefault: scala.Option[scala.Boolean] = scala.None,
     transforms: scala.Option[RuleTransformList] = scala.None
-)
+) derives CanEqual
 
 object Rule {
 

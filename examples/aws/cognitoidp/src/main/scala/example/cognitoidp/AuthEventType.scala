@@ -16,7 +16,7 @@ final case class AuthEventType(
     challengeResponses: scala.Option[ChallengeResponseListType] = scala.None,
     eventContextData: scala.Option[EventContextDataType] = scala.None,
     eventFeedback: scala.Option[EventFeedbackType] = scala.None
-)
+) derives CanEqual
 
 object AuthEventType {
 

@@ -13,7 +13,7 @@ final case class EnableSoftwareTokenMFAException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "EnableSoftwareTokenMFAException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object EnableSoftwareTokenMFAException {
 

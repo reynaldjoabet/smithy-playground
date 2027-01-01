@@ -11,7 +11,7 @@ final case class DescribeTrustStoreRevocation(
     revocationId: scala.Option[scala.Long] = scala.None,
     revocationType: scala.Option[RevocationType] = scala.None,
     numberOfRevokedEntries: scala.Option[scala.Long] = scala.None
-)
+) derives CanEqual
 
 object DescribeTrustStoreRevocation {
 

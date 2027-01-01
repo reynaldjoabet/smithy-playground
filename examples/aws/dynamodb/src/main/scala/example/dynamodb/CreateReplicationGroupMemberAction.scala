@@ -13,7 +13,7 @@ final case class CreateReplicationGroupMemberAction(
     onDemandThroughputOverride: scala.Option[OnDemandThroughputOverride] = scala.None,
     globalSecondaryIndexes: scala.Option[ReplicaGlobalSecondaryIndexList] = scala.None,
     tableClassOverride: scala.Option[TableClass] = scala.None
-)
+) derives CanEqual
 
 object CreateReplicationGroupMemberAction {
 

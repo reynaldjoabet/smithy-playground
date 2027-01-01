@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class SetIpAddressTypeInput(
     loadBalancerArn: scala.Option[java.lang.String] = scala.None,
     ipAddressType: scala.Option[IpAddressType] = scala.None
-)
+) derives CanEqual
 
 object SetIpAddressTypeInput {
 

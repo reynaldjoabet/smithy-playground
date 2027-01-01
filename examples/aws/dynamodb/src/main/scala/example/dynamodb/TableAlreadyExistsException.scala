@@ -12,7 +12,7 @@ final case class TableAlreadyExistsException(
       rt.ShapeId("com.amazonaws.dynamodb", "TableAlreadyExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TableAlreadyExistsException {
 

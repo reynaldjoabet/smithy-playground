@@ -10,7 +10,7 @@ final case class ListGrantsRequest(
     grantId: scala.Option[java.lang.String] = scala.None,
     granteePrincipal: scala.Option[java.lang.String] = scala.None,
     granteeServicePrincipal: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListGrantsRequest {
 

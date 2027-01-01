@@ -23,7 +23,7 @@ final case class AuthenticateOidcActionConfig(
     onUnauthenticatedRequest: scala.Option[AuthenticateOidcActionConditionalBehaviorEnum] =
       scala.None,
     useExistingClientSecret: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object AuthenticateOidcActionConfig {
 

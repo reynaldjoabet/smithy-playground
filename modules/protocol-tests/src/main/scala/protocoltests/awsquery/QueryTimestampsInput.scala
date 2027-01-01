@@ -7,7 +7,7 @@ final case class QueryTimestampsInput(
     normalFormat: scala.Option[java.time.Instant] = scala.None,
     epochMember: scala.Option[java.time.Instant] = scala.None,
     epochTarget: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object QueryTimestampsInput {
 

@@ -12,7 +12,7 @@ final case class ExecuteStatementInput(
     limit: scala.Option[scala.Int] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =
       scala.None
-)
+) derives CanEqual
 
 object ExecuteStatementInput {
 

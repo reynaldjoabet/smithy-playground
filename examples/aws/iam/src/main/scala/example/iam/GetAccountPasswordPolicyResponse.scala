@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class GetAccountPasswordPolicyResponse(
     passwordPolicy: PasswordPolicy
-)
+) derives CanEqual
 
 object GetAccountPasswordPolicyResponse {
 

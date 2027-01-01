@@ -15,7 +15,7 @@ final case class ConsumedCapacity(
     localSecondaryIndexes: scala.Option[SecondaryIndexesCapacityMap] = scala.None,
     globalSecondaryIndexes: scala.Option[SecondaryIndexesCapacityMap] = scala.None,
     vectorIndexes: scala.Option[VectorIndexesCapacityMap] = scala.None
-)
+) derives CanEqual
 
 object ConsumedCapacity {
 

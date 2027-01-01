@@ -10,7 +10,7 @@ final case class UpdateUserAttributesRequest(
     userAttributes: AttributeListType,
     accessToken: java.lang.String,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
-)
+) derives CanEqual
 
 object UpdateUserAttributesRequest {
 

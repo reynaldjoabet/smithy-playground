@@ -14,7 +14,7 @@ final case class BackupDetails(
     backupType: BackupType,
     backupCreationDateTime: java.time.Instant,
     backupExpiryDateTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object BackupDetails {
 

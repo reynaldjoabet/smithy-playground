@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UploadSigningCertificateRequest(
     userName: scala.Option[java.lang.String] = scala.None,
     certificateBody: java.lang.String
-)
+) derives CanEqual
 
 object UploadSigningCertificateRequest {
 

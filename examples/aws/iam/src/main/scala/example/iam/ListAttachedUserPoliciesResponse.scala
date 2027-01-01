@@ -10,7 +10,7 @@ final case class ListAttachedUserPoliciesResponse(
     attachedPolicies: scala.Option[attachedPoliciesListType] = scala.None,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListAttachedUserPoliciesResponse {
 

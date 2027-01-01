@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CreateGlobalTableOutput(
     globalTableDescription: scala.Option[GlobalTableDescription] = scala.None
-)
+) derives CanEqual
 
 object CreateGlobalTableOutput {
 

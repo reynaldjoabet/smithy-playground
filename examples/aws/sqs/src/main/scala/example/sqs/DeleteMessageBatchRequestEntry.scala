@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class DeleteMessageBatchRequestEntry(
     id: java.lang.String,
     receiptHandle: java.lang.String
-)
+) derives CanEqual
 
 object DeleteMessageBatchRequestEntry {
 

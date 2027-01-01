@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * The response to the request to sign out all devices.
   */
-final case class GlobalSignOutResponse()
+final case class GlobalSignOutResponse() derives CanEqual
 
 object GlobalSignOutResponse {
 

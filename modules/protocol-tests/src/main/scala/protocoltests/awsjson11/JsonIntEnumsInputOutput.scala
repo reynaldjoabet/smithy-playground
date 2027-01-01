@@ -10,7 +10,7 @@ final case class JsonIntEnumsInputOutput(
     intEnumList: scala.Option[IntegerEnumList] = scala.None,
     intEnumSet: scala.Option[IntegerEnumSet] = scala.None,
     intEnumMap: scala.Option[IntegerEnumMap] = scala.None
-)
+) derives CanEqual
 
 object JsonIntEnumsInputOutput {
 

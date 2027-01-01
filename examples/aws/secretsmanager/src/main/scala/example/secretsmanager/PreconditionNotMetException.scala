@@ -12,7 +12,7 @@ final case class PreconditionNotMetException(
       rt.ShapeId("com.amazonaws.secretsmanager", "PreconditionNotMetException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PreconditionNotMetException {
 

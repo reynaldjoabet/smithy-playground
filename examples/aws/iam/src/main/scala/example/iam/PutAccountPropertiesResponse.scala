@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-final case class PutAccountPropertiesResponse()
+final case class PutAccountPropertiesResponse() derives CanEqual
 
 object PutAccountPropertiesResponse {
 

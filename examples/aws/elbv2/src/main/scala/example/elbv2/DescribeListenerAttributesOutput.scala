@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DescribeListenerAttributesOutput(
     attributes: scala.Option[ListenerAttributes] = scala.None
-)
+) derives CanEqual
 
 object DescribeListenerAttributesOutput {
 

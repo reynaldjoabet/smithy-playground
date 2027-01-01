@@ -11,7 +11,7 @@ final case class WorkloadIdentityOutboundSigners(
     jwt: scala.Option[workloadIdentityJwtOutboundSignerListType] = scala.None,
     oidcIssuerUri: scala.Option[java.lang.String] = scala.None,
     bundleEndpointUrl: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object WorkloadIdentityOutboundSigners {
 

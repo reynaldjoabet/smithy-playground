@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class TagServerCertificateRequest(
     serverCertificateName: java.lang.String,
     tags: tagListType
-)
+) derives CanEqual
 
 object TagServerCertificateRequest {
 

@@ -12,7 +12,7 @@ final case class InvalidSchemeException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidSchemeException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidSchemeException {
 

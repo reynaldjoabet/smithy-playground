@@ -7,7 +7,7 @@ final case class ListExportsInput(
     tableArn: scala.Option[java.lang.String] = scala.None,
     maxResults: scala.Option[scala.Int] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListExportsInput {
 

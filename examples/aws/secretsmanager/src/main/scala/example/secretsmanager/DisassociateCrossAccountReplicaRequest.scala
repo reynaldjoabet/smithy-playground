@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DisassociateCrossAccountReplicaRequest(
     secretId: java.lang.String,
     crossAccountReplicaARN: java.lang.String
-)
+) derives CanEqual
 
 object DisassociateCrossAccountReplicaRequest {
 

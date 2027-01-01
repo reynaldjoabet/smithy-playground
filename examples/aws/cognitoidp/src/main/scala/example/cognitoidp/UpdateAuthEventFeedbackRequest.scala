@@ -9,7 +9,7 @@ final case class UpdateAuthEventFeedbackRequest(
     eventId: java.lang.String,
     feedbackToken: java.lang.String,
     feedbackValue: FeedbackValueType
-)
+) derives CanEqual
 
 object UpdateAuthEventFeedbackRequest {
 

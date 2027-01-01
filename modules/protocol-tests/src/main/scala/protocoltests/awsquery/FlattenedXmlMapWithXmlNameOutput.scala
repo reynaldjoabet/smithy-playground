@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class FlattenedXmlMapWithXmlNameOutput(
     myMap: scala.Option[FlattenedXmlMapWithXmlNameOutputMap] = scala.None
-)
+) derives CanEqual
 
 object FlattenedXmlMapWithXmlNameOutput {
 

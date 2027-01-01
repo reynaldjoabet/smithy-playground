@@ -27,7 +27,7 @@ final case class DescribeSecretResponse(
     replicationStatus: scala.Option[ReplicationStatusListType] = scala.None,
     crossAccountPrimary: scala.Option[CrossAccountPrimaryType] = scala.None,
     crossAccountReplicas: scala.Option[CrossAccountReplicaListType] = scala.None
-)
+) derives CanEqual
 
 object DescribeSecretResponse {
 

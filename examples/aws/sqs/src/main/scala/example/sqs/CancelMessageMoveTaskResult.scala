@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CancelMessageMoveTaskResult(
     approximateNumberOfMessagesMoved: scala.Long = 0L
-)
+) derives CanEqual
 
 object CancelMessageMoveTaskResult {
 

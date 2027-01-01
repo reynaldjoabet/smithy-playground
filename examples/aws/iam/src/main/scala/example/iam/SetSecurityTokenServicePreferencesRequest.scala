@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class SetSecurityTokenServicePreferencesRequest(
     globalEndpointTokenVersion: globalEndpointTokenVersion
-)
+) derives CanEqual
 
 object SetSecurityTokenServicePreferencesRequest {
 

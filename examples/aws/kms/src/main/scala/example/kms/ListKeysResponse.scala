@@ -7,7 +7,7 @@ final case class ListKeysResponse(
     keys: scala.Option[KeyList] = scala.None,
     nextMarker: scala.Option[java.lang.String] = scala.None,
     truncated: scala.Boolean = false
-)
+) derives CanEqual
 
 object ListKeysResponse {
 

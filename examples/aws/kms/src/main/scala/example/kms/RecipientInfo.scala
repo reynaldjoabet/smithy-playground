@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class RecipientInfo(
     keyEncryptionAlgorithm: scala.Option[KeyEncryptionMechanism] = scala.None,
     attestationDocument: scala.Option[rt.Blob] = scala.None
-)
+) derives CanEqual
 
 object RecipientInfo {
 

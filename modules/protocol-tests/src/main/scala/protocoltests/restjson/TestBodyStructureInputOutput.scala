@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class TestBodyStructureInputOutput(
     testId: scala.Option[java.lang.String] = scala.None,
     testConfig: scala.Option[TestConfig] = scala.None
-)
+) derives CanEqual
 
 object TestBodyStructureInputOutput {
 

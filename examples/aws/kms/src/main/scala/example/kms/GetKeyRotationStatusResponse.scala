@@ -9,7 +9,7 @@ final case class GetKeyRotationStatusResponse(
     rotationPeriodInDays: scala.Option[scala.Int] = scala.None,
     nextRotationDate: scala.Option[java.time.Instant] = scala.None,
     onDemandRotationStartDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object GetKeyRotationStatusResponse {
 

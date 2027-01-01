@@ -18,7 +18,7 @@ final case class UserDetail(
     attachedManagedPolicies: scala.Option[attachedPoliciesListType] = scala.None,
     permissionsBoundary: scala.Option[AttachedPermissionsBoundary] = scala.None,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object UserDetail {
 

@@ -14,7 +14,7 @@ final case class InstanceProfile(
     createDate: java.time.Instant,
     roles: roleListType,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object InstanceProfile {
 

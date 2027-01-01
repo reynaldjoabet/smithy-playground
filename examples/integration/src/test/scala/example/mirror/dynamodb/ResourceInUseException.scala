@@ -12,7 +12,7 @@ final case class ResourceInUseException(
       rt.ShapeId("com.amazonaws.dynamodb", "ResourceInUseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ResourceInUseException {
 

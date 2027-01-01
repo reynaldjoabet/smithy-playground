@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ExportTableToPointInTimeOutput(
     exportDescription: scala.Option[ExportDescription] = scala.None
-)
+) derives CanEqual
 
 object ExportTableToPointInTimeOutput {
 

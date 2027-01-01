@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class BillingModeSummary(
     billingMode: scala.Option[BillingMode] = scala.None,
     lastUpdateToPayPerRequestDateTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object BillingModeSummary {
 

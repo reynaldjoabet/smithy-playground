@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class MalformedTimestampHeaderDateTimeInput(
     timestamp: java.time.Instant
-)
+) derives CanEqual
 
 object MalformedTimestampHeaderDateTimeInput {
 

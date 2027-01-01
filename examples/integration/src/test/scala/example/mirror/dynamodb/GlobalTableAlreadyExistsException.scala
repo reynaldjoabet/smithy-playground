@@ -12,7 +12,7 @@ final case class GlobalTableAlreadyExistsException(
       rt.ShapeId("com.amazonaws.dynamodb", "GlobalTableAlreadyExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object GlobalTableAlreadyExistsException {
 

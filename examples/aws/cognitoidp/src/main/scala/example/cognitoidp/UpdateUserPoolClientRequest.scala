@@ -31,7 +31,7 @@ final case class UpdateUserPoolClientRequest(
     authSessionValidity: scala.Option[scala.Int] = scala.None,
     refreshTokenRotation: scala.Option[RefreshTokenRotationType] = scala.None,
     publishSecretsInAWSSecretsManager: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object UpdateUserPoolClientRequest {
 

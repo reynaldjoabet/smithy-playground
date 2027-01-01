@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class ChangeMessageVisibilityBatchResult(
     successful: ChangeMessageVisibilityBatchResultEntryList,
     failed: BatchResultErrorEntryList
-)
+) derives CanEqual
 
 object ChangeMessageVisibilityBatchResult {
 

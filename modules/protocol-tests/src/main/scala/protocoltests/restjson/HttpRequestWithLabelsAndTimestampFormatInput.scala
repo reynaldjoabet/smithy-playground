@@ -11,7 +11,7 @@ final case class HttpRequestWithLabelsAndTimestampFormatInput(
     targetEpochSeconds: java.time.Instant,
     targetHttpDate: java.time.Instant,
     targetDateTime: java.time.Instant
-)
+) derives CanEqual
 
 object HttpRequestWithLabelsAndTimestampFormatInput {
 

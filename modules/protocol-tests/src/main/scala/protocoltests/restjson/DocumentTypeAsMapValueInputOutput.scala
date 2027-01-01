@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DocumentTypeAsMapValueInputOutput(
     docValuedMap: scala.Option[DocumentValuedMap] = scala.None
-)
+) derives CanEqual
 
 object DocumentTypeAsMapValueInputOutput {
 

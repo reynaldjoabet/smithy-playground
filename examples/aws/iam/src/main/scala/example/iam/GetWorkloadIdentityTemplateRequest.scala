@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class GetWorkloadIdentityTemplateRequest(
     workloadIdentityTemplateArn: java.lang.String
-)
+) derives CanEqual
 
 object GetWorkloadIdentityTemplateRequest {
 

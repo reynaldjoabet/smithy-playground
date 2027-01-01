@@ -12,7 +12,7 @@ final case class CertificateNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "CertificateNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CertificateNotFoundException {
 

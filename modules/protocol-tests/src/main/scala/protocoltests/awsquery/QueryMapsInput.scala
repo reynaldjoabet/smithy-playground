@@ -12,7 +12,7 @@ final case class QueryMapsInput(
     flattenedMapWithXmlName: scala.Option[MapWithXmlName] = scala.None,
     mapOfLists: scala.Option[MapOfLists] = scala.None,
     nestedStructWithMap: scala.Option[NestedStructWithMap] = scala.None
-)
+) derives CanEqual
 
 object QueryMapsInput {
 

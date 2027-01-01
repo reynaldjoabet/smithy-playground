@@ -12,7 +12,7 @@ final case class InternalErrorException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InternalErrorException"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object InternalErrorException {
 

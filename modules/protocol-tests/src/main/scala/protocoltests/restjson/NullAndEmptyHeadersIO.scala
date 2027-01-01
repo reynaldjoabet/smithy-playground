@@ -7,7 +7,7 @@ final case class NullAndEmptyHeadersIO(
     a: scala.Option[java.lang.String] = scala.None,
     b: scala.Option[java.lang.String] = scala.None,
     c: scala.Option[StringList] = scala.None
-)
+) derives CanEqual
 
 object NullAndEmptyHeadersIO {
 

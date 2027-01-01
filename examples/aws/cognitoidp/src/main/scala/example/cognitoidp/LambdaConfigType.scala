@@ -22,7 +22,7 @@ final case class LambdaConfigType(
     customEmailSender: scala.Option[CustomEmailLambdaVersionConfigType] = scala.None,
     kmsKeyID: scala.Option[java.lang.String] = scala.None,
     inboundFederation: scala.Option[InboundFederationLambdaType] = scala.None
-)
+) derives CanEqual
 
 object LambdaConfigType {
 

@@ -13,7 +13,7 @@ final case class RedirectActionConfig(
     path: scala.Option[java.lang.String] = scala.None,
     query: scala.Option[java.lang.String] = scala.None,
     statusCode: scala.Option[RedirectActionStatusCodeEnum] = scala.None
-)
+) derives CanEqual
 
 object RedirectActionConfig {
 

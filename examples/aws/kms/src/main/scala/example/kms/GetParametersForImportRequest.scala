@@ -7,7 +7,7 @@ final case class GetParametersForImportRequest(
     keyId: java.lang.String,
     wrappingAlgorithm: AlgorithmSpec,
     wrappingKeySpec: WrappingKeySpec
-)
+) derives CanEqual
 
 object GetParametersForImportRequest {
 

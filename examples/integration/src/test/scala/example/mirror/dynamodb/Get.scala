@@ -11,7 +11,7 @@ final case class Get(
     tableName: java.lang.String,
     projectionExpression: scala.Option[java.lang.String] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None
-)
+) derives CanEqual
 
 object Get {
 

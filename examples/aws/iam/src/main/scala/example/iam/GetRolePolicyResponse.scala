@@ -10,7 +10,7 @@ final case class GetRolePolicyResponse(
     roleName: java.lang.String,
     policyName: java.lang.String,
     policyDocument: java.lang.String
-)
+) derives CanEqual
 
 object GetRolePolicyResponse {
 

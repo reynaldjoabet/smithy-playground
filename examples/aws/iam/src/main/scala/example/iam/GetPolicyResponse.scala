@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class GetPolicyResponse(
     policy: scala.Option[Policy] = scala.None
-)
+) derives CanEqual
 
 object GetPolicyResponse {
 

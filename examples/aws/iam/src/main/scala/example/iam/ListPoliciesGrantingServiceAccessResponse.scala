@@ -7,7 +7,7 @@ final case class ListPoliciesGrantingServiceAccessResponse(
     policiesGrantingServiceAccess: listPolicyGrantingServiceAccessResponseListType,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListPoliciesGrantingServiceAccessResponse {
 

@@ -13,7 +13,7 @@ final case class XksKeyInvalidConfigurationException(
       rt.ShapeId("com.amazonaws.kms", "XksKeyInvalidConfigurationException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object XksKeyInvalidConfigurationException {
 

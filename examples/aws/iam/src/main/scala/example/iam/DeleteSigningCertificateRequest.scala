@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DeleteSigningCertificateRequest(
     userName: scala.Option[java.lang.String] = scala.None,
     certificateId: java.lang.String
-)
+) derives CanEqual
 
 object DeleteSigningCertificateRequest {
 

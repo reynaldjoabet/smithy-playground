@@ -11,7 +11,7 @@ final case class UpdateGlobalSecondaryIndexAction(
     provisionedThroughput: scala.Option[ProvisionedThroughput] = scala.None,
     onDemandThroughput: scala.Option[OnDemandThroughput] = scala.None,
     warmThroughput: scala.Option[WarmThroughput] = scala.None
-)
+) derives CanEqual
 
 object UpdateGlobalSecondaryIndexAction {
 

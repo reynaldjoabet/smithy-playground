@@ -8,7 +8,7 @@ final case class PutResourcePolicyInput(
     policy: java.lang.String,
     expectedRevisionId: scala.Option[java.lang.String] = scala.None,
     confirmRemoveSelfResourceAccess: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object PutResourcePolicyInput {
 

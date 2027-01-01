@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetIdentityProviderByIdentifierRequest(
     userPoolId: java.lang.String,
     idpIdentifier: java.lang.String
-)
+) derives CanEqual
 
 object GetIdentityProviderByIdentifierRequest {
 

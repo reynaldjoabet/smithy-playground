@@ -13,7 +13,7 @@ final case class WorkloadIdentityX509OutboundSignerDetail(
     startSigningTime: scala.Option[java.time.Instant] = scala.None,
     endSigningTime: scala.Option[java.time.Instant] = scala.None,
     discoveryExpirationTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object WorkloadIdentityX509OutboundSignerDetail {
 

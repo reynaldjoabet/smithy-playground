@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class HttpRequestWithFloatLabelsInput(
     float: scala.Float,
     double: scala.Double
-)
+) derives CanEqual
 
 object HttpRequestWithFloatLabelsInput {
 

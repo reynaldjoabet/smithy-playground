@@ -12,7 +12,7 @@ final case class InvalidAliasNameException(
       rt.ShapeId("com.amazonaws.kms", "InvalidAliasNameException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidAliasNameException {
 

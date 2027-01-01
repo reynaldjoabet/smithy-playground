@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class InputFormatOptions(
     csv: scala.Option[CsvOptions] = scala.None
-)
+) derives CanEqual
 
 object InputFormatOptions {
 

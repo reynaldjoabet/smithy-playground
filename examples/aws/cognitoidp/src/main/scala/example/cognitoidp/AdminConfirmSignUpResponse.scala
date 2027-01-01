@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * Represents the response from the server for the request to confirm registration.
   */
-final case class AdminConfirmSignUpResponse()
+final case class AdminConfirmSignUpResponse() derives CanEqual
 
 object AdminConfirmSignUpResponse {
 

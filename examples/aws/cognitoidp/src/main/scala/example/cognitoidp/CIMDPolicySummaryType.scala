@@ -13,7 +13,7 @@ final case class CIMDPolicySummaryType(
     cacheDuration: scala.Option[scala.Int] = scala.None,
     creationDate: scala.Option[java.time.Instant] = scala.None,
     lastModifiedDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object CIMDPolicySummaryType {
 

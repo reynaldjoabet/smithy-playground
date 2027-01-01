@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class LimitDefinitionType(
     limitClass: LimitClass,
     attributes: StringToStringMapType
-)
+) derives CanEqual
 
 object LimitDefinitionType {
 

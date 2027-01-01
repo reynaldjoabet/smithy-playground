@@ -15,7 +15,7 @@ final case class WorkloadIdentityProviderListEntry(
     description: scala.Option[java.lang.String] = scala.None,
     workloadIdentityDomain: scala.Option[java.lang.String] = scala.None,
     createDate: java.time.Instant
-)
+) derives CanEqual
 
 object WorkloadIdentityProviderListEntry {
 

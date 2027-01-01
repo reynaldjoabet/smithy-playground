@@ -12,7 +12,7 @@ final case class InvalidUserTypeException(
       rt.ShapeId("com.amazonaws.iam", "InvalidUserTypeException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidUserTypeException {
 

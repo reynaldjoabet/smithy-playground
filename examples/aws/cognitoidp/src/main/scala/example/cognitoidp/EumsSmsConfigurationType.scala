@@ -15,7 +15,7 @@ final case class EumsSmsConfigurationType(
     inEntityId: scala.Option[java.lang.String] = scala.None,
     inTemplateId: scala.Option[java.lang.String] = scala.None,
     region: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object EumsSmsConfigurationType {
 

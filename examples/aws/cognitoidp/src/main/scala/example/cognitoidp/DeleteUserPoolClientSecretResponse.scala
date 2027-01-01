@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * The response from deleting a client secret.
   */
-final case class DeleteUserPoolClientSecretResponse()
+final case class DeleteUserPoolClientSecretResponse() derives CanEqual
 
 object DeleteUserPoolClientSecretResponse {
 

@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class HttpRequestWithGreedyLabelInPathInput(
     foo: java.lang.String,
     baz: java.lang.String
-)
+) derives CanEqual
 
 object HttpRequestWithGreedyLabelInPathInput {
 

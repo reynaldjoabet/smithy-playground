@@ -14,7 +14,7 @@ final case class UICustomizationType(
     cssVersion: scala.Option[java.lang.String] = scala.None,
     lastModifiedDate: scala.Option[java.time.Instant] = scala.None,
     creationDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object UICustomizationType {
 

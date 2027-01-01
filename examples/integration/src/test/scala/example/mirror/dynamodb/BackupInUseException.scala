@@ -12,7 +12,7 @@ final case class BackupInUseException(
       rt.ShapeId("com.amazonaws.dynamodb", "BackupInUseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object BackupInUseException {
 

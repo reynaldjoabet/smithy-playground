@@ -14,7 +14,7 @@ final case class InvalidCiphertextException(
       rt.ShapeId("com.amazonaws.kms", "InvalidCiphertextException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidCiphertextException {
 

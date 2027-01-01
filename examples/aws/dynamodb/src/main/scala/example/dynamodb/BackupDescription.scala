@@ -10,7 +10,7 @@ final case class BackupDescription(
     backupDetails: scala.Option[BackupDetails] = scala.None,
     sourceTableDetails: scala.Option[SourceTableDetails] = scala.None,
     sourceTableFeatureDetails: scala.Option[SourceTableFeatureDetails] = scala.None
-)
+) derives CanEqual
 
 object BackupDescription {
 

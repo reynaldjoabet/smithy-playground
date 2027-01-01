@@ -14,7 +14,7 @@ final case class UserType(
     enabled: scala.Boolean = false,
     userStatus: scala.Option[UserStatusType] = scala.None,
     mfaOptions: scala.Option[MFAOptionListType] = scala.None
-)
+) derives CanEqual
 
 object UserType {
 

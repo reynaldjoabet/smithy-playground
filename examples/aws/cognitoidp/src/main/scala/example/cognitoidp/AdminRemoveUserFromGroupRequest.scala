@@ -7,7 +7,7 @@ final case class AdminRemoveUserFromGroupRequest(
     userPoolId: java.lang.String,
     username: java.lang.String,
     groupName: java.lang.String
-)
+) derives CanEqual
 
 object AdminRemoveUserFromGroupRequest {
 

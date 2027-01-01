@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class UnionPayloadEvent(
     payload: scala.Option[PayloadUnion] = scala.None
-)
+) derives CanEqual
 
 object UnionPayloadEvent {
 

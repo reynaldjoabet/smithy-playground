@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class LoadBalancerState(
     code: scala.Option[LoadBalancerStateEnum] = scala.None,
     reason: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object LoadBalancerState {
 

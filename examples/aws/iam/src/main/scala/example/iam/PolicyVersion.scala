@@ -11,7 +11,7 @@ final case class PolicyVersion(
     versionId: scala.Option[java.lang.String] = scala.None,
     isDefaultVersion: scala.Boolean = false,
     createDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object PolicyVersion {
 

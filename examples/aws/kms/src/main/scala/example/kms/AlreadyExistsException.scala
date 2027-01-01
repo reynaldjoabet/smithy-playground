@@ -12,7 +12,7 @@ final case class AlreadyExistsException(
       rt.ShapeId("com.amazonaws.kms", "AlreadyExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object AlreadyExistsException {
 

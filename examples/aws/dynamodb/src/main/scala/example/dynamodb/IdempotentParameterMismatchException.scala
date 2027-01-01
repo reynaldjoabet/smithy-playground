@@ -13,7 +13,7 @@ final case class IdempotentParameterMismatchException(
       rt.ShapeId("com.amazonaws.dynamodb", "IdempotentParameterMismatchException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object IdempotentParameterMismatchException {
 

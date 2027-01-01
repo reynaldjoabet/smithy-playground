@@ -12,7 +12,7 @@ final case class DcrConfigurationType(
     authenticatedGrantTypes: scala.Option[OAuthFlowsType] = scala.None,
     openDcrGrantTypes: scala.Option[OAuthFlowsType] = scala.None,
     allowedScopes: scala.Option[ScopeListType] = scala.None
-)
+) derives CanEqual
 
 object DcrConfigurationType {
 

@@ -12,7 +12,7 @@ final case class IncorrectKeyException(
       rt.ShapeId("com.amazonaws.kms", "IncorrectKeyException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object IncorrectKeyException {
 

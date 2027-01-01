@@ -10,7 +10,7 @@ final case class SignRequest(
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     signingAlgorithm: SigningAlgorithmSpec,
     dryRun: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object SignRequest {
 

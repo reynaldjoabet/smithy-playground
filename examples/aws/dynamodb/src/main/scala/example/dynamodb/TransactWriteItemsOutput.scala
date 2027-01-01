@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class TransactWriteItemsOutput(
     consumedCapacity: scala.Option[ConsumedCapacityMultiple] = scala.None,
     itemCollectionMetrics: scala.Option[ItemCollectionMetricsPerTable] = scala.None
-)
+) derives CanEqual
 
 object TransactWriteItemsOutput {
 

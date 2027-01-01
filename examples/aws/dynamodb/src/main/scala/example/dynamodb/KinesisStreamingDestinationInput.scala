@@ -8,7 +8,7 @@ final case class KinesisStreamingDestinationInput(
     streamArn: java.lang.String,
     enableKinesisStreamingConfiguration: scala.Option[EnableKinesisStreamingConfiguration] =
       scala.None
-)
+) derives CanEqual
 
 object KinesisStreamingDestinationInput {
 

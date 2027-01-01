@@ -8,7 +8,7 @@ final case class ErrorWithoutMembers()
       rt.ShapeId("aws.protocoltests.json", "ErrorWithoutMembers"),
       null,
       "server"
-    )
+    ) derives CanEqual
 
 object ErrorWithoutMembers {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class GlobalTableWitnessDescription(
     regionName: scala.Option[java.lang.String] = scala.None,
     witnessStatus: scala.Option[WitnessStatus] = scala.None
-)
+) derives CanEqual
 
 object GlobalTableWitnessDescription {
 

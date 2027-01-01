@@ -8,7 +8,7 @@ final case class ListSecretVersionIdsRequest(
     maxResults: scala.Option[scala.Int] = scala.None,
     nextToken: scala.Option[java.lang.String] = scala.None,
     includeDeprecated: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object ListSecretVersionIdsRequest {
 

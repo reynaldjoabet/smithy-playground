@@ -16,7 +16,7 @@ final case class InvalidSmsRoleTrustRelationshipException(
       ),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidSmsRoleTrustRelationshipException {
 

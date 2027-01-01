@@ -17,7 +17,7 @@ final case class SessionDescriptionType(
     lastLocation: scala.Option[SessionLocationType] = scala.None,
     originSessionId: scala.Option[java.lang.String] = scala.None,
     isCurrentSession: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object SessionDescriptionType {
 

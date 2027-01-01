@@ -7,7 +7,7 @@ final case class EncryptResponse(
     ciphertextBlob: scala.Option[rt.Blob] = scala.None,
     keyId: scala.Option[java.lang.String] = scala.None,
     encryptionAlgorithm: scala.Option[EncryptionAlgorithmSpec] = scala.None
-)
+) derives CanEqual
 
 object EncryptResponse {
 

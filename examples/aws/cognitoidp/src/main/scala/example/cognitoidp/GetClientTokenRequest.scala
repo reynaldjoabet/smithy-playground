@@ -8,7 +8,7 @@ final case class GetClientTokenRequest(
     secret: java.lang.String,
     scopes: scala.Option[ScopeListType] = scala.None,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
-)
+) derives CanEqual
 
 object GetClientTokenRequest {
 

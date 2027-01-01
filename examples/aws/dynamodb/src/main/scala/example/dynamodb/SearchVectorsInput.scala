@@ -13,7 +13,7 @@ final case class SearchVectorsInput(
     searchVector: SearchVectorList,
     searchConditionExpression: scala.Option[java.lang.String] = scala.None,
     topK: scala.Int
-)
+) derives CanEqual
 
 object SearchVectorsInput {
 

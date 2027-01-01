@@ -13,7 +13,7 @@ final case class InvalidKeyUsageException(
       rt.ShapeId("com.amazonaws.kms", "InvalidKeyUsageException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidKeyUsageException {
 

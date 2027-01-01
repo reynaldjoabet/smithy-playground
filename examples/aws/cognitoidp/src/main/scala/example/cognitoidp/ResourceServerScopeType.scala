@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ResourceServerScopeType(
     scopeName: java.lang.String,
     scopeDescription: java.lang.String
-)
+) derives CanEqual
 
 object ResourceServerScopeType {
 

@@ -9,7 +9,7 @@ final case class DescribeTargetGroupsInput(
     names: scala.Option[TargetGroupNames] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     pageSize: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object DescribeTargetGroupsInput {
 

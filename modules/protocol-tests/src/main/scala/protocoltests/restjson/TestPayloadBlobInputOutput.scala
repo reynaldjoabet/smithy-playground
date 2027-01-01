@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class TestPayloadBlobInputOutput(
     contentType: scala.Option[java.lang.String] = scala.None,
     data: scala.Option[rt.Blob] = scala.None
-)
+) derives CanEqual
 
 object TestPayloadBlobInputOutput {
 

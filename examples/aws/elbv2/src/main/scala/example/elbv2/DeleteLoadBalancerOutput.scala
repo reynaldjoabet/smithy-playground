@@ -3,7 +3,7 @@ package example.elbv2
 
 import smithy.scala.runtime as rt
 
-final case class DeleteLoadBalancerOutput()
+final case class DeleteLoadBalancerOutput() derives CanEqual
 
 object DeleteLoadBalancerOutput {
 

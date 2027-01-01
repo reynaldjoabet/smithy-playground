@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ListTagsForResourceRequest(
     resourceArn: java.lang.String
-)
+) derives CanEqual
 
 object ListTagsForResourceRequest {
 

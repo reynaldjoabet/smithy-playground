@@ -13,7 +13,7 @@ final case class RestoreTableFromBackupInput(
     onDemandThroughputOverride: scala.Option[OnDemandThroughput] = scala.None,
     sseSpecificationOverride: scala.Option[SSESpecification] = scala.None,
     vectorIndexOverride: scala.Option[VectorIndexList] = scala.None
-)
+) derives CanEqual
 
 object RestoreTableFromBackupInput {
 

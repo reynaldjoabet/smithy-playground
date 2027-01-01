@@ -12,7 +12,7 @@ final case class KmsAccessDenied(
       rt.ShapeId("com.amazonaws.sqs", "KmsAccessDenied"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object KmsAccessDenied {
 

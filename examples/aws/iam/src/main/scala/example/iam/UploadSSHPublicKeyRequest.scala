@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UploadSSHPublicKeyRequest(
     userName: java.lang.String,
     sshPublicKeyBody: java.lang.String
-)
+) derives CanEqual
 
 object UploadSSHPublicKeyRequest {
 

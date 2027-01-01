@@ -12,7 +12,7 @@ final case class PasswordResetRequiredException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "PasswordResetRequiredException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PasswordResetRequiredException {
 

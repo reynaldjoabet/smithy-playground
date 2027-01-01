@@ -11,7 +11,7 @@ final case class APIErrorType(
     secretId: scala.Option[java.lang.String] = scala.None,
     errorCode: scala.Option[java.lang.String] = scala.None,
     message: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object APIErrorType {
 

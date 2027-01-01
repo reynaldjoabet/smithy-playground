@@ -18,7 +18,7 @@ final case class DomainDescriptionType(
     customDomainConfig: scala.Option[CustomDomainConfigType] = scala.None,
     managedLoginVersion: scala.Option[scala.Int] = scala.None,
     routing: scala.Option[RoutingType] = scala.None
-)
+) derives CanEqual
 
 object DomainDescriptionType {
 

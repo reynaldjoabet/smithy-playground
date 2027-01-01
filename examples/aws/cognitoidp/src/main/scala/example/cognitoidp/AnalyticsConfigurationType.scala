@@ -12,7 +12,7 @@ final case class AnalyticsConfigurationType(
     roleArn: scala.Option[java.lang.String] = scala.None,
     externalId: scala.Option[java.lang.String] = scala.None,
     userDataShared: scala.Boolean = false
-)
+) derives CanEqual
 
 object AnalyticsConfigurationType {
 

@@ -10,7 +10,7 @@ final case class AdminConfirmSignUpRequest(
     userPoolId: java.lang.String,
     username: java.lang.String,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
-)
+) derives CanEqual
 
 object AdminConfirmSignUpRequest {
 

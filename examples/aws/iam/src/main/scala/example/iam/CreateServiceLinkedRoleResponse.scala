@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CreateServiceLinkedRoleResponse(
     role: scala.Option[Role] = scala.None
-)
+) derives CanEqual
 
 object CreateServiceLinkedRoleResponse {
 

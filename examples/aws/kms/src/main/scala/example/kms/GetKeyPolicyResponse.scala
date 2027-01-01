@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetKeyPolicyResponse(
     policy: scala.Option[java.lang.String] = scala.None,
     policyName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GetKeyPolicyResponse {
 

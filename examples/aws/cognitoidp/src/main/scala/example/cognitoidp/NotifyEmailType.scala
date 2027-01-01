@@ -11,7 +11,7 @@ final case class NotifyEmailType(
     subject: java.lang.String,
     htmlBody: scala.Option[java.lang.String] = scala.None,
     textBody: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object NotifyEmailType {
 

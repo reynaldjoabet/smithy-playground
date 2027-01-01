@@ -13,7 +13,7 @@ final case class MFAMethodNotFoundException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "MFAMethodNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object MFAMethodNotFoundException {
 

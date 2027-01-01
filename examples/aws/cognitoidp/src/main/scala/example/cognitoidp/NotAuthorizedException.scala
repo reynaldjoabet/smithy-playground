@@ -12,7 +12,7 @@ final case class NotAuthorizedException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "NotAuthorizedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object NotAuthorizedException {
 

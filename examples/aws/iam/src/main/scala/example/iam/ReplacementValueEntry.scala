@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
   */
 final case class ReplacementValueEntry(
     values: replacementValueListType
-)
+) derives CanEqual
 
 object ReplacementValueEntry {
 

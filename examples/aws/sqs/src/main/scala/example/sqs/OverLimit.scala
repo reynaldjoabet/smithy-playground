@@ -12,7 +12,7 @@ final case class OverLimit(
       rt.ShapeId("com.amazonaws.sqs", "OverLimit"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object OverLimit {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class PathPatternConditionConfig(
     values: scala.Option[ListOfString] = scala.None,
     regexValues: scala.Option[ListOfString] = scala.None
-)
+) derives CanEqual
 
 object PathPatternConditionConfig {
 

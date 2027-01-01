@@ -7,7 +7,7 @@ final case class PutResourcePolicyResponse(
     arn: scala.Option[java.lang.String] = scala.None,
     name: scala.Option[java.lang.String] = scala.None,
     policyName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object PutResourcePolicyResponse {
 

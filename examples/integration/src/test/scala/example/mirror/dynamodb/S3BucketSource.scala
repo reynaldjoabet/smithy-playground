@@ -10,7 +10,7 @@ final case class S3BucketSource(
     s3BucketOwner: scala.Option[java.lang.String] = scala.None,
     s3Bucket: java.lang.String,
     s3KeyPrefix: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object S3BucketSource {
 

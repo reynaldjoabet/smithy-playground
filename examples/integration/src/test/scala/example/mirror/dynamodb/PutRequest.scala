@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class PutRequest(
     item: PutItemInputAttributeMap
-)
+) derives CanEqual
 
 object PutRequest {
 

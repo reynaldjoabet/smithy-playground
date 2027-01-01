@@ -7,7 +7,7 @@ final case class PutUserPolicyRequest(
     userName: java.lang.String,
     policyName: java.lang.String,
     policyDocument: java.lang.String
-)
+) derives CanEqual
 
 object PutUserPolicyRequest {
 

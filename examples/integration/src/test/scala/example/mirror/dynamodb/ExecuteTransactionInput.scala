@@ -7,7 +7,7 @@ final case class ExecuteTransactionInput(
     transactStatements: ParameterizedStatements,
     clientRequestToken: scala.Option[java.lang.String] = scala.None,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None
-)
+) derives CanEqual
 
 object ExecuteTransactionInput {
 

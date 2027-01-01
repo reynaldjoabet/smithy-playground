@@ -12,7 +12,7 @@ final case class AutoScalingSettingsDescription(
     autoScalingDisabled: scala.Option[scala.Boolean] = scala.None,
     autoScalingRoleArn: scala.Option[java.lang.String] = scala.None,
     scalingPolicies: scala.Option[AutoScalingPolicyDescriptionList] = scala.None
-)
+) derives CanEqual
 
 object AutoScalingSettingsDescription {
 

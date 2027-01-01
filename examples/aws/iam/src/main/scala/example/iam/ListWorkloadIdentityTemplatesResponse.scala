@@ -10,7 +10,7 @@ final case class ListWorkloadIdentityTemplatesResponse(
     workloadIdentityTemplates: workloadIdentityTemplateSummaryListType,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListWorkloadIdentityTemplatesResponse {
 

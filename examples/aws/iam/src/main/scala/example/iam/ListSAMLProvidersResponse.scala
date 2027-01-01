@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ListSAMLProvidersResponse(
     samlProviderList: scala.Option[SAMLProviderListType] = scala.None
-)
+) derives CanEqual
 
 object ListSAMLProvidersResponse {
 

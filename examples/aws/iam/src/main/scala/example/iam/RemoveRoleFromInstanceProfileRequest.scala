@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class RemoveRoleFromInstanceProfileRequest(
     instanceProfileName: java.lang.String,
     roleName: java.lang.String
-)
+) derives CanEqual
 
 object RemoveRoleFromInstanceProfileRequest {
 

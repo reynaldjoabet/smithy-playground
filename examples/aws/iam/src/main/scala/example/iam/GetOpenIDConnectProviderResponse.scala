@@ -15,7 +15,7 @@ final case class GetOpenIDConnectProviderResponse(
     contextProvider: scala.Option[ContextProvider] = scala.None,
     identityCenterInstanceArn: scala.Option[java.lang.String] = scala.None,
     identityStoreArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GetOpenIDConnectProviderResponse {
 

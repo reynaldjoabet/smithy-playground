@@ -8,7 +8,7 @@ final case class AdminUpdateAuthEventFeedbackRequest(
     username: java.lang.String,
     eventId: java.lang.String,
     feedbackValue: FeedbackValueType
-)
+) derives CanEqual
 
 object AdminUpdateAuthEventFeedbackRequest {
 

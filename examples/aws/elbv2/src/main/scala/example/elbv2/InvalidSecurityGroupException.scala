@@ -12,7 +12,7 @@ final case class InvalidSecurityGroupException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidSecurityGroupException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidSecurityGroupException {
 

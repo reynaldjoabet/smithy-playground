@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class ContextProviderKeyDefinition(
     sourceKey: java.lang.String,
     targetKey: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ContextProviderKeyDefinition {
 

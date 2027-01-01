@@ -12,7 +12,7 @@ final case class KeyUnavailableException(
       rt.ShapeId("com.amazonaws.kms", "KeyUnavailableException"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object KeyUnavailableException {
 

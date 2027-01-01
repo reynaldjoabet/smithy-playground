@@ -11,7 +11,7 @@ final case class QuicCidEncryption(
     secretArn: scala.Option[java.lang.String] = scala.None,
     secretStatus: scala.Option[QuicCidEncryptionSecretStatusEnum] = scala.None,
     reason: scala.Option[QuicCidEncryptionSecretReasonEnum] = scala.None
-)
+) derives CanEqual
 
 object QuicCidEncryption {
 

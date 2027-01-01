@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class UpdateTimeToLiveOutput(
     timeToLiveSpecification: scala.Option[TimeToLiveSpecification] = scala.None
-)
+) derives CanEqual
 
 object UpdateTimeToLiveOutput {
 

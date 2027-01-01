@@ -12,7 +12,7 @@ final case class IndexNotFoundException(
       rt.ShapeId("com.amazonaws.dynamodb", "IndexNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object IndexNotFoundException {
 

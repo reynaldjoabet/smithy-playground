@@ -12,7 +12,7 @@ final case class KinesisDataStreamDestination(
     destinationStatusDescription: scala.Option[java.lang.String] = scala.None,
     approximateCreationDateTimePrecision: scala.Option[ApproximateCreationDateTimePrecision] =
       scala.None
-)
+) derives CanEqual
 
 object KinesisDataStreamDestination {
 

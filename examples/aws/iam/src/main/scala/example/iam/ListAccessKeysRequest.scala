@@ -7,7 +7,7 @@ final case class ListAccessKeysRequest(
     userName: scala.Option[java.lang.String] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     maxItems: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object ListAccessKeysRequest {
 

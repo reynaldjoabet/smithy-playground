@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class GetSigningCertificateRequest(
     userPoolId: java.lang.String
-)
+) derives CanEqual
 
 object GetSigningCertificateRequest {
 

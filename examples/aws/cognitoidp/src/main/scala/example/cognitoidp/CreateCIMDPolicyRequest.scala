@@ -9,7 +9,7 @@ final case class CreateCIMDPolicyRequest(
     policyName: java.lang.String,
     cacheDuration: scala.Option[scala.Int] = scala.None,
     urlPatterns: URLPatternListType
-)
+) derives CanEqual
 
 object CreateCIMDPolicyRequest {
 

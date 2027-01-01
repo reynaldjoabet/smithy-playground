@@ -12,7 +12,7 @@ final case class TargetGroupNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TargetGroupNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TargetGroupNotFoundException {
 

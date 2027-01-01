@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class TargetGroupTuple(
     targetGroupArn: scala.Option[java.lang.String] = scala.None,
     weight: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object TargetGroupTuple {
 

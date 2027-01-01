@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DescribeKeyRequest(
     keyId: java.lang.String,
     grantTokens: scala.Option[GrantTokenList] = scala.None
-)
+) derives CanEqual
 
 object DescribeKeyRequest {
 

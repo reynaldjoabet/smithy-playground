@@ -9,7 +9,7 @@ final case class ListWorkloadIdentityTemplatesRequest(
     marker: scala.Option[java.lang.String] = scala.None,
     maxItems: scala.Option[scala.Int] = scala.None,
     filter: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListWorkloadIdentityTemplatesRequest {
 

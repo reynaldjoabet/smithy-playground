@@ -7,7 +7,7 @@ final case class GetSSHPublicKeyRequest(
     userName: java.lang.String,
     sshPublicKeyId: java.lang.String,
     encoding: encodingType
-)
+) derives CanEqual
 
 object GetSSHPublicKeyRequest {
 

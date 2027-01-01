@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class NumberAttributeConstraintsType(
     minValue: scala.Option[java.lang.String] = scala.None,
     maxValue: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object NumberAttributeConstraintsType {
 

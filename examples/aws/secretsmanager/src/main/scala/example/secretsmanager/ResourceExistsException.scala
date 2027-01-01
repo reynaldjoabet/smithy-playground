@@ -12,7 +12,7 @@ final case class ResourceExistsException(
       rt.ShapeId("com.amazonaws.secretsmanager", "ResourceExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ResourceExistsException {
 

@@ -11,7 +11,7 @@ final case class TokenValidityUnitsType(
     accessToken: scala.Option[TimeUnitsType] = scala.None,
     idToken: scala.Option[TimeUnitsType] = scala.None,
     refreshToken: scala.Option[TimeUnitsType] = scala.None
-)
+) derives CanEqual
 
 object TokenValidityUnitsType {
 

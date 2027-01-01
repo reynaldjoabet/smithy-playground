@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class CancelBulkOperationOutput(
     bulkOperationArn: java.lang.String,
     bulkOperationStatus: BulkOperationStatus
-)
+) derives CanEqual
 
 object CancelBulkOperationOutput {
 

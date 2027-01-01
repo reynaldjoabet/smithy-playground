@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DeleteWorkloadIdentityProviderOutboundSignerRequest(
     workloadIdentityProviderArn: java.lang.String,
     outboundSigner: WorkloadIdentityOutboundSignerConfiguration
-)
+) derives CanEqual
 
 object DeleteWorkloadIdentityProviderOutboundSignerRequest {
 

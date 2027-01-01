@@ -13,7 +13,7 @@ final case class SoftwareTokenMFANotFoundException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "SoftwareTokenMFANotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object SoftwareTokenMFANotFoundException {
 

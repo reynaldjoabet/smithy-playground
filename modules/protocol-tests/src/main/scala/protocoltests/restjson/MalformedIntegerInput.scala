@@ -8,7 +8,7 @@ final case class MalformedIntegerInput(
     integerInPath: scala.Int,
     integerInQuery: scala.Option[scala.Int] = scala.None,
     integerInHeader: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object MalformedIntegerInput {
 

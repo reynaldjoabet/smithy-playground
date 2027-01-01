@@ -13,7 +13,7 @@ final case class LogConfigurationType(
     cloudWatchLogsConfiguration: scala.Option[CloudWatchLogsConfigurationType] = scala.None,
     s3Configuration: scala.Option[S3ConfigurationType] = scala.None,
     firehoseConfiguration: scala.Option[FirehoseConfigurationType] = scala.None
-)
+) derives CanEqual
 
 object LogConfigurationType {
 

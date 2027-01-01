@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CreateCIMDPolicyResponse(
     cimdPolicy: CIMDPolicyType
-)
+) derives CanEqual
 
 object CreateCIMDPolicyResponse {
 

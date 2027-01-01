@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ConstantAndVariableQueryStringInput(
     baz: scala.Option[java.lang.String] = scala.None,
     maybeSet: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ConstantAndVariableQueryStringInput {
 

@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class TagResourceRequest(
     secretId: java.lang.String,
     tags: TagListType
-)
+) derives CanEqual
 
 object TagResourceRequest {
 

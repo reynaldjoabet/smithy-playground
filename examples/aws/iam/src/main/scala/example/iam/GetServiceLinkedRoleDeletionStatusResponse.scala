@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetServiceLinkedRoleDeletionStatusResponse(
     status: DeletionTaskStatusType,
     reason: scala.Option[DeletionTaskFailureReasonType] = scala.None
-)
+) derives CanEqual
 
 object GetServiceLinkedRoleDeletionStatusResponse {
 

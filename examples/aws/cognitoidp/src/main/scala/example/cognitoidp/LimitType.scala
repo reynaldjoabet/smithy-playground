@@ -10,7 +10,7 @@ final case class LimitType(
     limitDefinition: LimitDefinitionType,
     provisionedLimitValue: scala.Int = 0,
     freeLimitValue: scala.Int = 0
-)
+) derives CanEqual
 
 object LimitType {
 

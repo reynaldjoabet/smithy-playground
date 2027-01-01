@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ChallengeResponseType(
     challengeName: scala.Option[ChallengeName] = scala.None,
     challengeResponse: scala.Option[ChallengeResponse] = scala.None
-)
+) derives CanEqual
 
 object ChallengeResponseType {
 

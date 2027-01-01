@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class TagTemplate(
     key: java.lang.String,
     value: java.lang.String
-)
+) derives CanEqual
 
 object TagTemplate {
 

@@ -13,7 +13,7 @@ final case class ReportGenerationLimitExceededException(
       rt.ShapeId("com.amazonaws.iam", "ReportGenerationLimitExceededException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ReportGenerationLimitExceededException {
 

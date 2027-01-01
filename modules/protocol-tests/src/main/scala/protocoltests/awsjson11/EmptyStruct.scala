@@ -3,7 +3,7 @@ package protocoltests.awsjson11
 
 import smithy.scala.runtime as rt
 
-final case class EmptyStruct()
+final case class EmptyStruct() derives CanEqual
 
 object EmptyStruct {
 

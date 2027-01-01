@@ -12,7 +12,7 @@ final case class TargetHealthDescription(
     targetHealth: scala.Option[TargetHealth] = scala.None,
     anomalyDetection: scala.Option[AnomalyDetection] = scala.None,
     administrativeOverride: scala.Option[AdministrativeOverride] = scala.None
-)
+) derives CanEqual
 
 object TargetHealthDescription {
 

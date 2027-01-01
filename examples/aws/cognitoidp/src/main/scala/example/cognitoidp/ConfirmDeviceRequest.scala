@@ -11,7 +11,7 @@ final case class ConfirmDeviceRequest(
     deviceKey: java.lang.String,
     deviceSecretVerifierConfig: scala.Option[DeviceSecretVerifierConfigType] = scala.None,
     deviceName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ConfirmDeviceRequest {
 

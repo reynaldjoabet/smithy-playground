@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DeleteServerCertificateRequest(
     serverCertificateName: java.lang.String
-)
+) derives CanEqual
 
 object DeleteServerCertificateRequest {
 

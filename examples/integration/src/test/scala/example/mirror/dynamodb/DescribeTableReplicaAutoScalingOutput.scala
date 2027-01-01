@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DescribeTableReplicaAutoScalingOutput(
     tableAutoScalingDescription: scala.Option[TableAutoScalingDescription] = scala.None
-)
+) derives CanEqual
 
 object DescribeTableReplicaAutoScalingOutput {
 

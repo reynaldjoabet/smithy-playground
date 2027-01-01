@@ -11,7 +11,7 @@ final case class GenerateDataKeyPairResponse(
     keyPairSpec: scala.Option[DataKeyPairSpec] = scala.None,
     ciphertextForRecipient: scala.Option[rt.Blob] = scala.None,
     keyMaterialId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GenerateDataKeyPairResponse {
 

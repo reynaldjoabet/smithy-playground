@@ -7,7 +7,7 @@ final case class ListPolicyTagsResponse(
     tags: tagListType,
     isTruncated: scala.Boolean = false,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListPolicyTagsResponse {
 

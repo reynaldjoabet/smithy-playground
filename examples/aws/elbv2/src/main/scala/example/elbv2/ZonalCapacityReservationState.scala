@@ -10,7 +10,7 @@ final case class ZonalCapacityReservationState(
     state: scala.Option[CapacityReservationStatus] = scala.None,
     availabilityZone: scala.Option[java.lang.String] = scala.None,
     effectiveCapacityUnits: scala.Option[scala.Double] = scala.None
-)
+) derives CanEqual
 
 object ZonalCapacityReservationState {
 

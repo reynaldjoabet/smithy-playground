@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * Represents the response from the server for the request to add custom attributes.
   */
-final case class AddCustomAttributesResponse()
+final case class AddCustomAttributesResponse() derives CanEqual
 
 object AddCustomAttributesResponse {
 

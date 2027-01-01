@@ -12,7 +12,7 @@ final case class ListUsersRequest(
     limit: scala.Option[scala.Int] = scala.None,
     paginationToken: scala.Option[java.lang.String] = scala.None,
     filter: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListUsersRequest {
 

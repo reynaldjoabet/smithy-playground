@@ -13,7 +13,7 @@ final case class AccessDeniedException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "AccessDeniedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object AccessDeniedException {
 

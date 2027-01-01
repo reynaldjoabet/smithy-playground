@@ -8,7 +8,7 @@ final case class ListRetirableGrantsRequest(
     marker: scala.Option[java.lang.String] = scala.None,
     retiringPrincipal: scala.Option[java.lang.String] = scala.None,
     retiringServicePrincipal: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListRetirableGrantsRequest {
 

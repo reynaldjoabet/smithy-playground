@@ -13,7 +13,7 @@ final case class ValidationException(
       rt.ShapeId("smithy.framework", "ValidationException"),
       message,
       "client"
-    )
+    ) derives CanEqual
 
 object ValidationException {
 

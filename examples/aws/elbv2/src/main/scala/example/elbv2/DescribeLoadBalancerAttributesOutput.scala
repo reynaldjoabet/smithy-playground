@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DescribeLoadBalancerAttributesOutput(
     attributes: scala.Option[LoadBalancerAttributes] = scala.None
-)
+) derives CanEqual
 
 object DescribeLoadBalancerAttributesOutput {
 

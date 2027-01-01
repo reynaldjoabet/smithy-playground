@@ -12,7 +12,7 @@ final case class InvalidConfigurationRequestException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidConfigurationRequestException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidConfigurationRequestException {
 

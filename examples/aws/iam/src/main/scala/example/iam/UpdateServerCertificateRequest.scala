@@ -7,7 +7,7 @@ final case class UpdateServerCertificateRequest(
     serverCertificateName: java.lang.String,
     newPath: scala.Option[java.lang.String] = scala.None,
     newServerCertificateName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object UpdateServerCertificateRequest {
 

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class UploadSigningCertificateResponse(
     certificate: SigningCertificate
-)
+) derives CanEqual
 
 object UploadSigningCertificateResponse {
 

@@ -25,7 +25,7 @@ final case class AllQueryStringTypesInput(
     queryIntegerEnum: scala.Option[IntegerEnum] = scala.None,
     queryIntegerEnumList: scala.Option[IntegerEnumList] = scala.None,
     queryParamsMapOfStringList: scala.Option[StringListMap] = scala.None
-)
+) derives CanEqual
 
 object AllQueryStringTypesInput {
 

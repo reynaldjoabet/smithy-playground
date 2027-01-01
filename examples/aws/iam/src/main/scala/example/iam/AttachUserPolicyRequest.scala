@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class AttachUserPolicyRequest(
     userName: java.lang.String,
     policyArn: java.lang.String
-)
+) derives CanEqual
 
 object AttachUserPolicyRequest {
 

@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class RemoveTagsInput(
     resourceArns: scala.Option[ResourceArns] = scala.None,
     tagKeys: scala.Option[TagKeys] = scala.None
-)
+) derives CanEqual
 
 object RemoveTagsInput {
 

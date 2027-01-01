@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class RiskExceptionConfigurationType(
     blockedIPRangeList: scala.Option[BlockedIPRangeListType] = scala.None,
     skippedIPRangeList: scala.Option[SkippedIPRangeListType] = scala.None
-)
+) derives CanEqual
 
 object RiskExceptionConfigurationType {
 

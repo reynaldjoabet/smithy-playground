@@ -9,7 +9,7 @@ final case class GetForecastInput(
     token: scala.Option[java.lang.String] = scala.None,
     units: scala.Option[Units] = scala.None,
     detail: scala.Option[Detail] = scala.None
-)
+) derives CanEqual
 
 object GetForecastInput {
 

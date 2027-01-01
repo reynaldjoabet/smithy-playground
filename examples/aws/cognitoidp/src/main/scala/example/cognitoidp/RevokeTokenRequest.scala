@@ -8,7 +8,7 @@ final case class RevokeTokenRequest(
     clientId: java.lang.String,
     clientSecret: scala.Option[java.lang.String] = scala.None,
     revokeAssociatedSessions: scala.Option[RevokeAssociatedSessionsType] = scala.None
-)
+) derives CanEqual
 
 object RevokeTokenRequest {
 

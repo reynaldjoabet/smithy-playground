@@ -7,7 +7,7 @@ final case class DescribeTargetHealthInput(
     targetGroupArn: scala.Option[java.lang.String] = scala.None,
     targets: scala.Option[TargetDescriptions] = scala.None,
     include: scala.Option[ListOfDescribeTargetHealthIncludeOptions] = scala.None
-)
+) derives CanEqual
 
 object DescribeTargetHealthInput {
 

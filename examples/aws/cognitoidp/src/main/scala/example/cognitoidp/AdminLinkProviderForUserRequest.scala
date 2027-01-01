@@ -7,7 +7,7 @@ final case class AdminLinkProviderForUserRequest(
     userPoolId: java.lang.String,
     destinationUser: ProviderUserIdentifierType,
     sourceUser: ProviderUserIdentifierType
-)
+) derives CanEqual
 
 object AdminLinkProviderForUserRequest {
 

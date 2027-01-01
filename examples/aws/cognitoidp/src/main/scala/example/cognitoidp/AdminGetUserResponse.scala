@@ -17,7 +17,7 @@ final case class AdminGetUserResponse(
     mfaOptions: scala.Option[MFAOptionListType] = scala.None,
     preferredMfaSetting: scala.Option[java.lang.String] = scala.None,
     userMFASettingList: scala.Option[UserMFASettingListType] = scala.None
-)
+) derives CanEqual
 
 object AdminGetUserResponse {
 

@@ -9,7 +9,7 @@ final case class InvalidEndpointException(
       rt.ShapeId("com.amazonaws.dynamodb", "InvalidEndpointException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidEndpointException {
 

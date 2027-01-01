@@ -7,7 +7,7 @@ final case class DeleteSecretResponse(
     arn: scala.Option[java.lang.String] = scala.None,
     name: scala.Option[java.lang.String] = scala.None,
     deletionDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object DeleteSecretResponse {
 

@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class CreateAccessKeyResponse(
     accessKey: AccessKey
-)
+) derives CanEqual
 
 object CreateAccessKeyResponse {
 

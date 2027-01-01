@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ChangeMessageVisibilityBatchRequest(
     queueUrl: java.lang.String,
     entries: ChangeMessageVisibilityBatchRequestEntryList
-)
+) derives CanEqual
 
 object ChangeMessageVisibilityBatchRequest {
 

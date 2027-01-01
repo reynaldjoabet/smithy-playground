@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class TestPayloadStructureInputOutput(
     testId: scala.Option[java.lang.String] = scala.None,
     payloadConfig: scala.Option[PayloadConfig] = scala.None
-)
+) derives CanEqual
 
 object TestPayloadStructureInputOutput {
 

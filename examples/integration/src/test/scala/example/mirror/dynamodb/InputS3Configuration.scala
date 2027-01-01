@@ -12,7 +12,7 @@ final case class InputS3Configuration(
     s3KeyPrefix: scala.Option[java.lang.String] = scala.None,
     inputFormat: BulkOperationInputFormat,
     inputCompressionType: scala.Option[InputCompressionType] = scala.None
-)
+) derives CanEqual
 
 object InputS3Configuration {
 

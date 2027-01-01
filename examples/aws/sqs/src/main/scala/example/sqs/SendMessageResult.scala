@@ -12,7 +12,7 @@ final case class SendMessageResult(
     md5OfMessageSystemAttributes: scala.Option[java.lang.String] = scala.None,
     messageId: scala.Option[java.lang.String] = scala.None,
     sequenceNumber: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object SendMessageResult {
 

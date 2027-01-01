@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class WebAuthnMfaSettingsType(
     enabled: scala.Boolean = false
-)
+) derives CanEqual
 
 object WebAuthnMfaSettingsType {
 

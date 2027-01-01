@@ -8,7 +8,7 @@ final case class UpdateContributorInsightsInput(
     indexName: scala.Option[java.lang.String] = scala.None,
     contributorInsightsAction: ContributorInsightsAction,
     contributorInsightsMode: scala.Option[ContributorInsightsMode] = scala.None
-)
+) derives CanEqual
 
 object UpdateContributorInsightsInput {
 

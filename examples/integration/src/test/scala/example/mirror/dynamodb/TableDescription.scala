@@ -38,7 +38,7 @@ final case class TableDescription(
     warmThroughput: scala.Option[TableWarmThroughputDescription] = scala.None,
     multiRegionConsistency: scala.Option[MultiRegionConsistency] = scala.None,
     vectorIndexes: scala.Option[VectorIndexDescriptionList] = scala.None
-)
+) derives CanEqual
 
 object TableDescription {
 

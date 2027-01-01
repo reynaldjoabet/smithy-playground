@@ -7,7 +7,7 @@ final case class ListDelegationRequestsResponse(
     delegationRequests: scala.Option[delegationRequestsListType] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     isTruncated: scala.Boolean = false
-)
+) derives CanEqual
 
 object ListDelegationRequestsResponse {
 

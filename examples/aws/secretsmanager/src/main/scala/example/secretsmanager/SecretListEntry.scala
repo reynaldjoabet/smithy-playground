@@ -27,7 +27,7 @@ final case class SecretListEntry(
     owningService: scala.Option[java.lang.String] = scala.None,
     createdDate: scala.Option[java.time.Instant] = scala.None,
     primaryRegion: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object SecretListEntry {
 

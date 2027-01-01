@@ -8,7 +8,7 @@ final case class DescribeCustomKeyStoresRequest(
     customKeyStoreName: scala.Option[java.lang.String] = scala.None,
     limit: scala.Option[scala.Int] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object DescribeCustomKeyStoresRequest {
 

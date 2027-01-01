@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class SearchSchemaElement(
     attributeName: java.lang.String,
     searchSchemaElementType: SearchSchemaElementType
-)
+) derives CanEqual
 
 object SearchSchemaElement {
 

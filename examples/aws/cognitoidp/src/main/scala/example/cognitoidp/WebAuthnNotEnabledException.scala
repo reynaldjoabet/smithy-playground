@@ -12,7 +12,7 @@ final case class WebAuthnNotEnabledException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "WebAuthnNotEnabledException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object WebAuthnNotEnabledException {
 

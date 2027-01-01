@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ScheduleKeyDeletionRequest(
     keyId: java.lang.String,
     pendingWindowInDays: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object ScheduleKeyDeletionRequest {
 

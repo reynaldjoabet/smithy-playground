@@ -15,7 +15,7 @@ final case class CreateSecretRequest(
     forceOverwriteReplicaSecret: scala.Option[scala.Boolean] = scala.None,
     `type`: scala.Option[java.lang.String] = scala.None,
     crossAccountPrimaryARN: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CreateSecretRequest {
 

@@ -13,7 +13,7 @@ final case class KMSInvalidStateException(
       rt.ShapeId("com.amazonaws.kms", "KMSInvalidStateException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object KMSInvalidStateException {
 

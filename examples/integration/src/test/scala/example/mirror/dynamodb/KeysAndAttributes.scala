@@ -12,7 +12,7 @@ final case class KeysAndAttributes(
     consistentRead: scala.Option[scala.Boolean] = scala.None,
     projectionExpression: scala.Option[java.lang.String] = scala.None,
     expressionAttributeNames: scala.Option[ExpressionAttributeNameMap] = scala.None
-)
+) derives CanEqual
 
 object KeysAndAttributes {
 

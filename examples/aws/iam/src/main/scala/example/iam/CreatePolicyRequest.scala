@@ -9,7 +9,7 @@ final case class CreatePolicyRequest(
     policyDocument: java.lang.String,
     description: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object CreatePolicyRequest {
 

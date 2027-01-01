@@ -12,7 +12,7 @@ final case class ExpiredImportTokenException(
       rt.ShapeId("com.amazonaws.kms", "ExpiredImportTokenException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ExpiredImportTokenException {
 

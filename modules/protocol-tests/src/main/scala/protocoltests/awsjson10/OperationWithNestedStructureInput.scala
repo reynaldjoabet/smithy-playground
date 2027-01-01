@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class OperationWithNestedStructureInput(
     topLevel: TopLevel
-)
+) derives CanEqual
 
 object OperationWithNestedStructureInput {
 

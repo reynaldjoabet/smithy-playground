@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class UpdateTableOutput(
     tableDescription: scala.Option[TableDescription] = scala.None
-)
+) derives CanEqual
 
 object UpdateTableOutput {
 

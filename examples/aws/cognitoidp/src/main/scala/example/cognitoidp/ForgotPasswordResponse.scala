@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ForgotPasswordResponse(
     codeDeliveryDetails: scala.Option[CodeDeliveryDetailsType] = scala.None
-)
+) derives CanEqual
 
 object ForgotPasswordResponse {
 

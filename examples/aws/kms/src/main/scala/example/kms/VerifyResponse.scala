@@ -7,7 +7,7 @@ final case class VerifyResponse(
     keyId: scala.Option[java.lang.String] = scala.None,
     signatureValid: scala.Boolean = false,
     signingAlgorithm: scala.Option[SigningAlgorithmSpec] = scala.None
-)
+) derives CanEqual
 
 object VerifyResponse {
 

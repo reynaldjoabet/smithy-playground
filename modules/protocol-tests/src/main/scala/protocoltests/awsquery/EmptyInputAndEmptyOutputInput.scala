@@ -3,7 +3,7 @@ package protocoltests.awsquery
 
 import smithy.scala.runtime as rt
 
-final case class EmptyInputAndEmptyOutputInput()
+final case class EmptyInputAndEmptyOutputInput() derives CanEqual
 
 object EmptyInputAndEmptyOutputInput {
 

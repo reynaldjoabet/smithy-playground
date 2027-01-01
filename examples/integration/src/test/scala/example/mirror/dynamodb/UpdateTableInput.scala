@@ -25,7 +25,7 @@ final case class UpdateTableInput(
       scala.None,
     disassociationProtectionEnabled: scala.Option[scala.Boolean] = scala.None,
     vectorIndexUpdates: scala.Option[VectorIndexUpdateList] = scala.None
-)
+) derives CanEqual
 
 object UpdateTableInput {
 

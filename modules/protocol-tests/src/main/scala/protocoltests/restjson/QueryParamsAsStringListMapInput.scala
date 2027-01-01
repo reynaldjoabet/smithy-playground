@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class QueryParamsAsStringListMapInput(
     qux: scala.Option[java.lang.String] = scala.None,
     foo: scala.Option[StringListMap] = scala.None
-)
+) derives CanEqual
 
 object QueryParamsAsStringListMapInput {
 

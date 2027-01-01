@@ -15,7 +15,7 @@ final case class TooManyRegistrationsForTargetIdException(
       ),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyRegistrationsForTargetIdException {
 

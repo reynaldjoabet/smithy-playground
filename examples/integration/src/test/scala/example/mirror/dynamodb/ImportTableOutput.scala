@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ImportTableOutput(
     importTableDescription: ImportTableDescription
-)
+) derives CanEqual
 
 object ImportTableOutput {
 

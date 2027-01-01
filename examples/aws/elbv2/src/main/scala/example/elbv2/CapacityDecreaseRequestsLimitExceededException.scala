@@ -15,7 +15,7 @@ final case class CapacityDecreaseRequestsLimitExceededException(
       ),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CapacityDecreaseRequestsLimitExceededException {
 

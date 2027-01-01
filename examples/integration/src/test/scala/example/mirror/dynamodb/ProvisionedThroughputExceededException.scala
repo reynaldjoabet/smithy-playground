@@ -13,7 +13,7 @@ final case class ProvisionedThroughputExceededException(
       rt.ShapeId("com.amazonaws.dynamodb", "ProvisionedThroughputExceededException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ProvisionedThroughputExceededException {
 

@@ -24,7 +24,7 @@ final case class BulkOperationDescription(
     failureMessage: scala.Option[java.lang.String] = scala.None,
     maxWriteRequestUnits: scala.Option[scala.Long] = scala.None,
     performanceTier: scala.Option[BulkOperationPerformanceTier] = scala.None
-)
+) derives CanEqual
 
 object BulkOperationDescription {
 

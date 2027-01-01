@@ -11,7 +11,7 @@ final case class ClientMetadataURLType(
     url: java.lang.String,
     cachedDate: scala.Option[java.time.Instant] = scala.None,
     expirationDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object ClientMetadataURLType {
 

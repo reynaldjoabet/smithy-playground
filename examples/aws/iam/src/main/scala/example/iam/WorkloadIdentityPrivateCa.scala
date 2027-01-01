@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class WorkloadIdentityPrivateCa(
     certificateAuthorityId: java.lang.String,
     accountId: java.lang.String
-)
+) derives CanEqual
 
 object WorkloadIdentityPrivateCa {
 

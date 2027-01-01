@@ -12,7 +12,7 @@ final case class PriorityInUseException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "PriorityInUseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PriorityInUseException {
 

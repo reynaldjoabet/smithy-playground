@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
   */
 final case class CompromisedCredentialsActionsType(
     eventAction: CompromisedCredentialsEventActionType
-)
+) derives CanEqual
 
 object CompromisedCredentialsActionsType {
 

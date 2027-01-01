@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class Float16Output(
     value: scala.Option[scala.Double] = scala.None
-)
+) derives CanEqual
 
 object Float16Output {
 

@@ -13,7 +13,7 @@ final case class MutualAuthenticationAttributes(
     trustStoreAssociationStatus: scala.Option[TrustStoreAssociationStatusEnum] = scala.None,
     advertiseTrustStoreCaNames: scala.Option[AdvertiseTrustStoreCaNamesEnum] = scala.None,
     clientCertificateIdentityFilters: scala.Option[ClientCertificateIdentityFilters] = scala.None
-)
+) derives CanEqual
 
 object MutualAuthenticationAttributes {
 

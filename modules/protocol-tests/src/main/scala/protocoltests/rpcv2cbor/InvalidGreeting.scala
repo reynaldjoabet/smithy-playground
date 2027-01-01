@@ -12,7 +12,7 @@ final case class InvalidGreeting(
       rt.ShapeId("smithy.protocoltests.rpcv2Cbor", "InvalidGreeting"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidGreeting {
 

@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CreateKeyResponse(
     keyMetadata: scala.Option[KeyMetadata] = scala.None
-)
+) derives CanEqual
 
 object CreateKeyResponse {
 

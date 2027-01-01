@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class TagDescription(
     resourceArn: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[TagList] = scala.None
-)
+) derives CanEqual
 
 object TagDescription {
 

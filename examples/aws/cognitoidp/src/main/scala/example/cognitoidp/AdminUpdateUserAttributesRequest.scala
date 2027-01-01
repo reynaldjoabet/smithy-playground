@@ -11,7 +11,7 @@ final case class AdminUpdateUserAttributesRequest(
     username: java.lang.String,
     userAttributes: AttributeListType,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
-)
+) derives CanEqual
 
 object AdminUpdateUserAttributesRequest {
 

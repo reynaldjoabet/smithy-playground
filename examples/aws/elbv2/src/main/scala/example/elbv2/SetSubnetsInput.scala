@@ -9,7 +9,7 @@ final case class SetSubnetsInput(
     subnetMappings: scala.Option[SubnetMappings] = scala.None,
     ipAddressType: scala.Option[IpAddressType] = scala.None,
     enablePrefixForIpv6SourceNat: scala.Option[EnablePrefixForIpv6SourceNatEnum] = scala.None
-)
+) derives CanEqual
 
 object SetSubnetsInput {
 

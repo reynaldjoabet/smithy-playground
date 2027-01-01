@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * Represents the input of a DescribeLimits operation.
   */
-final case class DescribeLimitsInput()
+final case class DescribeLimitsInput() derives CanEqual
 
 object DescribeLimitsInput {
 

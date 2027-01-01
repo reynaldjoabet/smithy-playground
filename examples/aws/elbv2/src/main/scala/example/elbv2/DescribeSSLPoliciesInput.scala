@@ -8,7 +8,7 @@ final case class DescribeSSLPoliciesInput(
     marker: scala.Option[java.lang.String] = scala.None,
     pageSize: scala.Option[scala.Int] = scala.None,
     loadBalancerType: scala.Option[LoadBalancerTypeEnum] = scala.None
-)
+) derives CanEqual
 
 object DescribeSSLPoliciesInput {
 

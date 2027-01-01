@@ -13,7 +13,7 @@ final case class AuthenticationResultType(
     refreshToken: scala.Option[java.lang.String] = scala.None,
     idToken: scala.Option[java.lang.String] = scala.None,
     newDeviceMetadata: scala.Option[NewDeviceMetadataType] = scala.None
-)
+) derives CanEqual
 
 object AuthenticationResultType {
 

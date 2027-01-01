@@ -15,7 +15,7 @@ final case class UpdateCustomKeyStoreRequest(
     xksProxyAuthenticationCredential: scala.Option[XksProxyAuthenticationCredentialType] =
       scala.None,
     xksProxyConnectivity: scala.Option[XksProxyConnectivityType] = scala.None
-)
+) derives CanEqual
 
 object UpdateCustomKeyStoreRequest {
 

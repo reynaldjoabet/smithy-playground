@@ -15,7 +15,7 @@ final case class Update(
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =
       scala.None
-)
+) derives CanEqual
 
 object Update {
 

@@ -10,7 +10,7 @@ final case class ChangeMessageVisibilityBatchRequestEntry(
     id: java.lang.String,
     receiptHandle: java.lang.String,
     visibilityTimeout: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object ChangeMessageVisibilityBatchRequestEntry {
 

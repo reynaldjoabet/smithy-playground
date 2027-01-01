@@ -10,7 +10,7 @@ final case class AdminForgetDeviceRequest(
     userPoolId: java.lang.String,
     username: java.lang.String,
     deviceKey: java.lang.String
-)
+) derives CanEqual
 
 object AdminForgetDeviceRequest {
 

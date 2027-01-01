@@ -35,7 +35,7 @@ final case class UserPoolClientType(
     authSessionValidity: scala.Option[scala.Int] = scala.None,
     refreshTokenRotation: scala.Option[RefreshTokenRotationType] = scala.None,
     clientType: scala.Option[ClientTypeType] = scala.None
-)
+) derives CanEqual
 
 object UserPoolClientType {
 

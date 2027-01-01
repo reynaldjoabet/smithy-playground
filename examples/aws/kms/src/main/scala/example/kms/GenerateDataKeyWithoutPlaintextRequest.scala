@@ -10,7 +10,7 @@ final case class GenerateDataKeyWithoutPlaintextRequest(
     numberOfBytes: scala.Option[scala.Int] = scala.None,
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object GenerateDataKeyWithoutPlaintextRequest {
 

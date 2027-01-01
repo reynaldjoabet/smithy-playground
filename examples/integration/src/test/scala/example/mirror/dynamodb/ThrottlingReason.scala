@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class ThrottlingReason(
     reason: scala.Option[java.lang.String] = scala.None,
     resource: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ThrottlingReason {
 

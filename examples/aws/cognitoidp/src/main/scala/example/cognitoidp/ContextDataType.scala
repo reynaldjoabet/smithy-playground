@@ -13,7 +13,7 @@ final case class ContextDataType(
     serverPath: java.lang.String,
     httpHeaders: HttpHeaderList,
     encodedData: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ContextDataType {
 

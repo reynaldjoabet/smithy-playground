@@ -12,7 +12,7 @@ final case class BatchRequestTooLong(
       rt.ShapeId("com.amazonaws.sqs", "BatchRequestTooLong"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object BatchRequestTooLong {
 

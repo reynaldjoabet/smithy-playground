@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UntagSAMLProviderRequest(
     samlProviderArn: java.lang.String,
     tagKeys: tagKeyListType
-)
+) derives CanEqual
 
 object UntagSAMLProviderRequest {
 

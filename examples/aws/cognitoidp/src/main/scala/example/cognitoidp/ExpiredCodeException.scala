@@ -12,7 +12,7 @@ final case class ExpiredCodeException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "ExpiredCodeException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ExpiredCodeException {
 

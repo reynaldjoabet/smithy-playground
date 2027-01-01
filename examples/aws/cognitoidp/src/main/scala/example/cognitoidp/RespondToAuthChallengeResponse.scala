@@ -12,7 +12,7 @@ final case class RespondToAuthChallengeResponse(
     challengeParameters: scala.Option[ChallengeParametersType] = scala.None,
     authenticationResult: scala.Option[AuthenticationResultType] = scala.None,
     availableChallenges: scala.Option[AvailableChallengeListType] = scala.None
-)
+) derives CanEqual
 
 object RespondToAuthChallengeResponse {
 

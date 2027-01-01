@@ -10,7 +10,7 @@ final case class UserAttributeUpdateSettingsType(
     attributesRequireVerificationBeforeUpdate: scala.Option[
       AttributesRequireVerificationBeforeUpdateType
     ] = scala.None
-)
+) derives CanEqual
 
 object UserAttributeUpdateSettingsType {
 

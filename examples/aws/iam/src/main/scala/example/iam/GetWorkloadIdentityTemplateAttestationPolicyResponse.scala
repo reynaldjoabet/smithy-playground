@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class GetWorkloadIdentityTemplateAttestationPolicyResponse(
     workloadIdentityTemplateArn: java.lang.String,
     attestationPolicy: java.lang.String
-)
+) derives CanEqual
 
 object GetWorkloadIdentityTemplateAttestationPolicyResponse {
 

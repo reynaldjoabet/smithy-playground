@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UpdateProvisionedLimitRequest(
     limitDefinition: LimitDefinitionType,
     requestedLimitValue: scala.Int = 0
-)
+) derives CanEqual
 
 object UpdateProvisionedLimitRequest {
 

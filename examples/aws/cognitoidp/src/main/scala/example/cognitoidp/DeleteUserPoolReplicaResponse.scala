@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DeleteUserPoolReplicaResponse(
     userPoolReplica: scala.Option[UserPoolReplicaType] = scala.None
-)
+) derives CanEqual
 
 object DeleteUserPoolReplicaResponse {
 

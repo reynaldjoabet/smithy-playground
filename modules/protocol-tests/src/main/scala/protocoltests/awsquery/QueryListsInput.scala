@@ -10,7 +10,7 @@ final case class QueryListsInput(
     listArgWithXmlNameMember: scala.Option[ListWithXmlName] = scala.None,
     flattenedListArgWithXmlName: scala.Option[ListWithXmlName] = scala.None,
     nestedWithList: scala.Option[NestedStructWithList] = scala.None
-)
+) derives CanEqual
 
 object QueryListsInput {
 

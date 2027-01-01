@@ -12,7 +12,7 @@ final case class DuplicateListenerException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "DuplicateListenerException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DuplicateListenerException {
 

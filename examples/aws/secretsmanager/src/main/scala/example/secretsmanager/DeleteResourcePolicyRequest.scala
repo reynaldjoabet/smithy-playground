@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DeleteResourcePolicyRequest(
     secretId: java.lang.String,
     policyName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object DeleteResourcePolicyRequest {
 

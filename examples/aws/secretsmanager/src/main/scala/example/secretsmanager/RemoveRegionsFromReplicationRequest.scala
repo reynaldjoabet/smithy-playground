@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class RemoveRegionsFromReplicationRequest(
     secretId: java.lang.String,
     removeReplicaRegions: RemoveReplicaRegionListType
-)
+) derives CanEqual
 
 object RemoveRegionsFromReplicationRequest {
 

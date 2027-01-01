@@ -15,7 +15,7 @@ final case class TooManyTrustStoreRevocationEntriesException(
       ),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyTrustStoreRevocationEntriesException {
 

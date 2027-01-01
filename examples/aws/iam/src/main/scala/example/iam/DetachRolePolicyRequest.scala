@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DetachRolePolicyRequest(
     roleName: java.lang.String,
     policyArn: java.lang.String
-)
+) derives CanEqual
 
 object DetachRolePolicyRequest {
 

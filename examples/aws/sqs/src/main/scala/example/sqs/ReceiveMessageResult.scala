@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ReceiveMessageResult(
     messages: scala.Option[MessageList] = scala.None
-)
+) derives CanEqual
 
 object ReceiveMessageResult {
 

@@ -11,7 +11,7 @@ final case class GenerateDataKeyRequest(
     grantTokens: scala.Option[GrantTokenList] = scala.None,
     recipient: scala.Option[RecipientInfo] = scala.None,
     dryRun: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object GenerateDataKeyRequest {
 

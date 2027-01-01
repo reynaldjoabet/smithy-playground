@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DescribeResourceServerRequest(
     userPoolId: java.lang.String,
     identifier: java.lang.String
-)
+) derives CanEqual
 
 object DescribeResourceServerRequest {
 

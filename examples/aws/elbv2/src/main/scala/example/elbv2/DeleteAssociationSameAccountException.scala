@@ -12,7 +12,7 @@ final case class DeleteAssociationSameAccountException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "DeleteAssociationSameAccountException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DeleteAssociationSameAccountException {
 

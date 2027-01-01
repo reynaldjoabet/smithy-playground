@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class CreateTrustStoreOutput(
     trustStores: scala.Option[TrustStores] = scala.None
-)
+) derives CanEqual
 
 object CreateTrustStoreOutput {
 

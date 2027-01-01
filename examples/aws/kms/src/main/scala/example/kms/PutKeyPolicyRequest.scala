@@ -8,7 +8,7 @@ final case class PutKeyPolicyRequest(
     policyName: scala.Option[java.lang.String] = scala.None,
     policy: java.lang.String,
     bypassPolicyLockoutSafetyCheck: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object PutKeyPolicyRequest {
 

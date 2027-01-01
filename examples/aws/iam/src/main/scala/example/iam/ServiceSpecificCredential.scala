@@ -17,7 +17,7 @@ final case class ServiceSpecificCredential(
     serviceSpecificCredentialId: java.lang.String,
     userName: java.lang.String,
     status: statusType
-)
+) derives CanEqual
 
 object ServiceSpecificCredential {
 

@@ -11,7 +11,7 @@ final case class BatchResultErrorEntry(
     senderFault: scala.Boolean = false,
     code: java.lang.String,
     message: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object BatchResultErrorEntry {
 

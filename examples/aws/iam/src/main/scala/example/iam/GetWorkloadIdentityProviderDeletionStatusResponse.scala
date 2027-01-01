@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class GetWorkloadIdentityProviderDeletionStatusResponse(
     workloadIdentityProviderArn: java.lang.String,
     status: DeletionTaskStatusType
-)
+) derives CanEqual
 
 object GetWorkloadIdentityProviderDeletionStatusResponse {
 

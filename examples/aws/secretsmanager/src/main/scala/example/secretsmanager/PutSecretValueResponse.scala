@@ -8,7 +8,7 @@ final case class PutSecretValueResponse(
     name: scala.Option[java.lang.String] = scala.None,
     versionId: scala.Option[java.lang.String] = scala.None,
     versionStages: scala.Option[SecretVersionStagesType] = scala.None
-)
+) derives CanEqual
 
 object PutSecretValueResponse {
 

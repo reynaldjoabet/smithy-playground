@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class Day(
     date: scala.Option[java.time.Instant] = scala.None,
     copy_ : scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object Day {
 

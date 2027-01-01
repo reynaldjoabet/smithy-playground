@@ -16,7 +16,7 @@ final case class CIMDPolicyType(
     urlPatterns: scala.Option[URLPatternListType] = scala.None,
     creationDate: scala.Option[java.time.Instant] = scala.None,
     lastModifiedDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object CIMDPolicyType {
 

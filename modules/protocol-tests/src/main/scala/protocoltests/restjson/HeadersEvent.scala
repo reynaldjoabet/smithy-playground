@@ -12,7 +12,7 @@ final case class HeadersEvent(
     blobHeader: scala.Option[rt.Blob] = scala.None,
     stringHeader: scala.Option[java.lang.String] = scala.None,
     timestampHeader: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object HeadersEvent {
 

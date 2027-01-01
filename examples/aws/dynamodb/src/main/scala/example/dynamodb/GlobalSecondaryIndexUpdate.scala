@@ -10,7 +10,7 @@ final case class GlobalSecondaryIndexUpdate(
     update: scala.Option[UpdateGlobalSecondaryIndexAction] = scala.None,
     create: scala.Option[CreateGlobalSecondaryIndexAction] = scala.None,
     delete: scala.Option[DeleteGlobalSecondaryIndexAction] = scala.None
-)
+) derives CanEqual
 
 object GlobalSecondaryIndexUpdate {
 

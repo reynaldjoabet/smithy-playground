@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetRoleTemplateVersionRequest(
     templateArn: java.lang.String,
     minorVersion: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object GetRoleTemplateVersionRequest {
 

@@ -7,7 +7,7 @@ final case class GetSecretValueRequest(
     secretId: java.lang.String,
     versionId: scala.Option[java.lang.String] = scala.None,
     versionStage: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GetSecretValueRequest {
 

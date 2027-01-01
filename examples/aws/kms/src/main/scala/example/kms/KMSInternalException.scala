@@ -12,7 +12,7 @@ final case class KMSInternalException(
       rt.ShapeId("com.amazonaws.kms", "KMSInternalException"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object KMSInternalException {
 

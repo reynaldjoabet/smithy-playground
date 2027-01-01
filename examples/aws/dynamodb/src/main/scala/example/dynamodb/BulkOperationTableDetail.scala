@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class BulkOperationTableDetail(
     tableName: scala.Option[java.lang.String] = scala.None,
     tableId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object BulkOperationTableDetail {
 

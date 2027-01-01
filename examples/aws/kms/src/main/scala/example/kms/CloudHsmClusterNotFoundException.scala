@@ -13,7 +13,7 @@ final case class CloudHsmClusterNotFoundException(
       rt.ShapeId("com.amazonaws.kms", "CloudHsmClusterNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CloudHsmClusterNotFoundException {
 

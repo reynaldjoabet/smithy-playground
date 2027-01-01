@@ -9,7 +9,7 @@ final case class KinesisStreamingDestinationOutput(
     destinationStatus: scala.Option[DestinationStatus] = scala.None,
     enableKinesisStreamingConfiguration: scala.Option[EnableKinesisStreamingConfiguration] =
       scala.None
-)
+) derives CanEqual
 
 object KinesisStreamingDestinationOutput {
 

@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-final case class DeleteUserPoolDomainResponse()
+final case class DeleteUserPoolDomainResponse() derives CanEqual
 
 object DeleteUserPoolDomainResponse {
 

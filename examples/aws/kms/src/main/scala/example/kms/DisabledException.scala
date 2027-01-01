@@ -12,7 +12,7 @@ final case class DisabledException(
       rt.ShapeId("com.amazonaws.kms", "DisabledException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DisabledException {
 

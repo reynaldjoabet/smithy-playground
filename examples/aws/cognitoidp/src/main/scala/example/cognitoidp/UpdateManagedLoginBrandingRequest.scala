@@ -10,7 +10,7 @@ final case class UpdateManagedLoginBrandingRequest(
     useCognitoProvidedValues: scala.Option[scala.Boolean] = scala.None,
     settings: scala.Option[rt.Document] = scala.None,
     assets: scala.Option[AssetListType] = scala.None
-)
+) derives CanEqual
 
 object UpdateManagedLoginBrandingRequest {
 

@@ -12,7 +12,7 @@ final case class ItemCollectionSizeLimitExceededException(
       rt.ShapeId("com.amazonaws.dynamodb", "ItemCollectionSizeLimitExceededException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ItemCollectionSizeLimitExceededException {
 

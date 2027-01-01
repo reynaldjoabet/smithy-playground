@@ -12,7 +12,7 @@ final case class InvalidCertificateException(
       rt.ShapeId("com.amazonaws.iam", "InvalidCertificateException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidCertificateException {
 

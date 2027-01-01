@@ -13,7 +13,7 @@ final case class CreateDelegationRequestRequest(
     notificationChannel: java.lang.String,
     sessionDuration: scala.Int,
     onlySendByOwner: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object CreateDelegationRequestRequest {
 

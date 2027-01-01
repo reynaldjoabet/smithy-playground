@@ -10,7 +10,7 @@ final case class CreateOpenIDConnectProviderRequest(
     tags: scala.Option[tagListType] = scala.None,
     contextProvider: scala.Option[ContextProvider] = scala.None,
     identityCenterInstanceArn: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CreateOpenIDConnectProviderRequest {
 

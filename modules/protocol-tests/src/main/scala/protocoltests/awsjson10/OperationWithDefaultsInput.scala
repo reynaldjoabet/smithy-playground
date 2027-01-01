@@ -8,7 +8,7 @@ final case class OperationWithDefaultsInput(
     clientOptionalDefaults: scala.Option[ClientOptionalDefaults] = scala.None,
     topLevelDefault: scala.Option[java.lang.String] = scala.None,
     otherTopLevelDefault: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object OperationWithDefaultsInput {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class Limit(
     name: scala.Option[java.lang.String] = scala.None,
     max: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object Limit {
 

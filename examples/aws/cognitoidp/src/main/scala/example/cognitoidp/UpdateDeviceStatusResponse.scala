@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * The response to the request to update the device status.
   */
-final case class UpdateDeviceStatusResponse()
+final case class UpdateDeviceStatusResponse() derives CanEqual
 
 object UpdateDeviceStatusResponse {
 

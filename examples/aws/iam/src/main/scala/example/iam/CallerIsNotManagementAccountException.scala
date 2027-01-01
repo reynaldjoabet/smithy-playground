@@ -13,7 +13,7 @@ final case class CallerIsNotManagementAccountException(
       rt.ShapeId("com.amazonaws.iam", "CallerIsNotManagementAccountException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CallerIsNotManagementAccountException {
 

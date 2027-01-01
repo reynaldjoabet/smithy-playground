@@ -11,7 +11,7 @@ final case class AccountTakeoverActionsType(
     lowAction: scala.Option[AccountTakeoverActionType] = scala.None,
     mediumAction: scala.Option[AccountTakeoverActionType] = scala.None,
     highAction: scala.Option[AccountTakeoverActionType] = scala.None
-)
+) derives CanEqual
 
 object AccountTakeoverActionsType {
 

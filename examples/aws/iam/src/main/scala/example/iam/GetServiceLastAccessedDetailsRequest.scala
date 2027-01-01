@@ -7,7 +7,7 @@ final case class GetServiceLastAccessedDetailsRequest(
     jobId: java.lang.String,
     maxItems: scala.Option[scala.Int] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GetServiceLastAccessedDetailsRequest {
 

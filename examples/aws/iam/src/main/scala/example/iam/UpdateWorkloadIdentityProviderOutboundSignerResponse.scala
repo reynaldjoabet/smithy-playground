@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-final case class UpdateWorkloadIdentityProviderOutboundSignerResponse()
+final case class UpdateWorkloadIdentityProviderOutboundSignerResponse() derives CanEqual
 
 object UpdateWorkloadIdentityProviderOutboundSignerResponse {
 

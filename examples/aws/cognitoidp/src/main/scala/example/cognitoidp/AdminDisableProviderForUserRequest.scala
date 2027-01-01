@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class AdminDisableProviderForUserRequest(
     userPoolId: java.lang.String,
     user: ProviderUserIdentifierType
-)
+) derives CanEqual
 
 object AdminDisableProviderForUserRequest {
 

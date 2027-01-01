@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class DescribeTermsRequest(
     termsId: java.lang.String,
     userPoolId: java.lang.String
-)
+) derives CanEqual
 
 object DescribeTermsRequest {
 

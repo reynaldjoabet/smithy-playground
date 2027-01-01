@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class SendMessageBatchResult(
     successful: SendMessageBatchResultEntryList,
     failed: BatchResultErrorEntryList
-)
+) derives CanEqual
 
 object SendMessageBatchResult {
 

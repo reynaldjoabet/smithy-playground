@@ -11,7 +11,7 @@ final case class GlobalTableGlobalSecondaryIndexSettingsUpdate(
     provisionedWriteCapacityUnits: scala.Option[scala.Long] = scala.None,
     provisionedWriteCapacityAutoScalingSettingsUpdate: scala.Option[AutoScalingSettingsUpdate] =
       scala.None
-)
+) derives CanEqual
 
 object GlobalTableGlobalSecondaryIndexSettingsUpdate {
 

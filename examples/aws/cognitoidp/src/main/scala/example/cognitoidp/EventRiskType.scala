@@ -11,7 +11,7 @@ final case class EventRiskType(
     riskDecision: scala.Option[RiskDecisionType] = scala.None,
     riskLevel: scala.Option[RiskLevelType] = scala.None,
     compromisedCredentialsDetected: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object EventRiskType {
 

@@ -11,7 +11,7 @@ final case class CodeDeliveryDetailsType(
     destination: scala.Option[java.lang.String] = scala.None,
     deliveryMedium: scala.Option[DeliveryMediumType] = scala.None,
     attributeName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CodeDeliveryDetailsType {
 

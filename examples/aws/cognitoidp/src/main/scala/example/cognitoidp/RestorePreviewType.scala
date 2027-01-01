@@ -11,7 +11,7 @@ final case class RestorePreviewType(
     createCount: scala.Long = 0L,
     updateCount: scala.Long = 0L,
     deleteCount: scala.Long = 0L
-)
+) derives CanEqual
 
 object RestorePreviewType {
 

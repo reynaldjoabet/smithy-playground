@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class DeleteGlobalSecondaryIndexAction(
     indexName: java.lang.String
-)
+) derives CanEqual
 
 object DeleteGlobalSecondaryIndexAction {
 

@@ -10,7 +10,7 @@ final case class BatchWriteItemOutput(
     unprocessedItems: scala.Option[BatchWriteItemRequestMap] = scala.None,
     itemCollectionMetrics: scala.Option[ItemCollectionMetricsPerTable] = scala.None,
     consumedCapacity: scala.Option[ConsumedCapacityMultiple] = scala.None
-)
+) derives CanEqual
 
 object BatchWriteItemOutput {
 

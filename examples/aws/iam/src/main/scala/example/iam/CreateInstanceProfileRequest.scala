@@ -7,7 +7,7 @@ final case class CreateInstanceProfileRequest(
     instanceProfileName: java.lang.String,
     path: scala.Option[java.lang.String] = scala.None,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object CreateInstanceProfileRequest {
 

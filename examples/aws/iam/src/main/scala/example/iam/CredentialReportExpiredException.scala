@@ -12,7 +12,7 @@ final case class CredentialReportExpiredException(
       rt.ShapeId("com.amazonaws.iam", "CredentialReportExpiredException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CredentialReportExpiredException {
 

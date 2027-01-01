@@ -13,7 +13,7 @@ final case class SourceTableFeatureDetails(
     timeToLiveDescription: scala.Option[TimeToLiveDescription] = scala.None,
     sseDescription: scala.Option[SSEDescription] = scala.None,
     vectorIndexes: scala.Option[VectorIndexes] = scala.None
-)
+) derives CanEqual
 
 object SourceTableFeatureDetails {
 

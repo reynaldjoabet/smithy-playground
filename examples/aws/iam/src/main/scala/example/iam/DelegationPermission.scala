@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class DelegationPermission(
     policyTemplateArn: scala.Option[java.lang.String] = scala.None,
     parameters: scala.Option[policyParameterListType] = scala.None
-)
+) derives CanEqual
 
 object DelegationPermission {
 

@@ -10,7 +10,7 @@ final case class ListUserPoolClientSecretsRequest(
     userPoolId: java.lang.String,
     clientId: java.lang.String,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListUserPoolClientSecretsRequest {
 

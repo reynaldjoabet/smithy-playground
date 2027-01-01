@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ResetServiceSpecificCredentialRequest(
     userName: scala.Option[java.lang.String] = scala.None,
     serviceSpecificCredentialId: java.lang.String
-)
+) derives CanEqual
 
 object ResetServiceSpecificCredentialRequest {
 

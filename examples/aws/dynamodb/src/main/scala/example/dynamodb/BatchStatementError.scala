@@ -10,7 +10,7 @@ final case class BatchStatementError(
     code: scala.Option[BatchStatementErrorCodeEnum] = scala.None,
     message: scala.Option[java.lang.String] = scala.None,
     item: scala.Option[AttributeMap] = scala.None
-)
+) derives CanEqual
 
 object BatchStatementError {
 

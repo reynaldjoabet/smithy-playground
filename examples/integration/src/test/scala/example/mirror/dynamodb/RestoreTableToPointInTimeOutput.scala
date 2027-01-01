@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class RestoreTableToPointInTimeOutput(
     tableDescription: scala.Option[TableDescription] = scala.None
-)
+) derives CanEqual
 
 object RestoreTableToPointInTimeOutput {
 

@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class WorkloadIdentityTemplateDefinitionType(
     templateDefinitionArn: java.lang.String,
     replacementValues: scala.Option[mapStringWorkloadIdentityReplacementValueEntry] = scala.None
-)
+) derives CanEqual
 
 object WorkloadIdentityTemplateDefinitionType {
 

@@ -5,7 +5,8 @@ import smithy.scala.runtime as rt
 
 final case class Busy(
     message: scala.Option[java.lang.String] = scala.None
-) extends rt.ServiceException(rt.ShapeId("example.weather", "Busy"), message.orNull, "server") {
+) extends rt.ServiceException(rt.ShapeId("example.weather", "Busy"), message.orNull, "server")
+    derives CanEqual {
 
   override def smithyRetryable: scala.Boolean  = true
   override def smithyThrottling: scala.Boolean = true

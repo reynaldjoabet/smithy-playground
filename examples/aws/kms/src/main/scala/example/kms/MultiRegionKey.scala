@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class MultiRegionKey(
     arn: scala.Option[java.lang.String] = scala.None,
     region: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object MultiRegionKey {
 

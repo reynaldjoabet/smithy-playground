@@ -13,7 +13,7 @@ final case class XksProxyIncorrectAuthenticationCredentialException(
       rt.ShapeId("com.amazonaws.kms", "XksProxyIncorrectAuthenticationCredentialException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object XksProxyIncorrectAuthenticationCredentialException {
 

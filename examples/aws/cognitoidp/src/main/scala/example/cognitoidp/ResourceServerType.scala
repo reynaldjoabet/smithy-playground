@@ -12,7 +12,7 @@ final case class ResourceServerType(
     name: scala.Option[java.lang.String] = scala.None,
     scopes: scala.Option[ResourceServerScopeListType] = scala.None,
     managedBy: scala.Option[ResourceServerManagedByType] = scala.None
-)
+) derives CanEqual
 
 object ResourceServerType {
 

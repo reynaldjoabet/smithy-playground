@@ -12,7 +12,7 @@ final case class FooError()
       rt.ShapeId("aws.protocoltests.restjson", "FooError"),
       null,
       "server"
-    )
+    ) derives CanEqual
 
 object FooError {
 

@@ -13,7 +13,7 @@ final case class DeleteConflictException(
       rt.ShapeId("com.amazonaws.iam", "DeleteConflictException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DeleteConflictException {
 

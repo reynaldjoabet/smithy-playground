@@ -9,7 +9,7 @@ final case class SparseJsonMapsInputOutput(
     sparseBooleanMap: scala.Option[SparseBooleanMap] = scala.None,
     sparseStringMap: scala.Option[SparseStringMap] = scala.None,
     sparseSetMap: scala.Option[SparseSetMap] = scala.None
-)
+) derives CanEqual
 
 object SparseJsonMapsInputOutput {
 

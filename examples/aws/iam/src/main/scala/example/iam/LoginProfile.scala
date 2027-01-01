@@ -11,7 +11,7 @@ final case class LoginProfile(
     createDate: java.time.Instant,
     passwordResetRequired: scala.Boolean = false,
     maxSigninSessionDuration: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object LoginProfile {
 

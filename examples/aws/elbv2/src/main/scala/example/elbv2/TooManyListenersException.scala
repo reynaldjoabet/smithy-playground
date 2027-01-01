@@ -12,7 +12,7 @@ final case class TooManyListenersException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TooManyListenersException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TooManyListenersException {
 

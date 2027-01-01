@@ -12,7 +12,7 @@ final case class DuplicateTargetGroupNameException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "DuplicateTargetGroupNameException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DuplicateTargetGroupNameException {
 

@@ -10,7 +10,7 @@ final case class AdminCreateUserConfigType(
     allowAdminCreateUserOnly: scala.Boolean = false,
     unusedAccountValidityDays: scala.Int = 0,
     inviteMessageTemplate: scala.Option[MessageTemplateType] = scala.None
-)
+) derives CanEqual
 
 object AdminCreateUserConfigType {
 

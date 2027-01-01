@@ -8,7 +8,7 @@ final case class MalformedBooleanInput(
     booleanInPath: scala.Boolean,
     booleanInQuery: scala.Option[scala.Boolean] = scala.None,
     booleanInHeader: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object MalformedBooleanInput {
 

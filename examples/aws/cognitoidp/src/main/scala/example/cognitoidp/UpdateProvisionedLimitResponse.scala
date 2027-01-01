@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class UpdateProvisionedLimitResponse(
     limit: LimitType
-)
+) derives CanEqual
 
 object UpdateProvisionedLimitResponse {
 

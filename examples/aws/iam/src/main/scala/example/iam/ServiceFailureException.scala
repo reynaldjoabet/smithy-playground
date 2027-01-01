@@ -12,7 +12,7 @@ final case class ServiceFailureException(
       rt.ShapeId("com.amazonaws.iam", "ServiceFailureException"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object ServiceFailureException {
 

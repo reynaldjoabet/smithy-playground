@@ -13,7 +13,7 @@ final case class CreateListenerInput(
     alpnPolicy: scala.Option[AlpnPolicyName] = scala.None,
     tags: scala.Option[TagList] = scala.None,
     mutualAuthentication: scala.Option[MutualAuthenticationAttributes] = scala.None
-)
+) derives CanEqual
 
 object CreateListenerInput {
 

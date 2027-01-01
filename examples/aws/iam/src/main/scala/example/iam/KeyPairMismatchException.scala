@@ -12,7 +12,7 @@ final case class KeyPairMismatchException(
       rt.ShapeId("com.amazonaws.iam", "KeyPairMismatchException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object KeyPairMismatchException {
 

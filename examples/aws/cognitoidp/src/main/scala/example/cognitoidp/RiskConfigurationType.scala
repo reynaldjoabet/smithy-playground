@@ -16,7 +16,7 @@ final case class RiskConfigurationType(
       scala.None,
     riskExceptionConfiguration: scala.Option[RiskExceptionConfigurationType] = scala.None,
     lastModifiedDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object RiskConfigurationType {
 

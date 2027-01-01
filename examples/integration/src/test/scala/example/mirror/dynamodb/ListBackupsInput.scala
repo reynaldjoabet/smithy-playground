@@ -10,7 +10,7 @@ final case class ListBackupsInput(
     timeRangeUpperBound: scala.Option[java.time.Instant] = scala.None,
     exclusiveStartBackupArn: scala.Option[java.lang.String] = scala.None,
     backupType: scala.Option[BackupTypeFilter] = scala.None
-)
+) derives CanEqual
 
 object ListBackupsInput {
 

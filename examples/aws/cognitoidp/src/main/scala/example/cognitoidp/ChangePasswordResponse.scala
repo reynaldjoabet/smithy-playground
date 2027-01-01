@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 /**
   * The response from the server to the change password request.
   */
-final case class ChangePasswordResponse()
+final case class ChangePasswordResponse() derives CanEqual
 
 object ChangePasswordResponse {
 

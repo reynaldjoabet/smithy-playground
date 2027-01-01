@@ -12,7 +12,7 @@ final case class InvalidCaCertificatesBundleException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidCaCertificatesBundleException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidCaCertificatesBundleException {
 

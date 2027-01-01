@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ContinuousBackupsDescription(
     continuousBackupsStatus: ContinuousBackupsStatus,
     pointInTimeRecoveryDescription: scala.Option[PointInTimeRecoveryDescription] = scala.None
-)
+) derives CanEqual
 
 object ContinuousBackupsDescription {
 

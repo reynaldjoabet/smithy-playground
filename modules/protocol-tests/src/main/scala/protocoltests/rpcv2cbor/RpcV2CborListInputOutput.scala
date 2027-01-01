@@ -14,7 +14,7 @@ final case class RpcV2CborListInputOutput(
     nestedStringList: scala.Option[NestedStringList] = scala.None,
     structureList: scala.Option[StructureList] = scala.None,
     blobList: scala.Option[BlobList] = scala.None
-)
+) derives CanEqual
 
 object RpcV2CborListInputOutput {
 

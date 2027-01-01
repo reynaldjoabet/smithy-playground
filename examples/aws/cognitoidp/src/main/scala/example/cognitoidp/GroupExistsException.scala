@@ -13,7 +13,7 @@ final case class GroupExistsException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "GroupExistsException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object GroupExistsException {
 

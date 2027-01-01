@@ -14,7 +14,7 @@ final case class ParameterDefinition(
     isRequired: scala.Boolean = false,
     defaultValue: scala.Option[java.lang.String] = scala.None,
     immutable: scala.Boolean = false
-)
+) derives CanEqual
 
 object ParameterDefinition {
 

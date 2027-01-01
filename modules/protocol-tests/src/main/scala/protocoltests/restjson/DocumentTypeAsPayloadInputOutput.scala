@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DocumentTypeAsPayloadInputOutput(
     documentValue: scala.Option[rt.Document] = scala.None
-)
+) derives CanEqual
 
 object DocumentTypeAsPayloadInputOutput {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class AttributeDefinition(
     attributeName: java.lang.String,
     attributeType: ScalarAttributeType
-)
+) derives CanEqual
 
 object AttributeDefinition {
 

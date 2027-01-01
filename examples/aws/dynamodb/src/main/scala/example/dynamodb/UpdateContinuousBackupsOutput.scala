@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class UpdateContinuousBackupsOutput(
     continuousBackupsDescription: scala.Option[ContinuousBackupsDescription] = scala.None
-)
+) derives CanEqual
 
 object UpdateContinuousBackupsOutput {
 

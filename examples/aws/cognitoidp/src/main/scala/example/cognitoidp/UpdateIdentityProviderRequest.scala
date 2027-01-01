@@ -10,7 +10,7 @@ final case class UpdateIdentityProviderRequest(
     attributeMapping: scala.Option[AttributeMappingType] = scala.None,
     idpIdentifiers: scala.Option[IdpIdentifiersListType] = scala.None,
     acrMapping: scala.Option[AcrMappingType] = scala.None
-)
+) derives CanEqual
 
 object UpdateIdentityProviderRequest {
 

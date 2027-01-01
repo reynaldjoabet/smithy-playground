@@ -10,7 +10,7 @@ final case class JwtValidationActionConfig(
     jwksEndpoint: scala.Option[java.lang.String] = scala.None,
     issuer: scala.Option[java.lang.String] = scala.None,
     additionalClaims: scala.Option[JwtValidationActionAdditionalClaims] = scala.None
-)
+) derives CanEqual
 
 object JwtValidationActionConfig {
 

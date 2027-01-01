@@ -7,7 +7,7 @@ final case class UpdateSigningCertificateRequest(
     userName: scala.Option[java.lang.String] = scala.None,
     certificateId: java.lang.String,
     status: statusType
-)
+) derives CanEqual
 
 object UpdateSigningCertificateRequest {
 

@@ -13,7 +13,7 @@ final case class CloudHsmClusterNotRelatedException(
       rt.ShapeId("com.amazonaws.kms", "CloudHsmClusterNotRelatedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CloudHsmClusterNotRelatedException {
 

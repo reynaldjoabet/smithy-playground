@@ -16,7 +16,7 @@ final case class PasswordHistoryPolicyViolationException(
       ),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PasswordHistoryPolicyViolationException {
 

@@ -11,7 +11,7 @@ final case class AutoScalingTargetTrackingScalingPolicyConfigurationDescription(
     scaleInCooldown: scala.Option[scala.Int] = scala.None,
     scaleOutCooldown: scala.Option[scala.Int] = scala.None,
     targetValue: scala.Double
-)
+) derives CanEqual
 
 object AutoScalingTargetTrackingScalingPolicyConfigurationDescription {
 

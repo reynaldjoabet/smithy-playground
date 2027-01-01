@@ -3,7 +3,7 @@ package example.iam
 
 import smithy.scala.runtime as rt
 
-final case class UpdateRoleResponse()
+final case class UpdateRoleResponse() derives CanEqual
 
 object UpdateRoleResponse {
 

@@ -10,7 +10,7 @@ final case class CreateRuleInput(
     actions: scala.Option[Actions] = scala.None,
     tags: scala.Option[TagList] = scala.None,
     transforms: scala.Option[RuleTransformList] = scala.None
-)
+) derives CanEqual
 
 object CreateRuleInput {
 

@@ -3,7 +3,7 @@ package example.cognitoidp
 
 import smithy.scala.runtime as rt
 
-final case class SetUserMFAPreferenceResponse()
+final case class SetUserMFAPreferenceResponse() derives CanEqual
 
 object SetUserMFAPreferenceResponse {
 

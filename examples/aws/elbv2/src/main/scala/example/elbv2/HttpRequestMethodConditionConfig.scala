@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class HttpRequestMethodConditionConfig(
     values: scala.Option[ListOfString] = scala.None
-)
+) derives CanEqual
 
 object HttpRequestMethodConditionConfig {
 

@@ -8,7 +8,7 @@ final case class TransactWriteItemsInput(
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
     returnItemCollectionMetrics: scala.Option[ReturnItemCollectionMetrics] = scala.None,
     clientRequestToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object TransactWriteItemsInput {
 

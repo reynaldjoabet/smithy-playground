@@ -19,7 +19,7 @@ final case class PutItemInput(
     expressionAttributeValues: scala.Option[ExpressionAttributeValueMap] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =
       scala.None
-)
+) derives CanEqual
 
 object PutItemInput {
 

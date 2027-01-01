@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class GetCSVHeaderResponse(
     userPoolId: scala.Option[java.lang.String] = scala.None,
     csvHeader: scala.Option[ListOfStringTypes] = scala.None
-)
+) derives CanEqual
 
 object GetCSVHeaderResponse {
 

@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class SetRulePrioritiesInput(
     rulePriorities: scala.Option[RulePriorityList] = scala.None
-)
+) derives CanEqual
 
 object SetRulePrioritiesInput {
 

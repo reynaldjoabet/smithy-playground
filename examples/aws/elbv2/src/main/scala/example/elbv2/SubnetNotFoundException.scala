@@ -12,7 +12,7 @@ final case class SubnetNotFoundException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "SubnetNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object SubnetNotFoundException {
 

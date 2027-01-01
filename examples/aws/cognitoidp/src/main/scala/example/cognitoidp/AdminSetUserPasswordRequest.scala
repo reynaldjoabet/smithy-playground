@@ -8,7 +8,7 @@ final case class AdminSetUserPasswordRequest(
     username: java.lang.String,
     password: java.lang.String,
     permanent: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object AdminSetUserPasswordRequest {
 

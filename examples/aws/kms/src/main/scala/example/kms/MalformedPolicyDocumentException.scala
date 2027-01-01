@@ -13,7 +13,7 @@ final case class MalformedPolicyDocumentException(
       rt.ShapeId("com.amazonaws.kms", "MalformedPolicyDocumentException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object MalformedPolicyDocumentException {
 

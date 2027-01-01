@@ -7,7 +7,7 @@ final case class ModifyCapacityReservationInput(
     loadBalancerArn: scala.Option[java.lang.String] = scala.None,
     minimumLoadBalancerCapacity: scala.Option[MinimumLoadBalancerCapacity] = scala.None,
     resetCapacityReservation: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object ModifyCapacityReservationInput {
 

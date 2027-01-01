@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class DeleteMessageBatchResult(
     successful: DeleteMessageBatchResultEntryList,
     failed: BatchResultErrorEntryList
-)
+) derives CanEqual
 
 object DeleteMessageBatchResult {
 

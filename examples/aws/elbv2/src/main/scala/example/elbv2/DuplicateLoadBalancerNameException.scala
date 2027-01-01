@@ -12,7 +12,7 @@ final case class DuplicateLoadBalancerNameException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "DuplicateLoadBalancerNameException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DuplicateLoadBalancerNameException {
 

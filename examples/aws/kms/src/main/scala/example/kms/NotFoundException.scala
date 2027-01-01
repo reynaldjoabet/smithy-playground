@@ -12,7 +12,7 @@ final case class NotFoundException(
       rt.ShapeId("com.amazonaws.kms", "NotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object NotFoundException {
 

@@ -8,7 +8,7 @@ final case class GetMFADeviceResponse(
     serialNumber: java.lang.String,
     enableDate: scala.Option[java.time.Instant] = scala.None,
     certifications: scala.Option[CertificationMapType] = scala.None
-)
+) derives CanEqual
 
 object GetMFADeviceResponse {
 

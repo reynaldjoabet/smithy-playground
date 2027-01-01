@@ -12,7 +12,7 @@ final case class InvalidBatchEntryId(
       rt.ShapeId("com.amazonaws.sqs", "InvalidBatchEntryId"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidBatchEntryId {
 

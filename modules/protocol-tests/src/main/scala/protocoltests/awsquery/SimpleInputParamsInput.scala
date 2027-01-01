@@ -13,7 +13,7 @@ final case class SimpleInputParamsInput(
     qux: scala.Option[rt.Blob] = scala.None,
     fooEnum: scala.Option[FooEnum] = scala.None,
     integerEnum: scala.Option[IntegerEnum] = scala.None
-)
+) derives CanEqual
 
 object SimpleInputParamsInput {
 

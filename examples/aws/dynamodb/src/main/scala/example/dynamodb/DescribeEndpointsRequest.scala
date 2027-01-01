@@ -3,7 +3,7 @@ package example.dynamodb
 
 import smithy.scala.runtime as rt
 
-final case class DescribeEndpointsRequest()
+final case class DescribeEndpointsRequest() derives CanEqual
 
 object DescribeEndpointsRequest {
 

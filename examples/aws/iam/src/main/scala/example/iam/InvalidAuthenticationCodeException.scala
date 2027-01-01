@@ -12,7 +12,7 @@ final case class InvalidAuthenticationCodeException(
       rt.ShapeId("com.amazonaws.iam", "InvalidAuthenticationCodeException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidAuthenticationCodeException {
 

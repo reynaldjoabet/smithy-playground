@@ -15,7 +15,7 @@ final case class ReceiveMessageRequest(
     visibilityTimeout: scala.Option[scala.Int] = scala.None,
     waitTimeSeconds: scala.Option[scala.Int] = scala.None,
     receiveRequestAttemptId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ReceiveMessageRequest {
 

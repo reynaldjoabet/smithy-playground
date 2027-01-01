@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class SetIpAddressTypeOutput(
     ipAddressType: scala.Option[IpAddressType] = scala.None
-)
+) derives CanEqual
 
 object SetIpAddressTypeOutput {
 

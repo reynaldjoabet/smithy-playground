@@ -12,7 +12,7 @@ final case class MessageAttributeValue(
     stringListValues: scala.Option[StringList] = scala.None,
     binaryListValues: scala.Option[BinaryList] = scala.None,
     dataType: java.lang.String
-)
+) derives CanEqual
 
 object MessageAttributeValue {
 

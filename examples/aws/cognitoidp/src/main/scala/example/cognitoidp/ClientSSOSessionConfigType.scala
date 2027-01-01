@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class ClientSSOSessionConfigType(
     maxValidityMinutes: scala.Int
-)
+) derives CanEqual
 
 object ClientSSOSessionConfigType {
 

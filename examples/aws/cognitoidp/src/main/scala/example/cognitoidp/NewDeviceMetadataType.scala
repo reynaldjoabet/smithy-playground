@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class NewDeviceMetadataType(
     deviceKey: scala.Option[java.lang.String] = scala.None,
     deviceGroupKey: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object NewDeviceMetadataType {
 

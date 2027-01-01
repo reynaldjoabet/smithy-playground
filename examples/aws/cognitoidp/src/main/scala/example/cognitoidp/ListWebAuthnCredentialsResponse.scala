@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ListWebAuthnCredentialsResponse(
     credentials: WebAuthnCredentialDescriptionListType,
     nextToken: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListWebAuthnCredentialsResponse {
 

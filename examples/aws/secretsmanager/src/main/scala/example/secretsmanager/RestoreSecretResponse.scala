@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class RestoreSecretResponse(
     arn: scala.Option[java.lang.String] = scala.None,
     name: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object RestoreSecretResponse {
 

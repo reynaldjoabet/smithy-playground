@@ -13,7 +13,7 @@ final case class ReplicationStatusType(
     status: scala.Option[StatusType] = scala.None,
     statusMessage: scala.Option[java.lang.String] = scala.None,
     lastAccessedDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object ReplicationStatusType {
 

@@ -12,7 +12,7 @@ final case class ImportKeyMaterialRequest(
     importType: scala.Option[ImportType] = scala.None,
     keyMaterialDescription: scala.Option[java.lang.String] = scala.None,
     keyMaterialId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ImportKeyMaterialRequest {
 

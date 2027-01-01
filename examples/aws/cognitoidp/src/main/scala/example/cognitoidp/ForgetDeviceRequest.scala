@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ForgetDeviceRequest(
     accessToken: scala.Option[java.lang.String] = scala.None,
     deviceKey: java.lang.String
-)
+) derives CanEqual
 
 object ForgetDeviceRequest {
 

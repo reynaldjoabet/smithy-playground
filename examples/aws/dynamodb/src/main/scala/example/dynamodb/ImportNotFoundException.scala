@@ -12,7 +12,7 @@ final case class ImportNotFoundException(
       rt.ShapeId("com.amazonaws.dynamodb", "ImportNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ImportNotFoundException {
 

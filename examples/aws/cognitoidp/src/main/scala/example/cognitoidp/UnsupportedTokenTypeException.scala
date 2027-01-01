@@ -12,7 +12,7 @@ final case class UnsupportedTokenTypeException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UnsupportedTokenTypeException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UnsupportedTokenTypeException {
 

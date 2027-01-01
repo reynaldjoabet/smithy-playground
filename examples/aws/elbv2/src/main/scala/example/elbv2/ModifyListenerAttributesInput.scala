@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class ModifyListenerAttributesInput(
     listenerArn: scala.Option[java.lang.String] = scala.None,
     attributes: scala.Option[ListenerAttributes] = scala.None
-)
+) derives CanEqual
 
 object ModifyListenerAttributesInput {
 

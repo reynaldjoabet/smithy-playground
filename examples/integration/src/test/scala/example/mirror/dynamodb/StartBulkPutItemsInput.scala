@@ -10,7 +10,7 @@ final case class StartBulkPutItemsInput(
     tableName: java.lang.String,
     maxWriteRequestUnits: scala.Option[scala.Long] = scala.None,
     performanceTier: scala.Option[BulkOperationPerformanceTier] = scala.None
-)
+) derives CanEqual
 
 object StartBulkPutItemsInput {
 

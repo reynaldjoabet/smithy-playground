@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GetGroupRequest(
     groupName: java.lang.String,
     userPoolId: java.lang.String
-)
+) derives CanEqual
 
 object GetGroupRequest {
 

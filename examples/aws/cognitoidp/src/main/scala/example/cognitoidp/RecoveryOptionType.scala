@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class RecoveryOptionType(
     priority: scala.Int,
     name: RecoveryOptionNameType
-)
+) derives CanEqual
 
 object RecoveryOptionType {
 

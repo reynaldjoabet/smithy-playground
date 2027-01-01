@@ -7,7 +7,7 @@ final case class ListServiceSpecificCredentialsResponse(
     serviceSpecificCredentials: scala.Option[ServiceSpecificCredentialsListType] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None,
     isTruncated: scala.Boolean = false
-)
+) derives CanEqual
 
 object ListServiceSpecificCredentialsResponse {
 

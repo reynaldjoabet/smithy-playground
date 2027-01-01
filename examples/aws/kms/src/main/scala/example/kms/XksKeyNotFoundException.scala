@@ -12,7 +12,7 @@ final case class XksKeyNotFoundException(
       rt.ShapeId("com.amazonaws.kms", "XksKeyNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object XksKeyNotFoundException {
 

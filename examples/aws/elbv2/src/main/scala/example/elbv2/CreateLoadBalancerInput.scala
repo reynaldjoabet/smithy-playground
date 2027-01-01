@@ -15,7 +15,7 @@ final case class CreateLoadBalancerInput(
     customerOwnedIpv4Pool: scala.Option[java.lang.String] = scala.None,
     enablePrefixForIpv6SourceNat: scala.Option[EnablePrefixForIpv6SourceNatEnum] = scala.None,
     ipamPools: scala.Option[IpamPools] = scala.None
-)
+) derives CanEqual
 
 object CreateLoadBalancerInput {
 

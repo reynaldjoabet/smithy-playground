@@ -13,7 +13,7 @@ final case class ComplexError(
       rt.ShapeId("smithy.protocoltests.rpcv2Cbor", "ComplexError"),
       null,
       "client"
-    )
+    ) derives CanEqual
 
 object ComplexError {
 

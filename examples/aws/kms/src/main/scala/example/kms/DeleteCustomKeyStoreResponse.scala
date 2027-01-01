@@ -3,7 +3,7 @@ package example.kms
 
 import smithy.scala.runtime as rt
 
-final case class DeleteCustomKeyStoreResponse()
+final case class DeleteCustomKeyStoreResponse() derives CanEqual
 
 object DeleteCustomKeyStoreResponse {
 

@@ -12,7 +12,7 @@ final case class DuplicateTrustStoreNameException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "DuplicateTrustStoreNameException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object DuplicateTrustStoreNameException {
 

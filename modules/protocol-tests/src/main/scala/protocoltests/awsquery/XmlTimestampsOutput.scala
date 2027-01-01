@@ -11,7 +11,7 @@ final case class XmlTimestampsOutput(
     epochSecondsOnTarget: scala.Option[java.time.Instant] = scala.None,
     httpDate: scala.Option[java.time.Instant] = scala.None,
     httpDateOnTarget: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object XmlTimestampsOutput {
 

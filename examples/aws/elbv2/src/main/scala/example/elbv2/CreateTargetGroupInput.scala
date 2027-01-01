@@ -23,7 +23,7 @@ final case class CreateTargetGroupInput(
     ipAddressType: scala.Option[TargetGroupIpAddressTypeEnum] = scala.None,
     targetControlPort: scala.Option[scala.Int] = scala.None,
     quicCidEncryptionEnabled: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object CreateTargetGroupInput {
 

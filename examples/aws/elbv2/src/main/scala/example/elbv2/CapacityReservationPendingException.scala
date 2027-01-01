@@ -12,7 +12,7 @@ final case class CapacityReservationPendingException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "CapacityReservationPendingException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CapacityReservationPendingException {
 

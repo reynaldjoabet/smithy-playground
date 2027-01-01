@@ -12,7 +12,7 @@ final case class InvalidGrantTokenException(
       rt.ShapeId("com.amazonaws.kms", "InvalidGrantTokenException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidGrantTokenException {
 

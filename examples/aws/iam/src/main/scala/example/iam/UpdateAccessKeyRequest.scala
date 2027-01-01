@@ -7,7 +7,7 @@ final case class UpdateAccessKeyRequest(
     userName: scala.Option[java.lang.String] = scala.None,
     accessKeyId: java.lang.String,
     status: statusType
-)
+) derives CanEqual
 
 object UpdateAccessKeyRequest {
 

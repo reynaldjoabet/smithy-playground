@@ -11,7 +11,7 @@ final case class AutoScalingPolicyDescription(
     targetTrackingScalingPolicyConfiguration: scala.Option[
       AutoScalingTargetTrackingScalingPolicyConfigurationDescription
     ] = scala.None
-)
+) derives CanEqual
 
 object AutoScalingPolicyDescription {
 

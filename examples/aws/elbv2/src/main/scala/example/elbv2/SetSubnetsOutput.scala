@@ -7,7 +7,7 @@ final case class SetSubnetsOutput(
     availabilityZones: scala.Option[AvailabilityZones] = scala.None,
     ipAddressType: scala.Option[IpAddressType] = scala.None,
     enablePrefixForIpv6SourceNat: scala.Option[EnablePrefixForIpv6SourceNatEnum] = scala.None
-)
+) derives CanEqual
 
 object SetSubnetsOutput {
 

@@ -8,7 +8,7 @@ final case class ListSecretVersionIdsResponse(
     nextToken: scala.Option[java.lang.String] = scala.None,
     arn: scala.Option[java.lang.String] = scala.None,
     name: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ListSecretVersionIdsResponse {
 

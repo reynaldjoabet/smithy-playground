@@ -7,7 +7,7 @@ final case class UpdateServiceSpecificCredentialRequest(
     userName: scala.Option[java.lang.String] = scala.None,
     serviceSpecificCredentialId: java.lang.String,
     status: statusType
-)
+) derives CanEqual
 
 object UpdateServiceSpecificCredentialRequest {
 

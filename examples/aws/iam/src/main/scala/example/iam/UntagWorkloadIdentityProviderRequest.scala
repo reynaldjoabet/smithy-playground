@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UntagWorkloadIdentityProviderRequest(
     workloadIdentityProviderArn: java.lang.String,
     tagKeys: tagKeyListType
-)
+) derives CanEqual
 
 object UntagWorkloadIdentityProviderRequest {
 

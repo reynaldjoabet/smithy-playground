@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class HttpQueryParamsOnlyInput(
     queryMap: scala.Option[QueryMap] = scala.None
-)
+) derives CanEqual
 
 object HttpQueryParamsOnlyInput {
 

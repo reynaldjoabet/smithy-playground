@@ -16,7 +16,7 @@ final case class Action(
     fixedResponseConfig: scala.Option[FixedResponseActionConfig] = scala.None,
     forwardConfig: scala.Option[ForwardActionConfig] = scala.None,
     jwtValidationConfig: scala.Option[JwtValidationActionConfig] = scala.None
-)
+) derives CanEqual
 
 object Action {
 

@@ -11,7 +11,7 @@ final case class PointInTimeRecoveryDescription(
     recoveryPeriodInDays: scala.Option[scala.Int] = scala.None,
     earliestRestorableDateTime: scala.Option[java.time.Instant] = scala.None,
     latestRestorableDateTime: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object PointInTimeRecoveryDescription {
 

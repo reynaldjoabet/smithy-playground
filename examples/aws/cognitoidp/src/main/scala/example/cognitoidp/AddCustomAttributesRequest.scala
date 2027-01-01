@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class AddCustomAttributesRequest(
     userPoolId: java.lang.String,
     customAttributes: CustomAttributesListType
-)
+) derives CanEqual
 
 object AddCustomAttributesRequest {
 

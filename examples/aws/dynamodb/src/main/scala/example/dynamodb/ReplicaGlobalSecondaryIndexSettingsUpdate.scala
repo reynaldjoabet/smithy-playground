@@ -11,7 +11,7 @@ final case class ReplicaGlobalSecondaryIndexSettingsUpdate(
     provisionedReadCapacityUnits: scala.Option[scala.Long] = scala.None,
     provisionedReadCapacityAutoScalingSettingsUpdate: scala.Option[AutoScalingSettingsUpdate] =
       scala.None
-)
+) derives CanEqual
 
 object ReplicaGlobalSecondaryIndexSettingsUpdate {
 

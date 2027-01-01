@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class DescribeUserPoolDomainResponse(
     domainDescription: scala.Option[DomainDescriptionType] = scala.None
-)
+) derives CanEqual
 
 object DescribeUserPoolDomainResponse {
 

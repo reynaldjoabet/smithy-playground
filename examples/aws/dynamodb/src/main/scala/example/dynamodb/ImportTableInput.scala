@@ -10,7 +10,7 @@ final case class ImportTableInput(
     inputFormatOptions: scala.Option[InputFormatOptions] = scala.None,
     inputCompressionType: scala.Option[InputCompressionType] = scala.None,
     tableCreationParameters: TableCreationParameters
-)
+) derives CanEqual
 
 object ImportTableInput {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class ForwardActionConfig(
     targetGroups: scala.Option[TargetGroupList] = scala.None,
     targetGroupStickinessConfig: scala.Option[TargetGroupStickinessConfig] = scala.None
-)
+) derives CanEqual
 
 object ForwardActionConfig {
 

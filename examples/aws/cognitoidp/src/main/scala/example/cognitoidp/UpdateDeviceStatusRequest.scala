@@ -10,7 +10,7 @@ final case class UpdateDeviceStatusRequest(
     accessToken: java.lang.String,
     deviceKey: java.lang.String,
     deviceRememberedStatus: scala.Option[DeviceRememberedStatusType] = scala.None
-)
+) derives CanEqual
 
 object UpdateDeviceStatusRequest {
 

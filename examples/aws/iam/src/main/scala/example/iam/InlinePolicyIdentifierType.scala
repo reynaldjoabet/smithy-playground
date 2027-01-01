@@ -11,7 +11,7 @@ final case class InlinePolicyIdentifierType(
     policyName: java.lang.String,
     attachmentType: AttachmentType,
     attachmentName: java.lang.String
-)
+) derives CanEqual
 
 object InlinePolicyIdentifierType {
 

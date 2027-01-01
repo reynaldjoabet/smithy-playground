@@ -9,7 +9,7 @@ final case class ModifyRuleInput(
     actions: scala.Option[Actions] = scala.None,
     transforms: scala.Option[RuleTransformList] = scala.None,
     resetTransforms: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object ModifyRuleInput {
 

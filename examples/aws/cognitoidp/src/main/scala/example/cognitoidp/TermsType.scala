@@ -16,7 +16,7 @@ final case class TermsType(
     links: LinksType,
     creationDate: java.time.Instant,
     lastModifiedDate: java.time.Instant
-)
+) derives CanEqual
 
 object TermsType {
 

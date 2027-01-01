@@ -12,7 +12,7 @@ final case class TargetGroupAssociationLimitException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "TargetGroupAssociationLimitException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object TargetGroupAssociationLimitException {
 

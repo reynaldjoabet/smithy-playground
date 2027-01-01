@@ -13,7 +13,7 @@ final case class QueueDeletedRecently(
       rt.ShapeId("com.amazonaws.sqs", "QueueDeletedRecently"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object QueueDeletedRecently {
 

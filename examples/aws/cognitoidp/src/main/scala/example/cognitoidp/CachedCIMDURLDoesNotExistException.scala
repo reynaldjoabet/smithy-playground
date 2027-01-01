@@ -13,7 +13,7 @@ final case class CachedCIMDURLDoesNotExistException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "CachedCIMDURLDoesNotExistException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CachedCIMDURLDoesNotExistException {
 

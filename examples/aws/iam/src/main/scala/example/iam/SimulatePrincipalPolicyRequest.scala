@@ -17,7 +17,7 @@ final case class SimulatePrincipalPolicyRequest(
     resourceHandlingOption: scala.Option[java.lang.String] = scala.None,
     maxItems: scala.Option[scala.Int] = scala.None,
     marker: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object SimulatePrincipalPolicyRequest {
 

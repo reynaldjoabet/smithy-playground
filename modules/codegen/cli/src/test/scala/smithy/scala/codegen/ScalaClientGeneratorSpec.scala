@@ -242,6 +242,11 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
     assert(k.contains("case UnknownMember(name: java.lang.String)"), k)
   }
 
+  test("structures and errors can be compared under strictEquality") {
+    for (name <- List("Day", "GetForecastInput", "Busy"))
+      assert(src(name).contains(" derives CanEqual"), src(name))
+  }
+
   test("errors extend ServiceException and say whether they're retryable") {
     val b = src("Busy")
     assert(

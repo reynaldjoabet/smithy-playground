@@ -8,7 +8,7 @@ import smithy.scala.runtime as rt
   */
 final case class AddUserPoolClientSecretResponse(
     clientSecretDescriptor: scala.Option[ClientSecretDescriptorType] = scala.None
-)
+) derives CanEqual
 
 object AddUserPoolClientSecretResponse {
 

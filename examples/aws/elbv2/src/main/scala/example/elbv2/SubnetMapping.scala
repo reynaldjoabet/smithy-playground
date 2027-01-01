@@ -12,7 +12,7 @@ final case class SubnetMapping(
     privateIPv4Address: scala.Option[java.lang.String] = scala.None,
     iPv6Address: scala.Option[java.lang.String] = scala.None,
     sourceNatIpv6Prefix: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object SubnetMapping {
 

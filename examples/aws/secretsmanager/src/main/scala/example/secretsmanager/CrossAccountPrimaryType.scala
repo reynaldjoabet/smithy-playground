@@ -11,7 +11,7 @@ final case class CrossAccountPrimaryType(
     primarySecretARN: scala.Option[java.lang.String] = scala.None,
     replicationStatus: scala.Option[StatusType] = scala.None,
     statusMessage: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CrossAccountPrimaryType {
 

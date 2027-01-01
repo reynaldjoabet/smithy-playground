@@ -7,7 +7,7 @@ final case class CreateQueueRequest(
     queueName: java.lang.String,
     attributes: scala.Option[QueueAttributeMap] = scala.None,
     tags: scala.Option[TagMap] = scala.None
-)
+) derives CanEqual
 
 object CreateQueueRequest {
 

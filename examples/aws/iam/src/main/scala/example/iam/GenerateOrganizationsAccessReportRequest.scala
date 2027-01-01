@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class GenerateOrganizationsAccessReportRequest(
     entityPath: java.lang.String,
     organizationsPolicyId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object GenerateOrganizationsAccessReportRequest {
 

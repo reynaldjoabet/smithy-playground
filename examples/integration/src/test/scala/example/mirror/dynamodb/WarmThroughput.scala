@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class WarmThroughput(
     readUnitsPerSecond: scala.Option[scala.Long] = scala.None,
     writeUnitsPerSecond: scala.Option[scala.Long] = scala.None
-)
+) derives CanEqual
 
 object WarmThroughput {
 

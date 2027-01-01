@@ -10,7 +10,7 @@ final case class UserPoolClientDescription(
     clientId: scala.Option[java.lang.String] = scala.None,
     userPoolId: scala.Option[java.lang.String] = scala.None,
     clientName: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object UserPoolClientDescription {
 

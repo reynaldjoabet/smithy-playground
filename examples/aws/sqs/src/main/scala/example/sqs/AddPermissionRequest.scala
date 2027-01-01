@@ -8,7 +8,7 @@ final case class AddPermissionRequest(
     label: java.lang.String,
     awsAccountIds: AWSAccountIdList,
     actions: ActionNameList
-)
+) derives CanEqual
 
 object AddPermissionRequest {
 

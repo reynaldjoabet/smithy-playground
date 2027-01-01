@@ -9,7 +9,7 @@ final case class UpdateGroupRequest(
     description: scala.Option[java.lang.String] = scala.None,
     roleArn: scala.Option[java.lang.String] = scala.None,
     precedence: scala.Option[scala.Int] = scala.None
-)
+) derives CanEqual
 
 object UpdateGroupRequest {
 

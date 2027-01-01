@@ -3,7 +3,7 @@ package protocoltests.rpcv2cbor
 
 import smithy.scala.runtime as rt
 
-final case class EmptyStructure()
+final case class EmptyStructure() derives CanEqual
 
 object EmptyStructure {
 

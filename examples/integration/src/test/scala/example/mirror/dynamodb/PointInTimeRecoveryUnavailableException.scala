@@ -12,7 +12,7 @@ final case class PointInTimeRecoveryUnavailableException(
       rt.ShapeId("com.amazonaws.dynamodb", "PointInTimeRecoveryUnavailableException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object PointInTimeRecoveryUnavailableException {
 

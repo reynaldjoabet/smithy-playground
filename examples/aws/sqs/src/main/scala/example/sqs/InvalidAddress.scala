@@ -12,7 +12,7 @@ final case class InvalidAddress(
       rt.ShapeId("com.amazonaws.sqs", "InvalidAddress"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidAddress {
 

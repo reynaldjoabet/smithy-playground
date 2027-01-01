@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class HttpPrefixHeadersInResponseOutput(
     prefixHeaders: scala.Option[StringMap] = scala.None
-)
+) derives CanEqual
 
 object HttpPrefixHeadersInResponseOutput {
 

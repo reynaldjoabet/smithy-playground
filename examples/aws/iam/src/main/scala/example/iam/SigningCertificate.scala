@@ -12,7 +12,7 @@ final case class SigningCertificate(
     certificateBody: java.lang.String,
     status: statusType,
     uploadDate: scala.Option[java.time.Instant] = scala.None
-)
+) derives CanEqual
 
 object SigningCertificate {
 

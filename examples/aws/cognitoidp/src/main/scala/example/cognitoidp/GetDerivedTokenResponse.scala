@@ -12,7 +12,7 @@ final case class GetDerivedTokenResponse(
     tokenType: OAuthTokenTypeType,
     expiresIn: scala.Int = 0,
     scopes: scala.Option[ScopeListType] = scala.None
-)
+) derives CanEqual
 
 object GetDerivedTokenResponse {
 

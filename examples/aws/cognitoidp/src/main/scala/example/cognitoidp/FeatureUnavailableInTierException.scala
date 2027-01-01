@@ -13,7 +13,7 @@ final case class FeatureUnavailableInTierException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "FeatureUnavailableInTierException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object FeatureUnavailableInTierException {
 

@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class FailoverType(
     secondaryRegion: java.lang.String,
     primaryRoute53HealthCheckId: java.lang.String
-)
+) derives CanEqual
 
 object FailoverType {
 

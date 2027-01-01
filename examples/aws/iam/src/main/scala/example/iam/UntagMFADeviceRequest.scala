@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class UntagMFADeviceRequest(
     serialNumber: java.lang.String,
     tagKeys: tagKeyListType
-)
+) derives CanEqual
 
 object UntagMFADeviceRequest {
 

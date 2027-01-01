@@ -15,7 +15,7 @@ final case class User(
     passwordLastUsed: scala.Option[java.time.Instant] = scala.None,
     permissionsBoundary: scala.Option[AttachedPermissionsBoundary] = scala.None,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object User {
 

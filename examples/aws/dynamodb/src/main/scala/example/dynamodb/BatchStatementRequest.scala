@@ -12,7 +12,7 @@ final case class BatchStatementRequest(
     consistentRead: scala.Option[scala.Boolean] = scala.None,
     returnValuesOnConditionCheckFailure: scala.Option[ReturnValuesOnConditionCheckFailure] =
       scala.None
-)
+) derives CanEqual
 
 object BatchStatementRequest {
 

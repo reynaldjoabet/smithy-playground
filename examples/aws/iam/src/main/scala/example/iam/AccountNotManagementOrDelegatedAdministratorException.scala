@@ -13,7 +13,7 @@ final case class AccountNotManagementOrDelegatedAdministratorException(
       rt.ShapeId("com.amazonaws.iam", "AccountNotManagementOrDelegatedAdministratorException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object AccountNotManagementOrDelegatedAdministratorException {
 

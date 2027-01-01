@@ -10,7 +10,7 @@ final case class AdminSetUserMFAPreferenceRequest(
     webAuthnMfaSettings: scala.Option[WebAuthnMfaSettingsType] = scala.None,
     username: java.lang.String,
     userPoolId: java.lang.String
-)
+) derives CanEqual
 
 object AdminSetUserMFAPreferenceRequest {
 

@@ -7,7 +7,7 @@ final case class SetUserPoolSessionConfigurationRequest(
     userPoolId: java.lang.String,
     userSessionTracking: UserSessionTrackingType,
     tokenSession: UserPoolTokenSessionConfigType
-)
+) derives CanEqual
 
 object SetUserPoolSessionConfigurationRequest {
 

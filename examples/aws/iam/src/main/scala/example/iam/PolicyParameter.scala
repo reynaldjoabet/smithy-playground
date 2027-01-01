@@ -10,7 +10,7 @@ final case class PolicyParameter(
     name: scala.Option[java.lang.String] = scala.None,
     values: scala.Option[policyParameterValuesListType] = scala.None,
     `type`: scala.Option[PolicyParameterTypeEnum] = scala.None
-)
+) derives CanEqual
 
 object PolicyParameter {
 

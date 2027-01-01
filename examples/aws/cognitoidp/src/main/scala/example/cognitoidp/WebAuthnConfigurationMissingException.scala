@@ -13,7 +13,7 @@ final case class WebAuthnConfigurationMissingException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "WebAuthnConfigurationMissingException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object WebAuthnConfigurationMissingException {
 

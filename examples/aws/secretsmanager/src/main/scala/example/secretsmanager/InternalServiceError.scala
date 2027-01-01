@@ -12,7 +12,7 @@ final case class InternalServiceError(
       rt.ShapeId("com.amazonaws.secretsmanager", "InternalServiceError"),
       message.orNull,
       "server"
-    )
+    ) derives CanEqual
 
 object InternalServiceError {
 

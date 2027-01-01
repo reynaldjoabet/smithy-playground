@@ -13,7 +13,7 @@ final case class ConflictException(
       rt.ShapeId("com.amazonaws.kms", "ConflictException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ConflictException {
 

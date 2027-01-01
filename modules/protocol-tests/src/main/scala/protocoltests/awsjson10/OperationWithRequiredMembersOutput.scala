@@ -16,7 +16,7 @@ final case class OperationWithRequiredMembersOutput(
     requiredFloat: scala.Float,
     requiredDouble: scala.Double,
     requiredMap: RequiredStringMap
-)
+) derives CanEqual
 
 object OperationWithRequiredMembersOutput {
 

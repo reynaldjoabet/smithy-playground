@@ -13,7 +13,7 @@ final case class InvalidSmsRoleAccessPolicyException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "InvalidSmsRoleAccessPolicyException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidSmsRoleAccessPolicyException {
 

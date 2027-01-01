@@ -7,7 +7,7 @@ final case class CreateVirtualMFADeviceRequest(
     path: scala.Option[java.lang.String] = scala.None,
     virtualMFADeviceName: java.lang.String,
     tags: scala.Option[tagListType] = scala.None
-)
+) derives CanEqual
 
 object CreateVirtualMFADeviceRequest {
 

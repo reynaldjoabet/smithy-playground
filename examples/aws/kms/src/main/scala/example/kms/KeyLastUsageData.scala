@@ -12,7 +12,7 @@ final case class KeyLastUsageData(
     timestamp: scala.Option[java.time.Instant] = scala.None,
     cloudTrailEventId: scala.Option[java.lang.String] = scala.None,
     kmsRequestId: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object KeyLastUsageData {
 

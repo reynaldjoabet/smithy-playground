@@ -14,7 +14,7 @@ final case class CreateGrantRequest(
     dryRun: scala.Option[scala.Boolean] = scala.None,
     granteeServicePrincipal: scala.Option[java.lang.String] = scala.None,
     retiringServicePrincipal: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CreateGrantRequest {
 

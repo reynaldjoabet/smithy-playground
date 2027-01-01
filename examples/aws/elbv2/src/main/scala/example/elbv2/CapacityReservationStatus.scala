@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class CapacityReservationStatus(
     code: scala.Option[CapacityReservationStateEnum] = scala.None,
     reason: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object CapacityReservationStatus {
 

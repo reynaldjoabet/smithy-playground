@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class CustomSMSLambdaVersionConfigType(
     lambdaVersion: CustomSMSSenderLambdaVersionType,
     lambdaArn: java.lang.String
-)
+) derives CanEqual
 
 object CustomSMSLambdaVersionConfigType {
 

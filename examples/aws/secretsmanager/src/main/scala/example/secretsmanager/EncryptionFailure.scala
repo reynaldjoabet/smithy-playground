@@ -12,7 +12,7 @@ final case class EncryptionFailure(
       rt.ShapeId("com.amazonaws.secretsmanager", "EncryptionFailure"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object EncryptionFailure {
 

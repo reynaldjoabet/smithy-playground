@@ -10,7 +10,7 @@ final case class GetUserAttributeVerificationCodeRequest(
     accessToken: java.lang.String,
     attributeName: java.lang.String,
     clientMetadata: scala.Option[ClientMetadataType] = scala.None
-)
+) derives CanEqual
 
 object GetUserAttributeVerificationCodeRequest {
 

@@ -12,7 +12,7 @@ final case class ExportNotFoundException(
       rt.ShapeId("com.amazonaws.dynamodb", "ExportNotFoundException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ExportNotFoundException {
 

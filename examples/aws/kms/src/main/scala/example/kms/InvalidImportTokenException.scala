@@ -13,7 +13,7 @@ final case class InvalidImportTokenException(
       rt.ShapeId("com.amazonaws.kms", "InvalidImportTokenException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidImportTokenException {
 

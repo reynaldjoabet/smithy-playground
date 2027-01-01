@@ -10,7 +10,7 @@ final case class BatchWriteItemInput(
     requestItems: BatchWriteItemRequestMap,
     returnConsumedCapacity: scala.Option[ReturnConsumedCapacity] = scala.None,
     returnItemCollectionMetrics: scala.Option[ReturnItemCollectionMetrics] = scala.None
-)
+) derives CanEqual
 
 object BatchWriteItemInput {
 

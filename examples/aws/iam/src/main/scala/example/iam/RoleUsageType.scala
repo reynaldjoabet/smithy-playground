@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class RoleUsageType(
     region: scala.Option[java.lang.String] = scala.None,
     resources: scala.Option[ArnListType] = scala.None
-)
+) derives CanEqual
 
 object RoleUsageType {
 

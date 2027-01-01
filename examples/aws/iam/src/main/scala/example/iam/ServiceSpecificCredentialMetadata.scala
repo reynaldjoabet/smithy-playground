@@ -15,7 +15,7 @@ final case class ServiceSpecificCredentialMetadata(
     expirationDate: scala.Option[java.time.Instant] = scala.None,
     serviceSpecificCredentialId: java.lang.String,
     serviceName: java.lang.String
-)
+) derives CanEqual
 
 object ServiceSpecificCredentialMetadata {
 

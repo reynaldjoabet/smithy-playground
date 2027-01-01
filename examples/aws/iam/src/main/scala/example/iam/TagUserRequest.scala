@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class TagUserRequest(
     userName: java.lang.String,
     tags: tagListType
-)
+) derives CanEqual
 
 object TagUserRequest {
 

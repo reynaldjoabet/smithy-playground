@@ -16,7 +16,7 @@ final case class RuleCondition(
     httpRequestMethodConfig: scala.Option[HttpRequestMethodConditionConfig] = scala.None,
     sourceIpConfig: scala.Option[SourceIpConditionConfig] = scala.None,
     regexValues: scala.Option[ListOfString] = scala.None
-)
+) derives CanEqual
 
 object RuleCondition {
 

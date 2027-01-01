@@ -6,7 +6,7 @@ import smithy.scala.runtime as rt
 final case class HeadersAndExplicitPayloadEvent(
     header: scala.Option[java.lang.String] = scala.None,
     payload: scala.Option[PayloadStructure] = scala.None
-)
+) derives CanEqual
 
 object HeadersAndExplicitPayloadEvent {
 

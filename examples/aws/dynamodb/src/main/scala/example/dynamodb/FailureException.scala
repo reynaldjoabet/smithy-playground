@@ -9,7 +9,7 @@ import smithy.scala.runtime as rt
 final case class FailureException(
     exceptionName: scala.Option[java.lang.String] = scala.None,
     exceptionDescription: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object FailureException {
 

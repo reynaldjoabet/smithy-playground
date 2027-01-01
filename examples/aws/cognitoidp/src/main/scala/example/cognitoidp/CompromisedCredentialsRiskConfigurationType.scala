@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class CompromisedCredentialsRiskConfigurationType(
     eventFilter: scala.Option[EventFiltersType] = scala.None,
     actions: CompromisedCredentialsActionsType
-)
+) derives CanEqual
 
 object CompromisedCredentialsRiskConfigurationType {
 

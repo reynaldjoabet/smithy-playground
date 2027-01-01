@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class PostPlayerActionInput(
     action: scala.Option[PlayerAction] = scala.None
-)
+) derives CanEqual
 
 object PostPlayerActionInput {
 

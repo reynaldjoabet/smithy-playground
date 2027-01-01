@@ -12,7 +12,7 @@ final case class UserNotConfirmedException(
       rt.ShapeId("com.amazonaws.cognitoidentityprovider", "UserNotConfirmedException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object UserNotConfirmedException {
 

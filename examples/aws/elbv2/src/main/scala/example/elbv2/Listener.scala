@@ -16,7 +16,7 @@ final case class Listener(
     defaultActions: scala.Option[Actions] = scala.None,
     alpnPolicy: scala.Option[AlpnPolicyName] = scala.None,
     mutualAuthentication: scala.Option[MutualAuthenticationAttributes] = scala.None
-)
+) derives CanEqual
 
 object Listener {
 

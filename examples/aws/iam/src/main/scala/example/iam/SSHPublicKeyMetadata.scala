@@ -11,7 +11,7 @@ final case class SSHPublicKeyMetadata(
     sshPublicKeyId: java.lang.String,
     status: statusType,
     uploadDate: java.time.Instant
-)
+) derives CanEqual
 
 object SSHPublicKeyMetadata {
 

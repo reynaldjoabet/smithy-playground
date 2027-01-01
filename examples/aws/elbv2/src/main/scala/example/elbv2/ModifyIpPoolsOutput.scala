@@ -5,7 +5,7 @@ import smithy.scala.runtime as rt
 
 final case class ModifyIpPoolsOutput(
     ipamPools: scala.Option[IpamPools] = scala.None
-)
+) derives CanEqual
 
 object ModifyIpPoolsOutput {
 

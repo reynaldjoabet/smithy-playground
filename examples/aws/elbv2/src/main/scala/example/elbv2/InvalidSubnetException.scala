@@ -12,7 +12,7 @@ final case class InvalidSubnetException(
       rt.ShapeId("com.amazonaws.elasticloadbalancingv2", "InvalidSubnetException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object InvalidSubnetException {
 

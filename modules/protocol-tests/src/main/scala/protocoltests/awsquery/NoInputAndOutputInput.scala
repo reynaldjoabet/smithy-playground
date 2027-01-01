@@ -3,7 +3,7 @@ package protocoltests.awsquery
 
 import smithy.scala.runtime as rt
 
-final case class NoInputAndOutputInput()
+final case class NoInputAndOutputInput() derives CanEqual
 
 object NoInputAndOutputInput {
 

@@ -7,7 +7,7 @@ final case class SetUserPoolClientSessionConfigurationRequest(
     userPoolId: java.lang.String,
     clientId: java.lang.String,
     ssoSession: ClientSSOSessionConfigType
-)
+) derives CanEqual
 
 object SetUserPoolClientSessionConfigurationRequest {
 

@@ -12,7 +12,7 @@ final case class ContextProvider(
     subjectSourceKey: java.lang.String,
     subjectTypeValue: scala.Option[java.lang.String] = scala.None,
     subjectTypeSourceKey: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object ContextProvider {
 

@@ -11,7 +11,7 @@ final case class RotateSecretRequest(
     externalSecretRotationMetadata: scala.Option[ExternalSecretRotationMetadataType] = scala.None,
     externalSecretRotationRoleArn: scala.Option[java.lang.String] = scala.None,
     rotateImmediately: scala.Option[scala.Boolean] = scala.None
-)
+) derives CanEqual
 
 object RotateSecretRequest {
 

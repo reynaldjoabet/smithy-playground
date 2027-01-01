@@ -13,7 +13,7 @@ final case class CustomKeyStoreNameInUseException(
       rt.ShapeId("com.amazonaws.kms", "CustomKeyStoreNameInUseException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object CustomKeyStoreNameInUseException {
 

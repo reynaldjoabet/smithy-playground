@@ -12,7 +12,7 @@ final case class ServiceAccessNotEnabledException(
       rt.ShapeId("com.amazonaws.iam", "ServiceAccessNotEnabledException"),
       message.orNull,
       "client"
-    )
+    ) derives CanEqual
 
 object ServiceAccessNotEnabledException {
 

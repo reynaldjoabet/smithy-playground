@@ -10,7 +10,7 @@ import smithy.scala.runtime as rt
 final case class StringAttributeConstraintsType(
     minLength: scala.Option[java.lang.String] = scala.None,
     maxLength: scala.Option[java.lang.String] = scala.None
-)
+) derives CanEqual
 
 object StringAttributeConstraintsType {
 
