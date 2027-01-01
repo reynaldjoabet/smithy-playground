@@ -163,13 +163,9 @@ private final class Generator(
         .filter(_.smithyName.equalsIgnoreCase("message"))
         .flatMap { f =>
           kind(f.target) match {
-            case Kind.Simple("String", _, _) =>
+            // An opaque type over String is a subtype of it, so it needs no conversion.
+            case Kind.Simple("String", _, _) | Kind.Opaque(_, Kind.Simple("String", _, _)) =>
               Some(if (f.mode == Mode.Optional) s"${f.name}.orNull" else f.name)
-            case Kind.Opaque(_, Kind.Simple("String", _, _)) =>
-              Some(
-                if (f.mode == Mode.Optional) s"${f.name}.map(_.value).orNull"
-                else s"${f.name}.value"
-              )
             case _ => None
           }
         }
@@ -287,13 +283,12 @@ private final class Generator(
         o <- outField
       } yield {
         // The two tokens can be different shapes (IAM: `responseMarkerType` out, `markerType` in): as
-        // opaque types, the output token goes back in through their shared base type.
+        // opaque types, the output token is wrapped again in the input's type. An opaque token is
+        // already a subtype of its base type, so a plain input token needs no conversion.
         val token = (kind(o.target), kind(i.target)) match {
-          case (a, b) if a == b                       => None
-          case (Kind.Opaque(_, _), Kind.Opaque(n, _)) => Some(s"t => $n(t.value)")
-          case (Kind.Opaque(_, _), _)                 => Some("t => t.value")
-          case (_, Kind.Opaque(n, _))                 => Some(s"t => $n(t)")
-          case _                                      => None
+          case (a, b) if a == b       => None
+          case (_, Kind.Opaque(n, _)) => Some(s"t => $n(t)")
+          case _                      => None
         }
         PaginationIR(i.name, i.elemType, o.name, o.mode == Mode.Optional, token)
       }

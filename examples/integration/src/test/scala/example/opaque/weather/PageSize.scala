@@ -12,8 +12,6 @@ object PageSize {
 
   def apply(value: scala.Int): PageSize = value
 
-  extension (self: PageSize) def value: scala.Int = self
-
   given codec: rt.SimpleCodec[PageSize] = rt.ShapeCodec.integer
 
   given scala.CanEqual[PageSize, PageSize] = scala.CanEqual.derived

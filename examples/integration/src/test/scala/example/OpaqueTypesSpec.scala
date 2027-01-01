@@ -64,7 +64,9 @@ class OpaqueTypesSpec extends munit.FunSuite {
   test("the value inside, and equality") {
     import example.opaque.weather.*
     val city = CityName("Oslo")
-    assertEquals(city.value, "Oslo")
+    // A CityName is a String, so it needs no conversion to be read.
+    val text: String = city
+    assertEquals(text, "Oslo")
     assert(city == CityName("Oslo"))
     assertEquals(
       read[GetForecastOutput]("""{"next":"t-2","type":{"sunny":{}}}""").next,
@@ -80,8 +82,8 @@ class OpaqueTypesSpec extends munit.FunSuite {
   }
 
   test("a missing required member reads as the base type's zero value") {
-    assertEquals(read[example.opaque.weather.GetForecastInput]("{}").city.value, "")
-    assertEquals(read[example.opaque.mirror.weather.GetForecastInput]("{}").city.value, "")
+    assertEquals(read[example.opaque.weather.GetForecastInput]("{}").city, "")
+    assertEquals(read[example.opaque.mirror.weather.GetForecastInput]("{}").city, "")
   }
 
 }

@@ -9,8 +9,6 @@ object ErrorMessage {
 
   def apply(value: java.lang.String): ErrorMessage = value
 
-  extension (self: ErrorMessage) def value: java.lang.String = self
-
   given codec: rt.SimpleCodec[ErrorMessage] = rt.ShapeCodec.string
 
   given scala.CanEqual[ErrorMessage, ErrorMessage] = scala.CanEqual.derived

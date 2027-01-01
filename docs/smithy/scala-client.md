@@ -358,7 +358,7 @@ The model decides it. The service's protocol trait picks the protocol, and each 
 The chain, from the model to `codec.serialize`:
 
 1. **Model.** The service carries a protocol trait, such as `@awsJson1_0`, `@restJson1`, `@rpcv2Cbor` or `@awsQuery`.
-2. **Codegen.** [ScalaClientGenerator.scala:253-259](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L253-L259) reads that trait and writes it into the generated `ServiceInfo`, for example `protocol = rt.ProtocolInfo.AwsJson1_0`.
+2. **Codegen.** [ScalaClientGenerator.scala:249-255](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L249-L255) reads that trait and writes it into the generated `ServiceInfo`, for example `protocol = rt.ProtocolInfo.AwsJson1_0`.
 3. **Client start-up.** `ClientPipeline` calls `config.protocols.resolve(service)` once.
 4. **Protocol selection.** The [registry](../../modules/runtime/protocol-api/src/main/scala/smithy/scala/runtime/protocols/ProtocolRegistry.scala) looks up a factory by `service.protocol` and checks its result against the requested trait ID. Use `ProtocolRegistry.default.updated(protocol)(factory)` to override one factory or start from `ProtocolRegistry.empty` to opt into individual protocols. The registry is immutable and scoped to the client configuration.
 5. **The protocol class.** Each protocol constructs its codec with the appropriate settings.
@@ -1625,7 +1625,7 @@ A [generator test](../../modules/codegen/cli/src/test/scala/smithy/scala/codegen
 
 `Operation.of` takes `traits: Traits = Traits.empty`, but the default only applies when the generator passes nothing.
 
-What the generator writes ([ScalaClientGenerator.scala:312](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L312)):
+What the generator writes ([ScalaClientGenerator.scala:307](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L307)):
 
 ```scala
 val traits = runtimeTraits(o.op) match {
@@ -1680,9 +1680,9 @@ Smithy enforces selectors when the model is loaded: putting `@required` on an op
 | Call site in `ScalaClientGenerator.scala` | Shape | What it can find |
 |---|---|---|
 | [line 141](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L141) | structure members | `@required`, `@idempotencyToken`, and protocol traits such as `@jsonName` or `@timestampFormat` |
-| [lines 147](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L147), [247](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L247) | structures, lists, maps | `@error`, `@retryable`, `@sparse` |
+| [lines 147](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L147), [243](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L243) | structures, lists, maps | `@error`, `@retryable`, `@sparse` |
 | [line 135](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L135) | simple target shapes | `@mediaType` |
-| [line 312](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L312) | operations | `@http`, `@endpoint` |
+| [line 307](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L307) | operations | `@http`, `@endpoint` |
 
 One shared list, and each call site keeps only what its kind of shape can carry. The core traits are used in the schemas the generator writes (member schemas with `@required`, error structures with `@error` and `@retryable`), not in `Operation.of`.
 
@@ -1700,7 +1700,7 @@ For each shape in the service closure ([Walker](https://github.com/smithy-lang/s
 | `@error` structure | the same, extending `rt.ServiceException`; `@retryable` overrides `smithyRetryable` (and `smithyThrottling`). |
 | `union` | an `enum` with one case per member, in member order (no fields for `Unit` members), plus `UnknownMember(name)` last. The companion has `schema` and `given codec = smithy.scala.hearth.HearthCodec.derived[X](schema)` (`rt.ShapeCodec.union[X](schema)` with `--derivation=mirror`). |
 | `enum`, `intEnum` | an `enum` with a `value`, plus `UnknownValue(raw)`. `knownValues` is `smithy.scala.hearth.HearthCodec.enumValues[X]` (`rt.ShapeCodec.enumValues[X]` with `--derivation=mirror`), `fromValue` looks a value up, and the codec is built from the two. |
-| A named simple shape (`string TableName`) | No file: members use the plain Scala type (`String`), with the shape's traits folded into the member's schema. With `--opaque-types`, `opaque type TableName <: String = String` with `apply`, `value` and its base type's codec ([below](#opaque-types-for-named-simple-shapes)). |
+| A named simple shape (`string TableName`) | No file: members use the plain Scala type (`String`), with the shape's traits folded into the member's schema. With `--opaque-types`, `opaque type TableName <: String = String` with `apply` and its base type's codec ([below](#opaque-types-for-named-simple-shapes)). |
 | `list`, `map` | a type alias to `List` or `Map[String, _]` (elements are `Option` when `@sparse`), and a companion with just `schema`. The runtime's generic `List` and `Map` codecs read the element schema from the member. |
 | An inline `[A]` or `{K: V}` (IDL 2.1) | No file. The assembler turns it into a list or map shape named `_SyntheticListOf__…` and marks it `@synthetic`; members that target it get the plain `List[A]` / `Map[String, V]` type, and the schema is written inline in the `MemberDef`. Member indexes (`1. title`) load as `@smithy.protocols#idx` and need nothing from the generator. |
 | `service` | `<SdkId>Client`: a trait with a method per operation and a `<operation>Paginator` per `@paginated` operation, a companion with `ServiceInfo`, one `rt.Operation.of[I, O](id, rt.TypeRegistry.of[...], auth)` per operation (plus its runtime traits, such as restJson1's `@http`, when it has any), and `apply(config)`. |
@@ -1720,8 +1720,6 @@ object CityName {
 
   def apply(value: java.lang.String): CityName = value
 
-  extension (self: CityName) def value: java.lang.String = self
-
   given codec: rt.SimpleCodec[CityName] = rt.ShapeCodec.string
 
   given scala.CanEqual[CityName, CityName] = scala.CanEqual.derived
@@ -1732,10 +1730,10 @@ object CityName {
 Members take the opaque type: `GetForecastInput(city = CityName("Oslo"), token = Some(PageToken("t-1")))`. `GetForecastInput(city = "Oslo")` doesn't compile, and neither does a `CityName` passed as a `PageToken`.
 
 - **It is still a `String` when you read it.** The `<: java.lang.String` bound makes a `CityName` usable wherever a `String` is; only the other direction needs `CityName(…)` ([why the bound](#why-the-opaque-types-are-bounded-by-their-base-type)).
-- **Nothing changes on the wire, or at runtime.** An opaque type is its base type once compiled, and its member uses the same schema (`rt.Prelude.String` with the shape's traits), so the JSON is byte for byte the plain client's. Default values are wrapped (`ErrorCount(0L)`), and an error's `message` is unwrapped for `getMessage`.
+- **Nothing changes on the wire, or at runtime.** An opaque type is its base type once compiled, and its member uses the same schema (`rt.Prelude.String` with the shape's traits), so the JSON is byte for byte the plain client's. Default values are wrapped (`ErrorCount(0L)`), and an error's `message` goes to `getMessage` as it is.
 - **The codec is the base type's.** Inside its companion, `CityName` is a `String`, so the companion hands over the runtime's `String` codec (`ShapeCodec.string`). Mirror finds it by implicit search, which looks in the companion of an opaque type. An empty `@idempotencyToken` member is filled in for any type bounded by `String`.
 - **Hearth writes it inline, as fast as a `String`.** The companion's given is typed `rt.SimpleCodec`, a sealed subtype of `ShapeCodec` that only the runtime's simple-type codecs have. When the Hearth macro meets an opaque type over a simple type whose codec is a `SimpleCodec`, it writes `writer.writeString(…)` and reads `reader.readString(…)` inline, exactly as for a `String` member. Calling the companion's codec instead cost 0.6–1 µs per write of the 50-attribute DynamoDB item, about 100 extra calls through a lazy val and a function value; [the benchmarks](#what-opaque-types-cost) have the numbers. A codec of your own for an opaque type is a plain `ShapeCodec`, so Hearth still calls it.
-- **Paginators convert between token types.** IAM's operations take a `markerType` and return a `responseMarkerType`. The paginator passes the returned token back as `markerType(t.value)`.
+- **Paginators convert between token types.** IAM's operations take a `markerType` and return a `responseMarkerType`. The paginator passes the returned token back as `markerType(t)`.
 - **Constraints aren't checked.** `apply` accepts any value, even where the model has `@length`, `@pattern` or `@range`. Like the AWS SDKs, the client leaves those to the service, whose limits can change without a new client.
 - **Names that are only the type stay plain.** AWS models name some shapes after their type: `String`, `Long`, `BoxedInteger`, `NullableLong`, `PrimitiveBoolean`, `IntegerObject`, `BooleanType`, `Binary` for a blob. An opaque type adds nothing there, so these stay `String`, `Long` and so on.
 - **Enums aren't affected.** They're already their own types.
@@ -1766,11 +1764,11 @@ GetForecastInput(city = city, token = Some(city))              // doesn't compil
 
 So the bound keeps all of the safety (no raw `String` where a `CityName` belongs, no `CityName` where a `PageToken` belongs), and drops the cost of reading values.
 
-**Without the bound** (`opaque type CityName = java.lang.String`), outside its companion a `CityName` has no relation to `String` at all. Every read needs `.value`:
+**Without the bound** (`opaque type CityName = java.lang.String`), outside its companion a `CityName` has no relation to `String` at all. Each type would need a method such as `value`, and every read would have to call it:
 - `city.value.length` instead of `city.length`;
 - `assertEquals(out.user.userName.value, "alice")`, because munit's `assertEquals` only compares two types when one is a subtype of the other.
 
-That came to dozens of `.value` calls across the specs once the example clients were generated with opaque types, for no extra safety.
+That came to dozens of `.value` calls across the specs once the example clients were generated with opaque types, for no extra safety. With the bound, the generated types have no `value` method, because the value already is a `String`.
 
 The bound doesn't change any of the following:
 - **Construction.** `CityName("Oslo")` is still the only way in, so a value's type still records which shape it came from.
@@ -1778,8 +1776,8 @@ The bound doesn't change any of the following:
 - **The wire format.** It's the same `String` at runtime.
 
 What remains:
-- **`.value` is still there** for the few places where the static type has to be exactly `String`. An example is a generic method whose type parameter would otherwise be inferred as `CityName`.
-- **Comparing an `Option` needs the expected side wrapped.** An `Option[CityName]` and a `Some[String]` aren't subtypes of each other, so `assertEquals(e.message, Some("slow down"))` doesn't compile. Write `Some(ErrorMessage("slow down"))`, or compare `e.message.map(_.value)`.
+- **Sometimes the static type has to be exactly `String`**, for example in a generic method whose type parameter would otherwise be inferred as `CityName`. Say so with a type: `val text: String = city`, or `(city: String)`.
+- **Comparing an `Option` needs the expected side wrapped.** An `Option[CityName]` and a `Some[String]` aren't subtypes of each other, so `assertEquals(e.message, Some("slow down"))` doesn't compile. Write `Some(ErrorMessage("slow down"))`, or give the option its wider type: `(e.message: Option[String])`.
 
 #### What opaque types cost
 

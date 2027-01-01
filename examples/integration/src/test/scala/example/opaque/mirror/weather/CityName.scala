@@ -12,8 +12,6 @@ object CityName {
 
   def apply(value: java.lang.String): CityName = value
 
-  extension (self: CityName) def value: java.lang.String = self
-
   given codec: rt.SimpleCodec[CityName] = rt.ShapeCodec.string
 
   given scala.CanEqual[CityName, CityName] = scala.CanEqual.derived

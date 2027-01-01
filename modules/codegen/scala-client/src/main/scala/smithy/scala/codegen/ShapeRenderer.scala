@@ -61,7 +61,6 @@ private[codegen] object ShapeRenderer {
         documentation +
           s"opaque type $name <: $underlying = $underlying\n\nobject $name {\n\n" +
           s"  def apply(value: $underlying): $name = value\n\n" +
-          s"  extension (self: $name) def value: $underlying = self\n\n" +
           s"  given codec: rt.SimpleCodec[$name] = rt.ShapeCodec.$codec\n\n" +
           s"  given scala.CanEqual[$name, $name] = scala.CanEqual.derived\n}\n"
 
