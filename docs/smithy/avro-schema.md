@@ -2,7 +2,7 @@
 
 [Apache Avro](https://avro.apache.org/) is a binary data format in which the schema isn't optional. The bytes hold values only: no field names, no type tags, no lengths for fixed-size values. A reader can't make sense of them without the schema they were written with. In return, Avro is compact and fast, and it has precise rules for reading data written with an older or newer version of the schema. Its schemas are JSON documents, usually saved as `.avsc` files.
 
-This repo writes Avro with [AvroSchemaCodec](../../modules/codecs/avro/src/main/scala/smithy/scala/runtime/codecs/AvroSchemaCodec.scala) ([Avro for the shape](scala-client.md#avro-for-the-shape-avroschemacodec)), and exports the matching `.avsc` for any Smithy shape with [EventSchemas.scala](../../modules/schema-export/cli/src/main/scala/smithy/scala/codegen/EventSchemas.scala). The companion page, [JSON Schema from Smithy](json-schema.md), does the same for JSON.
+This repo writes Avro with [AvroSchemaCodec](../../modules/codecs/avro/src/main/scala/smithy/scala/runtime/codecs/AvroSchemaCodec.scala) ([Avro for the shape](scala-client.md#avro-for-the-shape-avroschemacodec)), and exports the matching `.avsc` for any Smithy shape with [EventSchemas.scala](../../modules/schema-export/src/main/scala/smithy/scala/codegen/EventSchemas.scala). The companion page, [JSON Schema from Smithy](json-schema.md), does the same for JSON.
 
 ## Why you'd need one when you have Smithy
 

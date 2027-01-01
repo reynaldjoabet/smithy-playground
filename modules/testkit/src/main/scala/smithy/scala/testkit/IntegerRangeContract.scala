@@ -4,7 +4,9 @@ import smithy.scala.runtime.*
 import smithy.scala.runtime.codecs.Codec
 
 /**
-  * Shared integer boundary tests for formats supporting structure round trips.
+  * A number that doesn't fit the Smithy type it is read as is an error in every format, not
+  * truncated to its lowest bits (300 read as the byte 44). Each codec module runs these tests on
+  * its own codecs.
   */
 abstract class IntegerRangeContract(codecs: List[(String, Codec)]) extends munit.FunSuite {
 

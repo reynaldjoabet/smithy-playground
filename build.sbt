@@ -64,8 +64,13 @@ lazy val clientCore = module("clientCore", "modules/runtime/client-core", "clien
 
 // --------------------------------------------------------------------------------------- codecs
 
-lazy val codecJson = module("codecJson", "modules/codecs/json", "codec-json")
+// Tests that every codec module runs on its own codecs.
+lazy val testkit = module("testkit", "modules/testkit", "testkit")
   .dependsOn(runtimeCore)
+  .settings(libraryDependencies += munit, publish / skip := true)
+
+lazy val codecJson = module("codecJson", "modules/codecs/json", "codec-json")
+  .dependsOn(runtimeCore, testkit % Test)
   .settings(
     libraryDependencies ++= Seq(
       "tools.jackson.core" % "jackson-core"     % jacksonVersion,
@@ -76,7 +81,7 @@ lazy val codecJson = module("codecJson", "modules/codecs/json", "codec-json")
 // For rpcv2Cbor: Jackson's CBOR generator and parser, driven like the JSON ones. Depends on codecJson for TreeCodec,
 // since both parse into Jackson's JsonNode.
 lazy val codecCbor = module("codecCbor", "modules/codecs/cbor", "codec-cbor")
-  .dependsOn(codecJson)
+  .dependsOn(codecJson, testkit % Test)
   .settings(
     libraryDependencies += "tools.jackson.dataformat" % "jackson-dataformat-cbor" % jacksonVersion
   )
@@ -87,14 +92,26 @@ lazy val codecFormUrl =
   module("codecFormUrl", "modules/codecs/form-url", "codec-form-url").dependsOn(runtimeCore)
 
 // AvroSchemaCodec: Avro for the shape itself, with an Avro schema made from our Schema. Documents go in as JSON
-// text, hence codecJson.
+// text, hence codecJson. Its tests write generated DynamoDB and Weather shapes, and compare sizes with codecZioBlocks.
 lazy val codecAvro = module("codecAvro", "modules/codecs/avro", "codec-avro")
-  .dependsOn(codecJson)
+  .dependsOn(
+    codecJson,
+    testkit        % Test,
+    codecZioBlocks % Test,
+    exampleDynamo  % Test,
+    exampleWeather % Test
+  )
   .settings(libraryDependencies += "org.apache.avro" % "avro" % "1.12.2")
 
 // The format bridge: shape codecs write a ZIO Blocks DynamicValue, and these modules turn it into bytes.
+// Its tests write generated DynamoDB and Weather shapes.
 lazy val codecZioBlocks = module("codecZioBlocks", "modules/codecs/zio-blocks", "codec-zio-blocks")
-  .dependsOn(runtimeCore)
+  .dependsOn(
+    runtimeCore,
+    testkit        % Test,
+    exampleDynamo  % Test,
+    exampleWeather % Test
+  )
   .settings(
     libraryDependencies ++= Seq(
       "dev.zio" %% "zio-blocks-schema"             % zioBlocksVersion,
@@ -211,17 +228,14 @@ lazy val smithyPlugin = module("smithyPlugin", "modules/codegen/smithy-plugin", 
   .dependsOn(scalaClientGen)
   .settings(libraryDependencies += "software.amazon.smithy" % "smithy-build" % smithyVersion)
 
-lazy val codegen = module("codegen", "modules/codegen/cli", "codegen").dependsOn(smithyPlugin)
+// The command line. ScalaClientGeneratorSpec also runs the generator as a smithy-build plugin.
+lazy val codegen = module("codegen", "modules/codegen/cli", "codegen")
+  .dependsOn(scalaClientGen, smithyPlugin % Test)
 
-lazy val jsonExport = module("jsonExport", "modules/schema-export/json", "json-export")
-  .dependsOn(codegenCore, codecJson)
+// EventSchemas: a JSON Schema and an Avro schema for a Smithy shape, for event payloads.
+lazy val schemaExport = module("schemaExport", "modules/schema-export", "schema-export")
+  .dependsOn(codegenCore, codecJson, codecAvro)
   .settings(libraryDependencies += "software.amazon.smithy" % "smithy-jsonschema" % smithyVersion)
-
-lazy val avroExport = module("avroExport", "modules/schema-export/avro", "avro-export")
-  .dependsOn(codegenCore, codecAvro)
-
-lazy val schemaExport = module("schemaExport", "modules/schema-export/cli", "schema-export")
-  .dependsOn(jsonExport, avroExport)
 
 // --------------------------------------------------------------------------------------- examples and tests
 
@@ -247,21 +261,14 @@ lazy val emulator = exampleProject("emulator", "emulator", awsJson).dependsOn(
   exampleSecrets
 )
 
-lazy val testkit = module("testkit", "modules/testkit", "testkit")
-  .dependsOn(runtimeCore)
-  .settings(libraryDependencies += munit, publish / skip := true)
-
 lazy val integration = exampleProject("integration", "integration", protocols)
   .dependsOn(
     emulator,
     exampleWeather,
     exampleNotes,
     exampleIam,
-    exampleKms,
     exampleElb,
-    codecZioBlocks,
-    schemaExport % Test,
-    testkit      % Test
+    schemaExport % Test
   )
   .settings(libraryDependencies += "com.networknt" % "json-schema-validator" % "3.0.9" % Test)
 

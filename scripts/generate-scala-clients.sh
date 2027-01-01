@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerates the Scala clients in examples/ (codecs derived by Hearth, the default),
-# Mirror-derived copies in its tests, and the clients for Smithy's protocol test services in
+# Mirror-derived copies in the integration project's tests, and the clients for Smithy's protocol test services in
 # modules/protocol-tests, with the generator in modules/codegen.
 # Only sources with this service's generated header are replaced or pruned.
 set -euo pipefail
@@ -30,12 +30,12 @@ generate "$models/elastic-load-balancing-v2/elastic-load-balancing-v2.json" \
 generate "$root/model/weather.smithy" 'example.weather#Weather'              example.weather
 generate "$root/model/notes.smithy"   'example.notes#Notes'                  example.notes
 
-# Copies with the runtime's Mirror derivation, for client-example's ParitySpec.
+# Copies with the runtime's Mirror derivation, for the integration project's ParitySpec.
 mirror="$examples/integration/src/test/scala"
 generate "$models/dynamodb/dynamodb.json"                'com.amazonaws.dynamodb#DynamoDB_20120810' example.mirror.dynamodb "$mirror" --derivation=mirror
 generate "$root/model/weather.smithy" 'example.weather#Weather'              example.mirror.weather  "$mirror" --derivation=mirror
 
-# Copies with --opaque-types (named simple shapes as opaque types), for client-example's OpaqueTypesSpec.
+# Copies with --opaque-types (named simple shapes as opaque types), for the integration project's OpaqueTypesSpec.
 generate "$root/model/weather.smithy" 'example.weather#Weather'              example.opaque.weather  "$mirror" --opaque-types
 generate "$root/model/weather.smithy" 'example.weather#Weather'              example.opaque.mirror.weather "$mirror" '--derivation=mirror --opaque-types'
 

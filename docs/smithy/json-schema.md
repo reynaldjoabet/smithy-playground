@@ -2,7 +2,7 @@
 
 JSON Schema is a vocabulary for describing JSON documents: which properties an object has, their types, which are required, and constraints such as patterns, lengths and ranges. A validator takes a schema and a document, and says whether the document fits. That's all it does: it doesn't say how the document travels, and it knows nothing about operations or errors. In the [three jobs](http-and-formats.md#format-schema-and-protocol-three-separate-jobs) of data format, schema and protocol, it's a schema, for one data format, JSON.
 
-This repo exports a JSON Schema for any Smithy shape with [EventSchemas.scala](../../modules/schema-export/cli/src/main/scala/smithy/scala/codegen/EventSchemas.scala), and [EventSchemasSpec](../../examples/integration/src/test/scala/example/EventSchemasSpec.scala) checks that what `JsonCodec` writes passes it. The companion page, [Avro schemas from Smithy](avro-schema.md), does the same for Avro.
+This repo exports a JSON Schema for any Smithy shape with [EventSchemas.scala](../../modules/schema-export/src/main/scala/smithy/scala/codegen/EventSchemas.scala), and [EventSchemasSpec](../../examples/integration/src/test/scala/example/EventSchemasSpec.scala) checks that what `JsonCodec` writes passes it. The companion page, [Avro schemas from Smithy](avro-schema.md), does the same for Avro.
 
 ## Why you'd need one when you have Smithy
 

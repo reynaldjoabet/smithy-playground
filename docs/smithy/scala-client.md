@@ -12,7 +12,7 @@ The client generator uses an intermediate representation for shapes, services, o
 
 The root aggregates all sbt projects. To compile a single client, run `sbt "exampleWeather/compile"`. Run the shared integration tests with `sbt "integration/testFull"`.
 
-Use `client` for all built-in protocols, or depend on `clientRuntime` plus the protocol projects your service needs. Each protocol artifact registers a `ProtocolProvider` using Java's `ServiceLoader`. When assembling a single JAR, merge the `META-INF/services` entries so all providers remain visible. The runtime still uses JSON for protocol metadata and XML for AWS credential responses.
+Use `client` for all built-in protocols, or depend on `clientRuntime` plus the protocol projects your service needs. Each protocol artifact registers a `ProtocolProvider` using Java's `ServiceLoader`. When assembling a single JAR, merge the `META-INF/services` entries so all providers remain visible. If a service's protocol has no provider, building the client fails with the name of the artifact to add. The runtime still uses JSON for protocol metadata and XML for AWS credential responses.
 
 Set `ClientConfig.endpointResolver` to customize endpoint lookup. An explicit `endpoint` takes precedence. The pipeline resolves the endpoint once per invocation and calls `authPolicy` before each transmission, including retries. The defaults retain regional AWS endpoints and SigV4 signing.
 
@@ -52,7 +52,7 @@ Set `ClientConfig.endpointResolver` to customize endpoint lookup. An explicit `e
 | `scalaClientGen` | [scala-client](../../modules/codegen/scala-client) | Analyzes Scala types and renders shape and service definitions. |
 | `smithyPlugin` | [smithy-plugin](../../modules/codegen/smithy-plugin) | Registers the Scala client generator and a placeholder server plugin. |
 | `codegen` | [cli](../../modules/codegen/cli) | Command-line entry point for client generation. |
-| `schemaExport` | [schema-export](../../modules/schema-export) | Combines the independent `jsonExport` and `avroExport` projects for the `EventSchemas` CLI. |
+| `schemaExport` | [schema-export](../../modules/schema-export) | `EventSchemas`: writes a JSON Schema and an Avro schema for a Smithy shape, from the command line or from code. |
 
 **Examples, tests and benchmarks**: not published. Each example has its own compile target. The integration project holds the cross-service tests.
 
@@ -62,7 +62,7 @@ Set `ClientConfig.endpointResolver` to customize endpoint lookup. An explicit `e
 | `protocolTests` | [modules/protocol-tests](../../modules/protocol-tests) | Clients generated for Smithy's protocol compliance test services (restJson1, rpcv2Cbor, awsQuery, awsJson1_0, awsJson1_1), and the specs that run every client test case against them ([below](#protocol-compliance-tests)). `protocolTestsGen` runs the generator with the test models on its classpath. |
 | `bench` | [modules/bench](../../modules/bench) | JMH benchmarks (sbt-jmh): Jackson's `JsonCodec` against the ZIO Blocks codecs ([results](#speed-jackson-against-zio-blocks)). |
 
-The [testkit](../../modules/testkit) contains the integer range contract shared by JSON, CBOR, Avro and the ZIO Blocks formats. The integration suite supplies the concrete codecs.
+The [testkit](../../modules/testkit) contains the integer range contract shared by JSON, CBOR, Avro and the ZIO Blocks formats. Each codec module runs it on its own codecs.
 
 To measure Scala compilation with Hearth derivation, run `sbt "compileBench/run weather 3"`. Substitute `dynamodb`, `iam` or `cognitoidp` for a larger service. The benchmark invokes the compiler directly for one warmup and three measured compilations, each in a fresh output directory. It includes parsing, type checking, macro expansion and bytecode generation. Compare runs using the same JDK, service and machine.
 
@@ -603,7 +603,7 @@ jsonCodec.serialize(w => Day.codec.write(w, Day.schema, day))   // a JsonShapeWr
 avroCodec.serialize(w => Day.codec.write(w, Day.schema, day))   // an AvroShapeWriter: Avro bytes, same Day.codec
 ```
 
-The tests call it this way ([ParitySpec](../../examples/integration/src/test/scala/example/ParitySpec.scala), [AvroSchemaCodecSpec](../../examples/integration/src/test/scala/example/AvroSchemaCodecSpec.scala), [FormatBridgeSpec](../../examples/integration/src/test/scala/example/FormatBridgeSpec.scala)). In the client, the walk is `Operation.writeInput(w, value)`, which is `input.write(w, input.schema, value)`.
+The tests call it this way ([ParitySpec](../../examples/integration/src/test/scala/example/ParitySpec.scala), [AvroSchemaCodecSpec](../../modules/codecs/avro/src/test/scala/smithy/scala/runtime/codecs/AvroSchemaCodecSpec.scala), [FormatBridgeSpec](../../modules/codecs/zio-blocks/src/test/scala/smithy/scala/runtime/codecs/FormatBridgeSpec.scala)). In the client, the walk is `Operation.writeInput(w, value)`, which is `input.write(w, input.schema, value)`.
 
 So the schema is the shared vocabulary, the codec decides *what*, and the reader or writer decides *how*. The formats never see `Day`, which is why a new format means one new reader and writer pair, with no regeneration.
 
@@ -2314,7 +2314,8 @@ val chain = CredentialsProvider.cached(CredentialsProvider.chain(CredentialsProv
 
 | Test | What it checks |
 |---|---|
-| [CredentialsSpec](../../modules/runtime/client/src/test/scala/smithy/scala/runtime/CredentialsSpec.scala) | Every credential provider against stub servers and temporary files: the chain's skip-or-stop rule, the cache's refresh window (one caller, or the background thread), both profile files (kept, and read again when changed), `credential_process`, `source_profile` (signed `AssumeRole`, loops), STS errors, SSO, web identity token rotation, container URIs and tokens, and IMDSv2. |
+| [CredentialsSpec](../../modules/runtime/auth/src/test/scala/smithy/scala/runtime/auth/CredentialsSpec.scala) | Every credential provider against stub servers and temporary files: the chain's skip-or-stop rule, the cache's refresh window (one caller, or the background thread), both profile files (kept, and read again when changed), `credential_process`, `source_profile` (signed `AssumeRole`, loops), STS errors, SSO, web identity token rotation, container URIs and tokens, and IMDSv2. |
+| [ClientCredentialsSpec](../../modules/runtime/client-runtime/src/test/scala/smithy/scala/runtime/ClientCredentialsSpec.scala) | Which credentials a client uses: the default chain calls STS through the client's transport, and an explicit provider is kept. |
 | [EmulatorCredentialsSpec](../../examples/integration/src/test/scala/example/EmulatorCredentialsSpec.scala) | A `role_arn` + `source_profile` profile against the AWS Emulator's STS: it assumes a role created for the test, then signs an SQS call with the session credentials. Skipped when the emulator isn't running. |
 | [SigV4Spec](../../modules/runtime/auth/src/test/scala/smithy/scala/runtime/auth/SigV4Spec.scala) | Signatures from the AWS SigV4 test suite (`get-vanilla`, `post-vanilla`, `get-vanilla-query-order-key`) session tokens, and whitespace in header values. |
 | [SigningKeyCacheSpec](../../modules/runtime/auth/src/test/scala/smithy/scala/runtime/auth/SigningKeyCacheSpec.scala) | The signing-key cache: one UTC day per key, each part of the key, copies in and out, the oldest entry evicted first, and `get-vanilla` still signed right the day after a key was cached. |
@@ -2323,8 +2324,8 @@ val chain = CredentialsProvider.cached(CredentialsProvider.chain(CredentialsProv
 | [HearthDerivationSpec](../../modules/derivation/hearth/src/test/scala/smithy/scala/hearth/HearthDerivationSpec.scala) | The Hearth derivation: a user-provided codec wins, a recursive case class derives as is, and an unsupported type reports every reason in one error. |
 | [ParitySpec](../../examples/integration/src/test/scala/example/ParitySpec.scala) | Both derivations on the same generated types (the default Hearth clients and their Mirror copies) write the same JSON and read each other's. |
 | [DerivationSpec](../../examples/integration/src/test/scala/example/DerivationSpec.scala) | The derived codecs on the generated clients: default values, error correction, enum values, union ordinals, recursive round-trips, and the compile error from `TypeRegistry.of`. |
-| [AvroSchemaCodecSpec](../../examples/integration/src/test/scala/example/AvroSchemaCodecSpec.scala) | Avro for the shape: round-trips (recursive unions, `@sparse` nulls, microsecond timestamps), the derived Avro schema, Apache Avro's `GenericDatumReader` reading our bytes and our reader reading `GenericDatumWriter` output, and sizes against the other codecs. |
-| [FormatBridgeSpec](../../examples/integration/src/test/scala/example/FormatBridgeSpec.scala) | Generated DynamoDB and Weather shapes written as ZIO Blocks JSON, MessagePack, Avro and YAML and read back. Also checks the JSON text, Thrift writing only, and the `DynamicValue` shape. |
+| [AvroSchemaCodecSpec](../../modules/codecs/avro/src/test/scala/smithy/scala/runtime/codecs/AvroSchemaCodecSpec.scala) | Avro for the shape: round-trips (recursive unions, `@sparse` nulls, microsecond timestamps), the derived Avro schema, Apache Avro's `GenericDatumReader` reading our bytes and our reader reading `GenericDatumWriter` output, and sizes against the other codecs. |
+| [FormatBridgeSpec](../../modules/codecs/zio-blocks/src/test/scala/smithy/scala/runtime/codecs/FormatBridgeSpec.scala) | Generated DynamoDB and Weather shapes written as ZIO Blocks JSON, MessagePack, Avro and YAML and read back. Also checks the JSON text, Thrift writing only, and the `DynamicValue` shape. |
 | [ProtocolComplianceSpec](../../modules/protocol-tests/src/test/scala/protocoltests/ProtocolComplianceSpec.scala) | Smithy's protocol compliance tests for restJson1, rpcv2Cbor, awsQuery, awsJson1_0 and awsJson1_1, every client request and response test case ([above](#protocol-compliance-tests)). |
 | [AwsQueryClientSpec](../../examples/integration/src/test/scala/example/AwsQueryClientSpec.scala) | The generated IAM and Elastic Load Balancing v2 clients against a local server: forms, XML lists, nested structures, enums, timestamps, paginators, `@awsQueryError` codes, and the exchanges recorded from the AWS Emulator. |
 | [XmlCodecSpec](../../modules/codecs/xml/src/test/scala/smithy/scala/runtime/codecs/XmlCodecSpec.scala) | The XML parser refuses external entities (XXE) and entity expansion. |
