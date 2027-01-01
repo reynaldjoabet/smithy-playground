@@ -3,48 +3,6 @@ package smithy.scala.codegen
 import software.amazon.smithy.model.shapes.ShapeId
 import Naming.*
 
-/**
-  * Resolved Scala client surface. Rendering needs no model traversal or Smithy indexes.
-  */
-private[codegen] final case class ServiceIR(
-    id: ShapeId,
-    clientName: String,
-    sdkId: String,
-    documentation: String,
-    endpoint: Option[String],
-    signing: Option[String],
-    protocolExpr: String,
-    version: Option[String],
-    operations: List[OperationIR]
-)
-
-private[codegen] final case class OperationIR(
-    id: ShapeId,
-    in: String,
-    out: String,
-    unitInput: Boolean,
-    documentation: String,
-    errors: List[String],
-    auth: List[String],
-    traits: List[(String, String)],
-    pagination: Option[PaginationIR]
-) {
-
-  def method: String = escape(lowerCamel(id.getName))
-
-  def signature: String =
-    if (unitInput) s"def $method(): $out" else s"def $method(input: $in): $out"
-
-}
-
-private[codegen] final case class PaginationIR(
-    input: String,
-    tokenType: String,
-    output: String,
-    optional: Boolean,
-    conversion: Option[String]
-)
-
 private[codegen] object ClientRenderer {
 
   def traitsExpr(traits: List[(String, String)]): String =

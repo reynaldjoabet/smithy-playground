@@ -7,7 +7,6 @@ import software.amazon.smithy.model.shapes.{ShapeId, ShapeType}
 import software.amazon.smithy.model.traits.SparseTrait
 import smithy.scala.codegen.ir.{ServiceDef, ShapeDef}
 import Naming.*
-import ShapeIR.*
 
 /**
   * Resolve Scala types and constructor defaults from the analyzed service.
@@ -24,36 +23,25 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
 
   // ----------------------------------------------------------------------------------------------- types
 
-  enum Kind derives CanEqual {
-
-    case Simple(method: String, scalaType: String, prelude: String)
-    case Opaque(name: String, base: Kind.Simple)
-    case EnumK(name: String)
-    case IntEnumK(name: String)
-    case Aggregate(name: String)
-    case InlineCollection(scalaType: String)
-    case UnitK
-
-  }
-
   /**
     * The Scala type of a simple shape (enums aside), whatever its name.
     */
-  def simpleKind(s: ShapeDef): Option[Kind.Simple] = s.shapeType match {
-    case ShapeType.BOOLEAN     => Some(Kind.Simple("Boolean", "scala.Boolean", "Boolean"))
-    case ShapeType.BYTE        => Some(Kind.Simple("Byte", "scala.Byte", "Byte"))
-    case ShapeType.SHORT       => Some(Kind.Simple("Short", "scala.Short", "Short"))
-    case ShapeType.INTEGER     => Some(Kind.Simple("Integer", "scala.Int", "Integer"))
-    case ShapeType.LONG        => Some(Kind.Simple("Long", "scala.Long", "Long"))
-    case ShapeType.FLOAT       => Some(Kind.Simple("Float", "scala.Float", "Float"))
-    case ShapeType.DOUBLE      => Some(Kind.Simple("Double", "scala.Double", "Double"))
-    case ShapeType.BIG_INTEGER => Some(Kind.Simple("BigInteger", "scala.math.BigInt", "BigInteger"))
+  def simpleKind(s: ShapeDef): Option[TypeKind.Simple] = s.shapeType match {
+    case ShapeType.BOOLEAN     => Some(TypeKind.Simple("Boolean", "scala.Boolean", "Boolean"))
+    case ShapeType.BYTE        => Some(TypeKind.Simple("Byte", "scala.Byte", "Byte"))
+    case ShapeType.SHORT       => Some(TypeKind.Simple("Short", "scala.Short", "Short"))
+    case ShapeType.INTEGER     => Some(TypeKind.Simple("Integer", "scala.Int", "Integer"))
+    case ShapeType.LONG        => Some(TypeKind.Simple("Long", "scala.Long", "Long"))
+    case ShapeType.FLOAT       => Some(TypeKind.Simple("Float", "scala.Float", "Float"))
+    case ShapeType.DOUBLE      => Some(TypeKind.Simple("Double", "scala.Double", "Double"))
+    case ShapeType.BIG_INTEGER =>
+      Some(TypeKind.Simple("BigInteger", "scala.math.BigInt", "BigInteger"))
     case ShapeType.BIG_DECIMAL =>
-      Some(Kind.Simple("BigDecimal", "scala.math.BigDecimal", "BigDecimal"))
-    case ShapeType.STRING    => Some(Kind.Simple("String", "java.lang.String", "String"))
-    case ShapeType.BLOB      => Some(Kind.Simple("Blob", "rt.Blob", "Blob"))
-    case ShapeType.TIMESTAMP => Some(Kind.Simple("Timestamp", "java.time.Instant", "Timestamp"))
-    case ShapeType.DOCUMENT  => Some(Kind.Simple("Document", "rt.Document", "Document"))
+      Some(TypeKind.Simple("BigDecimal", "scala.math.BigDecimal", "BigDecimal"))
+    case ShapeType.STRING    => Some(TypeKind.Simple("String", "java.lang.String", "String"))
+    case ShapeType.BLOB      => Some(TypeKind.Simple("Blob", "rt.Blob", "Blob"))
+    case ShapeType.TIMESTAMP => Some(TypeKind.Simple("Timestamp", "java.time.Instant", "Timestamp"))
+    case ShapeType.DOCUMENT  => Some(TypeKind.Simple("Document", "rt.Document", "Document"))
     case _                   => None
   }
 
@@ -62,7 +50,7 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
     * `NullableLong`, `PrimitiveBoolean`, `LongObject`, `BooleanType`, `Binary`. An opaque type adds
     * nothing there.
     */
-  private def restatesType(s: ShapeDef, base: Kind.Simple): Boolean = {
+  private def restatesType(s: ShapeDef, base: TypeKind.Simple): Boolean = {
     val name = s.id.getName
     val bare = Seq("Boxed", "Nullable", "Primitive")
       .foldLeft(name)((n, p) => n.stripPrefix(p))
@@ -78,28 +66,28 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
     opaqueTypes && !s.prelude &&
       simpleKind(s).exists(base => !restatesType(s, base))
 
-  def kind(id: ShapeId): Kind =
-    if (id.equals(UnitId)) Kind.UnitK
+  def kind(id: ShapeId): TypeKind =
+    if (id.equals(UnitId)) TypeKind.UnitK
     else {
       val s = graph(id)
       s match {
-        case _ if isOpaque(s)                       => Kind.Opaque(typeName(id), simpleKind(s).get)
-        case _ if s.shapeType == ShapeType.INT_ENUM => Kind.IntEnumK(typeName(id))
-        case _ if s.shapeType == ShapeType.ENUM     => Kind.EnumK(typeName(id))
+        case _ if isOpaque(s)                       => TypeKind.Opaque(typeName(id), simpleKind(s).get)
+        case _ if s.shapeType == ShapeType.INT_ENUM => TypeKind.IntEnumK(typeName(id))
+        case _ if s.shapeType == ShapeType.ENUM     => TypeKind.EnumK(typeName(id))
         case _ if simpleKind(s).isDefined           => simpleKind(s).get
-        case s if s.inlineCollection                => Kind.InlineCollection(collectionType(s))
-        case s                                      => Kind.Aggregate(typeName(s.id))
+        case s if s.inlineCollection                => TypeKind.InlineCollection(collectionType(s))
+        case s                                      => TypeKind.Aggregate(typeName(s.id))
       }
     }
 
   def scalaType(id: ShapeId): String = kind(id) match {
-    case Kind.Simple(_, t, _)     => t
-    case Kind.Opaque(n, _)        => n
-    case Kind.EnumK(n)            => n
-    case Kind.IntEnumK(n)         => n
-    case Kind.Aggregate(n)        => n
-    case Kind.InlineCollection(t) => t
-    case Kind.UnitK               => "scala.Unit"
+    case TypeKind.Simple(_, t, _)     => t
+    case TypeKind.Opaque(n, _)        => n
+    case TypeKind.EnumK(n)            => n
+    case TypeKind.IntEnumK(n)         => n
+    case TypeKind.Aggregate(n)        => n
+    case TypeKind.InlineCollection(t) => t
+    case TypeKind.UnitK               => "scala.Unit"
   }
 
   /**
@@ -108,14 +96,14 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
   private def defaultExpr(node: Node, id: ShapeId): Option[String] =
     defaultExpr(node, id, kind(id))
 
-  private def defaultExpr(node: Node, id: ShapeId, k: Kind): Option[String] =
+  private def defaultExpr(node: Node, id: ShapeId, k: TypeKind): Option[String] =
     if (node.isNullNode) None
     else
       (k, graph(id).shapeType) match {
-        case (Kind.Opaque(n, base), _)                               => defaultExpr(node, id, base).map(e => s"$n($e)")
-        case (Kind.Simple("Boolean", _, _), _) if node.isBooleanNode =>
+        case (TypeKind.Opaque(n, base), _)                               => defaultExpr(node, id, base).map(e => s"$n($e)")
+        case (TypeKind.Simple("Boolean", _, _), _) if node.isBooleanNode =>
           Some(node.expectBooleanNode.getValue.toString)
-        case (Kind.Simple(m, _, _), _) if node.isNumberNode =>
+        case (TypeKind.Simple(m, _, _), _) if node.isNumberNode =>
           val n = node.expectNumberNode.getValue
           m match {
             case "Byte"       => Some(s"${n.intValue}.toByte")
@@ -134,23 +122,23 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
               Some(s"java.time.Instant.ofEpochSecond(${whole.longValueExact}L, ${nanos}L)")
             case _ => None
           }
-        case (Kind.Simple("String", _, _), _) if node.isStringNode =>
+        case (TypeKind.Simple("String", _, _), _) if node.isStringNode =>
           Some(lit(node.expectStringNode.getValue))
-        case (Kind.Simple("Blob", _, _), _)
+        case (TypeKind.Simple("Blob", _, _), _)
             if node.isStringNode && node.expectStringNode.getValue.isEmpty =>
           Some("rt.Blob.empty")
         // A blob default is base64 in the model.
-        case (Kind.Simple("Blob", _, _), _) if node.isStringNode =>
+        case (TypeKind.Simple("Blob", _, _), _) if node.isStringNode =>
           Some(
             s"rt.Blob(java.util.Base64.getDecoder.decode(${lit(node.expectStringNode.getValue)}))"
           )
         // A timestamp default can also be an RFC 3339 date-time string.
-        case (Kind.Simple("Timestamp", _, _), _) if node.isStringNode =>
+        case (TypeKind.Simple("Timestamp", _, _), _) if node.isStringNode =>
           Some(s"java.time.Instant.parse(${lit(java.time.OffsetDateTime.parse(node.expectStringNode.getValue).toInstant.toString)})")
-        case (Kind.Simple("Document", _, _), _)      => Some(documentExpr(node))
-        case (Kind.EnumK(n), _) if node.isStringNode =>
+        case (TypeKind.Simple("Document", _, _), _)      => Some(documentExpr(node))
+        case (TypeKind.EnumK(n), _) if node.isStringNode =>
           Some(s"$n.fromValue(${lit(node.expectStringNode.getValue)})")
-        case (Kind.IntEnumK(n), _) if node.isNumberNode =>
+        case (TypeKind.IntEnumK(n), _) if node.isNumberNode =>
           Some(s"$n.fromValue(${node.expectNumberNode.getValue.intValue})")
         case (_, ShapeType.LIST | ShapeType.SET)
             if node.isArrayNode && node.expectArrayNode.isEmpty =>
@@ -178,7 +166,7 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
         .map((k, v) => s"${lit(k.getValue)} -> ${documentExpr(v)}")
         .mkString(s"rt.Document.DObject($Map_(", ", ", "))")
 
-  def fields(s: ShapeDef): List[Field] = {
+  def fields(s: ShapeDef): List[FieldIR] = {
     val used = scala.collection.mutable.Set.empty[String]
     s.members.map { m =>
       var name = field(m.name)
@@ -186,11 +174,11 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
       used += name
       val default = m.defaultValue.filter(_ => !m.clientOptional).flatMap(defaultExpr(_, m.target))
       val mode    = default match {
-        case Some(expr)                              => Mode.Default(expr)
-        case None if m.required && !m.clientOptional => Mode.Required
-        case None                                    => Mode.Optional
+        case Some(expr)                              => FieldMode.Default(expr)
+        case None if m.required && !m.clientOptional => FieldMode.Required
+        case None                                    => FieldMode.Optional
       }
-      Field(m.name, m.target, name, scalaType(m.target), mode)
+      FieldIR(m.name, m.target, name, scalaType(m.target), mode)
     }
   }
 

@@ -12,7 +12,6 @@ import software.amazon.smithy.protocol.traits.Rpcv2CborTrait
 import software.amazon.smithy.protocol.traits.Rpcv2JsonTrait
 import Naming.*
 import ClientRenderer.*
-import ShapeIR.*
 
 /**
   * Generates a Scala 3 client for one service: a case class, enum or type alias per shape (each
@@ -38,7 +37,7 @@ object ScalaClientGenerator {
       derivation: Derivation = Derivation.Hearth,
       opaqueTypes: Boolean = false
   ): Map[String, String] =
-    new Generator(
+    new ScalaClientGenerator(
       ModelAnalyzer.service(model, serviceId),
       packageName,
       derivation,
@@ -47,39 +46,7 @@ object ScalaClientGenerator {
 
 }
 
-/**
-  * Which compile-time derivation the generated `given codec`s call:
-  *   - `Hearth` (the default): `smithy.scala.hearth.HearthCodec` from the `hearth` module (a Hearth
-  *     macro), so generated code needs that module, Hearth and its Cross Quotes plugin;
-  *   - `Mirror`: the runtime's own `ShapeCodec.struct` / `union` / `enumValues` (Scala 3 `Mirror`s
-  *     and inline code), which needs nothing beyond the runtime.
-  */
-enum Derivation(val struct: String, val union: String, val enumValues: String) derives CanEqual {
-
-  case Mirror
-      extends Derivation("rt.ShapeCodec.struct", "rt.ShapeCodec.union", "rt.ShapeCodec.enumValues")
-
-  case Hearth
-      extends Derivation(
-        "smithy.scala.hearth.HearthCodec.derived",
-        "smithy.scala.hearth.HearthCodec.derived",
-        "smithy.scala.hearth.HearthCodec.enumValues"
-      )
-
-}
-
-object Derivation {
-
-  def parse(name: String): Derivation = name.toLowerCase(java.util.Locale.ROOT) match {
-    case "mirror" => Mirror
-    case "hearth" => Hearth
-    case other    =>
-      throw new IllegalArgumentException(s"derivation must be mirror or hearth, not $other")
-  }
-
-}
-
-private final class Generator(
+private[codegen] final class ScalaClientGenerator private (
     analyzed: ServiceDef,
     pkg: String,
     derivation: Derivation,
@@ -132,11 +99,11 @@ private final class Generator(
   private def memberDef(m: ir.MemberDef): String = {
     val target              = graph(m.target)
     val (schemaExpr, extra) = kind(m.target) match {
-      case Kind.Simple(_, _, prelude) => (s"rt.Prelude.$prelude", runtimeTraits(target))
-      case Kind.Opaque(_, base)       => (s"rt.Prelude.${base.prelude}", runtimeTraits(target))
-      case Kind.UnitK                 => ("rt.Prelude.Unit", Nil)
-      case Kind.InlineCollection(_)   => (inlineSchema(target), Nil)
-      case _                          => (s"${typeName(m.target)}.schema", Nil)
+      case TypeKind.Simple(_, _, prelude) => (s"rt.Prelude.$prelude", runtimeTraits(target))
+      case TypeKind.Opaque(_, base)       => (s"rt.Prelude.${base.prelude}", runtimeTraits(target))
+      case TypeKind.UnitK                 => ("rt.Prelude.Unit", Nil)
+      case TypeKind.InlineCollection(_)   => (inlineSchema(target), Nil)
+      case _                              => (s"${typeName(m.target)}.schema", Nil)
     }
     val traits = extra ++ runtimeTraits(m)
     s"rt.MemberDef(${lit(m.name)}, () => $schemaExpr, ${traitsExpr(traits)})"
@@ -155,7 +122,7 @@ private final class Generator(
 
   // ----------------------------------------------------------------------------------------------- structures
 
-  private def structure(s: ShapeDef): Definition = {
+  private def structure(s: ShapeDef): DefinitionIR = {
     val fs            = fields(s)
     val error         = s.traits.get(ErrorTrait.ID)
     val extendsClause = error.fold("") { e =>
@@ -164,8 +131,9 @@ private final class Generator(
         .flatMap { f =>
           kind(f.target) match {
             // An opaque type over String is a subtype of it, so it needs no conversion.
-            case Kind.Simple("String", _, _) | Kind.Opaque(_, Kind.Simple("String", _, _)) =>
-              Some(if (f.mode == Mode.Optional) s"${f.name}.orNull" else f.name)
+            case TypeKind.Simple("String", _, _) |
+                TypeKind.Opaque(_, TypeKind.Simple("String", _, _)) =>
+              Some(if (f.mode == FieldMode.Optional) s"${f.name}.orNull" else f.name)
             case _ => None
           }
         }
@@ -179,12 +147,12 @@ private final class Generator(
           (if (t.getThrottling) "  override def smithyThrottling: scala.Boolean = true\n"
            else "") + "}"
       }
-    Definition.Structure(fs, extendsClause, retry, schemaVal(s, "Structure"))
+    DefinitionIR.Structure(fs, extendsClause, retry, schemaVal(s, "Structure"))
   }
 
   // ----------------------------------------------------------------------------------------------- unions
 
-  private def union(u: ShapeDef): Definition = {
+  private def union(u: ShapeDef): DefinitionIR = {
     val used         = scala.collection.mutable.Set("UnknownMember")
     val alternatives = u.members.map { m =>
       var n = escape(upperCamel(m.name))
@@ -192,7 +160,7 @@ private final class Generator(
       used += n
       n    -> Option.unless(m.target.equals(UnitId))(scalaType(m.target))
     }
-    Definition.Union(alternatives, schemaVal(u, "Union"))
+    DefinitionIR.Union(alternatives, schemaVal(u, "Union"))
   }
 
   // ----------------------------------------------------------------------------------------------- enums
@@ -202,7 +170,7 @@ private final class Generator(
       values: List[(String, String)],
       valueType: String,
       shapeType: String
-  ): Definition = {
+  ): DefinitionIR = {
     val used = scala.collection.mutable.Set(
       "UnknownValue",
       "knownValues",
@@ -217,7 +185,7 @@ private final class Generator(
       used += n
       n    -> literal
     }
-    Definition.Enumeration(s.id, cases, valueType, shapeType)
+    DefinitionIR.Enumeration(s.id, cases, valueType, shapeType)
   }
 
   // ----------------------------------------------------------------------------------------------- opaque types
@@ -229,11 +197,11 @@ private final class Generator(
     * as is. Constraint traits (`@length`, `@pattern`, `@range`) aren't checked here: like the AWS
     * SDKs, the client leaves that to the service, whose limits can change without a new client.
     */
-  private def opaqueType(s: ShapeDef): Definition = {
+  private def opaqueType(s: ShapeDef): DefinitionIR = {
     val base  = simpleKind(s).get
     val codec = base.prelude.head.toLower.toString + base.prelude.tail
     // A subtype is comparable when its base type is. Of the base types, only Java's Instant isn't.
-    Definition.Opaque(base.scalaType, codec, ownEquality = base.prelude == "Timestamp")
+    DefinitionIR.Opaque(base.scalaType, codec, ownEquality = base.prelude == "Timestamp")
   }
 
   /**
@@ -281,18 +249,18 @@ private final class Generator(
         case _ => None
       }
       for {
-        i <- inField if i.mode == Mode.Optional
+        i <- inField if i.mode == FieldMode.Optional
         o <- outField
       } yield {
         // The two tokens can be different shapes (IAM: `responseMarkerType` out, `markerType` in): as
         // opaque types, the output token is wrapped again in the input's type. An opaque token is
         // already a subtype of its base type, so a plain input token needs no conversion.
         val token = (kind(o.target), kind(i.target)) match {
-          case (a, b) if a == b       => None
-          case (_, Kind.Opaque(n, _)) => Some(s"t => $n(t)")
-          case _                      => None
+          case (a, b) if a == b           => None
+          case (_, TypeKind.Opaque(n, _)) => Some(s"t => $n(t)")
+          case _                          => None
         }
-        PaginationIR(i.name, i.elemType, o.name, o.mode == Mode.Optional, token)
+        PaginationIR(i.name, i.elemType, o.name, o.mode == FieldMode.Optional, token)
       }
     }
 
@@ -338,8 +306,8 @@ private final class Generator(
           enumeration(s, s.enumValues.map((k, v) => k -> lit(v)), "java.lang.String", "Enum")
         case ShapeType.INT_ENUM             => enumeration(s, s.enumValues, "scala.Int", "IntEnum")
         case ShapeType.LIST | ShapeType.SET =>
-          Definition.Collection(collectionType(s), schemaVal(s, "List"))
-        case ShapeType.MAP    => Definition.Collection(collectionType(s), schemaVal(s, "Map"))
+          DefinitionIR.Collection(collectionType(s), schemaVal(s, "List"))
+        case ShapeType.MAP    => DefinitionIR.Collection(collectionType(s), schemaVal(s, "Map"))
         case _ if isOpaque(s) => opaqueType(s)
         case _                => throw new IllegalStateException(s"unexpected shape ${s.id}")
       }

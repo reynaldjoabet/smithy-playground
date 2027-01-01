@@ -5,7 +5,6 @@ import ClientRenderer.shapeIdExpr
 
 private[codegen] object ShapeRenderer {
 
-  import ShapeIR.*
   private val List_ = "scala.collection.immutable.List"
 
   def schemaVal(id: ShapeId, shapeType: String, traits: String, members: List[String]): String = {
@@ -19,12 +18,12 @@ private[codegen] object ShapeRenderer {
   def render(shape: ShapeIR, derivation: Derivation): String = {
     val ShapeIR(name, documentation, definition) = shape
     definition match {
-      case Definition.Structure(fs, extendsClause, retry, schema) =>
+      case DefinitionIR.Structure(fs, extendsClause, retry, schema) =>
         val params = fs.map { f =>
           val default = f.mode match {
-            case Mode.Optional      => " = scala.None"
-            case Mode.Default(expr) => s" = $expr"
-            case Mode.Required      => ""
+            case FieldMode.Optional      => " = scala.None"
+            case FieldMode.Default(expr) => s" = $expr"
+            case FieldMode.Required      => ""
           }
           // `copy_: T` would lex as one identifier, `copy_:`.
           val colon = if (f.name.endsWith("_")) " :" else ":"
@@ -37,7 +36,7 @@ private[codegen] object ShapeRenderer {
         documentation + header + s"\nobject $name {\n" + schema + "\n" +
           s"  given codec: rt.SchemaCodec[$name] = ${derivation.struct}[$name](schema)\n}\n"
 
-      case Definition.Union(alternatives, schema) =>
+      case DefinitionIR.Union(alternatives, schema) =>
         val cases =
           alternatives.map((c, tpe) => tpe.fold(s"  case $c")(t => s"  case $c(value: $t)"))
         documentation +
@@ -45,7 +44,7 @@ private[codegen] object ShapeRenderer {
           s"  case UnknownMember(name: java.lang.String)\n}\n\nobject $name {\n" + schema + "\n" +
           s"  given codec: rt.SchemaCodec[$name] = ${derivation.union}[$name](schema)\n}\n"
 
-      case Definition.Enumeration(id, cases, valueType, shapeType) =>
+      case DefinitionIR.Enumeration(id, cases, valueType, shapeType) =>
         val codecFactory = if (shapeType == "IntEnum") "intEnum" else "stringEnum"
         documentation +
           s"enum $name(val value: $valueType) derives CanEqual {\n" +
@@ -57,7 +56,7 @@ private[codegen] object ShapeRenderer {
           s"  def fromValue(value: $valueType): $name = knownValues.find(_.value == value).getOrElse(UnknownValue(value))\n\n" +
           s"  given codec: rt.ShapeCodec[$name] = rt.ShapeCodec.$codecFactory(fromValue, _.value)\n}\n"
 
-      case Definition.Opaque(underlying, codec, ownEquality) =>
+      case DefinitionIR.Opaque(underlying, codec, ownEquality) =>
         val equality =
           if (ownEquality) s"\n  given scala.CanEqual[$name, $name] = scala.CanEqual.derived\n"
           else ""
@@ -66,7 +65,7 @@ private[codegen] object ShapeRenderer {
           s"  inline def apply(value: $underlying): $name = value\n\n" +
           s"  given codec: rt.SimpleCodec[$name] = rt.ShapeCodec.$codec\n$equality}\n"
 
-      case Definition.Collection(underlying, schema) =>
+      case DefinitionIR.Collection(underlying, schema) =>
         documentation + s"type $name = $underlying\n\nobject $name {\n" + schema + "}\n"
     }
   }

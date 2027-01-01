@@ -44,8 +44,8 @@ The protocol is named in exactly one place, the service trait in the model. The 
                                                ▼
 ┌────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 2  CODEGEN  (build time)                         ScalaClientGenerator.scala                │
-│    protocolExpr: trait -> "rt.ProtocolInfo.RpcV2Json"         :629                         │
-│    protocolTraits: which traits to keep in schemas            :335                         │
+│    protocolExpr: trait -> "rt.ProtocolInfo.RpcV2Json"         :219                         │
+│    protocolTraits: which traits to keep in schemas            :91                          │
 │    per shape: lazy val schema + given codec (Hearth)                                       │
 └──────────────────────────────────────────────┬─────────────────────────────────────────────┘
                                                ▼
@@ -106,7 +106,7 @@ The protocol is named in exactly one place, the service trait in the model. The 
 1. **The model.** [weather.smithy](../../model/weather.smithy) puts `@rpcv2Json` on the service. This is the only place the protocol is named.
 
 2. **The generator** reads the protocol in two places:
-   - [protocolExpr](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L251) checks the service's trait and writes the matching `rt.ProtocolInfo.X`. A protocol it doesn't support stops generation.
+   - [protocolExpr](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L219) checks the service's trait and writes the matching `rt.ProtocolInfo.X`. A protocol it doesn't support stops generation.
    - [protocolTraits](../../modules/codegen/core/src/main/scala/smithy/scala/codegen/ModelAnalyzer.scala#L81) reads the protocol's `@protocolDefinition(traits: [...])`. That decides which traits (`@jsonName`, `@timestampFormat`, `@http`, …) are copied into the generated schemas, so the runtime can see them later.
 
    Apart from that, the generated code doesn't depend on the protocol. Every structure gets a `schema` and a `given codec` (derived by Hearth or Mirror), and neither knows about JSON, CBOR or XML.
