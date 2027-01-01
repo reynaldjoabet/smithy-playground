@@ -38,6 +38,18 @@ abstract class JsonEngineSuite(engine: JsonEngine) extends munit.FunSuite {
       UTF_8
     )
 
+  test("a number outside a byte's or a short's range is refused, not cut off") {
+    val c = codec(useJsonName = false, useTimestampFormat = false)
+    assertEquals(c.deserialize("-128".getBytes(UTF_8))(_.readByte(Prelude.Byte)), (-128).toByte)
+    assertEquals(c.deserialize("32767".getBytes(UTF_8))(_.readShort(Prelude.Short)), 32767.toShort)
+    intercept[SerializationException](
+      c.deserialize("300".getBytes(UTF_8))(_.readByte(Prelude.Byte))
+    ): Unit
+    intercept[SerializationException](
+      c.deserialize("70000".getBytes(UTF_8))(_.readShort(Prelude.Short))
+    )
+  }
+
   test("awsJson settings: member names, @timestampFormat honoured") {
     assertEquals(
       write(codec(useJsonName = false, useTimestampFormat = true)),

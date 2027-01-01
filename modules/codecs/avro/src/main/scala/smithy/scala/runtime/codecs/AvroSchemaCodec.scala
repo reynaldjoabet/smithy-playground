@@ -404,10 +404,11 @@ private final class AvroShapeReader(dec: BinaryDecoder, nullable: Boolean) exten
     }
   }
 
-  def readBoolean(schema: Schema): Boolean       = dec.readBoolean()
-  def readByte(schema: Schema): Byte             = dec.readInt().toByte
-  def readShort(schema: Schema): Short           = dec.readInt().toShort
-  def readInteger(schema: Schema): Int           = dec.readInt()
+  def readBoolean(schema: Schema): Boolean = dec.readBoolean()
+  // Avro encodes an int and a long the same way, and its own readInt cuts off a long that doesn't fit.
+  def readByte(schema: Schema): Byte             = IntegerRange.byte(schema, dec.readLong())
+  def readShort(schema: Schema): Short           = IntegerRange.short(schema, dec.readLong())
+  def readInteger(schema: Schema): Int           = IntegerRange.integer(schema, dec.readLong())
   def readLong(schema: Schema): Long             = dec.readLong()
   def readFloat(schema: Schema): Float           = dec.readFloat()
   def readDouble(schema: Schema): Double         = dec.readDouble()

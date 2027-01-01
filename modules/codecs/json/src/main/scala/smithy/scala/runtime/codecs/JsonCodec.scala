@@ -304,8 +304,14 @@ private final class JsonShapeReader(p: JsonParser, codec: JsonCodec) extends Sha
   private def integral(schema: Schema): Unit =
     if (p.currentToken ne JsonToken.VALUE_NUMBER_INT) fail(schema, "an integer")
 
-  def readByte(schema: Schema): Byte   = { integral(schema); p.getIntValue.toByte }
-  def readShort(schema: Schema): Short = { integral(schema); p.getIntValue.toShort }
+  def readByte(schema: Schema): Byte = {
+    integral(schema); IntegerRange.byte(schema, p.getIntValue)
+  }
+
+  def readShort(schema: Schema): Short = {
+    integral(schema); IntegerRange.short(schema, p.getIntValue)
+  }
+
   def readInteger(schema: Schema): Int = { integral(schema); p.getIntValue }
   def readLong(schema: Schema): Long   = { integral(schema); p.getLongValue }
   def readFloat(schema: Schema): Float = readDouble(schema).toFloat

@@ -377,8 +377,8 @@ private final class ForyShapeReader(r: Utf8JsonReader, codec: ForyJsonCodec) ext
     }
   }
 
-  def readByte(schema: Schema): Byte   = integral(schema)(r.readInt()).toByte
-  def readShort(schema: Schema): Short = integral(schema)(r.readInt()).toShort
+  def readByte(schema: Schema): Byte   = IntegerRange.byte(schema, integral(schema)(r.readInt()))
+  def readShort(schema: Schema): Short = IntegerRange.short(schema, integral(schema)(r.readInt()))
   def readInteger(schema: Schema): Int = integral(schema)(r.readInt())
   def readLong(schema: Schema): Long   = integral(schema)(r.readLong())
   def readFloat(schema: Schema): Float = readDouble(schema).toFloat

@@ -103,83 +103,82 @@ private final class CborShapeWriter private (gen: CBORGenerator, inStruct: Boole
     }
   }
 
-  // Only structure members need a name here. Map entries supply their own keys.
-  private inline def writeMemberName(schema: Schema): Unit =
+  /**
+    * A value, after its member name when it sits in a structure. Map entries write their own keys.
+    */
+  private inline def writeNamed(schema: Schema)(inline writeValue: Unit): Unit = {
     if (inStruct) gen.writeName(schema.memberName): Unit
-
-  private inline def writeValue(schema: Schema)(inline body: Unit): Unit = {
-    writeMemberName(schema)
-    body
+    writeValue
   }
 
   def writeStruct(schema: Schema)(members: ShapeWriter => Unit): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeStartObject(): Unit
       members(structWriter)
       gen.writeEndObject(): Unit
     }
 
   def writeList(schema: Schema, size: Int)(elements: ShapeWriter => Unit): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeStartArray(null, size): Unit
       elements(valueWriter)
       gen.writeEndArray(): Unit
     }
 
   def writeMap(schema: Schema, size: Int)(entries: MapWriter => Unit): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeStartObject(null, size): Unit
       entries(mapWriter)
       gen.writeEndObject(): Unit
     }
 
   def writeBoolean(schema: Schema, value: Boolean): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeBoolean(value): Unit
     }
 
   def writeByte(schema: Schema, value: Byte): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeNumber(value.toInt): Unit
     }
 
   def writeShort(schema: Schema, value: Short): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeNumber(value.toInt): Unit
     }
 
   def writeInteger(schema: Schema, value: Int): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeNumber(value): Unit
     }
 
   def writeLong(schema: Schema, value: Long): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeNumber(value): Unit
     }
 
   def writeFloat(schema: Schema, value: Float): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeNumber(value): Unit
     }
 
   def writeDouble(schema: Schema, value: Double): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeNumber(value): Unit
     }
 
   def writeBigInteger(schema: Schema, value: BigInt): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeNumber(value.bigInteger): Unit
     }
 
   def writeBigDecimal(schema: Schema, value: BigDecimal): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeNumber(value.bigDecimal): Unit
     }
 
   def writeString(schema: Schema, value: String): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeString(value): Unit
     }
 
@@ -187,7 +186,7 @@ private final class CborShapeWriter private (gen: CBORGenerator, inStruct: Boole
     * A byte string (major type 2).
     */
   def writeBlob(schema: Schema, value: Blob): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       val bytes = value.unsafeBytes
       gen.writeBinary(bytes, 0, bytes.length): Unit
     }
@@ -196,7 +195,7 @@ private final class CborShapeWriter private (gen: CBORGenerator, inStruct: Boole
     * Tag 1 around the epoch seconds as a double, which keeps millisecond precision.
     */
   def writeTimestamp(schema: Schema, value: Instant): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeTag(CborCodec.EpochTag): Unit
       gen.writeNumber(value.toEpochMilli / 1000.0): Unit
     }
@@ -205,7 +204,7 @@ private final class CborShapeWriter private (gen: CBORGenerator, inStruct: Boole
     throw new SerializationException(s"CBOR (rpcv2Cbor) doesn't support documents: ${schema.id}")
 
   def writeNull(schema: Schema): Unit =
-    writeValue(schema) {
+    writeNamed(schema) {
       gen.writeNull(): Unit
     }
 
@@ -301,8 +300,14 @@ private final class CborShapeReader(p: JsonParser) extends ShapeReader {
   private def integral(schema: Schema): Unit =
     if (p.currentToken ne JsonToken.VALUE_NUMBER_INT) fail(schema, "an integer")
 
-  def readByte(schema: Schema): Byte   = { integral(schema); p.getIntValue.toByte }
-  def readShort(schema: Schema): Short = { integral(schema); p.getIntValue.toShort }
+  def readByte(schema: Schema): Byte = {
+    integral(schema); IntegerRange.byte(schema, p.getIntValue)
+  }
+
+  def readShort(schema: Schema): Short = {
+    integral(schema); IntegerRange.short(schema, p.getIntValue)
+  }
+
   def readInteger(schema: Schema): Int = { integral(schema); p.getIntValue }
   def readLong(schema: Schema): Long   = { integral(schema); p.getLongValue }
 

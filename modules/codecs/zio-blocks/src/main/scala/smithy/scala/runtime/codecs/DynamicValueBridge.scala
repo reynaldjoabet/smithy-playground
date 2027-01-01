@@ -190,10 +190,18 @@ private[codecs] final class DynamicValueReader(value: DynamicValue) extends Shap
   private def integral(schema: Schema): BigInt =
     number(schema).toBigIntExact.getOrElse(fail(schema, "an integer"))
 
-  def readByte(schema: Schema): Byte             = integral(schema).toByte
-  def readShort(schema: Schema): Short           = integral(schema).toShort
-  def readInteger(schema: Schema): Int           = integral(schema).toInt
-  def readLong(schema: Schema): Long             = integral(schema).toLong
+  /**
+    * An integer that fits the type it is read as.
+    */
+  private def integralIn(schema: Schema, expected: String)(fits: BigInt => Boolean): BigInt = {
+    val value = integral(schema)
+    if (fits(value)) value else IntegerRange.outOfRange(schema, expected, value.toString)
+  }
+
+  def readByte(schema: Schema): Byte             = integralIn(schema, "a byte")(_.isValidByte).toByte
+  def readShort(schema: Schema): Short           = integralIn(schema, "a short")(_.isValidShort).toShort
+  def readInteger(schema: Schema): Int           = integralIn(schema, "an integer")(_.isValidInt).toInt
+  def readLong(schema: Schema): Long             = integralIn(schema, "a long")(_.isValidLong).toLong
   def readBigInteger(schema: Schema): BigInt     = integral(schema)
   def readBigDecimal(schema: Schema): BigDecimal = number(schema)
   def readFloat(schema: Schema): Float           = readDouble(schema).toFloat
