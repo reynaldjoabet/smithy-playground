@@ -286,6 +286,89 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
     assert(!file("GetForecastInput").contains("HearthCodec"))
   }
 
+  private lazy val opaqueFiles: Map[String, String] = {
+    val tokens =
+      """$version: "2"
+        |namespace example.tokens
+        |
+        |use smithy.protocols#rpcv2Json
+        |
+        |@rpcv2Json
+        |service Tokens {
+        |    version: "1"
+        |    operations: [OpaqueToOpaque, OpaqueToPlain, PlainToOpaque, SameToken]
+        |}
+        |
+        |string InToken
+        |string OutToken
+        |timestamp CreatedAt
+        |
+        |@readonly
+        |@paginated(inputToken: "token", outputToken: "next")
+        |operation OpaqueToOpaque {
+        |    input := { token: InToken }
+        |    output := { next: OutToken, createdAt: CreatedAt }
+        |}
+        |
+        |@readonly
+        |@paginated(inputToken: "token", outputToken: "next")
+        |operation OpaqueToPlain {
+        |    input := { token: String }
+        |    output := { next: OutToken }
+        |}
+        |
+        |@readonly
+        |@paginated(inputToken: "token", outputToken: "next")
+        |operation PlainToOpaque {
+        |    input := { token: InToken }
+        |    output := { next: String }
+        |}
+        |
+        |@readonly
+        |@paginated(inputToken: "token", outputToken: "next")
+        |operation SameToken {
+        |    input := { token: InToken }
+        |    output := { next: InToken }
+        |}
+        |""".stripMargin
+    val tokensModel =
+      Model
+        .assembler()
+        .discoverModels()
+        .addUnparsedModel("tokens.smithy", tokens)
+        .assemble()
+        .unwrap()
+    ScalaClientGenerator.generate(
+      tokensModel,
+      ShapeId.from("example.tokens#Tokens"),
+      "gen.tokens",
+      opaqueTypes = true
+    )
+  }
+
+  test("opaque types: only what the bound doesn't already give") {
+    val token = opaqueFiles("gen/tokens/InToken.scala")
+    assert(token.contains("opaque type InToken <: java.lang.String = java.lang.String"), token)
+    assert(token.contains("inline def apply(value: java.lang.String): InToken = value"), token)
+    assert(!token.contains("def value"), token)
+    assert(!token.contains("CanEqual"), token)
+    // Instant has no CanEqual to inherit.
+    val createdAt = opaqueFiles("gen/tokens/CreatedAt.scala")
+    assert(createdAt.contains("given scala.CanEqual[CreatedAt, CreatedAt]"), createdAt)
+  }
+
+  test("opaque types: a paginator wraps the output token only in another opaque type") {
+    val client                               = opaqueFiles("gen/tokens/TokensClient.scala")
+    def nextToken(operation: String): String = {
+      val call = client.linesIterator.find(_.contains(s"in => $operation(in)")).get
+      call.split("out => ")(1).split(", \\(in, t\\)")(0)
+    }
+    assertEquals(nextToken("opaqueToOpaque"), "out.next.map(t => InToken(t))")
+    assertEquals(nextToken("opaqueToPlain"), "out.next")
+    assertEquals(nextToken("plainToOpaque"), "out.next.map(t => InToken(t))")
+    assertEquals(nextToken("sameToken"), "out.next")
+  }
+
   test("services without a supported protocol are rejected with the reason") {
     val restXml = Model
       .assembler()

@@ -10,10 +10,8 @@ opaque type CityName <: java.lang.String = java.lang.String
 
 object CityName {
 
-  def apply(value: java.lang.String): CityName = value
+  inline def apply(value: java.lang.String): CityName = value
 
   given codec: rt.SimpleCodec[CityName] = rt.ShapeCodec.string
-
-  given scala.CanEqual[CityName, CityName] = scala.CanEqual.derived
 
 }

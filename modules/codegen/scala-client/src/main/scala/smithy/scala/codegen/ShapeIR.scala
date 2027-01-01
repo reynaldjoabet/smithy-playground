@@ -42,7 +42,12 @@ private[codegen] object ShapeIR {
         shapeType: String
     )
 
-    case Opaque(underlying: String, codec: String)
+    /**
+      * `ownEquality`: the base type has no `CanEqual` that the opaque type could use, so its
+      * companion needs one.
+      */
+    case Opaque(underlying: String, codec: String, ownEquality: Boolean)
+
     case Collection(underlying: String, schema: String)
 
   }

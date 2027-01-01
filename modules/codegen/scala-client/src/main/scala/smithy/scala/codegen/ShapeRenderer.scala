@@ -57,12 +57,14 @@ private[codegen] object ShapeRenderer {
           s"  def fromValue(value: $valueType): $name = knownValues.find(_.value == value).getOrElse(UnknownValue(value))\n\n" +
           s"  given codec: rt.ShapeCodec[$name] = rt.ShapeCodec.$codecFactory(fromValue, _.value)\n}\n"
 
-      case Definition.Opaque(underlying, codec) =>
+      case Definition.Opaque(underlying, codec, ownEquality) =>
+        val equality =
+          if (ownEquality) s"\n  given scala.CanEqual[$name, $name] = scala.CanEqual.derived\n"
+          else ""
         documentation +
           s"opaque type $name <: $underlying = $underlying\n\nobject $name {\n\n" +
-          s"  def apply(value: $underlying): $name = value\n\n" +
-          s"  given codec: rt.SimpleCodec[$name] = rt.ShapeCodec.$codec\n\n" +
-          s"  given scala.CanEqual[$name, $name] = scala.CanEqual.derived\n}\n"
+          s"  inline def apply(value: $underlying): $name = value\n\n" +
+          s"  given codec: rt.SimpleCodec[$name] = rt.ShapeCodec.$codec\n$equality}\n"
 
       case Definition.Collection(underlying, schema) =>
         documentation + s"type $name = $underlying\n\nobject $name {\n" + schema + "}\n"

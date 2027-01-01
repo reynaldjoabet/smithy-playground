@@ -10,10 +10,8 @@ opaque type PageToken <: java.lang.String = java.lang.String
 
 object PageToken {
 
-  def apply(value: java.lang.String): PageToken = value
+  inline def apply(value: java.lang.String): PageToken = value
 
   given codec: rt.SimpleCodec[PageToken] = rt.ShapeCodec.string
-
-  given scala.CanEqual[PageToken, PageToken] = scala.CanEqual.derived
 
 }

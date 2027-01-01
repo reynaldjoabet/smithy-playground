@@ -358,7 +358,7 @@ The model decides it. The service's protocol trait picks the protocol, and each 
 The chain, from the model to `codec.serialize`:
 
 1. **Model.** The service carries a protocol trait, such as `@awsJson1_0`, `@restJson1`, `@rpcv2Cbor` or `@awsQuery`.
-2. **Codegen.** [ScalaClientGenerator.scala:249-255](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L249-L255) reads that trait and writes it into the generated `ServiceInfo`, for example `protocol = rt.ProtocolInfo.AwsJson1_0`.
+2. **Codegen.** [ScalaClientGenerator.scala:251-257](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L251-L257) reads that trait and writes it into the generated `ServiceInfo`, for example `protocol = rt.ProtocolInfo.AwsJson1_0`.
 3. **Client start-up.** `ClientPipeline` calls `config.protocols.resolve(service)` once.
 4. **Protocol selection.** The [registry](../../modules/runtime/protocol-api/src/main/scala/smithy/scala/runtime/protocols/ProtocolRegistry.scala) looks up a factory by `service.protocol` and checks its result against the requested trait ID. Use `ProtocolRegistry.default.updated(protocol)(factory)` to override one factory or start from `ProtocolRegistry.empty` to opt into individual protocols. The registry is immutable and scoped to the client configuration.
 5. **The protocol class.** Each protocol constructs its codec with the appropriate settings.
@@ -1625,7 +1625,7 @@ A [generator test](../../modules/codegen/cli/src/test/scala/smithy/scala/codegen
 
 `Operation.of` takes `traits: Traits = Traits.empty`, but the default only applies when the generator passes nothing.
 
-What the generator writes ([ScalaClientGenerator.scala:307](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L307)):
+What the generator writes ([ScalaClientGenerator.scala:309](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L309)):
 
 ```scala
 val traits = runtimeTraits(o.op) match {
@@ -1680,9 +1680,9 @@ Smithy enforces selectors when the model is loaded: putting `@required` on an op
 | Call site in `ScalaClientGenerator.scala` | Shape | What it can find |
 |---|---|---|
 | [line 141](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L141) | structure members | `@required`, `@idempotencyToken`, and protocol traits such as `@jsonName` or `@timestampFormat` |
-| [lines 147](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L147), [243](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L243) | structures, lists, maps | `@error`, `@retryable`, `@sparse` |
+| [lines 147](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L147), [245](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L245) | structures, lists, maps | `@error`, `@retryable`, `@sparse` |
 | [line 135](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L135) | simple target shapes | `@mediaType` |
-| [line 307](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L307) | operations | `@http`, `@endpoint` |
+| [line 309](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L309) | operations | `@http`, `@endpoint` |
 
 One shared list, and each call site keeps only what its kind of shape can carry. The core traits are used in the schemas the generator writes (member schemas with `@required`, error structures with `@error` and `@retryable`), not in `Operation.of`.
 
@@ -1718,11 +1718,9 @@ opaque type CityName <: java.lang.String = java.lang.String
 
 object CityName {
 
-  def apply(value: java.lang.String): CityName = value
+  inline def apply(value: java.lang.String): CityName = value
 
   given codec: rt.SimpleCodec[CityName] = rt.ShapeCodec.string
-
-  given scala.CanEqual[CityName, CityName] = scala.CanEqual.derived
 
 }
 ```
@@ -1734,6 +1732,7 @@ Members take the opaque type: `GetForecastInput(city = CityName("Oslo"), token =
 - **The codec is the base type's.** Inside its companion, `CityName` is a `String`, so the companion hands over the runtime's `String` codec (`ShapeCodec.string`). Mirror finds it by implicit search, which looks in the companion of an opaque type. An empty `@idempotencyToken` member is filled in for any type bounded by `String`.
 - **Hearth writes it inline, as fast as a `String`.** The companion's given is typed `rt.SimpleCodec`, a sealed subtype of `ShapeCodec` that only the runtime's simple-type codecs have. When the Hearth macro meets an opaque type over a simple type whose codec is a `SimpleCodec`, it writes `writer.writeString(…)` and reads `reader.readString(…)` inline, exactly as for a `String` member. Calling the companion's codec instead cost 0.6–1 µs per write of the 50-attribute DynamoDB item, about 100 extra calls through a lazy val and a function value; [the benchmarks](#what-opaque-types-cost) have the numbers. A codec of your own for an opaque type is a plain `ShapeCodec`, so Hearth still calls it.
 - **Paginators convert between token types.** IAM's operations take a `markerType` and return a `responseMarkerType`. The paginator passes the returned token back as `markerType(t)`.
+- **Equality comes from the base type.** Under `-language:strictEquality` two `CityName`s are comparable because two `String`s are. Only an opaque type over a timestamp gets a `CanEqual` of its own, because `java.time.Instant` has none. The check can't tell two opaque types over `String` apart: `cityName == pageToken` compiles.
 - **Constraints aren't checked.** `apply` accepts any value, even where the model has `@length`, `@pattern` or `@range`. Like the AWS SDKs, the client leaves those to the service, whose limits can change without a new client.
 - **Names that are only the type stay plain.** AWS models name some shapes after their type: `String`, `Long`, `BoxedInteger`, `NullableLong`, `PrimitiveBoolean`, `IntegerObject`, `BooleanType`, `Binary` for a blob. An opaque type adds nothing there, so these stay `String`, `Long` and so on.
 - **Enums aren't affected.** They're already their own types.

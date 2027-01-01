@@ -230,8 +230,10 @@ private final class Generator(
     * SDKs, the client leaves that to the service, whose limits can change without a new client.
     */
   private def opaqueType(s: ShapeDef): Definition = {
-    val base = simpleKind(s).get
-    Definition.Opaque(base.scalaType, base.prelude.head.toLower.toString + base.prelude.tail)
+    val base  = simpleKind(s).get
+    val codec = base.prelude.head.toLower.toString + base.prelude.tail
+    // A subtype is comparable when its base type is. Of the base types, only Java's Instant isn't.
+    Definition.Opaque(base.scalaType, codec, ownEquality = base.prelude == "Timestamp")
   }
 
   /**

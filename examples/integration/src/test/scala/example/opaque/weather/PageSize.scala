@@ -10,10 +10,8 @@ opaque type PageSize <: scala.Int = scala.Int
 
 object PageSize {
 
-  def apply(value: scala.Int): PageSize = value
+  inline def apply(value: scala.Int): PageSize = value
 
   given codec: rt.SimpleCodec[PageSize] = rt.ShapeCodec.integer
-
-  given scala.CanEqual[PageSize, PageSize] = scala.CanEqual.derived
 
 }

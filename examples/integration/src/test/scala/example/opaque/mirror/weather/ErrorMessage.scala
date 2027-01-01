@@ -7,10 +7,8 @@ opaque type ErrorMessage <: java.lang.String = java.lang.String
 
 object ErrorMessage {
 
-  def apply(value: java.lang.String): ErrorMessage = value
+  inline def apply(value: java.lang.String): ErrorMessage = value
 
   given codec: rt.SimpleCodec[ErrorMessage] = rt.ShapeCodec.string
-
-  given scala.CanEqual[ErrorMessage, ErrorMessage] = scala.CanEqual.derived
 
 }
