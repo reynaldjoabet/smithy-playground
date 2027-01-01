@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
-# Regenerates the Scala clients in the root project, src/ (codecs derived by Hearth, the default),
+# Regenerates the Scala clients in examples/ (codecs derived by Hearth, the default),
 # Mirror-derived copies in its tests, and the clients for Smithy's protocol test services in
 # modules/protocol-tests, with the generator in modules/codegen.
 # Only sources with this service's generated header are replaced or pruned.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-out="$root/src/main/scala"
+examples="$root/examples"
 models="$root/aws-models"
 
 generate() { # <model file> <service shape id> <scala package> [output dir] [--derivation=...]
+  local project="aws/${3#example.}"
+  case "$3" in
+    example.weather|example.notes) project="${3#example.}" ;;
+  esac
+  local out="$examples/$project/src/main/scala"
   sbt --client "codegen/runMain smithy.scala.codegen.Main ${5:-} $1 $2 $3 ${4:-$out}"
 }
 
@@ -26,7 +31,7 @@ generate "$root/model/weather.smithy" 'example.weather#Weather'              exa
 generate "$root/model/notes.smithy"   'example.notes#Notes'                  example.notes
 
 # Copies with the runtime's Mirror derivation, for client-example's ParitySpec.
-mirror="$root/src/test/scala"
+mirror="$examples/integration/src/test/scala"
 generate "$models/dynamodb/dynamodb.json"                'com.amazonaws.dynamodb#DynamoDB_20120810' example.mirror.dynamodb "$mirror" --derivation=mirror
 generate "$root/model/weather.smithy" 'example.weather#Weather'              example.mirror.weather  "$mirror" --derivation=mirror
 

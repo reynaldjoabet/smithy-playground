@@ -34,41 +34,11 @@ val zioBlocksVersion = "0.0.56"
 // integrations are on hearth's test classpath.
 val kindlingsVersion = "0.4.2"
 
-// The root holds the examples: generated clients (regenerate with scripts/generate-scala-clients.sh) whose codecs are
-// derived with Hearth (the generator's default), and tests that run them against a local HTTP server. Mirror-derived
-// copies in its tests check that both derivations agree. It also aggregates every module, so `sbt --client test` runs
-// them all.
-lazy val root = rootProject.autoAggregate
-  .dependsOn(client, hearth, codecAvro, codecZioBlocks, codegen % Test)
-  .settings(
-    name                 := "smithy-playground",
-    publish / skip       := true,
-    libraryDependencies ++= Seq(
-      munit % Test,
-      // EventSchemasSpec validates real JsonCodec output against the exported JSON Schema.
-      "com.networknt" % "json-schema-validator" % "3.0.9" % Test
-    )
-  )
-
-// ---------------------------------------------------------------------------------------------
-// A Smithy client generator for Scala 3 (see docs/smithy/scala-client.md)
-//
-// Laid out like smithy-java and smithy-kotlin: a small core, one module per concern above it, and
-// each format codec on its own so a client only pulls in the formats its protocol needs.
-//
-//   modules/runtime/core         schemas, shape codecs, the Codec interface   smithy.scala.runtime
-//   modules/runtime/http         HTTP request/response and transport          smithy.scala.runtime.http
-//   modules/codecs/<format>      JSON, CBOR, XML, form-url, Avro, ZIO Blocks  smithy.scala.runtime.codecs
-//   modules/runtime/auth         SigV4 and AWS credential providers           smithy.scala.runtime.auth
-//   modules/runtime/client-core  operations, services, errors                 smithy.scala.runtime
-//   modules/runtime/protocols    awsJson, restJson1, rpcv2, awsQuery          smithy.scala.runtime.protocols
-//   modules/runtime/client       the client pipeline: retries, signing        smithy.scala.runtime
-//   modules/traits               trait definitions and validators             smithy.scala.traits
-//   modules/codegen              the generator                                smithy.scala.codegen
-//   src/, model/ (root project)  the examples: generated clients and specs    example
-//
-// Generated code refers to `smithy.scala.runtime` only, which core, client-core and client share.
-// ---------------------------------------------------------------------------------------------
+// The root only aggregates. Compile a single example with e.g. exampleWeather/compile.
+lazy val root = rootProject.autoAggregate.settings(
+  name           := "smithy-playground",
+  publish / skip := true
+)
 
 val jacksonVersion = "3.3.0"
 
@@ -156,12 +126,31 @@ lazy val runtimeAuth = module("runtimeAuth", "modules/runtime/auth", "auth")
   .dependsOn(runtimeHttp, codecXml)
   .settings(libraryDependencies += "tools.jackson.core" % "jackson-databind" % jacksonVersion)
 
-lazy val protocols = module("protocols", "modules/runtime/protocols", "protocols")
-  .dependsOn(clientCore, codecJson, codecCbor, codecXml, codecFormUrl)
+// The runtime has no concrete protocol dependency. Each protocol registers a ProtocolProvider.
+lazy val protocolApi = module("protocolApi", "modules/runtime/protocol-api", "protocol-api")
+  .dependsOn(clientCore, codecJson)
 
-// What generated clients run on: the pipeline (endpoint, signing, retries, pagination) over a protocol and transport.
-lazy val client = module("client", "modules/runtime/client", "client")
-  .dependsOn(protocols, runtimeAuth)
+lazy val awsJson =
+  module("awsJson", "modules/protocols/aws-json", "protocol-aws-json").dependsOn(protocolApi)
+
+lazy val awsQuery = module("awsQuery", "modules/protocols/aws-query", "protocol-aws-query")
+  .dependsOn(protocolApi, codecXml, codecFormUrl)
+
+lazy val restJson =
+  module("restJson", "modules/protocols/rest-json", "protocol-rest-json").dependsOn(protocolApi)
+
+lazy val rpcV2 =
+  module("rpcV2", "modules/protocols/rpc-v2", "protocol-rpc-v2").dependsOn(protocolApi, codecCbor)
+
+lazy val protocols = module("protocols", "modules/protocols/default", "protocols")
+  .dependsOn(awsJson, awsQuery, restJson, rpcV2)
+
+lazy val clientRuntime = module("clientRuntime", "modules/runtime/client-runtime", "client-runtime")
+  .dependsOn(protocolApi, runtimeAuth)
+
+// Keep the original client artifact as the distribution with every built-in protocol.
+lazy val client =
+  module("client", "modules/runtime/client", "client").dependsOn(clientRuntime, protocols)
 
 // The codec derivation generated code uses by default, built on Hearth (https://github.com/kubuszok/hearth).
 // The runtime's own Mirror derivation stays available with the generator's --derivation=mirror.
@@ -195,16 +184,11 @@ lazy val traits = module("traits", "modules/traits", "traits")
     )
   )
 
-// The generator: reads a Smithy model and writes Scala sources for one service. It also exports JSON and Avro schemas
-// for event shapes (EventSchemas), which is why it depends on codecJson and codecAvro: the Avro schema is
-// AvroSchemaCodec's own mapping, so it can't drift from what the codec writes.
-lazy val codegen = module("codegen", "modules/codegen", "codegen")
-  .dependsOn(runtimeCore, codecJson, codecAvro, traits)
+lazy val codegenCore = module("codegenCore", "modules/codegen/core", "codegen-core")
+  .dependsOn(runtimeCore, traits)
   .settings(
     libraryDependencies ++= Seq(
       "software.amazon.smithy" % "smithy-model"           % smithyVersion,
-      "software.amazon.smithy" % "smithy-jsonschema"      % smithyVersion,
-      "software.amazon.smithy" % "smithy-build"           % smithyVersion,
       "software.amazon.smithy" % "smithy-aws-traits"      % smithyVersion,
       "software.amazon.smithy" % "smithy-aws-iam-traits"  % smithyVersion,
       "software.amazon.smithy" % "smithy-aws-endpoints"   % smithyVersion,
@@ -218,7 +202,68 @@ lazy val codegen = module("codegen", "modules/codegen", "codegen")
     )
   )
 
+lazy val scalaClientGen =
+  module("scalaClientGen", "modules/codegen/scala-client", "scala-client-gen").dependsOn(
+    codegenCore
+  )
+
+lazy val smithyPlugin = module("smithyPlugin", "modules/codegen/smithy-plugin", "smithy-plugin")
+  .dependsOn(scalaClientGen)
+  .settings(libraryDependencies += "software.amazon.smithy" % "smithy-build" % smithyVersion)
+
+lazy val codegen = module("codegen", "modules/codegen/cli", "codegen").dependsOn(smithyPlugin)
+
+lazy val jsonExport = module("jsonExport", "modules/schema-export/json", "json-export")
+  .dependsOn(codegenCore, codecJson)
+  .settings(libraryDependencies += "software.amazon.smithy" % "smithy-jsonschema" % smithyVersion)
+
+lazy val avroExport = module("avroExport", "modules/schema-export/avro", "avro-export")
+  .dependsOn(codegenCore, codecAvro)
+
+lazy val schemaExport = module("schemaExport", "modules/schema-export/cli", "schema-export")
+  .dependsOn(jsonExport, avroExport)
+
 // --------------------------------------------------------------------------------------- examples and tests
+
+def exampleProject(id: String, path: String, protocol: Project): Project =
+  module(id, "examples/" + path, id)
+    .dependsOn(clientRuntime, protocol, hearth)
+    .settings(publish / skip := true)
+
+lazy val exampleWeather = exampleProject("exampleWeather", "weather", rpcV2)
+lazy val exampleNotes   = exampleProject("exampleNotes", "notes", rpcV2)
+lazy val exampleDynamo  = exampleProject("exampleDynamo", "aws/dynamodb", awsJson)
+lazy val exampleSqs     = exampleProject("exampleSqs", "aws/sqs", awsJson)
+lazy val exampleIam     = exampleProject("exampleIam", "aws/iam", awsQuery)
+lazy val exampleKms     = exampleProject("exampleKms", "aws/kms", awsJson)
+lazy val exampleElb     = exampleProject("exampleElb", "aws/elbv2", awsQuery)
+lazy val exampleCognito = exampleProject("exampleCognito", "aws/cognitoidp", awsJson)
+lazy val exampleSecrets = exampleProject("exampleSecrets", "aws/secretsmanager", awsJson)
+
+lazy val emulator = exampleProject("emulator", "emulator", awsJson).dependsOn(
+  exampleDynamo,
+  exampleSqs,
+  exampleCognito,
+  exampleSecrets
+)
+
+lazy val testkit = module("testkit", "modules/testkit", "testkit")
+  .dependsOn(runtimeCore)
+  .settings(libraryDependencies += munit, publish / skip := true)
+
+lazy val integration = exampleProject("integration", "integration", protocols)
+  .dependsOn(
+    emulator,
+    exampleWeather,
+    exampleNotes,
+    exampleIam,
+    exampleKms,
+    exampleElb,
+    codecZioBlocks,
+    schemaExport % Test,
+    testkit      % Test
+  )
+  .settings(libraryDependencies += "com.networknt" % "json-schema-validator" % "3.0.9" % Test)
 
 // Smithy's own protocol compliance tests (smithy-protocol-tests, smithy-aws-protocol-tests), run against generated
 // clients for the test services. scripts/generate-scala-clients.sh generates them; ProtocolComplianceSpec runs every
@@ -249,6 +294,17 @@ lazy val protocolTestsGen =
 // JMH benchmarks for the format codecs: Jackson's JsonCodec against fory-json's ForyJsonCodec and the ZIO Blocks bridge.
 // Run with: sbt --client "bench/Jmh/run -i 5 -wi 3 -f 1"
 lazy val bench = module("bench", "modules/bench", "bench")
-  .dependsOn(root, codecFory)
+  .dependsOn(emulator, exampleWeather, codecFory, codecAvro, codecZioBlocks)
   .enablePlugins(JmhPlugin)
   .settings(publish / skip := true)
+
+// Launch dotc with only the runtime and derivation on the application classpath.
+// In particular, no precompiled example classes are visible to the benchmark.
+lazy val compileBench = module("compileBench", "modules/bench/compile", "compile-bench")
+  .dependsOn(client, hearth)
+  .settings(
+    publish / skip               := true,
+    libraryDependencies          += "org.scala-lang" %% "scala3-compiler" % scalaVersion.value,
+    Compile / run / fork         := true,
+    Compile / run / javaOptions ++= Seq("-Xmx4G", "-Xss4m")
+  )

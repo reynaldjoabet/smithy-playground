@@ -247,7 +247,7 @@ The library also ships three validators, written in Java. This repo ports them t
 
 They run wherever the `traits` module is on the classpath (the generator depends on it): sbt, the tests, and smithy-build with the plugin. The VS Code Smithy language server doesn't run them, because it only loads the jars listed in `smithy-build.json`; the rules that are written in the model itself (the request/notification conflict, `@jsonRpcPayload`'s trait validator) work there too.
 
-[JsonRpcSpec](../../modules/codegen/src/test/scala/smithy/scala/codegen/JsonRpcSpec.scala) checks that a model like this loads strictly with none of the validators' events, that each validator rejects what it should (a notification with output, an operation with no method name, two operations with one name), that an operation marked both a request and a notification is rejected, that `@jsonRpcPayload` on a nested member is rejected, and that this repo's client generator, which doesn't implement JSON-RPC yet, says so by naming `jsonrpc#jsonRpc` in its error.
+[JsonRpcSpec](../../modules/codegen/cli/src/test/scala/smithy/scala/codegen/JsonRpcSpec.scala) checks that a model like this loads strictly with none of the validators' events, that each validator rejects what it should (a notification with output, an operation with no method name, two operations with one name), that an operation marked both a request and a notification is rejected, that `@jsonRpcPayload` on a nested member is rejected, and that this repo's client generator, which doesn't implement JSON-RPC yet, says so by naming `jsonrpc#jsonRpc` in its error.
 
 ## Step 2: the codec
 
