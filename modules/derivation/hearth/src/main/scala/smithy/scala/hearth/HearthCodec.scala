@@ -40,7 +40,7 @@ object HearthCodec {
       schema: Schema,
       writeFn: (ShapeWriter, Schema, A) => Unit,
       readFn: (ShapeReader, Schema) => A
-  ): SchemaCodec[A] = new DerivedCodecNoAbsent[A](schema, writeFn, readFn)
+  ): SchemaCodec[A] = new DerivedShapeCodec[A](schema, writeFn, readFn)
 
   /**
     * Derived codecs with a custom `absent` value (such as unions with `UnknownMember`).
@@ -50,7 +50,7 @@ object HearthCodec {
       writeFn: (ShapeWriter, Schema, A) => Unit,
       readFn: (ShapeReader, Schema) => A,
       absent: => Option[A]
-  ): SchemaCodec[A] = new DerivedCodec[A](schema, writeFn, readFn, () => absent)
+  ): SchemaCodec[A] = new DerivedShapeCodecWithAbsent[A](schema, writeFn, readFn, () => absent)
 
   /**
     * A required member that is missing and has no zero value (a structure).
@@ -83,7 +83,7 @@ object HearthCodec {
 
 }
 
-private final class DerivedCodecNoAbsent[A](
+private final class DerivedShapeCodec[A](
     val schema: Schema,
     writeFn: (ShapeWriter, Schema, A) => Unit,
     readFn: (ShapeReader, Schema) => A
@@ -94,7 +94,7 @@ private final class DerivedCodecNoAbsent[A](
 
 }
 
-private final class DerivedCodec[A](
+private final class DerivedShapeCodecWithAbsent[A](
     val schema: Schema,
     writeFn: (ShapeWriter, Schema, A) => Unit,
     readFn: (ShapeReader, Schema) => A,

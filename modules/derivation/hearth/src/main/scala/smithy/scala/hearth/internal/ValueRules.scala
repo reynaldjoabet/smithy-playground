@@ -84,13 +84,13 @@ private[hearth] trait ValueRules { this: HearthCodecMacrosImpl & MacroCommons & 
       w: Expr[ShapeWriter],
       s: Expr[Schema],
       v: Expr[B]
-  )(using Shared): Attempt[Expr[Unit]] =
+  )(using DerivationContext): Attempt[Expr[Unit]] =
     Type[B] match {
       case _ if Type.isNamedTuple[B] => MIO.pure(Left("a named tuple, not a value type"))
       case IsValueType(isValueType)  =>
         import isValueType.Underlying as Inner
         given Type[Unit] = Types.Unit
-        writer[Inner].map { write =>
+        shapeWriter[Inner].map { write =>
           val written = write(w, s, isValueType.value.unwrap(v))
           // A Java boxed primitive can be null, which is written as null instead of failing to unwrap.
           Right(
@@ -133,7 +133,7 @@ private[hearth] trait ValueRules { this: HearthCodecMacrosImpl & MacroCommons & 
   protected def readValueType[B: Type](
       r: Expr[ShapeReader],
       s: Expr[Schema]
-  )(using Shared): Attempt[Expr[B]] =
+  )(using DerivationContext): Attempt[Expr[B]] =
     Type[B] match {
       case _ if Type.isNamedTuple[B] => MIO.pure(Left("a named tuple, not a value type"))
       case IsValueType(isValueType)  =>
@@ -144,7 +144,7 @@ private[hearth] trait ValueRules { this: HearthCodecMacrosImpl & MacroCommons & 
         ) >>
           (wrap match {
             case CtorLikeOf.PlainValue(ctor, _) =>
-              reader[Inner].map { read =>
+              shapeReader[Inner].map { read =>
                 val wrapped = ctor(read(r, s))
                 Right(
                   if (isJavaBoxed[B])
@@ -156,7 +156,7 @@ private[hearth] trait ValueRules { this: HearthCodecMacrosImpl & MacroCommons & 
               }
             case CtorLikeOf.EitherStringOrValue(ctor, _) =>
               given Type[Either[String, B]] = Type.of[Either[String, B]]
-              reader[Inner].map { read =>
+              shapeReader[Inner].map { read =>
                 Right(Expr.quote {
                   Expr.splice(ctor(read(r, s))) match {
                     case Right(value)  => value

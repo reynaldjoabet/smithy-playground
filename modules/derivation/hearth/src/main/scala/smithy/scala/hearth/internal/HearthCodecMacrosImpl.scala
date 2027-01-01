@@ -92,7 +92,7 @@ private[hearth] trait HearthCodecMacrosImpl
     val Writer: Type[ShapeWriter]                      = Type.of[ShapeWriter]
     val Reader: Type[ShapeReader]                      = Type.of[ShapeReader]
     val Schema: Type[Schema]                           = Type.of[Schema]
-    val Members: Type[IndexedSeq[Schema]]              = Type.of[IndexedSeq[Schema]]
+    val MemberArray: Type[IArray[Schema]]              = Type.of[IArray[Schema]]
     val Unit: Type[Unit]                               = Type.of[Unit]
     val Int: Type[Int]                                 = Type.of[Int]
     val Long: Type[Long]                               = Type.of[Long]
@@ -100,12 +100,22 @@ private[hearth] trait HearthCodecMacrosImpl
     val Codec: Type.Ctor1[ShapeCodec]                  = Type.Ctor1.of[ShapeCodec]
     val SchemaCodec: Type.Ctor1[SchemaCodec]           = Type.Ctor1.of[SchemaCodec]
     val SimpleCodec: Type.Ctor1[SimpleCodec]           = Type.Ctor1.of[SimpleCodec]
+    val Option: Type.Ctor1[Option]                     = Type.Ctor1.of[Option]
     val List: Type.Ctor1[List]                         = Type.Ctor1.of[List]
+    val Vector: Type.Ctor1[Vector]                     = Type.Ctor1.of[Vector]
+    val Set: Type.Ctor1[Set]                           = Type.Ctor1.of[Set]
+    val Map: Type.Ctor2[Map]                           = Type.Ctor2.of[Map]
     val AnyArray: Type[Array[Any]]                     = Type.of[Array[Any]]
     val LongArray: Type[Array[Long]]                   = Type.of[Array[Long]]
     val LogDerivation: Type[HearthCodec.LogDerivation] = Type.of[HearthCodec.LogDerivation]
 
   }
+
+  /**
+    * Overridden by the Scala 3 adapter to detect when a structure member's default getter trivially
+    * returns `scala.None` (as generated Smithy optional members do).
+    */
+  protected def isDefaultNone[B: Type](memberIndex: Int): Boolean = false
 
   /**
     * The runtime's fallback instances and this module's own methods: never summoned by the
@@ -123,14 +133,14 @@ private[hearth] trait HearthCodecMacrosImpl
     given UnitT: Type[Unit]            = Types.Unit
     given CodecA: Type[SchemaCodec[A]] = Types.SchemaCodec[A]
     run[A, SchemaCodec[A]]("HearthCodec.derived") {
-      given shared: Shared = Shared(ValDefsCache.mlocal, Type[A].as_??)
+      given ctx: DerivationContext = DerivationContext(ValDefsCache.mlocal, Type[A].as_??)
       // The two bodies are derived with parTuple, not one after the other, so a type that fails both ways reports
       // every error of both; identical messages are merged when they're rendered.
       for {
         _             <- loadExtensionsOnce
-        (write, read) <- writer[A].parTuple(reader[A])
+        (write, read) <- shapeWriter[A].parTuple(shapeReader[A])
         absent        <- absentOf[A]
-        cache         <- shared.cache.get
+        cache         <- ctx.cache.get
       } yield cache.toValDefs.use { _ =>
         absent match {
           case None =>
@@ -255,32 +265,33 @@ private[hearth] trait HearthCodecMacrosImpl
         .toMIO(allowFailures = false)
         .map(_ => extensionsLoaded = true)
 
-  // ------------------------------------------------------------------------------------------------ shared state
+  // ------------------------------------------------------------------------------------------------ derivation context
 
   /**
-    * The cache of helper defs and lazy vals for one derived instance, and the type being derived.
+    * The cache of helper defs and lazy vals for one derived codec, and the root shape being
+    * derived.
     */
-  final case class Shared(cache: MLocal[ValDefsCache], self: ??)
+  final case class DerivationContext(cache: MLocal[ValDefsCache], rootShape: ??)
 
-  protected type WriteCall[B] = (Expr[ShapeWriter], Expr[Schema], Expr[B]) => Expr[Unit]
-  protected type ReadCall[B]  = (Expr[ShapeReader], Expr[Schema]) => Expr[B]
+  protected type ShapeWrite[B] = (Expr[ShapeWriter], Expr[Schema], Expr[B]) => Expr[Unit]
+  protected type ShapeRead[B]  = (Expr[ShapeReader], Expr[Schema]) => Expr[B]
 
   /**
     * A summoned codec, held in a lazy val of the instance: resolved once, not on every call.
     */
-  private def cachedInstance[B: Type](
+  private def cachedCodec[B: Type](
       instance: Expr[ShapeCodec[B]]
-  )(using shared: Shared): MIO[Expr[ShapeCodec[B]]] = {
+  )(using ctx: DerivationContext): MIO[Expr[ShapeCodec[B]]] = {
     given Type[ShapeCodec[B]] = Types.Codec[B]
-    shared.cache.get0Ary[ShapeCodec[B]]("instance").flatMap {
+    ctx.cache.get0Ary[ShapeCodec[B]]("instance").flatMap {
       case Some(cached) => MIO.pure(cached)
       case None         =>
-        shared.cache.buildCachedWith(
+        ctx.cache.buildCachedWith(
           "instance",
           ValDefBuilder.ofLazy[ShapeCodec[B]](s"codec_${Type.shortName[B]}")
         ) { _ =>
           instance
-        } >> shared.cache.get0Ary[ShapeCodec[B]]("instance").map(_.get)
+        } >> ctx.cache.get0Ary[ShapeCodec[B]]("instance").map(_.get)
     }
   }
 
@@ -294,10 +305,10 @@ private[hearth] trait HearthCodecMacrosImpl
     * meant to use. A diverging search is logged and derived, since it says nothing about a codec
     * the user wrote.
     */
-  protected def provided[B: Type](using shared: Shared): MIO[Option[Expr[ShapeCodec[B]]]] = {
+  protected def providedCodec[B: Type](using ctx: DerivationContext): MIO[Option[Expr[ShapeCodec[B]]]] = {
     given Type[ShapeCodec[B]] = Types.Codec[B]
-    import shared.self.Underlying as Self
-    if (Type[B] =:= Type[Self]) MIO.pure(None)
+    import ctx.rootShape.Underlying as RootShape
+    if (Type[B] =:= Type[RootShape]) MIO.pure(None)
     else {
       val result = Expr.summonImplicitIgnoring[ShapeCodec[B]](ignoredImplicits*)
       val codec  = Type.plainPrint[ShapeCodec[B]]
@@ -310,7 +321,7 @@ private[hearth] trait HearthCodecMacrosImpl
         result.fold(
           instance =>
             Log.info(s"Using the provided ${Type.prettyPrint[ShapeCodec[B]]}") >>
-              cachedInstance[B](instance).map(Some(_)),
+              cachedCodec[B](instance).map(Some(_)),
           _ => MIO.fail(DerivationError.AmbiguousProvidedCodec(codec, why)),
           _ =>
             Log.info(s"$codec: the implicit search diverged ($why); deriving it") >> MIO.pure(None),
@@ -319,19 +330,23 @@ private[hearth] trait HearthCodecMacrosImpl
     }
   }
 
-  // ------------------------------------------------------------------------------------------------ simple types
+  // ------------------------------------------------------------------------------------------------ simple shapes
 
   /**
-    * A Smithy simple type: its writer/reader call, and its zero value for a missing required
+    * A Smithy simple shape: its writer/reader call, and its zero value for an absent required
     * member.
     */
-  protected final case class Simple[B](write: WriteCall[B], read: ReadCall[B], zero: Expr[B])
+  protected final case class SimpleShape[B](
+      write: ShapeWrite[B],
+      read: ShapeRead[B],
+      zero: Expr[B]
+  )
 
-  protected def simple[B: Type]: Option[Simple[B]] = {
-    def as[X](s: Simple[X]): Option[Simple[B]] = Some(s.asInstanceOf[Simple[B]])
+  protected def simpleShape[B: Type]: Option[SimpleShape[B]] = {
+    def as[X](s: SimpleShape[X]): Option[SimpleShape[B]] = Some(s.asInstanceOf[SimpleShape[B]])
     if (Type[B] =:= Type.of[Boolean])
       as(
-        Simple[Boolean](
+        SimpleShape[Boolean](
           (w, s, v) => Expr.quote(Expr.splice(w).writeBoolean(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readBoolean(Expr.splice(s))),
           Expr.quote(false)
@@ -339,7 +354,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[Byte])
       as(
-        Simple[Byte](
+        SimpleShape[Byte](
           (w, s, v) => Expr.quote(Expr.splice(w).writeByte(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readByte(Expr.splice(s))),
           Expr.quote(0.toByte)
@@ -347,7 +362,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[Short])
       as(
-        Simple[Short](
+        SimpleShape[Short](
           (w, s, v) => Expr.quote(Expr.splice(w).writeShort(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readShort(Expr.splice(s))),
           Expr.quote(0.toShort)
@@ -355,7 +370,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[Int])
       as(
-        Simple[Int](
+        SimpleShape[Int](
           (w, s, v) => Expr.quote(Expr.splice(w).writeInteger(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readInteger(Expr.splice(s))),
           Expr.quote(0)
@@ -363,7 +378,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[Long])
       as(
-        Simple[Long](
+        SimpleShape[Long](
           (w, s, v) => Expr.quote(Expr.splice(w).writeLong(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readLong(Expr.splice(s))),
           Expr.quote(0L)
@@ -371,7 +386,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[Float])
       as(
-        Simple[Float](
+        SimpleShape[Float](
           (w, s, v) => Expr.quote(Expr.splice(w).writeFloat(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readFloat(Expr.splice(s))),
           Expr.quote(0f)
@@ -379,7 +394,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[Double])
       as(
-        Simple[Double](
+        SimpleShape[Double](
           (w, s, v) => Expr.quote(Expr.splice(w).writeDouble(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readDouble(Expr.splice(s))),
           Expr.quote(0.0)
@@ -387,7 +402,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[BigInt])
       as(
-        Simple[BigInt](
+        SimpleShape[BigInt](
           (w, s, v) => Expr.quote(Expr.splice(w).writeBigInteger(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readBigInteger(Expr.splice(s))),
           Expr.quote(BigInt(0))
@@ -395,7 +410,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[BigDecimal])
       as(
-        Simple[BigDecimal](
+        SimpleShape[BigDecimal](
           (w, s, v) => Expr.quote(Expr.splice(w).writeBigDecimal(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readBigDecimal(Expr.splice(s))),
           Expr.quote(BigDecimal(0))
@@ -403,7 +418,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[String])
       as(
-        Simple[String](
+        SimpleShape[String](
           (w, s, v) => Expr.quote(Expr.splice(w).writeString(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readString(Expr.splice(s))),
           Expr.quote("")
@@ -411,7 +426,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[Blob])
       as(
-        Simple[Blob](
+        SimpleShape[Blob](
           (w, s, v) => Expr.quote(Expr.splice(w).writeBlob(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readBlob(Expr.splice(s))),
           Expr.quote(smithy.scala.runtime.Blob.empty)
@@ -419,7 +434,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[java.time.Instant])
       as(
-        Simple[java.time.Instant](
+        SimpleShape[java.time.Instant](
           (w, s, v) => Expr.quote(Expr.splice(w).writeTimestamp(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readTimestamp(Expr.splice(s))),
           Expr.quote(java.time.Instant.EPOCH)
@@ -427,7 +442,7 @@ private[hearth] trait HearthCodecMacrosImpl
       )
     else if (Type[B] =:= Type.of[Document])
       as(
-        Simple[Document](
+        SimpleShape[Document](
           (w, s, v) => Expr.quote(Expr.splice(w).writeDocument(Expr.splice(s), Expr.splice(v))),
           (r, s) => Expr.quote(Expr.splice(r).readDocument(Expr.splice(s))),
           Expr.quote(smithy.scala.runtime.Document.DNull)
@@ -437,14 +452,14 @@ private[hearth] trait HearthCodecMacrosImpl
   }
 
   /**
-    * An opaque type over a Smithy simple type whose codec is the runtime's own: the generator's
+    * An opaque type over a Smithy simple shape whose codec is the runtime's own: the generator's
     * `given codec: rt.SimpleCodec[CityName] = rt.ShapeCodec.string`. It's written and read inline
     * as its base type, like a plain `String` member, instead of through the companion's codec (a
     * lazy val, then the runtime codec's function values). The casts cost nothing: an opaque type is
     * its base type at runtime. A codec of the user's own for an opaque type isn't a `SimpleCodec`,
     * so this doesn't apply and the provided-codec rule calls it.
     */
-  protected def opaqueSimple[B: Type]: Option[Simple[B]] =
+  protected def opaqueSimpleShape[B: Type]: Option[SimpleShape[B]] =
     if (!Type[B].isOpaqueType) None
     else
       Type[B].opaqueUnderlyingType.flatMap { underlying =>
@@ -455,8 +470,8 @@ private[hearth] trait HearthCodecMacrosImpl
           .fold(_ => true, _ => false, _ => false, _ => false)
         if (!runtimeCodec) None
         else
-          simple[U].map { base =>
-            Simple[B](
+          simpleShape[U].map { base =>
+            SimpleShape[B](
               (w, s, v) => base.write(w, s, Expr.quote(Expr.splice(v).asInstanceOf[U])),
               (r, s) => Expr.quote(Expr.splice(base.read(r, s)).asInstanceOf[B]),
               Expr.quote(Expr.splice(base.zero).asInstanceOf[B])
@@ -467,8 +482,8 @@ private[hearth] trait HearthCodecMacrosImpl
   // ------------------------------------------------------------------------------------------------ helper defs
 
   /**
-    * Reasons recorded when none of the inlined leaf rules (`opaqueSimple`, `provided`, `simple`)
-    * matched a type, so unsupported-type errors still list every rule tried.
+    * Reasons recorded when none of the inlined leaf rules (`opaqueSimpleShape`, `providedCodec`,
+    * `simpleShape`) matched a type, so unsupported-type errors still list every rule tried.
     */
   private val leafRuleReasons: List[String] = List(
     "not an opaque type over a Smithy simple type: not one, or its codec isn't the runtime's",
@@ -477,47 +492,47 @@ private[hearth] trait HearthCodecMacrosImpl
   )
 
   /**
-    * `write_B(w, s, v)`: trivial leaf types (simple types, runtime-inlined opaque simples, and
-    * already-cached provided codecs) are emitted directly at the call site without an extra helper
-    * `def`. Every other type gets one helper `def`, forward-declared before its body so recursion
-    * finds it.
+    * `write_B(w, s, v)`: trivial leaf shapes (simple shapes, runtime-inlined opaque simple shapes,
+    * and already-cached provided codecs) are emitted directly at the call site without an extra
+    * helper `def`. Every other shape gets one helper `def`, forward-declared before its body so
+    * recursion finds it.
     */
-  protected def writer[B: Type](using shared: Shared): MIO[WriteCall[B]] = {
+  protected def shapeWriter[B: Type](using ctx: DerivationContext): MIO[ShapeWrite[B]] = {
     given WriterT: Type[ShapeWriter] = Types.Writer
     given SchemaT: Type[Schema]      = Types.Schema
     given UnitT: Type[Unit]          = Types.Unit
     val tpe                          = Type.plainPrint[B]
-    opaqueSimple[B] match {
+    opaqueSimpleShape[B] match {
       case Some(s) =>
         Log.info(s"$tpe: handled as an opaque type over a Smithy simple type") >> MIO.pure(s.write)
       case None =>
-        provided[B].flatMap {
+        providedCodec[B].flatMap {
           case Some(codec) =>
             Log.info(s"$tpe: handled as a provided ShapeCodec") >>
-              MIO.pure[WriteCall[B]]((w, s, v) =>
+              MIO.pure[ShapeWrite[B]]((w, s, v) =>
                 Expr.quote(Expr.splice(codec).write(Expr.splice(w), Expr.splice(s), Expr.splice(v)))
               )
           case None =>
-            simple[B] match {
+            simpleShape[B] match {
               case Some(s) =>
                 Log.info(s"$tpe: handled as a Smithy simple type") >> MIO.pure(s.write)
               case None =>
-                shared.cache.get3Ary[ShapeWriter, Schema, B, Unit]("write").flatMap {
+                ctx.cache.get3Ary[ShapeWriter, Schema, B, Unit]("write").flatMap {
                   case Some(call) =>
                     Log.info(s"Reusing write_${Type.shortName[B]}") >> MIO.pure(call)
                   case None =>
                     val builder = ValDefBuilder
                       .ofDef3[ShapeWriter, Schema, B, Unit](s"write_${Type.shortName[B]}")
                     for {
-                      _ <- shared.cache.forwardDeclare("write", builder)
+                      _ <- ctx.cache.forwardDeclare("write", builder)
                       _ <- MIO.scoped { runSafe =>
                              runSafe(
-                               shared.cache.buildCachedWith("write", builder) {
+                               ctx.cache.buildCachedWith("write", builder) {
                                  case (_, (w, s, v)) => runSafe(deriveWrite[B](w, s, v))
                                }
                              )
                            }
-                      call <- shared.cache.get3Ary[ShapeWriter, Schema, B, Unit]("write")
+                      call <- ctx.cache.get3Ary[ShapeWriter, Schema, B, Unit]("write")
                     } yield call.get
                 }
             }
@@ -526,43 +541,43 @@ private[hearth] trait HearthCodecMacrosImpl
   }
 
   /**
-    * `read_B(r, s)`, like [[writer]].
+    * `read_B(r, s)`, like [[shapeWriter]].
     */
-  protected def reader[B: Type](using shared: Shared): MIO[ReadCall[B]] = {
+  protected def shapeReader[B: Type](using ctx: DerivationContext): MIO[ShapeRead[B]] = {
     given ReaderT: Type[ShapeReader] = Types.Reader
     given SchemaT: Type[Schema]      = Types.Schema
     val tpe                          = Type.plainPrint[B]
-    opaqueSimple[B] match {
+    opaqueSimpleShape[B] match {
       case Some(s) =>
         Log.info(s"$tpe: handled as an opaque type over a Smithy simple type") >> MIO.pure(s.read)
       case None =>
-        provided[B].flatMap {
+        providedCodec[B].flatMap {
           case Some(codec) =>
             Log.info(s"$tpe: handled as a provided ShapeCodec") >>
-              MIO.pure[ReadCall[B]]((r, s) =>
+              MIO.pure[ShapeRead[B]]((r, s) =>
                 Expr.quote(Expr.splice(codec).read(Expr.splice(r), Expr.splice(s)))
               )
           case None =>
-            simple[B] match {
+            simpleShape[B] match {
               case Some(s) =>
                 Log.info(s"$tpe: handled as a Smithy simple type") >> MIO.pure(s.read)
               case None =>
-                shared.cache.get2Ary[ShapeReader, Schema, B]("read").flatMap {
+                ctx.cache.get2Ary[ShapeReader, Schema, B]("read").flatMap {
                   case Some(call) =>
                     Log.info(s"Reusing read_${Type.shortName[B]}") >> MIO.pure(call)
                   case None =>
                     val builder =
                       ValDefBuilder.ofDef2[ShapeReader, Schema, B](s"read_${Type.shortName[B]}")
                     for {
-                      _ <- shared.cache.forwardDeclare("read", builder)
+                      _ <- ctx.cache.forwardDeclare("read", builder)
                       _ <- MIO.scoped { runSafe =>
                              runSafe(
-                               shared.cache.buildCachedWith("read", builder) { case (_, (r, s)) =>
+                               ctx.cache.buildCachedWith("read", builder) { case (_, (r, s)) =>
                                  runSafe(deriveRead[B](r, s))
                                }
                              )
                            }
-                      call <- shared.cache.get2Ary[ShapeReader, Schema, B]("read")
+                      call <- ctx.cache.get2Ary[ShapeReader, Schema, B]("read")
                     } yield call.get
                 }
             }
@@ -574,12 +589,12 @@ private[hearth] trait HearthCodecMacrosImpl
     * Reads a value known to be non-null (inside `if (!r.isNull)`): an `Option[Item]` reads `Item`
     * and wraps it directly, avoiding a redundant `r.isNull` check and `read_Option` helper `def`.
     */
-  protected def nonNullReader[B: Type](using Shared): MIO[ReadCall[B]] =
+  protected def nonNullShapeReader[B: Type](using DerivationContext): MIO[ShapeRead[B]] =
     Type[B] match {
       case IsOption(isOption) =>
         import isOption.Underlying as Item
-        reader[Item].map(readItem => (r, s) => isOption.value.of(readItem(r, s)))
-      case _ => reader[B]
+        shapeReader[Item].map(readItem => (r, s) => isOption.value.of(readItem(r, s)))
+      case _ => shapeReader[B]
     }
 
   // ------------------------------------------------------------------------------------------------ rules
@@ -611,14 +626,14 @@ private[hearth] trait HearthCodecMacrosImpl
       w: Expr[ShapeWriter],
       s: Expr[Schema],
       v: Expr[B]
-  )(using Shared): MIO[Expr[Unit]] =
+  )(using DerivationContext): MIO[Expr[Unit]] =
     Log.namedScope(s"write ${Type.prettyPrint[B]}") {
       firstRule[Expr[Unit]](
         Type.plainPrint[B],
         List(
           "a Java enum"     -> (() => MIO.pure(writeJavaEnum[B](w, s, v))),
           "an Option"       -> (() => writeOption[B](w, s, v)),
-          "a list or a map" -> (() => writeCollection[B](w, s, v)),
+          "a list or a map" -> (() => writeListOrMap[B](w, s, v)),
           "a value type"    -> (() => writeValueType[B](w, s, v)),
           "a structure"     -> (() => writeStructure[B](w, s, v)),
           "a union"         -> (() => writeUnion[B](w, s, v))
@@ -630,14 +645,14 @@ private[hearth] trait HearthCodecMacrosImpl
   private def deriveRead[B: Type](
       r: Expr[ShapeReader],
       s: Expr[Schema]
-  )(using Shared): MIO[Expr[B]] =
+  )(using DerivationContext): MIO[Expr[B]] =
     Log.namedScope(s"read ${Type.prettyPrint[B]}") {
       firstRule[Expr[B]](
         Type.plainPrint[B],
         List(
           "a Java enum"     -> (() => MIO.pure(readJavaEnum[B](r, s))),
           "an Option"       -> (() => readOption[B](r, s)),
-          "a list or a map" -> (() => readCollection[B](r, s)),
+          "a list or a map" -> (() => readListOrMap[B](r, s)),
           "a value type"    -> (() => readValueType[B](r, s)),
           "a structure"     -> (() => readStructure[B](r, s)),
           "a union"         -> (() => readUnion[B](r, s))
