@@ -96,6 +96,13 @@ sealed abstract class Schema {
   def memberName: String
   def memberIndex: Int
 
+  /**
+    * Direct indexed member access backed by an `IArray`, avoiding `IndexedSeq` virtual dispatch on
+    * codec hot paths.
+    */
+  def memberArray: IArray[Schema]
+  final def memberAt(index: Int): Schema = memberArray(index)
+
   final def isMember: Boolean                           = memberIndex >= 0
   final def hasTrait(traitId: String): Boolean          = traits.has(traitId)
   final def traitValue(traitId: String): Option[String] = traits.get(traitId)
@@ -120,9 +127,11 @@ final class ShapeSchema private[runtime] (
     membersThunk: () => IndexedSeq[Schema]
 ) extends Schema {
 
-  lazy val members: IndexedSeq[Schema] = membersThunk()
-  def memberName: String               = ""
-  def memberIndex: Int                 = -1
+  lazy val memberArray: IArray[Schema] = IArray.from(membersThunk())
+  lazy val members: IndexedSeq[Schema]                 =
+    scala.collection.immutable.ArraySeq.unsafeWrapArray(memberArray.asInstanceOf[Array[Schema]])
+  def memberName: String  = ""
+  def memberIndex: Int    = -1
 
   private lazy val byMemberName = Schema.index(members, _.memberName)
 
@@ -145,8 +154,9 @@ final class MemberSchema private[runtime] (
   lazy val target: Schema         = targetThunk()
   val id: ShapeId                 = ShapeId(container.namespace, s"${container.name}$$$memberName")
   def shapeType: ShapeType        = target.shapeType
-  lazy val traits: Traits         = target.traits ++ ownTraits
-  def members: IndexedSeq[Schema] = target.members
+  lazy val traits: Traits                 = target.traits ++ ownTraits
+  def members: IndexedSeq[Schema]         = target.members
+  def memberArray: IArray[Schema] = target.memberArray
 
   // A member's own traits don't rename its target's members, so the target's index serves.
   private[runtime] def membersByFieldName(useJsonName: Boolean): java.util.HashMap[String, Schema] =
