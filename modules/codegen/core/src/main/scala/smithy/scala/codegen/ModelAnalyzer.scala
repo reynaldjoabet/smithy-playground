@@ -97,7 +97,7 @@ object ModelAnalyzer {
         val streaming = List(input, output).exists { io =>
           graph(io).members.exists { member =>
             val target = graph(member.target)
-            target.kind == "UNION" && target.hasTrait(StreamingTrait.ID)
+            target.shapeType == ShapeType.UNION && target.hasTrait(StreamingTrait.ID)
           }
         }
         val page = paginated

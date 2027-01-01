@@ -4,7 +4,7 @@ import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait
 import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait
 import software.amazon.smithy.aws.traits.protocols.RestJson1Trait
-import software.amazon.smithy.model.shapes.ShapeId
+import software.amazon.smithy.model.shapes.{ShapeId, ShapeType}
 import smithy.scala.codegen.ir.*
 import software.amazon.smithy.model.traits.*
 import software.amazon.smithy.model.Model
@@ -94,9 +94,11 @@ private final class Generator(
   private val shapes = graph.shapes.valuesIterator
     .filterNot(s => s.prelude || s.inlineCollection)
     .filter { s =>
-      s.kind match {
-        case "STRUCTURE" | "UNION" | "ENUM" | "INT_ENUM" | "LIST" | "SET" | "MAP" => true
-        case _                                                                    => isOpaque(s)
+      s.shapeType match {
+        case ShapeType.STRUCTURE | ShapeType.UNION | ShapeType.ENUM | ShapeType.INT_ENUM |
+            ShapeType.LIST | ShapeType.SET | ShapeType.MAP =>
+          true
+        case _ => isOpaque(s)
       }
     }
     .toList
@@ -241,7 +243,7 @@ private final class Generator(
     * `schema` would hold.
     */
   private def inlineSchema(s: ShapeDef): String = {
-    val shapeType = if (s.kind != "MAP") "List" else "Map"
+    val shapeType = if (s.shapeType == ShapeType.MAP) "Map" else "List"
     s"rt.Schema.aggregate(${shapeIdExpr(s.id)}, rt.ShapeType.$shapeType, ${traitsExpr(runtimeTraits(s))})(" +
       s.members.map(memberDef).mkString(", ") + ")"
   }
@@ -332,14 +334,15 @@ private final class Generator(
   def files(): Map[String, String] = {
     val dir         = pkg.replace('.', '/')
     val definitions = shapes.map { s =>
-      val body = s.kind match {
-        case "STRUCTURE" => structure(s)
-        case "UNION"     => union(s)
-        case "ENUM"      =>
+      val body = s.shapeType match {
+        case ShapeType.STRUCTURE => structure(s)
+        case ShapeType.UNION     => union(s)
+        case ShapeType.ENUM      =>
           enumeration(s, s.enumValues.map((k, v) => k -> lit(v)), "java.lang.String", "Enum")
-        case "INT_ENUM"       => enumeration(s, s.enumValues, "scala.Int", "IntEnum")
-        case "LIST" | "SET"   => Definition.Collection(collectionType(s), schemaVal(s, "List"))
-        case "MAP"            => Definition.Collection(collectionType(s), schemaVal(s, "Map"))
+        case ShapeType.INT_ENUM             => enumeration(s, s.enumValues, "scala.Int", "IntEnum")
+        case ShapeType.LIST | ShapeType.SET =>
+          Definition.Collection(collectionType(s), schemaVal(s, "List"))
+        case ShapeType.MAP    => Definition.Collection(collectionType(s), schemaVal(s, "Map"))
         case _ if isOpaque(s) => opaqueType(s)
         case _                => throw new IllegalStateException(s"unexpected shape ${s.id}")
       }

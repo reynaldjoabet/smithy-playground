@@ -58,7 +58,7 @@ The protocol is named in exactly one place, the service trait in the model. The 
                                                ▼
 ┌────────────────────────────────────────────────────────────────────────────────────────────┐
 │ 4  PROTOCOL + CODEC  (once)                      ClientPipeline.scala:17                   │
-│    ClientProtocol.forService(service)            ClientProtocol.scala:27                   │
+│    ClientProtocol.forService(service)            ClientProtocol.scala:21                   │
 │      RpcV2Json -> new RpcV2JsonProtocol(...)     RpcV2JsonProtocol.scala:10                │
 │        json.codec(JsonSettings(useJsonName=false,                                          │
 │                                useTimestampFormat=false)) -> JsonCodec                     │
@@ -106,8 +106,8 @@ The protocol is named in exactly one place, the service trait in the model. The 
 1. **The model.** [weather.smithy](../../model/weather.smithy) puts `@rpcv2Json` on the service. This is the only place the protocol is named.
 
 2. **The generator** reads the protocol in two places:
-   - [protocolExpr](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L629) checks the service's trait and writes the matching `rt.ProtocolInfo.X`. A protocol it doesn't support stops generation.
-   - [protocolTraits](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L335) reads the protocol's `@protocolDefinition(traits: [...])`. That decides which traits (`@jsonName`, `@timestampFormat`, `@http`, …) are copied into the generated schemas, so the runtime can see them later.
+   - [protocolExpr](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L253) checks the service's trait and writes the matching `rt.ProtocolInfo.X`. A protocol it doesn't support stops generation.
+   - [protocolTraits](../../modules/codegen/core/src/main/scala/smithy/scala/codegen/ModelAnalyzer.scala#L81) reads the protocol's `@protocolDefinition(traits: [...])`. That decides which traits (`@jsonName`, `@timestampFormat`, `@http`, …) are copied into the generated schemas, so the runtime can see them later.
 
    Apart from that, the generated code doesn't depend on the protocol. Every structure gets a `schema` and a `given codec` (derived by Hearth or Mirror), and neither knows about JSON, CBOR or XML.
 
@@ -115,7 +115,7 @@ The protocol is named in exactly one place, the service trait in the model. The 
 
 4. **Where the protocol becomes a codec.** This happens once, when the client is built:
    - [ClientPipeline:17](../../modules/runtime/client-runtime/src/main/scala/smithy/scala/runtime/ClientPipeline.scala#L17) calls `ClientProtocol.forService(service)`.
-   - [ClientProtocol.forService](../../modules/runtime/protocol-api/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L27) matches on the enum. This is the only runtime `match` on it.
+   - [ClientProtocol.forService](../../modules/runtime/protocol-api/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L21) asks the protocol registry, which looks the enum case up among the installed providers.
    - Each protocol class builds its codec with that protocol's settings:
 
    | Protocol | Class | Codec and settings |

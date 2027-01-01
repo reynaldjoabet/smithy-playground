@@ -3,7 +3,7 @@ package smithy.scala.codegen
 import scala.jdk.CollectionConverters.*
 
 import software.amazon.smithy.model.node.Node
-import software.amazon.smithy.model.shapes.ShapeId
+import software.amazon.smithy.model.shapes.{ShapeId, ShapeType}
 import software.amazon.smithy.model.traits.SparseTrait
 import smithy.scala.codegen.ir.{ServiceDef, ShapeDef}
 import Naming.*
@@ -39,21 +39,22 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
   /**
     * The Scala type of a simple shape (enums aside), whatever its name.
     */
-  def simpleKind(s: ShapeDef): Option[Kind.Simple] = s.kind match {
-    case "BOOLEAN"     => Some(Kind.Simple("Boolean", "scala.Boolean", "Boolean"))
-    case "BYTE"        => Some(Kind.Simple("Byte", "scala.Byte", "Byte"))
-    case "SHORT"       => Some(Kind.Simple("Short", "scala.Short", "Short"))
-    case "INTEGER"     => Some(Kind.Simple("Integer", "scala.Int", "Integer"))
-    case "LONG"        => Some(Kind.Simple("Long", "scala.Long", "Long"))
-    case "FLOAT"       => Some(Kind.Simple("Float", "scala.Float", "Float"))
-    case "DOUBLE"      => Some(Kind.Simple("Double", "scala.Double", "Double"))
-    case "BIG_INTEGER" => Some(Kind.Simple("BigInteger", "scala.math.BigInt", "BigInteger"))
-    case "BIG_DECIMAL" => Some(Kind.Simple("BigDecimal", "scala.math.BigDecimal", "BigDecimal"))
-    case "STRING"      => Some(Kind.Simple("String", "java.lang.String", "String"))
-    case "BLOB"        => Some(Kind.Simple("Blob", "rt.Blob", "Blob"))
-    case "TIMESTAMP"   => Some(Kind.Simple("Timestamp", "java.time.Instant", "Timestamp"))
-    case "DOCUMENT"    => Some(Kind.Simple("Document", "rt.Document", "Document"))
-    case _             => None
+  def simpleKind(s: ShapeDef): Option[Kind.Simple] = s.shapeType match {
+    case ShapeType.BOOLEAN     => Some(Kind.Simple("Boolean", "scala.Boolean", "Boolean"))
+    case ShapeType.BYTE        => Some(Kind.Simple("Byte", "scala.Byte", "Byte"))
+    case ShapeType.SHORT       => Some(Kind.Simple("Short", "scala.Short", "Short"))
+    case ShapeType.INTEGER     => Some(Kind.Simple("Integer", "scala.Int", "Integer"))
+    case ShapeType.LONG        => Some(Kind.Simple("Long", "scala.Long", "Long"))
+    case ShapeType.FLOAT       => Some(Kind.Simple("Float", "scala.Float", "Float"))
+    case ShapeType.DOUBLE      => Some(Kind.Simple("Double", "scala.Double", "Double"))
+    case ShapeType.BIG_INTEGER => Some(Kind.Simple("BigInteger", "scala.math.BigInt", "BigInteger"))
+    case ShapeType.BIG_DECIMAL =>
+      Some(Kind.Simple("BigDecimal", "scala.math.BigDecimal", "BigDecimal"))
+    case ShapeType.STRING    => Some(Kind.Simple("String", "java.lang.String", "String"))
+    case ShapeType.BLOB      => Some(Kind.Simple("Blob", "rt.Blob", "Blob"))
+    case ShapeType.TIMESTAMP => Some(Kind.Simple("Timestamp", "java.time.Instant", "Timestamp"))
+    case ShapeType.DOCUMENT  => Some(Kind.Simple("Document", "rt.Document", "Document"))
+    case _                   => None
   }
 
   /**
@@ -82,12 +83,12 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
     else {
       val s = graph(id)
       s match {
-        case _ if isOpaque(s)             => Kind.Opaque(typeName(id), simpleKind(s).get)
-        case _ if s.kind == "INT_ENUM"    => Kind.IntEnumK(typeName(id))
-        case _ if s.kind == "ENUM"        => Kind.EnumK(typeName(id))
-        case _ if simpleKind(s).isDefined => simpleKind(s).get
-        case s if s.inlineCollection      => Kind.InlineCollection(collectionType(s))
-        case s                            => Kind.Aggregate(typeName(s.id))
+        case _ if isOpaque(s)                       => Kind.Opaque(typeName(id), simpleKind(s).get)
+        case _ if s.shapeType == ShapeType.INT_ENUM => Kind.IntEnumK(typeName(id))
+        case _ if s.shapeType == ShapeType.ENUM     => Kind.EnumK(typeName(id))
+        case _ if simpleKind(s).isDefined           => simpleKind(s).get
+        case s if s.inlineCollection                => Kind.InlineCollection(collectionType(s))
+        case s                                      => Kind.Aggregate(typeName(s.id))
       }
     }
 
@@ -110,7 +111,7 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
   private def defaultExpr(node: Node, id: ShapeId, k: Kind): Option[String] =
     if (node.isNullNode) None
     else
-      (k, graph(id).kind) match {
+      (k, graph(id).shapeType) match {
         case (Kind.Opaque(n, base), _)                               => defaultExpr(node, id, base).map(e => s"$n($e)")
         case (Kind.Simple("Boolean", _, _), _) if node.isBooleanNode =>
           Some(node.expectBooleanNode.getValue.toString)
@@ -151,9 +152,10 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
           Some(s"$n.fromValue(${lit(node.expectStringNode.getValue)})")
         case (Kind.IntEnumK(n), _) if node.isNumberNode =>
           Some(s"$n.fromValue(${node.expectNumberNode.getValue.intValue})")
-        case (_, "LIST" | "SET") if node.isArrayNode && node.expectArrayNode.isEmpty =>
+        case (_, ShapeType.LIST | ShapeType.SET)
+            if node.isArrayNode && node.expectArrayNode.isEmpty =>
           Some("scala.Nil")
-        case (_, "MAP") if node.isObjectNode && node.expectObjectNode.isEmpty =>
+        case (_, ShapeType.MAP) if node.isObjectNode && node.expectObjectNode.isEmpty =>
           Some(s"$Map_.empty")
         case _ => None
       }
@@ -204,10 +206,10 @@ private[codegen] final class ScalaTypeResolver(analyzed: ServiceDef, opaqueTypes
     def elem(target: ShapeId) = if (s.hasTrait(SparseTrait.ID))
       s"scala.Option[${scalaType(target)}]"
     else scalaType(target)
-    s.kind match {
-      case "LIST" | "SET" => s"$List_[${elem(s.members.head.target)}]"
-      case "MAP"          => s"$Map_[java.lang.String, ${elem(s.members(1).target)}]"
-      case _              => throw new IllegalStateException(s"not a collection: ${s.id}")
+    s.shapeType match {
+      case ShapeType.LIST | ShapeType.SET => s"$List_[${elem(s.members.head.target)}]"
+      case ShapeType.MAP                  => s"$Map_[java.lang.String, ${elem(s.members(1).target)}]"
+      case _                              => throw new IllegalStateException(s"not a collection: ${s.id}")
     }
   }
 

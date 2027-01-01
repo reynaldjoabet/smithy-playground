@@ -287,7 +287,7 @@ JsonCodec  5    └─ closes the generator, returns {"name":"alice","age":30} a
 
 How each step connects to the next:
 
-1. **The protocol owns the codec.** `AwsJsonProtocol` built a `JsonCodec` in its constructor, because the service's `@awsJson1_0` trait made the default protocol registry pick that protocol (see [Which codec a call uses](#which-codec-a-call-uses)) ([ClientProtocol.scala:27](../../modules/runtime/protocol-api/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L27)). Its `body` method makes the call above ([RpcProtocol.scala:17](../../modules/protocols/common/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L17)). The lambda `w => …` is the `writeShape` parameter: the protocol says what to write, but not how.
+1. **The protocol owns the codec.** `AwsJsonProtocol` built a `JsonCodec` in its constructor, because the service's `@awsJson1_0` trait made the default protocol registry pick that protocol (see [Which codec a call uses](#which-codec-a-call-uses)) ([ClientProtocol.scala:21](../../modules/runtime/protocol-api/src/main/scala/smithy/scala/runtime/protocols/ClientProtocol.scala#L21)). Its `body` method makes the call above ([RpcProtocol.scala:17](../../modules/protocols/common/src/main/scala/smithy/scala/runtime/protocols/RpcProtocol.scala#L17)). The lambda `w => …` is the `writeShape` parameter: the protocol says what to write, but not how.
 2. **The format codec supplies the writer.** `JsonCodec.serialize` opens a Jackson generator over a byte buffer, wraps it in `JsonShapeWriter.root`, and passes that writer to `writeShape` ([JsonCodec.scala:32](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L32)). This is the only step that knows the format.
 3. **The operation supplies the type's codec.** `writeInput` forwards to `inputCodec` ([Operation.scala:19](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L19)). The generated client builds each operation with `rt.Operation.of[CreateUserInput, CreateUserOutput](…)`, and `Operation.of` takes both codecs as context bounds ([Operation.scala:41](../../modules/runtime/client-core/src/main/scala/smithy/scala/runtime/Operation.scala#L41)). So `inputCodec` is the `given SchemaCodec[CreateUserInput]` from `CreateUserInput`'s companion. Being a `SchemaCodec`, it also carries the structure's `schema` (see [Is a type's codec always a `SchemaCodec`?](#is-a-types-codec-always-a-schemacodec)).
 4. **The shape codec walks the value.** `write` ([ShapeCodec.scala:22](../../modules/runtime/core/src/main/scala/smithy/scala/runtime/ShapeCodec.scala#L22)) only calls `ShapeWriter` methods. `outer` is the `w` from step 2. `inner` is the member writer that `JsonShapeWriter.writeStruct` creates after writing `{` ([JsonCodec.scala:117](../../modules/codecs/json/src/main/scala/smithy/scala/runtime/codecs/JsonCodec.scala#L117)), as explained in [Why two writers](#why-two-writers-outer-and-inner).
@@ -301,7 +301,7 @@ So with N types and M formats, you write N + M pieces instead of N × M. smithy-
 
 #### What drives writing and reading
 
-Each generated type's `given codec` is built one of two ways, depending on the generator's `Derivation` setting ([ScalaClientGenerator.scala:60](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L60)):
+Each generated type's `given codec` is built one of two ways, depending on the generator's `Derivation` setting ([ScalaClientGenerator.scala:57](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L57)):
 
 ```scala
 // Derivation.Mirror: needs only runtimeCore
@@ -358,7 +358,7 @@ The model decides it. The service's protocol trait picks the protocol, and each 
 The chain, from the model to `codec.serialize`:
 
 1. **Model.** The service carries a protocol trait, such as `@awsJson1_0`, `@restJson1`, `@rpcv2Cbor` or `@awsQuery`.
-2. **Codegen.** [ScalaClientGenerator.scala:550-555](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L550-L555) reads that trait and writes it into the generated `ServiceInfo`, for example `protocol = rt.ProtocolInfo.AwsJson1_0`.
+2. **Codegen.** [ScalaClientGenerator.scala:253-259](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L253-L259) reads that trait and writes it into the generated `ServiceInfo`, for example `protocol = rt.ProtocolInfo.AwsJson1_0`.
 3. **Client start-up.** `ClientPipeline` calls `config.protocols.resolve(service)` once.
 4. **Protocol selection.** The [registry](../../modules/runtime/protocol-api/src/main/scala/smithy/scala/runtime/protocols/ProtocolRegistry.scala) looks up a factory by `service.protocol` and checks its result against the requested trait ID. Use `ProtocolRegistry.default.updated(protocol)(factory)` to override one factory or start from `ProtocolRegistry.empty` to opt into individual protocols. The registry is immutable and scoped to the client configuration.
 5. **The protocol class.** Each protocol constructs its codec with the appropriate settings.
@@ -1342,7 +1342,7 @@ val config = ClientConfig(protocols = JsonProtocols.registry(ForyJsonCodec.engin
 val client = WeatherClient(config)
 ```
 
-Custom providers implement the parameterless `ProtocolProvider.factories`. JSON providers extend `JsonProtocolProvider` and implement `factories(json)`. Recompile existing providers after migrating. With `protocolCommon` on the classpath, `import smithy.scala.runtime.protocols.*` also brings the `ProtocolRegistry.defaults(json)` and `ClientProtocol.forService(service, json)` extensions into scope.
+Custom providers implement the parameterless `ProtocolProvider.factories`. JSON providers extend `JsonProtocolProvider` and implement `factories(json)`. Recompile existing providers after migrating.
 
 Two things differ from `JsonCodec` inside:
 - **No current token.** Jackson's parser always sits on a token; fory-json's reader sits *before* the next value. So `isNull` and the type checks peek at the next character, and a value a callback didn't read (an unknown member, or a null only checked with `isNull`) is skipped with `skipValue` afterwards.
@@ -1625,7 +1625,7 @@ A [generator test](../../modules/codegen/cli/src/test/scala/smithy/scala/codegen
 
 `Operation.of` takes `traits: Traits = Traits.empty`, but the default only applies when the generator passes nothing.
 
-What the generator writes ([ScalaClientGenerator.scala:484](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L484)):
+What the generator writes ([ScalaClientGenerator.scala:312](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L312)):
 
 ```scala
 val traits = runtimeTraits(o.op) match {
@@ -1634,7 +1634,7 @@ val traits = runtimeTraits(o.op) match {
 }
 ```
 
-`runtimeTraits` keeps the operation's traits from two lists ([lines 224–238](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L224-L238)):
+`runtimeTraits` keeps the operation's traits from two lists ([lines 114–124](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L114-L124)):
 - **The protocol's own list:** the traits in the service's protocol trait's `@protocolDefinition(traits: [...])`, the lists shown in [protocol-definitions.md](protocol-definitions.md). On an operation, that's mainly `@http` for REST protocols and `@endpoint` for any of them.
 - **A fixed core list:** `@required`, `@sparse`, `@error`, `@retryable`, `@idempotencyToken`, `@mediaType`. These apply to members and shapes, not operations, so in practice they never appear here.
 
@@ -1679,10 +1679,10 @@ Smithy enforces selectors when the model is loaded: putting `@required` on an op
 
 | Call site in `ScalaClientGenerator.scala` | Shape | What it can find |
 |---|---|---|
-| [line 268](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L268) | structure members | `@required`, `@idempotencyToken`, and protocol traits such as `@jsonName` or `@timestampFormat` |
-| [lines 274](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L274), [422](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L422) | structures, lists, maps | `@error`, `@retryable`, `@sparse` |
-| [line 263](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L263) | simple target shapes | `@mediaType` |
-| [line 485](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L485) | operations | `@http`, `@endpoint` |
+| [line 141](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L141) | structure members | `@required`, `@idempotencyToken`, and protocol traits such as `@jsonName` or `@timestampFormat` |
+| [lines 147](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L147), [247](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L247) | structures, lists, maps | `@error`, `@retryable`, `@sparse` |
+| [line 135](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L135) | simple target shapes | `@mediaType` |
+| [line 312](../../modules/codegen/scala-client/src/main/scala/smithy/scala/codegen/ScalaClientGenerator.scala#L312) | operations | `@http`, `@endpoint` |
 
 One shared list, and each call site keeps only what its kind of shape can carry. The core traits are used in the schemas the generator writes (member schemas with `@required`, error structures with `@error` and `@retryable`), not in `Operation.of`.
 
