@@ -8,7 +8,7 @@ import software.amazon.smithy.jsonschema.{
   JsonSchemaMapper,
   Schema
 }
-import software.amazon.smithy.model.neighbor.Walker
+import smithy.scala.codegen.ir.ModelIR
 import software.amazon.smithy.model.node.Node
 import software.amazon.smithy.model.shapes.{Shape, ShapeId as SmithyId}
 import software.amazon.smithy.model.traits.{SparseTrait, TimestampFormatTrait}
@@ -31,7 +31,13 @@ object JsonSchemaExport {
   /**
     * A JSON Schema (draft-07) for one shape, with the shapes it uses under `definitions`.
     */
-  def jsonSchema(model: Model, id: SmithyId, settings: JsonSettings = rpcv2Json): String = {
+  def jsonSchema(model: Model, id: SmithyId, settings: JsonSettings = rpcv2Json): String =
+    jsonSchema(ModelAnalyzer.analyze(model, id), settings)
+
+  def jsonSchema(graph: ModelIR, settings: JsonSettings): String = {
+    val id = graph.root
+    // Restrict the converter to the analyzed closure to avoid unrelated definition name collisions.
+    val model = Model.builder().addShapes(graph.source.asJava).build()
     // A protocol that ignores @timestampFormat writes epoch seconds everywhere, so the schema must too.
     val prepared =
       if (settings.useTimestampFormat) model
@@ -44,17 +50,12 @@ object JsonSchemaExport {
     config.setUseJsonName(settings.useJsonName)
     config.setUseIntegerType(true)          // byte, short, integer and long as "integer", not "number"
     config.setSupportNonNumericFloats(true) // JsonCodec writes NaN and the infinities as strings
-    // Only the shapes this one uses: a model can hold unrelated shapes with the same name
-    // (DynamoDB's Condition and smithy.rules#Condition), which would clash under definitions.
-    // The converter checks for clashes across the whole model it's given, so it gets just those.
-    val used =
-      Model.builder().addShapes(new Walker(prepared).walkShapes(prepared.expectShape(id))).build()
     val document = JsonSchemaConverter
       .builder()
-      .model(used)
+      .model(prepared)
       .config(config)
       .rootShape(id)
-      .addMapper(SparseNulls)
+      .addMapper(new SparseNulls(graph))
       .build()
       .convert()
     val withDialect = Node
@@ -67,7 +68,7 @@ object JsonSchemaExport {
   /**
     * Lets a `@sparse` list or map hold nulls, as JsonCodec writes them.
     */
-  private object SparseNulls extends JsonSchemaMapper {
+  private final class SparseNulls(graph: ModelIR) extends JsonSchemaMapper {
 
     private val nullSchema = Schema.builder().`type`("null").build()
 
@@ -79,7 +80,7 @@ object JsonSchemaExport {
         builder: Schema.Builder,
         config: JsonSchemaConfig
     ): Schema.Builder =
-      if (!shape.hasTrait(classOf[SparseTrait])) builder
+      if (!graph.shapes.get(shape.getId).exists(_.hasTrait(SparseTrait.ID))) builder
       else {
         val current = builder.build()
         current.getItems.ifPresent(items => builder.items(orNull(items)): Unit)

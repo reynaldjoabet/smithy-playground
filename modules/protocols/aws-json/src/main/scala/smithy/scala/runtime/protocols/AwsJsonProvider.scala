@@ -3,7 +3,7 @@ package protocols
 
 import smithy.scala.runtime.codecs.JsonEngine
 
-final class AwsJsonProvider extends ProtocolProvider {
+final class AwsJsonProvider extends JsonProtocolProvider {
 
   def factories(json: JsonEngine): Map[ProtocolInfo, ServiceInfo => ClientProtocol] = Map(
     ProtocolInfo.AwsJson1_0 -> ((service: ServiceInfo) =>

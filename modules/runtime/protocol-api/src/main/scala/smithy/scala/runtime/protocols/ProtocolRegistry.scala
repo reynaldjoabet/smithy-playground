@@ -5,8 +5,6 @@ import java.util.ServiceLoader
 
 import scala.jdk.CollectionConverters.*
 
-import smithy.scala.runtime.codecs.JsonEngine
-
 /**
   * Immutable factories scoped to a client configuration. Each pipeline resolves its service once.
   */
@@ -35,14 +33,16 @@ final class ProtocolRegistry private (factories: Map[ProtocolInfo, ServiceInfo =
 object ProtocolRegistry {
 
   val empty: ProtocolRegistry        = new ProtocolRegistry(Map.empty)
-  lazy val default: ProtocolRegistry = defaults(JsonEngine.Jackson)
+  lazy val default: ProtocolRegistry = discover(_.factories)
 
-  def defaults(json: JsonEngine): ProtocolRegistry = {
+  def discover(
+      factoriesOf: ProtocolProvider => Map[ProtocolInfo, ServiceInfo => ClientProtocol]
+  ): ProtocolRegistry = {
     val providers = ServiceLoader.load(classOf[ProtocolProvider], getClass.getClassLoader)
     val factories = providers
       .iterator()
       .asScala
-      .flatMap(_.factories(json))
+      .flatMap(factoriesOf)
       .foldLeft(
         Map.empty[ProtocolInfo, ServiceInfo => ClientProtocol]
       ) { case (acc, (protocol, factory)) =>

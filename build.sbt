@@ -145,19 +145,25 @@ lazy val runtimeAuth = module("runtimeAuth", "modules/runtime/auth", "auth")
 
 // The runtime has no concrete protocol dependency. Each protocol registers a ProtocolProvider.
 lazy val protocolApi = module("protocolApi", "modules/runtime/protocol-api", "protocol-api")
-  .dependsOn(clientCore, codecJson)
+  .dependsOn(clientCore)
+
+lazy val protocolCommon = module("protocolCommon", "modules/protocols/common", "protocol-common")
+  .dependsOn(protocolApi, codecJson)
 
 lazy val awsJson =
-  module("awsJson", "modules/protocols/aws-json", "protocol-aws-json").dependsOn(protocolApi)
+  module("awsJson", "modules/protocols/aws-json", "protocol-aws-json").dependsOn(protocolCommon)
 
 lazy val awsQuery = module("awsQuery", "modules/protocols/aws-query", "protocol-aws-query")
-  .dependsOn(protocolApi, codecXml, codecFormUrl)
+  .dependsOn(protocolCommon, codecXml, codecFormUrl)
 
 lazy val restJson =
-  module("restJson", "modules/protocols/rest-json", "protocol-rest-json").dependsOn(protocolApi)
+  module("restJson", "modules/protocols/rest-json", "protocol-rest-json").dependsOn(protocolCommon)
 
 lazy val rpcV2 =
-  module("rpcV2", "modules/protocols/rpc-v2", "protocol-rpc-v2").dependsOn(protocolApi, codecCbor)
+  module("rpcV2", "modules/protocols/rpc-v2", "protocol-rpc-v2").dependsOn(
+    protocolCommon,
+    codecCbor
+  )
 
 lazy val protocols = module("protocols", "modules/protocols/default", "protocols")
   .dependsOn(awsJson, awsQuery, restJson, rpcV2)

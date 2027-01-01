@@ -3,7 +3,6 @@ package protocols
 
 import java.net.URI
 
-import smithy.scala.runtime.codecs.JsonEngine
 import smithy.scala.runtime.http.*
 
 /**
@@ -19,12 +18,5 @@ trait ClientProtocol {
 }
 
 object ClientProtocol {
-
-  /**
-    * The protocol `service` declares; `json` is the engine its JSON protocols write and read bodies
-    * with.
-    */
-  def forService(service: ServiceInfo, json: JsonEngine = JsonEngine.Jackson): ClientProtocol =
-    ProtocolRegistry.defaults(json).resolve(service)
-
+  def forService(service: ServiceInfo): ClientProtocol = ProtocolRegistry.default.resolve(service)
 }

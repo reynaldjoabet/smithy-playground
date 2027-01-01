@@ -42,10 +42,11 @@ object EventSchemas {
   ): Seq[Path] = {
     Files.createDirectories(outDir)
     ids.flatMap { id =>
-      val json = outDir.resolve(s"${id.getName}.schema.json")
-      val avsc = outDir.resolve(s"${id.getName}.avsc")
-      Files.writeString(json, jsonSchema(model, id, settings) + "\n", UTF_8)
-      Files.writeString(avsc, avroSchema(model, id) + "\n", UTF_8)
+      val graph = ModelAnalyzer.analyze(model, id)
+      val json  = outDir.resolve(s"${id.getName}.schema.json")
+      val avsc  = outDir.resolve(s"${id.getName}.avsc")
+      Files.writeString(json, jsonSchema(graph, settings) + "\n", UTF_8)
+      Files.writeString(avsc, avroSchema(graph) + "\n", UTF_8)
       Seq(json, avsc)
     }
   }

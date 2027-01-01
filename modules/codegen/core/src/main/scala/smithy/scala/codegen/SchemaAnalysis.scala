@@ -1,8 +1,8 @@
 package smithy.scala.codegen
 
 import scala.jdk.CollectionConverters.*
-import scala.jdk.OptionConverters.*
 
+import smithy.scala.codegen.ir.Annotated
 import software.amazon.smithy.model.node.Node
 import software.amazon.smithy.model.shapes.*
 import software.amazon.smithy.model.traits.{RetryableTrait, Trait}
@@ -21,8 +21,8 @@ private[codegen] object SchemaAnalysis {
     case _               => shape.members().asScala.toList
   }
 
-  def traits(shape: Shape, retained: List[ShapeId]): List[(String, String)] =
-    retained.flatMap(id => shape.findTrait(id).toScala.map(t => id.toString -> traitValue(t)))
+  def traits(shape: Annotated, retained: List[ShapeId]): List[(String, String)] =
+    retained.flatMap(id => shape.traits.get(id).map(t => id.toString -> traitValue(t)))
 
   /**
     * A trait's value as the runtime's `Traits` stores it: a string, `""` for annotation traits.

@@ -18,7 +18,7 @@ import tools.jackson.databind.JsonNode
   * instead of Jackson. The format and the rules are [[JsonCodec]]'s: `@jsonName` and
   * `@timestampFormat` as the settings say, `"NaN"` and `"Infinity"` as strings, base64 blobs,
   * documents, `__type` ignored in structures. Only the engine differs, so the same protocols can
-  * use it: `ClientProtocol.forService(service, ForyJsonCodec.engine)`.
+  * use it: `JsonProtocols.registry(ForyJsonCodec.engine).resolve(service)`.
   *
   * Both directions stream, as [[JsonCodec]]'s do. Writing drives fory-json's `Utf8JsonWriter`
   * (`writeObjectStart`, `writeComma`, `writeFieldName`, the value writers); reading pulls from its
@@ -78,7 +78,8 @@ object ForyJsonCodec {
   val DefaultForyJson: ForyJson = ForyJson.builder().build()
 
   /**
-    * The JSON protocols on fory-json: `ClientProtocol.forService(service, ForyJsonCodec.engine)`.
+    * The JSON protocols on fory-json:
+    * `JsonProtocols.registry(ForyJsonCodec.engine).resolve(service)`.
     */
   val engine: JsonEngine = settings => new ForyJsonCodec(settings)
 

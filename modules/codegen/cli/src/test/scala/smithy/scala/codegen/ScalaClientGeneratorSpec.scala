@@ -85,6 +85,38 @@ class ScalaClientGeneratorSpec extends munit.FunSuite {
   private def src(name: String): String =
     files.getOrElse(s"gen/weather/$name.scala", fail(s"no $name.scala in ${files.keys}"))
 
+  test("analysis preserves Smithy member order, defaults and pagination before Scala rendering") {
+    val service  = ModelAnalyzer.service(model, ShapeId.from("example.weather#Weather"))
+    val forecast = service.operations.find(_.id.getName == "GetForecast").get
+    val input    = service.model(forecast.input)
+    assertEquals(input.members.map(_.name), List("city", "size", "token", "units", "detail"))
+    assert(input.members.head.required && !input.members.head.clientOptional)
+    val units = input.members.find(_.name == "units").get
+    assert(units.clientOptional)
+    assertEquals(units.defaultValue.map(_.expectStringNode.getValue), Some("METRIC"))
+    assertEquals(forecast.pagination.map(_.outputPath), Some(List("next")))
+    assertEquals(forecast.errors.map(_.getName), List("Busy"))
+  }
+
+  test("implicit operation inputs and outputs resolve even without explicit Unit members") {
+    val ping = Model
+      .assembler()
+      .addUnparsedModel(
+        "ping.smithy",
+        """$version: "2"
+        |namespace ping
+        |service Ping { version: "1", operations: [Check] }
+        |operation Check {}
+        |""".stripMargin
+      )
+      .assemble()
+      .unwrap()
+    val service = ModelAnalyzer.service(ping, ShapeId.from("ping#Ping"))
+    val op      = service.operations.head
+    assertEquals(service.model(op.input).id.toString, "smithy.api#Unit")
+    assertEquals(service.model(op.output).members.size, 0)
+  }
+
   test("one file per shape, plus the client") {
     assertEquals(
       files.keySet.map(_.stripPrefix("gen/weather/")),
