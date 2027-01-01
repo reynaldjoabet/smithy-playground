@@ -103,82 +103,111 @@ private final class CborShapeWriter private (gen: CBORGenerator, inStruct: Boole
     }
   }
 
-  private def name(schema: Schema): Unit = if (inStruct) gen.writeName(schema.memberName): Unit
+  // Only structure members need a name here. Map entries supply their own keys.
+  private inline def writeMemberName(schema: Schema): Unit =
+    if (inStruct) gen.writeName(schema.memberName): Unit
 
-  def writeStruct(schema: Schema)(members: ShapeWriter => Unit): Unit = {
-    name(schema); gen.writeStartObject(): Unit; members(structWriter); gen.writeEndObject(): Unit
+  private inline def writeValue(schema: Schema)(inline body: Unit): Unit = {
+    writeMemberName(schema)
+    body
   }
 
-  def writeList(schema: Schema, size: Int)(elements: ShapeWriter => Unit): Unit = {
-    name(schema); gen.writeStartArray(null, size): Unit; elements(valueWriter);
-    gen.writeEndArray(): Unit
-  }
+  def writeStruct(schema: Schema)(members: ShapeWriter => Unit): Unit =
+    writeValue(schema) {
+      gen.writeStartObject(): Unit
+      members(structWriter)
+      gen.writeEndObject(): Unit
+    }
 
-  def writeMap(schema: Schema, size: Int)(entries: MapWriter => Unit): Unit = {
-    name(schema); gen.writeStartObject(null, size): Unit; entries(mapWriter);
-    gen.writeEndObject(): Unit
-  }
+  def writeList(schema: Schema, size: Int)(elements: ShapeWriter => Unit): Unit =
+    writeValue(schema) {
+      gen.writeStartArray(null, size): Unit
+      elements(valueWriter)
+      gen.writeEndArray(): Unit
+    }
 
-  def writeBoolean(schema: Schema, value: Boolean): Unit = {
-    name(schema); gen.writeBoolean(value): Unit
-  }
+  def writeMap(schema: Schema, size: Int)(entries: MapWriter => Unit): Unit =
+    writeValue(schema) {
+      gen.writeStartObject(null, size): Unit
+      entries(mapWriter)
+      gen.writeEndObject(): Unit
+    }
 
-  def writeByte(schema: Schema, value: Byte): Unit = {
-    name(schema); gen.writeNumber(value.toInt): Unit
-  }
+  def writeBoolean(schema: Schema, value: Boolean): Unit =
+    writeValue(schema) {
+      gen.writeBoolean(value): Unit
+    }
 
-  def writeShort(schema: Schema, value: Short): Unit = {
-    name(schema); gen.writeNumber(value.toInt): Unit
-  }
+  def writeByte(schema: Schema, value: Byte): Unit =
+    writeValue(schema) {
+      gen.writeNumber(value.toInt): Unit
+    }
 
-  def writeInteger(schema: Schema, value: Int): Unit = {
-    name(schema); gen.writeNumber(value): Unit
-  }
+  def writeShort(schema: Schema, value: Short): Unit =
+    writeValue(schema) {
+      gen.writeNumber(value.toInt): Unit
+    }
 
-  def writeLong(schema: Schema, value: Long): Unit = { name(schema); gen.writeNumber(value): Unit }
+  def writeInteger(schema: Schema, value: Int): Unit =
+    writeValue(schema) {
+      gen.writeNumber(value): Unit
+    }
 
-  def writeFloat(schema: Schema, value: Float): Unit = {
-    name(schema); gen.writeNumber(value): Unit
-  }
+  def writeLong(schema: Schema, value: Long): Unit =
+    writeValue(schema) {
+      gen.writeNumber(value): Unit
+    }
 
-  def writeDouble(schema: Schema, value: Double): Unit = {
-    name(schema); gen.writeNumber(value): Unit
-  }
+  def writeFloat(schema: Schema, value: Float): Unit =
+    writeValue(schema) {
+      gen.writeNumber(value): Unit
+    }
 
-  def writeBigInteger(schema: Schema, value: BigInt): Unit = {
-    name(schema); gen.writeNumber(value.bigInteger): Unit
-  }
+  def writeDouble(schema: Schema, value: Double): Unit =
+    writeValue(schema) {
+      gen.writeNumber(value): Unit
+    }
 
-  def writeBigDecimal(schema: Schema, value: BigDecimal): Unit = {
-    name(schema); gen.writeNumber(value.bigDecimal): Unit
-  }
+  def writeBigInteger(schema: Schema, value: BigInt): Unit =
+    writeValue(schema) {
+      gen.writeNumber(value.bigInteger): Unit
+    }
 
-  def writeString(schema: Schema, value: String): Unit = {
-    name(schema); gen.writeString(value): Unit
-  }
+  def writeBigDecimal(schema: Schema, value: BigDecimal): Unit =
+    writeValue(schema) {
+      gen.writeNumber(value.bigDecimal): Unit
+    }
+
+  def writeString(schema: Schema, value: String): Unit =
+    writeValue(schema) {
+      gen.writeString(value): Unit
+    }
 
   /**
     * A byte string (major type 2).
     */
-  def writeBlob(schema: Schema, value: Blob): Unit = {
-    name(schema)
-    val bytes = value.unsafeBytes
-    gen.writeBinary(bytes, 0, bytes.length): Unit
-  }
+  def writeBlob(schema: Schema, value: Blob): Unit =
+    writeValue(schema) {
+      val bytes = value.unsafeBytes
+      gen.writeBinary(bytes, 0, bytes.length): Unit
+    }
 
   /**
     * Tag 1 around the epoch seconds as a double, which keeps millisecond precision.
     */
-  def writeTimestamp(schema: Schema, value: Instant): Unit = {
-    name(schema)
-    gen.writeTag(CborCodec.EpochTag): Unit
-    gen.writeNumber(value.toEpochMilli / 1000.0): Unit
-  }
+  def writeTimestamp(schema: Schema, value: Instant): Unit =
+    writeValue(schema) {
+      gen.writeTag(CborCodec.EpochTag): Unit
+      gen.writeNumber(value.toEpochMilli / 1000.0): Unit
+    }
 
   def writeDocument(schema: Schema, value: Document): Unit =
     throw new SerializationException(s"CBOR (rpcv2Cbor) doesn't support documents: ${schema.id}")
 
-  def writeNull(schema: Schema): Unit = { name(schema); gen.writeNull(): Unit }
+  def writeNull(schema: Schema): Unit =
+    writeValue(schema) {
+      gen.writeNull(): Unit
+    }
 
 }
 
